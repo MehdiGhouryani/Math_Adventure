@@ -18,7 +18,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - name: Install Android SDK platform and build tools
         run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
       - name: Fetch and verify official Gradle Wrapper JAR
@@ -52,7 +52,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - name: Install emulator packages
         run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools" "emulator" "system-images;android-36;google_apis;x86_64"
       - name: Verify Android SDK environment before emulator startup
