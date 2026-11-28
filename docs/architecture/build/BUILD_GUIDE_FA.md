@@ -17,7 +17,7 @@ export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
 
 cd Math_Adventure/android
 sdkmanager --licenses
-sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
 bash scripts/bootstrap-gradle-wrapper.sh
 bash scripts/check-build-environment.sh
 ./gradlew --version
@@ -39,7 +39,7 @@ sdkmanager "emulator" "system-images;android-36;google_apis;x86_64"
 
 ```powershell
 & "$env:ANDROID_HOME\cmdline-tools\latestin\sdkmanager.bat" --licenses
-& "$env:ANDROID_HOME\cmdline-tools\latestin\sdkmanager.bat" "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+& "$env:ANDROID_HOME\cmdline-tools\latestin\sdkmanager.bat" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
 ```
 
 4. برای Wrapper رسمی، Git Bash نصب کنید و از ریشه پروژه اجرا کنید:

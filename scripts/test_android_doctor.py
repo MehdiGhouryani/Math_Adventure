@@ -18,7 +18,7 @@ class AndroidDoctorTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="math-adventure-doctor-")
         self.tmp = Path(self.temp.name)
         self.sdk = self.tmp / "sdk"
-        self._touch(self.sdk / "platforms/android-37/android.jar")
+        self._touch(self.sdk / "platforms/android-37.0/android.jar")
         self._touch(self.sdk / "build-tools/37.0.0/aapt2", executable=True)
         self._touch(self.sdk / "platform-tools/adb", executable=True)
         self._touch(self.sdk / "emulator/emulator", executable=True)

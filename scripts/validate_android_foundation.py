@@ -256,7 +256,7 @@ if f'versionName = "{product_version}"' not in app_gradle:
     raise SystemExit(f"FAIL: Android app versionName does not match VERSION.txt ({product_version})")
 
 doctor = read("android/scripts/doctor.sh")
-for token in ("JAVA_MAJOR < 17", "--require-sdk", "--require-emulator", "platforms/android-37/android.jar", "build-tools/37.0.0"):
+for token in ("JAVA_MAJOR < 17", "--require-sdk", "--require-emulator", "platforms/android-37.0/android.jar", "build-tools/37.0.0"):
     if token not in doctor:
         raise SystemExit(f"FAIL: Android environment doctor is missing {token}")
 doctor_tests = read("scripts/test_android_doctor.py")

@@ -40,7 +40,7 @@ bash scripts/doctor.sh --require-emulator
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-`doctor.sh` نسخهٔ Java را به‌صورت حداقل 17 بررسی می‌کند، وجود `javac`، Android SDK Platform 37، Build Tools 37.0.0 و در حالت Emulator ابزار `adb`، باینری Emulator و System Image مشخص‌شده را کنترل می‌کند. برای بررسی صرف JDK در محیط فاقد SDK می‌توان `--allow-missing-sdk` را به‌کار برد؛ این حالت آمادگی Build اندروید را تأیید نمی‌کند.
+`doctor.sh` نسخهٔ Java را به‌صورت حداقل 17 بررسی می‌کند، وجود `javac`، Android SDK Platform 37.0 (`platforms;android-37.0`)، Build Tools 37.0.0 و در حالت Emulator ابزار `adb`، باینری Emulator و System Image مشخص‌شده را کنترل می‌کند. برای بررسی صرف JDK در محیط فاقد SDK می‌توان `--allow-missing-sdk` را به‌کار برد؛ این حالت آمادگی Build اندروید را تأیید نمی‌کند.
 
 ## وضعیت محیط نویسندگی v0.26
 

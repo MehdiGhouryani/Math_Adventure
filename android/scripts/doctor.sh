@@ -65,10 +65,10 @@ if [[ -z "$SDK" || ! -d "$SDK" ]]; then
 else
   SDK="$(cd "$SDK" && pwd)"
   pass "Android SDK root: ${SDK}"
-  if [[ -f "$SDK/platforms/android-37/android.jar" ]]; then
+  if [[ -f "$SDK/platforms/android-37.0/android.jar" ]]; then
     pass "Android SDK Platform 37 is installed."
   elif (( REQUIRE_SDK )); then
-    fail "Android SDK Platform 37 is missing (platforms;android-37)."
+    fail "Android SDK Platform 37 is missing (platforms;android-37.0)."
   else
     warn "Android SDK Platform 37 is missing."
   fi
