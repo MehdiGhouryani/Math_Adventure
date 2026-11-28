@@ -30,11 +30,11 @@ class InteractiveEngineBoundedHistoryTest {
         assertEquals(40, objectState.undoSnapshots.size)
 
         var removalState = ObjectManipulationEngine.createRemoval(1)
-        repeat(60) {
+        repeat(60) { iteration ->
             removalState = ObjectManipulationEngine.remove(removalState, "item-0")
             assertTrue(removalState.undoSnapshots.size <= 40)
             removalState = ObjectManipulationEngine.restoreRemoved(removalState, "item-0")
-            assertEquals(40, removalState.undoSnapshots.size)
+            assertEquals(minOf((iteration + 1) * 2, 40), removalState.undoSnapshots.size)
         }
 
         val shapeState = (1..60).fold(ShapeConstructionState(setOf("point-1"))) { current, _ ->

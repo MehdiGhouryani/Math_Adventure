@@ -76,7 +76,7 @@ class ActivityContentValidatorTest {
             skills = listOf(SkillDefinition("skill-1", "CNT", "شمارش", "هدف", emptyList(), listOf(1))),
             sectionSkillMap = listOf(SectionSkillMap(1, listOf("skill-1"))),
         )
-        val responseMode = if (prompt is ActivityPrompt.CountSequence) "tap_sequence" else "tap_select"
+        val responseMode = "tap_select"
         val task = ActivityTask(
             activityId = "activity-1",
             lessonTitleFa = "درس آزمایشی",
