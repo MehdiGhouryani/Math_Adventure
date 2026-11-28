@@ -258,10 +258,10 @@ if f'versionName = "{product_version}"' not in app_gradle:
 # The custom launcher is the executable entry point; keep it aligned with wrapper properties.
 gradle_wrapper = read("android/gradle/wrapper/gradle-wrapper.properties")
 gradle_launcher = read("android/gradlew")
-gradle_tree = __import__("json").loads(__import__("subprocess").check_output(
+gradle_tree_entry = __import__("subprocess").check_output(
     ["git", "ls-tree", "HEAD", "android/gradlew"], text=True
-))
-if "100755" not in gradle_tree.get("mode", ""):
+)
+if not gradle_tree_entry.startswith("100755 "):
     raise SystemExit("FAIL: android/gradlew must retain its executable Git mode (100755)")
 if "gradle-9.7.0-bin.zip" not in gradle_wrapper or 'VERSION="9.7.0"' not in gradle_launcher:
     raise SystemExit("FAIL: Gradle launcher and wrapper distribution must both pin Gradle 9.7.0")
