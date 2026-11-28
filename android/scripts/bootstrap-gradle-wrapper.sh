@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetches the exact official wrapper JAR for the pinned Gradle version and verifies it.
+# Fetches the official wrapper JAR from the matching Gradle source tag and verifies its published checksum.
 # This does not generate or modify wrapper properties and refuses unverified bytes.
 set -euo pipefail
 
@@ -8,7 +8,7 @@ WRAPPER_DIR="$ANDROID_DIR/gradle/wrapper"
 DEST="$WRAPPER_DIR/gradle-wrapper.jar"
 VERSION="9.8.2"
 EXPECTED_SHA256="3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
-URL="https://services.gradle.org/distributions/gradle-${VERSION}-wrapper.jar"
+URL="https://raw.githubusercontent.com/gradle/gradle/v${VERSION}/gradle/wrapper/gradle-wrapper.jar"
 
 sha256_of() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | awk '{print tolower($1)}'
