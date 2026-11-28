@@ -1,3 +1,11 @@
+## Repository maintenance — 2026-11-28
+- بازآرایی مستندات شماره‌گذاری‌شده به docs/product/، docs/design/، docs/architecture/، docs/curriculum/ و docs/status/؛ ریشه به هشت فایل پایه محدود شد.
+- فایل‌های گزارش/manifest/PR/handoff قدیمی و آرشیوهای منسوخ حذف شدند؛ اسناد مفید Grade 2 و گزارش‌های Native Compose به محل‌های مرجع منتقل شدند.
+- سه سند زندهٔ وضعیت جایگزین نسخه‌های پراکنده شدند؛ دو schema فعال در contracts/ حفظ شد و Pilot Pack به یک asset مرجع در Android runtime محدود شد.
+- مسیر validatorها و workflow قراردادها به ساختار جدید منتقل شد؛ CI قراردادها با ۱۴ مرحله روی main موفق است.
+- Android CI برای SDK Platform 37.0، Wrapper JAR رسمی و مجوز اجرایی Gradle Wrapper اصلاح شد. Build اکنون تا resolve کردن AGP پیش می‌رود، اما نسخهٔ پین‌شدهٔ 9.6.0 در محیط CI resolve نشده؛ APK تولید نشده است.
+- ۸۲ فایل زیر android/app/src/ بدون تغییر باقی ماندند.
+
 ## v0.37.0 — Stage-canonical Activity Flow & Focused Activity Canvas
 - ادامه مستقیم از ZIP کامل نسخهٔ 0.36.0؛ دامنهٔ جهان اول، ۷ درس، ۴۱ Activity، ۱۸ Skill ID، ۱۰ Renderer و Room v5 حفظ شد.
 - ترتیب اجرای Activityها دیگر از ترتیب آرایهٔ خام JSON تبعیت نمی‌کند؛ `LessonActivityOrdering` فعالیت‌ها را با ترتیب هفت Stage مرجع MA-02 و ترتیب شناسه‌ها در `stageMap.activityIds` مرتب می‌کند.

@@ -1,9 +1,10 @@
 # گزارش یکپارچهٔ QA، Build و Runtime — v0.37.0
 
 ## جمع‌بندی وضعیت
-- اعتبارسنجی‌های قرارداد و ایستای مخزن: PASS طبق گزارش اجرای v0.37.
-- آمادگی Android Build در محیط نویسندگی: BLOCKED (۲ PASS / ۲ FAIL در پیش‌پرواز).
-- APK / Compose Runtime / Emulator / Room instrumentation: اجرا نشده؛ هیچ موفقیت Native ادعا نمی‌شود.
+- اعتبارسنجی قراردادها و ایستای مخزن در GitHub Actions: PASS (تمام ۱۴ مرحلهٔ workflow در کامیت fc9951393c1e148deadb14f647afeb01372ac03e).
+- Android SDK Platform 37.0، Build Tools 37.0.0، Wrapper JAR رسمی و Doctor محیط CI: PASS.
+- Gradle project configuration: FAIL در resolve کردن com.android.application نسخهٔ 9.6.0؛ پیش از Kotlin compilation متوقف شده است.
+- :app:testDebugUnitTest، :app:assembleDebug، APK، Compose Runtime و Room instrumentation اجرا/تولید نشده‌اند؛ هیچ موفقیت Native ادعا نمی‌شود.
 - محتوا: ۴۹ Stage و محتوای آموزشی World 1 همچنان Draft و نیازمند بازبینی آموزگار.
 
 ## اعتبارسنجی‌های ثبت‌شده به‌عنوان PASS
@@ -21,26 +22,26 @@
 | android/scripts/test-domain.sh | PASS | بررسی‌های Kotlin domain مستقل از Android Gradle |
 | Browser prototype checks | PASS (historical) | فقط Prototype مرورگر؛ معادل Compose یا Android Runtime نیست |
 
-این نتایج از گزارش QA نسخهٔ v0.37 منتقل شده‌اند؛ در این پاک‌سازی، اجرای محلی مجدد همهٔ validatorها ممکن نبود، زیرا checkout محلی مخزن در محیط اجرا به‌علت نبود DNS برای GitHub در دسترس نبود. Workflow قراردادها باید پس از Push روی GitHub دوباره اجرا و نتیجهٔ واقعی آن ثبت شود.
+علاوه بر نتایج تاریخی v0.37، تمام ۱۴ مرحلهٔ workflow قراردادها در GitHub Actions روی کامیت fc9951393c1e148deadb14f647afeb01372ac03e با موفقیت اجرا شده‌اند (run 46184022737). اجرای محلی از این محیط ممکن نبود؛ بنابراین نتیجهٔ CI مرجع اجرای مجدد validatorها است.
 
-## پیش‌پرواز Android Build
-فرمان ثبت‌شده: bash android/scripts/check-build-environment.sh
+## بررسی Android CI روی main — 2026-11-28
 
-| جزء | نتیجه | جزئیات |
+Run: https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46184022828
+
+| مرحله | نتیجه | جزئیات |
 |---|---|---|
-| JDK | PASS | OpenJDK 21.0.12.1 |
-| Gradle distribution | PASS | نسخهٔ 9.8.2 و checksum مورد انتظار |
-| Official Gradle Wrapper JAR | FAIL | فایل رسمی Wrapper JAR حاضر نیست |
-| Android SDK environment | FAIL | ANDROID_HOME و ANDROID_SDK_ROOT تنظیم نشده‌اند |
+| JDK 17 setup | PASS | OpenJDK 17 در GitHub Actions |
+| Android SDK setup | PASS | android-actions/setup-android@v4 |
+| SDK packages | PASS | platforms;android-37.0، build-tools;37.0.0 و Platform Tools |
+| Gradle Wrapper JAR | PASS | دریافت از tag رسمی Gradle v9.8.2 و تأیید SHA-256 مورد انتظار |
+| Android environment doctor | PASS | SDK و Build Tools مورد انتظار شناسایی شدند |
+| Gradle project configuration | FAIL | پلاگین com.android.application نسخهٔ 9.6.0 از Google/Maven/Gradle Plugin Portal resolve نشد |
 
-نتیجه: **۲ PASS / ۲ FAIL — BUILD ENVIRONMENT: BLOCKED**.
+Gradle تا مرحلهٔ اجرای فرمان :app:testDebugUnitTest :app:assembleDebug پیش رفت، اما در ارزیابی تنظیمات پروژه و پیش از compile شدن هر فایل Kotlin متوقف شد. بنابراین این run هیچ نتیجه‌ای دربارهٔ صحت/خطای Kotlin یا Compose نمی‌دهد و APK تولید نشده است. خطای ثبت‌شده:
+Plugin [id: com.android.application, version: 9.6.0, apply: false] was not found.
 
-بنابراین موارد زیر هنوز اجرا نشده‌اند:
-- Gradle dependency resolution و Android/Kotlin/Compose compilation
-- :app:testDebugUnitTest، :app:lintDebug و :app:assembleDebug
-- تولید و نصب APK
-- Compose UI tests، Room instrumentation، Emulator و Native Runtime
-- TalkBack واقعی، RTL focus، Font Scale، Reduce Motion و آزمون دستگاه واقعی
+نسخهٔ پین‌شدهٔ AGP در android/gradle/libs.versions.toml خارج از دامنهٔ پاک‌سازی فاز ۱ است؛ تغییر آن نیازمند تصمیم جداگانهٔ toolchain و اجرای دوبارهٔ Build است.
+
 
 ## دسترس‌پذیری و responsive
 پشتیبانی ایستای semantics، نام‌های دسترس‌پذیر، cueهای کوتاه و هدف لمسی ۴۸dp در سورس ثبت شده است. اجرای دستگاهیِ TalkBack، ترتیب تمرکز RTL، Font Scale، کنتراست و تعامل کودک هنوز تأیید نشده است. آزمون‌های عرض 320 تا 411dp مربوط به Prototype مرورگر هستند و نباید به‌عنوان تأیید Compose گزارش شوند.
@@ -52,4 +53,4 @@
 - فایل‌های Kotlin زیر android/app/src/ در فاز پاک‌سازی تغییر نکرده‌اند.
 
 ## شرط خروج از وضعیت Blocked
-Wrapper رسمی را با اسکریپت checksum-verified دریافت کن؛ SDK Platform 37 / Build Tools 37.0.0 را نصب کن؛ سپس unit tests، lint، assemble، instrumentation و QA دستگاهی را اجرا و لاگ‌ها و artifact واقعی را به گزارش نسخه اضافه کن.
+ابتدا نسخهٔ AGP پین‌شده را با نسخهٔ واقعاً قابل resolve در Google Maven هم‌تراز کن؛ سپس :app:testDebugUnitTest، Lint، :app:assembleDebug و Room instrumentation را اجرا کن و لاگ‌ها و artifact واقعی را به گزارش نسخه اضافه کن.

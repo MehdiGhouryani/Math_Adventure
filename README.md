@@ -13,7 +13,7 @@ Math Adventure is a local-first, child-first Android learning experience. The MV
 - The student experience uses short, visual-first cues. Full instructions and accessible descriptions remain available through semantics and optional speech.
 - All 49 authored stage records and the pilot learning content remain draft_requires_educator_review; they are not approved curriculum.
 - The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
-- Android Build is currently blocked in the authoring environment: the official Gradle Wrapper JAR is absent and Android SDK environment variables are unset. No APK, Compose runtime or emulator result is claimed.
+- Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. The current Android workflow stops while resolving the declared Android Gradle Plugin 9.6.0; Kotlin compilation and APK/Compose runtime verification have not completed.
 
 See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status/CURRENT_BACKLOG.md), and [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md).
 

@@ -20,6 +20,6 @@ StageMap هفت‌مرحله‌ای مرجع canonical ترتیب Activityهای
 ## محدودیت‌های انتشار
 - تمام ۴۹ محتوای Stage و محتوای آموزشی World 1 همچنان Draft و نیازمند بازبینی آموزگارند.
 - بازبینی با کودک/آموزگار، TalkBack واقعی، RTL focus، مقیاس فونت، دسترس‌پذیری و عملکرد روی دستگاه واقعی تکمیل نشده است.
-- Android Build در محیط نویسندگی Blocked است: Gradle Wrapper JAR رسمی حاضر نیست و ANDROID_HOME/ANDROID_SDK_ROOT تنظیم نشده‌اند. بنابراین APK یا موفقیت Native Runtime ادعا نمی‌شود.
+- در CI، نصب SDK Platform 37.0، دریافت Wrapper JAR رسمی با SHA-256 و Doctor محیط PASS شده‌اند؛ اما Gradle هنگام resolve کردن پلاگین اعلام‌شدهٔ com.android.application:9.6.0 متوقف می‌شود. در نتیجه کامپایل Kotlin/Compose، تست JUnit، تولید APK و Room instrumentation هنوز انجام نشده‌اند.
 
 جزئیات آزمون‌ها و محدودیت محیط در [گزارش جامع QA و Build](LATEST_QA_AND_BUILD_REPORT.md)، و اولویت اقدام‌ها در [بک‌لاگ جاری](CURRENT_BACKLOG.md) نگهداری می‌شود.
