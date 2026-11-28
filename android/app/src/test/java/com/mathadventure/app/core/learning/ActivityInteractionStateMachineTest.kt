@@ -50,4 +50,15 @@ class ActivityInteractionStateMachineTest {
             ),
         )
     }
+    
+    @Test
+    fun resumeEventRestoresEditableInteractionAfterPause() {
+        assertEquals(
+            ActivityInteractionStatus.IN_PROGRESS,
+            ActivityInteractionStateMachine.transition(
+                ActivityInteractionStatus.PAUSED,
+                ActivityInteractionEvent.Resume,
+            ),
+        )
+    }
 }

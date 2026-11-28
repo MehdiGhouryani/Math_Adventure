@@ -310,6 +310,10 @@ ui_boards_test = read("android/app/src/androidTest/java/com/mathadventure/app/ui
 for token in ("pairingBoardCreatesUniquePairs", "tallyGridAllowsCountEditing", "combineBoardSupportsMoving", "removalBoardSupportsUndoRestoreAndReset", "geometryFeatureSelectionIsTapAccessible", "multiItemDataSortingBoardMovesItemsByTap"):
     if token not in ui_boards_test:
         raise SystemExit(f"FAIL: Compose interaction test is missing {token}")
+pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+pause_screen = pilot_ui.split("@Composable\nprivate fun PilotActivityScreen", 1)[1]
+if 'PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
+    raise SystemExit("FAIL: resume control must synchronize the Compose pause state with the ViewModel")
 workflow = read(".github/workflows/android.yml")
 if "bootstrap-gradle-wrapper.sh" not in workflow or "gradle/actions/setup-gradle@v4" not in workflow:
     raise SystemExit("FAIL: CI must download and validate the official Gradle Wrapper JAR")

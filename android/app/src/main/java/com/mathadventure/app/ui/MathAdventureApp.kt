@@ -1112,7 +1112,7 @@ private fun PilotActivityScreen(
                     Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("فعالیت مکث کرده است", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
                         Text("پاسخ‌ها و پیشرفت ذخیره‌شده باقی می‌مانند. هر زمان آماده بودی ادامه بده.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-                        PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false })
+                        PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })
                     }
                 }
             } else {
