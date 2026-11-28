@@ -1,0 +1,16 @@
+﻿asset_id,stage,purpose,status,source_or_path,alt_text_fa,rights_status,action
+world_counting_garden,1,scene_background,reuse_existing,android/app/src/main/res/drawable-nodpi/world_counting_garden.webp,پس‌زمینه باغ شمارش,owned_existing,استفاده مجدد؛ بررسی شلوغی/اشیای قابل اشتباه در UI
+mascot_point,"1,2,6",guide_pose,reuse_existing,android/app/src/main/res/drawable-nodpi/mascot_point.webp,راهنمای قطب‌نما در حال اشاره,owned_existing,استفاده کنترل‌شده؛ مانع دید اشیای هدف نشود
+mascot_hint,5,hint_pose,reuse_existing,android/app/src/main/res/drawable-nodpi/mascot_hint.webp,راهنمای قطب‌نما در حالت راهنمایی,owned_existing,استفاده مجدد
+mascot_success,7,result_pose,reuse_existing,android/app/src/main/res/drawable-nodpi/mascot_success.webp,راهنمای قطب‌نما در حالت موفقیت,owned_existing,استفاده مجدد
+bead.teal,"2,5",interactive_counting_token,reuse_compose_vector,ActivityPromptRenderer/KidFriendlyIllustrations,مهره گرد فیروزه‌ای,owned_existing,حالت عادی/شمرده‌شده/غیرفعال و semantics تست شود
+leaf.token,6,transfer_counting_token,reuse_compose_vector,ActivityPromptRenderer/KidFriendlyIllustrations,برگ کوچک سبز,owned_existing,برای انتقال با چیدمان تازه استفاده شود
+five_frame,3,visual_model,new_compose_component,Compose vector/canvas; no raster text,قاب پنج‌خانه‌ای با چهار خانه پر و یک خانه خالی,original_to_create,کامپوننت تعاملی؛ عدد/متن داخل تصویر نباشد
+finger_model,3,visual_model,new_compose_component,Compose vector/canvas,نمایش چهار انگشت برای مدل مقدار,original_to_create,به‌عنوان نمایش مکمل؛ بررسی تنوع نمایش دست
+persian_digit_card,4,symbol_card,dynamic_compose,PersianNumberText,کارت عدد فارسی چهار,generated_at_runtime,رقم پویا؛ فایل تصویری ثابت نسازید
+audio_story_01,1,instruction_audio,missing,res/raw or local content audio manifest,صدای فارسی داستان کوتاه درس,to_record_review,ضبط/تولید و تأیید تلفظ توسط آموزگار
+audio_hands_on_01,2,instruction_audio,missing,res/raw or local content audio manifest,صدای فارسی دستور شمارش مهره‌ها,to_record_review,متن جایگزین و replay الزامی
+audio_guided_01,5,instruction_audio,missing,res/raw or local content audio manifest,صدای فارسی راهنمای تمرین,to_record_review,قابل خاموش‌کردن؛ متن هم نمایش داده شود
+audio_transfer_01,6,instruction_audio,missing,res/raw or local content audio manifest,صدای فارسی دستور شمارش برگ‌ها,to_record_review,متن جایگزین و replay الزامی
+audio_feedback_correct,"2,4,5,6",feedback_audio,missing,res/raw or local content audio manifest,بازخورد کوتاه پاسخ درست,to_record_review,بدون سرزنش/پاداش افراطی
+audio_feedback_retry,"2,4,5,6",feedback_audio,missing,res/raw or local content audio manifest,بازخورد تلاش دوباره,to_record_review,غیرتنبیهی و دقیق

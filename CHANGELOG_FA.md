@@ -1,0 +1,85 @@
+## v0.37.0 — Stage-canonical Activity Flow & Focused Activity Canvas
+- ادامه مستقیم از ZIP کامل نسخهٔ 0.36.0؛ دامنهٔ جهان اول، ۷ درس، ۴۱ Activity، ۱۸ Skill ID، ۱۰ Renderer و Room v5 حفظ شد.
+- ترتیب اجرای Activityها دیگر از ترتیب آرایهٔ خام JSON تبعیت نمی‌کند؛ `LessonActivityOrdering` فعالیت‌ها را با ترتیب هفت Stage مرجع MA-02 و ترتیب شناسه‌ها در `stageMap.activityIds` مرتب می‌کند.
+- ترتیب `LessonContent.activityIds` و `PilotContentPack.activities` یکسان و canonical شد؛ بنابراین انتخاب درس، جلسهٔ سراسری، نوار پیشرفت، resume و trail از یک ترتیب واحد استفاده می‌کنند.
+- قرارداد اعتبارسنجی سخت‌گیرانه‌تر شد: هر Activity باید دقیقاً یک‌بار در `stageMap` پوشش داده شود، `stageId` آن با Stage مالک تطبیق داشته باشد و فهرست Activityهای درس دقیقاً از توالی StageMap پیروی کند.
+- تست واحد `LessonActivityOrderingTest` برای مرتب‌سازی، پوشش ناقص و Stage ناهماهنگ اضافه شد؛ تست Android asset integration نیز ترتیب تمام ۷ درس را کنترل می‌کند.
+- صحنهٔ بزرگ داستانی از بوم Activity حذف شد تا با محرک‌های اختصاصی سؤال تداخل نکند؛ Sceneها در Lesson Intro و Story Card باقی مانده‌اند. نمایشگرهای تعاملی اختصاصی و دارایی‌های موضوعی تغییر نکردند.
+- محتوای اجرایی به `world-1-0.37.0-draft-001` ارتقا یافت و Android `versionName=0.37.0` / `versionCode=37` شد. سابقهٔ v0.36 در Room پاک نشده است؛ اما به‌علت تغییر ترتیب مبتنی بر Stage، جلسهٔ فعال قدیمی به‌صورت خودکار در release تازه resume نمی‌شود و سابقهٔ آن زیر release قبلی باقی می‌ماند.
+- تست جدید `scripts/test_stage_activity_order.py` به workflow قراردادها اضافه شد.
+- وضعیت بازبینی آموزشی همچنان Draft است؛ هیچ ادعای تأیید آموزگار/انتشار نهایی ایجاد نشده است.
+- Build بومی Android هنوز باید جداگانه اجرا شود؛ تا زمان اجرای Gradle/Compose/Instrumentation روی محیط Android SDK، هیچ APK یا Native Runtime موفق ادعا نمی‌شود.
+
+## v0.36.0 — Visual-first & Low-text UX for Grade 1
+- ادامه مستقیم از ZIP معتبر v0.35.0؛ ۷ درس، ۴۱ Activity، ۱۸ Skill ID، ۱۰ خانواده Renderer، ۴۹ Stage و Room v5 حفظ شدند.
+- صفحه ورود درس با یک صحنه تصویری اختصاصی، دعوت کوتاه، روایت بازشونده/صوت اختیاری و CTA اصلی «شروع بازی!» بازطراحی شد. کارت هدف طولانی، شمار فعالیت‌ها و فهرست هفت مرحله با متن‌های فنی از نمای کودک حذف شدند.
+- هفت تصویر داستانی اختصاصی برای شمارش، الگو، مقایسه، مسیر عدد، قاب پنج‌خانه، شکل/داده و ترکیب/برداشتن، به‌علاوه تصویر جشن/جایگزین، به شکل WebP 512×512 به منابع Android اضافه شدند.
+- مراحل `hands_on` و `visual_representation` تصویر صحنهٔ درس را پیش از تخته تعامل نمایش می‌دهند. دستور نمایشی در این مراحل به cueهای کوتاه دیداری تبدیل شده و متن کامل در TTS/semantics حفظ شده است.
+- Story/Narrative به حالت بسته پیش‌فرض منتقل شد؛ کنترل صوتی compact آیکونی و دارای contentDescription شد.
+- Journey progress به نشانگرهای کوچک تصویری تبدیل شد؛ وضعیت بدون امتیاز Story/Evidence و Stage بدون Activity مستقل در semantics باقی ماند.
+- اطلاعات فنی Evidence/Skill ID از صفحه کودک حذف شد؛ ذخیره Evidence و منطق ارزیابی تغییری نکرد.
+- بازخورد خطا و راهنمای تطبیقی مراحل اولیه کوتاه/دیداری شدند؛ جزئیات پیام و Strategy با اقدام «راهنما» باز می‌شود. نمایش موفقیت نیز جمع‌وجور است.
+- `scripts/validate_student_text_density.py`، ثبت دارایی‌ها، مستند اصول کاهش متن و Prototype مستقل v0.36 همراه تست Playwright و چهار اسکرین‌شات اضافه شد.
+- PASS: قراردادها، Curriculum، Stage Maps/Content، Text Density، Android Foundation static، SQLite، Visual Assets، Android Doctor (5/5)، Domain/Interaction و سه Browser Prototype.
+- Android Build همچنان BLOCKED: JDK 21 و Gradle checksum PASS؛ Wrapper JAR و Android SDK env موجود نیستند. Android compile/APK/Compose/Room instrumentation/Runtime اجرا نشده است.
+- تمام ۴۹ stage content و هشت تصویر مرحله‌ای نیازمند بازبینی آموزگارند. Browser Preview معادل تأیید Native Runtime یا آزمون کودک نیست.
+
+## v0.35.0 — Stage UX Refresh: Focus, Guidance & Playful Interaction
+- ادامه مستقیم از ZIP معتبر v0.34.0؛ دامنه جهان اول، ۷ درس، ۴۱ Activity، ۱۸ Skill ID، ۱۰ Renderer و Room v5 بدون حذف قابلیت قبلی حفظ شد.
+- نوار پیشرفت فعالیت و نوار هفت‌مرحله‌ای در یک Journey strip ادغام شد؛ نشانگرهای عددی/تکمیل‌شده، عنوان گام فعلی و شمار فعالیت در همان بلوک نمایش داده می‌شوند و وضعیت Story/Evidence/مرحله بدون Activity مستقل صریح باقی مانده است.
+- کارت داستان در صفحه Activity به حالت خلاصه درآمد؛ روایت کامل و راهنمایی مرحله با لمس باز می‌شوند. صفحه معرفی درس نیز از تکرار روایت/Prompt تمام مراحل پرهیز می‌کند و مسیر هفت‌مرحله‌ای را فشرده‌تر نشان می‌دهد.
+- راهنمای قطب‌نما به کارت کوتاه‌تر با تصویر کوچک‌تر تبدیل شد؛ کنترل صوتی TTS در حالت فشرده کنار تجربه قرار می‌گیرد و کنترل روشن/خاموش و پیام نبود موتور فارسی حفظ شده است.
+- گزینه‌های الگو کارت‌های دیداری و دسترس‌پذیر با آیکون شکل‌های ساده یا شماره گزینه دارند؛ شناسهٔ پاسخ داخلی/ارزیاب تغییری نکرد. گزینه‌های عددی تا سه پاسخ، عرض برابر و ارتفاع ۶۰dp دارند.
+- شمارش یک‌به‌یک پس از هر لمس، شمارهٔ ترتیب انتخاب را روی همان شیء نشان می‌دهد؛ ترتیب انتخاب همچنان آزاد و بدون اجبار ترتیبی است. رنگ/حاشیهٔ انتخاب با انیمیشن ملایم تغییر می‌کند.
+- فاصله‌گذاری عمودی Prompt کاهش یافت و نوار اقدام ثابت پایین صفحه برای ادامه/راهنما/تلاش دوباره حفظ شد.
+- پیش‌نمایش مستقل `stage_ux_refresh_v0.35.html` و تست Playwright تازه اضافه شد؛ رفتار داستان بازشونده، شمارش نامرتب، Undo، دروازه پاسخ، بازخورد اصلاحی، انتخاب دیداری و عرض‌های 320/360/375/390/411px بررسی شدند.
+- تست‌های Contract، Curriculum، Stage Content، Android Foundation static، SQLite، Assets، Android Doctor (5/5)، Domain/Interaction Engines و دو Prototype browser test PASS شدند.
+- محدودیت Build بدون تغییر: JDK 21 و checksum pin Gradle PASS؛ Wrapper JAR رسمی و Android SDK Platform 37 در محیط در دسترس نیستند. Android Compile/Build/Instrumentation/Runtime اجرا نشده و APK تولید نشده است.
+- محتوای ۴۹ Stage و فعالیت‌ها همچنان Draft نیازمند بازبینی آموزگار است؛ UI/UX preview و Host browser test به معنی Compose Runtime، TalkBack یا آزمون با کودک نیست.
+
+
+## v0.34.0 — Complete World 1 Activity-backed Stage Map
+- ادامهٔ مستقیم ZIP نسخهٔ 0.33.0؛ ۷ درس، ۱۸ Skill ID، ۱۰ خانواده Renderer و Room v5 حفظ شدند؛ ۱۴ Activity اضافه شد و هیچ Activity قبلی حذف نشد.
+- تعداد Activityها از ۲۷ به ۴۱ رسید. هر ۳۵ جایگاه فعالیت‌محور (۵ نوع Stage در هر یک از ۷ درس) اکنون به یک یا چند Activity ثبت‌شده وصل است.
+- هفت Story Context و هفت Learning Evidence به‌صورت Milestoneهای بدون امتیاز نگه داشته شدند؛ هیچ Attempt یا Mastery مصنوعی تولید نمی‌شود.
+- ۴ فعالیت الگو و چند فعالیت جدید شمارش/مقایسه/همسایه عددی/ترکیب، Stageهای قبلاً بدون Task را پوشش می‌دهند؛ برای جزئیات، گزارش `WORLD_1_STAGE_ACTIVITY_EXPANSION_V0.34_FA.md` را ببینید.
+- `ContinuePattern` اکنون `questionFa` و `answerLabels` اختیاری را از Pilot Pack می‌خواند و در UI برچسب‌های فارسی انتخاب‌ها را نشان می‌دهد. `StoryChoice` نمادهای =، ≠، + و − را برای گزینه‌های متناظر نمایش می‌دهد.
+- دو تست Compose برای متن فارسی واحد تکرار و گزینه‌های نماد برابری/نابرابری افزوده شد؛ سورس تست موجود است اما به دلیل نبود Wrapper JAR/SDK اجرا نشده است.
+- سه Pilot Pack و دو Activity Schema همگام شدند؛ شمارش Pilot Activity در Curriculum Map، ماتریس تکمیل Stage و ماتریس ردیابی ۱۸ مهارت با ۴۱ Activity آشتی داده شد. Trace مقایسهٔ برابری به Section 2 / صفحات 8–14 همگام شد.
+- اعتبارسنجی قراردادها، ۴۹ Stage/۴۱ Activity/۳۵ پیوند، نگاشت Curriculum، Stage Content، Android Foundation static، SQLite، Assets، Android Doctor، Domain و نمونه Prototype شمارش PASS شدند.
+- Build preflight: ۲ PASS / ۲ FAIL؛ Wrapper JAR رسمی و متغیر Android SDK در محیط موجود نیستند. Build/Runtime/Compose instrumentation/Room instrumentation اجرا نشده و APK تولید نشده است.
+- تمام ۴۹ Stage همچنان Draft و نیازمند بازبینی آموزگار هستند؛ چرخه `CNT-006 ↔ NUM-008` برای بازبینی تخصصی حفظ شد.
+
+## v0.33.0 — Persistent Lesson-stage Milestones + Reflection UX
+- ادامه مستقیم v0.32.0؛ ۷ درس، ۲۷ فعالیت، ۱۸ مهارت، ۱۰ Renderer و Room v5 حفظ شد.
+- مرحله Story Context در صفحه معرفی درس به‌صورت کارت روایت/صوت/Prompt نمایش داده می‌شود؛ انتخاب «من آماده‌ام؛ شروع کنیم» پس از ساخت Session به‌عنوان `acknowledged` ثبت می‌شود.
+- مرحله Learning Evidence در پایان درس Prompt تأمل و خلاصه شواهد واقعی تلاش‌ها را نشان می‌دهد؛ انتخاب «شواهد را دیدم» به‌عنوان `reviewed` ثبت می‌شود.
+- دو Milestone در جدول session-scoped `activity_drafts` با شناسه مصنوعی namespace‌شده ذخیره می‌شوند؛ هیچ Attempt یا Mastery مصنوعی ایجاد نمی‌شود و Room Schema/Migration تغییر نکرده است.
+- تست Instrumentation جدید برای ماندگاری Milestone پس از بازگشایی DB اضافه شد؛ اجرای آن به علت نبود Android SDK/Wrapper ممکن نبود و NOT RUN باقی ماند.
+- تست‌های Host/Domain/Contract/Curriculum/Stage/SQLite/Assets اجرا شدند؛ Android Build/Runtime همچنان BLOCKED و APK تولید نشده است.
+- ۱۴ جایگاه فاقد Activity مستقل همچنان باز هستند؛ محتوای ۴۹ مرحله Draft و نیازمند تأیید آموزگار است.
+
+## v0.32.0 — World 1 Seven-stage Content Authoring + Stage-aware UX
+- ادامه مستقیم v0.31.0؛ ۷ درس، ۲۷ فعالیت، ۱۸ مهارت و Room v5 حفظ شد.
+- برای هر ۴۹ جایگاه Stage محتوای فارسی اختصاصی: Hook، روایت، Prompt کودک، Hint درخواستی، بازخورد موفقیت/اصلاح، سوءبرداشت، Pedagogy، Interaction، Evidence، صوت و Accessibility.
+- سناریوهای درس‌محور: باغچه شمارش، مسیر الگو، دو سبد، پلکان عددی، کارگاه مقدار پنج، نقشه شکل‌ها/داده و شاخه پرنده‌ها.
+- Stage content در مدل Kotlin و PilotContentRepository بارگذاری می‌شود؛ Lesson Intro محتوای هر هفت مرحله را نشان می‌دهد؛ Activity UI کارت روایت/صوت/Hint مرحله‌ای دارد؛ بازخورد ماسکات از متن مرحله استفاده می‌کند؛ Lesson Complete روایت Evidence را نشان می‌دهد.
+- Pilot Pack سه‌نسخه‌ای همگام و Content Release به `world-1-0.32.0-draft-001` تغییر کرد.
+- همه محتواها Draft و نیازمند بازبینی آموزگار؛ ۱۴ Stage بدون Activity مستقل همچنان صریحاً باز هستند.
+- Room v5، Schema، Migration و Mastery Policy بدون تغییر.
+- Domain/Content/Contract/Curriculum/SQLite/Assets/Prototype/Static tests PASS؛ Android Build/Runtime همچنان BLOCKED و APK تولید نشده.
+
+## v0.31.0 — World 1 Stage Traceability + Multi-item Data Sorting
+- ادامه مستقیم ZIP v0.30.0 با SHA-256 تأییدشده.
+- Content Release به `world-1-0.31.0-draft-001` منتقل شد؛ Room v5 و Schema حفظ شد.
+- `category_sort` چندشیئی، انتقال مجدد بین دسته‌ها، Undo/Reset، event trace، Domain evaluator و Draft compact v2 با Undo history.
+- State Machine تعامل به ViewModel متصل شد؛ پاسخ صحیح پس از ثبت به Completed می‌رسد و Hint/Retry/Pause/Reset مدیریت می‌شوند.
+- Stage map دقیق ۴۹ جایگاه با activity/skill/evidence/sourceTrace/runtime status؛ ۱۴ Stage همچنان فاقد Task مستقل هستند و صریحاً ثبت شده‌اند.
+- فعالیت واحد تکرار به Stage انتقال یادگیری منتقل شد و به‌اشتباه Evidence نامیده نمی‌شود.
+- Evidence summary در صفحه تکمیل درس، Compose test دسته‌بندی چندشیئی و Room instrumentation بازیابی Draft اضافه شد.
+- قراردادها و traceability matrix به‌روز شد.
+- Domain/Contract/Static/Local SQLite/Assets tests PASS؛ Android Build و Runtime به‌علت Wrapper JAR، SDK و DNS مسدود و NOT RUN.
+
+## v0.30.0 — World 1 Interaction Completion + Android Build Readiness
+- Multi-family interactive engines, Room v5 draft persistence, interaction status, official wrapper bootstrap and Android CI setup.
+- Android Build/Runtime remained blocked by missing Wrapper JAR and SDK.

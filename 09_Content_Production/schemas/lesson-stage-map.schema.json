@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-adventure.local/schemas/lesson-stage-map.schema.json",
+  "title": "Math Adventure lesson stage map",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "documentType",
+    "status",
+    "lessonId",
+    "grade",
+    "source",
+    "skillIds",
+    "objectiveFa",
+    "constraints",
+    "stages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentType": {
+      "const": "lesson_stage_design_spec"
+    },
+    "status": {
+      "enum": [
+        "design_draft_not_for_production",
+        "reviewed",
+        "approved_for_implementation",
+        "released"
+      ]
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "grade": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "curriculumVersion",
+        "sectionNumbers",
+        "printedPages"
+      ],
+      "properties": {
+        "curriculumVersion": {
+          "type": "string"
+        },
+        "sectionNumbers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "printedPages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 175
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "skillIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^MA-G1-[A-Z]{3}-[0-9]{3}$"
+      }
+    },
+    "objectiveFa": {
+      "type": "string",
+      "minLength": 10
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "maxSetSize",
+        "tapOrderMatters",
+        "rejectDuplicates",
+        "rejectUnknownIds",
+        "noTimePressure",
+        "noNumericMasteryThreshold",
+        "keepRoomVersion"
+      ],
+      "properties": {
+        "maxSetSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "tapOrderMatters": {
+          "const": false
+        },
+        "rejectDuplicates": {
+          "const": true
+        },
+        "rejectUnknownIds": {
+          "const": true
+        },
+        "noTimePressure": {
+          "const": true
+        },
+        "noNumericMasteryThreshold": {
+          "const": true
+        },
+        "keepRoomVersion": {
+          "const": 5
+        }
+      },
+      "additionalProperties": true
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "key",
+          "titleFa",
+          "status",
+          "objectiveFa",
+          "experienceFa",
+          "components",
+          "audioRequired"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "key": {
+            "enum": [
+              "story",
+              "hands_on",
+              "visual_model",
+              "math_symbol",
+              "guided_practice",
+              "transfer",
+              "evidence"
+            ]
+          },
+          "titleFa": {
+            "type": "string",
+            "minLength": 2
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "reviewed",
+              "implemented",
+              "tested",
+              "released"
+            ]
+          },
+          "objectiveFa": {
+            "type": "string",
+            "minLength": 5
+          },
+          "experienceFa": {
+            "type": "string",
+            "minLength": 5
+          },
+          "components": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "audioRequired": {
+            "type": "boolean"
+          },
+          "interaction": {
+            "type": "object"
+          },
+          "hookTitleFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "narrativeFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "childPromptFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "hintFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "successFeedbackFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "gentleCorrectionFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "misconceptionFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "pedagogyNoteFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "evidencePlanFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "interactionPlanFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "audioScriptFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "accessibilityFa": {
+            "type": "string",
+            "minLength": 10
+          },
+          "contentReadiness": {
+            "enum": [
+              "content_draft_ready_for_educator_review",
+              "content_requires_revision",
+              "approved_for_runtime"
+            ]
+          },
+          "educationalReviewStatus": {
+            "enum": [
+              "draft_requires_educator_review",
+              "reviewed_with_changes",
+              "approved_by_educator"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

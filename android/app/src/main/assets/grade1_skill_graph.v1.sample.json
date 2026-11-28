@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": "1.0",
+  "graphId": "IR-G1-1405-MA02-v0.4-draft",
+  "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+  "grade": 1,
+  "status": "draft_requires_educator_review",
+  "sourceDocument": "MA-02 v0.4 derived from uploaded Grade 1 mathematics PDF, print 16, 1405",
+  "importantNoteFa": "این گراف بازتاب مستقیم نگاشت پیش‌نیازهای MA-02 v0.4 است؛ چرخه‌ها یا خطاهای احتمالی عمداً خودکار اصلاح نشده‌اند و باید توسط متخصص آموزشی تأیید شوند.",
+  "skills": [
+    {
+      "skillId": "MA-G1-CNT-001",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "با لمس یا اشاره، هر شیء را دقیقاً یک‌بار می‌شمارد؛ مجموعه تا ۵.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CNT-002",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "پس از شمارش، عدد آخر را به‌عنوان تعداد کل مجموعه بیان/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CNT-003",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "مقدارهای کوچک را در چیدمان‌های آشنا سریع تشخیص می‌دهد؛ بدون شمارش تک‌تک.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CNT-004",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "از عدد داده‌شده به جلو/عقب می‌شمارد و یکی قبل/بعد را تعیین می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        2,
+        3,
+        9,
+        20,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CNT-005",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "دو مجموعه را با جفت‌کردن یا شمارش، بیشتر/کمتر/برابر تشخیص می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        2,
+        4,
+        10,
+        11,
+        12
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CNT-006",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "مجموعه‌های بزرگ‌تر را با دسته‌بندی منظم و شمارش چندتایی می‌شمارد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-004",
+        "MA-G1-NUM-008"
+      ],
+      "relatedSections": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-001",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "مقدارهای ۱ و ۲ را به نماد عددی درست پیوند می‌دهد و آن‌ها را می‌نویسد/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        7
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-002",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "مقدارهای ۳ و ۴ را به نماد عددی درست پیوند می‌دهد و آن‌ها را می‌نویسد/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        8
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-003",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "مقدار و نماد عدد ۵ را می‌شناسد و در موقعیت مناسب بازنمایی می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-001",
+        "MA-G1-NUM-002"
+      ],
+      "relatedSections": [
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-004",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "صفر را به‌عنوان نبودن عضو در مجموعه درک می‌کند و در شمارش جای می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        9
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-005",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای ۶ و ۷ را با ساختار پنج‌تایی و چند واحد می‌سازد؛ به‌ویژه ۶=۵+۱ و ۷=۵+۲ را بازنمایی و نماد متناظر را تشخیص می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-005"
+      ],
+      "relatedSections": [
+        10
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-006",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای ۸، ۹ و ۱۰ را می‌سازد و نماد آن‌ها را با مقدار متناظر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-005"
+      ],
+      "relatedSections": [
+        11,
+        12,
+        13
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-007",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای کوچک تا ۱۰ را به دو یا چند جزء تجزیه و دوباره ترکیب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-008",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای ۱۱ تا ۱۹ را به یک ده‌تایی و چند یکی نمایش می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-006",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        15,
+        16
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-NUM-009",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای دورقمی تا ۹۹ را با ده‌تایی و یکی می‌سازد/می‌خواند/می‌نویسد و در دنباله‌های عددی یکی‌یکی، پنج‌تایی و ده‌تایی جایابی می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-008",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        21,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-ADD-001",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "دو دسته را باهم می‌گذارد و کل را با اشیاء/انگشت/چوب‌خط می‌یابد؛ تا ۵.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-NUM-003"
+      ],
+      "relatedSections": [
+        4,
+        5,
+        6,
+        9
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-SUB-001",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "از یک دسته اشیاء برمی‌دارد و باقی‌مانده را می‌یابد؛ تا ۵.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-NUM-003"
+      ],
+      "relatedSections": [
+        5,
+        6,
+        9
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-ADD-002",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "جمع را به‌صورت پیوند دو مقدار و با نماد + در نمایش‌های ساده می‌سازد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        17
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-SUB-002",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "تفریق را به‌صورت برداشتن/یافتن اختلاف و با نماد − بازنمایی می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-SUB-001",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        14,
+        19,
+        21
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-EQ-001",
+      "domainCode": "EQ",
+      "domainTitleFa": "برابری",
+      "observableGoalFa": "برابری دو طرف را می‌فهمد؛ = را رابطه هم‌ارزی می‌بیند، نه فقط علامت «جواب».",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "relatedSections": [
+        11,
+        12,
+        13
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CMP-001",
+      "domainCode": "CMP",
+      "domainTitleFa": "مقایسه عدد و مقدار",
+      "observableGoalFa": "مقدارها/عددهای آموخته‌شده را با نمادهای مقایسه و واژه‌های بیشتر/کمتر/برابر مقایسه می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-005",
+        "MA-G1-NUM-005"
+      ],
+      "relatedSections": [
+        10,
+        11,
+        12,
+        19
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-CMP-002",
+      "domainCode": "CMP",
+      "domainTitleFa": "مقایسه عدد و مقدار",
+      "observableGoalFa": "عددهای دورقمی را با توجه به ده‌تایی و سپس یکی مقایسه و مرتب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-CMP-001"
+      ],
+      "relatedSections": [
+        20,
+        21
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-ADD-003",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "جمع‌های ساده تا ۲۰ را با شمارش از عدد بزرگ‌تر، قاب پنج/ده‌خانه‌ای یا محور حل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007"
+      ],
+      "relatedSections": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        23
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-ADD-004",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "چند عدد را با راهبردی منظم جمع می‌کند و حاصل را در زمینه مسئله تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-ADD-003",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        17,
+        18,
+        19,
+        21,
+        23
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-SUB-003",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "تفریق در محدوده‌های آموزش‌داده‌شده تا ۲۰ را با شکل، خط‌زدن یا محور انجام می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-SUB-002",
+        "MA-G1-NUM-007"
+      ],
+      "relatedSections": [
+        14,
+        18,
+        19,
+        21
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-SUB-004",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "ده‌تایی‌ها/مضرب‌های ۱۰ را کم می‌کند و تغییر دهگان را در نمایش تصویری دنبال می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-SUB-003"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        22
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PAT-001",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "الگوی دیداری/رنگی را تشخیص می‌دهد، واحد تکرار را پیدا می‌کند و ادامه می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PAT-002",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "الگوی روی جدول، شبکه یا تصویر قرینه را کامل می‌کند و قانون ساده را بیان/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-004"
+      ],
+      "relatedSections": [
+        4,
+        6,
+        8,
+        11,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PAT-003",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "شمارش گروهی ۲تایی، ۳تایی، ۴تایی و ۵تایی را در مسیر یا چیدمان منظم ادامه می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-004",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        18,
+        20,
+        21,
+        22,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PAT-004",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "شمارش گروهی ۶تایی، ۷تایی، ۸تایی و ۹تایی را ادامه/معکوس می‌کند و جای خالی را می‌یابد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PAT-003",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-GEO-001",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "شکل‌های دوبعدی متداول، از جمله مربع، مثلث، دایره و مستطیل را تشخیص می‌دهد، دسته‌بندی می‌کند و نام آن‌ها را به شکل شفاهی/نوشتاری به‌کار می‌برد.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        4,
+        8,
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-GEO-002",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "گوشه‌ها و لبه‌ها/ضلع‌های شکل‌های ساده را می‌شمارد و شکل‌ها را مقایسه می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001"
+      ],
+      "relatedSections": [
+        4,
+        5,
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-GEO-003",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "با شبکه، شابلون، خط‌کش یا وصل‌کردن نقطه‌ها شکل ساده می‌سازد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-TOOL-001"
+      ],
+      "relatedSections": [
+        4,
+        8,
+        11,
+        17,
+        20,
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-GEO-004",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "تقارن/تصویر آینه‌ای را تشخیص می‌دهد و نیمه گمشده را کامل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-PAT-001"
+      ],
+      "relatedSections": [
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        20,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-DAT-001",
+      "domainCode": "DAT",
+      "domainTitleFa": "داده و بازنمایی",
+      "observableGoalFa": "داده‌های ساده را با چوب‌خط یا دسته‌بندی ثبت و تعداد هر دسته را می‌خواند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        4,
+        11,
+        15
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-DAT-002",
+      "domainCode": "DAT",
+      "domainTitleFa": "داده و بازنمایی",
+      "observableGoalFa": "جدول/شبکه ساده را با توجه به سطر، ستون، خانه و مقدار تکمیل یا تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-DAT-001",
+        "MA-G1-GEO-003"
+      ],
+      "relatedSections": [
+        3,
+        4,
+        8,
+        11,
+        15,
+        19,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-MEA-001",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "دو یا چند شیء را از نظر طول/بلندی مقایسه و از کوتاه به بلند مرتب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        8,
+        10,
+        17,
+        21
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-MEA-002",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "اندازه‌گیری‌های ساده را با واحدهای قراردادی/غیرقراردادی و خط‌کش تصویری تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-MEA-001",
+        "MA-G1-CNT-004"
+      ],
+      "relatedSections": [
+        17,
+        20,
+        21
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-MEA-003",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "رویدادها، فصل‌ها و فعالیت‌های روزانه را از نظر ترتیب زمانی مرتب می‌کند.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        17,
+        21,
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-MEA-004",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "ساعت تصویری را می‌خواند/تکمیل می‌کند، عقربه را در الگوی ساده دنبال می‌کند و مدت/ترتیب دو فعالیت را در موقعیت‌های کتاب مقایسه می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-MEA-003",
+        "MA-G1-CNT-004"
+      ],
+      "relatedSections": [
+        17,
+        21,
+        22,
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-MEA-005",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "دو شیء را از نظر سنگینی/سبکی مقایسه می‌کند و انتخاب خود را با تجربه/ابزار توضیح می‌دهد.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PRO-001",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "از یک تصویر/داستان، اشیا، تعدادها و تغییرهای مرتبط با مسئله را تشخیص می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        5,
+        6,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PRO-002",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "برای مسئله یک نمایش مناسب مانند شیء، تصویر، چوب‌خط یا محور انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-TOOL-001"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PRO-003",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "از موقعیت داستانی تشخیص می‌دهد که جمع، تفریق یا مقایسه لازم است و عبارت مناسب می‌سازد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-002",
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PRO-004",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "مسئله یک‌مرحله‌ای را حل و نتیجه را با داستان اولیه کنترل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-003"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PRO-005",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "مسئله دو مرحله‌ای را به گام‌های کوچک‌تر تقسیم و به ترتیب حل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-004",
+        "MA-G1-ADD-004",
+        "MA-G1-SUB-003"
+      ],
+      "relatedSections": [
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-PRO-006",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "کافی‌بودن اطلاعات و وجود اطلاعات اضافی یا ناکافی را در مسئله تشخیص می‌دهد و پیش از حل، درباره امکان پاسخ‌گویی تصمیم می‌گیرد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-004"
+      ],
+      "relatedSections": [
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-TOOL-001",
+      "domainCode": "TOOL",
+      "domainTitleFa": "کار با ابزارهای ریاضی",
+      "observableGoalFa": "از انگشت، چینه، چوب‌خط، قاب پنج/ده‌خانه‌ای و اشیای شمارشی برای نمایش فکر خود استفاده می‌کند.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-TOOL-002",
+      "domainCode": "TOOL",
+      "domainTitleFa": "کار با ابزارهای ریاضی",
+      "observableGoalFa": "در فعالیت مناسب از خط‌کش، شابلون، محور یا ساعت تصویری استفاده می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-MEA-001"
+      ],
+      "relatedSections": [
+        4,
+        8,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-TOOL-003",
+      "domainCode": "TOOL",
+      "domainTitleFa": "کار با ابزارهای ریاضی",
+      "observableGoalFa": "در فعالیت هدایت‌شده با صفحه‌کلید و نمایشگر ماشین‌حساب آشنا می‌شود و از آن برای مشاهده/بررسی الگو یا خروجی استفاده می‌کند؛ ابزار جایگزین فهم عدد نیست.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-006",
+        "MA-G1-ADD-002"
+      ],
+      "relatedSections": [
+        23
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-ADD-005",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "مسئله‌های جمع با عددهای دورقمیِ مشاهده‌شده در بخش‌های پایانی را با مدل تصویری، ده‌تایی/یکی، محور یا راهبرد معتبر حل می‌کند و پاسخ را در متن مسئله تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-ADD-003",
+        "MA-G1-PRO-002"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    },
+    {
+      "skillId": "MA-G1-SUB-005",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "مسئله‌های تفریق دو‌رقمی یا چندمرحله‌ایِ بخش‌های پایانی را با نمایش ده‌تایی/یکی، شکل، چوب‌خط یا محور مدل و حل می‌کند؛ باقی‌مانده را در داستان توضیح می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-SUB-003",
+        "MA-G1-PRO-002"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        24,
+        25
+      ],
+      "sourceStatus": "draft_from_MA02_v0.4"
+    }
+  ],
+  "sectionSkillMap": [
+    {
+      "sectionNumber": 1,
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-003",
+        "MA-G1-PAT-001",
+        "MA-G1-TOOL-001"
+      ]
+    },
+    {
+      "sectionNumber": 2,
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-003",
+        "MA-G1-CNT-004",
+        "MA-G1-CNT-005",
+        "MA-G1-DAT-002",
+        "MA-G1-PAT-001"
+      ]
+    },
+    {
+      "sectionNumber": 3,
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-004",
+        "MA-G1-NUM-007",
+        "MA-G1-TOOL-001",
+        "MA-G1-DAT-002"
+      ]
+    },
+    {
+      "sectionNumber": 4,
+      "skillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-002",
+        "MA-G1-GEO-003",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-TOOL-001",
+        "MA-G1-TOOL-002"
+      ]
+    },
+    {
+      "sectionNumber": 5,
+      "skillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-NUM-003",
+        "MA-G1-PAT-001",
+        "MA-G1-PRO-001"
+      ]
+    },
+    {
+      "sectionNumber": 6,
+      "skillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-002",
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-004"
+      ]
+    },
+    {
+      "sectionNumber": 7,
+      "skillIds": [
+        "MA-G1-NUM-001",
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-TOOL-001"
+      ]
+    },
+    {
+      "sectionNumber": 8,
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002",
+        "MA-G1-DAT-002",
+        "MA-G1-PAT-001",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002"
+      ]
+    },
+    {
+      "sectionNumber": 9,
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-004",
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-CNT-002",
+        "MA-G1-GEO-004"
+      ]
+    },
+    {
+      "sectionNumber": 10,
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-CNT-005",
+        "MA-G1-CMP-001",
+        "MA-G1-MEA-002",
+        "MA-G1-GEO-004",
+        "MA-G1-TOOL-001"
+      ]
+    },
+    {
+      "sectionNumber": 11,
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005",
+        "MA-G1-NUM-006",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-GEO-004"
+      ]
+    },
+    {
+      "sectionNumber": 12,
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005",
+        "MA-G1-NUM-006",
+        "MA-G1-PAT-002",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002"
+      ]
+    },
+    {
+      "sectionNumber": 13,
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001",
+        "MA-G1-DAT-002",
+        "MA-G1-GEO-004"
+      ]
+    },
+    {
+      "sectionNumber": 14,
+      "skillIds": [
+        "MA-G1-SUB-002",
+        "MA-G1-ADD-002",
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-002",
+        "MA-G1-GEO-004",
+        "MA-G1-MEA-002"
+      ]
+    },
+    {
+      "sectionNumber": 15,
+      "skillIds": [
+        "MA-G1-NUM-007",
+        "MA-G1-CNT-006",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-MEA-001",
+        "MA-G1-GEO-004"
+      ]
+    },
+    {
+      "sectionNumber": 16,
+      "skillIds": [
+        "MA-G1-NUM-008",
+        "MA-G1-CNT-006",
+        "MA-G1-ADD-002",
+        "MA-G1-MEA-004",
+        "MA-G1-MEA-001",
+        "MA-G1-TOOL-001"
+      ]
+    },
+    {
+      "sectionNumber": 17,
+      "skillIds": [
+        "MA-G1-ADD-003",
+        "MA-G1-ADD-004",
+        "MA-G1-SUB-003",
+        "MA-G1-CMP-001",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002",
+        "MA-G1-MEA-003",
+        "MA-G1-TOOL-002"
+      ]
+    },
+    {
+      "sectionNumber": 18,
+      "skillIds": [
+        "MA-G1-PAT-003",
+        "MA-G1-ADD-003",
+        "MA-G1-CNT-006",
+        "MA-G1-GEO-003",
+        "MA-G1-PRO-004"
+      ]
+    },
+    {
+      "sectionNumber": 19,
+      "skillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-ADD-004",
+        "MA-G1-SUB-004",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005",
+        "MA-G1-PRO-002",
+        "MA-G1-PRO-003",
+        "MA-G1-GEO-004"
+      ]
+    },
+    {
+      "sectionNumber": 20,
+      "skillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-CMP-002",
+        "MA-G1-PAT-003",
+        "MA-G1-GEO-003",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005"
+      ]
+    },
+    {
+      "sectionNumber": 21,
+      "skillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-ADD-004",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002",
+        "MA-G1-MEA-003",
+        "MA-G1-MEA-004",
+        "MA-G1-PAT-002"
+      ]
+    },
+    {
+      "sectionNumber": 22,
+      "skillIds": [
+        "MA-G1-PAT-004",
+        "MA-G1-SUB-004",
+        "MA-G1-MEA-004",
+        "MA-G1-TOOL-002"
+      ]
+    },
+    {
+      "sectionNumber": 23,
+      "skillIds": [
+        "MA-G1-PAT-004",
+        "MA-G1-ADD-004",
+        "MA-G1-ADD-005",
+        "MA-G1-PRO-003",
+        "MA-G1-TOOL-003"
+      ]
+    },
+    {
+      "sectionNumber": 24,
+      "skillIds": [
+        "MA-G1-PRO-005",
+        "MA-G1-PRO-006",
+        "MA-G1-MEA-004",
+        "MA-G1-MEA-005",
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-004",
+        "MA-G1-TOOL-002",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005"
+      ]
+    },
+    {
+      "sectionNumber": 25,
+      "skillIds": [
+        "MA-G1-PRO-004",
+        "MA-G1-PRO-005",
+        "MA-G1-PRO-006",
+        "MA-G1-CNT-006",
+        "MA-G1-PAT-004",
+        "MA-G1-GEO-004",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005"
+      ]
+    }
+  ]
+}

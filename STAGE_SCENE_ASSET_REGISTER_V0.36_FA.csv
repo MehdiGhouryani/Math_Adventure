@@ -1,0 +1,9 @@
+asset_file,lesson_id,visual_concept,stage_usage,android_resource,review_status
+stage_scene_counting.webp,g1-counting-001,قطب‌نما و مهره‌ها در باغچه,story_context;hands_on;visual_representation,stage_scene_counting,draft_requires_educator_review
+stage_scene_pattern.webp,g1-pattern-001,پرنده و الگوی برگ و ستاره,story_context;hands_on;visual_representation,stage_scene_pattern,draft_requires_educator_review
+stage_scene_compare.webp,g1-compare-sets-001,خرگوش و دو سبد سیب,story_context;hands_on;visual_representation,stage_scene_compare,draft_requires_educator_review
+stage_scene_number_path.webp,g1-number-neighbor-001,قورباغه و مسیر سنگ‌ها,story_context;hands_on;visual_representation,stage_scene_number_path,draft_requires_educator_review
+stage_scene_five_frame.webp,g1-number-build-001,سنجاب و قاب پنج‌خانه,story_context;hands_on;visual_representation,stage_scene_five_frame,draft_requires_educator_review
+stage_scene_shapes_data.webp,g1-shapes-data-001,جغد و شکل‌های هندسی,story_context;hands_on;visual_representation,stage_scene_shapes_data,draft_requires_educator_review
+stage_scene_combine_remove.webp,g1-combine-remove-001,روباه و پرنده‌ها,story_context;hands_on;visual_representation,stage_scene_combine_remove,draft_requires_educator_review
+stage_scene_celebration.webp,fallback,قطب‌نمای جشن,completion/fallback,stage_scene_celebration,draft_requires_educator_review

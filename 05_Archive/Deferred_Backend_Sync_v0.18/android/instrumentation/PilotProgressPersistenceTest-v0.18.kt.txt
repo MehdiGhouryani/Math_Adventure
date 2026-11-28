@@ -1,0 +1,348 @@
+package com.mathadventure.app.data.progress
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.ActivityResponse
+import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.EvaluationResult
+import com.mathadventure.app.core.learning.ExpectedAnswer
+import com.mathadventure.app.data.local.MathAdventureDatabase
+import com.mathadventure.app.data.local.OutboxEventEntity
+import com.mathadventure.app.data.progress.OutboxRepository
+import com.mathadventure.app.data.progress.RetryDisposition
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class PilotProgressPersistenceTest {
+    private lateinit var context: Context
+    private var database: MathAdventureDatabase? = null
+
+    @Before
+    fun setUp() {
+        context = InstrumentationRegistry.getInstrumentation().targetContext
+        context.deleteDatabase(TEST_DATABASE_NAME)
+    }
+
+    @After
+    fun tearDown() {
+        database?.close()
+        context.deleteDatabase(TEST_DATABASE_NAME)
+    }
+
+    @Test
+    fun completedActivityIsSkippedAfterDatabaseReopen() = runBlocking {
+        val firstDatabase = openDatabase()
+        database = firstDatabase
+        val firstRepository = PilotProgressRepository(firstDatabase)
+        val activities = listOf("activity-1", "activity-2")
+        val firstTask = sampleTask(activities.first())
+
+        val initial = firstRepository.startOrResume("pilot-test", "release-001", "1.0", activities)
+        firstRepository.recordAttempt(
+            sessionId = initial.sessionId,
+            task = firstTask,
+            activityIds = activities,
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+        firstDatabase.close()
+
+        val secondDatabase = openDatabase()
+        database = secondDatabase
+        val secondRepository = PilotProgressRepository(secondDatabase)
+        val resumed = secondRepository.startOrResume("pilot-test", "release-001", "1.0", activities)
+
+        assertNotNull(resumed)
+        assertEquals(initial.sessionId, resumed.sessionId)
+        assertEquals(1, resumed.activeActivityIndex)
+        assertEquals(1, resumed.correctCount)
+        assertEquals(1, secondRepository.getAttemptCount(resumed.sessionId))
+    }
+
+
+    @Test
+    fun incorrectAnswerIsRecordedButDoesNotCompleteActivity() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val task = sampleTask("activity-1")
+        val session = repository.startOrResume("pilot-test", "release-001", "1.0", listOf("activity-1", "activity-2"))
+
+        repository.recordAttempt(
+            sessionId = session.sessionId,
+            task = task,
+            activityIds = listOf("activity-1", "activity-2"),
+            response = ActivityResponse.NumericValue(2),
+            result = EvaluationResult.INCORRECT,
+            hintsUsed = 1,
+        )
+        val latest = repository.startOrResume("pilot-test", "release-001", "1.0", listOf("activity-1", "activity-2"))
+
+        assertEquals(0, latest.activeActivityIndex)
+        assertEquals(0, latest.correctCount)
+        assertEquals(1, latest.hintsUsedForCurrentActivity)
+        assertEquals(1, repository.getAttemptCount(session.sessionId))
+    }
+
+
+    @Test
+    fun aDifferentContentReleaseDoesNotResumeAnOlderSession() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val activities = listOf("activity-1", "activity-2")
+
+        val oldRelease = repository.startOrResume("pilot-test", "release-001", "1.0", activities)
+        val newRelease = repository.startOrResume("pilot-test", "release-002", "1.0", activities)
+
+        assertEquals(0, newRelease.activeActivityIndex)
+        assertEquals(0, newRelease.correctCount)
+        assertEquals(false, oldRelease.sessionId == newRelease.sessionId)
+    }
+
+    @Test
+    fun staleActivityCannotBeRecordedAfterAdvancing() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val activities = listOf("activity-1", "activity-2")
+        val firstTask = sampleTask("activity-1")
+        val secondTask = sampleTask("activity-2")
+        val session = repository.startOrResume("pilot-test", "release-001", "1.0", activities)
+
+        repository.recordAttempt(
+            sessionId = session.sessionId,
+            task = firstTask,
+            activityIds = activities,
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+        repository.advance(session.sessionId, activities)
+        val staleWrite = runCatching {
+            repository.recordAttempt(
+                sessionId = session.sessionId,
+                task = firstTask,
+                activityIds = activities,
+                response = ActivityResponse.NumericValue(1),
+                result = EvaluationResult.CORRECT,
+                hintsUsed = 0,
+            )
+        }
+        assertEquals(true, staleWrite.isFailure)
+        repository.recordAttempt(
+            sessionId = session.sessionId,
+            task = secondTask,
+            activityIds = activities,
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+        assertEquals(2, repository.getAttemptCount(session.sessionId))
+    }
+
+
+    @Test
+    fun hintCountCannotMoveBackwards() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val session = repository.startOrResume("pilot-test", "release-001", "1.0", listOf("activity-1"))
+        repository.setHintsUsed(session.sessionId, 1, "راهنمای اول")
+        val backwards = runCatching { repository.setHintsUsed(session.sessionId, 0, "راهنمای قدیمی") }
+        assertEquals(true, backwards.isFailure)
+        val latest = repository.startOrResume("pilot-test", "release-001", "1.0", listOf("activity-1"))
+        assertEquals(1, latest.hintsUsedForCurrentActivity)
+        assertEquals("راهنمای اول", latest.lastHintTextFa)
+    }
+
+
+    @Test
+    fun versionOneDatabaseMigratesAndPreservesExistingLearningEvidence() = runBlocking {
+        createLegacyVersionOneDatabase()
+
+        val migrated = openDatabase()
+        database = migrated
+        val legacySession = migrated.pilotSessionDao().getSession("legacy-session")
+
+        assertNotNull(legacySession)
+        assertEquals(1, migrated.pilotSessionDao().countAttempts("legacy-session"))
+        assertEquals(0, migrated.outboxDao().countPending())
+        val outboxTable = migrated.openHelper.readableDatabase.query(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='outbox_events'",
+        ).use { cursor -> cursor.moveToFirst() }
+        assertEquals(true, outboxTable)
+    }
+
+    private fun createLegacyVersionOneDatabase() {
+        val raw = context.openOrCreateDatabase(TEST_DATABASE_NAME, Context.MODE_PRIVATE, null)
+        raw.execSQL("PRAGMA foreign_keys = ON")
+        raw.execSQL("""CREATE TABLE pilot_sessions (
+            sessionId TEXT NOT NULL, packId TEXT NOT NULL, contentReleaseId TEXT NOT NULL,
+            contentSchemaVersion TEXT NOT NULL, activeActivityIndex INTEGER NOT NULL,
+            correctCount INTEGER NOT NULL, hintsUsedForCurrentActivity INTEGER NOT NULL,
+            lastHintTextFa TEXT, status TEXT NOT NULL, startedAtEpochMillis INTEGER NOT NULL,
+            updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(sessionId))""")
+        raw.execSQL("CREATE INDEX index_pilot_sessions_packId_contentReleaseId_updatedAtEpochMillis ON pilot_sessions(packId, contentReleaseId, updatedAtEpochMillis)")
+        raw.execSQL("""CREATE TABLE completed_activities (
+            sessionId TEXT NOT NULL, activityId TEXT NOT NULL, completedAtEpochMillis INTEGER NOT NULL,
+            PRIMARY KEY(sessionId, activityId),
+            FOREIGN KEY(sessionId) REFERENCES pilot_sessions(sessionId) ON UPDATE NO ACTION ON DELETE CASCADE)""")
+        raw.execSQL("CREATE INDEX index_completed_activities_sessionId ON completed_activities(sessionId)")
+        raw.execSQL("""CREATE TABLE activity_attempts (
+            attemptId TEXT NOT NULL, sessionId TEXT NOT NULL, activityId TEXT NOT NULL,
+            skillIdsJson TEXT NOT NULL, responseJson TEXT NOT NULL, evaluationResult TEXT NOT NULL,
+            hintsUsed INTEGER NOT NULL, submittedAtEpochMillis INTEGER NOT NULL,
+            PRIMARY KEY(attemptId),
+            FOREIGN KEY(sessionId) REFERENCES pilot_sessions(sessionId) ON UPDATE NO ACTION ON DELETE CASCADE)""")
+        raw.execSQL("CREATE INDEX index_activity_attempts_sessionId_submittedAtEpochMillis ON activity_attempts(sessionId, submittedAtEpochMillis)")
+        raw.execSQL("CREATE INDEX index_activity_attempts_activityId ON activity_attempts(activityId)")
+        raw.execSQL("INSERT INTO pilot_sessions VALUES ('legacy-session','pilot-test','release-001','1.0',0,0,0,NULL,'ACTIVE',100,100)")
+        raw.execSQL("INSERT INTO activity_attempts VALUES ('legacy-attempt','legacy-session','activity-1','[\"MA-G1-CNT-001\"]','{\"type\":\"numeric_value\",\"value\":1}','INCORRECT',0,101)")
+        raw.version = 1
+        raw.close()
+    }
+
+    @Test
+    fun attemptAndOutboxEventAreCommittedTogether() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val session = repository.startOrResume("pilot-test", "release-001", "1.0", listOf("activity-1"))
+
+        repository.recordAttempt(
+            sessionId = session.sessionId,
+            task = sampleTask("activity-1"),
+            activityIds = listOf("activity-1"),
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+
+        val attempts = repository.getAttemptCount(session.sessionId)
+        val events = db.outboxDao().observeAll()
+        val snapshot = events.first()
+        assertEquals(1, attempts)
+        assertEquals(1, snapshot.size)
+        assertEquals("attempt:${snapshot.single().attemptId}", snapshot.single().idempotencyKey)
+        assertEquals(OutboxEventEntity.STATUS_PENDING, snapshot.single().status)
+    }
+
+    @Test
+    fun expiredOutboxLeaseCanBeReclaimedByAnotherWorker() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val session = PilotProgressRepository(db).startOrResume(
+            "pilot-test", "release-001", "1.0", listOf("activity-1"),
+        )
+        PilotProgressRepository(db).recordAttempt(
+            sessionId = session.sessionId,
+            task = sampleTask("activity-1"),
+            activityIds = listOf("activity-1"),
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+        var clock = 1_000L
+        val outbox = OutboxRepository(db) { clock }
+        val firstLease = outbox.claimBatch("worker-a", leaseDurationMillis = 100L)
+        assertEquals(1, firstLease.size)
+        assertEquals("worker-a", firstLease.single().leaseOwner)
+
+        clock = 1_101L
+        val recovered = outbox.claimBatch("worker-b", leaseDurationMillis = 100L)
+        assertEquals(1, recovered.size)
+        assertEquals(firstLease.single().eventId, recovered.single().eventId)
+        assertEquals("worker-b", recovered.single().leaseOwner)
+    }
+
+    @Test
+    fun onlyCurrentLeaseOwnerCanAcknowledgeOutboxEvent() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val session = PilotProgressRepository(db).startOrResume(
+            "pilot-test", "release-001", "1.0", listOf("activity-1"),
+        )
+        PilotProgressRepository(db).recordAttempt(
+            sessionId = session.sessionId,
+            task = sampleTask("activity-1"),
+            activityIds = listOf("activity-1"),
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.INCORRECT,
+            hintsUsed = 0,
+        )
+        val outbox = OutboxRepository(db)
+        val leased = outbox.claimBatch("worker-a").single()
+        assertEquals(false, outbox.markDelivered(leased.eventId, "worker-b"))
+        assertEquals(true, outbox.markDelivered(leased.eventId, "worker-a"))
+        assertEquals(false, outbox.markDelivered(leased.eventId, "worker-a"))
+        assertEquals(0, outbox.pendingCount())
+    }
+
+    @Test
+    fun retryableOutboxFailureReturnsToPendingAndEventuallyDeadLetters() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val session = PilotProgressRepository(db).startOrResume(
+            "pilot-test", "release-001", "1.0", listOf("activity-1"),
+        )
+        PilotProgressRepository(db).recordAttempt(
+            sessionId = session.sessionId,
+            task = sampleTask("activity-1"),
+            activityIds = listOf("activity-1"),
+            response = ActivityResponse.NumericValue(1),
+            result = EvaluationResult.INCORRECT,
+            hintsUsed = 0,
+        )
+        val outbox = OutboxRepository(db)
+        repeat(OutboxRepository.MAX_DELIVERY_ATTEMPTS) { index ->
+            val owner = "worker-$index"
+            val event = outbox.claimBatch(owner).single()
+            val disposition = outbox.markRetryableFailure(
+                event.eventId, owner, "TEMPORARY", "شبکه در دسترس نیست",
+            )
+            if (index == OutboxRepository.MAX_DELIVERY_ATTEMPTS - 1) {
+                assertEquals(RetryDisposition.MOVED_TO_DEAD_LETTER, disposition)
+            } else {
+                assertEquals(RetryDisposition.RETRY, disposition)
+            }
+        }
+        val event = db.outboxDao().observeAll().let { it.first() }.single()
+        assertEquals(OutboxEventEntity.STATUS_DEAD_LETTER, event.status)
+        assertEquals(OutboxRepository.MAX_DELIVERY_ATTEMPTS, event.attemptCount)
+    }
+
+    private fun openDatabase(): MathAdventureDatabase =
+        Room.databaseBuilder(context, MathAdventureDatabase::class.java, TEST_DATABASE_NAME)
+            .allowMainThreadQueries()
+            .addMigrations(*MathAdventureDatabase.ALL_MIGRATIONS)
+            .build()
+
+    private fun sampleTask(activityId: String) = ActivityTask(
+        activityId = activityId,
+        lessonTitleFa = "نمونه",
+        skillIds = listOf("MA-G1-CNT-001"),
+        instructionFa = "عدد را انتخاب کن",
+        prompt = ActivityPrompt.CountTotal(1, "token", listOf(1)),
+        expectedAnswer = ExpectedAnswer.NumericValue(setOf(1)),
+        hintsFa = listOf("یک شیء را بشمار"),
+        correctFeedbackFa = "درست است",
+        incorrectFeedbackFa = "دوباره تلاش کن",
+        explanationFa = null,
+    )
+
+    companion object {
+        private const val TEST_DATABASE_NAME = "pilot_progress_persistence_test.db"
+    }
+}

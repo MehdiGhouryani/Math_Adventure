@@ -1,0 +1,34 @@
+# Component Catalog — v0.36.0
+
+## Student-facing components
+
+| Component | Role in v0.36 | Status |
+|---|---|---|
+| `StageSceneIllustration` | انتخاب و نمایش تصویر صحنه بر اساس Lesson ID | Implemented; assets bundled |
+| `EarlyStageScene` | نمایش تصویر در Hands-on و Visual Representation | Implemented; no Runtime verification |
+| `StageStoryCard` | تصویر بزرگ، دعوت کوتاه، صوت و داستان بازشونده | Implemented |
+| `LessonStageProgress` | مسیر هفت‌مرحله‌ای با نشانگرهای کم‌ارتفاع | Implemented; stage statuses retained in semantics |
+| `AudioInstruction(compact=true)` | دکمه‌های آیکونی صدا با هدف ۴۸dp و نام دسترس‌پذیر | Implemented; TTS device support unverified |
+| `PromptVisualCue` | دستور یک‌خطی با نشانهٔ دیداری، full description in semantics | Implemented for visual-first prompts |
+| `FeedbackPanel(compactStudent=true)` | بازخورد کوتاه و Strategy بازشونده | Implemented |
+| `MascotGuide` | بازخورد مختصر پس از پاسخ/اصلاح، نه دستور تکراری قبل از فعالیت | Implemented |
+
+## Activity renderers
+
+- `ActivityPromptRenderer.visualFirst` برای `hands_on`, `hands_on_experience`, `visual_representation` فعال است.
+- انواع Count, Pattern, Compare, DataGrid, Shape, StoryChoice, CategorySort, NumberNeighbor, Combine و Remove cue کوتاه دارند.
+- برای `DataGridBoard`, `StoryChoiceBoard` و `CategorySortingBoard` متن‌های تکراری در visual-first حالت پنهان می‌شوند؛ محتوای data/answer IDs تغییر نکرد.
+- `CountSequence` همچنان انتخاب order-independent، order marker، Undo و Reset را دارد.
+
+## منابع تصویری جدید
+
+هشت WebP با ابعاد 512×512 در `android/app/src/main/res/drawable-nodpi/`:
+`stage_scene_counting`, `stage_scene_pattern`, `stage_scene_compare`, `stage_scene_number_path`, `stage_scene_five_frame`, `stage_scene_shapes_data`, `stage_scene_combine_remove`, `stage_scene_celebration`.
+
+نگاشت کامل و وضعیت Draft در `STAGE_SCENE_ASSET_REGISTER_V0.36_FA.csv` ثبت شده است.
+
+## Backward compatibility
+
+- هیچ Activity ID، Skill ID، Renderer family، Activity schema یا Room schema حذف/تغییر نکرد.
+- `visualFirst` مقدار پیش‌فرض false دارد؛ screenهایی که آن را فعال نمی‌کنند، رفتار متنی سابق را حفظ می‌کنند.
+- `showPromptText` در renderer boardها مقدار پیش‌فرض true دارد.

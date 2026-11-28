@@ -1,0 +1,564 @@
+package com.mathadventure.app.ui
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.mathadventure.app.core.learning.ActivityAccessibilityText
+import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.NumberRelation
+import com.mathadventure.app.ui.theme.AdventurePalette
+
+/** Renders only whitelisted, already-validated prompt models; it contains no answer evaluation. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun ActivityPromptRenderer(
+    prompt: ActivityPrompt,
+    currentTappedIds: List<String>,
+    isCurrentCorrect: Boolean,
+    isInputEnabled: Boolean = true,
+    onTapObject: (String) -> Unit,
+    onSubmitNumber: (Int) -> Unit,
+    onSubmitChoice: (String) -> Unit,
+    onResetCount: () -> Unit,
+    onUndoCount: () -> Unit,
+    interactionDraft: String?,
+    onInteractionDraftChanged: (String) -> Unit,
+    visualFirst: Boolean = false,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (visualFirst) 9.dp else 13.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(if (visualFirst) 8.dp else 12.dp),
+    ) {
+        when (prompt) {
+            is ActivityPrompt.CountSequence -> {
+                val objectNameFa = prompt.objectAssetId.objectNameFa()
+                val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
+                    "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
+                } else "هر $objectNameFa را فقط یک‌بار لمس کن"
+                if (visualFirst) PromptVisualCue("👆", "هرکدام را لمس کن", instructionText)
+                else Text(instructionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                Text(
+                    "${currentTappedIds.size.toPersianDigits()} / ${prompt.objectIds.size.toPersianDigits()}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AdventurePalette.muted,
+                )
+                when (prompt.layoutVariant) {
+                    "scattered-not-overlapping" -> ScatteredCountObjects(
+                        objectIds = prompt.objectIds,
+                        objectAssetId = prompt.objectAssetId,
+                        currentTappedIds = currentTappedIds,
+                        isCurrentCorrect = isCurrentCorrect,
+                        isInputEnabled = isInputEnabled,
+                        onTapObject = onTapObject,
+                        objectNameFa = objectNameFa,
+                    )
+                    "shape-grid-square" -> ShapeGridBuilder(
+                        objectIds = prompt.objectIds,
+                        selectedIds = currentTappedIds,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSelect = onTapObject,
+                    )
+                    else -> {
+                        val rowCount = (prompt.objectIds.size + 1) / 2
+                        val gridHeight = rowCount * 88 + (rowCount - 1).coerceAtLeast(0) * 12
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(2),
+                            modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            itemsIndexed(prompt.objectIds) { index, objectId ->
+                                CountSequenceObject(
+                                    index = index,
+                                    objectId = objectId,
+                                    objectAssetId = prompt.objectAssetId,
+                                    objectNameFa = objectNameFa,
+                                    wasTapped = objectId in currentTappedIds,
+                                    tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
+                                    enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
+                                    onTapObject = onTapObject,
+                                )
+                            }
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onUndoCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
+                    ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                    OutlinedButton(
+                        onClick = onResetCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
+                    ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                }
+            }
+            is ActivityPrompt.CountTotal -> {
+                val objectNameFa = prompt.objectAssetId.objectNameFa()
+                val questionText = if (prompt.questionMode == "symbol_match") {
+                    "کدام عدد نشان می‌دهد که پنج ${objectNameFa} داریم؟"
+                } else {
+                    "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
+                }
+                if (visualFirst) PromptVisualCue("👀", "چندتاست؟", questionText)
+                else Text(questionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                if (prompt.objectCount == 0) {
+                    if (visualFirst) {
+                        Text("۰", color = AdventurePalette.tealDark, fontSize = 42.sp, fontWeight = FontWeight.Bold)
+                    } else {
+                        Text(
+                            if (prompt.objectAssetId == "leaf.token") "هنوز برگی در این گروه نیست."
+                            else "هنوز مهره‌ای در این گروه نیست.",
+                            color = AdventurePalette.tealDark,
+                        )
+                    }
+                } else when (prompt.layoutVariant) {
+                    "new-layout" -> StaggeredCountTotalObjects(prompt.objectCount, prompt.objectAssetId, objectNameFa)
+                    "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)
+                    "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId)
+                    "finger-model" -> FingerModelBoard(prompt.objectCount)
+                    else -> {
+                        val rowCount = (prompt.objectCount + 2) / 3
+                        val gridHeight = rowCount * 56 + (rowCount - 1) * 8
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(3),
+                            modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            items(prompt.objectCount) {
+                                CountTotalObject(prompt.objectAssetId, objectNameFa, 54.dp, 30.dp)
+                            }
+                        }
+                    }
+                }
+                NumberOptions(prompt.answerOptions, !isCurrentCorrect && isInputEnabled, onSubmitNumber)
+            }
+            is ActivityPrompt.ContinuePattern -> {
+                if (visualFirst) PromptVisualCue("🔁", "بعدش چی می‌آید؟", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                PatternStrip(prompt.sequence, prompt.repeatingUnit)
+                PatternChoiceBoard(
+                    options = prompt.answerOptions,
+                    answerLabels = prompt.answerLabels,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitChoice,
+                    selectionKey = prompt.questionFa,
+                )
+            }
+            is ActivityPrompt.CompareSets -> {
+                if (visualFirst) PromptVisualCue("⚖️", "کدام بیشتره؟", "با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟")
+                else Text("با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                PairingBoard(
+                    leftLabel = prompt.leftLabelFa,
+                    leftCount = prompt.leftCount,
+                    rightLabel = prompt.rightLabelFa,
+                    rightCount = prompt.rightCount,
+                    assetId = prompt.objectAssetId,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onComplete = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.DataGrid -> {
+                if (visualFirst) PromptVisualCue("🧺", "بشمار و بچین", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                DataGridBoard(
+                    categories = prompt.categories,
+                    visualMode = prompt.visualMode,
+                    targetCategoryId = prompt.targetCategoryId,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitCount = onSubmitNumber,
+                    showPromptText = !visualFirst,
+                )
+            }
+            is ActivityPrompt.ShapeQuestion -> {
+                val question = when (prompt.questionMode) {
+                    "sides" -> "این شکل چند ضلع دارد؟"
+                    "corners" -> "این شکل چند گوشه دارد؟"
+                    else -> "نام این شکل چیست؟"
+                }
+                if (visualFirst) PromptVisualCue("🔷", "چه شکلیه؟", question)
+                else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                ShapeQuestionBoard(
+                    shapeId = prompt.shapeId,
+                    questionMode = prompt.questionMode,
+                    answerOptions = prompt.answerOptions,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSelect = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.StoryChoice -> {
+                if (visualFirst) PromptVisualCue("🧩", "کدام را برمی‌داری؟", "${prompt.storyFa} ${prompt.questionFa}")
+                StoryChoiceBoard(
+                    storyFa = prompt.storyFa,
+                    questionFa = prompt.questionFa,
+                    options = prompt.options,
+                    showPromptText = !visualFirst,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.CategorySort -> {
+                if (visualFirst) PromptVisualCue("🧺", "هرکدام کجا می‌رود؟", prompt.questionFa)
+                CategorySortingBoard(
+                    itemAssetId = prompt.itemAssetId,
+                    itemLabelFa = prompt.itemLabelFa,
+                    questionFa = prompt.questionFa,
+                    categories = prompt.categories.map { it.categoryId to it.labelFa },
+                    items = prompt.items,
+                    showPromptText = !visualFirst,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSelect = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.NumberNeighbor -> {
+                val relationText = if (prompt.relation == NumberRelation.BEFORE) "یکی قبل از" else "یکی بعد از"
+                if (visualFirst) PromptVisualCue("👣", "${relationText} ${prompt.shownNumber.toPersianDigits()}؟", "کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟")
+                else Text("کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberPathBoard(
+                    shownNumber = prompt.shownNumber,
+                    relationLabel = relationText,
+                    answerOptions = prompt.answerOptions,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitNumber,
+                )
+            }
+            is ActivityPrompt.CombineGroups -> {
+                if (visualFirst) PromptVisualCue("➕", "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
+                else Text("دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                CombineGroupsBoard(
+                    firstCount = prompt.firstCount,
+                    secondCount = prompt.secondCount,
+                    objectAssetId = prompt.objectAssetId,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitNumber = onSubmitNumber,
+                )
+            }
+            is ActivityPrompt.RemoveObjects -> {
+                val removeQuestion = "${ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)} چندتا می‌ماند؟"
+                if (visualFirst) PromptVisualCue("➖", "چندتا ماند؟", removeQuestion)
+                else Text(
+                    removeQuestion,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = removeQuestion },
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                RemoveObjectsBoard(
+                    totalCount = prompt.totalCount,
+                    removedCount = prompt.removedCount,
+                    objectAssetId = prompt.objectAssetId,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitNumber = onSubmitNumber,
+                )
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun PromptVisualCue(symbol: String, shortLabel: String, fullDescription: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = fullDescription },
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Surface(color = AdventurePalette.softOrange, shape = CircleShape) {
+            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                Text(symbol, fontSize = 25.sp)
+            }
+        }
+        Text(
+            shortLabel,
+            modifier = Modifier.padding(start = 9.dp),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = AdventurePalette.tealDark,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun CountSequenceObject(
+    index: Int,
+    objectId: String,
+    objectAssetId: String,
+    objectNameFa: String,
+    wasTapped: Boolean,
+    tappedOrder: Int?,
+    enabled: Boolean,
+    onTapObject: (String) -> Unit,
+) {
+    val tileColor by animateColorAsState(
+        targetValue = if (wasTapped) AdventurePalette.softOrange else AdventurePalette.softGreen,
+        label = "count-sequence-tile",
+    )
+    val outlineColor by animateColorAsState(
+        targetValue = if (wasTapped) AdventurePalette.orange else AdventurePalette.border,
+        label = "count-sequence-outline",
+    )
+    Surface(
+        modifier = Modifier
+            .size(76.dp)
+            .semantics {
+                contentDescription = ActivityAccessibilityText.countSequenceObjectLabel(index + 1, objectNameFa)
+                role = Role.Button
+                stateDescription = if (wasTapped && tappedOrder != null) "در شمارش، مورد ${tappedOrder.toPersianDigits()} علامت خورده است" else ActivityAccessibilityText.countSequenceObjectState(wasTapped)
+            }
+            .clickable(enabled = enabled) { onTapObject(objectId) },
+        shape = CircleShape,
+        color = tileColor,
+        border = androidx.compose.foundation.BorderStroke(if (wasTapped) 2.dp else 1.dp, outlineColor),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            if (wasTapped) {
+                Text(tappedOrder?.toPersianDigits() ?: "✓", fontSize = 25.sp, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark)
+            } else CountingObjectToken(objectAssetId, Modifier.size(42.dp))
+        }
+    }
+}
+
+@Composable
+private fun ScatteredCountObjects(
+    objectIds: List<String>,
+    objectAssetId: String,
+    currentTappedIds: List<String>,
+    isCurrentCorrect: Boolean,
+    isInputEnabled: Boolean,
+    onTapObject: (String) -> Unit,
+    objectNameFa: String,
+) {
+    val itemSize = 76.dp
+    val basePositions = listOf(
+        0.02f to 0.05f, 0.72f to 0.04f, 0.34f to 0.38f, 0.04f to 0.70f,
+        0.72f to 0.68f, 0.43f to 0.02f, 0.08f to 0.36f, 0.68f to 0.36f,
+        0.38f to 0.72f, 0.88f to 0.28f,
+    )
+    val positions = if (objectIds.size <= basePositions.size) basePositions.take(objectIds.size) else {
+        objectIds.indices.map { index ->
+            val phase = (index * 0.6180339f) % 1f
+            (0.04f + 0.86f * phase) to (0.08f + 0.78f * ((index * 0.381966f) % 1f))
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().height(248.dp)) {
+        val maxX = (maxWidth - itemSize).coerceAtLeast(0.dp)
+        val maxY = (maxHeight - itemSize).coerceAtLeast(0.dp)
+        objectIds.forEachIndexed { index, objectId ->
+            val (xFraction, yFraction) = positions[index]
+            Box(Modifier.offset(x = maxX * xFraction, y = maxY * yFraction)) {
+                CountSequenceObject(
+                    index = index,
+                    objectId = objectId,
+                    objectAssetId = objectAssetId,
+                    objectNameFa = objectNameFa,
+                    wasTapped = objectId in currentTappedIds,
+                    tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
+                    enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
+                    onTapObject = onTapObject,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CountTotalObject(
+    objectAssetId: String,
+    objectNameFa: String,
+    touchSize: androidx.compose.ui.unit.Dp,
+    glyphSize: androidx.compose.ui.unit.Dp,
+) {
+    Surface(
+        modifier = Modifier.size(touchSize).clearAndSetSemantics {
+            contentDescription = ActivityAccessibilityText.countableObjectLabel(objectNameFa)
+        },
+        shape = CircleShape,
+        color = AdventurePalette.softGreen,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            CountingObjectToken(objectAssetId, Modifier.size(glyphSize))
+        }
+    }
+}
+
+@Composable
+private fun StaggeredCountTotalObjects(objectCount: Int, objectAssetId: String, objectNameFa: String) {
+    // The authored new-layout is a two-object row above a three-object row for this five-set.
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            repeat(2) { CountTotalObject(objectAssetId, objectNameFa, 56.dp, 34.dp) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            repeat(objectCount - 2) { CountTotalObject(objectAssetId, objectNameFa, 56.dp, 34.dp) }
+        }
+    }
+}
+
+private fun String.objectNameFa(): String = when (this) {
+    "leaf.token" -> "برگ"
+    "grid.point" -> "نقطه"
+    else -> "مهره"
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ObjectSetCard(label: String, count: Int, objectAssetId: String, modifier: Modifier = Modifier) {
+    val objectNameFa = objectAssetId.objectNameFa()
+    Card(
+        modifier = modifier.clearAndSetSemantics {
+            contentDescription = ActivityAccessibilityText.objectSet(label, count, objectNameFa)
+        },
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.softGreen),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(label, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                maxItemsInEachRow = 5,
+                horizontalArrangement = Arrangement.Center,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                repeat(count) { CountingObjectToken(objectAssetId, Modifier.size(24.dp)) }
+            }
+            Text(count.toPersianDigits(), color = AdventurePalette.tealDark)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ObjectDots(count: Int, accessibleLabel: String, objectAssetId: String) {
+    FlowRow(
+        modifier = Modifier
+            .widthIn(max = 110.dp)
+            .clearAndSetSemantics {
+                contentDescription = ActivityAccessibilityText.objectSet(accessibleLabel, count)
+            },
+        maxItemsInEachRow = 4,
+        horizontalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        repeat(count) { CountingObjectToken(objectAssetId, Modifier.size(22.dp)) }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NumberOptions(values: List<Int>, enabled: Boolean, onSelect: (Int) -> Unit) {
+    if (values.size <= 3) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            values.forEach { value ->
+                OutlinedButton(
+                    onClick = { onSelect(value) },
+                    enabled = enabled,
+                    modifier = Modifier.weight(1f).height(60.dp),
+                    shape = RoundedCornerShape(17.dp),
+                ) { Text(value.toPersianDigits(), fontSize = 25.sp, fontWeight = FontWeight.Bold) }
+            }
+        }
+    } else {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            values.forEach { value ->
+                OutlinedButton(
+                    onClick = { onSelect(value) },
+                    enabled = enabled,
+                    modifier = Modifier.widthIn(min = 76.dp).height(60.dp),
+                    shape = RoundedCornerShape(17.dp),
+                ) { Text(value.toPersianDigits(), fontSize = 24.sp, fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PatternToken(value: String, compact: Boolean) {
+    val label = when (value) {
+        "leaf" -> "برگ"
+        "star" -> "ستاره"
+        "heart" -> "قلب"
+        else -> "شکل"
+    }
+    Surface(
+        modifier = Modifier.padding(horizontal = if (compact) 2.dp else 8.dp),
+        shape = RoundedCornerShape(14.dp),
+        color = AdventurePalette.softGreen,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = if (compact) 8.dp else 12.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            PatternGlyph(value, Modifier.size(if (compact) 22.dp else 28.dp))
+            Text(label, fontSize = if (compact) 14.sp else 16.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}

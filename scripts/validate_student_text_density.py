@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Ensure early Grade 1 screens are image-first and keep long copy out of the default view."""
+from pathlib import Path
+import re
+ROOT=Path(__file__).resolve().parents[1]
+ui=ROOT/'android/app/src/main/java/com/mathadventure/app/ui'
+app=(ui/'MathAdventureApp.kt').read_text(encoding='utf-8')
+comp=(ui/'LessonExperienceComponents.kt').read_text(encoding='utf-8')
+render=(ui/'ActivityPromptRenderer.kt').read_text(encoding='utf-8')
+illustrations=(ui/'KidFriendlyIllustrations.kt').read_text(encoding='utf-8')
+errors=[]
+# Lesson entry is now a single-scene + one-primary-action page rather than a text outline.
+intro=app[app.index('private fun LessonIntroScreen('):app.index('private fun LessonCompleteScreen(')]
+for token in ('StageStoryCard(', 'includeAudio = true', 'Text("شروع بازی!"'):
+    if token not in intro: errors.append(f'lesson intro missing {token}')
+for token in ('objectiveFa', 'مسیر هفت‌مرحله‌ای یادگیری', 'پیش‌نویس آموزشی'):
+    if token in intro: errors.append(f'lesson intro still exposes technical/long copy: {token}')
+# Narrative and hints are hidden until explicitly requested.
+story=comp[comp.index('internal fun StageStoryCard('):comp.index('internal fun MascotGuide(')]
+if 'mutableStateOf(false)' not in story or 'if (expanded)' not in story:
+    errors.append('lesson narrative is not collapsed by default')
+if 'StageSceneIllustration(lessonId' not in story:
+    errors.append('lesson intro scene illustration is not rendered')
+# Activity copy gets the short visual treatment only for hands-on and representation stages.
+if 'val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")' not in app or 'visualFirst = isVisualFirstStage' not in app:
+    errors.append('visual-first stage routing is missing')
+for token in (
+    'PromptVisualCue("👆", "هرکدام را لمس کن"',
+    'PromptVisualCue("👀", "چندتاست؟"',
+    'PromptVisualCue("🔁", "بعدش چی می‌آید؟"',
+    'PromptVisualCue("🧩", "کدام را برمی‌داری؟"',
+    'PromptVisualCue("🧺", "هرکدام کجا می‌رود؟"',
+    'PromptVisualCue("➕", "باهم چندتا؟"',
+    'PromptVisualCue("➖", "چندتا ماند؟"',
+):
+    if token not in render: errors.append(f'visual cue missing: {token}')
+if 'showPromptText = !visualFirst' not in render:
+    errors.append('long board prompt text is not hidden in visual-first mode')
+if 'AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)' not in app:
+    errors.append('full task instruction is no longer available through compact audio')
+if 'contentDescription = "پخش دستور صوتی"' not in comp:
+    errors.append('icon-only audio lacks accessible name')
+if 'AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)' not in app:
+    errors.append('adaptive guidance is not compact for early stages')
+if 'EvidenceCapture(' in app[app.index('private fun PilotActivityScreen('):app.index('private fun String.toStageTitleFa(')]:
+    errors.append('technical evidence IDs are still visible in student activity screen')
+# One visual scene mapping per lesson, plus a fallback, backed by packaged assets.
+lesson_ids=re.findall(r'"(g1-[a-z0-9-]+)"\s*->\s*R\.drawable\.stage_scene_',illustrations)
+expected={'g1-counting-001','g1-pattern-001','g1-compare-sets-001','g1-number-neighbor-001','g1-number-build-001','g1-shapes-data-001','g1-combine-remove-001'}
+if set(lesson_ids)!=expected: errors.append(f'lesson illustration mapping mismatch: {sorted(set(lesson_ids))}')
+assets=ROOT/'android/app/src/main/res/drawable-nodpi'
+for name in ('counting','pattern','compare','number_path','five_frame','shapes_data','combine_remove','celebration'):
+    if not (assets/f'stage_scene_{name}.webp').is_file(): errors.append(f'missing packaged scene asset: {name}')
+if errors:
+    for error in errors: print('FAIL:',error)
+    raise SystemExit(1)
+print('PASS: seven lesson scenes, collapsed narrative, one primary intro action, visual cues for early stages, audio/accessibility text preservation and child-facing evidence cleanup.')

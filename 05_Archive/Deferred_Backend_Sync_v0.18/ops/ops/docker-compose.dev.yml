@@ -1,0 +1,52 @@
+# Local development only. Not a production deployment definition.
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16.16-alpine}
+    container_name: math-adventure-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-math_adventure}
+      POSTGRES_USER: ${POSTGRES_USER:-ma_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-change-me}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - ma_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    security_opt:
+      - no-new-privileges:true
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: math-adventure-api-dev
+    restart: unless-stopped
+    environment:
+      APP_ENV: local
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ma_dev}:${POSTGRES_PASSWORD:-local-only-change-me}@postgres:5432/${POSTGRES_DB:-math_adventure}
+      DATABASE_SSL: "false"
+      ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?Set ACCESS_TOKEN_SECRET in the root .env file (32+ random bytes)}
+      JWT_ISSUER: ${JWT_ISSUER:-math-adventure-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-math-adventure-api}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/v1/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  ma_postgres_data:

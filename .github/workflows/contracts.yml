@@ -1,0 +1,40 @@
+name: Contracts and repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Validate activity schema, Pilot Pack, Skill Graph and backlog
+        run: python scripts/validate_contracts.py
+      - name: Validate all 49 authored World 1 stage experiences
+        run: python scripts/validate_world1_stage_content.py
+      - name: Validate runtime activity order against the seven-stage map
+        run: python scripts/test_stage_activity_order.py
+      - name: Validate text-light, visual-first student UI wiring
+        run: python scripts/validate_student_text_density.py
+      - name: Validate Grade 1 curriculum map and pilot coverage
+        run: python scripts/validate_grade1_curriculum_map.py
+      - name: Test Android environment doctor
+        run: python scripts/test_android_doctor.py
+      - name: Validate Android foundation wiring (static)
+        run: python scripts/validate_android_foundation.py
+      - name: Exercise legacy SQLite migration path
+        run: python scripts/test_local_sqlite_migrations.py
+      - name: Validate Android visual asset pack and Compose wiring
+        run: python scripts/test_visual_assets.py

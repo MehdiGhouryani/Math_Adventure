@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Adventure — MA-04 Prototype v0.4</title>
+<style>
+:root{--ink:#263445;--muted:#657487;--blue:#2878c8;--green:#2f9a6b;--gold:#d7b46a;--paper:#f6f7f3;--panel:#fff;--line:#dce5eb;--warning:#fff5dc;--warning-line:#e3b24b}
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+header{background:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 12px #16283a12;position:sticky;top:0;z-index:10}
+.brand{font-weight:800}.sub{font-size:12px;color:var(--muted);margin-top:3px}.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0}.tool{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:12px;font-size:13px;font-weight:700}.tool.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.layout{max-width:1120px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:260px minmax(290px,520px);gap:18px;align-items:start}
+nav,.stage,.info{background:var(--panel);border-radius:18px;box-shadow:0 4px 18px #24354810}
+nav{padding:14px;position:sticky;top:78px}nav h2{font-size:15px;margin:2px 0 12px}
+.navbtn{width:100%;text-align:right;padding:11px 12px;border-radius:11px;background:#f5f7f8;color:var(--ink);margin:4px 0;font-size:13px;line-height:1.6}
+.navbtn.active{background:var(--blue);color:white}.navbtn small{display:block;opacity:.76;font-size:11px}
+.stage{padding:14px;min-width:0}.screen-wrap{position:relative;width:min(100%,420px);margin:0 auto;line-height:0;overflow:hidden;border-radius:14px;background:var(--paper)}
+#screen{display:block;width:100%;height:auto}.hotspot{position:absolute;display:block;background:transparent;border:2px solid transparent;border-radius:18px;padding:0;z-index:4}
+.hotspot:focus-visible{outline:3px solid #ff8a36;outline-offset:2px;background:#fff2}
+.status{margin:12px auto 0;max-width:420px;background:#f5f8fa;border:1px solid var(--line);padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.9;color:var(--muted);min-height:48px}
+.status.warning{background:var(--warning);border-color:var(--warning-line);color:#624b1a}.status.success{background:#e8f6ef;border-color:#9bd0b4;color:#1c6847}
+.progress{margin:12px auto 0;max-width:420px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.overlay-star{position:absolute;z-index:2;width:6.8%;height:auto;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #8a5d1530)}
+.dynamic-cta{display:none;margin:10px auto 0;width:min(100%,420px);padding:14px;border-radius:14px;background:var(--blue);color:#fff;font-weight:800}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin:10px auto 0;max-width:420px}
+.modal-back{display:none;position:fixed;inset:0;background:#17243588;z-index:20;align-items:center;justify-content:center;padding:18px}
+.modal{background:white;border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 10px 40px #0003;line-height:1.9}.modal h3{margin:0 0 8px;font-size:16px}.modal p{font-size:13px;color:var(--muted);margin:0 0 15px}.modal-actions{display:flex;gap:8px}.modal-actions button{flex:1;padding:12px;border-radius:12px;font-weight:700}.modal-actions .go{background:var(--blue);color:white}.modal-actions .cancel{background:#eef2f4;color:var(--ink)}
+footer{max-width:1120px;margin:0 auto 22px;padding:0 14px;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:780px){.layout{grid-template-columns:1fr;max-width:560px;margin:12px auto}.stage{grid-row:1}nav{position:static;grid-row:2}.navlist{display:grid;grid-template-columns:1fr 1fr;gap:3px}header{align-items:flex-start}.brand{font-size:13px}.sub{font-size:10px}.tool{padding:8px 10px;font-size:11px}}
+@media(max-width:380px){.navlist{grid-template-columns:1fr}.layout{padding:0 8px}.stage{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">Math Adventure · Prototype v0.4</div><div class="sub">نمونه تعاملی طراحی — بدون داده و موتور آموزشی واقعی</div></div>
+  <div class="tools"><a class="tool primary" href="theme10_proposed_flow.html" target="_blank" rel="noopener">سناریوی پیشنهادی تم ۱۰</a><button class="tool" id="parentView">نمای والد · P16</button><button class="tool" id="childView">بازگشت به کودک</button><button class="tool primary" id="restart">شروع دوباره</button></div>
+</header>
+<div class="layout">
+  <nav aria-label="فهرست صفحات Prototype"><h2>صفحات قابل بازبینی</h2><div class="navlist" id="navlist"></div><div class="note">دکمه‌های این فهرست برای مرور و تست طراحی‌اند؛ در اپ محصول نهایی چنین فهرستی نمایش داده نمی‌شود.</div></nav>
+  <main class="stage">
+    <div class="screen-wrap" id="screenWrap"><img id="screen" src="../04_Visual_Assets/MA04-HF-P05-Home.png" alt="صفحه خانه کودک Math Adventure">
+      <div id="hotspots"></div>
+    </div>
+    <div class="progress"><span id="stepLabel">مسیر کودک · ۱ از ۶</span><span id="pageLabel">P05</span></div>
+    <div class="status" id="status" role="status" aria-live="polite">برای ادامه مسیر، دکمه اصلی تصویر را انتخاب کن.</div>
+    <button class="dynamic-cta" id="dynamicCta">ادامه</button>
+    <p class="note">توجه: تصاویر اصلی v0.10 حفظ شده‌اند. برچسب‌های ستاره‌ای روی P10 و P11 فقط پوشش نمایشی برای مربع‌های خالی آیکن‌اند؛ فایل تصویری منبع هنوز باید در دور اصلاح دارایی‌ها به‌روزرسانی شود.</p>
+  </main>
+</div>
+<footer>این Prototype فقط جریان ناوبری و بخشی از پاسخ‌گویی صفحه تمرین را نمایش می‌دهد. ورود والد، صدا، ذخیره‌سازی، گزارش واقعی، شبکه و موتور سنجش پیاده‌سازی نشده‌اند. P10 یک هشدار محتوایی عمدی دارد: ۷ شیء برای دو گروه مساوی قابل تقسیم نیست.</footer>
+<div class="modal-back" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h3 id="modalTitle">بازبینی محتوای تمرین</h3><p id="modalText"></p><div class="modal-actions"><button class="cancel" id="modalCancel">بازگشت</button><button class="go" id="modalGo">ادامه نمایشی</button></div></div></div>
+<script>
+const pages=[
+ {id:'P05',name:'خانه کودک',path:'../04_Visual_Assets/MA04-HF-P05-Home.png',alt:'خانه کودک و ادامه ماجراجویی',step:1},
+ {id:'P06',name:'نقشه ماجراجویی',path:'../04_Visual_Assets/MA04-HF-P06-Adventure-Map.png',alt:'نقشه مسیر ماجراجویی و مرحله فعال',step:2},
+ {id:'P09',name:'معرفی فعالیت',path:'../04_Visual_Assets/MA04-HF-P09-Activity-Intro.png',alt:'معرفی فعالیت شمارش',step:3},
+ {id:'P10',name:'آموزش تعاملی',path:'../04_Visual_Assets/MA04-HF-P10-Interactive-Learning.png',alt:'تمرین گروه‌بندی اشیا در دو گروه',step:4},
+ {id:'P11',name:'تمرین هدایت‌شده',path:'../04_Visual_Assets/MA04-HF-P11-Guided-Practice.png',alt:'سؤال شمارش پنج ستاره و چهار گزینه',step:5},
+ {id:'P13',name:'نتیجه مرحله',path:'../04_Visual_Assets/MA04-HF-P13-Stage-Result.png',alt:'نتیجه مرحله شمارش',step:6},
+ {id:'P16',name:'داشبورد والد',path:'../04_Visual_Assets/MA04-HF-P16-Parent-Dashboard.png',alt:'داشبورد گزارش یادگیری والد',step:null}
+];
+let current='P05', answered=false, hintShown=false;
+const img=document.getElementById('screen'), hotspots=document.getElementById('hotspots'), statusBox=document.getElementById('status'), cta=document.getElementById('dynamicCta'), navlist=document.getElementById('navlist');
+const modal=document.getElementById('modal');
+const starSvg='<svg class="overlay-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 61 36 94 37 68 57 78 89 50 70 22 89 32 57 6 37 39 36Z" fill="#fff8df" stroke="#c58b22" stroke-width="5" stroke-linejoin="round"/></svg>';
+function setStatus(text,type=''){statusBox.className='status '+type;statusBox.textContent=text;}
+function addHotspot(label,left,top,width,height,fn){const b=document.createElement('button');b.type='button';b.className='hotspot';b.setAttribute('aria-label',label);b.title=label;b.style.left=left+'%';b.style.top=top+'%';b.style.width=width+'%';b.style.height=height+'%';b.addEventListener('click',fn);hotspots.appendChild(b);}
+function addStars(positions){positions.forEach(([x,y])=>{const wrap=document.createElement('div');wrap.className='overlay-star';wrap.style.left=x+'%';wrap.style.top=y+'%';wrap.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 61 36 94 37 68 57 78 89 50 70 22 89 32 57 6 37 39 36Z" fill="#fff8df" stroke="#c58b22" stroke-width="5" stroke-linejoin="round"/></svg>';wrap.firstChild.style.width='100%';wrap.firstChild.style.height='100%';hotspots.appendChild(wrap);});}
+function modalOpen(text,go){document.getElementById('modalText').textContent=text;modal.style.display='flex';document.getElementById('modalGo').onclick=()=>{modal.style.display='none';go&&go();};document.getElementById('modalCancel').onclick=()=>modal.style.display='none';}
+function go(id){current=id;answered=false;hintShown=false;render();}
+function buildNav(){navlist.innerHTML='';pages.forEach(p=>{const b=document.createElement('button');b.className='navbtn'+(p.id===current?' active':'');b.innerHTML=p.id+' · '+p.name+(p.id==='P16'?'<small>نمای نمایشی والد</small>':'');b.onclick=()=>go(p.id);navlist.appendChild(b);});}
+function render(){const page=pages.find(p=>p.id===current);img.src=page.path;img.alt=page.alt;hotspots.innerHTML='';cta.style.display='none';buildNav();document.getElementById('pageLabel').textContent=page.id;document.getElementById('stepLabel').textContent=page.step?`مسیر کودک · ${['','۱','۲','۳','۴','۵','۶'][page.step]} از ۶`:'محیط والد · نمای آزمایشی';
+ if(current==='P05'){
+   setStatus('برای ادامه مسیر، دکمه اصلی تصویر را انتخاب کن.');
+   addHotspot('ادامه ماجراجویی',10.5,63.4,79,5.5,()=>go('P06'));
+ } else if(current==='P06'){
+   setStatus('مرحله فعال با رنگ آبی مشخص شده است. روی مرحله فعال یا دکمه ادامه مسیر بزن.');
+   addHotspot('انتخاب مرحله فعال',17,49,20,11,()=>go('P09'));
+   addHotspot('ادامه مسیر',5,85.5,90,4.5,()=>go('P09'));
+ } else if(current==='P09'){
+   setStatus('این صفحه نمونه‌ای از معرفی فعالیت است. دکمه پخش دستور فعلاً فقط پیام متنی نشان می‌دهد و فایل صوتی واقعی ندارد.');
+   addHotspot('تکرار دستور صوتی (نمایشی)',10,68,80,6,()=>setStatus('در اپ نهایی باید فایل صوتی فارسی به این کنترل متصل شود؛ در این نمونه صدای واقعی پخش نمی‌شود.','warning'));
+   addHotspot('شروع کنیم',6,81,88,7,()=>go('P10'));
+ } else if(current==='P10'){
+   addStars([[18,33.5],[36,33.5],[54,33.5],[72,33.5],[27,43],[45,43],[63,43]]);
+   setStatus('هشدار محتوایی: تصویر ۷ ستاره دارد، اما دستور می‌گوید آن‌ها را در دو گروه مساوی بچین. این فعالیت از نظر تعداد ناسازگار است.','warning');
+   addHotspot('راهنمایی درباره ناسازگاری تمرین',6,72.5,88,6,()=>modalOpen('۷ شیء را نمی‌توان به دو گروه مساوی تقسیم کرد. محتوای این تمرین باید با تأیید متخصص آموزشی اصلاح شود. فعلاً فقط می‌توان مسیر ناوبری را برای بازبینی UI ادامه داد.',()=>setStatus('نکته ثبت شد: تمرین ریاضی واقعی اجرا نمی‌شود؛ ادامه فقط برای آزمون مسیر صفحات است.','warning')));
+   addHotspot('ادامه نمایشی به صفحه تمرین',6,81,88,7,()=>modalOpen('این انتقال فقط برای آزمایش مسیر صفحات است. پیش از استفاده آموزشی، تعداد اشیا و دستور باید اصلاح و تأیید شوند.',()=>go('P11')));
+ } else if(current==='P11'){
+   addStars([[26.4,27.4],[41.7,27.4],[56.9,27.4],[34.7,35.5],[50,35.5]]);
+   setStatus('پنج ستاره در تصویر دیده می‌شود. یک گزینه را انتخاب کن.');
+   const options=[
+     ['۳',6.4,48.5,41.5,11.3,false],['۴',52,48.5,41.5,11.3,false],['۵',6.4,63,41.5,11.3,true],['۶',52,63,41.5,11.3,false]
+   ];
+   options.forEach(([label,l,t,w,h,correct])=>addHotspot('پاسخ '+label,l,t,w,h,()=>{
+      if(correct){answered=true;setStatus('آفرین! پنج ستاره را شمردی. پاسخ درست است.','success');cta.style.display='block';cta.textContent='دیدن نتیجه';cta.onclick=()=>go('P13');}
+      else {setStatus('اشکالی ندارد؛ دوباره با هم می‌شماریم: سه ستاره در ردیف بالا و دو ستاره در ردیف پایین.','warning');}
+   }));
+   addHotspot('درخواست راهنمایی',6,78,88,7,()=>{hintShown=true;setStatus('راهنمایی: ردیف بالا سه ستاره دارد و ردیف پایین دو ستاره. حالا آن‌ها را با هم بشمار.','warning');});
+ } else if(current==='P13'){
+   setStatus('نمونه صفحه نتیجه. عبارت مهارت و عنوان نهایی باید بعد از تثبیت سناریوی آموزشی بازبینی شوند.');
+   addHotspot('ادامه ماجراجویی',6,71.5,88,7,()=>go('P06'));
+   addHotspot('مرور دوباره',6,79.5,88,7,()=>go('P11'));
+ } else if(current==='P16'){
+   setStatus('این داشبورد فقط یک فریم بصری است؛ شاخص‌ها، تسلط و پیشنهادها به هیچ داده واقعی متصل نیستند.');
+ }
+}
+document.getElementById('parentView').onclick=()=>go('P16');
+document.getElementById('childView').onclick=()=>go('P05');
+document.getElementById('restart').onclick=()=>go('P05');
+render();
+</script>
+</body></html>

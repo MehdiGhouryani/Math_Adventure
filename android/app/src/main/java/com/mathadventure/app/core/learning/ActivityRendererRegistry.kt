@@ -1,0 +1,30 @@
+package com.mathadventure.app.core.learning
+
+/** Stable IDs used by authored content packs. Unknown IDs must fail closed. */
+data class ActivityRendererDefinition(
+    val rendererId: String,
+    val supportedResponseModes: Set<String>,
+    val expectedAnswerTypes: Set<String>,
+)
+
+object ActivityRendererRegistry {
+    private val definitions = listOf(
+        ActivityRendererDefinition("count_objects", setOf("tap_select"), setOf("unique_selection", "numeric_value")),
+        ActivityRendererDefinition("continue_pattern", setOf("tap_select"), setOf("exact_choice")),
+        ActivityRendererDefinition("compare_sets", setOf("tap_select"), setOf("exact_choice")),
+        ActivityRendererDefinition("number_neighbor", setOf("tap_select"), setOf("numeric_value")),
+        ActivityRendererDefinition("combine_groups", setOf("tap_select"), setOf("numeric_value")),
+        ActivityRendererDefinition("remove_objects", setOf("tap_select"), setOf("numeric_value")),
+        ActivityRendererDefinition("data_grid", setOf("tap_select"), setOf("numeric_value")),
+        ActivityRendererDefinition("shape_question", setOf("tap_select"), setOf("exact_choice")),
+        ActivityRendererDefinition("story_choice", setOf("tap_select"), setOf("exact_choice")),
+        ActivityRendererDefinition("category_sort", setOf("tap_select", "tap_select_target"), setOf("exact_choice", "category_assignments")),
+    ).associateBy { it.rendererId }
+
+    fun find(rendererId: String): ActivityRendererDefinition? = definitions[rendererId]
+
+    fun require(rendererId: String): ActivityRendererDefinition =
+        find(rendererId) ?: error("Unsupported activity renderer: $rendererId")
+
+    fun all(): List<ActivityRendererDefinition> = definitions.values.toList()
+}

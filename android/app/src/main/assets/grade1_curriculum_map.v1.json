@@ -1,0 +1,1955 @@
+{
+  "schemaVersion": "1.0",
+  "catalogId": "IR-G1-1405-105-MA-CURRICULUM-v0.1",
+  "status": "draft_requires_educator_review",
+  "sourceDocument": "MA-02-Grade1-Curriculum-Blueprint-FA-v0.4.docx",
+  "sourceVersion": "MA-02 v0.4",
+  "bookCode": "105",
+  "printEdition": 16,
+  "sourcePages": {
+    "studentPrintedPages": [
+      1,
+      175
+    ],
+    "sections": 25
+  },
+  "importantNoteFa": "این کاتالوگ از نقشه منبع‌محور MA-02 v0.4 استخراج شده است. عنوان‌های ۲۵ بخش تحلیلی/کاری‌اند، نه عنوان رسمی کتاب. مرز جلدها و پوشش کامل سال تحصیلی از این فایل به‌تنهایی نتیجه‌گیری نمی‌شود. همه اهداف، پیش‌نیازها و فعالیت‌ها نیازمند بازبینی آموزگار/متخصص و راهنمای تدریس‌اند.",
+  "coverageSummary": {
+    "sectionCount": 25,
+    "skillCount": 52,
+    "pilotLessonCount": 7,
+    "pilotActivityCount": 41,
+    "skillsWithDraftActivities": 18,
+    "skillsWithoutActivities": 34,
+    "sectionsWithDraftActivities": 5,
+    "currentPilotStatus": "world_1_all_35_activity_stages_linked_draft_requires_educator_review",
+    "noteFa": "جهان اول دارای ۷ درس و ۴۱ فعالیت است؛ هر ۳۵ جایگاه فعالیت‌محورِ غیر از ورود داستان و مرور شواهد، Activity مستقل دارد. ۱۸ مهارت این دامنه شواهد فعالیت دارند، اما تمام محتوا پیش‌نویس و نیازمند بازبینی آموزگار است. چهار جهان دیگر خارج از دامنه این نسخه‌اند."
+  },
+  "worlds": [
+    {
+      "worldId": "world-1",
+      "order": 1,
+      "titleFa": "باغ شمارش",
+      "sectionRange": [
+        1,
+        5
+      ],
+      "descriptionFa": "تعداد، شمارش، الگو، شکل‌های آغازین و ترکیب/برداشتن تا ۵.",
+      "status": "implemented_draft_requires_educator_review",
+      "statusLabelFa": "۵ بخش دارای درس اجرایی پیش‌نویس؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "worldId": "world-2",
+      "order": 2,
+      "titleFa": "اردوگاه عددها",
+      "sectionRange": [
+        6,
+        10
+      ],
+      "descriptionFa": "آمادگی عملیات، معرفی نمادهای عددی ۱ تا ۷، صفر و مقایسه.",
+      "status": "planned",
+      "statusLabelFa": "در صف تولید"
+    },
+    {
+      "worldId": "world-3",
+      "order": 3,
+      "titleFa": "شهر نشانه‌ها",
+      "sectionRange": [
+        11,
+        15
+      ],
+      "descriptionFa": "برابری، مقایسه، + و −، عدد ۸ تا ۱۰ و دسته‌بندی ده‌تایی.",
+      "status": "planned",
+      "statusLabelFa": "در صف تولید"
+    },
+    {
+      "worldId": "world-4",
+      "order": 4,
+      "titleFa": "جزیره ده‌تایی‌ها",
+      "sectionRange": [
+        16,
+        20
+      ],
+      "descriptionFa": "عددهای ۱۱ تا ۹۹، ده‌تایی و یکی، شمارش چندتایی و عملیات.",
+      "status": "planned",
+      "statusLabelFa": "در صف تولید"
+    },
+    {
+      "worldId": "world-5",
+      "order": 5,
+      "titleFa": "سرزمین مسئله‌ها",
+      "sectionRange": [
+        21,
+        25
+      ],
+      "descriptionFa": "الگو، اندازه‌گیری، زمان، هندسه، شمارش پیشرفته و حل مسئله.",
+      "status": "planned",
+      "statusLabelFa": "در صف تولید"
+    }
+  ],
+  "sections": [
+    {
+      "sectionNumber": 1,
+      "printedPages": [
+        1,
+        7
+      ],
+      "workingTitleFa": "شمارش مجموعه‌های کوچک و الگوهای دیداری",
+      "focusSummaryFa": "شمارش شکل‌های هم‌نوع، رنگ‌کردن همان تعداد خانه، شناخت و ادامه الگوی رنگ/شکل، برابر بودن دو دسته و نمایش مقدار با انگشت.",
+      "worldId": "world-1",
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-003",
+        "MA-G1-PAT-001",
+        "MA-G1-TOOL-001"
+      ],
+      "implementationStatus": "implemented_draft",
+      "pilotActivityIds": [
+        "g1-counting-001-a1",
+        "g1-counting-001-a2",
+        "g1-counting-001-a3",
+        "g1-counting-001-a4",
+        "g1-counting-001-a5",
+        "g1-pattern-001-a1",
+        "g1-pattern-001-a2",
+        "g1-pattern-001-a3",
+        "g1-pattern-001-a4",
+        "g1-pattern-001-a5"
+      ],
+      "pilotSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-003",
+        "MA-G1-PAT-001"
+      ],
+      "statusLabelFa": "درس و فعالیت اجرایی پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "sectionNumber": 2,
+      "printedPages": [
+        8,
+        14
+      ],
+      "workingTitleFa": "تناظر، تشخیص سریع و تغییر یک‌واحدی",
+      "focusSummaryFa": "جفت‌کردن دو دسته با تعداد برابر، تکمیل جدول‌های رنگی، تشخیص سریع دسته‌های کمتر از چهار، ادامه الگو، نمایش مقدار با انگشت و یکی قبل/بعد یا یک واحد افزوده/کم‌شده.",
+      "worldId": "world-1",
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-003",
+        "MA-G1-CNT-004",
+        "MA-G1-CNT-005",
+        "MA-G1-DAT-002",
+        "MA-G1-PAT-001"
+      ],
+      "implementationStatus": "implemented_draft",
+      "pilotActivityIds": [
+        "g1-compare-sets-001-a1",
+        "g1-compare-sets-001-a2",
+        "g1-compare-sets-001-a3",
+        "g1-compare-sets-001-a4",
+        "g1-data-grid-002-a1",
+        "g1-number-neighbor-001-a1",
+        "g1-number-neighbor-001-a2",
+        "g1-number-neighbor-001-a3",
+        "g1-number-neighbor-001-a4",
+        "g1-number-neighbor-001-a5"
+      ],
+      "pilotSkillIds": [
+        "MA-G1-CNT-004",
+        "MA-G1-CNT-005",
+        "MA-G1-DAT-002"
+      ],
+      "statusLabelFa": "درس و فعالیت اجرایی پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "sectionNumber": 3,
+      "printedPages": [
+        15,
+        21
+      ],
+      "workingTitleFa": "ادامه شمارش و ساختن مقدار با دو واحد بیشتر",
+      "focusSummaryFa": "افزودن دو شکل به هر دسته، ادامه شمارش از مقدار اولیه، نمایش با انگشتان دو دست، ساخت شکل با چوب‌کبریت، شمارش اجزای شکل و تکمیل جدول.",
+      "worldId": "world-1",
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-CNT-004",
+        "MA-G1-NUM-007",
+        "MA-G1-TOOL-001",
+        "MA-G1-DAT-002"
+      ],
+      "implementationStatus": "implemented_draft",
+      "pilotActivityIds": [
+        "g1-number-build-001-a1",
+        "g1-number-build-001-a2",
+        "g1-number-build-001-a3",
+        "g1-number-build-001-a4",
+        "g1-number-build-001-a5",
+        "g1-number-build-001-a6",
+        "g1-number-build-001-a7"
+      ],
+      "pilotSkillIds": [
+        "MA-G1-DAT-002",
+        "MA-G1-GEO-002",
+        "MA-G1-GEO-003",
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-007",
+        "MA-G1-TOOL-001",
+        "MA-G1-TOOL-002"
+      ],
+      "statusLabelFa": "درس و فعالیت اجرایی پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "sectionNumber": 4,
+      "printedPages": [
+        22,
+        28
+      ],
+      "workingTitleFa": "ویژگی‌های شکل، چوب‌خط و ابزار هندسی",
+      "focusSummaryFa": "شمارش گوشه‌ها/میله‌ها و رنگ‌ها، ثبت تعداد با چوب‌خط و خانه‌های جدول، انتقال انگشتان، کار با شابلون، ثبت دسته‌های حیوانات و ساخت کل از اجزای جدول.",
+      "worldId": "world-1",
+      "skillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-002",
+        "MA-G1-GEO-003",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-TOOL-001",
+        "MA-G1-TOOL-002"
+      ],
+      "implementationStatus": "implemented_draft",
+      "pilotActivityIds": [
+        "g1-shapes-data-001-a1",
+        "g1-shapes-data-001-a2",
+        "g1-shapes-data-001-a3",
+        "g1-shapes-data-001-a4",
+        "g1-shapes-data-001-a5",
+        "g1-shapes-data-001-a6"
+      ],
+      "pilotSkillIds": [
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-002",
+        "MA-G1-GEO-003",
+        "MA-G1-TOOL-002"
+      ],
+      "statusLabelFa": "درس و فعالیت اجرایی پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "sectionNumber": 5,
+      "printedPages": [
+        29,
+        35
+      ],
+      "workingTitleFa": "ترکیب و برداشتن در موقعیت‌های تصویری",
+      "focusSummaryFa": "داستان/تصویرهای جمع و کم‌کردن، نمایش با انگشت و چوب‌خط، ادامه الگو، تشخیص تکه تکرارشونده، ترسیم و ساخت شکل با ابزار.",
+      "worldId": "world-1",
+      "skillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-NUM-003",
+        "MA-G1-PAT-001",
+        "MA-G1-PRO-001"
+      ],
+      "implementationStatus": "implemented_draft",
+      "pilotActivityIds": [
+        "g1-combine-groups-001-a1",
+        "g1-combine-remove-001-a3",
+        "g1-combine-remove-001-a4",
+        "g1-combine-remove-001-a5",
+        "g1-combine-remove-001-a6",
+        "g1-combine-remove-001-a7",
+        "g1-combine-remove-001-a8",
+        "g1-remove-objects-001-a1"
+      ],
+      "pilotSkillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-DAT-001",
+        "MA-G1-GEO-003",
+        "MA-G1-PAT-001",
+        "MA-G1-PRO-001",
+        "MA-G1-SUB-001",
+        "MA-G1-TOOL-001",
+        "MA-G1-TOOL-002"
+      ],
+      "statusLabelFa": "درس و فعالیت اجرایی پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "sectionNumber": 6,
+      "printedPages": [
+        36,
+        42
+      ],
+      "workingTitleFa": "آمادگی جمع و تفریق با مدل عینی",
+      "focusSummaryFa": "ترکیب/برداشتن و باقی‌مانده، انتقال انگشتان و بیان نتیجه، الگوی تکراری، داستان تصویری، اندازه‌گیری و ساخت/تکمیل شکل‌های ساده.",
+      "worldId": "world-2",
+      "skillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-002",
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 7,
+      "printedPages": [
+        43,
+        49
+      ],
+      "workingTitleFa": "پیوند مقدار با نمادهای ۱ و ۲",
+      "focusSummaryFa": "شناخت شکل نوشتاری عددهای ۱ و ۲، تطبیق انگشت/چوب‌خط/مجموعه با نماد، الگو و ادامه مسیر عددی و تمرین نوشتن.",
+      "worldId": "world-2",
+      "skillIds": [
+        "MA-G1-NUM-001",
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002",
+        "MA-G1-TOOL-001"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 8,
+      "printedPages": [
+        50,
+        56
+      ],
+      "workingTitleFa": "پیوند مقدار با نمادهای ۳ و ۴",
+      "focusSummaryFa": "نمایش و نوشتن ۳ و ۴، تشخیص تعداد در مجموعه‌ها، ترتیب/الگو، تکمیل جدول و اندازه‌گیری با واحدهای ساده.",
+      "worldId": "world-2",
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002",
+        "MA-G1-DAT-002",
+        "MA-G1-PAT-001",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 9,
+      "printedPages": [
+        57,
+        63
+      ],
+      "workingTitleFa": "عدد ۵، صفر و نمایش‌های ترکیبی",
+      "focusSummaryFa": "ساخت و نوشتن ۵، مفهوم نبودن عضو/صفر، بازنمایی با انگشت و چوب‌خط، جمع/تفریق تصویری و تقارن/تکمیل شکل.",
+      "worldId": "world-2",
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-004",
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-CNT-002",
+        "MA-G1-GEO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 10,
+      "printedPages": [
+        64,
+        70
+      ],
+      "workingTitleFa": "عددهای ۶ و ۷، پنج‌تایی و مقایسه",
+      "focusSummaryFa": "نمایش ۶ به شکل ۵+۱ و ۷ به شکل ۵+۲، چوب‌خط، شمارش دو دسته و کل، اندازه‌گیری مداد با چینه، تقارن و انتخاب دسته دارای تعداد بیشتر.",
+      "worldId": "world-2",
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-CNT-005",
+        "MA-G1-CMP-001",
+        "MA-G1-MEA-002",
+        "MA-G1-GEO-004",
+        "MA-G1-TOOL-001"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 11,
+      "printedPages": [
+        71,
+        77
+      ],
+      "workingTitleFa": "برابرکردن دسته‌ها و عدد ۸",
+      "focusSummaryFa": "تکمیل کمبود برای برابرشدن دو دسته، نمایش و مقایسه برابر با تناظر/شمارش، تمرین نماد مساوی در زمینه مناسب، نوشتن چوب‌خط و تمرین شکل/تقارن.",
+      "worldId": "world-3",
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005",
+        "MA-G1-NUM-006",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-GEO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 12,
+      "printedPages": [
+        78,
+        84
+      ],
+      "workingTitleFa": "مقایسه و عدد ۹",
+      "focusSummaryFa": "مقایسه دسته‌ها و عددها با بیشتر/کمتر/برابر، نمادهای مقایسه، نمایش و نوشتن ۹، ادامه الگو و اندازه‌گیری/ساخت شکل.",
+      "worldId": "world-3",
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005",
+        "MA-G1-NUM-006",
+        "MA-G1-PAT-002",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 13,
+      "printedPages": [
+        85,
+        91
+      ],
+      "workingTitleFa": "جمع، علامت + و عدد ۱۰",
+      "focusSummaryFa": "ساخت جمع با انگشت، چوب‌خط و خانه‌های رنگی، نوشتن عبارت جمع، ترکیب‌های سازنده عددهای تا ۱۰، الگو و فعالیت‌های تقارن/جدول.",
+      "worldId": "world-3",
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001",
+        "MA-G1-DAT-002",
+        "MA-G1-GEO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 14,
+      "printedPages": [
+        92,
+        98
+      ],
+      "workingTitleFa": "تفریق، علامت − و مسئله‌های «بود/رفت/ماند»",
+      "focusSummaryFa": "برداشتن و یافتن باقی‌مانده با انگشت/تصویر/چوب‌خط، نوشتن عبارت تفریق، حل داستان، اندازه‌گیری روی شبکه و تکمیل شکل قرینه.",
+      "worldId": "world-3",
+      "skillIds": [
+        "MA-G1-SUB-002",
+        "MA-G1-ADD-002",
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-002",
+        "MA-G1-GEO-004",
+        "MA-G1-MEA-002"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 15,
+      "printedPages": [
+        99,
+        105
+      ],
+      "workingTitleFa": "دسته‌بندی و ده‌تایی/یکی",
+      "focusSummaryFa": "گروه‌بندی اشیاء، ساخت دسته‌های ده‌تایی، تفکیک ده‌تایی و یکی، ثبت در جدول و شبکه، اندازه‌گیری تصویری و تقارن.",
+      "worldId": "world-3",
+      "skillIds": [
+        "MA-G1-NUM-007",
+        "MA-G1-CNT-006",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-MEA-001",
+        "MA-G1-GEO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 16,
+      "printedPages": [
+        106,
+        112
+      ],
+      "workingTitleFa": "عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی",
+      "focusSummaryFa": "ساخت عدد با یک ده‌تایی و چند یکی، خواندن/نوشتن و جای‌دادن در جدول/محور، شمارش و جمع تصویری، ساعت و مقایسه طول.",
+      "worldId": "world-4",
+      "skillIds": [
+        "MA-G1-NUM-008",
+        "MA-G1-CNT-006",
+        "MA-G1-ADD-002",
+        "MA-G1-MEA-004",
+        "MA-G1-MEA-001",
+        "MA-G1-TOOL-001"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 17,
+      "printedPages": [
+        113,
+        119
+      ],
+      "workingTitleFa": "جمع و تفریق، مقایسه، فصل و اندازه‌گیری",
+      "focusSummaryFa": "نمایش و حل جمع با چوب‌خط/تصویر، مقایسه نتیجه عبارت‌ها، استفاده از شابلون و جدول، اندازه‌گیری، ترتیب فصل‌ها و حرکت روی محور.",
+      "worldId": "world-4",
+      "skillIds": [
+        "MA-G1-ADD-003",
+        "MA-G1-ADD-004",
+        "MA-G1-SUB-003",
+        "MA-G1-CMP-001",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002",
+        "MA-G1-MEA-003",
+        "MA-G1-TOOL-002"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 18,
+      "printedPages": [
+        120,
+        126
+      ],
+      "workingTitleFa": "شمارش چندتایی و جمع تا ۲۰",
+      "focusSummaryFa": "شمارش گروهی ۲تایی، ۳تایی و ۴تایی، الگوی تصویری و بخش تکرارشونده، جمع با چوب‌خط/مدل رنگی تا ۲۰ و مسئله‌های مرتبط.",
+      "worldId": "world-4",
+      "skillIds": [
+        "MA-G1-PAT-003",
+        "MA-G1-ADD-003",
+        "MA-G1-CNT-006",
+        "MA-G1-GEO-003",
+        "MA-G1-PRO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 19,
+      "printedPages": [
+        127,
+        133
+      ],
+      "workingTitleFa": "عددهای بزرگ‌تر، محور و حل مسئله",
+      "focusSummaryFa": "ده‌تایی‌ها و عملیات با آن‌ها، نمایش عددها، مسیر/الگوریتم رسم شکل، مقایسه عبارت‌های جمع و تفریق، تقارن و مسئله‌های داستانی.",
+      "worldId": "world-4",
+      "skillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-ADD-004",
+        "MA-G1-SUB-004",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005",
+        "MA-G1-PRO-002",
+        "MA-G1-PRO-003",
+        "MA-G1-GEO-004"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 20,
+      "printedPages": [
+        134,
+        140
+      ],
+      "workingTitleFa": "عددهای دورقمی و ارزش مکانی",
+      "focusSummaryFa": "ساخت و مقایسه ده‌تایی/یکی، نوشتن و خواندن عددها، شمارش مجموعه‌های بزرگ، الگوهای عددی و تمرین‌های جمع/تفریق با تکیه بر نمایش.",
+      "worldId": "world-4",
+      "skillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-CMP-002",
+        "MA-G1-PAT-003",
+        "MA-G1-GEO-003",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 21,
+      "printedPages": [
+        141,
+        147
+      ],
+      "workingTitleFa": "جدول عددها، الگو، طول و ساعت",
+      "focusSummaryFa": "ارزش مکانی و جدول عدد، الگوی عددی، جمع/تفریق و مقایسه، اندازه‌گیری/ترتیب زمانی و خواندن/تکمیل ساعت تصویری.",
+      "worldId": "world-5",
+      "skillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-ADD-004",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005",
+        "MA-G1-MEA-001",
+        "MA-G1-MEA-002",
+        "MA-G1-MEA-003",
+        "MA-G1-MEA-004",
+        "MA-G1-PAT-002"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 22,
+      "printedPages": [
+        148,
+        154
+      ],
+      "workingTitleFa": "شمارش ۶تایی و ۷تایی و الگوهای عددی",
+      "focusSummaryFa": "شمارش گروهی ۶ و ۷، الگو و جای خالی، تفریق ده‌تایی‌ها، محور/مسیر عددی و الگوهای مرتبط با صفحه ساعت.",
+      "worldId": "world-5",
+      "skillIds": [
+        "MA-G1-PAT-004",
+        "MA-G1-SUB-004",
+        "MA-G1-MEA-004",
+        "MA-G1-TOOL-002"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 23,
+      "printedPages": [
+        155,
+        161
+      ],
+      "workingTitleFa": "شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب",
+      "focusSummaryFa": "شمارش ۸ و ۹، جلو/عقب رفتن روی مسیر، تکمیل رشته عددی، مقایسه عبارت‌ها، آشنایی با نمادهای صفحه‌کلید ماشین‌حساب و مسئله‌های جمع.",
+      "worldId": "world-5",
+      "skillIds": [
+        "MA-G1-PAT-004",
+        "MA-G1-ADD-004",
+        "MA-G1-ADD-005",
+        "MA-G1-PRO-003",
+        "MA-G1-TOOL-003"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 24,
+      "printedPages": [
+        162,
+        168
+      ],
+      "workingTitleFa": "حل مسئله چندمرحله‌ای، زمان و هندسه",
+      "focusSummaryFa": "مسئله‌های جمع/تفریق چندگامی با شکل، تکمیل ساعت، تقارن و طراحی فرش، شناخت/نوشتن نام شکل‌های مربع/مثلث/دایره/مستطیل و مقایسه سنگینی.",
+      "worldId": "world-5",
+      "skillIds": [
+        "MA-G1-PRO-005",
+        "MA-G1-PRO-006",
+        "MA-G1-MEA-004",
+        "MA-G1-MEA-005",
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-004",
+        "MA-G1-TOOL-002",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    },
+    {
+      "sectionNumber": 25,
+      "printedPages": [
+        169,
+        175
+      ],
+      "workingTitleFa": "حل مسئله، دنباله‌های عددی و اطلاعات کافی",
+      "focusSummaryFa": "مسئله‌های یک‌مرحله‌ای و چندمرحله‌ای با اعداد بزرگ‌تر، دسته‌بندی ده‌تایی، دنباله‌های یکی‌یکی/۵تایی/۱۰تایی، تشخیص اطلاعات کافی/اضافی/ناکافی، ساعت و طراحی فرش متقارن.",
+      "worldId": "world-5",
+      "skillIds": [
+        "MA-G1-PRO-004",
+        "MA-G1-PRO-005",
+        "MA-G1-PRO-006",
+        "MA-G1-CNT-006",
+        "MA-G1-PAT-004",
+        "MA-G1-GEO-004",
+        "MA-G1-ADD-005",
+        "MA-G1-SUB-005"
+      ],
+      "implementationStatus": "planned",
+      "pilotActivityIds": [],
+      "pilotSkillIds": [],
+      "statusLabelFa": "در صف تولید محتوا"
+    }
+  ],
+  "skills": [
+    {
+      "skillId": "MA-G1-CNT-001",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "با لمس یا اشاره، هر شیء را دقیقاً یک‌بار می‌شمارد؛ مجموعه تا ۵.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pilotActivityIds": [
+        "g1-counting-001-a1",
+        "g1-counting-001-a5"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-CNT-002",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "پس از شمارش، عدد آخر را به‌عنوان تعداد کل مجموعه بیان/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pilotActivityIds": [
+        "g1-counting-001-a2",
+        "g1-counting-001-a4"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-CNT-003",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "مقدارهای کوچک را در چیدمان‌های آشنا سریع تشخیص می‌دهد؛ بدون شمارش تک‌تک.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "pilotActivityIds": [
+        "g1-counting-001-a3"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-CNT-004",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "از عدد داده‌شده به جلو/عقب می‌شمارد و یکی قبل/بعد را تعیین می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        2,
+        3,
+        9,
+        20,
+        25
+      ],
+      "pilotActivityIds": [
+        "g1-number-neighbor-001-a1",
+        "g1-number-neighbor-001-a2",
+        "g1-number-neighbor-001-a3",
+        "g1-number-neighbor-001-a4",
+        "g1-number-neighbor-001-a5"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-CNT-005",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "دو مجموعه را با جفت‌کردن یا شمارش، بیشتر/کمتر/برابر تشخیص می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        2,
+        4,
+        10,
+        11,
+        12
+      ],
+      "pilotActivityIds": [
+        "g1-compare-sets-001-a1",
+        "g1-compare-sets-001-a2",
+        "g1-compare-sets-001-a3",
+        "g1-compare-sets-001-a4"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-CNT-006",
+      "domainCode": "CNT",
+      "domainTitleFa": "شمارش و حس مقدار",
+      "observableGoalFa": "مجموعه‌های بزرگ‌تر را با دسته‌بندی منظم و شمارش چندتایی می‌شمارد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-004",
+        "MA-G1-NUM-008"
+      ],
+      "relatedSections": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-001",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "مقدارهای ۱ و ۲ را به نماد عددی درست پیوند می‌دهد و آن‌ها را می‌نویسد/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        7
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-002",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "مقدارهای ۳ و ۴ را به نماد عددی درست پیوند می‌دهد و آن‌ها را می‌نویسد/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        8
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-003",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "مقدار و نماد عدد ۵ را می‌شناسد و در موقعیت مناسب بازنمایی می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-001",
+        "MA-G1-NUM-002"
+      ],
+      "relatedSections": [
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "pilotActivityIds": [
+        "g1-number-build-001-a1"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-NUM-004",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "صفر را به‌عنوان نبودن عضو در مجموعه درک می‌کند و در شمارش جای می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        9
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-005",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای ۶ و ۷ را با ساختار پنج‌تایی و چند واحد می‌سازد؛ به‌ویژه ۶=۵+۱ و ۷=۵+۲ را بازنمایی و نماد متناظر را تشخیص می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-005"
+      ],
+      "relatedSections": [
+        10
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-006",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای ۸، ۹ و ۱۰ را می‌سازد و نماد آن‌ها را با مقدار متناظر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-005"
+      ],
+      "relatedSections": [
+        11,
+        12,
+        13
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-007",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای کوچک تا ۱۰ را به دو یا چند جزء تجزیه و دوباره ترکیب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "pilotActivityIds": [
+        "g1-number-build-001-a2",
+        "g1-number-build-001-a7"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-NUM-008",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای ۱۱ تا ۱۹ را به یک ده‌تایی و چند یکی نمایش می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-006",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        15,
+        16
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-NUM-009",
+      "domainCode": "NUM",
+      "domainTitleFa": "بازنمایی عدد و ارزش مکانی",
+      "observableGoalFa": "عددهای دورقمی تا ۹۹ را با ده‌تایی و یکی می‌سازد/می‌خواند/می‌نویسد و در دنباله‌های عددی یکی‌یکی، پنج‌تایی و ده‌تایی جایابی می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-008",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        21,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-ADD-001",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "دو دسته را باهم می‌گذارد و کل را با اشیاء/انگشت/چوب‌خط می‌یابد؛ تا ۵.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-NUM-003"
+      ],
+      "relatedSections": [
+        4,
+        5,
+        6,
+        9
+      ],
+      "pilotActivityIds": [
+        "g1-combine-groups-001-a1"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-SUB-001",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "از یک دسته اشیاء برمی‌دارد و باقی‌مانده را می‌یابد؛ تا ۵.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-NUM-003"
+      ],
+      "relatedSections": [
+        5,
+        6,
+        9
+      ],
+      "pilotActivityIds": [
+        "g1-remove-objects-001-a1"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-ADD-002",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "جمع را به‌صورت پیوند دو مقدار و با نماد + در نمایش‌های ساده می‌سازد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        17
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-SUB-002",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "تفریق را به‌صورت برداشتن/یافتن اختلاف و با نماد − بازنمایی می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-SUB-001",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        14,
+        19,
+        21
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-EQ-001",
+      "domainCode": "EQ",
+      "domainTitleFa": "برابری",
+      "observableGoalFa": "برابری دو طرف را می‌فهمد؛ = را رابطه هم‌ارزی می‌بیند، نه فقط علامت «جواب».",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "relatedSections": [
+        11,
+        12,
+        13
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-CMP-001",
+      "domainCode": "CMP",
+      "domainTitleFa": "مقایسه عدد و مقدار",
+      "observableGoalFa": "مقدارها/عددهای آموخته‌شده را با نمادهای مقایسه و واژه‌های بیشتر/کمتر/برابر مقایسه می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-005",
+        "MA-G1-NUM-005"
+      ],
+      "relatedSections": [
+        10,
+        11,
+        12,
+        19
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-CMP-002",
+      "domainCode": "CMP",
+      "domainTitleFa": "مقایسه عدد و مقدار",
+      "observableGoalFa": "عددهای دورقمی را با توجه به ده‌تایی و سپس یکی مقایسه و مرتب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-CMP-001"
+      ],
+      "relatedSections": [
+        20,
+        21
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-ADD-003",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "جمع‌های ساده تا ۲۰ را با شمارش از عدد بزرگ‌تر، قاب پنج/ده‌خانه‌ای یا محور حل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007"
+      ],
+      "relatedSections": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        23
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-ADD-004",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "چند عدد را با راهبردی منظم جمع می‌کند و حاصل را در زمینه مسئله تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-ADD-003",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        17,
+        18,
+        19,
+        21,
+        23
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-SUB-003",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "تفریق در محدوده‌های آموزش‌داده‌شده تا ۲۰ را با شکل، خط‌زدن یا محور انجام می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-SUB-002",
+        "MA-G1-NUM-007"
+      ],
+      "relatedSections": [
+        14,
+        18,
+        19,
+        21
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-SUB-004",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "ده‌تایی‌ها/مضرب‌های ۱۰ را کم می‌کند و تغییر دهگان را در نمایش تصویری دنبال می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-SUB-003"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        22
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PAT-001",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "الگوی دیداری/رنگی را تشخیص می‌دهد، واحد تکرار را پیدا می‌کند و ادامه می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "pilotActivityIds": [
+        "g1-combine-remove-001-a4",
+        "g1-pattern-001-a1",
+        "g1-pattern-001-a2",
+        "g1-pattern-001-a3",
+        "g1-pattern-001-a4",
+        "g1-pattern-001-a5"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-PAT-002",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "الگوی روی جدول، شبکه یا تصویر قرینه را کامل می‌کند و قانون ساده را بیان/انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-004"
+      ],
+      "relatedSections": [
+        4,
+        6,
+        8,
+        11,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PAT-003",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "شمارش گروهی ۲تایی، ۳تایی، ۴تایی و ۵تایی را در مسیر یا چیدمان منظم ادامه می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-004",
+        "MA-G1-NUM-006"
+      ],
+      "relatedSections": [
+        18,
+        20,
+        21,
+        22,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PAT-004",
+      "domainCode": "PAT",
+      "domainTitleFa": "الگو و استدلال جبری آغازین",
+      "observableGoalFa": "شمارش گروهی ۶تایی، ۷تایی، ۸تایی و ۹تایی را ادامه/معکوس می‌کند و جای خالی را می‌یابد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PAT-003",
+        "MA-G1-CNT-006"
+      ],
+      "relatedSections": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-GEO-001",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "شکل‌های دوبعدی متداول، از جمله مربع، مثلث، دایره و مستطیل را تشخیص می‌دهد، دسته‌بندی می‌کند و نام آن‌ها را به شکل شفاهی/نوشتاری به‌کار می‌برد.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        4,
+        8,
+        24
+      ],
+      "pilotActivityIds": [
+        "g1-shapes-data-001-a1"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-GEO-002",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "گوشه‌ها و لبه‌ها/ضلع‌های شکل‌های ساده را می‌شمارد و شکل‌ها را مقایسه می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001"
+      ],
+      "relatedSections": [
+        4,
+        5,
+        24
+      ],
+      "pilotActivityIds": [
+        "g1-number-build-001-a5",
+        "g1-shapes-data-001-a2"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-GEO-003",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "با شبکه، شابلون، خط‌کش یا وصل‌کردن نقطه‌ها شکل ساده می‌سازد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-TOOL-001"
+      ],
+      "relatedSections": [
+        4,
+        8,
+        11,
+        17,
+        20,
+        24
+      ],
+      "pilotActivityIds": [
+        "g1-combine-remove-001-a5",
+        "g1-number-build-001-a4",
+        "g1-shapes-data-001-a3"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-GEO-004",
+      "domainCode": "GEO",
+      "domainTitleFa": "هندسه و درک فضایی",
+      "observableGoalFa": "تقارن/تصویر آینه‌ای را تشخیص می‌دهد و نیمه گمشده را کامل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-PAT-001"
+      ],
+      "relatedSections": [
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        20,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-DAT-001",
+      "domainCode": "DAT",
+      "domainTitleFa": "داده و بازنمایی",
+      "observableGoalFa": "داده‌های ساده را با چوب‌خط یا دسته‌بندی ثبت و تعداد هر دسته را می‌خواند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        4,
+        11,
+        15
+      ],
+      "pilotActivityIds": [
+        "g1-combine-remove-001-a7",
+        "g1-shapes-data-001-a4",
+        "g1-shapes-data-001-a6"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-DAT-002",
+      "domainCode": "DAT",
+      "domainTitleFa": "داده و بازنمایی",
+      "observableGoalFa": "جدول/شبکه ساده را با توجه به سطر، ستون، خانه و مقدار تکمیل یا تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-DAT-001",
+        "MA-G1-GEO-003"
+      ],
+      "relatedSections": [
+        3,
+        4,
+        8,
+        11,
+        15,
+        19,
+        25
+      ],
+      "pilotActivityIds": [
+        "g1-data-grid-002-a1",
+        "g1-number-build-001-a6",
+        "g1-shapes-data-001-a5"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-MEA-001",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "دو یا چند شیء را از نظر طول/بلندی مقایسه و از کوتاه به بلند مرتب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "relatedSections": [
+        8,
+        10,
+        17,
+        21
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-MEA-002",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "اندازه‌گیری‌های ساده را با واحدهای قراردادی/غیرقراردادی و خط‌کش تصویری تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-MEA-001",
+        "MA-G1-CNT-004"
+      ],
+      "relatedSections": [
+        17,
+        20,
+        21
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-MEA-003",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "رویدادها، فصل‌ها و فعالیت‌های روزانه را از نظر ترتیب زمانی مرتب می‌کند.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        17,
+        21,
+        24
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-MEA-004",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "ساعت تصویری را می‌خواند/تکمیل می‌کند، عقربه را در الگوی ساده دنبال می‌کند و مدت/ترتیب دو فعالیت را در موقعیت‌های کتاب مقایسه می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-MEA-003",
+        "MA-G1-CNT-004"
+      ],
+      "relatedSections": [
+        17,
+        21,
+        22,
+        24
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-MEA-005",
+      "domainCode": "MEA",
+      "domainTitleFa": "اندازه‌گیری، زمان و مقایسه",
+      "observableGoalFa": "دو شیء را از نظر سنگینی/سبکی مقایسه می‌کند و انتخاب خود را با تجربه/ابزار توضیح می‌دهد.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        24
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PRO-001",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "از یک تصویر/داستان، اشیا، تعدادها و تغییرهای مرتبط با مسئله را تشخیص می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "relatedSections": [
+        5,
+        6,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "pilotActivityIds": [
+        "g1-combine-remove-001-a3",
+        "g1-combine-remove-001-a8"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-PRO-002",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "برای مسئله یک نمایش مناسب مانند شیء، تصویر، چوب‌خط یا محور انتخاب می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-TOOL-001"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PRO-003",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "از موقعیت داستانی تشخیص می‌دهد که جمع، تفریق یا مقایسه لازم است و عبارت مناسب می‌سازد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-002",
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PRO-004",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "مسئله یک‌مرحله‌ای را حل و نتیجه را با داستان اولیه کنترل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-003"
+      ],
+      "relatedSections": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PRO-005",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "مسئله دو مرحله‌ای را به گام‌های کوچک‌تر تقسیم و به ترتیب حل می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-004",
+        "MA-G1-ADD-004",
+        "MA-G1-SUB-003"
+      ],
+      "relatedSections": [
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-PRO-006",
+      "domainCode": "PRO",
+      "domainTitleFa": "حل مسئله و توضیح راهبرد",
+      "observableGoalFa": "کافی‌بودن اطلاعات و وجود اطلاعات اضافی یا ناکافی را در مسئله تشخیص می‌دهد و پیش از حل، درباره امکان پاسخ‌گویی تصمیم می‌گیرد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-004"
+      ],
+      "relatedSections": [
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-TOOL-001",
+      "domainCode": "TOOL",
+      "domainTitleFa": "کار با ابزارهای ریاضی",
+      "observableGoalFa": "از انگشت، چینه، چوب‌خط، قاب پنج/ده‌خانه‌ای و اشیای شمارشی برای نمایش فکر خود استفاده می‌کند.",
+      "prerequisiteSkillIds": [],
+      "relatedSections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "pilotActivityIds": [
+        "g1-combine-remove-001-a6",
+        "g1-number-build-001-a2",
+        "g1-number-build-001-a3"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-TOOL-002",
+      "domainCode": "TOOL",
+      "domainTitleFa": "کار با ابزارهای ریاضی",
+      "observableGoalFa": "در فعالیت مناسب از خط‌کش، شابلون، محور یا ساعت تصویری استفاده می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-MEA-001"
+      ],
+      "relatedSections": [
+        4,
+        8,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "pilotActivityIds": [
+        "g1-combine-remove-001-a5",
+        "g1-number-build-001-a4",
+        "g1-shapes-data-001-a3"
+      ],
+      "implementationStatus": "draft_content_present",
+      "statusLabelFa": "فعالیت پیش‌نویس دارد؛ نیازمند بازبینی آموزگار"
+    },
+    {
+      "skillId": "MA-G1-TOOL-003",
+      "domainCode": "TOOL",
+      "domainTitleFa": "کار با ابزارهای ریاضی",
+      "observableGoalFa": "در فعالیت هدایت‌شده با صفحه‌کلید و نمایشگر ماشین‌حساب آشنا می‌شود و از آن برای مشاهده/بررسی الگو یا خروجی استفاده می‌کند؛ ابزار جایگزین فهم عدد نیست.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-006",
+        "MA-G1-ADD-002"
+      ],
+      "relatedSections": [
+        23
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-ADD-005",
+      "domainCode": "ADD",
+      "domainTitleFa": "تفکر جمعی",
+      "observableGoalFa": "مسئله‌های جمع با عددهای دورقمیِ مشاهده‌شده در بخش‌های پایانی را با مدل تصویری، ده‌تایی/یکی، محور یا راهبرد معتبر حل می‌کند و پاسخ را در متن مسئله تفسیر می‌کند.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-ADD-003",
+        "MA-G1-PRO-002"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    },
+    {
+      "skillId": "MA-G1-SUB-005",
+      "domainCode": "SUB",
+      "domainTitleFa": "تفکر تفریقی",
+      "observableGoalFa": "مسئله‌های تفریق دو‌رقمی یا چندمرحله‌ایِ بخش‌های پایانی را با نمایش ده‌تایی/یکی، شکل، چوب‌خط یا محور مدل و حل می‌کند؛ باقی‌مانده را در داستان توضیح می‌دهد.",
+      "prerequisiteSkillIds": [
+        "MA-G1-NUM-009",
+        "MA-G1-SUB-003",
+        "MA-G1-PRO-002"
+      ],
+      "relatedSections": [
+        19,
+        20,
+        24,
+        25
+      ],
+      "pilotActivityIds": [],
+      "implementationStatus": "planned",
+      "statusLabelFa": "فعالیت تولید نشده"
+    }
+  ],
+  "activityFamilySuggestions": {
+    "CNT": [
+      "شمارش لمسی و ردیابی شیء",
+      "جفت‌سازی یک‌به‌یک",
+      "تشخیص سریع مجموعه",
+      "حرکت جلو/عقب روی مسیر عددی",
+      "دسته‌بندی و شمارش گروهی"
+    ],
+    "NUM": [
+      "ساخت مقدار با انگشت و مهره",
+      "قاب پنج‌خانه‌ای/ده‌خانه‌ای",
+      "تطبیق مقدار و نماد",
+      "ساخت ده‌تایی و یکی",
+      "جایابی روی محور و جدول عدد"
+    ],
+    "ADD": [
+      "باهم‌گذاری دو دسته",
+      "حرکت رو به جلو روی محور",
+      "ترکیب با قاب ده‌خانه‌ای",
+      "مدل‌سازی مسئله داستانی"
+    ],
+    "SUB": [
+      "برداشتن از مجموعه",
+      "خط‌زدن و دیدن باقی‌مانده",
+      "حرکت رو به عقب روی محور",
+      "مدل‌سازی مسئله داستانی"
+    ],
+    "PAT": [
+      "ادامه الگوی دیداری",
+      "پیداکردن واحد تکرار",
+      "ساخت الگو با قطعه‌ها",
+      "پیش‌بینی خانه خالی"
+    ],
+    "GEO": [
+      "دسته‌بندی شکل‌ها",
+      "ساخت شکل با قطعه",
+      "شمارش ضلع و گوشه",
+      "تکمیل نیمه قرینه روی شبکه"
+    ],
+    "MEA": [
+      "مقایسه مستقیم اشیا",
+      "اندازه‌گیری با واحدهای تصویری",
+      "مرتب‌سازی رویدادهای روز",
+      "تنظیم ساعت تصویری",
+      "مقایسه وزن با ترازو تصویری"
+    ],
+    "DAT": [
+      "ثبت با چوب‌خط",
+      "تکمیل جدول و شبکه",
+      "خواندن نمایش تصویری داده"
+    ],
+    "PRO": [
+      "شنیدن/دیدن مسئله داستانی",
+      "انتخاب مدل مناسب",
+      "انتخاب عملیات از روی داستان",
+      "تقسیم مسئله به گام‌ها",
+      "تشخیص اطلاعات کافی/اضافی/ناکافی"
+    ],
+    "TOOL": [
+      "استفاده از انگشت و چینه",
+      "قاب پنج‌خانه‌ای و ده‌خانه‌ای",
+      "خط‌کش، شابلون و محور",
+      "ساعت تصویری و ماشین‌حساب هدایت‌شده"
+    ]
+  },
+  "lessonFlow": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان کوتاه",
+      "purposeFa": "مفهوم در یک موقعیت آشنا معرفی شود؛ بدون متن طولانی."
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربه عینی",
+      "purposeFa": "کودک اشیا را لمس کند، بشمارد، جابه‌جا کند یا گروه بسازد."
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "نمایش تصویری",
+      "purposeFa": "همان مفهوم با تصویر، انگشت، چوب‌خط، قاب پنج/ده‌خانه‌ای یا محور نمایش داده شود."
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "purposeFa": "نماد پس از آمادگی مفهومی معرفی شود."
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "purposeFa": "سرنخ تدریجی و بازخورد غیرتنبیهی."
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال یادگیری",
+      "purposeFa": "همان مهارت در تصویر یا داستان تازه به کار رود."
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری",
+      "purposeFa": "چند شاهد مستقل از فهم، دقت، استقلال و انتقال جمع‌آوری شود؛ آستانه عددی تسلط فعلاً تعیین نشود."
+    }
+  ],
+  "acceptanceEvidence": [
+    "درک مفهوم با شیء/تصویر",
+    "دقت در چند پرسش هم‌هدف",
+    "استقلال با حداقل راهنمایی",
+    "انتقال به مثال تازه"
+  ],
+  "masteryPolicyNoteFa": "تا پیش از طراحی آیتم‌ها، بازبینی متخصص و پایلوت با کودک، آستانه درصدی ثابت برای تسلط تعریف نشود."
+}

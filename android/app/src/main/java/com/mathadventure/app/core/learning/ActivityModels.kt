@@ -1,0 +1,274 @@
+package com.mathadventure.app.core.learning
+
+/** Whitelisted, data-only prompts. Unknown content types are rejected by the repository mapper. */
+sealed interface ActivityPrompt {
+    /** Tap events are recorded in event order, but counting correctness is order-independent. */
+    data class CountSequence(
+        val objectIds: List<String>,
+        val objectAssetId: String,
+        val layoutVariant: String = "grid",
+    ) : ActivityPrompt
+    data class CountTotal(
+        val objectCount: Int,
+        val objectAssetId: String,
+        val answerOptions: List<Int>,
+        val layoutVariant: String = "grid",
+        val questionMode: String = "count_total",
+    ) : ActivityPrompt
+    data class ContinuePattern(
+        val sequence: List<String>,
+        val answerOptions: List<String>,
+        val repeatingUnit: List<String> = emptyList(),
+        /** Optional stage-specific question for language/symbol linkage. */
+        val questionFa: String = "کدام شکل بعد از این می‌آید؟",
+        /** Human-readable labels keyed by stable answer option IDs; empty keeps the visual glyph choices. */
+        val answerLabels: Map<String, String> = emptyMap(),
+    ) : ActivityPrompt
+
+    data class CompareSets(
+        val leftCount: Int,
+        val rightCount: Int,
+        val objectAssetId: String,
+        val leftLabelFa: String,
+        val rightLabelFa: String,
+        val answerOptions: List<String>,
+    ) : ActivityPrompt
+
+    data class NumberNeighbor(
+        val shownNumber: Int,
+        val relation: NumberRelation,
+        val answerOptions: List<Int>,
+    ) : ActivityPrompt
+
+    data class CombineGroups(
+        val firstCount: Int,
+        val secondCount: Int,
+        val objectAssetId: String,
+        val answerOptions: List<Int>,
+    ) : ActivityPrompt
+
+    data class RemoveObjects(
+        val totalCount: Int,
+        val removedCount: Int,
+        val objectAssetId: String,
+        val answerOptions: List<Int>,
+    ) : ActivityPrompt
+
+    /** A small, source-traceable data representation shown as a tally or a row/column grid. */
+    data class DataGrid(
+        val categories: List<DataCategory>,
+        val questionFa: String,
+        val targetCategoryId: String,
+        val answerOptions: List<Int>,
+        val visualMode: String = "tally",
+    ) : ActivityPrompt
+
+    /** Shape identification and feature-counting use the same visual model with different questions. */
+    data class ShapeQuestion(
+        val shapeId: String,
+        val questionMode: String,
+        val answerOptions: List<String>,
+    ) : ActivityPrompt
+
+    /** Interpreting a short illustrated story before choosing a mathematical model. */
+    data class StoryChoice(
+        val storyFa: String,
+        val questionFa: String,
+        val options: List<StoryChoiceOption>,
+    ) : ActivityPrompt
+
+    /** One-object classification interaction used to introduce sorting into simple data work. */
+    data class CategorySort(
+        val itemAssetId: String,
+        val itemLabelFa: String,
+        val questionFa: String,
+        val categories: List<SortCategory>,
+        /** Multiple independently movable items; an empty list retains the legacy single-item prompt. */
+        val items: List<SortItem> = emptyList(),
+    ) : ActivityPrompt
+}
+
+data class DataCategory(
+    val categoryId: String,
+    val labelFa: String,
+    val count: Int,
+)
+
+data class StoryChoiceOption(
+    val optionId: String,
+    val labelFa: String,
+    val visualType: String,
+)
+
+data class SortCategory(
+    val categoryId: String,
+    val labelFa: String,
+)
+
+data class SortItem(
+    val itemId: String,
+    val itemAssetId: String,
+    val itemLabelFa: String,
+    val expectedCategoryId: String,
+    val glyphFa: String = "",
+)
+
+/** Whitelisted visual IDs and arrangements understood by the native prompt renderer. */
+object ActivityPromptVisualContract {
+    val objectAssetIds: Set<String> = setOf("bead.teal", "leaf.token", "token.default", "grid.point")
+    val countSequenceLayouts: Set<String> = setOf("grid", "scattered-not-overlapping", "shape-grid-square")
+    val countTotalLayouts: Set<String> = setOf("grid", "new-layout", "subitizing-dots", "five-frame", "finger-model")
+}
+
+enum class NumberRelation { BEFORE, AFTER }
+
+sealed interface ExpectedAnswer {
+    /** The learner must select every expected object exactly once; tap order is not assessed. */
+    data class UniqueIds(val values: Set<String>) : ExpectedAnswer
+    /** Kept for genuinely order-sensitive activities; not used by CountSequence. */
+    data class OrderedIds(val values: List<String>) : ExpectedAnswer
+    data class NumericValue(val acceptedValues: Set<Int>) : ExpectedAnswer
+    data class ExactChoice(val acceptedValues: Set<String>) : ExpectedAnswer
+    data class CategoryAssignments(val acceptedAssignments: Map<String, String>) : ExpectedAnswer
+}
+
+sealed interface ActivityResponse {
+    /** The list preserves tap-event order for evidence; evaluators may apply set semantics. */
+    data class OrderedIds(val values: List<String>) : ActivityResponse
+    data class NumericValue(val value: Int) : ActivityResponse
+    data class ExactChoice(val value: String) : ActivityResponse
+    data class CategoryAssignments(
+        val assignments: Map<String, String>,
+        val eventTrace: List<String> = emptyList(),
+    ) : ActivityResponse
+}
+
+enum class EvaluationResult {
+    CORRECT,
+    INCORRECT,
+    INCOMPLETE,
+    INVALID,
+}
+
+data class ActivityTask(
+    val activityId: String,
+    val lessonTitleFa: String,
+    val lessonId: String = "",
+    val objectiveFa: String = "",
+    val relatedSections: List<Int> = emptyList(),
+    val responseMode: String = "tap_select",
+    val activityVersion: Int = 1,
+    val skillIds: List<String>,
+    val instructionFa: String,
+    val prompt: ActivityPrompt,
+    val expectedAnswer: ExpectedAnswer,
+    val hintsFa: List<String>,
+    val correctFeedbackFa: String,
+    val incorrectFeedbackFa: String,
+    val explanationFa: String?,
+    val stageId: String = "guided_practice",
+    val componentIds: List<String> = emptyList(),
+    val sourceTracePages: List<Int> = emptyList(),
+)
+
+/**
+ * Pure domain evaluator. It calculates answer correctness only; it does not infer mastery.
+ * Mastery needs multiple evidence types and an approved, versioned education policy.
+ */
+object ActivityAnswerEvaluator {
+    fun evaluate(expected: ExpectedAnswer, response: ActivityResponse): EvaluationResult =
+        when {
+            expected is ExpectedAnswer.UniqueIds && response is ActivityResponse.OrderedIds -> {
+                when {
+                    response.values.isEmpty() -> EvaluationResult.INCOMPLETE
+                    response.values.size != response.values.distinct().size -> EvaluationResult.INVALID
+                    response.values.any { it !in expected.values } -> EvaluationResult.INVALID
+                    response.values.size < expected.values.size -> EvaluationResult.INCOMPLETE
+                    response.values.size > expected.values.size -> EvaluationResult.INVALID
+                    response.values.toSet() == expected.values -> EvaluationResult.CORRECT
+                    else -> EvaluationResult.INCORRECT
+                }
+            }
+            expected is ExpectedAnswer.OrderedIds && response is ActivityResponse.OrderedIds -> {
+                when {
+                    response.values.isEmpty() -> EvaluationResult.INCOMPLETE
+                    response.values.size < expected.values.size -> EvaluationResult.INCOMPLETE
+                    response.values.size != expected.values.size -> EvaluationResult.INVALID
+                    response.values.toSet().size != response.values.size -> EvaluationResult.INVALID
+                    expected.values.toSet().size != expected.values.size -> EvaluationResult.INVALID
+                    response.values == expected.values -> EvaluationResult.CORRECT
+                    else -> EvaluationResult.INCORRECT
+                }
+            }
+            expected is ExpectedAnswer.NumericValue && response is ActivityResponse.NumericValue ->
+                if (response.value in expected.acceptedValues) EvaluationResult.CORRECT else EvaluationResult.INCORRECT
+            expected is ExpectedAnswer.ExactChoice && response is ActivityResponse.ExactChoice ->
+                if (response.value in expected.acceptedValues) EvaluationResult.CORRECT else EvaluationResult.INCORRECT
+            expected is ExpectedAnswer.CategoryAssignments && response is ActivityResponse.CategoryAssignments -> {
+                val expectedAssignments = expected.acceptedAssignments
+                val actualAssignments = response.assignments
+                when {
+                    actualAssignments.isEmpty() || actualAssignments.size < expectedAssignments.size -> EvaluationResult.INCOMPLETE
+                    actualAssignments.keys.any { it !in expectedAssignments.keys } -> EvaluationResult.INVALID
+                    actualAssignments.values.any { it !in expectedAssignments.values } -> EvaluationResult.INVALID
+                    actualAssignments.keys != expectedAssignments.keys -> EvaluationResult.INCOMPLETE
+                    actualAssignments == expectedAssignments -> EvaluationResult.CORRECT
+                    else -> EvaluationResult.INCORRECT
+                }
+            }
+            else -> EvaluationResult.INVALID
+        }
+}
+
+/** One hint is revealed at a time. Exhaustion returns null; hints are never auto-revealed. */
+class HintSequence(private val hints: List<String>) {
+    private var nextIndex: Int = 0
+
+    val usedCount: Int
+        get() = nextIndex
+
+    fun revealNext(): String? {
+        if (nextIndex >= hints.size) return null
+        return hints[nextIndex++]
+    }
+}
+
+/** Canonical status labels from MA-02. The pilot records evidence but does not assign status. */
+
+/** A persisted learner response decoded from Room; safe to feed into deterministic feedback. */
+data class RecordedActivityAttempt(
+    val response: ActivityResponse,
+    val result: EvaluationResult,
+    val hintsUsed: Int,
+    val submittedAtEpochMillis: Long,
+) {
+    init {
+        require(result == EvaluationResult.CORRECT || result == EvaluationResult.INCORRECT)
+        require(hintsUsed >= 0)
+        require(submittedAtEpochMillis >= 0)
+    }
+}
+
+enum class SkillEvidenceStatus {
+    UNRECORDED,
+    FAMILIARIZING,
+    DEVELOPING,
+    INDEPENDENT,
+    STABLE,
+}
+
+/** A compact, non-mastery summary suitable for local evidence reporting. */
+data class ActivityEvidenceSummary(
+    val attemptCount: Int,
+    val correctAttemptCount: Int,
+    val incorrectAttemptCount: Int,
+    val hintsUsed: Int,
+    val distinctActivityIds: Set<String>,
+) {
+    init {
+        require(attemptCount >= 0)
+        require(correctAttemptCount >= 0 && incorrectAttemptCount >= 0)
+        require(correctAttemptCount + incorrectAttemptCount == attemptCount)
+        require(hintsUsed >= 0)
+    }
+}

@@ -1,0 +1,40 @@
+﻿Layer,Area,Scenario,Expected result,Test type,Priority,Status
+Domain,Evaluator,Correct / incorrect / invalid / incomplete across supported response types,Result enum matches expected contract,Unit,P0,Partial: pure Kotlin evaluator smoke checks pass; Gradle JUnit suite not run
+Domain,Skill Graph,"Duplicate skill ID, missing prereq, missing section skill",Graph diagnostics are explicit,Unit,P0,Implemented in domain checks
+Domain,Skill Graph,Source cycle CNT-006 / NUM-008,Cycle surfaced; unrelated target remains planable,Unit,P0,Implemented in domain checks
+Domain,Evidence,Retry same activity with increasing hints snapshots,Attempts sum; hint count uses per-activity maximum,Unit,P0,Implemented in domain checks
+Content,Pilot Pack,Seven sample activities with six renderer IDs,"All IDs, types, sections, lessons and answer options validate",Contract,P0,PASS
+Content,Semantic validator,Count/sequence/compare/neighbor/combine/remove expected answers agree with prompt data,Invalid content is rejected before rendering,Unit + Android JUnit,P0,Kotlin smoke PASS; 4 JUnit cases added but Gradle not run
+Content,Skill Graph,52 skills and 25 section mappings,All refs resolve; source cycle warns but does not auto-rewrite,Contract,P0,PASS
+Room,Migration,Legacy v1 to v4,Session/attempt evidence preserved; Outbox absent; activity_drafts created,SQLite exercise + Android instrumentation,P0,SQLite DDL PASS; Android instrumentation pending
+Room,Migration,Legacy v2 to v4,Session/attempt evidence preserved; Outbox removed; activity_drafts created,SQLite exercise + Android instrumentation,P0,SQLite DDL PASS; Android instrumentation pending
+Room,Migration,Legacy v3 to v4,activity_drafts created with FK/index; prior evidence remains,SQLite exercise + Android instrumentation,P0,SQLite DDL PASS; Android instrumentation pending
+Room,Resume,Save partial CountSequence taps and reopen database,Selected object order and count restore without creating an Attempt,Android instrumentation,P0,Test source added; not executed
+Room,Resume,Incorrect completed CountSequence after reopen,Selected objects and incorrect feedback state restore,Android instrumentation,P0,Test source added; not executed
+Room,Draft lifecycle,Correct answer/reset/advance/new session,Draft clears at the defined lifecycle boundaries and never enters Skill Evidence,Android instrumentation,P0,Test source added; not executed
+Room,Resume,Close and reopen database after correct answer,Completed activity skipped; next activity resumes,Android instrumentation,P0,Test source added; not executed
+Room,Content release,Start new contentReleaseId,Old session is not resumed,Android instrumentation,P0,Test source added; not executed
+Room,Guard,Submit stale activity after advancing,Write is rejected,Android instrumentation,P0,Test source added; not executed
+Room,Evidence,Correct and incorrect attempts in local storage,Evidence aggregate matches attempts; no mastery field,Android instrumentation,P0,Test source added; not executed
+UI,Renderer,Count sequence interaction,No duplicate taps; reset and complete work,Compose UI test,P0,Pending
+UI,Renderer,All choice-based renderers,"Tap option, feedback, hint, retry and next work",Compose UI test,P0,Pending
+UI,Navigation,Home -> Pilot -> Completion -> Home,Back stack and session state remain consistent,Compose UI test,P0,Pending
+Accessibility,RTL,Persian text + numeric expressions,No reversed arithmetic or clipped text,Device visual test,P0,Pending
+Accessibility,TalkBack,Primary actions and feedback semantics,Controls have useful labels and state descriptions,Manual + UI test,P0,Semantic labels added in v0.25; actual TalkBack/device verification pending
+Device,Layout,320/360/375/412dp and font scale,No critical overflow; targets remain usable,Device test,P1,Pending
+Content Review,Grade 1,Pilot objectives and activities mapped to source pages,Grade 1 educator approval recorded,Educational review,P0,Pending
+Pilot,Child usability,Supervised learner completes short path,Observed confusion and interaction issues are logged,Supervised study,P1,Pending
+Learning Engine,Feedback Engine,All seven Pilot prompt variants,Authored feedback remains visible with renderer-specific strategy; no diagnosis/mastery is inferred,Pure Kotlin + JUnit,P0,Pure Kotlin PASS; Gradle JUnit pending
+Room / ViewModel,Feedback persistence,Incorrect CountSequence and CountTotal attempt after DB reopen,Latest response is decoded and same feedback/retry state is rebuilt,Room instrumentation,P0,Test sources added; execution pending Android SDK
+UI,Feedback interaction,Incorrect → strategy → retry → correct → next activity,No retry cap; correct state exposes continue; hint remains manual,Compose UI / device,P0,Pending Emulator and TalkBack review
+Domain,Adaptive Learning,Single incorrect response; repeated errors in one activity; insufficient attempts,No adaptive cue is produced,Unit,P1,PASS: dependency-free checks in v0.23
+Domain,Adaptive Learning,Repeated incorrect responses across two activity IDs and three attempts,Optional support cue is produced,Unit,P1,PASS: dependency-free checks in v0.23
+Domain,Adaptive Learning,Later unassisted correct response; draft prerequisite graph; cycle in prerequisite closure,Cue is suppressed or prerequisite inference is skipped,Unit,P1,PASS: dependency-free checks in v0.23
+UI,Activity Review,Child selects an authored activity from Review Library,Selected activity opens in independent review mode; main session cursor and completion remain unchanged,Compose UI / manual,P1,Implemented in source; runtime execution pending
+Room / Repository,Review draft restore,Partial CountSequence selection and hint state survive app/process recreation,Review draft restores independently from the main activity draft,Room instrumentation,P1,Test source added in v0.24; execution pending Android SDK/Emulator
+Room / Repository,Review attempt isolation,Incorrect and correct review attempts are persisted separately,"Main attempts, completion, session cursor and Skill Evidence remain unchanged",Room instrumentation + repository,P0,"SQLite isolation check PASS; instrumentation source added, execution pending"
+Database Migration,Room v4 to v5,"Existing sessions, attempts and activity drafts survive v4→v5 migration",Two independent review tables and three indexes are created; legacy learning evidence is preserved,SQLite migration + Room instrumentation,P0,SQLite migration check PASS; Room instrumentation execution pending
+Domain / ViewModel,Review mode navigation,Finish or exit a review activity,Returns to Review Library; does not call main-session advance,Static validation + Compose UI,P1,Static validation PASS; Compose runtime pending
+Accessibility,Semantic grouping,CountTotal dot grid,"Screen reader announces one group count, not individual decorative dots",Pure Kotlin text checks + manual device QA,P0,Text helper PASS after execution; Compose/TalkBack pending
+Accessibility,Semantic grouping,CompareSets / CombineGroups / RemoveObjects,Group labels and arithmetic context are announced in Persian,Pure Kotlin text checks + manual device QA,P0,Text helper PASS after execution; Compose/TalkBack pending
+Accessibility,CountSequence semantics,Tap each count object once,Each object has a stable label and counted/uncounted state,Manual TalkBack + UI test,P0,Code semantics added; device verification pending

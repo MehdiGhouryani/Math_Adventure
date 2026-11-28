@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Small checksum-verifying Gradle bootstrap for this repository.
+# It uses the official Gradle distribution SHA-256; it is not the standard wrapper JAR.
+set -euo pipefail
+
+VERSION="9.8.2"
+EXPECTED_SHA256="21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607"
+GRADLE_USER_HOME="${GRADLE_USER_HOME:-${HOME}/.gradle}"
+CACHE_DIR="${GRADLE_USER_HOME}/wrapper/dists/math-adventure-gradle/${VERSION}"
+GRADLE_HOME="${CACHE_DIR}/gradle-${VERSION}"
+GRADLE_BIN="${GRADLE_HOME}/bin/gradle"
+APP_HOME="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ ! -x "$GRADLE_BIN" ]]; then
+  mkdir -p "$CACHE_DIR"
+  TMP_DIR="$(mktemp -d "${CACHE_DIR}/download.XXXXXX")"
+  trap 'rm -rf "$TMP_DIR"' EXIT
+  ZIP_PATH="${TMP_DIR}/gradle-${VERSION}-bin.zip"
+  URL="https://services.gradle.org/distributions/gradle-${VERSION}-bin.zip"
+
+  if command -v curl >/dev/null 2>&1; then
+    curl --fail --location --retry 3 --output "$ZIP_PATH" "$URL"
+  elif command -v wget >/dev/null 2>&1; then
+    wget --https-only -O "$ZIP_PATH" "$URL"
+  else
+    echo "curl or wget is required to download the pinned Gradle distribution." >&2
+    exit 2
+  fi
+
+  if command -v sha256sum >/dev/null 2>&1; then
+    ACTUAL_SHA256="$(sha256sum "$ZIP_PATH" | awk '{print $1}')"
+  elif command -v shasum >/dev/null 2>&1; then
+    ACTUAL_SHA256="$(shasum -a 256 "$ZIP_PATH" | awk '{print $1}')"
+  else
+    echo "sha256sum or shasum is required to verify the Gradle distribution." >&2
+    exit 2
+  fi
+
+  if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
+    echo "Gradle distribution checksum mismatch. Expected ${EXPECTED_SHA256}, got ${ACTUAL_SHA256}." >&2
+    exit 3
+  fi
+
+  unzip -q "$ZIP_PATH" -d "$TMP_DIR"
+  rm -rf "$GRADLE_HOME"
+  mv "$TMP_DIR/gradle-${VERSION}" "$GRADLE_HOME"
+fi
+
+cd "$APP_HOME"
+exec "$GRADLE_BIN" "$@"

@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Validate the source-traceable Grade 1 curriculum map and its pilot references."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAP_PATH = ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json"
+GRAPH_PATH = ROOT / "android/app/src/main/assets/grade1_skill_graph.v1.sample.json"
+PILOT_PATH = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
+
+
+def load(path: Path):
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def main() -> None:
+    curriculum = load(MAP_PATH)
+    graph = load(GRAPH_PATH)
+    pilot = load(PILOT_PATH)
+
+    assert curriculum["status"] == "draft_requires_educator_review"
+    assert len(curriculum["worlds"]) == 5
+    assert len(curriculum["sections"]) == 25
+    assert len(curriculum["skills"]) == 52
+
+    skills = {item["skillId"]: item for item in curriculum["skills"]}
+    graph_skills = {item["skillId"] for item in graph["skills"]}
+    assert set(skills) == graph_skills, "Curriculum map skill registry must match the source graph"
+    assert len(skills) == len(curriculum["skills"]), "Duplicate skill IDs"
+
+    worlds = {item["worldId"] for item in curriculum["worlds"]}
+    assert len(worlds) == 5
+    seen_sections = set()
+    for section in curriculum["sections"]:
+        number = section["sectionNumber"]
+        assert number not in seen_sections, f"Duplicate section {number}"
+        seen_sections.add(number)
+        assert section["worldId"] in worlds
+        assert section["printedPages"][0] <= section["printedPages"][1]
+        assert set(section["skillIds"]).issubset(skills)
+
+    pilot_activity_by_id = {}
+    pilot_skill_to_activities: dict[str, set[str]] = {}
+    traced_section_to_activities: dict[int, set[str]] = {}
+    traced_section_to_skills: dict[int, set[str]] = {}
+    for lesson in pilot["lessons"]:
+        for activity in lesson["activities"]:
+            activity_id = activity["activityId"]
+            pilot_activity_by_id[activity_id] = activity
+            for skill_id in activity["skillIds"]:
+                pilot_skill_to_activities.setdefault(skill_id, set()).add(activity_id)
+            for section_number in activity["sourceTrace"]["sectionNumbers"]:
+                traced_section_to_activities.setdefault(section_number, set()).add(activity_id)
+                traced_section_to_skills.setdefault(section_number, set()).update(activity["skillIds"])
+
+    for skill_id, skill in skills.items():
+        assert set(skill["pilotActivityIds"]) == pilot_skill_to_activities.get(skill_id, set()), skill_id
+        assert set(skill["prerequisiteSkillIds"]).issubset(skills), f"Unknown prerequisite for {skill_id}"
+
+    for section in curriculum["sections"]:
+        number = section["sectionNumber"]
+        assert set(section["pilotActivityIds"]) == traced_section_to_activities.get(number, set()), number
+        assert set(section["pilotSkillIds"]) == traced_section_to_skills.get(number, set()), number
+
+    summary = curriculum["coverageSummary"]
+    assert summary["sectionCount"] == 25
+    assert summary["skillCount"] == 52
+    assert summary["pilotLessonCount"] == len(pilot["lessons"])
+    assert summary["pilotActivityCount"] == sum(len(lesson["activities"]) for lesson in pilot["lessons"])
+    assert summary["skillsWithDraftActivities"] == len(pilot_skill_to_activities)
+    assert summary["skillsWithoutActivities"] == 52 - len(pilot_skill_to_activities)
+    assert summary["sectionsWithDraftActivities"] == len(traced_section_to_activities)
+
+    print("PASS: 5 worlds, 25 sections, 52 skills and all pilot traces are consistent.")
+
+
+if __name__ == "__main__":
+    main()

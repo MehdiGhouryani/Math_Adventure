@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-counting-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "MA-02-v0.4",
+    "sourceRegister": "MA-02-Source-Coverage-Register-FA-v0.4",
+    "bookCode": "105",
+    "printEdition": 16,
+    "sectionNumbers": [
+      1
+    ],
+    "printedPages": [
+      1,
+      7
+    ],
+    "noteFa": "عنوان بخش تحلیلی/کاری داخلی است؛ محتوای رسانه‌ای این درس اصیل و نیازمند بازبینی آموزگار است."
+  },
+  "skillIds": [
+    "MA-G1-CNT-001",
+    "MA-G1-CNT-002"
+  ],
+  "objectiveFa": "کودک هر شیء را دقیقاً یک‌بار می‌شمارد و عدد آخر را به‌عنوان تعداد کل مجموعه بیان یا انتخاب می‌کند.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "آشنایی با موقعیت شمارش و نقش کودک در کمک به راهنمای باغ.",
+      "experienceFa": "راهنمای باغ چند مهره آبی در مسیر پیدا کرده و از کودک می‌خواهد چیزی جا نماند.",
+      "draftInstructionFa": "راهنمای باغ چند مهرهٔ آبی پیدا کرده است. کمکش کن هیچ‌کدام جا نمانند.",
+      "visuals": [
+        "world_counting_garden",
+        "mascot_point"
+      ],
+      "components": [
+        "StoryScene",
+        "MascotGuide",
+        "AudioInstruction",
+        "ReplayAudioButton"
+      ],
+      "audioRequired": true,
+      "primaryActionFa": "شروع شمارش",
+      "evidence": [],
+      "activityIds": [],
+      "runtimeLinkStatus": "session_milestone_or_summary_only_runtime_not_verified",
+      "implementationGapFa": "این مرحله Attempt مستقل تولید نمی‌کند؛ زمینه‌سازی/مرور شواهد بدون نمره است."
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربه عینی",
+      "status": "draft",
+      "skillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "objectiveFa": "هر شیء را دقیقاً یک‌بار لمس و شمارش کن.",
+      "experienceFa": "همهٔ مهره‌ها را یکی‌یکی لمس کن؛ ترتیب لمس مهم نیست.",
+      "visuals": [
+        "bead.teal"
+      ],
+      "components": [
+        "HandsOnBoard",
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay",
+        "CountedTray"
+      ],
+      "interaction": {
+        "type": "tap_unique_set",
+        "objectIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ],
+        "tapOrderMatters": false,
+        "completeWhen": "all_expected_ids_selected_once"
+      },
+      "misconceptions": [
+        "missed_object",
+        "duplicate_tap"
+      ],
+      "audioRequired": true,
+      "evidence": [
+        "coverage",
+        "uniqueness",
+        "attemptCount",
+        "hintUse"
+      ],
+      "activityIds": [
+        "g1-counting-001-a1"
+      ],
+      "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
+      "responseMode": "tap_select",
+      "interactionType": "count_objects",
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است."
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "نمایش تصویری",
+      "status": "draft",
+      "skillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "objectiveFa": "پس از دیدن مجموعه، تعداد کل را انتخاب کن.",
+      "experienceFa": "پنج برگ در چیدمان تصویری تازه دیده می‌شوند؛ کودک تعداد کل را انتخاب می‌کند.",
+      "visuals": [
+        "five_frame_vector",
+        "finger_model_vector"
+      ],
+      "components": [
+        "VisualModelHost",
+        "FiveFrame",
+        "FingerModel",
+        "OneToOneConnector"
+      ],
+      "audioRequired": false,
+      "evidence": [
+        "visual_model_alignment"
+      ],
+      "activityIds": [
+        "g1-counting-001-a2"
+      ],
+      "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
+      "responseMode": "tap_select",
+      "interactionType": "count_objects",
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است."
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "skillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "objectiveFa": "تعداد کل پنج برگ را با نماد عددی مناسب پیوند بده.",
+      "experienceFa": "قاب پنج‌تایی پنج برگ را نشان می‌دهد؛ کودک نماد عدد ۵ را انتخاب می‌کند.",
+      "visuals": [
+        "persian_digit_card_dynamic"
+      ],
+      "components": [
+        "PersianNumeralCard",
+        "QuantitySymbolMatcher",
+        "AccessibleChoice",
+        "PersianNumberText"
+      ],
+      "audioRequired": true,
+      "evidence": [
+        "correctness",
+        "attemptCount"
+      ],
+      "primaryActionFa": "حالا تمرین کنیم",
+      "assessmentNoteFa": "این مرحله آموزش/پیوند نماد است، نه سنجش مستقل؛ سنجش تعداد کل در مراحل ۵ و ۶ انجام می‌شود.",
+      "activityIds": [
+        "g1-counting-001-a4"
+      ],
+      "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
+      "responseMode": "tap_select",
+      "interactionType": "count_objects",
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است."
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "skillIds": [
+        "MA-G1-CNT-003"
+      ],
+      "objectiveFa": "یک مجموعهٔ کوچک را در چیدمان آشنا سریع تشخیص بده.",
+      "experienceFa": "سه مهره در چیدمان نقطه‌ای؛ تشخیص سریع مقدار کوچک بدون لمس تک‌تک اشیا.",
+      "visuals": [
+        "bead.teal",
+        "mascot_hint"
+      ],
+      "components": [
+        "GuidedPracticeShell",
+        "CountingBoard",
+        "HintPanel",
+        "FeedbackPanel",
+        "RetryAction"
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "textFa": "از یک شیء شروع کن و بعدی‌ها را یکی‌یکی پیدا کن."
+        },
+        {
+          "level": 2,
+          "textFa": "هر چیزی را که شمردی علامت بزن تا دوباره نشماری."
+        }
+      ],
+      "audioRequired": true,
+      "evidence": [
+        "correctness",
+        "attemptCount",
+        "hintUse",
+        "independence"
+      ],
+      "interaction": {
+        "type": "tap_unique_then_numeric_choice",
+        "objectIds": [
+          "g1",
+          "g2",
+          "g3"
+        ],
+        "tapOrderMatters": false,
+        "expectedTotal": 3
+      },
+      "responseMode": "tap_select",
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است.",
+      "activityIds": [
+        "g1-counting-001-a3"
+      ],
+      "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
+      "interactionType": "count_objects"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال یادگیری",
+      "status": "draft",
+      "skillIds": [
+        "MA-G1-CNT-001"
+      ],
+      "objectiveFa": "در چیدمانی تازه، هر برگ را فقط یک بار بشمار.",
+      "experienceFa": "پنج برگ در چیدمانی پراکنده؛ کودک هر برگ را یک‌بار لمس می‌کند.",
+      "visuals": [
+        "leaf.token",
+        "mascot_point"
+      ],
+      "components": [
+        "TransferScene",
+        "VariantBoard",
+        "CountableToken",
+        "TouchTraceOverlay",
+        "QuantitySymbolMatcher"
+      ],
+      "interaction": {
+        "type": "tap_unique_then_numeric_choice",
+        "objectIds": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5"
+        ],
+        "tapOrderMatters": false,
+        "expectedTotal": 5
+      },
+      "audioRequired": true,
+      "evidence": [
+        "transferSuccess",
+        "coverage",
+        "uniqueness",
+        "correctness",
+        "hintUse"
+      ],
+      "responseMode": "tap_select",
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است.",
+      "activityIds": [
+        "g1-counting-001-a5"
+      ],
+      "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
+      "interactionType": "count_objects"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری",
+      "status": "draft",
+      "skillIds": [
+        "MA-G1-CNT-001",
+        "MA-G1-CNT-002"
+      ],
+      "objectiveFa": "جمع‌آوری چند شاهد مستقل درباره فهم، دقت، استقلال و انتقال بدون تعیین آستانه عددی تأییدنشده.",
+      "experienceFa": "نمایش خلاصه شاهدهای دو مهارت به‌صورت جدا؛ تعیین وضعیت نهایی فقط بر اساس سیاست تأییدشده آینده.",
+      "visuals": [
+        "mascot_success"
+      ],
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult",
+        "NextStepAction"
+      ],
+      "evidence": [
+        "conceptUnderstanding",
+        "correctness",
+        "independence",
+        "transfer",
+        "reviewDue"
+      ],
+      "masteryPolicyVersion": null,
+      "noAutoMasteryPromotion": true,
+      "audioRequired": false,
+      "independentEvidencePlan": [
+        {
+          "sourceStage": 2,
+          "skillId": "MA-G1-CNT-001",
+          "type": "unique_complete_touch_set",
+          "context": "four_teal_beads",
+          "supportLevel": "instruction_only",
+          "status": "planned"
+        },
+        {
+          "sourceStage": 5,
+          "skillId": "MA-G1-CNT-001",
+          "type": "unique_complete_touch_set",
+          "context": "three_teal_beads_new_layout",
+          "supportLevel": "hint_available_and_recorded",
+          "status": "planned"
+        },
+        {
+          "sourceStage": 5,
+          "skillId": "MA-G1-CNT-002",
+          "type": "select_total_after_count",
+          "context": "three_teal_beads_new_layout",
+          "supportLevel": "hint_available_and_recorded",
+          "status": "planned"
+        },
+        {
+          "sourceStage": 6,
+          "skillId": "MA-G1-CNT-001",
+          "type": "transfer_to_leaf_context",
+          "context": "five_leaf_variant",
+          "supportLevel": "transfer",
+          "status": "planned"
+        },
+        {
+          "sourceStage": 6,
+          "skillId": "MA-G1-CNT-002",
+          "type": "select_total_after_count",
+          "context": "five_leaf_variant",
+          "supportLevel": "transfer",
+          "status": "planned"
+        }
+      ],
+      "activityIds": [],
+      "runtimeLinkStatus": "session_milestone_or_summary_only_runtime_not_verified",
+      "implementationGapFa": "این مرحله Attempt مستقل تولید نمی‌کند؛ زمینه‌سازی/مرور شواهد بدون نمره است."
+    }
+  ]
+}

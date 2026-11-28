@@ -1,0 +1,51 @@
+name: Backend checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.16-alpine
+        env:
+          POSTGRES_DB: math_adventure_test
+          POSTGRES_USER: ma_test
+          POSTGRES_PASSWORD: ma_test_only_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ma_test -d math_adventure_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26.13.1
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install --no-audit --no-fund
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+      - name: Run pure contract and idempotency tests
+        working-directory: backend
+        run: npm test
+      - name: Run versioned PostgreSQL migrations
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://ma_test:ma_test_only_password@127.0.0.1:5432/math_adventure_test
+        run: npm run db:migrate
+      - name: Run authenticated PostgreSQL API integration tests
+        working-directory: backend
+        env:
+          DATABASE_URL_TEST: postgresql://ma_test:ma_test_only_password@127.0.0.1:5432/math_adventure_test
+        run: npm run test:integration

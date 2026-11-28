@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Validate Math Adventure repository contracts, pilot content and backlog links."""
+from pathlib import Path
+import csv, json, re, sys
+from jsonschema import Draft202012Validator, FormatChecker
+from docx import Document
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRACTS = ROOT / "contracts"
+SCHEMA = json.loads((CONTRACTS / "activity.schema.json").read_text(encoding="utf-8"))
+SAMPLE = json.loads((CONTRACTS / "pilot_pack_01.sample.json").read_text(encoding="utf-8"))
+MA02 = ROOT / "01_Product_Documentation" / "MA-02-Grade1-Curriculum-Blueprint-FA-v0.4.docx"
+BACKLOG = ROOT / "08_Implementation_Plan" / "backlog" / "IMPLEMENTATION_BACKLOG.csv"
+EXPECTED_PILOT_SKILLS = {
+    "MA-G1-CNT-001", "MA-G1-CNT-002", "MA-G1-CNT-003", "MA-G1-CNT-004", "MA-G1-CNT-005",
+    "MA-G1-DAT-001", "MA-G1-DAT-002", "MA-G1-GEO-001", "MA-G1-GEO-002", "MA-G1-GEO-003",
+    "MA-G1-NUM-003", "MA-G1-NUM-007", "MA-G1-PAT-001", "MA-G1-PRO-001",
+    "MA-G1-ADD-001", "MA-G1-SUB-001", "MA-G1-TOOL-001", "MA-G1-TOOL-002",
+}
+
+errors=[]
+validator=Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+all_activities=[]
+activity_ids=[]
+activity_types=set()
+used_skills=set()
+for lesson in SAMPLE.get("lessons",[]):
+    used_skills.update(lesson.get("skillIds",[]))
+    for act in lesson.get("activities",[]):
+        all_activities.append(act)
+        activity_ids.append(act.get("activityId"))
+        activity_types.add((act.get("interaction") or {}).get("type"))
+        used_skills.update(act.get("skillIds",[]))
+        for err in validator.iter_errors(act):
+            errors.append(f"Activity {act.get('activityId')}: {err.message}")
+if len(activity_ids) != len(set(activity_ids)):
+    errors.append("Duplicate activityId in Pilot Pack")
+if used_skills != EXPECTED_PILOT_SKILLS:
+    errors.append(f"Pilot skills mismatch: expected {sorted(EXPECTED_PILOT_SKILLS)}, found {sorted(used_skills)}")
+if len(all_activities) != 41:
+    errors.append(f"Expected 41 executable draft World 1 activities, found {len(all_activities)}")
+if len(SAMPLE.get("lessons", [])) != 7:
+    errors.append(f"Expected 7 draft World 1 lessons, found {len(SAMPLE.get('lessons', []))}")
+if len(activity_types) != 10:
+    errors.append(f"Expected 10 registered renderer types in World 1, found {sorted(activity_types)}")
+
+# v0.31 explicit 7-stage traceability: report gaps; never infer a missing task.
+EXPECTED_STAGE_IDS = [
+    "story_context", "hands_on", "visual_representation", "language_symbol",
+    "guided_practice", "learning_transfer", "learning_evidence",
+]
+activity_index = {activity.get("activityId"): activity for activity in all_activities}
+stage_count = 0
+activity_backed_stages = 0
+for lesson in SAMPLE.get("lessons", []):
+    stages = lesson.get("stageMap", [])
+    stage_count += len(stages)
+    if [stage.get("stageId") for stage in stages] != EXPECTED_STAGE_IDS:
+        errors.append(f"Lesson {lesson.get('lessonId')} must declare all seven Stage IDs in canonical order")
+    for stage in stages:
+        if not stage.get("objectiveFa") or not stage.get("experienceFa") or not stage.get("evidenceMethodFa"):
+            errors.append(f"Stage {stage.get('stageId')} of {lesson.get('lessonId')} is missing objective, experience or evidence notes")
+        linked_ids = stage.get("activityIds", [])
+        if len(linked_ids) != len(set(linked_ids)):
+            errors.append(f"Stage {stage.get('stageId')} of {lesson.get('lessonId')} has duplicate Activity IDs")
+        linked = [activity_index.get(activity_id) for activity_id in linked_ids]
+        if any(activity is None for activity in linked):
+            errors.append(f"Stage {stage.get('stageId')} of {lesson.get('lessonId')} references an unknown Activity ID")
+        elif any(activity.get("stageId") != stage.get("stageId") or activity.get("lessonId", lesson.get('lessonId')) != lesson.get("lessonId") for activity in linked):
+            errors.append(f"Stage {stage.get('stageId')} of {lesson.get('lessonId')} references a task owned by another stage/lesson")
+        if linked_ids:
+            activity_backed_stages += 1
+            actual_skills = {skill for activity in linked for skill in activity.get("skillIds", [])}
+            if set(stage.get("skillIds", [])) != actual_skills:
+                errors.append(f"Stage {stage.get('stageId')} Skill IDs do not match its linked Activities")
+        else:
+            if stage.get("stageId") in {"story_context", "learning_evidence"}:
+                if stage.get("completionMode") == "activity_attempt":
+                    errors.append(f"Non-activity milestone {stage.get('stageId')} must not declare activity_attempt")
+            else:
+                errors.append(f"Required learning stage {stage.get('stageId')} of {lesson.get('lessonId')} has no Activity ID")
+if stage_count != 49:
+    errors.append(f"Expected 49 World 1 Stage slots (7 lessons × 7 stages), found {stage_count}")
+if activity_backed_stages != 35:
+    errors.append(f"Expected all 35 non-story/non-evidence stages to link executable Activities, found {activity_backed_stages}")
+
+# Targeted regression contract checks for the v0.28 JSON/Kotlin/Compose parity defects.
+by_activity_id = {a.get("activityId"): a for a in all_activities}
+count_sequence = by_activity_id.get("g1-counting-001-a1", {})
+if count_sequence:
+    interaction = count_sequence.get("interaction", {})
+    prompt = interaction.get("promptData", {})
+    answer = count_sequence.get("answerKey", {})
+    expected_ids = [obj.get("id") for obj in prompt.get("objects", [])]
+    if prompt.get("layoutVariant") != "scattered-not-overlapping":
+        errors.append("CountSequence must declare its intended scattered-not-overlapping layout")
+    if answer.get("evaluationType") != "unique_selection":
+        errors.append("CountSequence must evaluate unique object selection, not tap order")
+    expected_answer_ids = answer.get("expected", [])
+    if (
+        len(expected_ids) != len(set(expected_ids))
+        or len(expected_answer_ids) != len(set(expected_answer_ids))
+        or set(expected_answer_ids) != set(expected_ids)
+    ):
+        errors.append("CountSequence expected IDs must match every prompt object exactly once")
+    duplicate_answer_fixture = json.loads(json.dumps(count_sequence))
+    duplicate_answer_fixture["answerKey"]["expected"] = expected_answer_ids + expected_answer_ids[:1]
+    if not list(validator.iter_errors(duplicate_answer_fixture)):
+        errors.append("CountSequence schema must reject duplicate expected object IDs")
+
+count_total = by_activity_id.get("g1-counting-001-a2", {})
+if count_total:
+    prompt = count_total.get("interaction", {}).get("promptData", {})
+    if prompt.get("assetId") != "leaf.token" or prompt.get("layoutVariant") != "new-layout":
+        errors.append("CountTotal leaf activity must preserve its authored asset and new-layout variant")
+    if "برگ" not in count_total.get("instruction", {}).get("textFa", ""):
+        errors.append("CountTotal instruction must name the leaf objects shown by its asset")
+
+# ContinuePattern language/symbol variants must expose a complete Persian label for each stable choice ID.
+for activity in all_activities:
+    interaction = activity.get("interaction", {})
+    prompt = interaction.get("promptData", {})
+    if interaction.get("type") == "continue_pattern" and prompt.get("answerLabels"):
+        options = prompt.get("answerOptions", [])
+        labels = prompt.get("answerLabels", {})
+        if set(labels) != set(options):
+            errors.append(f"{activity.get('activityId')} answerLabels keys must exactly match answerOptions")
+        if any(not isinstance(label, str) or not label.strip() for label in labels.values()):
+            errors.append(f"{activity.get('activityId')} contains an empty/non-text answer label")
+
+compare = by_activity_id.get("g1-compare-sets-001-a1", {})
+if compare:
+    prompt = compare.get("interaction", {}).get("promptData", {})
+    answer = compare.get("answerKey", {})
+    instruction = compare.get("instruction", {}).get("textFa", "")
+    if prompt.get("leftCount") == prompt.get("rightCount") and answer.get("expected") == "equal":
+        if "بیشتر" in instruction or "کمتر" in instruction:
+            errors.append("Equal CompareSets instruction must not presuppose a greater/lesser group")
+
+# Validate the source-derived Skill Graph without rewriting its prerequisites.
+GRAPH = ROOT / "android" / "app" / "src" / "main" / "assets" / "grade1_skill_graph.v1.sample.json"
+try:
+    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph_skills = graph.get("skills", [])
+    graph_ids = {x.get("skillId") for x in graph_skills}
+    if len(graph_skills) != 52 or len(graph_ids) != 52:
+        errors.append(f"Skill Graph must contain 52 unique skills, found {len(graph_skills)} / {len(graph_ids)}")
+    sections = graph.get("sectionSkillMap", [])
+    if len(sections) != 25 or {x.get("sectionNumber") for x in sections} != set(range(1, 26)):
+        errors.append("Skill Graph must map all 25 textbook sections exactly once")
+    missing_prerequisites = sorted({p for x in graph_skills for p in x.get("prerequisiteSkillIds", []) if p not in graph_ids})
+    if missing_prerequisites:
+        errors.append(f"Skill Graph has missing prerequisite references: {missing_prerequisites}")
+    missing_section_skills = sorted({sid for x in sections for sid in x.get("skillIds", []) if sid not in graph_ids})
+    if missing_section_skills:
+        errors.append(f"Section map has unknown skills: {missing_section_skills}")
+    missing_pilot_graph_skills = sorted(used_skills - graph_ids)
+    if missing_pilot_graph_skills:
+        errors.append(f"Pilot references skills missing from Skill Graph: {missing_pilot_graph_skills}")
+    # Detect, report and preserve cycles; never auto-correct curriculum prerequisites in CI.
+    graph_by_id = {x["skillId"]: x for x in graph_skills}
+    graph_state, graph_stack, graph_cycles = {}, [], []
+    def visit_skill(skill_id):
+        state = graph_state.get(skill_id, 0)
+        if state == 2:
+            return
+        if state == 1:
+            start = graph_stack.index(skill_id)
+            cycle = graph_stack[start:] + [skill_id]
+            fingerprint = tuple(sorted(set(cycle[:-1])))
+            if fingerprint not in {tuple(sorted(set(c[:-1]))) for c in graph_cycles}:
+                graph_cycles.append(cycle)
+            return
+        graph_state[skill_id] = 1
+        graph_stack.append(skill_id)
+        for prerequisite in graph_by_id.get(skill_id, {}).get("prerequisiteSkillIds", []):
+            if prerequisite in graph_by_id:
+                visit_skill(prerequisite)
+        graph_stack.pop()
+        graph_state[skill_id] = 2
+    for skill_id in graph_by_id:
+        visit_skill(skill_id)
+    if not graph_cycles:
+        errors.append("Expected the current MA-02 v0.4 CNT-006 / NUM-008 prerequisite cycle to remain visible for review")
+    else:
+        print("Skill graph warnings (preserved, not auto-fixed):")
+        for cycle in graph_cycles:
+            print("- " + " -> ".join(cycle))
+except Exception as exc:
+    errors.append(f"Skill Graph cannot be loaded/validated: {exc}")
+
+
+# The root contracts directory is canonical; the documentation folder keeps a reference snapshot.
+for name in ("activity.schema.json", "pilot_pack_01.sample.json"):
+    snapshot = ROOT / "04_Technical_Documentation" / "contracts" / name
+    canonical = CONTRACTS / name
+    if snapshot.exists() and canonical.read_bytes() != snapshot.read_bytes():
+        errors.append(f"Contract snapshot drift: {name}")
+
+# The Android app must execute the canonical Pilot Pack, not a smaller stale copy.
+runtime_pack = ROOT / "android" / "app" / "src" / "main" / "assets" / "pilot_pack_01.sample.json"
+if runtime_pack.exists() and runtime_pack.read_bytes() != (CONTRACTS / "pilot_pack_01.sample.json").read_bytes():
+    errors.append("Android runtime Pilot Pack drift: sync it with contracts/pilot_pack_01.sample.json")
+
+# When running from the full project, cross-check skill IDs against MA-02.
+# The standalone Android source bundle intentionally omits product DOCX files.
+source_skills=set()
+if MA02.is_file():
+    doc=Document(MA02)
+    source_text='\n'.join([p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells])
+    source_skills=set(re.findall(r"MA-G1-[A-Z]+-[0-9]{3}", source_text))
+    missing=sorted(used_skills-source_skills)
+    if missing: errors.append(f"Pilot references unknown MA-02 skill IDs: {missing}")
+    if len(source_skills) != 52: errors.append(f"Expected 52 unique MA-02 skills in this draft, found {len(source_skills)}")
+else:
+    print("NOTE: MA-02 DOCX source cross-check skipped (standalone Android source bundle)")
+
+# The active MVP is local-first. OpenAPI is retained only in the deferred archive.
+if (CONTRACTS / "openapi.yaml").exists():
+    errors.append("Active contracts must not expose the deferred remote API; keep OpenAPI in the archive")
+
+# Backlog integrity is checked when the full project plan is present.
+rows=[]
+if BACKLOG.is_file():
+    rows=list(csv.DictReader(BACKLOG.open(encoding='utf-8-sig',newline='')))
+    ids=[r['Task_ID'] for r in rows]
+    idset=set(ids)
+    if len(ids)!=len(idset): errors.append('Duplicate backlog Task_ID found')
+    for r in rows:
+        deps=[x.strip() for x in r['Dependencies'].split(';') if x.strip() and x.strip().lower() not in {'none','n/a'}]
+        unresolved=[d for d in deps if d not in idset]
+        if unresolved: errors.append(f"{r['Task_ID']} has unresolved dependencies: {unresolved}")
+else:
+    print("NOTE: implementation backlog check skipped (standalone Android source bundle)")
+
+if errors:
+    print('CONTRACT VALIDATION: FAIL')
+    for e in errors: print('-',e)
+    sys.exit(1)
+print('CONTRACT VALIDATION: PASS')
+print(f'- Activities validated: {len(all_activities)}')
+print(f'- Stage slots: {stage_count}; all {activity_backed_stages} required learning stages link activities; only story/evidence milestones remain unscored')
+print(f'- Renderer types in Pilot: {sorted(activity_types)}')
+print(f'- Pilot skill IDs: {sorted(used_skills)}')
+print('- Skill graph: 52 skills / 25 sections; source cycle intentionally preserved for educator review')
+if source_skills: print(f'- Unique MA-02 skill IDs: {len(source_skills)}')
+print('- Active API contract: deferred; OpenAPI snapshot retained in archive')
+if rows: print(f'- Backlog tasks and dependencies: {len(rows)} / resolved')

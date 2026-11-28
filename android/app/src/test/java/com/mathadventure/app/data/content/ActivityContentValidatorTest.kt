@@ -1,0 +1,114 @@
+package com.mathadventure.app.data.content
+
+import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.ExpectedAnswer
+import com.mathadventure.app.core.learning.LearningGraphAnalyzer
+import com.mathadventure.app.core.learning.NumberRelation
+import com.mathadventure.app.core.learning.SectionSkillMap
+import com.mathadventure.app.core.learning.SkillDefinition
+import com.mathadventure.app.core.learning.SkillGraph
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ActivityContentValidatorTest {
+    @Test
+    fun validCombineGroupsActivityIsAccepted() {
+        val prompt = ActivityPrompt.CombineGroups(2, 3, "token.default", listOf(4, 5, 6))
+        val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(5)))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun combineGroupsRejectsIncorrectExpectedAnswer() {
+        val prompt = ActivityPrompt.CombineGroups(2, 3, "token.default", listOf(4, 5, 6))
+        val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(4)))
+        assertFalse(errors.isEmpty())
+    }
+
+    @Test
+    fun numericExpectedAnswerMustAppearInOptions() {
+        val prompt = ActivityPrompt.CountTotal(4, "token.default", listOf(1, 2, 5))
+        val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(4)))
+        assertTrue(errors.any { it.contains("گزینه") })
+    }
+
+    @Test
+    fun countSequenceAcceptsAllObjectIdsRegardlessOfExpectedListOrder() {
+        val prompt = ActivityPrompt.CountSequence(
+            objectIds = listOf("o1", "o2", "o3", "o4"),
+            objectAssetId = "bead.teal",
+            layoutVariant = "scattered-not-overlapping",
+        )
+        val errors = validate(prompt, ExpectedAnswer.UniqueIds(setOf("o4", "o2", "o1", "o3")))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun unsupportedCountAssetsAndLayoutsAreRejected() {
+        val unsupportedAsset = ActivityPrompt.CountTotal(5, "leaf.unknown", listOf(4, 5, 6), "new-layout")
+        val unsupportedLayout = ActivityPrompt.CountTotal(5, "leaf.token", listOf(4, 5, 6), "unmapped-layout")
+        assertTrue(validate(unsupportedAsset, ExpectedAnswer.NumericValue(setOf(5))).isNotEmpty())
+        assertTrue(validate(unsupportedLayout, ExpectedAnswer.NumericValue(setOf(5))).isNotEmpty())
+    }
+
+    @Test
+    fun activityMustBelongToItsLessonAndPackSection() {
+        val prompt = ActivityPrompt.CountTotal(4, "token.default", listOf(3, 4, 5))
+        val wrongLesson = validate(prompt, ExpectedAnswer.NumericValue(setOf(4)), lessonActivityIds = emptyList())
+        val wrongSection = validate(prompt, ExpectedAnswer.NumericValue(setOf(4)), activitySections = listOf(2))
+        assertFalse(wrongLesson.isEmpty())
+        assertFalse(wrongSection.isEmpty())
+    }
+
+    private fun validate(
+        prompt: ActivityPrompt,
+        expected: ExpectedAnswer,
+        lessonActivityIds: List<String> = listOf("activity-1"),
+        activitySections: List<Int> = listOf(1),
+    ): List<String> {
+        val graph = SkillGraph(
+            graphId = "test-graph",
+            curriculumVersionId = "test-curriculum",
+            schemaVersion = "1",
+            status = "draft",
+            skills = listOf(SkillDefinition("skill-1", "CNT", "شمارش", "هدف", emptyList(), listOf(1))),
+            sectionSkillMap = listOf(SectionSkillMap(1, listOf("skill-1"))),
+        )
+        val responseMode = if (prompt is ActivityPrompt.CountSequence) "tap_sequence" else "tap_select"
+        val task = ActivityTask(
+            activityId = "activity-1",
+            lessonTitleFa = "درس آزمایشی",
+            lessonId = "lesson-1",
+            objectiveFa = "هدف",
+            relatedSections = activitySections,
+            responseMode = responseMode,
+            activityVersion = 1,
+            skillIds = listOf("skill-1"),
+            instructionFa = "دستور آزمایشی",
+            prompt = prompt,
+            expectedAnswer = expected,
+            hintsFa = listOf("راهنمایی"),
+            correctFeedbackFa = "آفرین",
+            incorrectFeedbackFa = "دوباره تلاش کن",
+            explanationFa = null,
+        )
+        val lesson = LessonContent("lesson-1", "درس", "هدف", listOf("skill-1"), listOf(1), lessonActivityIds)
+        val pack = PilotContentPack(
+            packId = "test-pack",
+            contentReleaseId = "test-release",
+            schemaVersion = "1",
+            curriculumVersionId = "test-curriculum",
+            grade = 1,
+            status = "draft",
+            sectionNumbers = listOf(1),
+            titleFa = "بسته آزمایشی",
+            lessons = listOf(lesson),
+            activities = listOf(task),
+            skillGraph = graph,
+            skillGraphAnalysis = LearningGraphAnalyzer.analyze(graph),
+        )
+        return ActivityContentValidator.validate(pack, graph)
+    }
+}

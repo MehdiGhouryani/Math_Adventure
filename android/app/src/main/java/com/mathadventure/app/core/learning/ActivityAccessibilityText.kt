@@ -1,0 +1,30 @@
+package com.mathadventure.app.core.learning
+
+/**
+ * Persian spoken labels for visuals that would otherwise be exposed as repeated decorative glyphs.
+ * These labels describe visible learning material without revealing a target answer.
+ */
+object ActivityAccessibilityText {
+    fun countTokens(count: Int): String = "${count.toPersianDigits()} مهره"
+
+    fun countableObjectLabel(objectNameFa: String = "مهره"): String = objectNameFa
+
+    fun objectSet(label: String, count: Int, objectNameFa: String = "مهره"): String =
+        "$label، ${count.toPersianDigits()} $objectNameFa"
+
+    fun countSequenceObjectLabel(oneBasedIndex: Int, objectNameFa: String = "مهره"): String =
+        "$objectNameFa شماره ${oneBasedIndex.toPersianDigits()}"
+
+    fun countSequenceObjectState(isCounted: Boolean): String =
+        if (isCounted) "شمرده شده" else "هنوز شمرده نشده"
+
+    /** Describes the visible quantities but intentionally does not announce the remainder (the answer). */
+    fun removedObjects(totalCount: Int, removedCount: Int): String {
+        require(totalCount >= 0 && removedCount in 0..totalCount)
+        return "از ${totalCount.toPersianDigits()} مهره، ${removedCount.toPersianDigits()} مهره برداشته شده‌اند."
+    }
+
+    private fun Int.toPersianDigits(): String = toString().map { digit ->
+        if (digit in '0'..'9') ('۰'.code + (digit - '0')).toChar() else digit
+    }.joinToString(separator = "")
+}

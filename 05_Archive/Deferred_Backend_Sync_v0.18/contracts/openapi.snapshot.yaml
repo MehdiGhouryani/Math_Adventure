@@ -1,0 +1,923 @@
+openapi: 3.1.0
+info:
+  title: Math Adventure API
+  version: 1.0.0
+  description: Contract baseline for MVP. Authentication provider is deployment-configured.
+servers:
+- url: https://api.example.invalid/v1
+  description: Placeholder only; replace after host decision.
+security:
+- bearerAuth: []
+paths:
+  /healthz:
+    get:
+      security: []
+      summary: Liveness probe
+      operationId: getLiveness
+      responses:
+        '200':
+          description: Process is alive
+  /readyz:
+    get:
+      security: []
+      summary: Dependency readiness probe
+      operationId: getReadiness
+      responses:
+        '200':
+          description: Required dependencies are ready
+        '503':
+          description: A required dependency is unavailable
+  /auth/challenges:
+    post:
+      security: []
+      summary: Start a parent OTP challenge
+      operationId: createAuthChallenge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - phoneE164
+              - purpose
+              properties:
+                phoneE164:
+                  type: string
+                  minLength: 8
+                  maxLength: 20
+                purpose:
+                  type: string
+                  enum:
+                  - sign_in
+                  - sign_up
+      responses:
+        '202':
+          description: Challenge created; never returns the OTP.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - challengeId
+                - expiresAt
+                - resendAfterSeconds
+                properties:
+                  challengeId:
+                    type: string
+                    format: uuid
+                  expiresAt:
+                    type: string
+                    format: date-time
+                  resendAfterSeconds:
+                    type: integer
+                  maskedDestination:
+                    type: string
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/verify:
+    post:
+      security: []
+      summary: Verify OTP and issue parent session
+      operationId: verifyAuthChallenge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - challengeId
+              - code
+              properties:
+                challengeId:
+                  type: string
+                  format: uuid
+                code:
+                  type: string
+                  minLength: 4
+                  maxLength: 8
+      responses:
+        '200':
+          description: Parent session issued.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+        '400':
+          $ref: '#/components/responses/ApiError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/refresh:
+    post:
+      security: []
+      summary: Rotate refresh token
+      operationId: refreshSession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - refreshToken
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        '200':
+          description: Rotated session.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+        '401':
+          $ref: '#/components/responses/ApiError'
+  /auth/logout:
+    post:
+      summary: Revoke current refresh session
+      operationId: logout
+      responses:
+        '204':
+          description: Session revoked
+  /parent/profile:
+    get:
+      summary: Get current parent profile
+      operationId: getParentProfile
+      responses:
+        '200':
+          description: Parent profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  parentId:
+                    type: string
+                    format: uuid
+                  phoneMasked:
+                    type: string
+  /children:
+    get:
+      summary: List child profiles owned by current parent
+      operationId: listChildren
+      responses:
+        '200':
+          description: Child profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChildProfile'
+    post:
+      summary: Create child profile
+      operationId: createChild
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - displayName
+              - avatarKey
+              - grade
+              properties:
+                displayName:
+                  type: string
+                  minLength: 1
+                  maxLength: 24
+                avatarKey:
+                  type: string
+                  maxLength: 80
+                grade:
+                  type: integer
+                  const: 1
+      responses:
+        '201':
+          description: Created profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildProfile'
+  /children/{childId}:
+    parameters:
+    - in: path
+      name: childId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    patch:
+      summary: Update child profile owned by parent
+      operationId: updateChild
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                displayName:
+                  type: string
+                  minLength: 1
+                  maxLength: 24
+                avatarKey:
+                  type: string
+                  maxLength: 80
+      responses:
+        '200':
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildProfile'
+        '404':
+          $ref: '#/components/responses/ApiError'
+    delete:
+      summary: Request deletion of a child profile owned by the current parent
+      operationId: deleteChild
+      description: Soft-delete or enqueue policy-governed deletion; physical retention rules are deployment/legal
+        decisions.
+      responses:
+        '202':
+          description: Deletion request accepted
+        '404':
+          $ref: '#/components/responses/ApiError'
+  /content/manifest:
+    get:
+      summary: Fetch content release manifest
+      operationId: getContentManifest
+      parameters:
+      - in: query
+        name: grade
+        required: true
+        schema:
+          type: integer
+          const: 1
+      - in: query
+        name: curriculumVersion
+        required: false
+        schema:
+          type: string
+      - in: query
+        name: currentReleaseId
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Current published manifest
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentManifest'
+  /content/packs/{packId}:
+    get:
+      summary: Download immutable content pack JSON
+      operationId: getContentPack
+      parameters:
+      - in: path
+        name: packId
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Content pack; media may be referenced by signed URLs in manifest.
+          content:
+            application/json:
+              schema:
+                type: object
+  /sync/events:batch:
+    post:
+      summary: Upload append-only learning events with idempotency
+      description: This release accepts only attempt.recorded, whose payload has a strict reviewed schema. Parent identity is derived from the verified access token. Every childId is checked for active ownership. The server stores append-only raw attempt evidence only; duplicate replays are acknowledged without a second insert.
+      operationId: uploadLearningEvents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - events
+              additionalProperties: false
+              properties:
+                events:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    $ref: '#/components/schemas/LearningEvent'
+      responses:
+        '200':
+          description: Per-event acknowledgement
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - results
+                - acceptedCount
+                - duplicateCount
+                - rejectedCount
+                properties:
+                  acceptedCount:
+                    type: integer
+                    minimum: 0
+                  duplicateCount:
+                    type: integer
+                    minimum: 0
+                  rejectedCount:
+                    type: integer
+                    minimum: 0
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - eventId
+                      - status
+                      properties:
+                        eventId:
+                          type: string
+                          format: uuid
+                        status:
+                          type: string
+                          enum:
+                          - accepted
+                          - duplicate
+                          - rejected
+                        reason:
+                          type: string
+        '400':
+          $ref: '#/components/responses/ApiError'
+        '401':
+          $ref: '#/components/responses/ApiError'
+        '413':
+          description: Request body exceeds the configured limit
+  /sync/changes:
+    get:
+      summary: Pull account-scoped changes since cursor
+      operationId: getSyncChanges
+      parameters:
+      - in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+      - in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 100
+      responses:
+        '200':
+          description: Changes and next opaque cursor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  changes:
+                    type: array
+                    items:
+                      type: object
+                  nextCursor:
+                    type: string
+  /children/{childId}/progress:
+    get:
+      summary: Parent-readable progress summary for owned child
+      operationId: getChildProgress
+      parameters:
+      - in: path
+        name: childId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: from
+        required: false
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: to
+        required: false
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Skill evidence summary; not a time-on-app proxy.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  childId:
+                    type: string
+                    format: uuid
+                  generatedAt:
+                    type: string
+                    format: date-time
+                  skills:
+                    type: array
+                    items:
+                      type: object
+        '404':
+          $ref: '#/components/responses/ApiError'
+  /parent/account:
+    delete:
+      summary: Request deletion of the current parent account
+      operationId: requestParentAccountDeletion
+      description: Requires recent re-authentication; processing and retention policy must be approved before production.
+      responses:
+        '202':
+          description: Deletion request accepted
+        '401':
+          $ref: '#/components/responses/ApiError'
+  /cms/lessons:
+    get:
+      summary: List lessons for authorized CMS users
+      operationId: cmsListLessons
+      x-required-roles:
+      - author
+      - educational_reviewer
+      - ux_reviewer
+      - publisher
+      - admin
+      responses:
+        '200':
+          description: Lesson summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CmsLessonSummary'
+    post:
+      summary: Create a draft lesson
+      operationId: cmsCreateLesson
+      x-required-roles:
+      - author
+      - admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CmsLessonDraft'
+      responses:
+        '201':
+          description: Draft created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CmsLessonSummary'
+  /cms/lessons/{lessonId}/versions:
+    post:
+      summary: Create a new immutable draft version of a lesson
+      operationId: cmsCreateLessonVersion
+      x-required-roles:
+      - author
+      - admin
+      parameters:
+      - in: path
+        name: lessonId
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CmsLessonDraft'
+      responses:
+        '201':
+          description: New draft version created
+        '404':
+          $ref: '#/components/responses/ApiError'
+  /cms/lesson-versions/{versionId}/submit:
+    post:
+      summary: Submit a lesson version for review
+      operationId: cmsSubmitLessonVersion
+      x-required-roles:
+      - author
+      - admin
+      parameters:
+      - in: path
+        name: versionId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '202':
+          description: Version submitted to review
+        '409':
+          $ref: '#/components/responses/ApiError'
+  /cms/lesson-versions/{versionId}/reviews:
+    post:
+      summary: Record an educational or UX/asset review decision
+      operationId: cmsReviewLessonVersion
+      x-required-roles:
+      - educational_reviewer
+      - ux_reviewer
+      - admin
+      parameters:
+      - in: path
+        name: versionId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CmsReviewDecision'
+      responses:
+        '201':
+          description: Review decision recorded
+        '403':
+          $ref: '#/components/responses/ApiError'
+        '409':
+          $ref: '#/components/responses/ApiError'
+  /cms/content-releases:
+    post:
+      summary: Create a draft content release with manifest and hashes
+      operationId: cmsCreateContentRelease
+      x-required-roles:
+      - publisher
+      - admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CmsReleaseDraft'
+      responses:
+        '201':
+          description: Draft release created
+        '409':
+          $ref: '#/components/responses/ApiError'
+  /cms/content-releases/{releaseId}/publish:
+    post:
+      summary: Publish an approved immutable release
+      operationId: cmsPublishContentRelease
+      x-required-roles:
+      - publisher
+      - admin
+      parameters:
+      - in: path
+        name: releaseId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Release published
+        '403':
+          $ref: '#/components/responses/ApiError'
+        '409':
+          $ref: '#/components/responses/ApiError'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    AuthSession:
+      type: object
+      required:
+      - accessToken
+      - accessExpiresAt
+      - refreshToken
+      - parentId
+      properties:
+        accessToken:
+          type: string
+        accessExpiresAt:
+          type: string
+          format: date-time
+        refreshToken:
+          type: string
+        parentId:
+          type: string
+          format: uuid
+    ChildProfile:
+      type: object
+      required:
+      - childId
+      - displayName
+      - avatarKey
+      - grade
+      - createdAt
+      properties:
+        childId:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        avatarKey:
+          type: string
+        grade:
+          type: integer
+          const: 1
+        createdAt:
+          type: string
+          format: date-time
+    ContentManifest:
+      type: object
+      required:
+      - releaseId
+      - grade
+      - schemaVersion
+      - manifestSha256
+      - packs
+      properties:
+        releaseId:
+          type: string
+          format: uuid
+        grade:
+          type: integer
+          const: 1
+        schemaVersion:
+          type: string
+        minimumAppVersion:
+          type: string
+        manifestSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        packs:
+          type: array
+          items:
+            type: object
+    LearningEvent:
+      type: object
+      required:
+      - eventId
+      - idempotencyKey
+      - eventType
+      - childId
+      - occurredAt
+      - payloadVersion
+      - payload
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        idempotencyKey:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: '^[A-Za-z0-9:._-]+$'
+        eventType:
+          type: string
+          enum:
+          - attempt.recorded
+        childId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        payloadVersion:
+          type: integer
+          const: 1
+        payload:
+          $ref: '#/components/schemas/AttemptRecordedPayload'
+      additionalProperties: false
+    AttemptRecordedPayload:
+      type: object
+      additionalProperties: false
+      required:
+      - attemptId
+      - sessionId
+      - packId
+      - contentReleaseId
+      - contentSchemaVersion
+      - activityId
+      - skillIds
+      - response
+      - evaluationResult
+      - hintsUsed
+      - submittedAtEpochMillis
+      properties:
+        attemptId:
+          type: string
+          format: uuid
+        sessionId:
+          type: string
+          format: uuid
+        packId:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: '^[A-Za-z0-9._:-]+$'
+        contentReleaseId:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: '^[A-Za-z0-9._:-]+$'
+        contentSchemaVersion:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: '^[A-Za-z0-9._:-]+$'
+        activityId:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: '^[A-Za-z0-9._:-]+$'
+        skillIds:
+          type: array
+          minItems: 1
+          maxItems: 20
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+            pattern: '^[A-Za-z0-9._:-]+$'
+        response:
+          oneOf:
+          - type: object
+            additionalProperties: false
+            required: [type, value]
+            properties:
+              type:
+                type: string
+                const: numeric_value
+              value:
+                type: integer
+                minimum: 0
+                maximum: 100
+          - type: object
+            additionalProperties: false
+            required: [type, value]
+            properties:
+              type:
+                type: string
+                const: exact_choice
+              value:
+                type: string
+                minLength: 1
+                maxLength: 120
+                pattern: '^[A-Za-z0-9._:-]+$'
+          - type: object
+            additionalProperties: false
+            required: [type, values]
+            properties:
+              type:
+                type: string
+                const: ordered_ids
+              values:
+                type: array
+                minItems: 1
+                maxItems: 40
+                uniqueItems: true
+                items:
+                  type: string
+                  minLength: 1
+                  maxLength: 120
+                  pattern: '^[A-Za-z0-9._:-]+$'
+        evaluationResult:
+          type: string
+          enum: [CORRECT, INCORRECT]
+        hintsUsed:
+          type: integer
+          minimum: 0
+          maximum: 50
+        submittedAtEpochMillis:
+          type: integer
+          minimum: 0
+    CmsLessonSummary:
+      type: object
+      required:
+      - lessonId
+      - titleFa
+      - state
+      - version
+      properties:
+        lessonId:
+          type: string
+        titleFa:
+          type: string
+        state:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - educational_review
+          - ux_asset_review
+          - approved
+          - published
+          - retired
+        version:
+          type: integer
+    CmsLessonDraft:
+      type: object
+      required:
+      - titleFa
+      - skillIds
+      - objectives
+      properties:
+        titleFa:
+          type: string
+          minLength: 2
+          maxLength: 160
+        skillIds:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+        objectives:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        activities:
+          type: array
+          items:
+            type: object
+    CmsReviewDecision:
+      type: object
+      required:
+      - reviewType
+      - decision
+      properties:
+        reviewType:
+          type: string
+          enum:
+          - educational
+          - ux_asset
+        decision:
+          type: string
+          enum:
+          - approved
+          - changes_requested
+          - rejected
+        note:
+          type: string
+          maxLength: 2000
+    CmsReleaseDraft:
+      type: object
+      required:
+      - grade
+      - curriculumVersionId
+      - releaseVersion
+      - lessonVersionIds
+      properties:
+        grade:
+          type: integer
+          const: 1
+        curriculumVersionId:
+          type: string
+        releaseVersion:
+          type: string
+        lessonVersionIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: uuid
+        minimumAppVersion:
+          type: string
+  responses:
+    ApiError:
+      description: Stable API error envelope
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - code
+            - message
+            - traceId
+            properties:
+              code:
+                type: string
+              message:
+                type: string
+              traceId:
+                type: string
+    RateLimited:
+      description: Too many requests
+      headers:
+        Retry-After:
+          schema:
+            type: integer

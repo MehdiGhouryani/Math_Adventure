@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Static validation for the local-first Android learning foundation."""
+from __future__ import annotations
+import json
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+def read(rel: str) -> str:
+    path = ROOT / rel
+    if not path.is_file():
+        raise SystemExit(f"FAIL: missing {rel}")
+    return path.read_text(encoding="utf-8")
+
+catalog = tomllib.loads(read("android/gradle/libs.versions.toml"))
+required_versions = {"room", "navigation", "lifecycle", "ksp", "kotlin", "agp"}
+missing = required_versions - catalog["versions"].keys()
+if missing:
+    raise SystemExit(f"FAIL: missing version keys: {sorted(missing)}")
+for alias in ("androidx-room-runtime", "androidx-room-compiler", "androidx-navigation-compose", "androidx-lifecycle-viewmodel-compose"):
+    if alias not in catalog["libraries"]:
+        raise SystemExit(f"FAIL: missing Gradle library alias {alias}")
+if "androidx-work-runtime" in catalog["libraries"]:
+    raise SystemExit("FAIL: WorkManager must not be in the active local-first MVP toolchain")
+
+pack = json.loads(read("android/app/src/main/assets/pilot_pack_01.sample.json"))
+graph = json.loads(read("android/app/src/main/assets/grade1_skill_graph.v1.sample.json"))
+pack_id = pack["pack"]["packId"]
+release_id = pack["contentReleaseId"]
+runtime_activities = [activity for lesson in pack.get("lessons", []) for activity in lesson.get("activities", [])]
+runtime_renderer_types = {activity["interaction"]["type"] for activity in runtime_activities}
+if len(runtime_activities) != 41 or len(pack.get("lessons", [])) != 7:
+    raise SystemExit(f"FAIL: Android runtime World 1 pack must contain 41 activities in 7 lessons; found {len(runtime_activities)} / {len(pack.get('lessons', []))}")
+if len(runtime_renderer_types) != 10:
+    raise SystemExit(f"FAIL: Android runtime World 1 pack must exercise 10 renderer types; found {sorted(runtime_renderer_types)}")
+
+schema = json.loads(read("contracts/activity.schema.json"))
+if "unique_selection" not in schema["properties"]["answerKey"]["properties"]["evaluationType"]["enum"]:
+    raise SystemExit("FAIL: JSON activity schema does not declare unique_selection")
+count_sequence = next(a for a in runtime_activities if a["activityId"] == "g1-counting-001-a1")
+if count_sequence["answerKey"]["evaluationType"] != "unique_selection":
+    raise SystemExit("FAIL: runtime CountSequence is still bound to ordered-sequence evaluation")
+if not all(isinstance(x, str) and x.strip() for x in (pack_id, release_id, pack["schemaVersion"])):
+    raise SystemExit("FAIL: Pilot Pack identifiers are missing")
+if len(graph.get("skills", [])) != 52 or len(graph.get("sectionSkillMap", [])) != 25:
+    raise SystemExit("FAIL: grade-one Skill Graph must contain 52 skills and all 25 sections")
+
+content_repo = read("android/app/src/main/java/com/mathadventure/app/data/content/PilotContentRepository.kt")
+for token in ("getString(\"packId\")", "getString(\"contentReleaseId\")", "ActivityContentValidator.validate", "SkillGraphRepository"):
+    if token not in content_repo:
+        raise SystemExit(f"FAIL: content repository missing {token}")
+content_validator = read("android/app/src/main/java/com/mathadventure/app/data/content/ActivityContentValidator.kt")
+for token in (
+    "activityIds.distinct()",
+    "skillIds",
+    "ActivityRendererRegistry",
+    "validateAnswerOptions",
+    "NumberRelation.BEFORE",
+    "prompt.firstCount + prompt.secondCount",
+    "prompt.totalCount - prompt.removedCount",
+    "containsAll(expected.acceptedValues)",
+):
+    if token not in content_validator:
+        raise SystemExit(f"FAIL: activity content validator missing {token}")
+content_models = read("android/app/src/main/java/com/mathadventure/app/data/content/ContentModels.kt")
+if "data class PilotContentPack" not in content_models or "data class LessonContent" not in content_models:
+    raise SystemExit("FAIL: platform-independent content models are missing")
+
+# CountSequence correctness is set-based; visual metadata must reach the native renderer.
+learning_models = read("android/app/src/main/java/com/mathadventure/app/core/learning/ActivityModels.kt")
+renderer_registry = read("android/app/src/main/java/com/mathadventure/app/core/learning/ActivityRendererRegistry.kt")
+if "data class UniqueIds" not in learning_models or "ExpectedAnswer.UniqueIds" not in learning_models:
+    raise SystemExit("FAIL: order-independent unique-object selection semantics are missing")
+if "unique_selection" not in renderer_registry:
+    raise SystemExit("FAIL: count_objects renderer does not register unique_selection")
+if "ActivityPromptVisualContract" not in content_validator:
+    raise SystemExit("FAIL: prompt asset/layout whitelist is missing")
+content_checks = read("android/app/src/test/ActivityContentValidatorChecks.kt")
+for token in ("14 valid prompt cases", "14 invalid-content cases", "activityContentValidatorChecks()"):
+    if token not in content_checks:
+        raise SystemExit(f"FAIL: content validation regression checks missing {token}")
+content_junit = read("android/app/src/test/java/com/mathadventure/app/data/content/ActivityContentValidatorTest.kt")
+if content_junit.count("@Test") < 4:
+    raise SystemExit("FAIL: expected content validator JUnit tests are missing")
+
+session_entity = read("android/app/src/main/java/com/mathadventure/app/data/local/PilotSessionEntity.kt")
+for token in ("contentReleaseId", "contentSchemaVersion", "activeActivityIndex", "correctCount"):
+    if token not in session_entity:
+        raise SystemExit(f"FAIL: session entity missing {token}")
+for rel in (
+    "android/app/src/main/java/com/mathadventure/app/data/local/CompletedActivityEntity.kt",
+    "android/app/src/main/java/com/mathadventure/app/data/local/ActivityAttemptEntity.kt",
+):
+    if "ForeignKey.CASCADE" not in read(rel):
+        raise SystemExit(f"FAIL: missing cascade foreign key in {rel}")
+
+database = read("android/app/src/main/java/com/mathadventure/app/data/local/MathAdventureDatabase.kt")
+for token in ("version = 5", "Migration(1, 2)", "Migration(2, 3)", "Migration(3, 4)", "Migration(4, 5)", "DROP TABLE IF EXISTS outbox_events", "activity_drafts", "review_attempts", "review_drafts", "ALL_MIGRATIONS"):
+    if token not in database:
+        raise SystemExit(f"FAIL: Room database migration missing {token}")
+if "OutboxEventEntity" in database or "outboxDao" in database:
+    raise SystemExit("FAIL: remote sync queue must be removed from the active Room model")
+
+dao = read("android/app/src/main/java/com/mathadventure/app/data/local/PilotSessionDao.kt")
+if dao.count("contentReleaseId = :contentReleaseId") < 2:
+    raise SystemExit("FAIL: DAO session lookup is not release-scoped")
+draft_entity = read("android/app/src/main/java/com/mathadventure/app/data/local/ActivityDraftEntity.kt")
+for token in ("tableName = \"activity_drafts\"", "primaryKeys = [\"sessionId\", \"activityId\"]", "ForeignKey.CASCADE", "lastEvaluationResult"):
+    if token not in draft_entity:
+        raise SystemExit(f"FAIL: activity draft entity missing {token}")
+dao = read("android/app/src/main/java/com/mathadventure/app/data/local/PilotSessionDao.kt")
+for token in ("observeActivityDraft", "upsertActivityDraft", "deleteActivityDraft", "deleteDraftsForSession"):
+    if token not in dao:
+        raise SystemExit(f"FAIL: draft DAO operation missing {token}")
+repository = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt")
+for token in ("database.withTransaction", "Attempt activity does not match the active session activity", "Hint count cannot move backwards", "STATUS_COMPLETED", "SkillEvidenceAggregator.aggregate", "saveCountSequenceDraft", "observeCountSequenceDraft", "getCountSequenceDraft", "DRAFT_TYPE_COUNT_SEQUENCE_TAPS", "deleteActivityDraft(sessionId, task.activityId)", "lastEvaluationResult = EvaluationResult.INCORRECT.name", "validObjectIds.toSet().containsAll(selectedObjectIds)"):
+    if token not in repository:
+        raise SystemExit(f"FAIL: local progress repository missing guard {token}")
+if "outbox" in repository.lower():
+    raise SystemExit("FAIL: local progress repository must not enqueue remote events")
+
+# Session/evidence streams must switch with the current session; a nested collect would leak the old session flow.
+view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+if ".flatMapLatest { session ->" not in view_model or "observeSkillEvidenceForPack(pack.packId, pack.contentReleaseId)" not in view_model or "observeCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId)" not in view_model:
+    raise SystemExit("FAIL: pack-level progress/evidence streams must be scoped with flatMapLatest")
+
+# Evidence stores per-attempt correctness but hint counts are snapshots per activity.
+evidence_source = read("android/app/src/main/java/com/mathadventure/app/core/learning/SkillEvidence.kt")
+if "maxHintsByActivity" not in evidence_source or "maxOf(" not in evidence_source:
+    raise SystemExit("FAIL: hint snapshots must not be double-counted on retries")
+domain_checks = read("android/app/src/test/LearningEngineChecks.kt")
+if 'same-activity' not in domain_checks or 'hintsUsed == 2' not in domain_checks:
+    raise SystemExit("FAIL: evidence retry regression check is missing")
+trail_builder = read("android/app/src/main/java/com/mathadventure/app/data/content/LearningTrailBuilder.kt")
+for token in ("LessonTrailStatus.COMPLETED", "LessonTrailStatus.CURRENT", "LessonTrailStatus.IN_PROGRESS", "LessonTrailStatus.UPCOMING", "skillsWithEvidence", "completedActivityCount"):
+    if token not in trail_builder:
+        raise SystemExit(f"FAIL: learning trail builder missing {token}")
+trail_view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+for token in ("observeCompletedActivityIds", "completedActivityIds", "LearningTrailBuilder.build"):
+    if token not in trail_view_model:
+        raise SystemExit(f"FAIL: learning trail is not wired through ViewModel: {token}")
+trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+if "LearningTrailCard(state.learningTrail" not in trail_ui or "همه درس‌ها در دسترس‌اند" not in trail_ui:
+    raise SystemExit("FAIL: learner-facing non-blocking lesson trail is not rendered")
+if "CurriculumMapScreen" not in trail_ui or "AppRoute.CURRICULUM_MAP" not in trail_ui:
+    raise SystemExit("FAIL: Grade 1 curriculum map is not reachable from the learner home")
+if "Grade1CurriculumMapRepository" not in trail_ui or "grade1_curriculum_map.v1.json" not in read("android/app/src/main/java/com/mathadventure/app/data/content/Grade1CurriculumMapRepository.kt"):
+    raise SystemExit("FAIL: data-driven curriculum map is not loaded from the packaged asset")
+trail_checks = read("android/app/src/test/LearningTrailChecks.kt")
+if "learningTrailChecks()" not in read("android/app/src/test/ActivityAnswerEvaluatorChecks.kt") or "Unknown IDs" not in trail_checks:
+    raise SystemExit("FAIL: learning trail regression checks are missing")
+trail_junit = read("android/app/src/test/java/com/mathadventure/app/data/content/LearningTrailBuilderTest.kt")
+if trail_junit.count("@Test") < 3:
+    raise SystemExit("FAIL: LearningTrailBuilder JUnit coverage is missing")
+ordering_source = read("android/app/src/main/java/com/mathadventure/app/data/content/LessonActivityOrdering.kt")
+ordering_checks = read("android/app/src/test/LessonActivityOrderingChecks.kt")
+if "LessonActivityOrdering.order" not in read("android/app/src/main/java/com/mathadventure/app/data/content/PilotContentRepository.kt"):
+    raise SystemExit("FAIL: Pilot Content Repository does not apply canonical stage ordering")
+if "lessonActivityOrderingChecks()" not in read("android/app/src/test/ActivityAnswerEvaluatorChecks.kt") or "LessonActivityOrdering.kt" not in read("android/scripts/test-domain.sh"):
+    raise SystemExit("FAIL: stage ordering checks are not wired into the dependency-free Kotlin domain test runner")
+if "stage map is the canonical curriculum order" not in ordering_source or "incomplete mapping rejection" not in ordering_checks:
+    raise SystemExit("FAIL: canonical activity ordering contract/regression checks are missing")
+
+app = read("android/app/src/main/java/com/mathadventure/app/MathAdventureApplication.kt")
+if any(token in app for token in ("Outbox", "WorkManager", "JWT", "Backend")):
+    raise SystemExit("FAIL: Application must initialize only local content and SQLite dependencies")
+
+view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "observeSkillEvidence", "observeCountSequenceDraft", "getCountSequenceDraft", "saveCountSequenceDraft", "tapMutex", "prerequisiteReviewSuggestionsForCurrentActivity"):
+    if token not in view_model:
+        raise SystemExit(f"FAIL: ViewModel missing {token}")
+if "Outbox" in view_model or "WorkManager" in view_model:
+    raise SystemExit("FAIL: ViewModel must not depend on sync infrastructure")
+if "val countSequenceDraft: CountSequenceDraftState" not in view_model:
+    raise SystemExit("FAIL: SessionObservation must use the typed draft state")
+if "else CountSequenceDraftState()" not in view_model:
+    raise SystemExit("FAIL: non-CountSequence activities must map to an empty typed draft")
+start_resume = view_model.split("suspend fun startOrResume()", 1)[1].split("suspend fun startNewSession(", 1)[0]
+if "currentFeedback = restoredFeedback" not in start_resume or "FeedbackEngine.create(activeTask, restoredAttempt)" not in start_resume:
+    raise SystemExit("FAIL: structured feedback must be restored from the latest persisted attempt")
+if "currentEvaluation = restoredAttempt?.result ?: restoredDraft.lastEvaluationResult" not in start_resume:
+    raise SystemExit("FAIL: evaluation state must restore from the attempt before draft fallback")
+if start_resume.count("currentFeedback =") != 1 or start_resume.count("currentEvaluation =") != 1:
+    raise SystemExit("FAIL: restored feedback/evaluation must not be overwritten in the same state update")
+feedback_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/FeedbackEngine.kt")
+for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_REVIEW", "FeedbackKind.PATTERN_REVIEW", "FeedbackKind.SET_COMPARISON_REVIEW", "FeedbackKind.NUMBER_DIRECTION_REVIEW", "FeedbackKind.COMBINE_GROUPS_REVIEW", "FeedbackKind.REMAINING_OBJECTS_REVIEW", "FeedbackKind.INCOMPLETE_RESPONSE", "FeedbackKind.INVALID_RESPONSE", "createInputGuidance", "authoredIncorrectFeedback", "retryAllowed"):
+    if token not in feedback_engine:
+        raise SystemExit(f"FAIL: Feedback Engine missing {token}")
+if "FeedbackEngine.create" not in view_model or "observeLatestAttempt" not in view_model:
+    raise SystemExit("FAIL: ViewModel does not restore type-aware feedback from Room")
+feedback_checks = read("android/app/src/test/FeedbackEngineChecks.kt")
+if "feedbackEngineChecks()" not in read("android/app/src/test/ActivityAnswerEvaluatorChecks.kt") or "FeedbackEngineChecks.kt" not in read("android/scripts/test-domain.sh"):
+    raise SystemExit("FAIL: Feedback Engine checks are not in the domain test runner")
+feedback_junit = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineTest.kt")
+if feedback_junit.count("@Test") < 1:
+    raise SystemExit("FAIL: Feedback Engine JUnit test is missing")
+feedback_dao = read("android/app/src/main/java/com/mathadventure/app/data/local/PilotSessionDao.kt")
+if "fun observeLatestAttempt" not in feedback_dao or "fun getLatestAttempt" not in feedback_dao:
+    raise SystemExit("FAIL: DAO latest-attempt lookups are missing")
+feedback_repo = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt")
+if "private fun ActivityAttemptEntity.toRecordedActivityAttempt()" not in feedback_repo or "getLatestAttempt(sessionId" not in feedback_repo:
+    raise SystemExit("FAIL: repository cannot decode and restore a persisted attempt")
+feedback_instrumentation = read("android/app/src/androidTest/java/com/mathadventure/app/data/progress/PilotProgressPersistenceTest.kt")
+if "latestAttemptAndTypeAwareFeedbackRestoreForNonCountSequenceActivity" not in feedback_instrumentation:
+    raise SystemExit("FAIL: non-CountSequence persisted feedback instrumentation test is missing")
+if "viewModelRestoresFeedbackForCountTotalAfterDatabaseReopen" not in feedback_instrumentation:
+    raise SystemExit("FAIL: ViewModel feedback restoration instrumentation test is missing")
+
+instrumentation = read("android/app/src/androidTest/java/com/mathadventure/app/data/progress/PilotProgressPersistenceTest.kt")
+for token in (
+    "completedActivityIsSkippedAfterDatabaseReopen",
+    "aDifferentContentReleaseDoesNotResumeAnOlderSession",
+    "staleActivityCannotBeRecordedAfterAdvancing",
+    "versionOneDatabaseMigratesAndPreservesLearningEvidence",
+    "versionTwoDatabaseDropsDeferredOutboxButPreservesAttempts",
+    "evidenceAggregationIsAvailableFromLocalAttemptsWithoutMasteryStatus",
+    "countSequenceDraftIsRestoredAfterDatabaseReopenWithoutCreatingAttempt",
+    "incorrectCountSequenceAttemptKeepsDraftForReviewUntilReset",
+    "viewModelRestoresIncorrectCountSequenceFeedbackAfterDatabaseReopen",
+    "correctCountSequenceAttemptClearsDraftInSameTransaction",
+    "draftRejectsUnknownObjectAndStaleActivity",
+    "versionThreeDatabaseReceivesDraftTableAndPreservesLearningEvidence",
+    "startingNewSessionClearsPreviousDraftWithoutDeletingLearningAttempts",
+):
+    if token not in instrumentation:
+        raise SystemExit(f"FAIL: missing instrumentation scenario {token}")
+prompt_renderer_ui = read("android/app/src/main/java/com/mathadventure/app/ui/ActivityPromptRenderer.kt")
+for token in (
+    "is ActivityPrompt.CountSequence",
+    "is ActivityPrompt.CountTotal",
+    "is ActivityPrompt.ContinuePattern",
+    "is ActivityPrompt.CompareSets",
+    "is ActivityPrompt.NumberNeighbor",
+    "is ActivityPrompt.CombineGroups",
+    "is ActivityPrompt.RemoveObjects",
+):
+    if token not in prompt_renderer_ui:
+        raise SystemExit(f"FAIL: UI prompt renderer missing {token}")
+for token in ("prompt.layoutVariant", "prompt.objectAssetId", "ScatteredCountObjects", "StaggeredCountTotalObjects", "prompt.leftLabelFa", "prompt.rightLabelFa"):
+    if token not in prompt_renderer_ui:
+        raise SystemExit(f"FAIL: prompt JSON visual metadata is not consumed by Compose: {token}")
+if "CountingObjectToken" not in read("android/app/src/main/java/com/mathadventure/app/ui/KidFriendlyIllustrations.kt"):
+    raise SystemExit("FAIL: whitelisted object-asset renderer is missing")
+if "when (val prompt = task.prompt)" in read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt"):
+    raise SystemExit("FAIL: activity-specific rendering must stay outside the screen/navigation shell")
+asset_test = read("android/app/src/androidTest/java/com/mathadventure/app/data/content/LearningCatalogAssetTest.kt")
+for token in ("draftPackLoadsWorldOneActivitiesAndValidatesAgainstSourceSkillGraph", "sourcePrerequisiteCycleIsReportedButUnrelatedPilotSkillsRemainPlanable"):
+    if token not in asset_test:
+        raise SystemExit(f"FAIL: missing content/graph instrumentation scenario {token}")
+
+app_gradle = read("android/app/build.gradle.kts")
+if "work-runtime" in app_gradle or "androidx.work" in app_gradle:
+    raise SystemExit("FAIL: WorkManager dependency remains in the active app")
+product_version = read("VERSION.txt").strip()
+if f'versionName = "{product_version}"' not in app_gradle:
+    raise SystemExit(f"FAIL: Android app versionName does not match VERSION.txt ({product_version})")
+
+doctor = read("android/scripts/doctor.sh")
+for token in ("JAVA_MAJOR < 17", "--require-sdk", "--require-emulator", "platforms/android-37/android.jar", "build-tools/37.0.0"):
+    if token not in doctor:
+        raise SystemExit(f"FAIL: Android environment doctor is missing {token}")
+doctor_tests = read("scripts/test_android_doctor.py")
+if "test_jdk_older_than_17_is_rejected" not in doctor_tests or "test_current_jdk_and_sdk_37_pass_build_preflight" not in doctor_tests:
+    raise SystemExit("FAIL: Android environment doctor regression tests are missing")
+
+if (ROOT / "backend").exists() or (ROOT / "ops").exists() or (ROOT / "contracts/openapi.yaml").exists():
+    raise SystemExit("FAIL: deferred backend workspaces/contracts must not be in the active root")
+archive_readme = ROOT / "05_Archive/Deferred_Backend_Sync_v0.18/README_FA.md"
+if (ROOT / "05_Archive").exists() and not archive_readme.is_file():
+    raise SystemExit("FAIL: deferred v0.18 backend archive/readme is missing")
+
+adaptive_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/AdaptiveLearningEngine.kt")
+if "MIN_DISTINCT_INCORRECT_ACTIVITIES" not in adaptive_engine or "MIN_ATTEMPTS" not in adaptive_engine:
+    raise SystemExit("FAIL: conservative adaptive evidence thresholds are missing")
+view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+if "AdaptiveLearningEngine.supportForActivity" not in view_model:
+    raise SystemExit("FAIL: adaptive support is not connected to the active activity state")
+ui_source = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+if "AdaptiveSupportCard" not in ui_source:
+    raise SystemExit("FAIL: adaptive support card is not rendered")
+lesson_ui = read("android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt")
+if "fun LessonStageProgress" not in lesson_ui or "فعالیت مستقل هنوز ندارد" not in lesson_ui or "زمینه‌سازی درس" not in lesson_ui or "همه فعالیت‌ها تمام شد" not in lesson_ui:
+    raise SystemExit("FAIL: runtime lesson-stage status strip is missing or does not distinguish story, evidence and unimplemented stages")
+if "LessonStageProgress(" not in ui_source:
+    raise SystemExit("FAIL: per-stage runtime status is not connected to the activity screen")
+ui_digit_declarations = sum(
+    read(rel).count("fun Int.toPersianDigits")
+    for rel in (
+        "android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/DomainActivityRenderers.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt",
+    )
+)
+if ui_digit_declarations != 1:
+    raise SystemExit(f"FAIL: UI Persian digit formatter must have one shared declaration; found {ui_digit_declarations}")
+
+review_attempt_entity = read("android/app/src/main/java/com/mathadventure/app/data/local/ReviewAttemptEntity.kt")
+review_draft_entity = read("android/app/src/main/java/com/mathadventure/app/data/local/ReviewDraftEntity.kt")
+if 'tableName = "review_attempts"' not in review_attempt_entity or 'tableName = "review_drafts"' not in review_draft_entity:
+    raise SystemExit("FAIL: independent review persistence entities are missing")
+if "ForeignKey" in review_attempt_entity or "ForeignKey" in review_draft_entity:
+    raise SystemExit("FAIL: review storage must not depend on a main learning session")
+for token in ("recordReviewAttempt", "saveReviewDraft", "getReviewDraft", "getReviewAttemptCount"):
+    if token not in repository:
+        raise SystemExit(f"FAIL: independent review repository is missing {token}")
+for token in ("saveInteractionDraft", "observeInteractionDraft", "saveReviewInteractionDraft", "DRAFT_TYPE_PAIRING", "DRAFT_TYPE_DATA_GRID", "DRAFT_TYPE_COMBINE", "DRAFT_TYPE_REMOVE", "DRAFT_TYPE_SHAPE_FEATURES", "DRAFT_TYPE_CATEGORY_SORT"):
+    if token not in repository:
+        raise SystemExit(f"FAIL: interactive Draft persistence is missing {token}")
+interactive_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/InteractiveActivityEngines.kt")
+for token in ("PairingEngine", "TallyEngine", "moveBetweenGroups", "moveToCombined", "restoreRemoved", "resetRemoval", "ShapeConstructionEngine"):
+    if token not in interactive_engine:
+        raise SystemExit(f"FAIL: interactive Domain engine is missing {token}")
+ui_boards_test = read("android/app/src/androidTest/java/com/mathadventure/app/ui/DomainActivityBoardsTest.kt")
+for token in ("pairingBoardCreatesUniquePairs", "tallyGridAllowsCountEditing", "combineBoardSupportsMoving", "removalBoardSupportsUndoRestoreAndReset", "geometryFeatureSelectionIsTapAccessible", "multiItemDataSortingBoardMovesItemsByTap"):
+    if token not in ui_boards_test:
+        raise SystemExit(f"FAIL: Compose interaction test is missing {token}")
+workflow = read(".github/workflows/android.yml")
+if "bootstrap-gradle-wrapper.sh" not in workflow or "gradle/actions/setup-gradle@v4" not in workflow:
+    raise SystemExit("FAIL: CI must download and validate the official Gradle Wrapper JAR")
+if "recordReviewAttempt" not in view_model or "finishReview" not in view_model or "reviewActivityId" not in view_model:
+    raise SystemExit("FAIL: ViewModel review mode is not fully wired")
+if "REVIEW_LIBRARY" not in ui_source or "ReviewLibraryScreen" not in ui_source or "کدام بازی را دوباره انجام می‌دهی؟" not in ui_source:
+    raise SystemExit("FAIL: child-facing review selection UI is missing")
+if "does not advance the main learning session" not in view_model:
+    raise SystemExit("FAIL: review mode must be prevented from advancing the main session")
+accessibility_text = read("android/app/src/main/java/com/mathadventure/app/core/learning/ActivityAccessibilityText.kt")
+renderer_source = read("android/app/src/main/java/com/mathadventure/app/ui/ActivityPromptRenderer.kt")
+for token in ("countTokens", "objectSet", "countSequenceObjectLabel", "countSequenceObjectState", "removedObjects"):
+    if token not in accessibility_text:
+        raise SystemExit(f"FAIL: accessibility description helper is missing {token}")
+for token in ("clearAndSetSemantics", "ActivityAccessibilityText.countableObjectLabel", "ActivityAccessibilityText.objectSet", "ActivityAccessibilityText.removedObjects", "ActivityAccessibilityText.countSequenceObjectState", "ActivityAccessibilityText.countSequenceObjectLabel"):
+    if token not in renderer_source:
+        raise SystemExit(f"FAIL: activity renderer semantics are missing {token}")
+accessibility_checks = read("android/app/src/test/ActivityAccessibilityTextChecks.kt")
+if "runActivityAccessibilityTextChecks" not in accessibility_checks:
+    raise SystemExit("FAIL: accessibility text checks are missing")
+
+review_instrumentation = read("android/app/src/androidTest/java/com/mathadventure/app/data/progress/PilotProgressPersistenceTest.kt")
+for token in ("reviewAttemptsAndDraftsNeverChangeMainSessionProgress", "reviewCountSequenceDraftRestoresSeparatelyFromMainSessionDraft", "versionFourDatabaseAddsReviewTablesAndPreservesMainProgress", "versionOneDatabaseMigratesAndPreservesLearningEvidence"):
+    if token not in review_instrumentation:
+        raise SystemExit(f"FAIL: review persistence/isolation instrumentation scenario missing: {token}")
+stage_progress = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt")
+for token in ("recordLessonStageMilestone", "getLessonStageMilestone", "lesson_stage_milestone", "story_context", "learning_evidence"):
+    if token not in stage_progress:
+        raise SystemExit(f"FAIL: lesson stage milestone persistence missing {token}")
+if "lessonStoryAndEvidenceMilestonesSurviveDatabaseReopenWithoutCreatingAttempts" not in review_instrumentation:
+    raise SystemExit("FAIL: lesson-stage milestone persistence regression test is missing")
+app_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+for token in ("شروع بازی!", "شواهد را دیدم؛ ادامهٔ ماجراجویی", "recordLessonStageMilestone"):
+    if token not in app_ui:
+        raise SystemExit(f"FAIL: lesson stage milestone UI wiring missing {token}")
+
+print("ANDROID LOCAL-FIRST STATIC VALIDATION: PASS")
+print(f"- Pack binding: {pack_id} / {release_id}")
+print(f"- Runtime Pilot: {len(runtime_activities)} activities / {len(pack.get('lessons', []))} lessons / {len(runtime_renderer_types)} renderer types")
+print(f"- Skill Graph: {len(graph['skills'])} skills / {len(graph['sectionSkillMap'])} sections")
+print("- Room v5: main learning sessions, review history/drafts and session-scoped Story/Evidence milestones; legacy Outbox removed")
+print("- Local attempt evidence, Feedback persistence, Learning Trail and conservative Adaptive Support cue: present")
+print("- Persian semantic labels for grouped activity visuals: present; TalkBack execution remains manual/device QA")
+print(f"- Instrumentation scenarios declared: {instrumentation.count('@Test') + asset_test.count('@Test')}")
+print("NOTE: static checks do not compile Android sources or execute Room instrumentation")

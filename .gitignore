@@ -1,0 +1,47 @@
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.iml
+
+# Android / Gradle
+.gradle/
+**/build/
+**/.cxx/
+**/.externalNativeBuild/
+local.properties
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+secrets/
+
+# Node / CMS / Backend
+node_modules/
+.next/
+dist/
+coverage/
+.npm/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Test outputs
+*.class
+*.jar
+!android/gradle/wrapper/gradle-wrapper.jar
+*.apk
+*.aab
+*.log
