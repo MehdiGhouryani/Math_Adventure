@@ -54,6 +54,7 @@ python scripts/validate_android_foundation.py
 python scripts/test_local_sqlite_migrations.py
 python scripts/test_visual_assets.py
 python scripts/validate_lesson_stage_maps.py
+python scripts/validate_native_counting_preview.py
 ```
 
 The canonical Android Pilot Pack and curriculum JSON assets are under android/app/src/main/assets/. The active schemas are under contracts/.

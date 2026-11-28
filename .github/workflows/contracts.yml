@@ -40,3 +40,5 @@ jobs:
         run: python scripts/test_local_sqlite_migrations.py
       - name: Validate Android visual asset pack and Compose wiring
         run: python scripts/test_visual_assets.py
+      - name: Validate native counting preview against the relocated stage map
+        run: python scripts/validate_native_counting_preview.py
