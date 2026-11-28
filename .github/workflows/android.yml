@@ -20,7 +20,7 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v4
       - name: Install Android SDK platform and build tools
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+        run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "platform-tools"
       - name: Fetch and verify official Gradle Wrapper JAR
         working-directory: android
         run: bash scripts/bootstrap-gradle-wrapper.sh
@@ -30,7 +30,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run JVM tests and assemble debug APK
         working-directory: android
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug
       - name: Generate APK SHA-256
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
       - name: Upload debug APK
@@ -57,7 +57,7 @@ jobs:
         run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "platform-tools" "emulator" "system-images;android-36;google_apis;x86_64"
       - name: Verify Android SDK environment before emulator startup
         working-directory: android
-        run: bash scripts/doctor.sh --require-sdk
+        run: bash scripts/doctor.sh --require-emulator
       - name: Fetch and verify official Gradle Wrapper JAR
         working-directory: android
         run: bash scripts/bootstrap-gradle-wrapper.sh

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Validate the minimum local toolchain required by this Android project.
-# AGP 9.6 requires JDK 17 or newer; Java bytecode remains targeted at Java 17.
+# AGP 9.3.3 requires JDK 17 or newer; Java bytecode remains targeted at Java 17.
 set -euo pipefail
 
 REQUIRE_SDK=1
@@ -14,7 +14,7 @@ for arg in "$@"; do
       cat <<'HELP'
 Usage: doctor.sh [--require-sdk|--allow-missing-sdk] [--require-emulator]
 
-  --require-sdk       Fail unless Android SDK Platform 37 and Build Tools 37.0.0 exist (default).
+  --require-sdk       Fail unless Android SDK Platform 37 and Build Tools 36.0.0 exist (default).
   --allow-missing-sdk Check JDK and report missing SDK components without failing.
   --require-emulator  Also require adb, the Android Emulator binary, and API 36 Google APIs x86_64 image.
 HELP

@@ -6,8 +6,8 @@ set -euo pipefail
 ANDROID_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WRAPPER_DIR="$ANDROID_DIR/gradle/wrapper"
 DEST="$WRAPPER_DIR/gradle-wrapper.jar"
-VERSION="9.8.2"
-EXPECTED_SHA256="3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+VERSION="9.7.0"
+EXPECTED_SHA256="7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d"
 URL="https://raw.githubusercontent.com/gradle/gradle/v${VERSION}/gradle/wrapper/gradle-wrapper.jar"
 
 sha256_of() {

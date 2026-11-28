@@ -5,11 +5,11 @@ set -u
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ANDROID_DIR="$PROJECT_ROOT/android"
-EXPECTED_GRADLE_VERSION="9.8.2"
-EXPECTED_WRAPPER_SHA256="3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
-EXPECTED_DISTRIBUTION_SHA256="21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607"
+EXPECTED_GRADLE_VERSION="9.7.0"
+EXPECTED_WRAPPER_SHA256="7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d"
+EXPECTED_DISTRIBUTION_SHA256="84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae"
 EXPECTED_PLATFORM="android-37.0"
-EXPECTED_BUILD_TOOLS="37.0.0"
+EXPECTED_BUILD_TOOLS="36.0.0"
 
 PASS_COUNT=0
 FAIL_COUNT=0
@@ -24,7 +24,7 @@ printf 'Project: %s\n\n' "$PROJECT_ROOT"
 
 # Java / JDK
 if ! command -v java >/dev/null 2>&1; then
-  fail "Java is not on PATH (AGP 9.6.0 requires JDK 17+)."
+  fail "Java is not on PATH (AGP 9.3.3 requires JDK 17+)."
 else
   JAVA_LINE="$(java -version 2>&1 | sed -n '1p')"
   JAVA_MAJOR="$(printf '%s' "$JAVA_LINE" | sed -nE 's/.*version "([0-9]+)(\.[0-9]+)?.*/\1/p')"

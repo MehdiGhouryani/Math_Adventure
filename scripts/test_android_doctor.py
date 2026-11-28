@@ -19,7 +19,7 @@ class AndroidDoctorTests(unittest.TestCase):
         self.tmp = Path(self.temp.name)
         self.sdk = self.tmp / "sdk"
         self._touch(self.sdk / "platforms/android-37.0/android.jar")
-        self._touch(self.sdk / "build-tools/37.0.0/aapt2", executable=True)
+        self._touch(self.sdk / "build-tools/36.0.0/aapt2", executable=True)
         self._touch(self.sdk / "platform-tools/adb", executable=True)
         self._touch(self.sdk / "emulator/emulator", executable=True)
         self._touch(self.sdk / "system-images/android-36/google_apis/x86_64/package.xml")
