@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 /** Dependency-free checks for conservative, evidence-based adaptive support. */
 fun adaptiveLearningEngineChecks() {
     val graph = SkillGraph(
@@ -130,8 +132,6 @@ fun adaptiveLearningEngineChecks() {
 
     println("ADAPTIVE LEARNING: PASS (evidence floor, independent contexts, recovery, draft graph and cycle safety)")
 }
-
-import org.junit.Test
 
 class AdaptiveLearningEngineTest {
     @Test

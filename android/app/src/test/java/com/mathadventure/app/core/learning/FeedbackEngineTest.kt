@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 /** Dependency-free regression checks for child-centred, type-aware feedback. */
 fun feedbackEngineChecks() {
     fun task(prompt: ActivityPrompt, expected: ExpectedAnswer) = ActivityTask(
@@ -73,8 +75,6 @@ fun feedbackEngineChecks() {
 
     println("FEEDBACK ENGINE: PASS (7 prompt strategies, transient input states, retry and success)")
 }
-
-import org.junit.Test
 
 class FeedbackEngineTest {
     @Test

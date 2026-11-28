@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 fun runActivityAccessibilityTextChecks() {
     check(ActivityAccessibilityText.countTokens(0) == "۰ مهره")
     check(ActivityAccessibilityText.countTokens(12) == "۱۲ مهره")
@@ -17,8 +19,6 @@ fun runActivityAccessibilityTextChecks() {
     check(runCatching { ActivityAccessibilityText.removedObjects(2, 3) }.isFailure)
     println("Activity Accessibility Text: PASS")
 }
-
-import org.junit.Test
 
 class ActivityAccessibilityTextTest {
     @Test
