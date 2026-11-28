@@ -13,6 +13,7 @@ import com.mathadventure.app.core.learning.FeedbackKind
 import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.data.content.PilotContentRepository
 import com.mathadventure.app.data.local.MathAdventureDatabase
+import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

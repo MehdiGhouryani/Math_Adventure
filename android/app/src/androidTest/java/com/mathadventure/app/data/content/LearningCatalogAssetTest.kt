@@ -26,7 +26,7 @@ class LearningCatalogAssetTest {
             val ranks = runtimeActivities.map { stageRank.getValue(it.stageId) }
             assertEquals("Activities must never move backward across stages for ${lesson.lessonId}", ranks.sorted(), ranks)
         }
-        assertEquals(18, pack.lessons.flatMap { it.activities }.flatMap { it.skillIds }.toSet().size)
+        assertEquals(18, pack.activities.flatMap { it.skillIds }.toSet().size)
         assertEquals(52, pack.skillGraph.skills.size)
         assertEquals(25, pack.skillGraph.sectionSkillMap.size)
         assertTrue(ActivityContentValidator.validate(pack, pack.skillGraph).isEmpty())
