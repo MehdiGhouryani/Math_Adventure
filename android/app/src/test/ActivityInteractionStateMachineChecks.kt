@@ -24,5 +24,29 @@ fun activityInteractionStateMachineChecks() {
     check(state == ActivityInteractionStatus.COMPLETED) { "Completed response must not become editable by stray input" }
     state = ActivityInteractionStateMachine.transition(state, ActivityInteractionEvent.Reset)
     check(state == ActivityInteractionStatus.INITIAL)
-    println("INTERACTION STATE MACHINE: PASS (initial, action, validation, error, retry, hint, pause/resume, correct, persisted completion, reset)")
+
+    // Late asynchronous evaluations must not reopen a paused, completed, or not-yet-started activity.
+    val protectedStatuses = listOf(
+        ActivityInteractionStatus.INITIAL,
+        ActivityInteractionStatus.CORRECT,
+        ActivityInteractionStatus.COMPLETED,
+        ActivityInteractionStatus.PAUSED,
+    )
+    val lateResults = listOf(
+        EvaluationResult.CORRECT,
+        EvaluationResult.INCORRECT,
+        EvaluationResult.INCOMPLETE,
+        EvaluationResult.INVALID,
+    )
+    protectedStatuses.forEach { protectedStatus ->
+        lateResults.forEach { result ->
+            check(
+                ActivityInteractionStateMachine.transition(
+                    protectedStatus,
+                    ActivityInteractionEvent.Evaluated(result),
+                ) == protectedStatus,
+            ) { "Late $result evaluation must not change $protectedStatus" }
+        }
+    }
+    println("INTERACTION STATE MACHINE: PASS (initial, action, validation, error, retry, hint, pause/resume, correct, persisted completion, reset, late-evaluation guards)")
 }

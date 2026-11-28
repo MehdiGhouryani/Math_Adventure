@@ -41,10 +41,17 @@ object ActivityInteractionStateMachine {
             ActivityInteractionStatus.COMPLETED, ActivityInteractionStatus.CORRECT, ActivityInteractionStatus.PAUSED -> current
             else -> ActivityInteractionStatus.AWAITING_VALIDATION
         }
-        is ActivityInteractionEvent.Evaluated -> when (event.result) {
-            EvaluationResult.CORRECT -> ActivityInteractionStatus.CORRECT
-            EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
-            EvaluationResult.INCOMPLETE, EvaluationResult.INVALID -> ActivityInteractionStatus.IN_PROGRESS
+        is ActivityInteractionEvent.Evaluated -> when (current) {
+            ActivityInteractionStatus.INITIAL,
+            ActivityInteractionStatus.CORRECT,
+            ActivityInteractionStatus.COMPLETED,
+            ActivityInteractionStatus.PAUSED,
+            -> current
+            else -> when (event.result) {
+                EvaluationResult.CORRECT -> ActivityInteractionStatus.CORRECT
+                EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
+                EvaluationResult.INCOMPLETE, EvaluationResult.INVALID -> ActivityInteractionStatus.IN_PROGRESS
+            }
         }
         ActivityInteractionEvent.HintRequested -> when (current) {
             ActivityInteractionStatus.CORRECT, ActivityInteractionStatus.COMPLETED, ActivityInteractionStatus.PAUSED -> current

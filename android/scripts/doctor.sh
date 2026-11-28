@@ -73,12 +73,12 @@ else
     warn "Android SDK Platform 37 is missing."
   fi
 
-  if [[ -x "$SDK/build-tools/37.0.0/aapt2" || -x "$SDK/build-tools/37.0.0/aapt" ]]; then
-    pass "Android Build Tools 37.0.0 are installed."
+  if [[ -x "$SDK/build-tools/36.0.0/aapt2" || -x "$SDK/build-tools/36.0.0/aapt" ]]; then
+    pass "Android Build Tools 36.0.0 are installed."
   elif (( REQUIRE_SDK )); then
-    fail "Android Build Tools 37.0.0 are missing (build-tools;37.0.0)."
+    fail "Android Build Tools 36.0.0 are missing (build-tools;36.0.0)."
   else
-    warn "Android Build Tools 37.0.0 are missing."
+    warn "Android Build Tools 36.0.0 are missing."
   fi
 
   if [[ -x "$SDK/platform-tools/adb" ]]; then
