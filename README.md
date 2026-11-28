@@ -1,55 +1,86 @@
-# Math Adventure — Android Native / Grade 1
+# Math Adventure
 
-**Current source release: v0.36.0** · **Scope: World 1 / 7 lessons / 41 activities / 49 stages** · **Release state: NOT READY — Android Build/Runtime blocked; lesson/visual content is still educator-review Draft**
+**Android source:** 0.37.0 · **Content release:** world-1-0.37.0-draft-001  
+**Scope:** World 1 · 7 lessons · 41 activities · 18 pilot skills · 10 renderer families · 49 stage records  
+**Release status:** Not release-ready. Curriculum content remains draft and the native Android build/runtime still requires verification in a configured Android environment.
 
-## Baseline and scope
+Math Adventure is a local-first, child-first Android learning experience. The MVP uses Kotlin, Jetpack Compose and Room/SQLite. The active product scope prioritizes the learning and activity engines; parent identity, authentication, remote APIs, PostgreSQL and sync are deferred.
 
-This release continues from the integrity-checked `MathAdventure_v0.35.0.zip`. The project remains limited to World 1: five sections, seven lessons, 41 activities, 18 pilot skills and 10 renderer families. Room v5 schema/migrations, skill IDs, activity IDs and evaluation rules are preserved. World 2–5 remain out of scope.
+## Current state
 
-## v0.36 — Visual-first, low-text Grade 1 UX
+- StageMap is the canonical source for activity order within each lesson. The v0.37 repository resolves activities by the seven-stage map rather than relying on raw JSON array order.
+- Room schema v5, existing skill/activity identifiers and evaluation rules are preserved.
+- The student experience uses short, visual-first cues. Full instructions and accessible descriptions remain available through semantics and optional speech.
+- All 49 authored stage records and the pilot learning content remain draft_requires_educator_review; they are not approved curriculum.
+- The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
+- Android Build is currently blocked in the authoring environment: the official Gradle Wrapper JAR is absent and Android SDK environment variables are unset. No APK, Compose runtime or emulator result is claimed.
 
-The main design decision is that a first-grade learner should not need to read a paragraph to begin an activity. The first three learning stages are now image-led and rely on one short visual cue, while the complete source instruction remains available to assistive technology and optional text-to-speech.
+See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status/CURRENT_BACKLOG.md), and [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md).
 
-- Lesson entry now uses one large lesson-specific scene, one short invitation and one primary action (`شروع بازی!`). The long objective card, seven-stage text outline, activity count and draft/technical status labels are removed from the child-facing entry screen.
-- Seven lesson scenes plus one celebration/fallback scene were added as 512×512 WebP Android resources. The source storyboard, crop sheet, usage notes and asset register are retained under `04_Visual_Assets/Generated_Stage_Scenes_2026-11-28/`.
-- Hands-on and visual-representation activity screens show the matching scene before the interactive task. The short prompt cue is visual (e.g. touch, look, continue the pattern); lengthy wording is not repeated above the task.
-- The full instruction remains available through icon-only Text-to-Speech controls. Accessible names and longer semantic descriptions remain available; this is not a removal of the full instruction from the content model. Early-stage incorrect feedback and adaptive hints are compact by default, with detailed strategy opened on request.
-- Repetitive story text is hidden by default and expands only when requested. Student-facing progress is a compact seven-marker journey; non-scored Story/Evidence/independent-stage states remain represented in accessibility semantics.
-- Technical evidence IDs are no longer placed in the learner's activity screen. Evidence collection and persistence are unchanged.
-- Early-stage incorrect feedback is reduced to a short cue; the detailed explanation/strategy opens only on request. Correct feedback is visually compact.
-- Added `scripts/validate_student_text_density.py` and a standalone browser prototype `06_Prototype/visual_first_student_v0.36.html` with test/screenshots. This prototype is not Android runtime evidence.
+## Repository layout
 
-## Prior milestones
+| Path | Purpose |
+|---|---|
+| android/ | Native Android application, Gradle configuration, runtime assets and Android-specific scripts |
+| contracts/ | Active JSON schemas: activity and lesson-stage-map |
+| docs/product/ | MA-00, MA-01, MA-02, source coverage and product references |
+| docs/design/ | MA-03/MA-04, student text guidance, design references and required visual source assets |
+| docs/architecture/ | MA-05, ADRs, active policies, build guidance and implementation planning |
+| docs/curriculum/ | World 1 content book, stage maps, traceability matrices and content production; Grade 2 reference is future-only |
+| docs/status/ | Three maintained project status documents |
+| scripts/ | Repository contract, curriculum, Android static and asset validation tools |
+| .github/workflows/ | Android build and repository contract CI |
 
-- v0.35: compact stage navigation, pattern/number choice improvements, order-independent counting feedback and fixed CTA.
-- v0.34: 14 activities added; all 35 activity-backed learning stages linked, with seven Story and seven Evidence milestones remaining unscored.
-- v0.33: persistent Story Context acknowledgement and Learning Evidence review milestones in existing Room v5 session drafts.
-- v0.32: authored Persian content for all 49 stage slots, all still marked Draft for educator review.
-- v0.31: stage traceability, multi-item data sorting, interaction state and persistence improvements.
+The Android runtime Pilot Pack is stored once at android/app/src/main/assets/pilot_pack_01.sample.json. This is the canonical data file packaged by the app; it is not duplicated under contracts/ or documentation snapshots.
 
-## Test and release status
+## Validation
 
-PASS checks: contracts (41 activities / 49 stage slots / 35 required activity links), curriculum map, stage maps/content, student text-density/visual-first checks, Android foundation static checks, local SQLite migrations, visual assets (11 core illustrations + 8 stage scenes), Domain/Interaction engines, Android Doctor suite (5/5), counting prototype, v0.35 stage UX prototype and v0.36 visual-first browser prototype. Pilot Pack JSON parses successfully.
+Install development dependencies:
 
-Android Build is **BLOCKED**: JDK 21 and pinned Gradle 9.8.2 distribution checksum pass, but the official Gradle Wrapper JAR is absent and `ANDROID_HOME`/`ANDROID_SDK_ROOT` is unset. SDK Platform 37 is not verified in this environment. No Android compile, `assembleDebug`, APK, installation, Emulator run, Compose/Room instrumentation or accessibility runtime test is claimed.
+```bash
+python -m pip install -r requirements-dev.txt
+```
 
-All 49 stage content records and the new scene art are Draft and require educator review. Browser prototype checks/screenshots do not verify Android Compose rendering or child usability. The skill graph cycle `MA-G1-CNT-006 ↔ MA-G1-NUM-008` remains flagged for specialist review rather than being silently altered.
+Run the repository checks from the repository root:
 
-## Build
+```bash
+python scripts/validate_contracts.py
+python scripts/validate_world1_stage_content.py
+python scripts/test_stage_activity_order.py
+python scripts/validate_student_text_density.py
+python scripts/validate_grade1_curriculum_map.py
+python scripts/test_android_doctor.py
+python scripts/validate_android_foundation.py
+python scripts/test_local_sqlite_migrations.py
+python scripts/test_visual_assets.py
+python scripts/validate_lesson_stage_maps.py
+```
 
-Follow `BUILD_ON_WINDOWS_AND_LINUX_V0.31_FA.md` (toolchain instructions remain applicable; readiness is rechecked per release). Wrapper bootstrap verifies the official JAR checksum and refuses unknown bytes. Do not add machine-specific `local.properties`, SDK folders, fabricated Wrapper/APK files or secrets to source control.
+The canonical Android Pilot Pack and curriculum JSON assets are under android/app/src/main/assets/. The active schemas are under contracts/.
 
-## Reports
+## Android build
 
-- `UI_UX_REVIEW_V0.36_FA.md`
-- `STUDENT_TEXT_REDUCTION_GUIDE_V0.36_FA.md`
-- `IMPLEMENTATION_STATUS_V0.36_FA.md`
-- `QA_REPORT_V0.36_FA.md`
-- `ANDROID_BUILD_REPORT_V0.36_FA.md`
-- `ANDROID_RUNTIME_REPORT_V0.36_FA.md`
-- `COMPONENT_CATALOG_V0.36_FA.md`
-- `ACCESSIBILITY_REPORT_V0.36_FA.md`
-- `DEVICE_RESPONSIVENESS_REPORT_V0.36_FA.md`
-- `UPDATED_BACKLOG_V0.36_FA.md`
-- `STAGE_SCENE_ASSET_REGISTER_V0.36_FA.csv`
-- `PROJECT_STATE_FA.md`
+See [Android build guide](docs/architecture/build/BUILD_GUIDE_FA.md) and [toolchain baseline](docs/architecture/build/TOOLCHAIN_BASELINE.md).
+
+Expected toolchain: JDK 17+, Android SDK Platform 37, Build Tools 37.0.0 and the pinned Gradle 9.8.2 distribution. The wrapper bootstrap script downloads only the official JAR and verifies its SHA-256 before installing it.
+
+From the repository root:
+
+```bash
+cd android
+bash scripts/bootstrap-gradle-wrapper.sh
+bash scripts/doctor.sh --require-sdk
+./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+```
+
+Room instrumentation additionally requires an Android Emulator with the configured API 36 Google APIs image:
+
+```bash
+./gradlew --no-daemon :app:connectedDebugAndroidTest
+```
+
+Do not commit machine-specific local.properties, SDK directories, secrets, fabricated wrapper artifacts or generated APKs. A static Python/domain check is not a substitute for a full Gradle/Compose build or device runtime verification.
+
+## Contribution and project decisions
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture decision register](docs/architecture/adr/ADR_REGISTER_FA.md), and [technical decision sign-off](docs/architecture/TECHNICAL_DECISION_SIGNOFF_FA.md) before changing product architecture. The [implementation backlog](docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) is the detailed execution source; the short, prioritized view is maintained in [CURRENT_BACKLOG.md](docs/status/CURRENT_BACKLOG.md).

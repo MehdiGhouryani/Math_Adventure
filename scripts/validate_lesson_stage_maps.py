@@ -13,7 +13,7 @@ except ImportError as exc:  # pragma: no cover - environment-specific
     raise SystemExit("jsonschema is required; install requirements-dev.txt") from exc
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "09_Content_Production/schemas/lesson-stage-map.schema.json"
+SCHEMA_PATH = ROOT / "contracts/lesson-stage-map.schema.json"
 CURRICULUM_PATH = ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json"
 
 
@@ -26,7 +26,7 @@ def main() -> int:
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
     skill_ids = {item["skillId"] for item in curriculum["skills"]}
     validator = Draft202012Validator(schema)
-    files = sorted((ROOT / "09_Content_Production/vertical_slices").glob("*/STAGE_MAP_*.json"))
+    files = sorted((ROOT / "docs/curriculum/vertical_slices").glob("*/STAGE_MAP_*.json"))
     if not files:
         fail("no STAGE_MAP_*.json files found")
 

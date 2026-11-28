@@ -5,9 +5,9 @@ from PIL import Image, ImageDraw, ImageFilter
 import math
 
 ROOT = Path(__file__).resolve().parents[1]
-CONCEPT = ROOT / "04_Visual_Assets" / "Generated_Concepts_2026-11-27" / "compass_mascot_pose_sheet_concept.webp"
+CONCEPT = ROOT / "docs" / "design" / "assets" / "compass_mascot_pose_sheet_concept.webp"
 OUTPUT = ROOT / "android" / "app" / "src" / "main" / "res" / "drawable-nodpi"
-DOC_OUTPUT = ROOT / "04_Visual_Assets" / "Generated_Runtime_Assets_2026-11-27"
+DOC_OUTPUT = ROOT / "docs" / "design" / "assets" / "runtime_previews"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 DOC_OUTPUT.mkdir(parents=True, exist_ok=True)
 

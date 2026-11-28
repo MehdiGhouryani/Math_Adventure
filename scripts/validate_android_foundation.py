@@ -265,10 +265,6 @@ if "test_jdk_older_than_17_is_rejected" not in doctor_tests or "test_current_jdk
 
 if (ROOT / "backend").exists() or (ROOT / "ops").exists() or (ROOT / "contracts/openapi.yaml").exists():
     raise SystemExit("FAIL: deferred backend workspaces/contracts must not be in the active root")
-archive_readme = ROOT / "05_Archive/Deferred_Backend_Sync_v0.18/README_FA.md"
-if (ROOT / "05_Archive").exists() and not archive_readme.is_file():
-    raise SystemExit("FAIL: deferred v0.18 backend archive/readme is missing")
-
 adaptive_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/AdaptiveLearningEngine.kt")
 if "MIN_DISTINCT_INCORRECT_ACTIVITIES" not in adaptive_engine or "MIN_ATTEMPTS" not in adaptive_engine:
     raise SystemExit("FAIL: conservative adaptive evidence thresholds are missing")

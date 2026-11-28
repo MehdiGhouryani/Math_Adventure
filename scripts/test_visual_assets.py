@@ -35,7 +35,7 @@ for name in EXPECTED:
         errors.append(f"asset not referenced by Compose source: {name}")
     if (DRAWABLES / f"{name}.png").exists():
         errors.append(f"legacy duplicate PNG remains beside WebP: {name}")
-    if (ROOT / "04_Visual_Assets/Generated_Runtime_Assets_2026-11-27" / f"{name}.png").exists():
+    if (ROOT / "docs/design/assets/runtime_previews" / f"{name}.png").exists():
         errors.append(f"duplicated runtime asset remains in visual handoff folder: {name}")
 
 for name in SCENE_ASSETS:
@@ -52,7 +52,7 @@ for name in SCENE_ASSETS:
 launcher = Image.open(DRAWABLES / "ic_launcher_foreground.png")
 if launcher.size != (432, 432) or launcher.mode != "RGBA":
     errors.append(f"launcher foreground must be transparent 432x432; found {launcher.size} {launcher.mode}")
-if (ROOT / "04_Visual_Assets/Generated_Runtime_Assets_2026-11-27" / "ic_launcher_foreground.png").exists():
+if (ROOT / "docs/design/assets/runtime_previews" / "ic_launcher_foreground.png").exists():
     errors.append("duplicated launcher foreground remains in visual handoff folder")
 manifest = (ROOT / "android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
 icon_xml = ROOT / "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"

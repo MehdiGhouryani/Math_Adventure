@@ -8,9 +8,10 @@ from docx import Document
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
 SCHEMA = json.loads((CONTRACTS / "activity.schema.json").read_text(encoding="utf-8"))
-SAMPLE = json.loads((CONTRACTS / "pilot_pack_01.sample.json").read_text(encoding="utf-8"))
-MA02 = ROOT / "01_Product_Documentation" / "MA-02-Grade1-Curriculum-Blueprint-FA-v0.4.docx"
-BACKLOG = ROOT / "08_Implementation_Plan" / "backlog" / "IMPLEMENTATION_BACKLOG.csv"
+SAMPLE_PATH = ROOT / "android" / "app" / "src" / "main" / "assets" / "pilot_pack_01.sample.json"
+SAMPLE = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
+MA02 = ROOT / "docs" / "product" / "MA-02-Grade1-Curriculum-Blueprint-FA-v0.4.docx"
+BACKLOG = ROOT / "docs" / "architecture" / "implementation" / "backlog" / "IMPLEMENTATION_BACKLOG.csv"
 EXPECTED_PILOT_SKILLS = {
     "MA-G1-CNT-001", "MA-G1-CNT-002", "MA-G1-CNT-003", "MA-G1-CNT-004", "MA-G1-CNT-005",
     "MA-G1-DAT-001", "MA-G1-DAT-002", "MA-G1-GEO-001", "MA-G1-GEO-002", "MA-G1-GEO-003",
@@ -190,17 +191,11 @@ except Exception as exc:
     errors.append(f"Skill Graph cannot be loaded/validated: {exc}")
 
 
-# The root contracts directory is canonical; the documentation folder keeps a reference snapshot.
-for name in ("activity.schema.json", "pilot_pack_01.sample.json"):
-    snapshot = ROOT / "04_Technical_Documentation" / "contracts" / name
-    canonical = CONTRACTS / name
-    if snapshot.exists() and canonical.read_bytes() != snapshot.read_bytes():
-        errors.append(f"Contract snapshot drift: {name}")
-
-# The Android app must execute the canonical Pilot Pack, not a smaller stale copy.
-runtime_pack = ROOT / "android" / "app" / "src" / "main" / "assets" / "pilot_pack_01.sample.json"
-if runtime_pack.exists() and runtime_pack.read_bytes() != (CONTRACTS / "pilot_pack_01.sample.json").read_bytes():
-    errors.append("Android runtime Pilot Pack drift: sync it with contracts/pilot_pack_01.sample.json")
+# The Android runtime asset is the single canonical Pilot Pack source.
+if not SAMPLE_PATH.is_file():
+    errors.append("Canonical Android Pilot Pack asset is missing")
+if (CONTRACTS / "pilot_pack_01.sample.json").exists():
+    errors.append("Duplicate Pilot Pack found under contracts; keep the Android runtime asset as the single source of truth")
 
 # When running from the full project, cross-check skill IDs against MA-02.
 # The standalone Android source bundle intentionally omits product DOCX files.
@@ -215,7 +210,7 @@ if MA02.is_file():
 else:
     print("NOTE: MA-02 DOCX source cross-check skipped (standalone Android source bundle)")
 
-# The active MVP is local-first. OpenAPI is retained only in the deferred archive.
+# The active MVP is local-first. OpenAPI is not part of the active local-first contract set.
 if (CONTRACTS / "openapi.yaml").exists():
     errors.append("Active contracts must not expose the deferred remote API; keep OpenAPI in the archive")
 

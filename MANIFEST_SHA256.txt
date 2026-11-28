@@ -1,2 +1,0 @@
-Current release checksum manifest: MANIFEST_SHA256_V0.30.txt
-The versioned manifest excludes itself to avoid a recursive checksum.
