@@ -3,8 +3,8 @@
 # It uses the official Gradle distribution SHA-256; it is not the standard wrapper JAR.
 set -euo pipefail
 
-VERSION="9.8.2"
-EXPECTED_SHA256="21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607"
+VERSION="9.7.0"
+EXPECTED_SHA256="84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae"
 GRADLE_USER_HOME="${GRADLE_USER_HOME:-${HOME}/.gradle}"
 CACHE_DIR="${GRADLE_USER_HOME}/wrapper/dists/math-adventure-gradle/${VERSION}"
 GRADLE_HOME="${CACHE_DIR}/gradle-${VERSION}"

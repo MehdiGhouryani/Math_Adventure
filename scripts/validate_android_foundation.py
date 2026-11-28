@@ -255,6 +255,14 @@ product_version = read("VERSION.txt").strip()
 if f'versionName = "{product_version}"' not in app_gradle:
     raise SystemExit(f"FAIL: Android app versionName does not match VERSION.txt ({product_version})")
 
+# The custom launcher is the executable entry point; keep it aligned with wrapper properties.
+gradle_wrapper = read("android/gradle/wrapper/gradle-wrapper.properties")
+gradle_launcher = read("android/gradlew")
+if "gradle-9.7.0-bin.zip" not in gradle_wrapper or 'VERSION="9.7.0"' not in gradle_launcher:
+    raise SystemExit("FAIL: Gradle launcher and wrapper distribution must both pin Gradle 9.7.0")
+if "84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae" not in gradle_wrapper or 'EXPECTED_SHA256="84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae"' not in gradle_launcher:
+    raise SystemExit("FAIL: Gradle launcher and wrapper must use the same official distribution SHA-256")
+
 doctor = read("android/scripts/doctor.sh")
 for token in ("JAVA_MAJOR < 17", "--require-sdk", "--require-emulator", "platforms/android-37.0/android.jar", "build-tools/36.0.0"):
     if token not in doctor:

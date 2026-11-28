@@ -762,10 +762,11 @@ class PilotSessionViewModel(
         check(!current.isReviewMode) { "Review mode does not advance the main learning session" }
         check(current.isCurrentCorrect) { "Current activity has not been completed" }
         val session = current.latestSession ?: error("No active session")
+        val contentPack = current.pack ?: error("Pilot content pack is unavailable")
         val activityIds = current.activities.map { it.activityId }
         val updated = withContext(Dispatchers.IO) { progressRepository.advance(session.sessionId, activityIds) }
         val completedActivityIds = withContext(Dispatchers.IO) {
-            progressRepository.getCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId)
+            progressRepository.getCompletedActivityIdsForPack(contentPack.packId, contentPack.contentReleaseId)
         }
         _uiState.update {
             it.copy(
