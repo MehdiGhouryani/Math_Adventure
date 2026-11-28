@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGE_MAP = ROOT / "09_Content_Production/vertical_slices/g1-counting-001/STAGE_MAP_V0.1.json"
+STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/g1-counting-001/STAGE_MAP_V0.1.json"
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceScreen.kt"
 APP = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt"
 
