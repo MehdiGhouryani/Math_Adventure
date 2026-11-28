@@ -97,6 +97,7 @@ data class ObjectManipulationSnapshot(
 )
 
 object ObjectManipulationEngine {
+    private const val MAX_UNDO_HISTORY = 40
     fun createCombine(firstCount: Int, secondCount: Int): ObjectManipulationState {
         require(firstCount >= 0 && secondCount >= 0)
         val first = (0 until firstCount).map { "first-$it" }
@@ -119,7 +120,7 @@ object ObjectManipulationEngine {
                 firstGroup = state.firstGroup - itemId,
                 secondGroup = state.secondGroup - itemId,
                 combinedGroup = state.combinedGroup + itemId,
-                undoSnapshots = state.undoSnapshots + previous,
+                undoSnapshots = (state.undoSnapshots + previous).takeLast(MAX_UNDO_HISTORY),
             )
         }
     }
@@ -133,13 +134,13 @@ object ObjectManipulationEngine {
             state.copy(
                 firstGroup = state.firstGroup - itemId,
                 secondGroup = state.secondGroup + itemId,
-                undoSnapshots = state.undoSnapshots + previous,
+                undoSnapshots = (state.undoSnapshots + previous).takeLast(MAX_UNDO_HISTORY),
             )
         } else {
             state.copy(
                 firstGroup = state.firstGroup + itemId,
                 secondGroup = state.secondGroup - itemId,
-                undoSnapshots = state.undoSnapshots + previous,
+                undoSnapshots = (state.undoSnapshots + previous).takeLast(MAX_UNDO_HISTORY),
             )
         }
     }
@@ -152,12 +153,12 @@ object ObjectManipulationEngine {
             itemId.startsWith("first-") -> state.copy(
                 combinedGroup = state.combinedGroup - itemId,
                 firstGroup = state.firstGroup + itemId,
-                undoSnapshots = state.undoSnapshots + previous,
+                undoSnapshots = (state.undoSnapshots + previous).takeLast(MAX_UNDO_HISTORY),
             )
             itemId.startsWith("second-") -> state.copy(
                 combinedGroup = state.combinedGroup - itemId,
                 secondGroup = state.secondGroup + itemId,
-                undoSnapshots = state.undoSnapshots + previous,
+                undoSnapshots = (state.undoSnapshots + previous).takeLast(MAX_UNDO_HISTORY),
             )
             else -> state
         }
@@ -169,7 +170,7 @@ object ObjectManipulationEngine {
             firstGroup = emptyList(),
             secondGroup = emptyList(),
             combinedGroup = state.combinedGroup + state.firstGroup + state.secondGroup,
-            undoSnapshots = state.undoSnapshots + snapshot(state),
+            undoSnapshots = (state.undoSnapshots + snapshot(state)).takeLast(MAX_UNDO_HISTORY),
         )
     }
 
@@ -202,7 +203,7 @@ object ObjectManipulationEngine {
         return state.copy(
             firstGroup = state.firstGroup + itemId,
             removedItems = state.removedItems - itemId,
-            undoSnapshots = state.undoSnapshots + previous,
+            undoSnapshots = (state.undoSnapshots + previous).takeLast(MAX_UNDO_HISTORY),
         )
     }
 
@@ -240,10 +241,11 @@ data class ShapeConstructionState(
 }
 
 object ShapeConstructionEngine {
+    private const val MAX_UNDO_HISTORY = 40
     fun toggle(state: ShapeConstructionState, pointId: String): ShapeConstructionState {
         if (pointId !in state.availablePointIds) return state
         val next = if (pointId in state.selectedPointIds) state.selectedPointIds - pointId else state.selectedPointIds + pointId
-        return state.copy(selectedPointIds = next, undoHistory = state.undoHistory + listOf(state.selectedPointIds))
+        return state.copy(selectedPointIds = next, undoHistory = (state.undoHistory + listOf(state.selectedPointIds)).takeLast(MAX_UNDO_HISTORY))
     }
 
     fun undo(state: ShapeConstructionState): ShapeConstructionState {

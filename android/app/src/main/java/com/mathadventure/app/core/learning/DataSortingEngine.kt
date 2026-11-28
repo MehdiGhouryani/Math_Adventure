@@ -33,6 +33,7 @@ data class DataSortingState(
 
 object DataSortingEngine {
     private const val MAX_UNDO_HISTORY = 40
+    private const val MAX_EVENT_TRACE = 100
 
     fun create(items: List<SortItem>, categories: List<SortCategory>): DataSortingState =
         DataSortingState(items = items, categories = categories)
@@ -41,7 +42,7 @@ object DataSortingEngine {
     fun selectItem(state: DataSortingState, itemId: String): DataSortingState {
         if (state.items.none { it.itemId == itemId }) return state
         val next = if (state.selectedItemId == itemId) null else itemId
-        return state.copy(selectedItemId = next, eventTrace = state.eventTrace + if (next == null) "deselect:$itemId" else "select:$itemId")
+        return state.copy(selectedItemId = next, eventTrace = (state.eventTrace + if (next == null) "deselect:$itemId" else "select:$itemId").takeLast(MAX_EVENT_TRACE))
     }
 
     /** Assigns the selected item to a category, or moves it when it was already placed elsewhere. */
@@ -49,7 +50,7 @@ object DataSortingEngine {
         val itemId = state.selectedItemId ?: return state
         if (state.categories.none { it.categoryId == categoryId }) return state
         if (state.assignments[itemId] == categoryId) {
-            return state.copy(selectedItemId = null, eventTrace = state.eventTrace + "keep:$itemId:$categoryId")
+            return state.copy(selectedItemId = null, eventTrace = (state.eventTrace + "keep:$itemId:$categoryId").takeLast(MAX_EVENT_TRACE))
         }
         val snapshot = DataSortingSnapshot(state.assignments.toMap(), state.selectedItemId)
         return state.copy(
@@ -69,7 +70,7 @@ object DataSortingEngine {
             assignments = last.assignments,
             selectedItemId = last.selectedItemId,
             undoHistory = state.undoHistory.dropLast(1),
-            eventTrace = state.eventTrace + "undo",
+            eventTrace = (state.eventTrace + "undo").takeLast(MAX_EVENT_TRACE),
         )
     }
 
