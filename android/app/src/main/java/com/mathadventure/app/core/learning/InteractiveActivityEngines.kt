@@ -181,7 +181,7 @@ object ObjectManipulationEngine {
             secondGroup = state.secondGroup - itemId,
             combinedGroup = state.combinedGroup - itemId,
             removedItems = state.removedItems + itemId,
-            undoSnapshots = state.undoSnapshots + snapshot(state),
+            undoSnapshots = (state.undoSnapshots + snapshot(state)).takeLast(MAX_UNDO_HISTORY),
         )
     }
 

@@ -57,7 +57,7 @@ object DataSortingEngine {
             assignments = state.assignments + (itemId to categoryId),
             selectedItemId = null,
             undoHistory = (state.undoHistory + snapshot).takeLast(MAX_UNDO_HISTORY),
-            eventTrace = (state.eventTrace + "assign:$itemId:$categoryId").takeLast(100),
+            eventTrace = (state.eventTrace + "assign:$itemId:$categoryId").takeLast(MAX_EVENT_TRACE),
         )
     }
 
@@ -76,13 +76,13 @@ object DataSortingEngine {
 
     fun reset(state: DataSortingState): DataSortingState {
         if (state.assignments.isEmpty() && state.selectedItemId == null) {
-            return state.copy(eventTrace = state.eventTrace + "reset")
+            return state.copy(eventTrace = (state.eventTrace + "reset").takeLast(MAX_EVENT_TRACE))
         }
         return state.copy(
             assignments = emptyMap(),
             selectedItemId = null,
             undoHistory = (state.undoHistory + DataSortingSnapshot(state.assignments.toMap(), state.selectedItemId)).takeLast(MAX_UNDO_HISTORY),
-            eventTrace = (state.eventTrace + "reset").takeLast(100),
+            eventTrace = (state.eventTrace + "reset").takeLast(MAX_EVENT_TRACE),
         )
     }
 
