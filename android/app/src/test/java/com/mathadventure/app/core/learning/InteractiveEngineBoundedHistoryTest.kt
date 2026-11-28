@@ -1,6 +1,7 @@
 package com.mathadventure.app.core.learning
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InteractiveEngineBoundedHistoryTest {
@@ -31,7 +32,7 @@ class InteractiveEngineBoundedHistoryTest {
         var removalState = ObjectManipulationEngine.createRemoval(1)
         repeat(60) {
             removalState = ObjectManipulationEngine.remove(removalState, "item-0")
-            assertEquals(40, removalState.undoSnapshots.size.coerceAtMost(40))
+            assertTrue(removalState.undoSnapshots.size <= 40)
             removalState = ObjectManipulationEngine.restoreRemoved(removalState, "item-0")
             assertEquals(40, removalState.undoSnapshots.size)
         }
