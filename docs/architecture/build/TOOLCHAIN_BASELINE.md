@@ -1,60 +1,74 @@
+
 # خط مبنای ابزارها — Math Adventure v0.37
 
 خط مبنای فعال فقط ابزارهای Android و اسکریپت‌های محلی است. Backend/Node/PostgreSQL/WorkManager در مسیر فعال نیستند.
 
-| جزء | نسخهٔ پین‌شده | توضیح |
+| جزء | نسخهٔ پین‌شده | دلیل و محدودهٔ سازگاری |
 |---|---:|---|
-| Android Gradle Plugin | 9.6.0 | پشتیبانی تا API 37؛ حداقل JDK برابر 17 |
-| Gradle | 9.8.2 | نسخهٔ پیش‌فرض سازگار معرفی‌شده در یادداشت AGP 9.6.0؛ دریافت از طریق bootstrap دارای SHA-256 |
-| JDK در CI | 17 | نسخهٔ تکرارپذیر CI؛ اجرای محلی با JDK 17 یا بالاتر پذیرفته می‌شود |
-| Kotlin / Compose compiler plugin | 2.4.20 | نسخهٔ ثبت‌شده در Version Catalog |
-| KSP | 2.3.14 | پردازش annotationهای Room |
-| Compose BOM | 2026.09.00 | هماهنگ‌سازی کتابخانه‌های Compose |
-| Activity Compose | 1.13.0 | Android entry point |
-| Navigation Compose | 2.10.2 | Home/Pilot/Completion |
-| Lifecycle | 2.11.1 | ViewModel و StateFlow collection |
-| Room | 2.8.5 | SQLite persistence محلی، Schema v5 |
-| Kotlin Coroutines | 1.11.0 | coroutine و Flow |
-| AndroidX Test JUnit | 1.3.0 | تست Instrumentation |
-| AndroidX Test Runner | 1.7.0 | اجرای تست دستگاه |
-| Android compileSdk | 37 | پلتفرم موردنیاز برای Build |
-| Android Build Tools | 37.0.0 | ابزارهای Build |
-| Android targetSdk | 36 | موقت؛ پیش از انتشار بازبینی شود |
-| Android minSdk | 26 | موقت؛ مطابق پروفایل دستگاه هدف بازبینی شود |
-| Java bytecode target | 17 | هدف کامپایل؛ مستقل از نسخهٔ JDK اجراکنندهٔ Gradle |
+| Android Gradle Plugin | **9.3.3** | انتشار پایدار فعلی در شاخهٔ AGP 9.3؛ پشتیبانی از API 37 و Build Tools 36.0.0 |
+| Gradle | **9.7.0** | نسخهٔ سازگار با AGP 9.3 و بالاترین نسخهٔ پشتیبانی‌شدهٔ کامل KGP 2.4.20 |
+| JDK در CI | **17** | حداقل runtime موردنیاز AGP 9.x؛ CI روی Temurin 17 ثابت شده است |
+| Kotlin / Compose compiler plugin | **2.4.20** | محدودهٔ سازگاری کامل تا AGP 9.3.1 و Gradle 9.7.0 |
+| KSP | **2.3.14** | پردازش annotationهای Room |
+| Compose BOM | **2026.09.00** | هماهنگ‌سازی کتابخانه‌های Compose |
+| Activity Compose | **1.13.0** | Android entry point |
+| Navigation Compose | **2.10.2** | Home/Pilot/Completion |
+| Lifecycle | **2.11.1** | ViewModel و StateFlow collection |
+| Room | **2.8.5** | SQLite persistence محلی، Schema v5 و KSP |
+| Kotlin Coroutines | **1.11.0** | coroutine و Flow |
+| AndroidX Test JUnit | **1.3.0** | تست Instrumentation |
+| AndroidX Test Runner | **1.7.0** | اجرای تست دستگاه |
+| Android compileSdk | **37** (platforms;android-37.0) | API هدف کامپایل؛ حداکثر API پشتیبانی‌شده توسط AGP 9.3 |
+| Android Build Tools | **36.0.0** | نسخهٔ پیش‌فرض AGP 9.3 |
+| Android targetSdk | **36** | موقت؛ پیش از انتشار بازبینی شود |
+| Android minSdk | **26** | موقت؛ مطابق پروفایل دستگاه هدف بازبینی شود |
+| Java bytecode target | **17** | هدف کامپایل؛ مستقل از JDK اجراکنندهٔ Gradle |
 
-**نکتهٔ JDK:** عدد ۱۷ در `compileOptions` هدف بایت‌کد است، نه الزام به نصب دقیق JDK 17. AGP 9.6 حداقل JDK 17 می‌خواهد؛ بنابراین JDK 21 نیز برای اجرای Gradle در این پروژه مجاز است. CI روی JDK 17 pin شده تا محیط آن تکرارپذیر بماند.
+## دلیل انتخاب
 
-## پیش‌نیازهای Build
+در تاریخ 2026-11-28، پین com.android.application:9.6.0 از Google Maven قابل resolve نبود؛ 9.6.0 هنوز نسخهٔ پایدار نبود. AGP پایدار 9.3.3 در مخزن Google منتشر شده و از API 37 پشتیبانی می‌کند. ماتریس رسمی Kotlin Gradle Plugin 2.4.20، Gradle 9.7.0 و AGP تا 9.3.1 را در محدودهٔ پشتیبانی کامل اعلام می‌کند؛ بنابراین برای سازگاری patch-level در شاخهٔ AGP 9.3 از 9.3.3 همراه Gradle 9.7.0 استفاده می‌شود. حداقل Gradle موردنیاز AGP 9.3 برابر 9.5 است و Gradle 9.7.0 از آن بالاتر است.
+
+هر دو launcher سفارشی Linux (android/gradlew) و Windows (android/gradlew.bat) توزیع Gradle 9.7.0 را با checksum رسمی یکسان دریافت/اجرا می‌کنند. فایل gradle-wrapper.properties نیز همین URL و distributionSha256Sum را پین می‌کند؛ CI صحت Wrapper JAR رسمی را جداگانه بررسی می‌کند. اسکریپت static validation هم نسخه، checksum و مجوز اجرایی launcher لینوکس را کنترل می‌کند.
+
+## پیش‌نیازها و فرمان‌های Build
+
+Linux / macOS با Bash:
 
 ```bash
 cd android
 bash scripts/doctor.sh --require-sdk
-./gradlew :app:testDebugUnitTest :app:assembleDebug
+./gradlew --no-daemon :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug
 ```
 
-برای اجرای Room instrumentation روی Emulator:
+Room instrumentation روی Emulator:
 
 ```bash
 bash scripts/doctor.sh --require-emulator
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-`doctor.sh` نسخهٔ Java را به‌صورت حداقل 17 بررسی می‌کند، وجود `javac`، Android SDK Platform 37.0 (`platforms;android-37.0`)، Build Tools 37.0.0 و در حالت Emulator ابزار `adb`، باینری Emulator و System Image مشخص‌شده را کنترل می‌کند. برای بررسی صرف JDK در محیط فاقد SDK می‌توان `--allow-missing-sdk` را به‌کار برد؛ این حالت آمادگی Build اندروید را تأیید نمی‌کند.
+Windows PowerShell:
 
-## وضعیت محیط نویسندگی v0.26
+```powershell
+cd android
+.\gradlew.bat --no-daemon :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug
+```
 
-- OpenJDK 21.0.12 و `javac` نصب هستند؛ نسخهٔ 21 با حداقل JDK 17 سازگار است.
-- Android SDK، Platform 37، Build Tools و Emulator نصب نیستند.
-- resolve کردن `services.gradle.org` از این محیط به‌علت خطای DNS ممکن نشد؛ دریافت Gradle bootstrap نیز انجام نشد.
-- در نتیجه Android Gradle Build، APK، Compose Runtime، Room Instrumentation و TalkBack هنوز اجرا نشده‌اند.
-- پنج تست خود اسکریپت doctor با SDK ساختگی/ایزوله اجرا و PASS شدند؛ این تست‌ها جایگزین نصب SDK یا اجرای Gradle نیستند.
+doctor.sh نسخهٔ Java را به‌صورت حداقل 17 بررسی می‌کند، وجود javac، Android SDK Platform 37.0، Build Tools 36.0.0 و در حالت Emulator ابزار adb، باینری Emulator و System Image مشخص‌شده را کنترل می‌کند. برای بررسی صرف JDK در محیط فاقد SDK می‌توان --allow-missing-sdk را به‌کار برد؛ این حالت آمادگی Build اندروید را تأیید نمی‌کند.
+
+## وضعیت محیط نویسندگی و CI
+
+- CI روی Ubuntu با Temurin JDK 17، Android SDK Platform 37.0 و Build Tools 36.0.0 اجرا می‌شود.
+- Toolchain و plugin resolution اکنون تا اجرای taskهای Gradle پیش می‌رود؛ نتیجهٔ نهایی testDebugUnitTest، کامپایل androidTest، assembleDebug و Room instrumentation فقط پس از اجرای موفق GitHub Actions ثبت می‌شود.
+- نصب SDK/Emulator و اجرای Build به‌صورت محلی از محیط ویرایش مخزن انجام نشده است؛ وضعیت رسمی اجرای Native از GitHub Actions خوانده می‌شود.
 
 ## منابع رسمی
-- AGP 9.6.0 release notes: https://developer.android.com/build/releases/agp-9-6-0-release-notes
-- Gradle 9.8.2 release notes: https://docs.gradle.org/9.8.2/release-notes.html
-- Gradle releases: https://gradle.org/releases/
+
+- AGP 9.3 release notes: https://developer.android.com/build/releases/agp-9-3-0-release-notes
+- AGP compatibility table: https://developer.android.com/build/releases/about-agp
+- Kotlin Gradle compatibility: https://kotlinlang.org/docs/gradle-configure-project.html
+- Gradle 9.7.0 release notes: https://docs.gradle.org/9.7.0/release-notes.html
+- Gradle distribution / wrapper checksums: https://gradle.org/release-checksums/
 - Android SDK command line tools: https://developer.android.com/tools
-- Kotlin/KSP/Room release references are pinned in `android/gradle/libs.versions.toml`.
 
 ارتقای نسخه‌ها فقط با تغییر کنترل‌شده و پس از Build، unit tests و instrumentation انجام شود.

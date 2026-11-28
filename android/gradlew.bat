@@ -1,7 +1,7 @@
 @echo off
 setlocal
-set VERSION=9.8.2
-set EXPECTED_SHA256=21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607
+set VERSION=9.7.0
+set EXPECTED_SHA256=84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae
 if "%GRADLE_USER_HOME%"=="" set GRADLE_USER_HOME=%USERPROFILE%\.gradle
 set CACHE_DIR=%GRADLE_USER_HOME%\wrapper\dists\math-adventure-gradle\%VERSION%
 set GRADLE_HOME=%CACHE_DIR%\gradle-%VERSION%

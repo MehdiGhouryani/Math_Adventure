@@ -1,3 +1,11 @@
+
+## Android toolchain and code audit — 2026-11-28
+- AGP از 9.6.0 غیرقابل‌resolve به نسخهٔ پایدار 9.3.3 تغییر کرد؛ Gradle روی 9.7.0، Kotlin روی 2.4.20، KSP روی 2.3.14، JDK CI روی 17، compileSdk روی 37، targetSdk روی 36 و Build Tools روی 36.0.0 همگام شد.
+- هر دو launcher سفارشی Linux/Windows و gradle-wrapper.properties با Gradle 9.7.0 و checksum رسمی همگام شدند؛ static validation حفظ مجوز 100755 و پین‌های ویندوز را نیز کنترل می‌کند.
+- Android CI صریحاً testDebugUnitTest، compileDebugAndroidTestKotlin و assembleDebug را اجرا می‌کند؛ Room instrumentation پس از موفقیت job پایه روی Emulator API 36 اجرا می‌شود.
+- باگ‌های تأییدشده در ActivityInteractionStateMachine، pause/resume بین Compose و ViewModel، binding بستهٔ محتوا در advance()، importهای Compose و argument اجباری Completion screen اصلاح شدند. تست‌های رگرسیون به‌روزرسانی شدند.
+- وضعیت تست و نتیجهٔ نهایی GitHub Actions در فایل‌های زندهٔ docs/status/ پس از تکمیل CI ثبت می‌شود؛ هیچ God File شکسته نشده و refactor ساختاری Phase 3 آغاز نشده است.
+
 ## Repository maintenance — 2026-11-28
 - بازآرایی مستندات شماره‌گذاری‌شده به docs/product/، docs/design/، docs/architecture/، docs/curriculum/ و docs/status/؛ ریشه به هشت فایل پایه محدود شد.
 - فایل‌های گزارش/manifest/PR/handoff قدیمی و آرشیوهای منسوخ حذف شدند؛ اسناد مفید Grade 2 و گزارش‌های Native Compose به محل‌های مرجع منتقل شدند.
@@ -91,3 +99,4 @@
 ## v0.30.0 — World 1 Interaction Completion + Android Build Readiness
 - Multi-family interactive engines, Room v5 draft persistence, interaction status, official wrapper bootstrap and Android CI setup.
 - Android Build/Runtime remained blocked by missing Wrapper JAR and SDK.
+

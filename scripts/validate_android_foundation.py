@@ -263,6 +263,9 @@ gradle_tree_entry = __import__("subprocess").check_output(
 )
 if not gradle_tree_entry.startswith("100755 "):
     raise SystemExit("FAIL: android/gradlew must retain its executable Git mode (100755)")
+gradle_windows_launcher = read("android/gradlew.bat")
+if "set VERSION=9.7.0" not in gradle_windows_launcher or "set EXPECTED_SHA256=84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae" not in gradle_windows_launcher:
+    raise SystemExit("FAIL: Windows Gradle launcher must use the pinned 9.7.0 distribution and SHA-256")
 if "gradle-9.7.0-bin.zip" not in gradle_wrapper or 'VERSION="9.7.0"' not in gradle_launcher:
     raise SystemExit("FAIL: Gradle launcher and wrapper distribution must both pin Gradle 9.7.0")
 if "84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae" not in gradle_wrapper or 'EXPECTED_SHA256="84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae"' not in gradle_launcher:

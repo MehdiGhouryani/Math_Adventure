@@ -13,7 +13,7 @@ Math Adventure is a local-first, child-first Android learning experience. The MV
 - The student experience uses short, visual-first cues. Full instructions and accessible descriptions remain available through semantics and optional speech.
 - All 49 authored stage records and the pilot learning content remain draft_requires_educator_review; they are not approved curriculum.
 - The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
-- Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. The current Android workflow stops while resolving the declared Android Gradle Plugin 9.6.0; Kotlin compilation and APK/Compose runtime verification have not completed.
+- Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. Toolchain resolution is now pinned to the published AGP 9.3.3 / Gradle 9.7.0 combination. The Android GitHub Actions workflow is executing the JUnit, AndroidTest compile and debug APK tasks; release readiness remains unconfirmed until Android and Room instrumentation workflows complete.
 
 See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status/CURRENT_BACKLOG.md), and [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md).
 
@@ -63,7 +63,7 @@ The canonical Android Pilot Pack and curriculum JSON assets are under android/ap
 
 See [Android build guide](docs/architecture/build/BUILD_GUIDE_FA.md) and [toolchain baseline](docs/architecture/build/TOOLCHAIN_BASELINE.md).
 
-Expected toolchain: JDK 17+, Android SDK Platform 37, Build Tools 37.0.0 and the pinned Gradle 9.8.2 distribution. The wrapper bootstrap script downloads only the official JAR and verifies its SHA-256 before installing it.
+Expected toolchain: JDK 17+, Android SDK Platform 37, Build Tools 36.0.0, AGP 9.3.3 and the pinned Gradle 9.7.0 distribution. The wrapper bootstrap script downloads only the official JAR and verifies its SHA-256 before installing it.
 
 From the repository root:
 
@@ -71,7 +71,7 @@ From the repository root:
 cd android
 bash scripts/bootstrap-gradle-wrapper.sh
 bash scripts/doctor.sh --require-sdk
-./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+./gradlew --no-daemon :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug
 ```
 
 Room instrumentation additionally requires an Android Emulator with the configured API 36 Google APIs image:
