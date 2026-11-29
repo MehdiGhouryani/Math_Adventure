@@ -14,7 +14,7 @@ STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/g1-counting-001/STAGE_MAP_V0
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceScreen.kt"
 STAGES = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceStages.kt"
 BOARDS = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceBoards.kt"
-APP = "\\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "android/app/src/main/java/com/mathadventure/app/ui").rglob("*.kt"))
+APP_DIR = ROOT / "android/app/src/main/java/com/mathadventure/app/ui"
 
 
 def normalize(value: str) -> str:
@@ -27,7 +27,7 @@ def main() -> None:
     stage_components = STAGES.read_text(encoding="utf-8")
     board_components = BOARDS.read_text(encoding="utf-8")
     implementation = "\\n".join((screen, stage_components, board_components))
-    app = APP.read_text(encoding="utf-8")
+    app = "\\n".join(path.read_text(encoding="utf-8") for path in APP_DIR.rglob("*.kt"))
 
     stages = stage_map.get("stages", [])
     assert len(stages) == 7, f"Expected 7 stage records, got {len(stages)}"
