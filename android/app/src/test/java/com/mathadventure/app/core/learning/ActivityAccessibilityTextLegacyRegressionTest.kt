@@ -1,6 +1,8 @@
 package com.mathadventure.app.core.learning
 
-fun runActivityAccessibilityTextChecks() {
+import org.junit.Test
+
+fun runActivityAccessibilityTextLegacyChecks() {
     check(ActivityAccessibilityText.countTokens(0) == "۰ مهره")
     check(ActivityAccessibilityText.countTokens(12) == "۱۲ مهره")
     check(ActivityAccessibilityText.countableObjectLabel() == "مهره")
@@ -16,4 +18,11 @@ fun runActivityAccessibilityTextChecks() {
     check(ActivityAccessibilityText.removedObjects(0, 0) == "از ۰ مهره، ۰ مهره برداشته شده‌اند.")
     check(runCatching { ActivityAccessibilityText.removedObjects(2, 3) }.isFailure)
     println("Activity Accessibility Text: PASS")
+}
+
+class ActivityAccessibilityTextLegacyRegressionTest {
+    @Test
+    fun legacyAccessibilityDescriptionsRetainTheirAssertions() {
+        runActivityAccessibilityTextLegacyChecks()
+    }
 }

@@ -1,5 +1,7 @@
 package com.mathadventure.app.data.content
 
+import org.junit.Test
+
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.DataCategory
 import com.mathadventure.app.core.learning.StoryChoiceOption
@@ -154,3 +156,10 @@ private fun testGraph(): SkillGraph = SkillGraph(
     skills = listOf(SkillDefinition("skill-1", "CNT", "شمارش", "هدف قابل مشاهده", emptyList(), listOf(1))),
     sectionSkillMap = listOf(SectionSkillMap(1, listOf("skill-1"))),
 )
+
+class ActivityContentValidatorLegacyRegressionTest {
+    @Test
+    fun legacyPromptValidationCasesRemainCovered() {
+        activityContentValidatorChecks()
+    }
+}

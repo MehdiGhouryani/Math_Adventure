@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 fun activityInteractionStateMachineChecks() {
     var state = ActivityInteractionStateMachine.transition(ActivityInteractionStatus.INITIAL, ActivityInteractionEvent.Started)
     check(state == ActivityInteractionStatus.IN_PROGRESS)
@@ -49,4 +51,11 @@ fun activityInteractionStateMachineChecks() {
         }
     }
     println("INTERACTION STATE MACHINE: PASS (initial, action, validation, error, retry, hint, pause/resume, correct, persisted completion, reset, late-evaluation guards)")
+}
+
+class ActivityInteractionStateMachineLegacyRegressionTest {
+    @Test
+    fun legacyStateTransitionsRemainCovered() {
+        activityInteractionStateMachineChecks()
+    }
 }

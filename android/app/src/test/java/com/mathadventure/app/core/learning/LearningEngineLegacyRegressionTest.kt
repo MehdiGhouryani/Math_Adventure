@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 /** Dependency-free checks for graph planning and renderer contracts. */
 fun learningEngineChecks() {
     val graph = SkillGraph(
@@ -91,4 +93,11 @@ fun learningEngineChecks() {
     check(ActivityRendererRegistry.require("story_choice").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("category_sort").expectedAnswerTypes == setOf("exact_choice", "category_assignments"))
     check(ActivityRendererRegistry.find("unknown_renderer") == null)
+}
+
+class LearningEngineLegacyRegressionTest {
+    @Test
+    fun legacyGraphEvidenceAndRendererContractsRemainCovered() {
+        learningEngineChecks()
+    }
 }

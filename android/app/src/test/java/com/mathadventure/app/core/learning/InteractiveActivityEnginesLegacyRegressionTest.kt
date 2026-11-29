@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 fun interactiveActivityEngineChecks() {
     // Pairing: a left/right item may participate in only one connection.
     val pairingStart = PairingState(leftCount = 3, rightCount = 3)
@@ -107,4 +109,11 @@ fun interactiveActivityEngineChecks() {
     check(DataSortingEngine.evaluate(wrongSorting) == EvaluationResult.INCOMPLETE)
 
     println("INTERACTIVE ENGINES: PASS (pairing, tally, object transfer/remove/undo/reset, shape construction, multi-item data sorting)")
+}
+
+class InteractiveActivityEnginesLegacyRegressionTest {
+    @Test
+    fun legacyInteractiveEngineCasesRemainCovered() {
+        interactiveActivityEngineChecks()
+    }
 }

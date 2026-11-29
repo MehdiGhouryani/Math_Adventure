@@ -1,7 +1,9 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 /** Dependency-free regression checks for child-centred, type-aware feedback. */
-fun feedbackEngineChecks() {
+fun feedbackEngineLegacyChecks() {
     fun task(prompt: ActivityPrompt, expected: ExpectedAnswer) = ActivityTask(
         activityId = "feedback-test",
         lessonTitleFa = "تمرین",
@@ -72,4 +74,11 @@ fun feedbackEngineChecks() {
     check(invalidFeedback.kind == FeedbackKind.INVALID_RESPONSE && invalidFeedback.retryAllowed)
 
     println("FEEDBACK ENGINE: PASS (7 prompt strategies, transient input states, retry and success)")
+}
+
+class FeedbackEngineLegacyRegressionTest {
+    @Test
+    fun legacyFeedbackStrategiesRemainCovered() {
+        feedbackEngineLegacyChecks()
+    }
 }

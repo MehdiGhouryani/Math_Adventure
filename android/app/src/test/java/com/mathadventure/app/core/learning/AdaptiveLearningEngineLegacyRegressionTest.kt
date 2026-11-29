@@ -1,7 +1,9 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 /** Dependency-free checks for conservative, evidence-based adaptive support. */
-fun adaptiveLearningEngineChecks() {
+fun adaptiveLearningEngineLegacyChecks() {
     val graph = SkillGraph(
         graphId = "adaptive-test-graph",
         curriculumVersionId = "test-curriculum",
@@ -129,4 +131,11 @@ fun adaptiveLearningEngineChecks() {
     check(AdaptiveLearningEngine.supportForActivity(current, graph, mapOf("X" to prerequisiteSignal.copy(skillId = "X"))) == null)
 
     println("ADAPTIVE LEARNING: PASS (evidence floor, independent contexts, recovery, draft graph and cycle safety)")
+}
+
+class AdaptiveLearningEngineLegacyRegressionTest {
+    @Test
+    fun legacyAdaptationEvidenceCasesRemainCovered() {
+        adaptiveLearningEngineLegacyChecks()
+    }
 }

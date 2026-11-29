@@ -28,9 +28,12 @@ jobs:
         working-directory: android
         run: bash scripts/doctor.sh --require-sdk
       - uses: gradle/actions/setup-gradle@v4
-      - name: Run JVM tests and assemble debug APK
+      - name: Run legacy domain regression suites through Gradle JUnit
         working-directory: android
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug
+        run: bash scripts/test-domain.sh
+      - name: Compile Android tests and assemble debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon :app:compileDebugAndroidTestKotlin :app:assembleDebug
       - name: Generate APK SHA-256
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
       - name: Upload debug APK
@@ -73,7 +76,6 @@ jobs:
       - name: Run Room persistence tests on Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          # Newer emulator binaries reject -accel off unless TCG is explicitly opted in.
           ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 30

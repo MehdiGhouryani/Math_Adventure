@@ -1,5 +1,7 @@
 package com.mathadventure.app.data.content
 
+import org.junit.Test
+
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.ExpectedAnswer
@@ -70,4 +72,11 @@ fun learningTrailChecks() {
     check(allComplete.completedActivityCount == 3) { "Unknown IDs from an older release must not inflate current progress" }
 
     println("LEARNING TRAIL: PASS (5 state transitions, completion counts, evidence and unknown IDs)")
+}
+
+class LearningTrailLegacyRegressionTest {
+    @Test
+    fun legacyLearningTrailStatesRemainCovered() {
+        learningTrailChecks()
+    }
 }

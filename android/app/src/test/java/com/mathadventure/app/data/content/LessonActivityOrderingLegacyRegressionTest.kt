@@ -1,5 +1,7 @@
 package com.mathadventure.app.data.content
 
+import org.junit.Test
+
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.ExpectedAnswer
@@ -87,4 +89,11 @@ fun lessonActivityOrderingChecks() {
     }.isFailure)
 
     println("LESSON ACTIVITY ORDER: PASS (canonical order, incomplete mapping rejection, stage mismatch rejection)")
+}
+
+class LessonActivityOrderingLegacyRegressionTest {
+    @Test
+    fun legacyStageOrderingCasesRemainCovered() {
+        lessonActivityOrderingChecks()
+    }
 }

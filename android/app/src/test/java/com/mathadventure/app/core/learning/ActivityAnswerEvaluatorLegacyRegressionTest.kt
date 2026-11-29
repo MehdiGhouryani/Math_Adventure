@@ -1,5 +1,7 @@
 package com.mathadventure.app.core.learning
 
+import org.junit.Test
+
 import com.mathadventure.app.data.content.activityContentValidatorChecks
 import com.mathadventure.app.data.content.learningTrailChecks
 import com.mathadventure.app.data.content.lessonActivityOrderingChecks
@@ -45,16 +47,9 @@ fun activityAnswerEvaluatorChecks() {
     println("ACTIVITY DOMAIN: PASS (17 evaluator cases + hint sequence, including G1 counting stages)")
 }
 
-fun main() {
-    runActivityAccessibilityTextChecks()
-    activityAnswerEvaluatorChecks()
-    learningEngineChecks()
-    activityContentValidatorChecks()
-    learningTrailChecks()
-    lessonActivityOrderingChecks()
-    feedbackEngineChecks()
-    adaptiveLearningEngineChecks()
-    interactiveActivityEngineChecks()
-    activityInteractionStateMachineChecks()
-    println("LEARNING ENGINE: PASS (graph, evidence, renderers, content validation and lesson trail)")
+class ActivityAnswerEvaluatorLegacyRegressionTest {
+    @Test
+    fun legacyEvaluatorAndHintCasesRemainCovered() {
+        activityAnswerEvaluatorChecks()
+    }
 }
