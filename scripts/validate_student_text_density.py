@@ -4,13 +4,17 @@ from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parents[1]
 ui=ROOT/'android/app/src/main/java/com/mathadventure/app/ui'
-app=(ui/'MathAdventureApp.kt').read_text(encoding='utf-8')
+nav=(ui/'navigation/MathAdventureNavigation.kt').read_text(encoding='utf-8')
+lesson_screens=(ui/'screens/LessonScreens.kt').read_text(encoding='utf-8')
+pilot=(ui/'screens/PilotActivityScreen.kt').read_text(encoding='utf-8')
+progress=(ui/'screens/LearningProgressComponents.kt').read_text(encoding='utf-8')
+app='\\n'.join((nav, lesson_screens, pilot, progress))
 comp=(ui/'LessonExperienceComponents.kt').read_text(encoding='utf-8')
 render=(ui/'ActivityPromptRenderer.kt').read_text(encoding='utf-8')
 illustrations=(ui/'KidFriendlyIllustrations.kt').read_text(encoding='utf-8')
 errors=[]
 # Lesson entry is now a single-scene + one-primary-action page rather than a text outline.
-intro=app[app.index('private fun LessonIntroScreen('):app.index('private fun LessonCompleteScreen(')]
+intro=lesson_screens[lesson_screens.index('internal fun LessonIntroScreen('):lesson_screens.index('internal fun LessonCompleteScreen(')]
 for token in ('StageStoryCard(', 'includeAudio = true', 'Text("شروع بازی!"'):
     if token not in intro: errors.append(f'lesson intro missing {token}')
 for token in ('objectiveFa', 'مسیر هفت‌مرحله‌ای یادگیری', 'پیش‌نویس آموزشی'):
@@ -22,7 +26,7 @@ if 'mutableStateOf(false)' not in story or 'if (expanded)' not in story:
 if 'StageSceneIllustration(lessonId' not in story:
     errors.append('lesson intro scene illustration is not rendered')
 # Activity copy gets the short visual treatment only for hands-on and representation stages.
-if 'val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")' not in app or 'visualFirst = isVisualFirstStage' not in app:
+if 'val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")' not in pilot or 'visualFirst = isVisualFirstStage' not in pilot:
     errors.append('visual-first stage routing is missing')
 for token in (
     'PromptVisualCue("👆", "هرکدام را لمس کن"',
@@ -36,13 +40,13 @@ for token in (
     if token not in render: errors.append(f'visual cue missing: {token}')
 if 'showPromptText = !visualFirst' not in render:
     errors.append('long board prompt text is not hidden in visual-first mode')
-if 'AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)' not in app:
+if 'AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)' not in pilot:
     errors.append('full task instruction is no longer available through compact audio')
 if 'contentDescription = "پخش دستور صوتی"' not in comp:
     errors.append('icon-only audio lacks accessible name')
-if 'AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)' not in app:
+if 'AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)' not in pilot:
     errors.append('adaptive guidance is not compact for early stages')
-if 'EvidenceCapture(' in app[app.index('private fun PilotActivityScreen('):app.index('private fun String.toStageTitleFa(')]:
+if 'EvidenceCapture(' in pilot:
     errors.append('technical evidence IDs are still visible in student activity screen')
 # One visual scene mapping per lesson, plus a fallback, backed by packaged assets.
 lesson_ids=re.findall(r'"(g1-[a-z0-9-]+)"\s*->\s*R\.drawable\.stage_scene_',illustrations)
