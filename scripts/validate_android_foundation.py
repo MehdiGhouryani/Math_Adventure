@@ -198,7 +198,7 @@ feedback_dao = read("android/app/src/main/java/com/mathadventure/app/data/local/
 if "fun observeLatestAttempt" not in feedback_dao or "fun getLatestAttempt" not in feedback_dao:
     raise SystemExit("FAIL: DAO latest-attempt lookups are missing")
 feedback_repo = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt")
-if "private fun ActivityAttemptEntity.toRecordedActivityAttempt()" not in feedback_repo or "getLatestAttempt(sessionId" not in feedback_repo:
+if "internal fun ActivityAttemptEntity.toRecordedActivityAttempt()" not in read("android/app/src/main/java/com/mathadventure/app/data/progress/ProgressPersistenceMappers.kt") or "getLatestAttempt(sessionId" not in feedback_repo:
     raise SystemExit("FAIL: repository cannot decode and restore a persisted attempt")
 feedback_instrumentation = read("android/app/src/androidTest/java/com/mathadventure/app/data/progress/PilotProgressPersistenceTest.kt")
 if "latestAttemptAndTypeAwareFeedbackRestoreForNonCountSequenceActivity" not in feedback_instrumentation:

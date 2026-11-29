@@ -298,7 +298,7 @@ internal fun PersianNumeralCard(value: Int, quantityLabel: String, modifier: Mod
 }
 
 @Composable
-private fun NumberChoiceRow(values: List<Int>, selected: Int, enabled: Boolean, onChoose: (Int) -> Unit) {
+internal fun NumberChoiceRow(values: List<Int>, selected: Int, enabled: Boolean, onChoose: (Int) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -325,7 +325,7 @@ private fun NumberChoiceRow(values: List<Int>, selected: Int, enabled: Boolean, 
 }
 
 @Composable
-private fun FeedbackNotice(message: String, success: Boolean) {
+internal fun FeedbackNotice(message: String, success: Boolean) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = if (success) AdventurePalette.softGreen else AdventurePalette.softOrange,

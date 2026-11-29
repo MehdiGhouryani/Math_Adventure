@@ -278,7 +278,7 @@ private fun TallyInput(value: Int, enabled: Boolean, onDecrease: () -> Unit, onI
 }
 
 @Composable
-private fun TallyResult(label: String, value: Int, isComplete: Boolean) {
+internal fun TallyResult(label: String, value: Int, isComplete: Boolean) {
     Surface(color = if (isComplete) AdventurePalette.softGreen else AdventurePalette.softOrange, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Text(label, color = AdventurePalette.ink)
