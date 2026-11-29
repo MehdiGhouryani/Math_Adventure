@@ -6,7 +6,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 DRAWABLES = ROOT / "android/app/src/main/res/drawable-nodpi"
 UI = ROOT / "android/app/src/main/java/com/mathadventure/app/ui"
-APP = (UI / "MathAdventureApp.kt").read_text(encoding="utf-8")
+APP = "\\n".join(path.read_text(encoding="utf-8") for path in UI.rglob("*.kt"))
 EXPECTED = [
     "mascot_idle", "mascot_hint", "mascot_celebrate", "mascot_point", "mascot_success", "mascot_surprise",
     "world_counting_garden", "world_number_camp", "world_symbol_city", "world_tens_island", "world_problem_land",
