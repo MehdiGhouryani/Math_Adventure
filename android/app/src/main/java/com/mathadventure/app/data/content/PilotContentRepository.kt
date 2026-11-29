@@ -24,7 +24,18 @@ class PilotContentRepository(
     private val context: Context,
     private val skillGraphRepository: SkillGraphRepository = SkillGraphRepository(context),
 ) {
+    @Volatile
+    private var cachedPack: PilotContentPack? = null
+    private val cacheLock = Any()
+
     fun loadPack(): PilotContentPack {
+        cachedPack?.let { return it }
+        return synchronized(cacheLock) {
+            cachedPack ?: parsePack().also { cachedPack = it }
+        }
+    }
+
+    private fun parsePack(): PilotContentPack {
         val raw = context.assets.open(ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(raw)
         val pack = root.getJSONObject("pack")
