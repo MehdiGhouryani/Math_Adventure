@@ -7,7 +7,8 @@ PACK=ROOT/'android/app/src/main/assets/pilot_pack_01.sample.json'
 CURR=ROOT/'android/app/src/main/assets/grade1_curriculum_map.v1.json'
 MODEL=ROOT/'android/app/src/main/java/com/mathadventure/app/data/content/ContentModels.kt'
 REPO=ROOT/'android/app/src/main/java/com/mathadventure/app/data/content/PilotContentRepository.kt'
-UI=ROOT/'android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt'
+UI=ROOT/'android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt'
+PILOT_UI=ROOT/'android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt'
 COMP=ROOT/'android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt'
 REQUIRED=['hookTitleFa','narrativeFa','childPromptFa','hintFa','successFeedbackFa','gentleCorrectionFa','misconceptionFa','pedagogyNoteFa','evidencePlanFa','interactionPlanFa','audioScriptFa','accessibilityFa']
 EXPECTED=['story_context','hands_on','visual_representation','language_symbol','guided_practice','learning_transfer','learning_evidence']
@@ -46,12 +47,12 @@ def main():
     fail('evidence stage must not invent mastery')
  if stages_total!=49: fail(f'expected 49 stage content records, got {stages_total}')
  if len(activity_ids)!=41: fail(f'expected 41 executable activities, got {len(activity_ids)}')
- model=MODEL.read_text(encoding='utf-8'); repo=REPO.read_text(encoding='utf-8'); ui=UI.read_text(encoding='utf-8'); comp=COMP.read_text(encoding='utf-8')
+ model=MODEL.read_text(encoding='utf-8'); repo=REPO.read_text(encoding='utf-8'); ui=UI.read_text(encoding='utf-8'); pilot_ui=PILOT_UI.read_text(encoding='utf-8'); comp=COMP.read_text(encoding='utf-8')
  for field in REQUIRED:
   if f'val {field}: String' not in model: fail(f'model field not declared: {field}')
   if f'{field} = stage.optString' not in repo: fail(f'JSON field not mapped by repository: {field}')
  if 'StageStoryCard(' not in ui or 'lessonId = lesson.lessonId' not in ui or 'stage.narrativeFa' not in comp or 'stage.hintFa' not in comp: fail('stage story/hint UI is not wired')
- if 'stage?.successFeedbackFa' not in ui or 'stage?.gentleCorrectionFa' not in ui: fail('stage-specific feedback is not wired')
+ if 'stage?.successFeedbackFa' not in pilot_ui or 'stage?.gentleCorrectionFa' not in pilot_ui: fail('stage-specific feedback is not wired')
  print(f'PASS: {len(lessons)} lessons, {stages_total} authored stage records, {len(activity_ids)} unique activities; all 35 activity-backed stages linked; Kotlin model/repository/UI bindings present; Draft status preserved')
  return 0
 if __name__=='__main__': sys.exit(main())
