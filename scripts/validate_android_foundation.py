@@ -112,7 +112,7 @@ dao = read("android/app/src/main/java/com/mathadventure/app/data/local/PilotSess
 for token in ("observeActivityDraft", "upsertActivityDraft", "deleteActivityDraft", "deleteDraftsForSession"):
     if token not in dao:
         raise SystemExit(f"FAIL: draft DAO operation missing {token}")
-repository = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt")
+repository = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt") + read("android/app/src/main/java/com/mathadventure/app/data/progress/ProgressEvidenceMapper.kt")
 for token in ("database.withTransaction", "Attempt activity does not match the active session activity", "Hint count cannot move backwards", "STATUS_COMPLETED", "SkillEvidenceAggregator.aggregate", "saveCountSequenceDraft", "observeCountSequenceDraft", "getCountSequenceDraft", "DRAFT_TYPE_COUNT_SEQUENCE_TAPS", "deleteActivityDraft(sessionId, task.activityId)", "lastEvaluationResult = EvaluationResult.INCORRECT.name", "validObjectIds.toSet().containsAll(selectedObjectIds)"):
     if token not in repository:
         raise SystemExit(f"FAIL: local progress repository missing guard {token}")

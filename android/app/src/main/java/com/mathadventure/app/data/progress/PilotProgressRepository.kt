@@ -4,9 +4,7 @@ import androidx.room.withTransaction
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.RecordedActivityAttempt
 import com.mathadventure.app.core.learning.ActivityTask
-import com.mathadventure.app.core.learning.ActivityAttemptEvidence
 import com.mathadventure.app.core.learning.EvaluationResult
-import com.mathadventure.app.core.learning.SkillEvidenceAggregator
 import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.data.local.ActivityAttemptEntity
 import com.mathadventure.app.data.local.ActivityDraftEntity
@@ -411,33 +409,10 @@ class PilotProgressRepository(
 
     /** Derived evidence view; it never writes or assigns a mastery status. */
     fun observeSkillEvidence(sessionId: String): Flow<Map<String, SkillEvidenceRecord>> =
-        dao.observeAttempts(sessionId).map { rows ->
-            SkillEvidenceAggregator.aggregate(
-                rows.map { row ->
-                    ActivityAttemptEvidence(
-                        activityId = row.activityId,
-                        skillIds = JSONArray(row.skillIdsJson).toStringList(),
-                        evaluationResult = EvaluationResult.valueOf(row.evaluationResult),
-                        hintsUsed = row.hintsUsed,
-                    )
-                },
-            )
-        }
-
+        dao.observeAttempts(sessionId).map { rows -> rows.toSkillEvidenceMap() }
 
     fun observeSkillEvidenceForPack(packId: String, contentReleaseId: String): Flow<Map<String, SkillEvidenceRecord>> =
-        dao.observeAttemptsForPack(packId, contentReleaseId).map { rows ->
-            SkillEvidenceAggregator.aggregate(
-                rows.map { row ->
-                    ActivityAttemptEvidence(
-                        activityId = row.activityId,
-                        skillIds = JSONArray(row.skillIdsJson).toStringList(),
-                        evaluationResult = EvaluationResult.valueOf(row.evaluationResult),
-                        hintsUsed = row.hintsUsed,
-                    )
-                },
-            )
-        }
+        dao.observeAttemptsForPack(packId, contentReleaseId).map { rows -> rows.toSkillEvidenceMap() }
 
     suspend fun normalizeLatestSession(
         packId: String,
