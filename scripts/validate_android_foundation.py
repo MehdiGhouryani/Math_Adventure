@@ -139,7 +139,7 @@ trail_view_model = read("android/app/src/main/java/com/mathadventure/app/present
 for token in ("observeCompletedActivityIds", "completedActivityIds", "LearningTrailBuilder.build"):
     if token not in trail_view_model:
         raise SystemExit(f"FAIL: learning trail is not wired through ViewModel: {token}")
-trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
+trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
 if "LearningTrailCard(state.learningTrail" not in trail_ui or "همه درس‌ها در دسترس‌اند" not in trail_ui:
     raise SystemExit("FAIL: learner-facing non-blocking lesson trail is not rendered")
 if "CurriculumMapScreen" not in trail_ui or "AppRoute.CURRICULUM_MAP" not in trail_ui:
