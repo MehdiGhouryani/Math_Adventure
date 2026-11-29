@@ -331,9 +331,18 @@ pause_screen = pilot_ui.split("@Composable\nprivate fun PilotActivityScreen", 1)
 if 'PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
     raise SystemExit("FAIL: resume control must synchronize the Compose pause state with the ViewModel")
 emulator_test_script = read("android/scripts/run-instrumentation-on-emulator.sh")
-for token in ("ro.build.version.sdk", "sys.boot_completed", "ANDROID_EMULATOR_API_LEVEL", "connectedDebugAndroidTest"):
+for token in (
+    "ro.build.version.sdk",
+    "sys.boot_completed",
+    "ANDROID_EMULATOR_API_LEVEL",
+    "app-debug.apk",
+    "app-debug-androidTest.apk",
+    "androidx.test.runner.AndroidJUnitRunner",
+    "am instrument",
+    "ANDROID INSTRUMENTATION SUMMARY",
+):
     if token not in emulator_test_script:
-        raise SystemExit(f"FAIL: emulator instrumentation preflight is missing {token}")
+        raise SystemExit(f"FAIL: direct ADB instrumentation runner is missing {token}")
 __import__("subprocess").run(["bash", "-n", str(ROOT / "android/scripts/run-instrumentation-on-emulator.sh")], check=True)
 workflow = read(".github/workflows/android.yml")
 if "script: bash android/scripts/run-instrumentation-on-emulator.sh" not in workflow:

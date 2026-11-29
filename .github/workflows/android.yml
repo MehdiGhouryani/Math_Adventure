@@ -89,3 +89,10 @@ jobs:
           disable-animations: true
           disable-spellchecker: true
           script: bash android/scripts/run-instrumentation-on-emulator.sh
+      - name: Upload Room instrumentation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-adventure-instrumentation-results
+          path: android/app/build/reports/androidTests/manual/room-instrumentation.log
+          if-no-files-found: warn
