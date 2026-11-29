@@ -382,7 +382,14 @@ class PilotProgressPersistenceTest {
         val expected = task.expectedAnswer as ExpectedAnswer.NumericValue
         val wrongOption = prompt.answerOptions.first { it !in expected.acceptedValues }
         val activityIds = pack.activities.map { it.activityId }
-        val session = repository.startOrResume(pack.packId, pack.contentReleaseId, pack.schemaVersion, activityIds)
+        val taskIndex = activityIds.indexOf(task.activityId)
+        assertTrue("CountTotal task must belong to the active content pack", taskIndex >= 0)
+        val session = repository.startNewSession(
+            packId = pack.packId,
+            contentReleaseId = pack.contentReleaseId,
+            contentSchemaVersion = pack.schemaVersion,
+            startActivityIndex = taskIndex,
+        )
         repository.recordAttempt(
             session.sessionId, task, activityIds, ActivityResponse.NumericValue(wrongOption), EvaluationResult.INCORRECT, 0,
         )
