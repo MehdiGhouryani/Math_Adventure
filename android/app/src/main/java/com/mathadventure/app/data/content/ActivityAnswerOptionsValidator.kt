@@ -18,6 +18,15 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "پاسخ شمارش فعالیت $activityId باید شامل همه شناسه‌های شیء، دقیقاً یک‌بار و بدون وابستگی به ترتیب لمس باشد."
                     }
                 }
+                is ActivityPrompt.MakeQuantity -> {
+                    val answer = expected as? ExpectedAnswer.QuantitySelection
+                    if (answer == null || answer.count != prompt.targetCount) {
+                        errors += "پاسخ ساخت تعداد فعالیت $activityId باید برابر تعداد هدف " + prompt.targetCount + " باشد."
+                    }
+                    if (prompt.objectIds.isEmpty() || prompt.objectIds.distinct().size != prompt.objectIds.size ||
+                        prompt.targetCount !in 1..prompt.objectIds.size
+                    ) errors += "مجموعه اشیای ساخت تعداد فعالیت $activityId نامعتبر است."
+                }
                 is ActivityPrompt.CountTotal -> {
                     if (expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(prompt.objectCount)) {
                         errors += "پاسخ تعداد کل در فعالیت $activityId باید دقیقاً ${prompt.objectCount} باشد."
@@ -55,6 +64,9 @@ internal object ActivityAnswerOptionsValidator {
                     }
                 }
                 is ActivityPrompt.CompareSets -> {
+                    if (prompt.interactionKind !in setOf("compare_sets", "match_one_to_one")) {
+                        errors += "نوع تعامل مقایسه فعالیت $activityId پشتیبانی نمی‌شود."
+                    }
                     val correct = when {
                         prompt.leftCount > prompt.rightCount -> "left_more"
                         prompt.rightCount > prompt.leftCount -> "right_more"
@@ -100,6 +112,12 @@ internal object ActivityAnswerOptionsValidator {
                     }
                 }
                 is ActivityPrompt.CategorySort -> {
+                    if (prompt.interactionKind !in setOf("category_sort", "shape_classify")) {
+                        errors += "نوع تعامل دسته‌بندی فعالیت $activityId پشتیبانی نمی‌شود."
+                    }
+                    if (prompt.interactionKind == "shape_classify" &&
+                        (prompt.items.isEmpty() || prompt.items.any { it.glyphFa.isBlank() })
+                    ) errors += "همه شکل‌های فعالیت $activityId باید نماد دیداری داشته باشند."
                     if (prompt.items.isEmpty()) {
                         if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues.size != 1 ||
                             !prompt.categories.map { it.categoryId }.containsAll(expected.acceptedValues)

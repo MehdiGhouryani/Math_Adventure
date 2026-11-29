@@ -8,6 +8,14 @@ sealed interface ActivityPrompt {
         val objectAssetId: String,
         val layoutVariant: String = "grid",
     ) : ActivityPrompt
+
+    /** Build a requested quantity by selecting that many objects from a larger set. */
+    data class MakeQuantity(
+        val objectIds: List<String>,
+        val targetCount: Int,
+        val objectAssetId: String,
+        val layoutVariant: String = "grid",
+    ) : ActivityPrompt
     data class CountTotal(
         val objectCount: Int,
         val objectAssetId: String,
@@ -32,6 +40,7 @@ sealed interface ActivityPrompt {
         val leftLabelFa: String,
         val rightLabelFa: String,
         val answerOptions: List<String>,
+        val interactionKind: String = "compare_sets",
     ) : ActivityPrompt
 
     data class NumberNeighbor(
@@ -85,7 +94,22 @@ sealed interface ActivityPrompt {
         val categories: List<SortCategory>,
         /** Multiple independently movable items; an empty list retains the legacy single-item prompt. */
         val items: List<SortItem> = emptyList(),
+        val interactionKind: String = "category_sort",
     ) : ActivityPrompt
+}
+
+/** Available object IDs for count and target-quantity selection interactions. */
+fun ActivityPrompt.countSelectionObjectIds(): List<String>? = when (this) {
+    is ActivityPrompt.CountSequence -> objectIds
+    is ActivityPrompt.MakeQuantity -> objectIds
+    else -> null
+}
+
+/** Returns the tap count which completes a count/target-quantity interaction. */
+fun ActivityPrompt.countSelectionLimit(): Int? = when (this) {
+    is ActivityPrompt.CountSequence -> objectIds.size
+    is ActivityPrompt.MakeQuantity -> targetCount
+    else -> null
 }
 
 data class DataCategory(
@@ -125,6 +149,8 @@ enum class NumberRelation { BEFORE, AFTER }
 sealed interface ExpectedAnswer {
     /** The learner must select every expected object exactly once; tap order is not assessed. */
     data class UniqueIds(val values: Set<String>) : ExpectedAnswer
+    /** A fixed number of distinct objects may be chosen from a larger available set. */
+    data class QuantitySelection(val count: Int) : ExpectedAnswer
     /** Kept for genuinely order-sensitive activities; not used by CountSequence. */
     data class OrderedIds(val values: List<String>) : ExpectedAnswer
     data class NumericValue(val acceptedValues: Set<Int>) : ExpectedAnswer
@@ -187,6 +213,17 @@ object ActivityAnswerEvaluator {
                     response.values.size > expected.values.size -> EvaluationResult.INVALID
                     response.values.toSet() == expected.values -> EvaluationResult.CORRECT
                     else -> EvaluationResult.INCORRECT
+                }
+            }
+            expected is ExpectedAnswer.QuantitySelection && response is ActivityResponse.OrderedIds -> {
+                val selected = response.values
+                when {
+                    expected.count <= 0 -> EvaluationResult.INVALID
+                    selected.isEmpty() -> EvaluationResult.INCOMPLETE
+                    selected.distinct().size != selected.size -> EvaluationResult.INVALID
+                    selected.size < expected.count -> EvaluationResult.INCOMPLETE
+                    selected.size > expected.count -> EvaluationResult.INVALID
+                    else -> EvaluationResult.CORRECT
                 }
             }
             expected is ExpectedAnswer.OrderedIds && response is ActivityResponse.OrderedIds -> {

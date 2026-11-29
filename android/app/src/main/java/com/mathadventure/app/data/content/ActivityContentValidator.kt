@@ -162,19 +162,21 @@ object ActivityContentValidator {
 
     private fun rendererId(prompt: ActivityPrompt): String = when (prompt) {
         is ActivityPrompt.CountSequence, is ActivityPrompt.CountTotal -> "count_objects"
+        is ActivityPrompt.MakeQuantity -> "make_quantity"
         is ActivityPrompt.ContinuePattern -> "continue_pattern"
-        is ActivityPrompt.CompareSets -> "compare_sets"
+        is ActivityPrompt.CompareSets -> prompt.interactionKind
         is ActivityPrompt.NumberNeighbor -> "number_neighbor"
         is ActivityPrompt.CombineGroups -> "combine_groups"
         is ActivityPrompt.RemoveObjects -> "remove_objects"
         is ActivityPrompt.DataGrid -> "data_grid"
         is ActivityPrompt.ShapeQuestion -> "shape_question"
         is ActivityPrompt.StoryChoice -> "story_choice"
-        is ActivityPrompt.CategorySort -> "category_sort"
+        is ActivityPrompt.CategorySort -> prompt.interactionKind
     }
 
     private fun answerType(answer: ExpectedAnswer): String = when (answer) {
         is ExpectedAnswer.UniqueIds -> "unique_selection"
+        is ExpectedAnswer.QuantitySelection -> "quantity_selection"
         is ExpectedAnswer.OrderedIds -> "ordered_sequence"
         is ExpectedAnswer.NumericValue -> "numeric_value"
         is ExpectedAnswer.ExactChoice -> "exact_choice"

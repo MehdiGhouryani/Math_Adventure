@@ -39,7 +39,15 @@ internal object ActivityPromptStructureValidator {
                         }
                     }
                 }
+                is ActivityPrompt.MakeQuantity -> {
+                    if (prompt.objectIds.size !in 2..20) errors += "ساخت تعداد $activityId باید ۲ تا ۲۰ شیء در دسترس داشته باشد."
+                    if (prompt.objectIds.any(String::isBlank) || prompt.objectIds.distinct().size != prompt.objectIds.size) errors += "شناسه‌های اشیای ساخت تعداد $activityId باید یکتا باشند."
+                    if (prompt.targetCount !in 1..prompt.objectIds.size) errors += "تعداد هدف $activityId خارج از محدوده اشیای موجود است."
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء " + prompt.objectAssetId + " برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.layoutVariant !in ActivityPromptVisualContract.countSequenceLayouts - "shape-grid-square") errors += "چیدمان ساخت تعداد $activityId پشتیبانی نمی‌شود."
+                }
                 is ActivityPrompt.CompareSets -> {
+                    if (prompt.interactionKind !in setOf("compare_sets", "match_one_to_one")) errors += "نوع تعامل مقایسه $activityId پشتیبانی نمی‌شود."
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.leftCount !in 0..20 || prompt.rightCount !in 0..20) errors += "اندازه مجموعه‌های $activityId نامعتبر است."
                     if (prompt.answerOptions.size !in 2..3 || prompt.answerOptions.toSet().size != prompt.answerOptions.size) errors += "گزینه‌های مقایسه $activityId باید ۲ یا ۳ مورد یکتا باشند."
@@ -82,6 +90,10 @@ internal object ActivityPromptStructureValidator {
                     }) errors += "جزئیات گزینه‌های داستان $activityId نامعتبرند."
                 }
                 is ActivityPrompt.CategorySort -> {
+                    if (prompt.interactionKind !in setOf("category_sort", "shape_classify")) errors += "نوع تعامل دسته‌بندی $activityId پشتیبانی نمی‌شود."
+                    if (prompt.interactionKind == "shape_classify" &&
+                        (prompt.items.isEmpty() || prompt.items.any { it.glyphFa.isBlank() })
+                    ) errors += "دسته‌بندی شکل $activityId به نماد دیداری برای هر گزینه نیاز دارد."
                     if (prompt.itemAssetId !in setOf("bead.teal", "leaf.token", "token.default") || prompt.itemLabelFa.isBlank()) errors += "شیء هدف دسته‌بندی $activityId نامعتبر است."
                     if (prompt.questionFa.isBlank()) errors += "پرسش دسته‌بندی $activityId خالی است."
                     if (prompt.categories.size !in 2..4 || prompt.categories.map { it.categoryId }.distinct().size != prompt.categories.size) errors += "دسته‌های $activityId باید ۲ تا ۴ شناسه یکتا داشته باشند."

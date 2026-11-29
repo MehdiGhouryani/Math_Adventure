@@ -150,6 +150,21 @@ class PilotContentRepository(
         val renderer = ActivityRendererRegistry.require(rendererId)
         val promptData = interaction.getJSONObject("promptData")
         val prompt = when (rendererId) {
+            "make_quantity" -> {
+                val objects = promptData.getJSONArray("objects")
+                val objectAssetIds = (0 until objects.length()).map { index ->
+                    objects.getJSONObject(index).getString("assetId")
+                }
+                require(objectAssetIds.distinct().size == 1) {
+                    "MakeQuantity objects in one prompt must use one consistent object asset"
+                }
+                ActivityPrompt.MakeQuantity(
+                    objectIds = objects.stringField("id"),
+                    targetCount = promptData.getInt("targetCount"),
+                    objectAssetId = objectAssetIds.first(),
+                    layoutVariant = promptData.optString("layoutVariant", "grid"),
+                )
+            }
             "count_objects" -> {
                 val objects = promptData.optJSONArray("objects")
                 if (objects != null) {
@@ -192,13 +207,14 @@ class PilotContentRepository(
                     }
                 }.orEmpty(),
             )
-            "compare_sets" -> ActivityPrompt.CompareSets(
+            "compare_sets", "match_one_to_one" -> ActivityPrompt.CompareSets(
                 leftCount = promptData.getInt("leftCount"),
                 rightCount = promptData.getInt("rightCount"),
                 objectAssetId = promptData.optString("assetId", "token.default"),
                 leftLabelFa = promptData.optString("leftLabelFa", "گروه اول"),
                 rightLabelFa = promptData.optString("rightLabelFa", "گروه دوم"),
                 answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
+                interactionKind = rendererId,
             )
             "number_neighbor" -> ActivityPrompt.NumberNeighbor(
                 shownNumber = promptData.getInt("shownNumber"),
@@ -256,7 +272,7 @@ class PilotContentRepository(
                     }
                 },
             )
-            "category_sort" -> ActivityPrompt.CategorySort(
+            "category_sort", "shape_classify" -> ActivityPrompt.CategorySort(
                 itemAssetId = promptData.getString("itemAssetId"),
                 itemLabelFa = promptData.getString("itemLabelFa"),
                 questionFa = promptData.getString("questionFa"),
@@ -278,6 +294,7 @@ class PilotContentRepository(
                         )
                     }
                 }.orEmpty(),
+                interactionKind = rendererId,
             )
             else -> error("Renderer was registered without a content mapper: $rendererId")
         }
@@ -289,6 +306,7 @@ class PilotContentRepository(
         }
         val expected = when (evaluationType) {
             "ordered_sequence" -> ExpectedAnswer.OrderedIds(answerKey.getJSONArray("expected").toStringList())
+            "quantity_selection" -> ExpectedAnswer.QuantitySelection(answerKey.getInt("expected"))
             "unique_selection" -> {
                 val expectedIds = answerKey.getJSONArray("expected").toStringList()
                 require(expectedIds.isNotEmpty() && expectedIds.distinct().size == expectedIds.size) {
