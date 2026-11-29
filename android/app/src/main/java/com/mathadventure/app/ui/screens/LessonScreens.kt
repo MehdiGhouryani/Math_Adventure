@@ -1,0 +1,256 @@
+package com.mathadventure.app.ui
+
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.mathadventure.app.MathAdventureApplication
+import com.mathadventure.app.R
+import com.mathadventure.app.core.learning.AdaptiveSupportTip
+import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.data.progress.PilotProgressRepository
+import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.Grade1CurriculumMap
+import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
+import com.mathadventure.app.data.content.CurriculumWorld
+import com.mathadventure.app.data.content.CurriculumSection
+import com.mathadventure.app.data.content.LessonTrailItem
+import com.mathadventure.app.data.content.LessonTrailStatus
+import com.mathadventure.app.data.content.LessonContent
+import com.mathadventure.app.presentation.pilot.PilotAppUiState
+import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
+import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
+import com.mathadventure.app.ui.theme.AdventurePalette
+import kotlinx.coroutines.launch
+
+@Composable
+internal fun LessonIntroScreen(
+    lesson: LessonContent?,
+    onStart: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val storyStage = lesson?.stageMap?.firstOrNull { it.stageId == "story_context" }
+    Scaffold(
+        containerColor = AdventurePalette.cream,
+        bottomBar = {
+            Surface(color = AdventurePalette.surface, tonalElevation = 4.dp, shadowElevation = 5.dp) {
+                Button(
+                    onClick = onStart,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).height(58.dp),
+                    shape = RoundedCornerShape(20.dp),
+                ) { Text("شروع بازی!", style = MaterialTheme.typography.titleLarge) }
+            }
+        },
+    ) { insets ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(insets).padding(horizontal = 18.dp, vertical = 8.dp).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
+                Spacer(Modifier.weight(1f))
+                Text("ماجراجویی ریاضی", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
+            }
+            Text(
+                lesson?.titleFa ?: "بیا بازی کنیم!",
+                style = MaterialTheme.typography.titleLarge,
+                color = AdventurePalette.tealDark,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+            )
+            if (storyStage != null && lesson != null) {
+                StageStoryCard(
+                    stage = storyStage,
+                    lessonId = lesson.lessonId,
+                    includeAudio = true,
+                    imageSize = 198.dp,
+                )
+            } else {
+                StageSceneIllustration(
+                    lessonId = lesson?.lessonId.orEmpty(),
+                    modifier = Modifier.size(198.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun LessonCompleteScreen(
+    lessonTitle: String,
+    activityCount: Int,
+    evidenceLines: List<String>,
+    evidenceNarrative: String,
+    evidencePrompt: String,
+    onContinue: () -> Unit,
+    onHome: () -> Unit,
+) {
+    Scaffold(containerColor = AdventurePalette.cream) { insets ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(insets).padding(24.dp).verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            ImageArtwork(R.drawable.mascot_celebrate, "راهنمای قطب‌نما با شادی دست‌هایش را بالا برده است", Modifier.size(174.dp))
+            Spacer(Modifier.height(12.dp))
+            Text("آفرین! یک درس را تمام کردی", style = MaterialTheme.typography.headlineSmall, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+            Text(lessonTitle, style = MaterialTheme.typography.titleLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
+            if (evidenceNarrative.isNotBlank()) Text(evidenceNarrative, style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
+            if (evidencePrompt.isNotBlank()) {
+                Surface(color = AdventurePalette.softBlue, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                    Text(evidencePrompt, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                }
+            }
+            Text("${activityCount.toPersianDigits()} فعالیت این درس را با پاسخ درست پشت سر گذاشتی.", style = MaterialTheme.typography.bodyLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
+            if (evidenceLines.isNotEmpty()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Text("شواهد ثبت‌شدهٔ مهارت‌ها", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
+                        evidenceLines.forEach { line -> Text(line, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink) }
+                        Text("این گزارش خلاصهٔ تلاش و راهنمایی است و به‌تنهایی نشان‌دهندهٔ تسلط نیست.", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
+                    }
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)) {
+                Text("شواهد را دیدم؛ ادامهٔ ماجراجویی", style = MaterialTheme.typography.titleMedium)
+            }
+            TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
+        }
+    }
+}
+
+@Composable
+internal fun CompletionScreen(
+    correctCount: Int,
+    activityCount: Int,
+    learningTrail: LearningTrailSummary,
+    evidenceNarrative: String,
+    onRestart: () -> Unit,
+    onReview: () -> Unit,
+    onHome: () -> Unit,
+) {
+    Scaffold(containerColor = AdventurePalette.cream) { insets ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(insets).padding(20.dp).verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            ImageArtwork(R.drawable.mascot_celebrate, "راهنمای قطب‌نما با شادی جشن می‌گیرد", Modifier.size(164.dp))
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "آفرین! مسیر نمونه را به پایان رساندی.",
+                style = MaterialTheme.typography.headlineSmall,
+                color = AdventurePalette.tealDark,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(8.dp))
+            Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(20.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
+                Text(
+                    "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} فعالیت با پاسخ درست تکمیل شد.",
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 13.dp),
+                    textAlign = TextAlign.Center,
+                    color = AdventurePalette.ink,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+            if (evidenceNarrative.isNotBlank()) {
+                Text(evidenceNarrative, style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
+            }
+            Spacer(Modifier.height(14.dp))
+            LearningTrailCard(learningTrail, compact = true)
+            Spacer(Modifier.height(20.dp))
+            Button(onClick = onRestart, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)) {
+                Text("شروع دوباره از ابتدا", style = MaterialTheme.typography.titleMedium)
+            }
+            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(18.dp)) {
+                Text("انتخاب یک فعالیت برای مرور")
+            }
+            TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "این فقط خلاصهٔ پاسخ‌های همین اجرای آزمایشی است؛ وضعیت تسلط یا پیشرفت پایدار محاسبه نمی‌شود.",
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+                color = AdventurePalette.muted,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun LoadingOrErrorScreen(loading: Boolean, error: String?, onBack: () -> Unit) {
+    Scaffold(containerColor = AdventurePalette.cream) { padding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            ImageArtwork(
+                if (loading) R.drawable.mascot_idle else R.drawable.mascot_surprise,
+                if (loading) "راهنمای قطب‌نما در حال آماده‌سازی است" else "راهنمای قطب‌نما از توقف مسیر شگفت‌زده شده است",
+                Modifier.size(132.dp),
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(if (loading) "در حال آماده‌سازی مسیر…" else error ?: "مسیر در دسترس نیست.", textAlign = TextAlign.Center)
+            TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
+        }
+    }
+}
