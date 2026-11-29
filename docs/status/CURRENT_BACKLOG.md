@@ -1,25 +1,46 @@
-# بک‌لاگ جاری — پس از v0.37.0
+# بک‌لاگ جاری — پس از ممیزی فاز ۳ / پیش از فاز ۴
 
-این صفحه خلاصهٔ اولویت‌های زنده است. جزئیات اجرایی، وابستگی‌ها و وضعیت Taskها در فایل [IMPLEMENTATION_BACKLOG.csv](../architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) قرار دارد.
+آخرین ممیزی: 2026-11-29  
+Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
-## P0 — Build و Native Runtime
-1. Toolchain روی AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، JDK 17، Platform 37 و Build Tools 36.0.0 همگام شده است؛ launcher لینوکس/ویندوز و checksumها باید همگام باقی بمانند.
-2. تأیید :app:testDebugUnitTest، :app:compileDebugAndroidTestKotlin و :app:assembleDebug در Android GitHub Actions و دریافت APK قابل بررسی.
-3. اجرای Room instrumentation و Compose UI tests روی Emulator/دستگاه؛ بررسی مسیر کامل درس، بازیابی نشست و process recreation.
-4. ثبت نتیجهٔ نهایی CI، build logs، آمار تست‌ها و checksum APK در گزارش QA؛ تا PASS شدن هر دو workflow وضعیت Build را در حال بررسی نگه‌دار.
+این فایل اولویت‌های باز را نگه می‌دارد؛ جزئیات taskهای تاریخی در [IMPLEMENTATION_BACKLOG.csv](../architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) باقی است.
 
-## P0 — بازبینی آموزشی و تجربهٔ کودک
-5. بازبینی آموزگار برای ۴۱ Activity، ۴۹ Stage و ۸ تصویر مرحله‌ای؛ وضعیت محتوا تا تأیید صریح Draft بماند.
-6. بررسی هدایت‌شده با کودک/آموزگار برای فهم cueهای تصویری، هدف لمس و تمایز تصویر صحنه از پاسخ.
-7. اجرای TalkBack، RTL focus، Font Scale، هدف لمسی، contrast، Reduce Motion و ابعاد 320 تا 411dp روی Android واقعی.
-8. تطبیق Source Trace با نسخهٔ معتبر کتاب و راهنمای معلم؛ هیچ Mastery threshold یا cycle fix بدون تصمیم متخصص اضافه نشود.
+## P0 — قفل نهایی CI و تکمیل refactor فاز ۳
 
-## P1 — تکمیل تعامل
-9. بازخورد دیداری مرحله‌ای برای Count، Pattern، Compare، Combine/Remove و Shape/Data بدون افزایش شلوغی UI.
-10. آزمایش lifecycle و دسترس‌پذیری TTS فارسی، توقف/ادامه و حالت نبود موتور فارسی.
-11. ارزیابی حالت‌های خطا، retry، hint و بازیابی draft برای همهٔ rendererها.
+1. پس از push گزارش وضعیت، اجرای مجدد `Contracts and repository checks` و تمام Jobهای `Android pilot build` روی همان HEAD نهایی و ثبت لینک runها.
+2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
+3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
+4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
+5. تصمیم فنی دربارهٔ نبود Snapshotهای تاریخی v1-v4 در Git؛ هیچ JSON ساختگی ایجاد نشود. Snapshot واقعی v5 ثبت شده و migration tests موجود حفظ شوند.
+
+## P0 — داده و پایداری نشست
+
+6. ممیزی نشست‌های index-based قدیمی v0.36 و طراحی migration به شناسهٔ پایدار Activity؛ هرگونه انتقال باید بدون حذف Attempt/Completion/Evidence تاریخی باشد.
+7. افزودن تست migration برای هر مسیر واقعی که از تحلیل داده/fixture قدیمی به دست می‌آید؛ بدون ساخت fixture فرضی.
+8. اجرای force-stop/process-death روی دستگاه واقعی و آزمون بازیابی session/draft/feedback.
+
+## P0 — UX کودک، فارسی و Accessibility
+
+9. TalkBack و ترتیب focus در RTL برای همهٔ ۱۰ Renderer و صفحات اصلی.
+10. Font Scale بزرگ، متن‌های طولانی فارسی، ابعاد 360dp و عرض‌های کوچک؛ رفع clipping/overlap.
+11. اندازهٔ اهداف لمسی 48dp حداقل و 56dp برای CTA اصلی؛ contrast، Reduce Motion و semantics بررسی شود.
+12. TTS فارسی، lifecycle، توقف/ادامه و موتور TTS غایب روی دستگاه واقعی آزموده شود.
+
+## P0 — محتوا و ارزیابی آموزشی World 1
+
+13. بازبینی آموزگار برای ۴۱ Activity، ۴۹ Stage و هشت تصویر مرحله‌ای؛ وضعیت Draft تا تأیید رسمی حفظ شود.
+14. تطبیق Source Trace با کتاب/راهنمای معلم و تأیید متن‌های کودک‌محور مطابق `STUDENT_TEXT_REDUCTION_GUIDE.md`.
+15. بررسی هدایت‌شده با کودک/آموزگار برای cueها، affordanceهای لمسی، retry و hintها.
+16. چرخهٔ `MA-G1-CNT-006 ↔ MA-G1-NUM-008` فقط با تصمیم مستند متخصص آموزش اصلاح شود.
+
+## P1 — فاز ۴ پس از عبور گیت
+
+17. Gap analysis سیستماتیک تمام ۴۱ Activity و ۴۹ Stage در مقابل schema، Pilot Pack، curriculum map، skill graph و Renderer Registry.
+18. تکمیل/تست چرخهٔ AdaptiveLearningEngine، FeedbackEngine، Review Mode و داشبورد والدین با دادهٔ واقعی و قابل‌فهم.
+19. یکپارچه‌سازی جریان هفت‌مرحله‌ای همهٔ درس‌ها و تطبیق دارایی‌های mascot/stage scene.
+20. افزودن تست JUnit و Instrumentation برای هر تغییر فیچر و اجرای همهٔ validatorهای JSON/Contracts.
 
 ## P2 — کیفیت و تصمیم‌های محصول
-12. بررسی تخصصی چرخهٔ MA-G1-CNT-006 ↔ MA-G1-NUM-008 در منبع Skill Graph.
-13. طراحی و آزمون انتقال احتمالی نشست‌های index-based قدیمی با شناسهٔ پایدار Activity؛ هیچ دادهٔ تاریخی حذف نشود.
-14. گسترش محتوا به خارج از World 1 تنها پس از تأیید محتوا و تثبیت Native QA.
+
+21. گسترش محتوا به World بعدی فقط پس از تأیید آموزگار و پایدار شدن QA بومی.
+22. سخت‌سازی انتشار MVP، policy/privacy review، versioning و release checklist در فاز ۵.

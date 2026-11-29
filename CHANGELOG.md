@@ -1,3 +1,12 @@
+## Phase 3 architecture refactor and Room snapshot — 2026-11-29
+- Room/KSP schema snapshot واقعی نسخهٔ ۵ در `android/app/schemas/com.mathadventure.app.data.local.MathAdventureDatabase/5.json` تولید و در `main` ثبت شد؛ نسخهٔ دیتابیس و ساختار schema تغییر نکرد. Snapshotهای تاریخی v1-v4 در Git history baseline موجود نبودند و به‌صورت ساختگی بازسازی نشدند.
+- ۱۰ فایل legacy `*Checks.kt` حذف و سناریوهای آن‌ها به JUnit منتقل شد؛ اکنون ۱۹ فایل استاندارد JUnit با ۳۸ متد `@Test` وجود دارد. `test-domain.sh` از Gradle `:app:testDebugUnitTest` استفاده می‌کند.
+- `MathAdventureApp.kt` به wrapper و navigation/screens مسئولیت‌محور تفکیک شد؛ `DomainActivityRenderers.kt` به ۸ Renderer تخصصی منتقل شد؛ Preview شمارش به Screen/Stages/Boards تقسیم شد.
+- Answer/Prompt validation از `ActivityContentValidator` جدا شد. `PilotAppUiState`، Draft models، Room/JSON mappers و Evidence mapper از ViewModel/Repository استخراج شدند.
+- cache حافظه‌ای برای Pilot Pack و Skill Graph و memoization برای Learning Trail صفحهٔ Home افزوده شد؛ فراخوانی اولیهٔ محتوای JSON در IO حفظ شد.
+- CI روی commit کد: Contracts PASS؛ Android JUnit/Build/APK PASS؛ Room Emulator **35/35 PASS**. اجرای نهایی هر دو Workflow روی HEAD دارای Snapshot و مستندات در حال تکرار است.
+- باقی‌ماندهٔ معماری: `PilotSessionViewModel` و `PilotProgressRepository` هنوز نیازمند استخراج Coordinator/UseCaseهای بیشترند؛ ممیزی جامع Compose Stability نیز در Backlog است. هیچ Phase 4 implementation در این تغییر آغاز نشد.
+
 
 ## Android toolchain and code audit — 2026-11-28
 - AGP از 9.6.0 غیرقابل‌resolve به نسخهٔ پایدار 9.3.3 تغییر کرد؛ Gradle روی 9.7.0، Kotlin روی 2.4.20، KSP روی 2.3.14، JDK CI روی 17، compileSdk روی 37، targetSdk روی 36 و Build Tools روی 36.0.0 همگام شد.
