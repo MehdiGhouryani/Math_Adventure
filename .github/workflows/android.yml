@@ -88,23 +88,4 @@ jobs:
           disable-linux-hw-accel: true
           disable-animations: true
           disable-spellchecker: true
-          script: |
-            set -eu
-            adb wait-for-device
-            sdk_version=""
-            boot_completed=""
-            attempt=0
-            while [ "$attempt" -lt 5 ]; do
-              sdk_version="$(timeout 20s adb shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r' || true)"
-              boot_completed="$(timeout 20s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
-              if [ "$sdk_version" = "$ANDROID_EMULATOR_API_LEVEL" ] && [ "$boot_completed" = "1" ]; then
-                break
-              fi
-              attempt=$((attempt + 1))
-              sleep 5
-            done
-            printf 'Emulator API=%s boot_completed=%s expected_api=%s\n' "$sdk_version" "$boot_completed" "$ANDROID_EMULATOR_API_LEVEL"
-            test "$sdk_version" = "$ANDROID_EMULATOR_API_LEVEL"
-            test "$boot_completed" = "1"
-            cd android
-            ./gradlew --no-daemon --max-workers=1 :app:connectedDebugAndroidTest
+          script: bash android/scripts/run-instrumentation-on-emulator.sh

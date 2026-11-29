@@ -330,7 +330,14 @@ pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventur
 pause_screen = pilot_ui.split("@Composable\nprivate fun PilotActivityScreen", 1)[1]
 if 'PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
     raise SystemExit("FAIL: resume control must synchronize the Compose pause state with the ViewModel")
+emulator_test_script = read("android/scripts/run-instrumentation-on-emulator.sh")
+for token in ("ro.build.version.sdk", "sys.boot_completed", "ANDROID_EMULATOR_API_LEVEL", "connectedDebugAndroidTest"):
+    if token not in emulator_test_script:
+        raise SystemExit(f"FAIL: emulator instrumentation preflight is missing {token}")
+subprocess.run(["bash", "-n", str(ROOT / "android/scripts/run-instrumentation-on-emulator.sh")], check=True)
 workflow = read(".github/workflows/android.yml")
+if "script: bash android/scripts/run-instrumentation-on-emulator.sh" not in workflow:
+    raise SystemExit("FAIL: emulator action must call the standalone preflight script without nested shell quoting")
 if "bootstrap-gradle-wrapper.sh" not in workflow or "gradle/actions/setup-gradle@v4" not in workflow:
     raise SystemExit("FAIL: CI must download and validate the official Gradle Wrapper JAR")
 if "recordReviewAttempt" not in view_model or "finishReview" not in view_model or "reviewActivityId" not in view_model:
