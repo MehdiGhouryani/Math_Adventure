@@ -1324,7 +1324,7 @@
           },
           "answerKey": {
             "evaluationType": "exact_choice",
-            "expected": "star",
+            "expected": "leaf",
             "acceptedAlternatives": []
           },
           "hints": [
@@ -1340,9 +1340,9 @@
             }
           ],
           "feedback": {
-            "correctTextFa": "پس از برگ، ستاره می‌آید؛ کارت را درست به مسیر وصل کردی.",
-            "incorrectTextFa": "به ترتیب شکل‌ها برگرد؛ یک عضو از واحد تکرار جا افتاده است.",
-            "explanationFa": "کودک با انتخاب کارت مناسب، الگوی دیداری کوتاه را به‌صورت فعال کامل می‌کند."
+            "correctTextFa": "درست است؛ پس از ستاره، برگ می‌آید و واحد تکرار را کامل می‌کنی.",
+            "incorrectTextFa": "به ترتیب «برگ، ستاره» نگاه کن؛ پس از ستاره دوباره برگ می‌آید.",
+            "explanationFa": "واحد تکرار «برگ، ستاره» است؛ پس پس از چهار شکل برگ، ستاره، برگ، ستاره، نوبت برگ می‌رسد."
           },
           "evidence": {
             "captureCorrectness": true,
@@ -5074,7 +5074,11 @@
         "MA-G1-PRO-001",
         "MA-G1-ADD-001",
         "MA-G1-SUB-001",
-        "MA-G1-PAT-001"
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-003",
+        "MA-G1-TOOL-002",
+        "MA-G1-TOOL-001",
+        "MA-G1-DAT-001"
       ],
       "objective": "تغییر مجموعه را از داستان تشخیص می‌دهد و با اشیای واقعی ترکیب و برداشتن را مدل می‌کند.",
       "sectionNumbers": [

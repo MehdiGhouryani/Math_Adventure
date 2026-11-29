@@ -276,7 +276,16 @@ object ActivityContentValidator {
                 } else if (!prompt.answerOptions.containsAll(expected.acceptedValues)) {
                     errors += "همه پاسخ‌های پذیرفته‌شده فعالیت $activityId باید در گزینه‌های الگو باشند."
                 }
-                if (prompt.repeatingUnit.isNotEmpty() && prompt.repeatingUnit.size in 1..4 &&
+                if (prompt.answerLabels.isNotEmpty()) {
+                    if (prompt.answerLabels.keys.any { it !in prompt.answerOptions } ||
+                        prompt.answerLabels.values.any(String::isBlank)
+                    ) {
+                        errors += "برچسب‌های توصیفی الگوی $activityId باید به گزینه‌های موجود و متن غیرخالی متصل باشند."
+                    }
+                    if (expected !is ExpectedAnswer.ExactChoice || !prompt.answerLabels.keys.containsAll(expected.acceptedValues)) {
+                        errors += "پاسخ توصیفی الگوی $activityId باید شناسهٔ یک گزینهٔ دارای برچسب باشد."
+                    }
+                } else if (prompt.repeatingUnit.isNotEmpty() && prompt.repeatingUnit.size in 1..4 &&
                     prompt.sequence.take(prompt.repeatingUnit.size) == prompt.repeatingUnit
                 ) {
                     val nextExpected = prompt.repeatingUnit[prompt.sequence.size % prompt.repeatingUnit.size]
@@ -381,7 +390,10 @@ object ActivityContentValidator {
             is ActivityPrompt.StoryChoice -> {
                 if (prompt.storyFa.isBlank() || prompt.questionFa.isBlank()) errors += "متن داستان یا پرسش $activityId خالی است."
                 if (prompt.options.size !in 2..3 || prompt.options.map { it.optionId }.distinct().size != prompt.options.size) errors += "گزینه‌های داستان $activityId نامعتبرند."
-                if (prompt.options.any { it.optionId.isBlank() || it.labelFa.isBlank() || it.visualType !in setOf("combine", "remove", "compare") }) errors += "جزئیات گزینه‌های داستان $activityId نامعتبرند."
+                if (prompt.options.any {
+                    it.optionId.isBlank() || it.labelFa.isBlank() ||
+                        it.visualType !in setOf("combine", "remove", "compare", "equal", "not_equal", "greater_than", "less_than")
+                }) errors += "جزئیات گزینه‌های داستان $activityId نامعتبرند."
             }
             is ActivityPrompt.CategorySort -> {
                 if (prompt.itemAssetId !in setOf("bead.teal", "leaf.token", "token.default") || prompt.itemLabelFa.isBlank()) errors += "شیء هدف دسته‌بندی $activityId نامعتبر است."

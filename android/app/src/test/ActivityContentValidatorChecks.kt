@@ -110,6 +110,21 @@ fun activityContentValidatorChecks() {
         "یک پرنده دیگر آمد.", "کدام مدل مناسب است؟",
         listOf(StoryChoiceOption("combine", "گروه بزرگ‌تر شد", "combine"), StoryChoiceOption("remove", "یک مورد برداشته شد", "remove")),
     ), ExpectedAnswer.ExactChoice(setOf("combine"))).isEmpty())
+    check(errors(ActivityPrompt.StoryChoice(
+        "دو سبد هر کدام سه گل دارند.", "کدام نشانه رابطه را نشان می‌دهد؟",
+        listOf(StoryChoiceOption("equal", "دو دسته برابرند", "equal"), StoryChoiceOption("not_equal", "دو دسته برابر نیستند", "not_equal")),
+    ), ExpectedAnswer.ExactChoice(setOf("equal"))).isEmpty())
+
+    check(errors(
+        ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),
+            answerOptions = listOf("unit_two_leaf_one_star", "unit_leaf_star"),
+            repeatingUnit = listOf("leaf", "leaf", "star"),
+            questionFa = "کدام جمله واحد تکرار را درست توصیف می‌کند؟",
+            answerLabels = mapOf("unit_two_leaf_one_star" to "دو برگ و سپس یک ستاره", "unit_leaf_star" to "یک برگ و سپس یک ستاره"),
+        ),
+        ExpectedAnswer.ExactChoice(setOf("unit_two_leaf_one_star")),
+    ).isEmpty())
     check(errors(ActivityPrompt.CategorySort(
         "leaf.token", "برگ سبز", "این برگ به کدام دسته تعلق دارد؟",
         listOf(SortCategory("leaves", "برگ‌ها"), SortCategory("animals", "جانوران"), SortCategory("tools", "ابزارها")),

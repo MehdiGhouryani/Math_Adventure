@@ -54,6 +54,49 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun languagePatternMayUseStableLabelIdsForTheRepeatingUnitDescription() {
+        val prompt = ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),
+            answerOptions = listOf("unit_two_leaf_one_star", "unit_leaf_star"),
+            repeatingUnit = listOf("leaf", "leaf", "star"),
+            questionFa = "کدام جمله واحد تکرار را درست توصیف می‌کند؟",
+            answerLabels = mapOf(
+                "unit_two_leaf_one_star" to "دو برگ و سپس یک ستاره",
+                "unit_leaf_star" to "یک برگ و سپس یک ستاره",
+            ),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("unit_two_leaf_one_star")))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun languagePatternRejectsExpectedChoiceWithoutDescriptionLabel() {
+        val prompt = ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),
+            answerOptions = listOf("unit_two_leaf_one_star", "unit_leaf_star"),
+            repeatingUnit = listOf("leaf", "leaf", "star"),
+            questionFa = "کدام جمله واحد تکرار را درست توصیف می‌کند؟",
+            answerLabels = mapOf("unit_two_leaf_one_star" to "دو برگ و سپس یک ستاره"),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("unit_leaf_star")))
+        assertTrue(errors.any { it.contains("برچسب") })
+    }
+
+    @Test
+    fun storyChoiceSupportsEqualityAndInequalitySymbols() {
+        val prompt = ActivityPrompt.StoryChoice(
+            storyFa = "دو دسته سه‌تایی گل داریم.",
+            questionFa = "کدام نشانه تعداد برابر را نشان می‌دهد؟",
+            options = listOf(
+                com.mathadventure.app.core.learning.StoryChoiceOption("equal", "دو دسته برابرند", "equal"),
+                com.mathadventure.app.core.learning.StoryChoiceOption("not_equal", "دو دسته برابر نیستند", "not_equal"),
+            ),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("equal")))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
     fun activityMustBelongToItsLessonAndPackSection() {
         val prompt = ActivityPrompt.CountTotal(4, "token.default", listOf(3, 4, 5))
         val wrongLesson = validate(prompt, ExpectedAnswer.NumericValue(setOf(4)), lessonActivityIds = emptyList())

@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -624,7 +625,7 @@ internal fun CombineGroupsBoard(
     onDraftChanged: (String) -> Unit,
     onSubmitNumber: (Int) -> Unit,
 ) {
-    val base = rememberSaveable(firstCount, secondCount) { ObjectManipulationEngine.createCombine(firstCount, secondCount) }
+    val base = remember(firstCount, secondCount) { ObjectManipulationEngine.createCombine(firstCount, secondCount) }
     var encodedState by rememberSaveable(firstCount, secondCount, initialDraft) {
         mutableStateOf(initialDraft ?: base.toCombineDraft())
     }
@@ -765,7 +766,7 @@ internal fun RemoveObjectsBoard(
     onDraftChanged: (String) -> Unit,
     onSubmitNumber: (Int) -> Unit,
 ) {
-    val base = rememberSaveable(totalCount) { ObjectManipulationEngine.createRemoval(totalCount) }
+    val base = remember(totalCount) { ObjectManipulationEngine.createRemoval(totalCount) }
     var encodedState by rememberSaveable(totalCount, initialDraft) { mutableStateOf(initialDraft ?: base.toRemovalDraft()) }
     val state = decodeRemovalDraft(base, encodedState)
     fun commit(next: ObjectManipulationState) {
