@@ -21,19 +21,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
-data class CountSequenceDraftState(
-    val selectedObjectIds: List<String> = emptyList(),
-    val lastEvaluationResult: EvaluationResult? = null,
-)
-
-data class ReviewDraftState(
-    val selectedObjectIds: List<String> = emptyList(),
-    val lastEvaluationResult: EvaluationResult? = null,
-    val hintsUsed: Int = 0,
-    val lastHintTextFa: String? = null,
-    val interactionDraftJson: String? = null,
-)
-
 /**
  * Local-first progress repository for the pilot pack.
  * It records attempts and completed activities only; it never assigns mastery.
@@ -707,80 +694,6 @@ class PilotProgressRepository(
         )
     }
 
-    private fun ActivityDraftEntity?.toCountSequenceDraft(validObjectIds: List<String>): CountSequenceDraftState {
-        if (this == null || draftType != DRAFT_TYPE_COUNT_SEQUENCE_TAPS) return CountSequenceDraftState()
-        if (validObjectIds.isEmpty() || validObjectIds.any(String::isBlank) || validObjectIds.distinct().size != validObjectIds.size) {
-            return CountSequenceDraftState()
-        }
-        val selectedIds = runCatching { JSONArray(stateJson).toStringList() }
-            .getOrDefault(emptyList())
-            .takeIf { values ->
-                values.all(String::isNotBlank) &&
-                    values.distinct().size == values.size &&
-                    validObjectIds.toSet().containsAll(values)
-            }
-            ?: emptyList()
-        if (selectedIds.isEmpty()) return CountSequenceDraftState()
-        val lastResult = lastEvaluationResult?.let { value ->
-            runCatching { EvaluationResult.valueOf(value) }.getOrNull()
-        }?.takeIf { it == EvaluationResult.INCORRECT }
-        return CountSequenceDraftState(selectedIds, lastResult)
-    }
-
-    private fun ActivityAttemptEntity.toRecordedActivityAttempt(): RecordedActivityAttempt? = runCatching {
-        RecordedActivityAttempt(
-            response = JSONObject(responseJson).toActivityResponse(),
-            result = EvaluationResult.valueOf(evaluationResult),
-            hintsUsed = hintsUsed,
-            submittedAtEpochMillis = submittedAtEpochMillis,
-        )
-    }.getOrNull()
-
-    private fun ReviewAttemptEntity.toRecordedActivityAttempt(): RecordedActivityAttempt? = runCatching {
-        RecordedActivityAttempt(
-            response = JSONObject(responseJson).toActivityResponse(),
-            result = EvaluationResult.valueOf(evaluationResult),
-            hintsUsed = hintsUsed,
-            submittedAtEpochMillis = submittedAtEpochMillis,
-        )
-    }.getOrNull()
-
-    private fun JSONObject.toActivityResponse(): ActivityResponse = when (getString("type")) {
-        "ordered_ids" -> ActivityResponse.OrderedIds(getJSONArray("values").toStringList())
-        "numeric_value" -> ActivityResponse.NumericValue(getInt("value"))
-        "exact_choice" -> ActivityResponse.ExactChoice(getString("value"))
-        "category_assignments" -> {
-            val encoded = getJSONObject("assignments")
-            val assignments = buildMap {
-                val keys = encoded.keys()
-                while (keys.hasNext()) {
-                    val key = keys.next()
-                    put(key, encoded.getString(key))
-                }
-            }
-            ActivityResponse.CategoryAssignments(assignments, getJSONArray("eventTrace").toStringList())
-        }
-        else -> error("Unknown stored response type")
-    }
-
-    private fun JSONArray.toStringList(): List<String> =
-        (0 until length()).map { getString(it) }
-
-    private fun ActivityResponse.toJson(): JSONObject = when (this) {
-        is ActivityResponse.OrderedIds -> JSONObject()
-            .put("type", "ordered_ids")
-            .put("values", JSONArray(values))
-        is ActivityResponse.NumericValue -> JSONObject()
-            .put("type", "numeric_value")
-            .put("value", value)
-        is ActivityResponse.ExactChoice -> JSONObject()
-            .put("type", "exact_choice")
-            .put("value", value)
-        is ActivityResponse.CategoryAssignments -> JSONObject()
-            .put("type", "category_assignments")
-            .put("assignments", JSONObject(assignments))
-            .put("eventTrace", JSONArray(eventTrace))
-    }
 
     companion object {
         private const val DRAFT_TYPE_LESSON_STAGE_MILESTONE = "lesson_stage_milestone"

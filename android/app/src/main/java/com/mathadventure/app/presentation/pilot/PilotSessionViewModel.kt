@@ -44,66 +44,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-data class PilotAppUiState(
-    val isLoading: Boolean = true,
-    val errorMessage: String? = null,
-    val activities: List<ActivityTask> = emptyList(),
-    val pack: PilotContentPack? = null,
-    val latestSession: PilotSessionEntity? = null,
-    val skillEvidence: Map<String, SkillEvidenceRecord> = emptyMap(),
-    val completedActivityIds: Set<String> = emptySet(),
-    val currentTappedIds: List<String> = emptyList(),
-    val currentInteractionDraftJson: String? = null,
-    val currentFeedback: FeedbackPresentation? = null,
-    val currentHint: String? = null,
-    val currentEvaluation: EvaluationResult? = null,
-    val isCurrentCorrect: Boolean = false,
-    val interactionStatus: ActivityInteractionStatus = ActivityInteractionStatus.INITIAL,
-    val reviewActivityId: String? = null,
-    val reviewHintsUsed: Int = 0,
-) {
-    val isReviewMode: Boolean
-        get() = reviewActivityId != null
 
-    val currentActivity: ActivityTask?
-        get() = if (reviewActivityId != null) activities.firstOrNull { it.activityId == reviewActivityId }
-            else latestSession?.activeActivityIndex?.let(activities::getOrNull)
-
-    val hasActiveSession: Boolean
-        get() = latestSession?.status == PilotProgressRepository.STATUS_ACTIVE
-
-    val currentActivityNumber: Int
-        get() = if (isReviewMode) activities.indexOfFirst { it.activityId == reviewActivityId } + 1
-            else (latestSession?.activeActivityIndex ?: 0) + 1
-
-    val currentHintsUsed: Int
-        get() = if (isReviewMode) reviewHintsUsed else latestSession?.hintsUsedForCurrentActivity ?: 0
-
-    /** Learner-facing lesson map derived from local completion and attempt evidence. */
-    val learningTrail: LearningTrailSummary
-        get() {
-            val currentPack = pack ?: return LearningTrailSummary.EMPTY
-            val activeIndex = latestSession
-                ?.takeIf { it.status == PilotProgressRepository.STATUS_ACTIVE }
-                ?.activeActivityIndex
-            return LearningTrailBuilder.build(
-                lessons = currentPack.lessons,
-                activities = activities,
-                activeActivityIndex = activeIndex,
-                completedActivityIds = completedActivityIds,
-                skillEvidence = skillEvidence,
-            )
-        }
-
-    /** Optional warm-up cue; absent when the evidence is sparse or the graph is only a draft. */
-    val adaptiveSupportTip: AdaptiveSupportTip?
-        get() {
-            if (isReviewMode) return null
-            val task = currentActivity ?: return null
-            val graph = pack?.skillGraph ?: return null
-            return AdaptiveLearningEngine.supportForActivity(task, graph, skillEvidence)
-        }
-}
 
 private fun ActivityTask.interactionDraftType(): String? = when (val activityPrompt = prompt) {
     is com.mathadventure.app.core.learning.ActivityPrompt.CompareSets -> PilotProgressRepository.DRAFT_TYPE_PAIRING
