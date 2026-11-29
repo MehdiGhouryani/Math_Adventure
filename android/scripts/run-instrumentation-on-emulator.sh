@@ -63,10 +63,54 @@ if [[ "$SDK_VERSION" != "$ANDROID_EMULATOR_API_LEVEL" || "$BOOT_COMPLETED" != "1
   exit 1
 fi
 
-echo "Installing debug application APK..." | tee -a "$REPORT_FILE"
-"$ADB" -s "$DEVICE" install -r "$APP_APK" 2>&1 | tee -a "$REPORT_FILE"
-echo "Installing AndroidTest APK..." | tee -a "$REPORT_FILE"
-"$ADB" -s "$DEVICE" install -r -t "$TEST_APK" 2>&1 | tee -a "$REPORT_FILE"
+wait_for_package_manager() {
+  local attempt
+  for attempt in 1 2 3 4 5 6 7 8; do
+    if timeout 15s "$ADB" -s "$DEVICE" shell cmd package list packages >/dev/null 2>&1; then
+      echo "Android Package Manager is responsive (probe $attempt)." | tee -a "$REPORT_FILE"
+      return 0
+    fi
+    echo "Package Manager is not ready yet (probe $attempt/8)." | tee -a "$REPORT_FILE"
+    sleep 5
+  done
+  return 1
+}
+
+install_apk_with_retry() {
+  local label="$1"
+  shift
+  local attempt install_status
+  for attempt in 1 2 3; do
+    echo "Installing $label APK (attempt $attempt/3)..." | tee -a "$REPORT_FILE"
+
+    if ! timeout 60s "$ADB" -s "$DEVICE" wait-for-device; then
+      echo "ADB device wait failed before $label installation." | tee -a "$REPORT_FILE"
+    elif wait_for_package_manager; then
+      if timeout 180s "$ADB" -s "$DEVICE" install "$@" 2>&1 | tee -a "$REPORT_FILE"; then
+        echo "$label APK installed successfully." | tee -a "$REPORT_FILE"
+        return 0
+      else
+        install_status=$?
+        echo "$label APK installation failed on attempt $attempt (exit $install_status)." | tee -a "$REPORT_FILE"
+      fi
+    else
+      echo "Package Manager did not become responsive before $label installation." | tee -a "$REPORT_FILE"
+    fi
+
+    if [[ "$attempt" -lt 3 ]]; then
+      echo "Reconnecting ADB before retrying $label installation..." | tee -a "$REPORT_FILE"
+      "$ADB" kill-server >/dev/null 2>&1 || true
+      "$ADB" start-server >/dev/null 2>&1 || true
+      sleep 5
+    fi
+  done
+
+  echo "FAIL: unable to install $label APK after 3 attempts." | tee -a "$REPORT_FILE" >&2
+  return 1
+}
+
+install_apk_with_retry "debug application" -r "$APP_APK"
+install_apk_with_retry "AndroidTest" -r -t "$TEST_APK"
 
 echo "Running AndroidJUnitRunner component $TEST_COMPONENT ..." | tee -a "$REPORT_FILE"
 set +e
