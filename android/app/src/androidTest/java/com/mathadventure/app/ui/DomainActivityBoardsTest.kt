@@ -1,6 +1,9 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasClickAction
@@ -10,7 +13,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.core.learning.DataCategory
 import com.mathadventure.app.core.learning.DataSortingEngine
@@ -186,17 +191,19 @@ class DomainActivityBoardsTest {
         composeRule.setContent {
             MaterialTheme {
                 Surface {
-                    CategorySortingBoard(
-                        itemAssetId = "leaf.token",
-                        itemLabelFa = "اشیای باغ",
-                        questionFa = "هر شیء را در دستهٔ مناسب بگذار.",
-                        categories = categories.map { it.categoryId to it.labelFa },
-                        items = items,
-                        enabled = true,
-                        initialDraft = null,
-                        onDraftChanged = { latestDraft = it },
-                        onSelect = { submitted = it },
-                    )
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        CategorySortingBoard(
+                            itemAssetId = "leaf.token",
+                            itemLabelFa = "اشیای باغ",
+                            questionFa = "هر شیء را در دستهٔ مناسب بگذار.",
+                            categories = categories.map { it.categoryId to it.labelFa },
+                            items = items,
+                            enabled = true,
+                            initialDraft = null,
+                            onDraftChanged = { latestDraft = it },
+                            onSelect = { submitted = it },
+                        )
+                    }
                 }
             }
         }
@@ -218,7 +225,8 @@ class DomainActivityBoardsTest {
                 DataSortingEngine.restoreDraft(items, categories, draft).assignments,
             )
         }
-        composeRule.onNode(hasText("ثبت دسته‌بندی") and hasClickAction())
+        composeRule.onNodeWithText("ثبت دسته‌بندی")
+            .performScrollTo()
             .assertIsEnabled()
             .performClick()
         composeRule.waitForIdle()
