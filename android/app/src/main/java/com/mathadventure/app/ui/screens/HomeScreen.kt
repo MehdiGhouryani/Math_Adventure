@@ -83,6 +83,13 @@ internal fun HomeScreen(
     onOpenCurriculum: () -> Unit,
     onOpenVerticalSlice: () -> Unit,
 ) {
+    val learningTrail = remember(
+        state.pack,
+        state.activities,
+        state.latestSession,
+        state.completedActivityIds,
+        state.skillEvidence,
+    ) { state.learningTrail }
     val active = state.latestSession?.status == PilotProgressRepository.STATUS_ACTIVE
     val canStart = !state.isLoading && state.errorMessage == null && state.activities.isNotEmpty()
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
@@ -227,8 +234,8 @@ internal fun HomeScreen(
                 Text("پیش‌نمایش هفت‌مرحله‌ای درس شمارش · آزمایشی", style = MaterialTheme.typography.labelLarge)
             }
 
-            if (state.learningTrail.lessons.isNotEmpty()) {
-                LearningTrailCard(state.learningTrail, compact = true)
+            if (learningTrail.lessons.isNotEmpty()) {
+                LearningTrailCard(learningTrail, compact = true)
             }
             Text(
                 "بازی‌های فعلی نمونهٔ اولیه‌اند و هنوز به بازبینی آموزگار نیاز دارند.",
