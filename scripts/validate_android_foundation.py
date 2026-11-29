@@ -120,7 +120,7 @@ if "outbox" in repository.lower():
     raise SystemExit("FAIL: local progress repository must not enqueue remote events")
 
 # Session/evidence streams must switch with the current session; a nested collect would leak the old session flow.
-view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
 if ".flatMapLatest { session ->" not in view_model or "observeSkillEvidenceForPack(pack.packId, pack.contentReleaseId)" not in view_model or "observeCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId)" not in view_model:
     raise SystemExit("FAIL: pack-level progress/evidence streams must be scoped with flatMapLatest")
 
@@ -135,7 +135,7 @@ trail_builder = read("android/app/src/main/java/com/mathadventure/app/data/conte
 for token in ("LessonTrailStatus.COMPLETED", "LessonTrailStatus.CURRENT", "LessonTrailStatus.IN_PROGRESS", "LessonTrailStatus.UPCOMING", "skillsWithEvidence", "completedActivityCount"):
     if token not in trail_builder:
         raise SystemExit(f"FAIL: learning trail builder missing {token}")
-trail_view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+trail_view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
 for token in ("observeCompletedActivityIds", "completedActivityIds", "LearningTrailBuilder.build"):
     if token not in trail_view_model:
         raise SystemExit(f"FAIL: learning trail is not wired through ViewModel: {token}")
@@ -165,7 +165,7 @@ app = read("android/app/src/main/java/com/mathadventure/app/MathAdventureApplica
 if any(token in app for token in ("Outbox", "WorkManager", "JWT", "Backend")):
     raise SystemExit("FAIL: Application must initialize only local content and SQLite dependencies")
 
-view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
 for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "observeSkillEvidence", "observeCountSequenceDraft", "getCountSequenceDraft", "saveCountSequenceDraft", "tapMutex", "prerequisiteReviewSuggestionsForCurrentActivity"):
     if token not in view_model:
         raise SystemExit(f"FAIL: ViewModel missing {token}")
@@ -284,7 +284,7 @@ if (ROOT / "backend").exists() or (ROOT / "ops").exists() or (ROOT / "contracts/
 adaptive_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/AdaptiveLearningEngine.kt")
 if "MIN_DISTINCT_INCORRECT_ACTIVITIES" not in adaptive_engine or "MIN_ATTEMPTS" not in adaptive_engine:
     raise SystemExit("FAIL: conservative adaptive evidence thresholds are missing")
-view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
 if "AdaptiveLearningEngine.supportForActivity" not in view_model:
     raise SystemExit("FAIL: adaptive support is not connected to the active activity state")
 ui_source = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/CurriculumMapScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/ReviewLibraryScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
