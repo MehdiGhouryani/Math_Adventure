@@ -343,6 +343,8 @@ for token in (
 ):
     if token not in emulator_test_script:
         raise SystemExit(f"FAIL: direct ADB instrumentation runner is missing {token}")
+if r"\${" in emulator_test_script:
+    raise SystemExit("FAIL: emulator instrumentation script contains escaped shell variable placeholders")
 __import__("subprocess").run(["bash", "-n", str(ROOT / "android/scripts/run-instrumentation-on-emulator.sh")], check=True)
 workflow = read(".github/workflows/android.yml")
 if "script: bash android/scripts/run-instrumentation-on-emulator.sh" not in workflow:

@@ -3,11 +3,11 @@
 # This avoids AGP/ddmlib device discovery on TCG-only GitHub-hosted runners.
 set -Eeuo pipefail
 
-: "\${ANDROID_EMULATOR_API_LEVEL:?ANDROID_EMULATOR_API_LEVEL must be set}"
-: "\${ANDROID_EMULATOR_TARGET:?ANDROID_EMULATOR_TARGET must be set}"
-: "\${ANDROID_EMULATOR_ARCH:?ANDROID_EMULATOR_ARCH must be set}"
+: "${ANDROID_EMULATOR_API_LEVEL:?ANDROID_EMULATOR_API_LEVEL must be set}"
+: "${ANDROID_EMULATOR_TARGET:?ANDROID_EMULATOR_TARGET must be set}"
+: "${ANDROID_EMULATOR_ARCH:?ANDROID_EMULATOR_ARCH must be set}"
 
-ADB="\${ANDROID_HOME:-\${ANDROID_SDK_ROOT:-}}/platform-tools/adb"
+ADB="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}/platform-tools/adb"
 if [[ ! -x "$ADB" ]]; then
   ADB="$(command -v adb || true)"
 fi
@@ -16,7 +16,7 @@ if [[ -z "$ADB" || ! -x "$ADB" ]]; then
   exit 1
 fi
 
-SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 ANDROID_DIR="$REPO_ROOT/android"
 APP_APK="$ANDROID_DIR/app/build/outputs/apk/debug/app-debug.apk"
@@ -24,7 +24,7 @@ TEST_APK="$ANDROID_DIR/app/build/outputs/apk/androidTest/debug/app-debug-android
 REPORT_DIR="$ANDROID_DIR/app/build/reports/androidTests/manual"
 REPORT_FILE="$REPORT_DIR/room-instrumentation.log"
 TEST_COMPONENT="com.mathadventure.app.test/androidx.test.runner.AndroidJUnitRunner"
-DEVICE="emulator-\${EMULATOR_PORT:-5554}"
+DEVICE="emulator-${EMULATOR_PORT:-5554}"
 
 mkdir -p "$REPORT_DIR"
 : > "$REPORT_FILE"
