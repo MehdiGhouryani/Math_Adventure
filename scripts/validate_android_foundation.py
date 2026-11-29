@@ -49,7 +49,7 @@ content_repo = read("android/app/src/main/java/com/mathadventure/app/data/conten
 for token in ("getString(\"packId\")", "getString(\"contentReleaseId\")", "ActivityContentValidator.validate", "SkillGraphRepository"):
     if token not in content_repo:
         raise SystemExit(f"FAIL: content repository missing {token}")
-content_validator = read("android/app/src/main/java/com/mathadventure/app/data/content/ActivityContentValidator.kt")
+content_validator = read("android/app/src/main/java/com/mathadventure/app/data/content/ActivityContentValidator.kt") + read("android/app/src/main/java/com/mathadventure/app/data/content/ActivityAnswerOptionsValidator.kt") + read("android/app/src/main/java/com/mathadventure/app/data/content/ActivityPromptStructureValidator.kt")
 for token in (
     "activityIds.distinct()",
     "skillIds",
@@ -139,7 +139,7 @@ trail_view_model = read("android/app/src/main/java/com/mathadventure/app/present
 for token in ("observeCompletedActivityIds", "completedActivityIds", "LearningTrailBuilder.build"):
     if token not in trail_view_model:
         raise SystemExit(f"FAIL: learning trail is not wired through ViewModel: {token}")
-trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
 if "LearningTrailCard(state.learningTrail" not in trail_ui or "همه درس‌ها در دسترس‌اند" not in trail_ui:
     raise SystemExit("FAIL: learner-facing non-blocking lesson trail is not rendered")
 if "CurriculumMapScreen" not in trail_ui or "AppRoute.CURRICULUM_MAP" not in trail_ui:
@@ -153,7 +153,7 @@ trail_junit = read("android/app/src/test/java/com/mathadventure/app/data/content
 if trail_junit.count("@Test") < 3:
     raise SystemExit("FAIL: LearningTrailBuilder JUnit coverage is missing")
 ordering_source = read("android/app/src/main/java/com/mathadventure/app/data/content/LessonActivityOrdering.kt")
-ordering_checks = read("android/app/src/test/LessonActivityOrderingChecks.kt")
+ordering_checks = read("android/app/src/test/java/com/mathadventure/app/data/content/LessonActivityOrderingLegacyRegressionTest.kt")
 if "LessonActivityOrdering.order" not in read("android/app/src/main/java/com/mathadventure/app/data/content/PilotContentRepository.kt"):
     raise SystemExit("FAIL: Pilot Content Repository does not apply canonical stage ordering")
 if "lessonActivityOrderingChecks()" not in read("android/app/src/test/java/com/mathadventure/app/data/content/LessonActivityOrderingLegacyRegressionTest.kt") or ":app:testDebugUnitTest" not in read("android/scripts/test-domain.sh"):
@@ -287,7 +287,7 @@ if "MIN_DISTINCT_INCORRECT_ACTIVITIES" not in adaptive_engine or "MIN_ATTEMPTS" 
 view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
 if "AdaptiveLearningEngine.supportForActivity" not in view_model:
     raise SystemExit("FAIL: adaptive support is not connected to the active activity state")
-ui_source = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+ui_source = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/CurriculumMapScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/ReviewLibraryScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
 if "AdaptiveSupportCard" not in ui_source:
     raise SystemExit("FAIL: adaptive support card is not rendered")
 lesson_ui = read("android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt")
@@ -298,7 +298,7 @@ if "LessonStageProgress(" not in ui_source:
 ui_digit_declarations = sum(
     read(rel).count("fun Int.toPersianDigits")
     for rel in (
-        "android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt",
         "android/app/src/main/java/com/mathadventure/app/ui/DomainActivityRenderers.kt",
         "android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt",
     )
@@ -326,8 +326,8 @@ ui_boards_test = read("android/app/src/androidTest/java/com/mathadventure/app/ui
 for token in ("pairingBoardCreatesUniquePairs", "tallyGridAllowsCountEditing", "combineBoardSupportsMoving", "removalBoardSupportsUndoRestoreAndReset", "geometryFeatureSelectionIsTapAccessible", "multiItemDataSortingBoardMovesItemsByTap"):
     if token not in ui_boards_test:
         raise SystemExit(f"FAIL: Compose interaction test is missing {token}")
-pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
-pause_screen = pilot_ui.split("@Composable\nprivate fun PilotActivityScreen", 1)[1]
+pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt")
+pause_screen = pilot_ui
 if 'PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
     raise SystemExit("FAIL: resume control must synchronize the Compose pause state with the ViewModel")
 emulator_test_script = read("android/scripts/run-instrumentation-on-emulator.sh")
@@ -379,7 +379,7 @@ for token in ("recordLessonStageMilestone", "getLessonStageMilestone", "lesson_s
         raise SystemExit(f"FAIL: lesson stage milestone persistence missing {token}")
 if "lessonStoryAndEvidenceMilestonesSurviveDatabaseReopenWithoutCreatingAttempts" not in review_instrumentation:
     raise SystemExit("FAIL: lesson-stage milestone persistence regression test is missing")
-app_ui = read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt")
+app_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
 for token in ("شروع بازی!", "شواهد را دیدم؛ ادامهٔ ماجراجویی", "recordLessonStageMilestone"):
     if token not in app_ui:
         raise SystemExit(f"FAIL: lesson stage milestone UI wiring missing {token}")
