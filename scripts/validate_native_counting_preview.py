@@ -14,7 +14,7 @@ STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/g1-counting-001/STAGE_MAP_V0
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceScreen.kt"
 STAGES = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceStages.kt"
 BOARDS = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceBoards.kt"
-APP = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt"
+APP = "\\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "android/app/src/main/java/com/mathadventure/app/ui").rglob("*.kt"))
 
 
 def normalize(value: str) -> str:
