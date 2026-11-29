@@ -12,7 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/g1-counting-001/STAGE_MAP_V0.1.json"
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceScreen.kt"
-APP = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt"
+STAGES = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceStages.kt"
+BOARDS = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceBoards.kt"
+APP = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt"
 
 
 def normalize(value: str) -> str:
@@ -22,6 +24,9 @@ def normalize(value: str) -> str:
 def main() -> None:
     stage_map = json.loads(STAGE_MAP.read_text(encoding="utf-8"))
     screen = SCREEN.read_text(encoding="utf-8")
+    stage_components = STAGES.read_text(encoding="utf-8")
+    board_components = BOARDS.read_text(encoding="utf-8")
+    implementation = "\\n".join((screen, stage_components, board_components))
     app = APP.read_text(encoding="utf-8")
 
     stages = stage_map.get("stages", [])
@@ -47,7 +52,7 @@ def main() -> None:
         "ActivityPromptVisualContract.countSequenceLayouts",
         "ActivityPromptVisualContract.countTotalLayouts",
     ):
-        assert symbol in screen, f"Required native preview implementation missing: {symbol}"
+        assert symbol in implementation, f"Required native preview implementation missing: {symbol}"
 
     for variable, expected_size in (
         ("countingBeadIds", 4),
@@ -60,18 +65,18 @@ def main() -> None:
         assert len(identifiers) == expected_size, f"Unexpected size for {variable}: {identifiers}"
         assert len(set(identifiers)) == expected_size, f"Duplicate IDs in {variable}: {identifiers}"
 
-    assert "ExpectedAnswer.UniqueIds" in screen
-    assert "CountingBoardMode.COUNT_SEQUENCE" in screen
-    assert "CountingBoardMode.COUNT_TOTAL" in screen
-    assert "private enum class CountingBoardMode" in screen
-    assert "private fun CountingBoard(" in screen
-    assert "clickAction?.let" in screen  # nullable callback is narrowed before clickable()
-    assert "import androidx.compose.ui.graphics.Color" in screen
+    assert "ExpectedAnswer.UniqueIds" in implementation
+    assert "CountingBoardMode.COUNT_SEQUENCE" in implementation
+    assert "CountingBoardMode.COUNT_TOTAL" in implementation
+    assert "internal enum class CountingBoardMode" in board_components
+    assert "internal fun CountingBoard(" in board_components
+    assert "clickAction?.let" in board_components  # nullable callback is narrowed before clickable()
+    assert "import androidx.compose.ui.graphics.Color" in implementation
     assert "2 -> beadResult == EvaluationResult.CORRECT" in screen
     assert "5 -> guidedComplete" in screen
     assert "6 -> transferComplete" in screen
-    assert "tapOrderMatters" not in screen  # order is intentionally not an acceptance rule
-    assert "import androidx.room" not in screen and "MathAdventureDatabase" not in screen
+    assert "tapOrderMatters" not in implementation  # order is intentionally not an acceptance rule
+    assert "import androidx.room" not in implementation and "MathAdventureDatabase" not in implementation
     assert "COUNTING_VERTICAL_SLICE" in app
     assert "onOpenVerticalSlice" in app
     assert "پیش‌نمایش هفت‌مرحله‌ای درس شمارش" in app
