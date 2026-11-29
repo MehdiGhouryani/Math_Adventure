@@ -299,7 +299,12 @@ ui_digit_declarations = sum(
     read(rel).count("fun Int.toPersianDigits")
     for rel in (
         "android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt",
-        "android/app/src/main/java/com/mathadventure/app/ui/DomainActivityRenderers.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/activities/CountingActivityRenderers.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/activities/PatternActivityRenderers.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/activities/ArithmeticActivityRenderers.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/activities/GeometryActivityRenderers.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/activities/StoryChoiceActivityRenderer.kt",
+        "android/app/src/main/java/com/mathadventure/app/ui/activities/DataSortingActivityRenderer.kt",
         "android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt",
     )
 )
