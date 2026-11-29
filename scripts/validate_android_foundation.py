@@ -54,7 +54,7 @@ for token in (
     "activityIds.distinct()",
     "skillIds",
     "ActivityRendererRegistry",
-    "validateAnswerOptions",
+    "ActivityAnswerOptionsValidator.validate",
     "NumberRelation.BEFORE",
     "prompt.firstCount + prompt.secondCount",
     "prompt.totalCount - prompt.removedCount",
