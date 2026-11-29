@@ -75,7 +75,7 @@ if "unique_selection" not in renderer_registry:
     raise SystemExit("FAIL: count_objects renderer does not register unique_selection")
 if "ActivityPromptVisualContract" not in content_validator:
     raise SystemExit("FAIL: prompt asset/layout whitelist is missing")
-content_checks = read("android/app/src/test/ActivityContentValidatorChecks.kt")
+content_checks = read("android/app/src/test/java/com/mathadventure/app/data/content/ActivityContentValidatorLegacyRegressionTest.kt")
 for token in ("14 valid prompt cases", "14 invalid-content cases", "activityContentValidatorChecks()"):
     if token not in content_checks:
         raise SystemExit(f"FAIL: content validation regression checks missing {token}")
@@ -128,7 +128,7 @@ if ".flatMapLatest { session ->" not in view_model or "observeSkillEvidenceForPa
 evidence_source = read("android/app/src/main/java/com/mathadventure/app/core/learning/SkillEvidence.kt")
 if "maxHintsByActivity" not in evidence_source or "maxOf(" not in evidence_source:
     raise SystemExit("FAIL: hint snapshots must not be double-counted on retries")
-domain_checks = read("android/app/src/test/LearningEngineChecks.kt")
+domain_checks = read("android/app/src/test/java/com/mathadventure/app/core/learning/LearningEngineLegacyRegressionTest.kt")
 if 'same-activity' not in domain_checks or 'hintsUsed == 2' not in domain_checks:
     raise SystemExit("FAIL: evidence retry regression check is missing")
 trail_builder = read("android/app/src/main/java/com/mathadventure/app/data/content/LearningTrailBuilder.kt")
@@ -146,8 +146,8 @@ if "CurriculumMapScreen" not in trail_ui or "AppRoute.CURRICULUM_MAP" not in tra
     raise SystemExit("FAIL: Grade 1 curriculum map is not reachable from the learner home")
 if "Grade1CurriculumMapRepository" not in trail_ui or "grade1_curriculum_map.v1.json" not in read("android/app/src/main/java/com/mathadventure/app/data/content/Grade1CurriculumMapRepository.kt"):
     raise SystemExit("FAIL: data-driven curriculum map is not loaded from the packaged asset")
-trail_checks = read("android/app/src/test/LearningTrailChecks.kt")
-if "learningTrailChecks()" not in read("android/app/src/test/ActivityAnswerEvaluatorChecks.kt") or "Unknown IDs" not in trail_checks:
+trail_checks = read("android/app/src/test/java/com/mathadventure/app/data/content/LearningTrailLegacyRegressionTest.kt")
+if "learningTrailChecks()" not in trail_checks or "Unknown IDs" not in trail_checks:
     raise SystemExit("FAIL: learning trail regression checks are missing")
 trail_junit = read("android/app/src/test/java/com/mathadventure/app/data/content/LearningTrailBuilderTest.kt")
 if trail_junit.count("@Test") < 3:
@@ -156,7 +156,7 @@ ordering_source = read("android/app/src/main/java/com/mathadventure/app/data/con
 ordering_checks = read("android/app/src/test/LessonActivityOrderingChecks.kt")
 if "LessonActivityOrdering.order" not in read("android/app/src/main/java/com/mathadventure/app/data/content/PilotContentRepository.kt"):
     raise SystemExit("FAIL: Pilot Content Repository does not apply canonical stage ordering")
-if "lessonActivityOrderingChecks()" not in read("android/app/src/test/ActivityAnswerEvaluatorChecks.kt") or "LessonActivityOrdering.kt" not in read("android/scripts/test-domain.sh"):
+if "lessonActivityOrderingChecks()" not in read("android/app/src/test/java/com/mathadventure/app/data/content/LessonActivityOrderingLegacyRegressionTest.kt") or ":app:testDebugUnitTest" not in read("android/scripts/test-domain.sh"):
     raise SystemExit("FAIL: stage ordering checks are not wired into the dependency-free Kotlin domain test runner")
 if "stage map is the canonical curriculum order" not in ordering_source or "incomplete mapping rejection" not in ordering_checks:
     raise SystemExit("FAIL: canonical activity ordering contract/regression checks are missing")
@@ -188,8 +188,8 @@ for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_RE
         raise SystemExit(f"FAIL: Feedback Engine missing {token}")
 if "FeedbackEngine.create" not in view_model or "observeLatestAttempt" not in view_model:
     raise SystemExit("FAIL: ViewModel does not restore type-aware feedback from Room")
-feedback_checks = read("android/app/src/test/FeedbackEngineChecks.kt")
-if "feedbackEngineChecks()" not in read("android/app/src/test/ActivityAnswerEvaluatorChecks.kt") or "FeedbackEngineChecks.kt" not in read("android/scripts/test-domain.sh"):
+feedback_checks = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt")
+if "feedbackEngineChecks()" not in read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt") or ":app:testDebugUnitTest" not in read("android/scripts/test-domain.sh"):
     raise SystemExit("FAIL: Feedback Engine checks are not in the domain test runner")
 feedback_junit = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineTest.kt")
 if feedback_junit.count("@Test") < 1:
@@ -365,7 +365,7 @@ for token in ("countTokens", "objectSet", "countSequenceObjectLabel", "countSequ
 for token in ("clearAndSetSemantics", "ActivityAccessibilityText.countableObjectLabel", "ActivityAccessibilityText.objectSet", "ActivityAccessibilityText.removedObjects", "ActivityAccessibilityText.countSequenceObjectState", "ActivityAccessibilityText.countSequenceObjectLabel"):
     if token not in renderer_source:
         raise SystemExit(f"FAIL: activity renderer semantics are missing {token}")
-accessibility_checks = read("android/app/src/test/ActivityAccessibilityTextChecks.kt")
+accessibility_checks = read("android/app/src/test/java/com/mathadventure/app/core/learning/ActivityAccessibilityTextLegacyRegressionTest.kt")
 if "runActivityAccessibilityTextChecks" not in accessibility_checks:
     raise SystemExit("FAIL: accessibility text checks are missing")
 
