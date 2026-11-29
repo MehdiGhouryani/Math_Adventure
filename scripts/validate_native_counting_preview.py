@@ -59,7 +59,7 @@ def main() -> None:
         ("guidedBeadIds", 3),
         ("transferLeafIds", 5),
     ):
-        match = re.search(rf"private val {variable} = listOf\(([^)]*)\)", screen)
+        match = re.search(rf"(?:private|internal) val {variable} = listOf\(([^)]*)\)", screen)
         assert match, f"Expected stable ID list missing: {variable}"
         identifiers = re.findall(r'"([^"]+)"', match.group(1))
         assert len(identifiers) == expected_size, f"Unexpected size for {variable}: {identifiers}"
