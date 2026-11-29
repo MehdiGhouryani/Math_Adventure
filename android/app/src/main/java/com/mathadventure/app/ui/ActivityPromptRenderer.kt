@@ -134,6 +134,72 @@ internal fun ActivityPromptRenderer(
                     ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
                 }
             }
+            is ActivityPrompt.MakeQuantity -> {
+                val objectNameFa = prompt.objectAssetId.objectNameFa()
+                val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
+                    "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
+                } else "هر $objectNameFa را فقط یک‌بار لمس کن"
+                val quantityInstruction = "از میان اشیا، دقیقاً ${prompt.targetCount.toPersianDigits()} تا را انتخاب کن."
+                if (visualFirst) PromptVisualCue("🧺", "به این تعداد بردار", quantityInstruction)
+                else Text(quantityInstruction, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                Text(
+                    "${currentTappedIds.size.toPersianDigits()} / ${prompt.targetCount.toPersianDigits()}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AdventurePalette.muted,
+                )
+                when (prompt.layoutVariant) {
+                    "scattered-not-overlapping" -> ScatteredCountObjects(
+                        objectIds = prompt.objectIds,
+                        objectAssetId = prompt.objectAssetId,
+                        currentTappedIds = currentTappedIds,
+                        isCurrentCorrect = isCurrentCorrect,
+                        isInputEnabled = isInputEnabled,
+                        onTapObject = onTapObject,
+                        objectNameFa = objectNameFa,
+                    )
+                    "shape-grid-square" -> ShapeGridBuilder(
+                        objectIds = prompt.objectIds,
+                        selectedIds = currentTappedIds,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSelect = onTapObject,
+                    )
+                    else -> {
+                        val rowCount = (prompt.objectIds.size + 1) / 2
+                        val gridHeight = rowCount * 88 + (rowCount - 1).coerceAtLeast(0) * 12
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(2),
+                            modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            itemsIndexed(prompt.objectIds) { index, objectId ->
+                                CountSequenceObject(
+                                    index = index,
+                                    objectId = objectId,
+                                    objectAssetId = prompt.objectAssetId,
+                                    objectNameFa = objectNameFa,
+                                    wasTapped = objectId in currentTappedIds,
+                                    tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
+                                    enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
+                                    onTapObject = onTapObject,
+                                )
+                            }
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onUndoCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
+                    ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                    OutlinedButton(
+                        onClick = onResetCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
+                    ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                }
+            }
             is ActivityPrompt.CountTotal -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
                 val questionText = if (prompt.questionMode == "symbol_match") {

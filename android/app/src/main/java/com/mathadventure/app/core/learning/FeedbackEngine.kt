@@ -77,6 +77,15 @@ object FeedbackEngine {
                 true,
             )
 
+            is ActivityPrompt.MakeQuantity -> FeedbackPresentation(
+                FeedbackKind.COUNT_SEQUENCE_REVIEW,
+                "به همان تعداد انتخاب کنیم",
+                authoredIncorrectFeedback,
+                "روش پیشنهادی",
+                "عدد خواسته‌شده را به خاطر بسپار؛ به همان تعداد شیء جداگانه لمس کن و تعداد انتخاب‌ها را بشمار.",
+                true,
+            )
+
             is ActivityPrompt.CountTotal -> FeedbackPresentation(
                 FeedbackKind.COUNT_TOTAL_REVIEW,
                 "دوباره تعداد کل را پیدا کنیم",
