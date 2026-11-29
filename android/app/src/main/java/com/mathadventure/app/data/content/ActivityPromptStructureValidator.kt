@@ -1,0 +1,94 @@
+package com.mathadventure.app.data.content
+
+import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.ActivityPromptVisualContract
+
+/** Structural and visual-contract validation for activity-specific prompt payloads. */
+internal object ActivityPromptStructureValidator {
+    fun validate(activityId: String, prompt: ActivityPrompt): List<String> {
+            val errors = mutableListOf<String>()
+            when (prompt) {
+                is ActivityPrompt.CountSequence -> {
+                    if (prompt.objectIds.isEmpty() || prompt.objectIds.size > 10) errors += "تعداد اشیای $activityId باید بین ۱ تا ۱۰ باشد."
+                    if (prompt.objectIds.any(String::isBlank)) errors += "شناسه خالی در اشیای $activityId وجود دارد."
+                    if (prompt.objectIds.distinct().size != prompt.objectIds.size) errors += "شناسه اشیای $activityId تکراری است."
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.layoutVariant !in ActivityPromptVisualContract.countSequenceLayouts) errors += "چیدمان ${prompt.layoutVariant} برای شمارش ترتیبی $activityId پشتیبانی نمی‌شود."
+                    if (prompt.layoutVariant == "shape-grid-square" && prompt.objectAssetId != "grid.point") errors += "چیدمان ساخت شکل در $activityId باید از دارایی grid.point استفاده کند."
+                    if (prompt.objectAssetId == "grid.point" && prompt.layoutVariant != "shape-grid-square") errors += "دارایی grid.point فقط برای چیدمان ساخت شکل مجاز است."
+                }
+                is ActivityPrompt.CountTotal -> {
+                    if (prompt.objectCount !in 0..20) errors += "تعداد اشیای $activityId خارج از محدوده Pilot است."
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.layoutVariant !in ActivityPromptVisualContract.countTotalLayouts) errors += "چیدمان ${prompt.layoutVariant} برای شمارش تعداد کل $activityId پشتیبانی نمی‌شود."
+                    if (prompt.layoutVariant == "new-layout" && prompt.objectCount != 5) errors += "چیدمان new-layout فعلاً فقط برای مجموعه پنج‌تایی پشتیبانی می‌شود."
+                    if (prompt.layoutVariant == "five-frame" && prompt.objectCount !in 0..5) errors += "قاب پنج‌خانه‌ای فقط برای ۰ تا ۵ شیء پشتیبانی می‌شود."
+                    if (prompt.questionMode !in setOf("count_total", "symbol_match")) errors += "شیوه پرسش ${prompt.questionMode} برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) {
+                        errors += "گزینه‌های عددی $activityId باید ۲ تا ۶ عدد یکتای بین ۰ تا ۲۰ باشند."
+                    }
+                }
+                is ActivityPrompt.ContinuePattern -> {
+                    if (prompt.sequence.size !in 2..8 || prompt.sequence.any(String::isBlank)) errors += "تعداد/مقدار شکل‌های الگوی $activityId نامعتبر است."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any(String::isBlank)) {
+                        errors += "گزینه‌های الگوی $activityId باید ۲ تا ۶ مقدار یکتا و غیرخالی باشند."
+                    }
+                    if (prompt.repeatingUnit.isNotEmpty()) {
+                        if (prompt.repeatingUnit.size !in 1..4 || prompt.sequence.take(prompt.repeatingUnit.size) != prompt.repeatingUnit) {
+                            errors += "واحد تکرار فعالیت $activityId با ابتدای الگو سازگار نیست."
+                        }
+                    }
+                }
+                is ActivityPrompt.CompareSets -> {
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.leftCount !in 0..20 || prompt.rightCount !in 0..20) errors += "اندازه مجموعه‌های $activityId نامعتبر است."
+                    if (prompt.answerOptions.size !in 2..3 || prompt.answerOptions.toSet().size != prompt.answerOptions.size) errors += "گزینه‌های مقایسه $activityId باید ۲ یا ۳ مورد یکتا باشند."
+                    if (!prompt.answerOptions.all { it in setOf("left_more", "right_more", "equal") }) errors += "گزینه مقایسه ناشناخته در $activityId."
+                }
+                is ActivityPrompt.NumberNeighbor -> {
+                    if (prompt.shownNumber !in 1..20) errors += "عدد مبنا در $activityId خارج از محدوده Pilot یعنی ۱ تا ۲۰ است."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های عددی $activityId نامعتبرند."
+                }
+                is ActivityPrompt.CombineGroups -> {
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.firstCount !in 0..20 || prompt.secondCount !in 0..20 || prompt.firstCount + prompt.secondCount > 20) errors += "اندازه گروه‌های $activityId نامعتبر است."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های جمع $activityId نامعتبرند."
+                }
+                is ActivityPrompt.RemoveObjects -> {
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
+                    if (prompt.totalCount !in 0..20 || prompt.removedCount !in 0..prompt.totalCount) errors += "مقادیر تفریق $activityId نامعتبرند."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های تفریق $activityId نامعتبرند."
+                }
+                is ActivityPrompt.DataGrid -> {
+                    if (prompt.categories.size !in 2..5) errors += "جدول داده $activityId باید ۲ تا ۵ دسته داشته باشد."
+                    if (prompt.categories.map { it.categoryId }.distinct().size != prompt.categories.size) errors += "شناسه دسته‌های جدول $activityId تکراری است."
+                    if (prompt.categories.any { it.categoryId.isBlank() || it.labelFa.isBlank() || it.count !in 0..5 }) errors += "مقادیر دسته‌های جدول $activityId نامعتبرند."
+                    if (prompt.categories.none { it.categoryId == prompt.targetCategoryId }) errors += "دسته هدف جدول $activityId وجود ندارد."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش جدول $activityId خالی است."
+                    if (prompt.visualMode !in setOf("tally", "grid")) errors += "روش نمایش جدول $activityId پشتیبانی نمی‌شود."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..5 }) errors += "گزینه‌های جدول $activityId نامعتبرند."
+                }
+                is ActivityPrompt.ShapeQuestion -> {
+                    if (prompt.shapeId !in setOf("circle", "triangle", "square", "rectangle")) errors += "شناسه شکل ${prompt.shapeId} در $activityId پشتیبانی نمی‌شود."
+                    if (prompt.questionMode !in setOf("identify", "sides", "corners")) errors += "نوع پرسش شکل $activityId نامعتبر است."
+                    if (prompt.answerOptions.size !in 2..4 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any(String::isBlank)) errors += "گزینه‌های پرسش شکل $activityId نامعتبرند."
+                }
+                is ActivityPrompt.StoryChoice -> {
+                    if (prompt.storyFa.isBlank() || prompt.questionFa.isBlank()) errors += "متن داستان یا پرسش $activityId خالی است."
+                    if (prompt.options.size !in 2..3 || prompt.options.map { it.optionId }.distinct().size != prompt.options.size) errors += "گزینه‌های داستان $activityId نامعتبرند."
+                    if (prompt.options.any {
+                        it.optionId.isBlank() || it.labelFa.isBlank() ||
+                            it.visualType !in setOf("combine", "remove", "compare", "equal", "not_equal", "greater_than", "less_than")
+                    }) errors += "جزئیات گزینه‌های داستان $activityId نامعتبرند."
+                }
+                is ActivityPrompt.CategorySort -> {
+                    if (prompt.itemAssetId !in setOf("bead.teal", "leaf.token", "token.default") || prompt.itemLabelFa.isBlank()) errors += "شیء هدف دسته‌بندی $activityId نامعتبر است."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش دسته‌بندی $activityId خالی است."
+                    if (prompt.categories.size !in 2..4 || prompt.categories.map { it.categoryId }.distinct().size != prompt.categories.size) errors += "دسته‌های $activityId باید ۲ تا ۴ شناسه یکتا داشته باشند."
+                    if (prompt.categories.any { it.categoryId.isBlank() || it.labelFa.isBlank() }) errors += "برچسب دسته‌های $activityId نامعتبر است."
+                    if (prompt.items.map { it.itemId }.distinct().size != prompt.items.size) errors += "شناسه اشیای دسته‌بندی $activityId باید یکتا باشد."
+                }
+            }
+            return errors
+        }
+}
