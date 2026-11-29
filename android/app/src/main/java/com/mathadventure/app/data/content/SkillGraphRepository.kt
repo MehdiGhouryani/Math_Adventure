@@ -9,7 +9,18 @@ import org.json.JSONObject
 
 /** Loads the source-derived draft graph. It intentionally does not repair source dependencies. */
 class SkillGraphRepository(private val context: Context) {
+    @Volatile
+    private var cachedGraph: SkillGraph? = null
+    private val cacheLock = Any()
+
     fun load(): SkillGraph {
+        cachedGraph?.let { return it }
+        return synchronized(cacheLock) {
+            cachedGraph ?: parseGraph().also { cachedGraph = it }
+        }
+    }
+
+    private fun parseGraph(): SkillGraph {
         val raw = context.assets.open(ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(raw)
         val skillsJson = root.getJSONArray("skills")
