@@ -189,7 +189,7 @@ for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_RE
 if "FeedbackEngine.create" not in view_model or "observeLatestAttempt" not in view_model:
     raise SystemExit("FAIL: ViewModel does not restore type-aware feedback from Room")
 feedback_checks = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt")
-if "feedbackEngineChecks()" not in read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt") or ":app:testDebugUnitTest" not in read("android/scripts/test-domain.sh"):
+if "feedbackEngineLegacyChecks()" not in read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt") or ":app:testDebugUnitTest" not in read("android/scripts/test-domain.sh"):
     raise SystemExit("FAIL: Feedback Engine checks are not in the domain test runner")
 feedback_junit = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineTest.kt")
 if feedback_junit.count("@Test") < 1:
@@ -371,7 +371,7 @@ for token in ("clearAndSetSemantics", "ActivityAccessibilityText.countableObject
     if token not in renderer_source:
         raise SystemExit(f"FAIL: activity renderer semantics are missing {token}")
 accessibility_checks = read("android/app/src/test/java/com/mathadventure/app/core/learning/ActivityAccessibilityTextLegacyRegressionTest.kt")
-if "runActivityAccessibilityTextChecks" not in accessibility_checks:
+if "runActivityAccessibilityTextLegacyChecks" not in accessibility_checks:
     raise SystemExit("FAIL: accessibility text checks are missing")
 
 review_instrumentation = read("android/app/src/androidTest/java/com/mathadventure/app/data/progress/PilotProgressPersistenceTest.kt")
