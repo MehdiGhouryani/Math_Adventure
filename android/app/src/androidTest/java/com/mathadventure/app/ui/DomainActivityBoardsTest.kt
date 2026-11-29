@@ -2,7 +2,12 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -177,6 +182,7 @@ class DomainActivityBoardsTest {
             SortCategory("animals", "جانوران"),
             SortCategory("tools", "ابزارها"),
         )
+        var latestDraft: String? = null
         var submitted: String? = null
         composeRule.setContent {
             MaterialTheme {
@@ -189,20 +195,34 @@ class DomainActivityBoardsTest {
                         items = items,
                         enabled = true,
                         initialDraft = null,
-                        onDraftChanged = {},
+                        onDraftChanged = { latestDraft = it },
                         onSelect = { submitted = it },
                     )
                 }
             }
         }
 
-        composeRule.onNodeWithContentDescription("برگ سبز").performClick()
-        composeRule.onNodeWithContentDescription("دستهٔ برگ‌ها").performClick()
-        composeRule.onNodeWithContentDescription("پرندهٔ باغ").performClick()
-        composeRule.onNodeWithContentDescription("دستهٔ جانوران").performClick()
-        composeRule.onNodeWithContentDescription("ابزار شمارش").performClick()
-        composeRule.onNodeWithContentDescription("دستهٔ ابزارها").performClick()
-        composeRule.onNodeWithText("ثبت دسته‌بندی").performClick()
+        composeRule.onNode(hasContentDescription("برگ سبز") and hasClickAction()).performClick()
+        composeRule.onNode(hasContentDescription("دستهٔ برگ‌ها") and hasClickAction()).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasContentDescription("پرندهٔ باغ") and hasClickAction()).performClick()
+        composeRule.onNode(hasContentDescription("دستهٔ جانوران") and hasClickAction()).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasContentDescription("ابزار شمارش") and hasClickAction()).performClick()
+        composeRule.onNode(hasContentDescription("دستهٔ ابزارها") and hasClickAction()).performClick()
+        composeRule.waitForIdle()
+
+        composeRule.runOnIdle {
+            val draft = requireNotNull(latestDraft)
+            assertEquals(
+                mapOf("leaf_1" to "leaves", "bird_1" to "animals", "tool_1" to "tools"),
+                DataSortingEngine.restoreDraft(items, categories, draft).assignments,
+            )
+        }
+        composeRule.onNode(hasText("ثبت دسته‌بندی") and hasClickAction())
+            .assertIsEnabled()
+            .performClick()
+        composeRule.waitForIdle()
 
         composeRule.runOnIdle {
             val encoded = requireNotNull(submitted)
