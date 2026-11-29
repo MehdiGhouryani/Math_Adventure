@@ -5,6 +5,9 @@ set -euo pipefail
 
 REQUIRE_SDK=1
 REQUIRE_EMULATOR=0
+EMULATOR_API_LEVEL="${ANDROID_EMULATOR_API_LEVEL:-36}"
+EMULATOR_TARGET="${ANDROID_EMULATOR_TARGET:-google_apis}"
+EMULATOR_ARCH="${ANDROID_EMULATOR_ARCH:-x86_64}"
 for arg in "$@"; do
   case "$arg" in
     --require-sdk) REQUIRE_SDK=1 ;;
@@ -16,7 +19,8 @@ Usage: doctor.sh [--require-sdk|--allow-missing-sdk] [--require-emulator]
 
   --require-sdk       Fail unless Android SDK Platform 37 and Build Tools 36.0.0 exist (default).
   --allow-missing-sdk Check JDK and report missing SDK components without failing.
-  --require-emulator  Also require adb, the Android Emulator binary, and API 36 Google APIs x86_64 image.
+  --require-emulator  Also require adb, the Android Emulator binary and the configured system image.
+  Set ANDROID_EMULATOR_API_LEVEL, ANDROID_EMULATOR_TARGET and ANDROID_EMULATOR_ARCH to override defaults (36/google_apis/x86_64).
 HELP
       exit 0
       ;;
@@ -95,10 +99,15 @@ else
     else
       fail "Android Emulator package is missing (emulator)."
     fi
-    if [[ -d "$SDK/system-images/android-36/google_apis/x86_64" ]]; then
-      pass "API 36 Google APIs x86_64 system image is installed."
+    if [[ ! "$EMULATOR_API_LEVEL" =~ ^[0-9]+$ || ! "$EMULATOR_TARGET" =~ ^[A-Za-z0-9_-]+$ || ! "$EMULATOR_ARCH" =~ ^[A-Za-z0-9_-]+$ ]]; then
+      fail "Invalid emulator system image selection; check ANDROID_EMULATOR_API_LEVEL, ANDROID_EMULATOR_TARGET and ANDROID_EMULATOR_ARCH."
     else
-      fail "API 36 Google APIs x86_64 system image is missing."
+      EMULATOR_IMAGE="$SDK/system-images/android-${EMULATOR_API_LEVEL}/${EMULATOR_TARGET}/${EMULATOR_ARCH}"
+      if [[ -d "$EMULATOR_IMAGE" ]]; then
+        pass "Android Emulator system image (API ${EMULATOR_API_LEVEL}, ${EMULATOR_TARGET}/${EMULATOR_ARCH}) is installed."
+      else
+        fail "Android Emulator system image (API ${EMULATOR_API_LEVEL}, ${EMULATOR_TARGET}/${EMULATOR_ARCH}) is missing."
+      fi
     fi
   elif [[ -x "$SDK/emulator/emulator" ]]; then
     pass "Android Emulator binary is present."

@@ -272,7 +272,7 @@ if "84fbba45c7f4c64abc77460e1c00f541e9f960e3c7ed2538f1ede19eacd873ae" not in gra
     raise SystemExit("FAIL: Gradle launcher and wrapper must use the same official distribution SHA-256")
 
 doctor = read("android/scripts/doctor.sh")
-for token in ("JAVA_MAJOR < 17", "--require-sdk", "--require-emulator", "platforms/android-37.0/android.jar", "build-tools/36.0.0"):
+for token in ("JAVA_MAJOR < 17", "--require-sdk", "--require-emulator", "ANDROID_EMULATOR_API_LEVEL", "ANDROID_EMULATOR_TARGET", "ANDROID_EMULATOR_ARCH", "platforms/android-37.0/android.jar", "build-tools/36.0.0"):
     if token not in doctor:
         raise SystemExit(f"FAIL: Android environment doctor is missing {token}")
 doctor_tests = read("scripts/test_android_doctor.py")

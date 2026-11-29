@@ -23,6 +23,7 @@ class AndroidDoctorTests(unittest.TestCase):
         self._touch(self.sdk / "platform-tools/adb", executable=True)
         self._touch(self.sdk / "emulator/emulator", executable=True)
         self._touch(self.sdk / "system-images/android-36/google_apis/x86_64/package.xml")
+        self._touch(self.sdk / "system-images/android-30/default/x86_64/package.xml")
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -34,7 +35,13 @@ class AndroidDoctorTests(unittest.TestCase):
         if executable:
             path.chmod(0o755)
 
-    def _run(self, *args: str, path: str | None = None, sdk: Path | None = None) -> subprocess.CompletedProcess[str]:
+    def _run(
+        self,
+        *args: str,
+        path: str | None = None,
+        sdk: Path | None = None,
+        extra_env: dict[str, str] | None = None,
+    ) -> subprocess.CompletedProcess[str]:
         env = os.environ.copy()
         env.pop("JAVA_HOME", None)
         if path is not None:
@@ -45,6 +52,8 @@ class AndroidDoctorTests(unittest.TestCase):
         else:
             env["ANDROID_SDK_ROOT"] = str(sdk)
             env.pop("ANDROID_HOME", None)
+        if extra_env:
+            env.update(extra_env)
         return subprocess.run(
             ["bash", str(DOCTOR), *args],
             cwd=ROOT / "android",
@@ -73,7 +82,33 @@ class AndroidDoctorTests(unittest.TestCase):
         result = self._run("--require-emulator", sdk=self.sdk)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Android Emulator binary is installed", result.stdout)
-        self.assertIn("API 36 Google APIs x86_64 system image is installed", result.stdout)
+        self.assertIn("API 36, google_apis/x86_64", result.stdout)
+
+    def test_emulator_mode_accepts_a_lightweight_api_30_default_image_override(self) -> None:
+        result = self._run(
+            "--require-emulator",
+            sdk=self.sdk,
+            extra_env={
+                "ANDROID_EMULATOR_API_LEVEL": "30",
+                "ANDROID_EMULATOR_TARGET": "default",
+                "ANDROID_EMULATOR_ARCH": "x86_64",
+            },
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("API 30, default/x86_64", result.stdout)
+
+    def test_emulator_mode_fails_when_the_selected_system_image_is_missing(self) -> None:
+        result = self._run(
+            "--require-emulator",
+            sdk=self.sdk,
+            extra_env={
+                "ANDROID_EMULATOR_API_LEVEL": "29",
+                "ANDROID_EMULATOR_TARGET": "default",
+                "ANDROID_EMULATOR_ARCH": "x86_64",
+            },
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("system image (API 29, default/x86_64) is missing", result.stdout)
 
     def test_emulator_mode_fails_when_emulator_is_absent(self) -> None:
         (self.sdk / "emulator/emulator").unlink()
