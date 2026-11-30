@@ -15,8 +15,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -29,7 +29,7 @@ jobs:
       - name: Verify Android build environment
         working-directory: android
         run: bash scripts/doctor.sh --require-sdk
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Run legacy domain regression suites through Gradle JUnit
         working-directory: android
         run: bash scripts/test-domain.sh
@@ -45,7 +45,7 @@ jobs:
         run: sha256sum android/app/build/outputs/apk/release/app-release-unsigned.apk > android/app/build/outputs/apk/release/app-release-unsigned.apk.sha256
       - name: Upload debug and unsigned release APKs
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: math-adventure-android-apks
           path: |
@@ -107,8 +107,8 @@ jobs:
       ANDROID_EMULATOR_TARGET: "default"
       ANDROID_EMULATOR_ARCH: "x86_64"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -121,7 +121,7 @@ jobs:
       - name: Fetch and verify official Gradle Wrapper JAR
         working-directory: android
         run: bash scripts/bootstrap-gradle-wrapper.sh
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Assemble instrumentation APKs before emulator startup
         working-directory: android
         run: ./gradlew --no-daemon --max-workers=1 :app:assembleDebug :app:assembleDebugAndroidTest
@@ -145,7 +145,7 @@ jobs:
           script: bash android/scripts/run-instrumentation-on-emulator.sh
       - name: Upload Android instrumentation report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: math-adventure-instrumentation-results
           path: android/app/build/reports/androidTests/manual/room-instrumentation.log

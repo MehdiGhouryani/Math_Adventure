@@ -4,24 +4,23 @@
 
 ## وضعیت فعلی Release Candidate
 
-- آخرین کدی که Build و Artifact آن تأیید شده: `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`.
-- Android job روی آن commit: **PASS** — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). JUnit، Lint Debug/Release، AndroidTest compile، Debug APK، R8/Release APK، checksumها، Artifact upload و KSP schema registration موفق شدند.
-- Contracts روی همان commit: **PASS** — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
-- Emulator روی همان commit در آخرین مشاهده همچنان در حال اجرای AndroidJUnitRunner بود؛ نتیجه و تعداد تست‌های دستگاه تأیید نشده است.
-- Commit سخت‌سازی instrumentation و مستندات: `5696a607ba0ba5b681a7eab6072a04cb15e02457`. در آن خروجی `OK (0 tests)` به‌عنوان موفقیت رد شد و راهنمای API Emulator همگام شد.
-- Runهای اعتبارسنجی commit سخت‌سازی: Android [46353204065](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353204065) و Contracts [46353204116](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353204116) هنگام ثبت این گزارش در حال اجرا بودند. این اصلاح نهایی مستندات نیز CI را روی آخرین `main` دوباره فعال می‌کند.
-- Artifact: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365) — شامل Debug APK و unsigned Release APK با checksum.
-- APK Release **unsigned** است؛ keystore، امضای Play و انتشار عمومی انجام نشده‌اند. R8 minification و resource shrinking فعال‌اند.
-- نسخه: `versionName=0.37.0`، `versionCode=37`. ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft نیازمند تأیید آموزگارند.
-- Tag `v1.0.0-mvp-rc1` تا PASS شدن Contracts، Android و Emulator روی آخرین SHA ساخته نمی‌شود.
+- آخرین commit مستندات پیش از ارتقای Node 24: `b484239b6352e4ea8bcf029ef263c0ac417fa54b`.
+- Contracts روی همین SHA: PASS — [Run 46353359601](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359601).
+- Android روی همین SHA: [Run 46353359545](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359545) هنگام آخرین مشاهده در Lint/Build بود.
+- Android job روی commit پایهٔ Release `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`: PASS؛ JUnit، Lint Debug/Release، AndroidTest compile، Debug/Release APK با R8، checksum، Artifact upload و KSP موفق شدند.
+- Contracts روی همان SHA: PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
+- Emulator روی commit قدیمی‌تر `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71`: **PASS — 36/36** در [Run 46351500882](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351500882). این نتیجه جایگزین اجرای Emulator روی آخرین SHA نیست.
+- اکشن‌های GitHub اکنون نسخه‌های دارای Node 24 هستند؛ CI روی commit تازه باید دوباره تأیید شود.
+- Artifact پایه: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365) — Debug APK و unsigned Release APK با checksum.
+- Release APK **unsigned** است؛ signing/Play publishing انجام نشده. نسخه `0.37.0`, versionCode `37`; ۷ درس، ۴۱ Activity و ۴۹ Stage هنوز نیازمند تأیید آموزگارند.
+- Tag `v1.0.0-mvp-rc1` تا PASS شدن Contracts، JUnit، Lint، Debug/Release Build و Emulator روی آخرین SHA ساخته نمی‌شود.
 
-## اصلاحات تکمیلی این بازبینی
+## اصلاحات تکمیلی
 
-- README با سیستم‌عامل CI واقعی (API 30، `default`، x86_64) هماهنگ شد.
-- اسکریپت Emulator خروجی `OK (0 tests)` را رد می‌کند.
-- نام stepهای workflow با اجرای واقعی Room، Compose و accessibility همگام شد.
-- نام commit فاز ۴ با منبع رسمی GitHub تأیید شد: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
-
+- README با تنظیم CI واقعی Emulator (API 30، default، x86_64) همگام شد.
+- اسکریپت Emulator خروجی `OK (0 tests)` را رد می‌کند و exit code واقعی نصب APK را از pipeline ثبت می‌کند.
+- اکشن‌های checkout، setup-java، setup-python، upload-artifact و setup-gradle به نسخه‌های رسمی Node 24 ارتقا یافتند.
+- نام commit فاز ۴ با GitHub تأیید شد: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
 ## Phase 4 — UX فارسی و Accessibility
 
 - commit پیاده‌سازی کد/UI: `b888ca118ba5c13700ed58d52b858100bed0e78e`.

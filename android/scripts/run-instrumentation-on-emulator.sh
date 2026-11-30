@@ -90,7 +90,7 @@ install_apk_with_retry() {
         echo "$label APK installed successfully." | tee -a "$REPORT_FILE"
         return 0
       else
-        install_status=$?
+        install_status="${PIPESTATUS[0]}"
         echo "$label APK installation failed on attempt $attempt (exit $install_status)." | tee -a "$REPORT_FILE"
       fi
     else

@@ -6,10 +6,11 @@
 
 **آخرین SHA تولیدکنندهٔ Artifact و Build موفق پایه:** `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`  
 **Commit سخت‌سازی instrumentation و همگام‌سازی اولیهٔ وضعیت:** `5696a607ba0ba5b681a7eab6072a04cb15e02457`  
+**Commit آخرین هماهنگ‌سازی QA:** `b484239b6352e4ea8bcf029ef263c0ac417fa54b`  
 **نسخه:** Android `0.37.0` / `versionCode=37`  
 **وضعیت:** سخت‌سازی و Build انتشار موفق؛ تست Android Emulator هنوز در حال اجراست. هیچ RC tag ساخته نشده است.
 
-- **CI روی commit سخت‌سازی:** Contracts [Run 46353204116](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353204116) و Android [Run 46353204065](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353204065) هنگام ثبت این snapshot در حال اجرا بودند؛ commit اصلاح نهایی مستندات نیز اجرای جدیدی ایجاد می‌کند.
+- **CI روی commit آخرین مستندات:** Contracts [Run 46353359601](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359601) — PASS؛ Android [Run 46353359545](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359545) در آخرین مشاهده در حال اجرای Lint/Build بود. پس از commit ارتقای Actionها، CI باید روی SHA جدید دوباره سبز شود.
 - **Android job:** PASS — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). JUnit، Lint برای Debug/Release، کامپایل AndroidTest، Debug APK، Release APK با R8 و Resource Shrinking، checksumها، آپلود Artifact و ثبت KSP/Room schema همگی موفق شدند.
 - **Android instrumentation:** job جداگانهٔ `room-instrumentation` در آخرین مشاهده هنوز در گام اجرای AndroidJUnitRunner بود. تا تکمیل این job تعداد تست‌های اجراشده و نتیجهٔ نهایی تأییدشده نیست.
 - **Artifact:** `math-adventure-android-apks` — [دانلود از اجرای CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). شامل Debug APK، Release unsigned APK و فایل‌های SHA-256 است.
@@ -21,6 +22,7 @@
 ### آخرین تغییرات Release Engineering
 - Build type انتشار با `isMinifyEnabled=true` و `isShrinkResources=true`.
 - فایل `android/app/proguard-rules.pro` برای Room/annotations اضافه شد؛ قواعد serializer reflection بدون وابستگی واقعی اضافه نشدند.
+- اکشن‌های GitHub به نسخه‌های دارای Node 24 ارتقا یافتند تا هشدار deprecated شدن Node 20 برطرف شود.
 - CI اکنون `lintDebug`، `lintRelease`، `assembleDebug`، `assembleRelease` و کامپایل AndroidTest را اجرا می‌کند.
 - فقط پس از PASS شدن Contracts، تمام jobهای Android و Emulator روی آخرین SHA، Tag `v1.0.0-mvp-rc1` مجاز است.
 

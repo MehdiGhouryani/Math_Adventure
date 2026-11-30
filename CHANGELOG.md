@@ -4,7 +4,8 @@
 - Android CI اکنون Lint برای Debug/Release، کامپایل AndroidTest، ساخت Debug و unsigned Release، checksum هر دو APK و آپلود Artifact را اجرا می‌کند.
 - روی commit پایه `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`، Contracts و Android job موفق شدند؛ Emulator هنوز در حال اجرا بود. Commit سخت‌سازی instrumentation `5696a607ba0ba5b681a7eab6072a04cb15e02457` runهای جدید Android/Contracts را فعال کرد که هنگام ثبت این تغییر در حال اجرا بودند. Tag تا سبز شدن CI آخرین SHA ساخته نمی‌شود.
 - README با API واقعی Emulator در CI (API 30 / default / x86_64) همگام شد.
-- اسکریپت instrumentation خروجی `OK (0 tests)` را رد می‌کند.
+- اسکریپت instrumentation خروجی `OK (0 tests)` را رد می‌کند و exit code واقعی نصب APK را از pipeline ثبت می‌کند.
+- GitHub Actions به نسخه‌های دارای Node 24 ارتقا یافت تا هشدار منسوخ‌شدن Node 20 رفع شود.
 
 ## Phase 4 — Accessibility, Persian student UX and text reduction — 2026-11-30
 
