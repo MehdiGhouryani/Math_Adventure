@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **گیت پایه گام ۲ قطعی شد:** Run #97 روی 610b20b با Contracts و Android/Room Emulator PASS و 42/42 تست تأیید شد. تست Counting sequence با یک setContent اصلاح شد. اجرای CI گام ۳ روی HEAD جدید 5b0585d باید پیش از ادعای سبز بودن بررسی شود؛ Tag انتشار همچنان نیازمند signing/policy review است.
+1. **گیت گام ۳ دنیای ۱ بسته شد:** Run #102 روی SHA `6c7e7fcc` با Android/Contracts PASS و Emulator `46/46` تأیید شد. Sprint یکپارچه UI/UX گام ۱ روی HEAD `6ae717c` مستقیماً روی main پیاده‌سازی شده است. Contracts Run #110 PASS است؛ Android Run #110 هنگام آخرین ثبت در حال اجرا بود؛ تا تکمیل Lint/Build/Emulator ادعای CI سبز برای HEAD جدید نکنید. Tag انتشار همچنان نیازمند signing/policy review است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
@@ -19,11 +19,11 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 7. افزودن تست migration برای هر مسیر واقعی که از تحلیل داده/fixture قدیمی به دست می‌آید؛ بدون ساخت fixture فرضی.
 8. اجرای force-stop/process-death روی دستگاه واقعی و آزمون بازیابی session/draft/feedback.
 
-## P0 — UX کودک، فارسی و Accessibility (زیرساخت گام ۱ و ارتقای شمارش گام ۲ پیاده‌سازی شد؛ QA اجرایی/میدانی باز است)
+## P0 — UX کودک، فارسی و Accessibility (Sprint یکپارچه UI/UX گام ۱ پیاده‌سازی شد؛ QA اجرایی/میدانی باز است)
 
 9. برچسب‌های فارسی و state semantics برای تخته‌های تعاملی و کنترل‌های سفارشی اعمال شد؛ JUnit اضافه است. اجرای تست و ممیزی TalkBack/RTL focus روی دستگاه واقعی باقی است.
 10. کنترل‌های انعطاف‌پذیر و scroll برای Font Scale بزرگ افزوده شد؛ تست Instrumentation در RTL، عرض ۳۶۰dp و Font Scale=۱٫۵ اضافه شده است. اجرای Emulator و بررسی overlap روی دستگاه واقعی باقی است.
-11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ semantics سفارشی تقویت شد. زیرساخت Motion/Reduce Motion و Mascot/Token/Progress مشترک است. Run #97 پس از رفع تست Counting sequence روی Emulator 42/42 PASS شد؛ ممیزی دستگاهی contrast، TalkBack focus و Reduce Motion همچنان باز است.
+11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ `Tactile3DButton` با لبهٔ سه‌بعدی، semantics فارسی و press motion سازگار با Reduce Motion اضافه شد. مسیر مارپیچ دارای گره‌های Tap و press feedback است. سه تست Compose RTL/360dp/FontScale 1.5/Reduce Motion افزوده شدند؛ اجرای نهایی Android/Emulator روی Run #110 باید پس از تکمیل بررسی شود. ممیزی دستگاهی contrast، TalkBack focus و Reduce Motion همچنان باز است.
 12. TTS فارسی، lifecycle، توقف/ادامه و موتور TTS غایب روی دستگاه واقعی آزموده شود.
 
 ## P0 — محتوا و ارزیابی آموزشی World 1
@@ -37,7 +37,8 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 - **گام ۱:** روی main پیاده‌سازی و Run #93 کامل PASS شد؛ شامل Navigation validation، اصلاح metadata انتقال برگ، Motion/Reduce Motion و کامپوننت‌های مشترک.
 - **گام ۲:** ارتقای تولیدی a1-a5 انجام شد؛ سینی شمارش و شماره فارسی برای Tap-to-Count، بوم باغچه و برگ‌های قابل بررسی، خوشه Subitizing، Five Frame با Reduce Motion و Mascot. Run #97 روی 610b20b تمام گیت‌ها را PASS کرد و Emulator 42/42 ثبت شد.
-- **گام ۳:** ارتقای تعامل Arithmetic/Path/Pairing/Pattern/Sorting/Geometry/Story Choice و مسیر باغچه‌ای Home/Curriculum/Lesson screens انجام شد؛ چهار تست Compose جدید با یک setContent برای هر تست اضافه شده‌اند. CI روی HEAD گام ۳ هنوز باید تأیید شود.
+- **گام ۳ دنیای ۱:** ارتقای تعامل Arithmetic/Path/Pairing/Pattern/Sorting/Geometry/Story Choice و مسیر باغچه‌ای Home/Curriculum/Lesson screens انجام شد؛ Run #102 روی SHA `6c7e7fcc` با Contracts/Android PASS و Emulator `46/46` قطعی است.
+- **Sprint یکپارچه UI/UX گام ۱:** Tactile3DButton، Home با CTA تک‌لمسی، مسیر مارپیچ Curriculum، Pilot با هدر/بوم/بازخورد ثابت، همسان‌سازی Lesson/Review/Progress و سه تست Compose جدید در main پیاده‌سازی شدند. Contracts Run #110 PASS است؛ Android Run #110 هنگام ثبت backlog هنوز در حال اجرا بود.
 
 17. Gap analysis سیستماتیک تمام ۴۱ Activity و ۴۹ Stage در مقابل schema، Pilot Pack، curriculum map، skill graph و Renderer Registry.
 18. تکمیل/تست چرخهٔ AdaptiveLearningEngine، FeedbackEngine، Review Mode و داشبورد والدین با دادهٔ واقعی و قابل‌فهم.

@@ -2,9 +2,42 @@
 
 آخرین به‌روزرسانی: 2026-11-30
 
-## وضعیت جاری — گام ۳: تعمیم تجربهٔ باغچه به رندرها و مسیر World 1
+### گیت قطعی پیش از Sprint UI/UX — Run #102
+- Android workflow: [Run #102 / 46478689875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46478689875) روی `6c7e7fcc61a1d85228dcd63f394de87b0b44607b` — **PASS**.
+- جاب‌های `android` و `room-instrumentation` هر دو **PASS**؛ Android Lint، JUnit، Debug/unsigned Release Build و ساخت APKها موفق شدند.
+- خروجی نهایی Emulator: `OK (46 tests)` و `ANDROID INSTRUMENTATION SUMMARY: OK (46 tests)`.
+- Contracts workflow: [Run #102 / 46478690285](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46478690285) روی همان SHA — **PASS**.
+- این نتیجه، گیت بسته‌شدن گام ۳ دنیای ۱ است؛ ۴۶/۴۶ متعلق به همان SHA پایه است و نباید با شمار تست‌های افزوده‌شده در Sprint بعدی اشتباه شود.
 
-**آخرین Commit کد/تست:** 5b0585d3d5ffa90e143a5cb8b7e88df93512c7bf روی main.
+### Sprint یکپارچه UI/UX — گام ۱
+- `Tactile3DButton`: CTA مشترک با لبهٔ پایینی تیره، حداقل ارتفاع 56dp، semantics فارسی و فشرده‌شدن فنری؛ در `LocalReduceMotion` جابه‌جایی لمس صفر است.
+- Home: صحنهٔ باغ شمارش، راهنمای متحرک و یک CTA واضح شروع/ادامه؛ نقشه و مرور در ردیف ثانویه و پیش‌نمایش کم‌اولویت‌تر قرار گرفت.
+- Curriculum World 1: مسیر سینوسی چپ/راست با خط منحنی پیوسته و گره‌های دایره‌ای؛ تکمیل‌شده/فعال/قفل‌شده با ظاهر و TalkBack مستقل؛ مسکات کنار گام فعال؛ Tap برای ورود، گره قفل غیرفعال و بازخورد فشردن گره با Reduce Motion سازگار است.
+- Pilot Activity: سربرگ خروج و پیشرفت ثابت، بوم مرکزی اسکرول‌پذیر با متن کوتاه دستور و TTS، و پنل Hint/Feedback پایین همراه CTA ثابت؛ برد در زیر پنل پوشانده نمی‌شود.
+- Lesson Intro/Complete/Completion از CTA فشاری مشترک استفاده می‌کنند؛ Review Library گروه‌بندی memoize و آیتم‌ها با کلید پایدار رندر می‌شوند؛ Learning Progress قاب، گوشه‌ها و کلید ردیف‌ها همسان شدند.
+- بهینه‌سازی‌های Compose با `remember` و کلیدهای پایدار در Home/Curriculum/Pilot/Review/Progress انجام شد؛ رفتار Tap و مسیرهای پاسخ دست‌نخورده‌اند.
+
+### تست‌های افزوده‌شده در Sprint UI/UX
+- `tactilePrimaryButtonIsReadableAndTapAccessibleAt360RtlFontScaleWithReduceMotion`
+- `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion`
+- `windingGardenPathKeepsCircularNodesAccessibleInRtlWithReduceMotion`
+- هر سه تست با عرض 360dp، RTL، Font Scale=1.5 و `LocalReduceMotion=true` اجرا می‌شوند؛ ممیزی سورس نشان داد هر یک دقیقاً یک `setContent` دارد.
+- کلاس `DomainActivityBoardsTest` اکنون 22 تست Compose دارد؛ 3 تست جدید این Sprint به مجموعه افزوده شده‌اند.
+
+### CI آخرین کد هنگام ثبت این گزارش
+- HEAD کد: `6ae717c80db92f331e9e2cf99b48d249f4dd16c3` روی `main`.
+- Contracts: [Run #110 / 46494203565](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46494203565) — **PASS**.
+- Android: [Run #110 / 46494203079](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46494203079) — هنگام ثبت این گزارش هنوز `in_progress` بود؛ نتیجهٔ نهایی Lint/Build/Emulator را باید از همان Run بخوانید. تا پایان آن هیچ PASS کلی برای HEAD کد ادعا نمی‌شود.
+
+### مرزهای معماری و محصول
+- `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، `contracts/` و Room v5/Migrations تغییر نکردند.
+- Tap همچنان برای تعامل و تکمیل کافی است؛ Drag اجباری یا جایگزین Tap نشده است.
+- هیچ Streak، جان، سکه/ارز، فروشگاه، Loot Box یا Leaderboard اضافه نشده است.
+- World 1 و محتوا همچنان Draft و نیازمند بازبینی آموزگارند؛ پیاده‌سازی UI به معنی تأیید محتوای آموزشی یا آزمون کاربر واقعی نیست.
+
+## سابقهٔ گام ۳ — تعمیم تجربهٔ باغچه به رندرها و مسیر World 1
+
+**Commit کد/تست گام ۳ (تاریخی):** 5b0585d3d5ffa90e143a5cb8b7e88df93512c7bf روی main.
 **گیت پایهٔ گام ۲:** Run #97 روی 610b20be6a7443ed4fcbfe6cdb413238fa65dec5 — Android PASS، Contracts PASS، Emulator با 42/42 PASS.
 
 ### گیت قطعی گام ۲

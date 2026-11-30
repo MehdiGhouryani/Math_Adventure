@@ -2,6 +2,36 @@
 
 تاریخ ممیزی: 2026-11-30
 
+## آخرین گیت قطعی و Sprint یکپارچه UI/UX — 2026-11-30
+
+### Run #102 — بستن گام ۳ دنیای ۱
+- SHA پایه: `6c7e7fcc61a1d85228dcd63f394de87b0b44607b`.
+- Android و `room-instrumentation`: **PASS**؛ لاگ نهایی Emulator صریحاً `OK (46 tests)` و `ANDROID INSTRUMENTATION SUMMARY: OK (46 tests)` را ثبت کرد.
+- Android Lint، Gradle JUnit، Build و ساخت Debug و unsigned Release APK: **PASS**.
+- Contracts: **PASS** — [Run #102](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46478690285).
+- نتیجه: گیت گام ۳ بسته شد و این baseline با 46/46 قطعی است.
+
+### Sprint UI/UX گام ۱ — کد روی main
+- HEAD ثبت‌شده در زمان تهیه گزارش: `6ae717c80db92f331e9e2cf99b48d249f4dd16c3`.
+- CTA سه‌بعدی مشترک `Tactile3DButton` با لبهٔ پایین تیره، حداقل 56dp، semantics و انیمیشن لمس سازگار با Reduce Motion.
+- Home با یک اقدام اصلی شروع/ادامه، صحنهٔ باغ شمارش و Mascot؛ مرور/نقشه و پیش‌نمایش کم‌اولویت شدند.
+- Curriculum World 1 به مسیر سینوسی واقعی با خط اتصال منحنی، گره‌های دایره‌ای قابل لمس، حالت‌های شکوفا/فعال/قفل و مسکات کنار گرهٔ فعال تبدیل شد.
+- Pilot Activity دارای سربرگ ثابت خروج/پیشرفت، بوم مرکزی اسکرول‌پذیر، متن دستور + TTS و پنل بازخورد پایین همراه CTA ثابت است.
+- LessonScreens، ReviewLibrary و LearningProgress از CTA مشترک، فاصله/قاب همسان، کلیدهای پایدار و گروه‌بندی memoize استفاده می‌کنند.
+- سه تست Compose تازه: `tactilePrimaryButtonIsReadableAndTapAccessibleAt360RtlFontScaleWithReduceMotion`، `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion`، `windingGardenPathKeepsCircularNodesAccessibleInRtlWithReduceMotion`. هر کدام دقیقاً یک `setContent` دارند و RTL/360dp/FontScale 1.5/Reduce Motion را پوشش می‌دهند.
+
+### CI روی HEAD کد
+- Contracts Run #110: **PASS** — [46494203565](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46494203565).
+- Android Run #110: [46494203079](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46494203079) هنگام ثبت این گزارش **در حال اجرا** بود؛ نتیجهٔ Lint، Build و Emulator هنوز قطعی نشده است.
+- Run #102 برابر 46/46 است؛ تعداد تست‌های Run #110 تا زمان دریافت لاگ نهایی اعلام نمی‌شود.
+
+### کنترل‌های عدم شکست و QA میدانی
+- `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، `contracts/` و Room v5/Migrations دست‌نخورده‌اند.
+- Tap باقی مانده است؛ Drag اجباری نشده و هیچ مکانیک Streak/Lives/Currency/Store/Loot Box/Leaderboard افزوده نشده است.
+- بررسی واقعی TalkBack، RTL focus، contrast، 360dp و Font Scale 1.5 روی دستگاه‌های هدف و بازبینی آموزگار همچنان QA میدانی لازم دارد.
+
+---
+
 ## نتیجهٔ CI و QA — گام‌های ۱ و ۲
 
 ### گیت گام ۱ — Run #93

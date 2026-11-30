@@ -1,3 +1,16 @@
+## Sprint بصری — گام ۱ یکپارچه UI/UX صفحات — 2026-11-30
+
+- `Tactile3DButton` در `ui/components/PlayfulLearningComponents.kt`: CTA کودک‌محور با لبهٔ پایینی تیره، حداقل ارتفاع 56dp، semantics فارسی و اثر فشرده‌شدن Spring؛ offset لمس در `LocalReduceMotion` صفر می‌ماند.
+- Home خلوت‌تر شد: صحنهٔ باغ شمارش + AnimatedMascotView + اقدام اصلی تک‌لمسی شروع/ادامه. نقشه و مرور در ردیف ثانویه‌اند و پیش‌نمایش به لینک متنی کم‌اولویت منتقل شد.
+- Curriculum World 1 از فهرست عمودی به مسیر سینوسی واقعی چپ/راست با Canvas connector منحنی و گره‌های گرد تبدیل شد. حالت‌های تکمیل/فعال/قفل در رنگ، آیکون و TalkBack تفکیک شده‌اند؛ Mascot کنار گره فعال است؛ گره هنگام Tap فشرده می‌شود و در Reduce Motion ثابت می‌ماند.
+- Pilot Activity به سه ناحیه تقسیم شد: سربرگ خروج و پیشرفت ثابت؛ بوم مرکزی اسکرول‌پذیر با متن دستور، TTS و برد؛ پنل بازخورد/راهنمایی پایین همراه CTA ثابت. پیام‌ها دیگر روی برد یا مهره‌ها نمایش داده نمی‌شوند.
+- Lesson Intro/Complete/Completion از CTA مشترک استفاده می‌کنند. Review Library گروه‌ها را با `remember` memoize و activity rowها را با key پایدار نگه می‌دارد؛ کنترل‌ها در ارتفاع/عرض قابل انعطاف‌اند. Learning Progress قاب و گوشه‌های همسان و stable keys دارد.
+- Compose memoization و keys در Home/Curriculum/Pilot/Review/Progress اعمال شد. مسیر Tap و منطق پاسخ تغییر نکرد.
+- سه تست Compose جدید اضافه شد: `tactilePrimaryButtonIsReadableAndTapAccessibleAt360RtlFontScaleWithReduceMotion`، `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion` و `windingGardenPathKeepsCircularNodesAccessibleInRtlWithReduceMotion`. هر test دقیقاً یک `setContent` دارد؛ پیکربندی RTL، 360dp، Font Scale 1.5 و Reduce Motion است.
+- گیت تاریخی مرحلهٔ قبلی: Run #102 روی `6c7e7fcc`، Contracts/Android/Build/Lint/Emulator همگی PASS؛ Emulator دقیقاً `46/46`.
+- CI کد جدید: Contracts Run #110 PASS؛ Android Run #110 روی `6ae717c` هنگام ثبت این changelog در حال اجرا بود. نتیجهٔ کامل هنوز اعلام نشده است.
+- هیچ تغییر شکستنده‌ای در ActivityAnswerEvaluator، ActivityRendererRegistry، contracts یا Room v5؛ هیچ Streak/Lives/Currency/Store/Loot Box/Leaderboard اضافه نشده است.
+
 ## Sprint بصری — گام ۳: تعمیم تجربهٔ باغچه به Rendererها و صفحات World 1 — 2026-11-30
 
 - Arithmetic: تغییر اندازهٔ نرم گروه‌ها/سینی، رنگ مجزای گروه اول و دوم و شمارندهٔ فارسی؛ Tap و Undo حفظ شدند.
