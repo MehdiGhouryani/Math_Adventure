@@ -5,16 +5,15 @@
 
 ## Phase 4 — وضعیت واقعی روی main
 
-- Commit پیاده‌سازی: `4781fbf5c235f5cf8566d0c050a13f6d9644073c`.
-- آخرین اجراهای قابل‌مشاهده پیش از commit پیاده‌سازی، هر دو به SHA قدیمی `b302c867b2e2fdb621ecf1a0de7d71881aec03a2` مربوط بودند:
-  - Contracts: [Run 46293650374](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46293650374) — PASS.
-  - Android: [Run 46293650871](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46293650871) — FAIL در JUnit به‌علت انتظار ثابت ۱۰ Renderer.
-- assertion قدیمی اصلاح شد و اکنون تمام ۱۳ شناسهٔ Renderer را کنترل می‌کند؛ اما برای commit جدید `4781fbf` هنوز Workflow Run یا Check Status ثبت نشده است.
-- بنابراین روی کد Phase 4: **Contracts NOT VERIFIED؛ JUnit NOT VERIFIED؛ AndroidTest compilation NOT VERIFIED؛ APK Build NOT VERIFIED؛ Emulator NOT VERIFIED.** موفقیت runهای قدیمی Phase 3 را نباید به این commit نسبت داد.
-- ۱۶ فایل Kotlin/Compose و Test در تخته‌ها و صفحه‌ها بهبود یافتند؛ JUnit جدید برای Accessibility text و تست Instrumentation برای برچسب فارسی plus/minus در ۳۶۰dp و Font Scale=۱٫۵ افزوده شد.
-- Pilot sample: ۷ Lesson، ۴۱ Activity، ۴۹ Stage و ۴۰۱ فیلد متنی کودک‌نما. حداکثر طول متن قابل‌نمایش ۶۷ نویسه، رقم ASCII صفر؛ JSON مجدداً parse شد و validator برای حدود ۸۰ نویسه/ارقام فارسی/coverage توسعه یافت.
-- RTL سراسری در MainActivity از قبل فعال بود؛ کنترل‌های دارای ارتفاع ثابت به min-height یا scroll تغییر کردند. تست فیزیکی TalkBack و RTL focus هنوز انجام نشده است.
-- Room schema v5، database version و Migrationها در این فاز تغییر نکردند.
+- آخرین Commit کد/UI: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
+- Contracts: [Run 46351293856](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351293856) — **PASS روی همین SHA**؛ هر ۱۴ کنترل قرارداد/محتوا/ساختار موفق شدند.
+- Android: [Run 46351293731](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351293731) — آخرین مشاهده در job اصلی: JUnit در حال اجرا؛ Build/APK/Emulator روی همین SHA هنوز pending.
+- اجرای قبلی روی `08fd077aff5c745245c55a6cfdb9f25fa673cfe3`: [Run 46350987611](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46350987611)؛ job اصلی Android با JUnit، compile تست، Debug Build، SHA256، APK upload و KSP registration **PASS**؛ job جداگانهٔ `room-instrumentation` هنوز در assemble قبل از Emulator بود.
+- اجرای Instrumentation تکمیلی روی SHA `32ef3e329904c98c816edd144e9b4dd8eeb757fa` شامل RTL، ۳۶۰dp، Font Scale=۱٫۵ و CTA حداقل ۵۶dp در source است؛ Android job آن Build/compile را PASS کرد، ولی Emulator هنوز در صف بود.
+- در CI قبلی روی `4781fbf` یک missing import در `CurriculumMapScreen.kt` پیدا و اصلاح شد؛ سپس گیت Contracts روی SHAهای بعدی موفق شد.
+- **وضعیت گیت روی آخرین SHA:** Contracts PASS؛ Android JUnit/Build/Emulator هنوز تأیید نهایی نشده‌اند. تا موفقیت jobهای Android و Emulator، فاز ۴ بستهٔ قطعی محسوب نمی‌شود.
+- Sample pack: JSON parse شد؛ ۷ درس، ۴۱ فعالیت، ۴۹ Stage حفظ شده؛ ۴۰۱ فیلد کودک‌نما بررسی، حداکثر طول ۶۷ نویسه و ارقام ASCII صفر. validator حد ۸۰ نویسه، ارقام فارسی و پوشش را بررسی می‌کند.
+- Room v5 و Migrationها در این فاز تغییر نکردند.
 
 ## خلاصهٔ گیت و commitها
 
@@ -41,7 +40,7 @@
 - APK SHA-256:
   `0e5d874e0405943e08af8810b1335806055c6931b581f5b55e513c5702ec0267`.
 
-توجه: Contracts و job اصلی Android در runهای 46288025017/46288024969 به commit کد `601f97e...` متصل بودند. Job دوم Android پس از ثبت Snapshot از `main` checkout کرد و ۳۵ تست را با Snapshot حاضر در HEAD `2666648...` اجرا کرد. چون push داخلی Workflow توسط `GITHUB_TOKEN` trigger جدید ایجاد نکرد، commit مستندات فعلی برای اجرای هر دو Workflow روی HEAD نهایی push می‌شود.
+توجه: جدول و runهای Phase 3 در این فایل تاریخچهٔ گیت قبلی هستند؛ وضعیت جاری Phase 4 فقط در بخش بالای این گزارش و لینک‌های run همان SHA ثبت شده است.
 
 ## Room Schema v5
 

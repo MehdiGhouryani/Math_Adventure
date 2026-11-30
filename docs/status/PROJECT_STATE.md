@@ -4,19 +4,20 @@
 
 ## وضعیت فاز ۴ — Accessibility، UX فارسی و متن دانش‌آموز
 
-**وضعیت: پیاده‌سازی روی `main` ثبت شده؛ گیت نهایی CI هنوز تأیید نشده است.**
+**وضعیت: پیاده‌سازی در `main` ثبت شده؛ گیت نهایی Android/Emulator هنوز در حال اجراست و فاز هنوز قطعی بسته اعلام نمی‌شود.**
 
-- Commit پیاده‌سازی: `4781fbf5c235f5cf8566d0c050a13f6d9644073c`؛ بدون Branch یا PR.
-- اجرای قبلی روی `b302c867b2e2fdb621ecf1a0de7d71881aec03a2`: Contracts PASS؛ Android به‌علت assertion قدیمی تعداد Rendererها (۱۰ به‌جای رجیستری ۱۳تایی) در JUnit شکست خورد.
-- برای HEAD پیاده‌سازی `4781fbf` هنوز اجرای جدید Actions ثبت نشده و Combined Status خالی است؛ بنابراین JUnit، Build و Emulator روی این HEAD فعلاً NOT VERIFIED هستند.
-- رجیستری تست اکنون به‌جای شمارش ثابت، مجموعهٔ دقیق ۱۳ شناسهٔ Renderer را کنترل می‌کند. تست JUnit جدید برای برچسب‌های فارسی Accessibility افزوده شد.
-- تخته‌های شمارش، ترکیب/برداشتن، جفت‌سازی، دسته‌بندی و هندسه: برچسب فارسی برای هدف‌های تعاملی، وضعیت انتخاب/پرشدن و حذف شناسه‌های داخلی انگلیسی از گفتار دانش‌آموز.
-- دکمه‌های افزایش/کاهش جدول اکنون نام فارسی وابسته به ردیف دارند؛ مختصات نقاط و شماره‌های گزینه/جفت با ارقام فارسی ارائه می‌شوند.
-- کنترل‌های راهنما/داستان حداقل ۴۸dp؛ CTAهای اصلی حداقل ۵۶dp. صفحه‌های Home، Pilot، نقشهٔ درس و حالت خطا برای رشد ارتفاع و متن بزرگ سازگارتر شدند.
-- RTL سراسری از قبل در `MainActivity` برقرار بود و حفظ شد. تست Instrumentation تازه، عرض ۳۶۰dp و Font Scale برابر ۱٫۵ را برای کنترل‌های شمارش بررسی می‌کند؛ اجرای آن هنوز منتظر CI است.
-- متن‌های کودک‌نما در Pilot sample بازنویسی شدند: ۷ درس، ۴۱ Activity و ۴۹ Stage حفظ شده‌اند؛ ۴۰۱ فیلد قابل‌نمایش دانش‌آموزی بازبینی شد، طول هیچ‌کدام از ۸۰ نویسه بیشتر نیست و رقم لاتین باقی نمانده است.
-- `validate_student_text_density.py` اکنون همین حدود، ارقام فارسی و شمار پوشش ۷/۴۱/۴۹ را نیز کنترل می‌کند. Schema و فیلدهای ساختاری تغییر نکرده‌اند.
-- Room v5 و Migrationها دست‌نخورده‌اند. تأیید دستی TalkBack، RTL focus و font scaling روی دستگاه واقعی همچنان در backlog است.
+- آخرین Commit کد/UI: `b888ca118ba5c13700ed58d52b858100bed0e78e`؛ همهٔ تغییرات مستقیم روی `main` و بدون Branch/PR ثبت شده‌اند.
+- Contracts روی همین SHA: **PASS** — [Run 46351293856](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351293856).
+- Android روی همین SHA: [Run 46351293731](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351293731) — آخرین مشاهده: job اصلی در JUnit در حال اجرا؛ Build و Emulator برای همین SHA هنوز تأیید نشده‌اند.
+- اجرای نزدیک قبلی روی `08fd077aff5c745245c55a6cfdb9f25fa673cfe3`: JUnit، AndroidTest compile، Debug APK، checksum، upload و KSP schema registration همگی PASS؛ job جداگانهٔ Emulator در آخرین مشاهده هنوز در حال assemble تست بود.
+- اصلاح assertion قدیمی رجیستری از عدد ثابت ۱۰ به مجموعهٔ دقیق ۱۳ شناسهٔ Renderer؛ JUnit جدید برای متن‌های Accessibility اضافه شد.
+- بردهای شمارش، ترکیب/برداشتن، جفت‌سازی، دسته‌بندی و هندسه: contentDescription فارسی برای کنترل‌های سفارشی، stateDescription برای انتخاب/پرشدن، حذف شناسه‌های داخلی انگلیسی از گفتار، و ارقام فارسی برای شماره‌ها/مختصات.
+- دکمه‌های افزایش/کاهش جدول نام مستقل و وابسته به ردیف دارند؛ کنترل‌های راهنما/داستان/بازگشت حداقل ۴۸dp و CTAهای اصلی حداقل ۵۶dp هستند.
+- صفحات Home، Pilot، Lesson، نقشهٔ درس، مرور و وضعیت خطا برای رشد ارتفاع و Font Scale بزرگ سازگارتر شدند؛ محتوای طولانی در صفحهٔ خطا scroll می‌شود.
+- RTL سراسری در `MainActivity` از قبل برقرار بود و حفظ شد. Instrumentation عرض ۳۶۰dp، RTL و Font Scale=۱٫۵ را بررسی می‌کند؛ اجرای Emulator آن هنوز pending است.
+- Pilot sample: ۷ درس، ۴۱ Activity، ۴۹ Stage؛ ۴۰۱ فیلد کودک‌نما بررسی شد، حداکثر طول نهایی ۶۷ نویسه و رقم ASCII صفر. JSON معتبر و ساختار/Schema حفظ شده‌اند.
+- `validate_student_text_density.py` اکنون حد ۸۰ نویسه، منع ارقام ASCII و شمار ۷/۴۱/۴۹ را enforce می‌کند؛ Contracts روی HEAD فعلی PASS است.
+- Room v5، database version و Migrationها تغییر نکردند. آزمون میدانی TalkBack، RTL focus، contrast و Reduce Motion هنوز در backlog است.
 
 ## نتیجهٔ گیت فاز ۳ (CI و Room)
 
@@ -71,7 +72,7 @@ AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، KSP 2.3.14، JDK 17، SDK Platform 37
 - نشست‌های قدیمی index-based نسخهٔ v0.36 به‌صورت خودکار به Activity ID پایدار منتقل نشده‌اند؛ تصمیم و تست مهاجرت بدون حذف سابقه لازم است.
 - تمام ۴۹ Stage و محتوای ۴۱ Activity همچنان Draft و نیازمند بازبینی آموزگار هستند.
 - چرخهٔ Skill Graph یعنی `MA-G1-CNT-006 ↔ MA-G1-NUM-008` عمداً بدون اصلاح مانده و نیازمند تصمیم متخصص آموزش است.
-- TalkBack و semantics بردهای تعاملی در کد تقویت شده‌اند؛ تست Instrumentation برای Font Scale=۱٫۵ و عرض ۳۶۰dp اضافه شده اما تا اجرای CI/دستگاه واقعی تأیید نشده است. RTL focus، Reduce Motion و contrast هنوز نیازمند آزمون میدانی‌اند.
+- TalkBack و semantics بردهای تعاملی در کد تقویت شده‌اند؛ تست Instrumentation برای Font Scale=۱٫۵، RTL و عرض ۳۶۰dp اضافه شده اما اجرای Emulator/دستگاه واقعی هنوز تأیید نهایی نشده است. RTL focus، Reduce Motion و contrast هنوز نیازمند آزمون میدانی‌اند.
 - force-stop واقعی سیستم‌عامل و process-death خارج از بازگشایی دیتابیس به‌صورت مستقل آزموده نشده‌اند.
 
 **یادداشت تاریخی:** متن بخش‌های Phase 3 در ادامه، snapshot وضعیت 2026-11-29 را حفظ می‌کند. وضعیت جاری Phase 4 در ابتدای این فایل ثبت شده است.

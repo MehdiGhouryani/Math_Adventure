@@ -1,12 +1,12 @@
 ## Phase 4 — Accessibility, Persian student UX and text reduction — 2026-11-30
 
-- Commit پیاده‌سازی مستقیم روی `main`: `4781fbf5c235f5cf8566d0c050a13f6d9644073c`.
-- assertion قدیمی رجیستری از شمار ثابت ۱۰ به کنترل مجموعهٔ دقیق ۱۳ Renderer تغییر کرد.
-- برچسب‌های فارسی TalkBack برای سلول/ردیف شمارش، دکمه‌های افزایش/کاهش، مهره‌ها، وضعیت انتخاب، نقاط هندسی و گزینه‌ها؛ شناسه‌های داخلی انگلیسی دیگر به‌عنوان متن راهنما خوانده نمی‌شوند.
-- اهداف تعاملی کودک حداقل ۴۸dp و CTA اصلی حداقل ۵۶dp؛ ارتفاع ثابت صفحات کلیدی به حداقل ارتفاع یا scroll تبدیل شد تا متن بزرگ‌تر بریده نشود.
-- Pilot sample: متن دستورها، hintها و بازخوردها کوتاه شد؛ ۷ درس، ۴۱ فعالیت و ۴۹ Stage حفظ شدند. validator اکنون حد ۸۰ نویسه، رقم فارسی و پوشش ثابت را کنترل می‌کند.
-- JUnit برای متن‌های Accessibility و Instrumentation برای TalkBack labels، عرض ۳۶۰dp و Font Scale=۱٫۵ افزوده شد.
-- **CI هنوز روی commit پیاده‌سازی اجرا/ثبت نشده است.** آخرین run قدیمی روی `b302c867` در Contracts موفق و در Android به‌علت assertion قدیمی JUnit ناموفق بود؛ فاز ۴ تا PASS شدن Contracts/JUnit/Build/Emulator بسته‌شده محسوب نمی‌شود.
+- آخرین Commit کد/UI مستقیم روی `main`: `b888ca118ba5c13700ed58d52b858100bed0e78e`؛ Branch/PR ساخته نشد.
+- assertion رجیستری از شمار ثابت ۱۰ به مجموعهٔ دقیق ۱۳ Renderer تغییر کرد.
+- برچسب‌های فارسی TalkBack برای کنترل‌های شمارش، افزایش/کاهش، مهره‌ها، وضعیت انتخاب، نقطه‌های هندسی و گزینه‌ها؛ شناسه‌های داخلی انگلیسی دیگر خوانده نمی‌شوند.
+- اهداف تعاملی کودک حداقل ۴۸dp و CTA اصلی حداقل ۵۶dp؛ ارتفاع ثابت صفحات کلیدی به min-height یا scroll تبدیل شد.
+- Pilot sample: متن دستورها، hintها و feedbackها کوتاه شد؛ ۷ درس، ۴۱ فعالیت و ۴۹ Stage حفظ شدند. ۴۰۱ فیلد بررسی، حداکثر ۶۷ نویسه و رقم ASCII صفر؛ validator حد ۸۰ نویسه/ارقام فارسی/coverage را enforce می‌کند.
+- Instrumentation برای برچسب فارسی، RTL، عرض ۳۶۰dp و Font Scale=۱٫۵ و CTA ۵۶dp اضافه شد؛ JUnit نیز helperهای دسترس‌پذیری را پوشش می‌دهد.
+- CI روی آخرین SHA: Contracts PASS؛ Android run در حال اجرای JUnit است؛ Build و Emulator هنوز نتیجهٔ نهایی ندارند. اجرای قبلی `08fd077`، JUnit/Build/APK/KSP را PASS کرد اما Emulator job همچنان در assemble بود. **فاز ۴ تا PASS شدن Android و Emulator بسته‌شده نیست.**
 
 ## Phase 3 architecture refactor and Room snapshot — 2026-11-29
 - Room/KSP schema snapshot واقعی نسخهٔ ۵ در `android/app/schemas/com.mathadventure.app.data.local.MathAdventureDatabase/5.json` تولید و در `main` ثبت شد؛ نسخهٔ دیتابیس و ساختار schema تغییر نکرد. Snapshotهای تاریخی v1-v4 در Git history baseline موجود نبودند و به‌صورت ساختگی بازسازی نشدند.

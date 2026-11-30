@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی فاز ۴ و پایداری
 
-1. **مسدودکنندهٔ فاز ۴:** اجرای `Contracts and repository checks` و تمام Jobهای `Android pilot build` روی HEAD نهایی؛ HEAD پیاده‌سازی هنوز Run جدید ندارد.
+1. **مسدودکنندهٔ فاز ۴:** Contracts روی `b888ca1` PASS است؛ Android run `46351293731` هنوز در JUnit است و باید JUnit/Build/Emulator روی همین SHA نهایی شود.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
@@ -22,7 +22,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 ## P0 — UX کودک، فارسی و Accessibility (پیاده‌سازی انجام شد؛ تأیید اجرا/میدانی باز است)
 
 9. برچسب‌های فارسی و state semantics برای تخته‌های تعاملی و کنترل‌های سفارشی اعمال شد؛ JUnit اضافه است. اجرای تست و ممیزی TalkBack/RTL focus روی دستگاه واقعی باقی است.
-10. کنترل‌های انعطاف‌پذیر و scroll برای Font Scale بزرگ افزوده شد؛ تست Instrumentation در ۳۶۰dp و Font Scale=۱٫۵ اضافه شده است. اجرای Emulator و بررسی overlap روی دستگاه واقعی باقی است.
+10. کنترل‌های انعطاف‌پذیر و scroll برای Font Scale بزرگ افزوده شد؛ تست Instrumentation در RTL، عرض ۳۶۰dp و Font Scale=۱٫۵ اضافه شده است. اجرای Emulator و بررسی overlap روی دستگاه واقعی باقی است.
 11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ semantics سفارشی تقویت شد. contrast و Reduce Motion هنوز نیازمند آزمون میدانی‌اند.
 12. TTS فارسی، lifecycle، توقف/ادامه و موتور TTS غایب روی دستگاه واقعی آزموده شود.
 
