@@ -394,41 +394,58 @@ class DomainActivityBoardsTest {
 
     @Test
     fun countingSequenceShowsPersianTapOrderAndProgressForBeadsAndLeavesWithReduceMotion() {
-        listOf("bead.teal" to "مهره", "leaf.token" to "برگ").forEach { (assetId, label) ->
-            composeRule.setContent {
-                CompositionLocalProvider(LocalReduceMotion provides true) {
-                    MaterialTheme {
-                        Surface(Modifier.width(360.dp)) {
-                            var tappedIds by remember { mutableStateOf(emptyList<String>()) }
-                            ActivityPromptRenderer(
-                                prompt = ActivityPrompt.CountSequence(
-                                    objectIds = listOf("object_1", "object_2", "object_3", "object_4"),
-                                    objectAssetId = assetId,
-                                    layoutVariant = "scattered-not-overlapping",
-                                ),
-                                currentTappedIds = tappedIds,
-                                isCurrentCorrect = false,
-                                onTapObject = { id -> if (id !in tappedIds) tappedIds = tappedIds + id },
-                                onSubmitNumber = {},
-                                onSubmitChoice = {},
-                                onResetCount = { tappedIds = emptyList() },
-                                onUndoCount = { tappedIds = tappedIds.dropLast(1) },
-                                interactionDraft = null,
-                                onInteractionDraftChanged = {},
-                                visualFirst = true,
-                            )
-                        }
+        val selectedAssetId = mutableStateOf("bead.teal")
+        val tappedIds = mutableStateOf(emptyList<String>())
+
+        // One Activity/Compose root per test. Switch the rendered token type through
+        // state instead of invoking setContent twice on the same test Activity.
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountSequence(
+                                objectIds = listOf("object_1", "object_2", "object_3", "object_4"),
+                                objectAssetId = selectedAssetId.value,
+                                layoutVariant = "scattered-not-overlapping",
+                            ),
+                            currentTappedIds = tappedIds.value,
+                            isCurrentCorrect = false,
+                            onTapObject = { id ->
+                                if (id !in tappedIds.value) tappedIds.value = tappedIds.value + id
+                            },
+                            onSubmitNumber = {},
+                            onSubmitChoice = {},
+                            onResetCount = { tappedIds.value = emptyList() },
+                            onUndoCount = { tappedIds.value = tappedIds.value.dropLast(1) },
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
                     }
                 }
             }
-
-            composeRule.onNodeWithContentDescription("$label شماره ۱")
-                .assertExists()
-                .assertHeightIsAtLeast(48.dp)
-                .performClick()
-            composeRule.onNodeWithText("۱ از ۴").assertExists()
-            composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ $label شمرده شده").assertExists()
         }
+
+        composeRule.onNodeWithContentDescription("مهره شماره ۱")
+            .assertExists()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithText("۱ از ۴").assertExists()
+        composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ مهره شمرده شده").assertExists()
+
+        composeRule.runOnIdle {
+            selectedAssetId.value = "leaf.token"
+            tappedIds.value = emptyList()
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription("برگ شماره ۱")
+            .assertExists()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithText("۱ از ۴").assertExists()
+        composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ برگ شمرده شده").assertExists()
     }
 
     @Test
