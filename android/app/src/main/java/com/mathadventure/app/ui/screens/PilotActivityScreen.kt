@@ -192,9 +192,11 @@ internal fun PilotActivityScreen(
         },
     ) { insets ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(insets).padding(horizontal = 14.dp, vertical = 8.dp).verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize().padding(insets)
+                .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(9.dp),
         ) {
+            // Keep exit and stage progress anchored above the activity canvas.
             LessonHeader(
                 titleFa = task.lessonTitleFa,
                 stageTitleFa = if (state.isReviewMode) "مرور فعالیت · $stageTitleFa" else stageTitleFa,
@@ -212,93 +214,122 @@ internal fun PilotActivityScreen(
                     isReview = state.isReviewMode,
                 )
             }
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+
+            // Only the center canvas scrolls; header and bottom feedback/action remain visible.
+            Column(
+                modifier = Modifier.weight(1f).fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(9.dp),
             ) {
-                AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)
-                PauseResumeControls(isPaused = isPaused, onToggle = {
-                    isPaused = !isPaused
-                    onPauseStateChanged(isPaused)
-                })
-            }
-            state.adaptiveSupportTip?.let { tip -> AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage) }
-            state.errorMessage?.let { message ->
-                Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(14.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
-                        Text(message, color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.weight(1f))
-                        TextButton(onClick = onClearError, modifier = Modifier.height(48.dp)) { Text("باشه") }
+                        Text(
+                            task.instructionFa,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AdventurePalette.ink,
+                        )
+                        AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)
+                    }
+                    PauseResumeControls(isPaused = isPaused, onToggle = {
+                        isPaused = !isPaused
+                        onPauseStateChanged(isPaused)
+                    })
+                }
+                state.adaptiveSupportTip?.let { tip ->
+                    AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)
+                }
+                state.errorMessage?.let { message ->
+                    Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(14.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(message, color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.weight(1f))
+                            TextButton(onClick = onClearError, modifier = Modifier.height(48.dp)) { Text("باشه") }
+                        }
                     }
                 }
-            }
-            if (isPaused) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = AdventurePalette.softBlue,
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                ) {
-                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("فعالیت مکث کرده است", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
-                        Text("پاسخ‌ها و پیشرفت ذخیره‌شده باقی می‌مانند. هر زمان آماده بودی ادامه بده.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-                        PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })
+                if (isPaused) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        color = AdventurePalette.softBlue,
+                        shape = RoundedCornerShape(18.dp),
+                        border = BorderStroke(1.dp, AdventurePalette.border),
+                    ) {
+                        Column(
+                            Modifier.padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text("فعالیت مکث کرده است", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
+                            Text(
+                                "پاسخ‌ها و پیشرفت ذخیره‌شده باقی می‌مانند. هر زمان آماده بودی ادامه بده.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AdventurePalette.ink,
+                                textAlign = TextAlign.Center,
+                            )
+                            PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })
+                        }
                     }
-                }
-            } else {
-                // Activity-specific renderers already provide the learning stimulus.
-                // Do not repeat the full lesson story scene here: it can distract from,
-                // or contradict, the concrete quantities and objects in the current prompt.
-                if (isCoreCountingActivity || state.isCurrentCorrect || state.currentFeedback != null || state.currentHint != null) {
-                    MascotGuide(
-                        messageFa = when {
-                            state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "پنج برگ را شمردی؛ چه کشف قشنگی! 🌿"
-                            state.isCurrentCorrect -> "آفرین! 🌟"
-                            state.currentHint != null -> "راهنما کنارته؛ با دقت نگاه کن."
-                            state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
-                                stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
-                            state.currentTappedIds.isNotEmpty() -> "${state.currentTappedIds.size.toPersianDigits()} تا را شمردی؛ ادامه بده!"
-                            isCoreCountingActivity -> "با هم یکی‌یکی لمس می‌کنیم و می‌شماریم."
-                            else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "یک‌بار دیگر نگاه کن!"
-                        },
-                        descriptionFa = if (state.isCurrentCorrect) {
-                            "$mascotDescription. ${stage?.successFeedbackFa.orEmpty()}"
-                        } else {
-                            "$mascotDescription. ${stage?.gentleCorrectionFa.orEmpty()}"
-                        },
-                        resourceId = mascotResource,
-                        mood = mascotMood,
-                    )
-                }
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-                    shape = MaterialTheme.shapes.extraLarge,
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                ) {
-                    ActivityPromptRenderer(
-                        prompt = task.prompt,
-                        currentTappedIds = state.currentTappedIds,
-                        isCurrentCorrect = state.isCurrentCorrect,
-                        isInputEnabled = true,
-                        onTapObject = onTapObject,
-                        onSubmitNumber = onSubmitNumber,
-                        onSubmitChoice = onSubmitChoice,
-                        onResetCount = onResetCount,
-                        onUndoCount = onUndoCount,
-                        interactionDraft = state.currentInteractionDraftJson,
-                        onInteractionDraftChanged = onSaveInteractionDraft,
-                        visualFirst = isVisualFirstStage,
-                    )
+                } else {
+                    // Activity-specific renderers already provide the learning stimulus.
+                    // Do not repeat the full lesson story scene here: it can distract from,
+                    // or contradict, the concrete quantities and objects in the current prompt.
+                    if (isCoreCountingActivity || state.isCurrentCorrect || state.currentFeedback != null || state.currentHint != null) {
+                        MascotGuide(
+                            messageFa = when {
+                                state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "پنج برگ را شمردی؛ چه کشف قشنگی! 🌿"
+                                state.isCurrentCorrect -> "آفرین! 🌟"
+                                state.currentHint != null -> "راهنما کنارته؛ با دقت نگاه کن."
+                                state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
+                                    stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
+                                state.currentTappedIds.isNotEmpty() -> "${state.currentTappedIds.size.toPersianDigits()} تا را شمردی؛ ادامه بده!"
+                                isCoreCountingActivity -> "با هم یکی‌یکی لمس می‌کنیم و می‌شماریم."
+                                else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "یک‌بار دیگر نگاه کن!"
+                            },
+                            descriptionFa = if (state.isCurrentCorrect) {
+                                "$mascotDescription. ${stage?.successFeedbackFa.orEmpty()}"
+                            } else {
+                                "$mascotDescription. ${stage?.gentleCorrectionFa.orEmpty()}"
+                            },
+                            resourceId = mascotResource,
+                            mood = mascotMood,
+                        )
+                    }
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        border = BorderStroke(1.dp, AdventurePalette.border),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    ) {
+                        ActivityPromptRenderer(
+                            prompt = task.prompt,
+                            currentTappedIds = state.currentTappedIds,
+                            isCurrentCorrect = state.isCurrentCorrect,
+                            isInputEnabled = true,
+                            onTapObject = onTapObject,
+                            onSubmitNumber = onSubmitNumber,
+                            onSubmitChoice = onSubmitChoice,
+                            onResetCount = onResetCount,
+                            onUndoCount = onUndoCount,
+                            interactionDraft = state.currentInteractionDraftJson,
+                            onInteractionDraftChanged = onSaveInteractionDraft,
+                            visualFirst = isVisualFirstStage,
+                        )
+                    }
                 }
             }
         }
-    }
+    }    }
 }
 
 @Composable
