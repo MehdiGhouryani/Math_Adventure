@@ -15,6 +15,8 @@ SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVert
 STAGES = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceStages.kt"
 BOARDS = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceBoards.kt"
 APP_DIR = ROOT / "android/app/src/main/java/com/mathadventure/app/ui"
+NAVIGATION = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt"
+PILOT_PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 
 
 def normalize(value: str) -> str:
@@ -28,6 +30,8 @@ def main() -> None:
     board_components = BOARDS.read_text(encoding="utf-8")
     implementation = "\\n".join((screen, stage_components, board_components))
     app = "\\n".join(path.read_text(encoding="utf-8") for path in APP_DIR.rglob("*.kt"))
+    navigation = NAVIGATION.read_text(encoding="utf-8")
+    pilot_pack = json.loads(PILOT_PACK.read_text(encoding="utf-8"))
 
     stages = stage_map.get("stages", [])
     assert len(stages) == 7, f"Expected 7 stage records, got {len(stages)}"
@@ -80,14 +84,42 @@ def main() -> None:
     assert "COUNTING_VERTICAL_SLICE" in app
     assert "onOpenVerticalSlice" in app
     assert "پیش‌نمایش هفت‌مرحله‌ای درس شمارش" in app
-    assert "CountingVerticalSliceScreen(onExit" in app
+    assert "composable(AppRoute.COUNTING_VERTICAL_SLICE)" in navigation
+    assert "CountingVerticalSliceScreen(onExit" in navigation
+
+    # Validate the actual Home callback target, not only route existence.
+    callback_start = navigation.index("onOpenVerticalSlice = {")
+    callback_end = navigation.index("\n                },", callback_start)
+    callback_body = navigation[callback_start:callback_end]
+    assert "navController.navigate(AppRoute.COUNTING_VERTICAL_SLICE)" in callback_body, (
+        "Home preview action must navigate directly to COUNTING_VERTICAL_SLICE"
+    )
+    assert "navController.navigate(AppRoute.LESSON_INTRO)" not in callback_body, (
+        "Home preview action must not redirect to the production lesson intro"
+    )
+
+    # Transfer activity asset metadata must match promptData objects.
+    counting_lesson = next(
+        lesson for lesson in pilot_pack["lessons"]
+        if lesson["lessonId"] == "g1-counting-001"
+    )
+    transfer = next(
+        activity for activity in counting_lesson["activities"]
+        if activity["activityId"] == "g1-counting-001-a5"
+    )
+    prompt_asset_ids = {item["assetId"] for item in transfer["interaction"]["promptData"]["objects"]}
+    manifest_asset_ids = {item["assetId"] for item in transfer["assets"]}
+    assert prompt_asset_ids == {"leaf.token"}
+    assert manifest_asset_ids == prompt_asset_ids
+    assert transfer["assets"][0]["altTextFa"] == "برگ کوچک سبز"
 
     for drawable in ("world_counting_garden", "mascot_point"):
         assert (ROOT / f"android/app/src/main/res/drawable-nodpi/{drawable}.webp").is_file(), drawable
 
     print("NATIVE COUNTING PREVIEW STATIC VALIDATION: PASS")
     print("- Seven stage titles mapped from STAGE_MAP")
-    print("- Compose route reachable from Home")
+    print("- Home preview callback navigates directly to COUNTING_VERTICAL_SLICE")
+    print("- Transfer asset manifest matches the leaf.token prompt objects")
     print("- CountingBoard, CountableToken, CountedTray, FiveFrame, FingerModel, numeral and evidence components present")
     print("- Domain evaluator used; no Room persistence in the draft preview")
     print("NOTE: this is static validation only; it does not compile or run Compose.")

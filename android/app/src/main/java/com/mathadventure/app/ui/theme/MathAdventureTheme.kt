@@ -97,10 +97,12 @@ object AdventurePalette {
 
 @Composable
 fun MathAdventureTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = AdventureColors,
-        typography = AdventureTypography,
-        shapes = AdventureShapes,
-        content = content,
-    )
+    MathAdventureMotionProvider {
+        MaterialTheme(
+            colorScheme = AdventureColors,
+            typography = AdventureTypography,
+            shapes = AdventureShapes,
+            content = content,
+        )
+    }
 }

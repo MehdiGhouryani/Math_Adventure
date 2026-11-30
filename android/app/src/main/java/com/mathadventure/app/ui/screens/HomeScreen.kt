@@ -1,6 +1,5 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -73,6 +72,9 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+import com.mathadventure.app.ui.components.AnimatedMascotView
+import com.mathadventure.app.ui.components.MascotMood
 import kotlinx.coroutines.launch
 
 @Composable
@@ -135,9 +137,9 @@ internal fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        ImageArtwork(
-                            resource = R.drawable.mascot_idle,
-                            description = "راهنمای قطب‌نما که به کودک سلام می‌کند",
+                        AnimatedMascotView(
+                            mood = MascotMood.IDLE,
+                            descriptionFa = "راهنمای قطب‌نما که به کودک سلام می‌کند",
                             modifier = Modifier.size(112.dp),
                         )
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {

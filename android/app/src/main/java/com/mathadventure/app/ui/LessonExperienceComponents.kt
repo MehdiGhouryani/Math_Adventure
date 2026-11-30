@@ -1,7 +1,6 @@
 package com.mathadventure.app.ui
 
 import android.speech.tts.TextToSpeech
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -58,6 +57,13 @@ import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.content.LessonStageContent
 import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+import com.mathadventure.app.ui.theme.gentleShake
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.components.AnimatedMascotView
+import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.WorldStageProgressBar
 import java.util.Locale
 
 @Composable
@@ -130,55 +136,14 @@ internal fun LessonStageProgress(
     currentActivityId: String? = null,
     isReview: Boolean,
 ) {
-    if (stages.isEmpty()) return
-    val currentIndex = stages.indexOfFirst { it.stageId == currentStageId }.takeIf { it >= 0 } ?: 0
-    val currentStage = stages[currentIndex]
-    val currentActivities = activities.filter { it.stageId == currentStage.stageId }
-    val currentComplete = currentActivities.isNotEmpty() && currentActivities.all { it.activityId in completedActivityIds }
-    val accessibleProgress = buildString {
-        append(if (isReview) "مرور" else "مسیر درس")
-        append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: ${currentStage.titleFa}")
-        if (currentActivityId != null && currentActivities.isNotEmpty()) {
-            val currentActivityIndex = currentActivities.indexOfFirst { it.activityId == currentActivityId }.takeIf { it >= 0 } ?: 0
-            append("؛ فعالیت ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}")
-        }
-        when (currentStage.completionMode) {
-            "lesson_entry" -> append("؛ زمینه‌سازی درس؛ بدون امتیاز")
-            "evidence_summary" -> append("؛ مرور شواهد یادگیری؛ بدون ارزیابی مستقل")
-            else -> when {
-                currentActivities.isEmpty() -> append("؛ فعالیت مستقل هنوز ندارد")
-                currentComplete -> append("؛ همه فعالیت‌ها تمام شد")
-            }
-        }
-    }
-
-    Row(
-        modifier = Modifier.fillMaxWidth().semantics { contentDescription = accessibleProgress },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-    ) {
-        stages.forEachIndexed { index, stage ->
-            val stageActivities = activities.filter { it.stageId == stage.stageId }
-            val complete = stageActivities.isNotEmpty() && stageActivities.all { it.activityId in completedActivityIds }
-            val current = index == currentIndex
-            Surface(
-                modifier = Modifier.size(if (current) 18.dp else 11.dp).semantics {
-                    contentDescription = "گام ${(index + 1).toPersianDigits()}: ${stage.titleFa}"
-                    stateDescription = when { complete -> "تکمیل‌شده"; current -> "گام فعلی"; else -> "باقی‌مانده" }
-                },
-                color = when { complete -> AdventurePalette.teal; current -> AdventurePalette.orange; else -> AdventurePalette.border },
-                shape = CircleShape,
-                border = if (current) BorderStroke(2.dp, AdventurePalette.tealDark) else null,
-            ) {}
-            if (index < stages.lastIndex) {
-                Surface(
-                    modifier = Modifier.weight(1f).height(3.dp),
-                    color = if (index < currentIndex) AdventurePalette.teal else AdventurePalette.border,
-                    shape = RoundedCornerShape(50),
-                ) {}
-            }
-        }
-    }
+    WorldStageProgressBar(
+        stages = stages,
+        activities = activities,
+        completedActivityIds = completedActivityIds,
+        currentStageId = currentStageId,
+        currentActivityId = currentActivityId,
+        isReview = isReview,
+    )
 }
 
 @Composable
@@ -194,7 +159,7 @@ internal fun StageStoryCard(
     var showHint by rememberSaveable(stage.stageId, lessonId) { mutableStateOf(false) }
     if (stage.narrativeFa.isBlank() && stage.childPromptFa.isBlank()) return
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
         border = BorderStroke(1.dp, AdventurePalette.border),
@@ -263,9 +228,10 @@ internal fun MascotGuide(
     messageFa: String,
     descriptionFa: String,
     resourceId: Int = R.drawable.mascot_idle,
+    mood: MascotMood? = null,
 ) {
     Surface(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         color = AdventurePalette.softBlue,
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, AdventurePalette.border),
@@ -275,9 +241,16 @@ internal fun MascotGuide(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
-            androidx.compose.foundation.Image(
-                painter = androidx.compose.ui.res.painterResource(resourceId),
-                contentDescription = descriptionFa,
+            AnimatedMascotView(
+                mood = mood ?: when (resourceId) {
+                    R.drawable.mascot_point -> MascotMood.POINT
+                    R.drawable.mascot_hint -> MascotMood.HINT
+                    R.drawable.mascot_success -> MascotMood.SUCCESS
+                    R.drawable.mascot_celebrate -> MascotMood.CELEBRATE
+                    R.drawable.mascot_surprise -> MascotMood.SURPRISE
+                    else -> MascotMood.IDLE
+                },
+                descriptionFa = descriptionFa,
                 modifier = Modifier.size(42.dp),
             )
             Text(messageFa, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink, maxLines = 2)
@@ -407,10 +380,14 @@ internal fun FeedbackPanel(
     feedback: FeedbackPresentation,
     isCorrect: Boolean,
     compactStudent: Boolean = false,
+    shakeTrigger: Int = 0,
 ) {
     var expanded by rememberSaveable(feedback.titleFa, feedback.messageFa, compactStudent) { mutableStateOf(false) }
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize().semantics {
+        modifier = Modifier.fillMaxWidth()
+            .animateContentSizeForMotion()
+            .gentleShake(trigger = shakeTrigger, enabled = !isCorrect)
+            .semantics {
             if (compactStudent) contentDescription = "${feedback.titleFa}. ${feedback.messageFa} ${feedback.strategyFa.orEmpty()}"
         },
         colors = CardDefaults.cardColors(containerColor = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.surface),
@@ -475,12 +452,15 @@ internal fun AccessibleChoice(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val reduceMotion = LocalReduceMotion.current
     val background by animateColorAsState(
         targetValue = if (selected) AdventurePalette.softGreen else AdventurePalette.surface,
+        animationSpec = mathAdventureMotionSpec(reduceMotion),
         label = "choice-background",
     )
     val borderColor by animateColorAsState(
         targetValue = if (selected) AdventurePalette.teal else AdventurePalette.border,
+        animationSpec = mathAdventureMotionSpec(reduceMotion),
         label = "choice-border",
     )
     Surface(

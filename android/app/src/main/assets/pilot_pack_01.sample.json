@@ -818,11 +818,11 @@
           },
           "assets": [
             {
-              "assetId": "bead.teal",
+              "assetId": "leaf.token",
               "purpose": "object",
               "rightsStatus": "owned",
               "licenseRef": null,
-              "altTextFa": "مهرهٔ گرد فیروزه‌ای"
+              "altTextFa": "برگ کوچک سبز"
             }
           ],
           "sourceTrace": {

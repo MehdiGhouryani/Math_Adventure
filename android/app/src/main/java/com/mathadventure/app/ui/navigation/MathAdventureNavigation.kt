@@ -1,6 +1,5 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -72,6 +71,7 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import kotlinx.coroutines.launch
 
 internal object AppRoute {
@@ -131,9 +131,9 @@ internal fun MathAdventureNavigation() {
                     navController.navigate(AppRoute.CURRICULUM_MAP) { launchSingleTop = true }
                 },
                 onOpenVerticalSlice = {
-                    introLessonId = uiState.pack?.lessons?.firstOrNull { it.lessonId == "g1-counting-001" }?.lessonId
-                        ?: uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
-                    navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
+                    navController.navigate(AppRoute.COUNTING_VERTICAL_SLICE) {
+                        launchSingleTop = true
+                    }
                 },
             )
         }

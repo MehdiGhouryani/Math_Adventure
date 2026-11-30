@@ -1,6 +1,5 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +27,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -45,6 +43,7 @@ import com.mathadventure.app.core.learning.ActivityAccessibilityText
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.NumberRelation
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.components.TactileMathToken
 
 /** Renders only whitelisted, already-validated prompt models; it contains no answer evaluation. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -411,33 +410,21 @@ private fun CountSequenceObject(
     enabled: Boolean,
     onTapObject: (String) -> Unit,
 ) {
-    val tileColor by animateColorAsState(
-        targetValue = if (wasTapped) AdventurePalette.softOrange else AdventurePalette.softGreen,
-        label = "count-sequence-tile",
+    TactileMathToken(
+        assetId = objectAssetId,
+        objectNameFa = objectNameFa,
+        objectOrdinal = index + 1,
+        contentDescriptionFa = ActivityAccessibilityText.countSequenceObjectLabel(index + 1, objectNameFa),
+        countLabelFa = tappedOrder?.toPersianDigits(),
+        selected = wasTapped,
+        enabled = enabled,
+        onClick = { onTapObject(objectId) },
+        modifier = Modifier.size(76.dp),
+        minimumTouchTarget = 48.dp,
+        glyphSize = 42.dp,
+        selectedStateFa = ActivityAccessibilityText.countSequenceObjectState(true),
+        unselectedStateFa = ActivityAccessibilityText.countSequenceObjectState(false),
     )
-    val outlineColor by animateColorAsState(
-        targetValue = if (wasTapped) AdventurePalette.orange else AdventurePalette.border,
-        label = "count-sequence-outline",
-    )
-    Surface(
-        modifier = Modifier
-            .size(76.dp)
-            .semantics {
-                contentDescription = ActivityAccessibilityText.countSequenceObjectLabel(index + 1, objectNameFa)
-                role = Role.Button
-                stateDescription = if (wasTapped && tappedOrder != null) "در شمارش، مورد ${tappedOrder.toPersianDigits()} علامت خورده است" else ActivityAccessibilityText.countSequenceObjectState(wasTapped)
-            }
-            .clickable(enabled = enabled) { onTapObject(objectId) },
-        shape = CircleShape,
-        color = tileColor,
-        border = androidx.compose.foundation.BorderStroke(if (wasTapped) 2.dp else 1.dp, outlineColor),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            if (wasTapped) {
-                Text(tappedOrder?.toPersianDigits() ?: "✓", fontSize = 25.sp, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark)
-            } else CountingObjectToken(objectAssetId, Modifier.size(42.dp))
-        }
-    }
 }
 
 @Composable

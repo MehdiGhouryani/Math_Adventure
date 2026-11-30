@@ -45,6 +45,7 @@ import com.mathadventure.app.core.learning.ObjectManipulationEngine
 import com.mathadventure.app.core.learning.ObjectManipulationState
 import com.mathadventure.app.core.learning.ObjectManipulationSnapshot
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.components.TactileMathToken
 
 private fun ObjectManipulationState.toCombineDraft(): String {
     fun encode(first: List<String>, second: List<String>, combined: List<String>): String =
@@ -172,19 +173,19 @@ private fun ObjectGroup(
             Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
             FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 ids.forEachIndexed { index, id ->
-                    val objectNumber = id.substringAfterLast('-').toIntOrNull()?.plus(1) ?: index + 1
-                    Surface(
-                        modifier = Modifier.padding(2.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) { onTap(id) }
-                            .semantics {
-                                contentDescription = ActivityAccessibilityText.objectInGroupLabel(objectNumber, label)
-                                stateDescription = if (selectedId == id) "انتخاب شده" else "انتخاب نشده"
-                            },
-                        color = if (selectedId == id) AdventurePalette.softOrange else AdventurePalette.softGreen,
-                        shape = CircleShape,
-                        border = androidx.compose.foundation.BorderStroke(1.dp, if (selectedId == id) AdventurePalette.orange else AdventurePalette.border),
-                    ) { Box(contentAlignment = Alignment.Center) { CountingObjectToken(assetId, Modifier.size(28.dp)) } }
-                }
-                if (ids.isEmpty()) Text("خالی", color = AdventurePalette.muted, style = MaterialTheme.typography.labelSmall)
+                val objectNumber = id.substringAfterLast('-').toIntOrNull()?.plus(1) ?: index + 1
+                TactileMathToken(
+                    assetId = assetId,
+                    objectNameFa = ActivityAccessibilityText.objectInGroupLabel(objectNumber, label),
+                    selected = selectedId == id,
+                    enabled = enabled,
+                    onClick = { onTap(id) },
+                    modifier = Modifier.padding(2.dp).size(48.dp),
+                    minimumTouchTarget = 48.dp,
+                    glyphSize = 28.dp,
+                    selectedStateFa = "انتخاب‌شده",
+                    unselectedStateFa = "انتخاب‌نشده",
+                )
             }
         }
     }

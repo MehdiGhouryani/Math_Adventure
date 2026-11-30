@@ -73,6 +73,7 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.components.MascotMood
 import kotlinx.coroutines.launch
 
 @Composable
@@ -101,10 +102,21 @@ internal fun PilotActivityScreen(
     val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
-    val mascotResource = when {
-        state.isCurrentCorrect -> R.drawable.mascot_success
-        state.currentHint != null || state.currentFeedback != null -> R.drawable.mascot_hint
-        else -> R.drawable.mascot_idle
+    val mascotMood = when {
+        state.isCurrentCorrect -> MascotMood.SUCCESS
+        state.currentHint != null -> MascotMood.HINT
+        state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT -> MascotMood.SURPRISE
+        state.currentFeedback != null -> MascotMood.HINT
+        state.adaptiveSupportTip != null -> MascotMood.POINT
+        else -> MascotMood.IDLE
+    }
+    val mascotResource = when (mascotMood) {
+        MascotMood.SUCCESS -> R.drawable.mascot_success
+        MascotMood.HINT -> R.drawable.mascot_hint
+        MascotMood.SURPRISE -> R.drawable.mascot_surprise
+        MascotMood.POINT -> R.drawable.mascot_point
+        MascotMood.CELEBRATE -> R.drawable.mascot_celebrate
+        MascotMood.IDLE -> R.drawable.mascot_idle
     }
     val mascotDescription = when {
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
@@ -219,7 +231,7 @@ internal fun PilotActivityScreen(
                 // Activity-specific renderers already provide the learning stimulus.
                 // Do not repeat the full lesson story scene here: it can distract from,
                 // or contradict, the concrete quantities and objects in the current prompt.
-                if (state.isCurrentCorrect || state.currentFeedback != null) {
+                if (state.isCurrentCorrect || state.currentFeedback != null || state.currentHint != null) {
                     MascotGuide(
                         messageFa = if (state.isCurrentCorrect) {
                             "آفرین! 🌟"
@@ -232,6 +244,7 @@ internal fun PilotActivityScreen(
                             "$mascotDescription. ${stage?.gentleCorrectionFa.orEmpty()}"
                         },
                         resourceId = mascotResource,
+                        mood = mascotMood,
                     )
                 }
                 Card(
@@ -262,6 +275,9 @@ internal fun PilotActivityScreen(
                         feedback = feedback,
                         isCorrect = state.isCurrentCorrect,
                         compactStudent = isVisualFirstStage,
+                        shakeTrigger = if (
+                            state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT
+                        ) 1 else 0,
                     )
                 }
             }
