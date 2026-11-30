@@ -1,3 +1,18 @@
+## Sprint بصری — گام ۲: Counting Core در Pilot تولیدی — 2026-11-30
+
+- تغییرات مستقیماً روی `main` اعمال شدند؛ مسیر مرجع `PilotActivityScreen` + `ActivityPromptRenderer` + `ui/activities/CountingActivityRenderers.kt` و Pilot Pack اجرایی است.
+- **a1 / Tap-to-Count:** مهره‌ها با `TactileMathToken`، رنگ/سایه/درخشش و Spring Bounce پس از لمس نمایش داده می‌شوند. شمارهٔ ترتیب لمس با رقم فارسی روی مهره می‌آید و `CountProgressTray` هم‌زمان پیشرفت هر شیء را در سینی شمارش نشان می‌دهد.
+- **a2 / 5 leaves:** چیدمان پنج برگ در بوم باغچه با بردار برگ لایه‌دار و سایهٔ گیاهی ارائه شد. لمس برگ فقط حالت بررسی/برجسته‌سازی را عوض می‌کند و پاسخ عددی را مصرف نمی‌کند.
+- **a3 / Subitizing:** سه مهره در خوشهٔ دیداری خلوت و پرکنتراست قرار گرفتند؛ کارت‌های انتخاب عدد فارسی با ارتفاع 60dp حفظ شدند.
+- **a4 / Five Frame:** قاب پنج‌خانه با پوستهٔ چوبی ملایم، مرزبندی مستقل و شمار خانه‌های پر ساخته شد؛ در حالت معمول پرشدن پله‌ای است و در Reduce Motion مقدار نهایی مستقیم و خوانا نمایش داده می‌شود.
+- **a5 / Transfer:** پنج برگ به‌عنوان شیء متفاوت از مهره‌های a1 نمایش داده می‌شوند؛ Tap-to-Count، شماره‌گذاری فارسی و سینی شمارش مشترک حفظ شده‌اند.
+- **Pilot/Mascot:** در فعالیت‌های اصلی شمارش، مسکات در حالت عادی حضور دارد؛ لمس/پیشرفت `point`، راهنما `hint`، خطا `surprise` با Gentle Shake غیرتنبیهی، پاسخ درست `success` و پایان انتقال a5 `celebrate` را فعال می‌کند. Progress هفت‌مرحله‌ای در مسیر تولیدی حفظ شده است.
+- تعامل Drag اضافه نشده و Tap همیشه کافی است. گزینه‌های عددی >=56dp، Tokenها >=48dp، برگ‌های باغچه >=56dp؛ semantics فارسی و RTL حفظ شده‌اند.
+- چهار تست Compose افزوده شد: `countingSequenceShowsPersianTapOrderAndProgressForBeadsAndLeavesWithReduceMotion`، `fiveFrameFillsImmediatelyWithReduceMotionAndKeepsNumberChoiceTappable`، `subitizingClusterUsesLargePersianNumberChoicesOnProductionPromptPath` و `gardenLeafInspectionDoesNotConsumeAnswerAndNumberChoiceStillSubmits`.
+- Validator Android foundation اکنون کامپوننت‌های جدید و Motion policy را بررسی می‌کند.
+- هیچ تغییر شکستنده‌ای در `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، `contracts/`، مدل پاسخ یا Room v5 ایجاد نشد.
+- Run #95 روی Commit `a3a0590`: Contracts PASS؛ Android Job شامل JUnit، Lint، کامپایل AndroidTest، Debug و unsigned Release APK، هر دو SHA-256، Artifact و KSP Room schema registration همگی PASS شدند. Room/Compose/Accessibility Emulator instrumentation در زمان ثبت هنوز در حال اجرا بود.
+
 ## Sprint بصری — گام ۱: Motion، Reduce Motion و کامپوننت‌های مشترک Pilot — 2026-11-30
 
 - مرجع پیاده‌سازی تولیدی صریحاً Pilot باقی ماند: `PilotActivityScreen`، Rendererهای `ui/activities/` و `pilot_pack_01.sample.json`. پیش‌نمایش هفت‌مرحله‌ای مستقل فقط از مسیر اختصاصی خودش قابل‌دسترسی است.

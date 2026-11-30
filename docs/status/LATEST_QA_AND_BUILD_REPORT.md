@@ -2,24 +2,34 @@
 
 تاریخ ممیزی: 2026-11-30
 
-## نتیجهٔ تأییدشدهٔ CI و Sprint بصری
+## نتیجهٔ CI و QA — گام‌های ۱ و ۲
 
-### خط مبنای پیش از Sprint
-- Commit: `30c50e05139dc114ba4fe2bc328144acb54b190f`.
-- Contracts: **PASS** — [Run 46417122905](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122905).
-- Android + Emulator: **PASS** — [Run 46417122452](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122452).
-- AndroidJUnitRunner: **36/36 تست PASS** روی Emulator API 30؛ شامل Room، Migration، Compose و Accessibility instrumentation.
-- Debug و unsigned Release APK، checksum و Instrumentation artifact آپلود شدند.
+### گیت گام ۱ — Run #93
+- Commit: `783c110ef6b4b2ee7c292a4646b5a251e735b21b`.
+- Contracts: **PASS** — [Run 46426278812](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46426278812).
+- Android + Room Instrumentation: **PASS** — [Run 46426278949](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46426278949).
+- AndroidJUnitRunner: **38/38 تست PASS**؛ JUnit، Lint، کامپایل AndroidTest، Debug و unsigned Release APK، checksum و Room schema registration همگی موفق بودند.
 
-### Sprint بصری گام ۱ — آخرین Commit کد
-- HEAD کد: `ce4126a3c428779d4923643148ebed0b7c84fcf1` روی `main`.
-- Contracts: **PASS** — [Run 46425704712](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704712).
-- Android: [Run 46425704610](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704610) — **در حال اجرا هنگام ثبت این گزارش**؛ Lint هنوز در حال اجرا بود و Build/Emulator نتیجهٔ قطعی نداشتند.
-- اصلاح مسیر Home Preview و متادیتای انتقال برگ در Pilot Pack انجام شد؛ Validator اکنون مقصد واقعی Navigation و تطابق Asset Manifest با Prompt Data را بررسی می‌کند.
-- سیستم Motion و Reduce Motion بر پایهٔ تنظیم Global اندروید و CompositionLocal اضافه شد. System setting فقط خوانده می‌شود؛ در Reduce Motion، حرکت پیوستهٔ Mascot متوقف می‌شود.
-- کامپوننت‌های مشترک Mascot، Token لمسی و World Stage Progress در Pilot تولیدی استفاده شده‌اند؛ منطق Answer Evaluation و Room v5 دست‌نخورده‌اند.
-- تست JVM برای سیاست Reduce Motion و دو تست Compose/Instrumentation برای semantics و Touch Target افزوده شدند.
-- نتیجهٔ Instrumentation جدید و تعداد نهایی تست‌ها هنوز **اعلام نشده**؛ تا پایان Run جاری، مقدار 36/36 فقط خط مبنای قبلی است.
+### گام ۲ — آخرین Commit کد
+- Commit: `a3a0590e85ee014aba6fb415dc526081ce2341d1` روی `main`.
+- Contracts: **PASS** — [Run 46464924524](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46464924524).
+- Android Job در [Run 46464924409](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46464924409): **PASS کامل** — JUnit، Lint، کامپایل AndroidTest، Debug/unsigned Release APK، SHA-256، Artifact و KSP Room schema registration موفق شدند.
+- Gradle JUnit: **PASS**.
+- Android Lint: **PASS**.
+- کامپایل AndroidTest: **PASS**.
+- Debug و unsigned Release APK: **PASS**؛ هر دو SHA-256 تولید و Artifact `math-adventure-android-apks` آپلود شد.
+- KSP Room schema registration: **PASS**؛ نسخه و Snapshot Room v5 تغییر نکرد.
+- Job دوم Room/Compose/Accessibility instrumentation روی Emulator هنوز **در حال اجرا** است؛ تعداد نهایی تست‌ها Pending باقی می‌ماند.
+- چهار تست Compose برای Tap-to-Count مهره/برگ، پنج‌خانه در Reduce Motion، خوشه Subitizing با انتخاب عدد، و بررسی برگ بدون مصرف پاسخ افزوده شده‌اند.
+- به علت Pending بودن Emulator، هنوز ادعای PASS برای تست‌های جدید Compose یا عدد نهایی instrumentation ارائه نمی‌شود. عدد تأییدشدهٔ قبلی 38/38 است.
+
+### ممیزی رفتار مسیر تولیدی
+- `a1` و `a5` از مسیر واقعی `ActivityPrompt.CountSequence` و همان `onTapObject` در Pilot استفاده می‌کنند؛ Tap برای تکمیل کافی است و سینی شمارش با ترتیب لمس فارسی پر می‌شود.
+- `a2`، `a3` و `a4` از مسیر واقعی `ActivityPrompt.CountTotal` رندر می‌شوند؛ بوم بررسی برگ از انتخاب عدد مجزا است.
+- گزینه‌های عددی حداقل 60dp هستند؛ Tokenها حداقل 48dp و برگ‌های باغچه 56dp حداقل دارند.
+- Reduce Motion برای Five Frame پرشدن مستقیم دارد؛ Bounce و انیمیشن پله‌ای به حرکت اجباری تبدیل نمی‌شوند.
+- پاسخ‌ها و semantics فارسی حفظ شده‌اند؛ Drag هیچ‌گاه جایگزین Tap نشده است.
+- `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، `contracts/` و Room v5 تغییر نکرده‌اند.
 
 ## Phase 5 — Release hardening
 

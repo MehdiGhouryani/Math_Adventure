@@ -2,32 +2,37 @@
 
 آخرین به‌روزرسانی: 2026-11-30
 
-## وضعیت جاری — Phase 5 Release Hardening و Sprint بصری گام ۱
+## وضعیت جاری — Phase 5 Release Hardening و Sprint بصری گام ۲
 
-**آخرین Commit کد Sprint:** `ce4126a3c428779d4923643148ebed0b7c84fcf1`  
+**آخرین Commit کد:** `a3a0590e85ee014aba6fb415dc526081ce2341d1`  
 **Branch:** `main` · **نسخهٔ Android:** `0.37.0`
 
-### خط مبنای تأییدشده پیش از Sprint
-- HEAD خط مبنا: `30c50e05139dc114ba4fe2bc328144acb54b190f`.
-- Contracts: [Run 46417122905](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122905) — PASS.
-- Android + Emulator: [Run 46417122452](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122452) — هر دو Job PASS؛ AndroidJUnitRunner برابر **36/36 تست PASS**.
-- APKهای Debug و unsigned Release همراه SHA-256 به‌عنوان Artifact ثبت شدند؛ Release امضاشده نیست.
+### گیت گام ۱ — تأییدشده
+- Run #93، Commit `783c110ef6b4b2ee7c292a4646b5a251e735b21b`: [Android pilot build](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46426278949) و [Contracts](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46426278812) هر دو PASS شدند.
+- Android Job و Room Instrumentation هر دو PASS؛ AndroidJUnitRunner برابر **38/38 تست PASS** ثبت کرد. Lint، کامپایل AndroidTest، ساخت Debug و unsigned Release APK، checksum و Room schema registration نیز موفق بودند.
 
-### وضعیت Sprint بصری — گام ۱
-- مسیر دکمهٔ پیش‌نمایش در Home اکنون مستقیماً به `COUNTING_VERTICAL_SLICE` می‌رود؛ Validator مقصد واقعی Callback را بررسی می‌کند.
-- متادیتای `g1-counting-001-a5` با Prompt هماهنگ شد: `leaf.token` و Alt فارسی «برگ کوچک سبز».
-- `MathAdventureMotion.kt`، `LocalReduceMotion` و مشاهده‌گر `Settings.Global.ANIMATOR_DURATION_SCALE` اضافه شدند؛ مقدار صفر Reduce Motion را فعال می‌کند و تنظیم سیستم فقط خوانده می‌شود.
-- `AnimatedMascotView`، `TactileMathToken` و `WorldStageProgressBar` در UI تولیدی Pilot به‌کار رفته‌اند؛ شمارش، گروه‌های ترکیب، راهنمای مسکات، بازخورد خطای ملایم و Progress مسیر از آن‌ها استفاده می‌کنند.
-- انیمیشن‌های انتخاب و تغییر اندازه در Rendererهای Number Path، Pattern، Story Choice و Progress به سیاست مشترک Motion متصل شدند. در Reduce Motion، تنفس/Pulse نامحدود مسکات کاملاً متوقف و انتقال‌ها کوتاه/کم‌حرکت می‌شوند.
-- `ActivityAnswerEvaluator`، Activity IDها، مدل پاسخ، Room v5 و Migrationها تغییر نکرده‌اند.
-- تست JVM سیاست Reduce Motion و دو تست Compose/Instrumentation برای Token و Mascot اضافه شده‌اند.
+### گام ۲ — هسته شمارش در Pilot تولیدی
+- مرجع تولیدی: `PilotActivityScreen` + `ActivityPromptRenderer` + `ui/activities/CountingActivityRenderers.kt` + `pilot_pack_01.sample.json`. مسیر Preview مستقل جایگزین مسیر Pilot نشده است.
+- **a1 / a5:** مهره‌ها و برگ‌ها از `TactileMathToken` استفاده می‌کنند؛ شمارهٔ ترتیب لمس با رقم فارسی روی شیء ظاهر می‌شود و `CountProgressTray` سینی شمارش را هم‌زمان پر می‌کند. لمس همچنان مسیر اصلی و کافی تکمیل است.
+- **a2:** پنج برگ در بوم باغچه با بردار برگ لایه‌دار، رنگ/سایهٔ گیاهی و حالت بررسی/برجسته‌سازی قابل لمس نمایش داده می‌شوند. لمس برگ فقط حالت بررسی را عوض می‌کند و پاسخ عددی را ارسال نمی‌کند.
+- **a3:** سه مهره در خوشهٔ دیداری خلوت با هدف لمسی بزرگ نمایش داده می‌شوند؛ گزینه‌های عددی فارسی همچنان دکمه‌های لمسی ۶۰dp هستند.
+- **a4:** قاب چوبی پنج‌خانه با مرزبندی روشن، پرشدن پله‌ای در حالت عادی و نمایش مستقیم در `LocalReduceMotion=true` ساخته شد؛ تعداد خانه‌های پر به فارسی و در semantics قابل فهم است.
+- **PilotActivityScreen:** وضعیت عادی/لمس به `idle/point`، Hint به `hint`، پاسخ نادرست به `surprise` همراه Gentle Shake ملایم موجود، پاسخ درست به `success` و انتقال `a5` به `celebrate` متصل شد. `WorldStageProgressBar` مسیر تولیدی همچنان حفظ شده است.
+- برگ و مهره از نظر شکل، رنگ، سایه و بافت بصری متمایزند. همهٔ حرکت‌ها از Motion مشترک تبعیت می‌کنند؛ در Reduce Motion پرشدن قاب مستقیم و Bounce متوقف می‌شود.
+- Drag اضافه یا اجباری نشده؛ هیچ Streak، جان، سکه، فروشگاه، Loot Box یا Leaderboard ساخته نشده است.
+- `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، قراردادهای `contracts/`، پاسخ‌های Pilot Pack، Room v5 و Migrationها بدون تغییر شکستنده باقی مانده‌اند.
 
-### وضعیت CI روی آخرین Commit کد
-- Contracts: [Run 46425704712](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704712) — **PASS** روی `ce4126a`.
-- Android: [Run 46425704610](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704610) — در زمان به‌روزرسانی این سند **در حال اجرا** است؛ نتیجهٔ Build، APK و Emulator هنوز تأیید نشده است.
-- CIهای میانی Sprint چند خطای Validator/کامپایل را آشکار کردند؛ اصلاح شدند و نتیجهٔ نهایی فقط بر اساس اجرای Commit جاری اعلام می‌شود.
-- Room همچنان v5 است؛ محتوای ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند تأیید آموزگار است.
-- Tag انتشار ساخته نشده است؛ APK انتشار unsigned باقی می‌ماند تا signing و بررسی سیاست/حریم خصوصی انجام شود.
+### تست و CI گام ۲
+- چهار تست Compose به `DomainActivityBoardsTest` افزوده شد:
+  1. `countingSequenceShowsPersianTapOrderAndProgressForBeadsAndLeavesWithReduceMotion`
+  2. `fiveFrameFillsImmediatelyWithReduceMotionAndKeepsNumberChoiceTappable`
+  3. `subitizingClusterUsesLargePersianNumberChoicesOnProductionPromptPath`
+  4. `gardenLeafInspectionDoesNotConsumeAnswerAndNumberChoiceStillSubmits`
+- Validator Android Foundation اکنون کامپوننت‌های جدید `CountProgressTray`، `GardenCountTotalBoard`، `SubitizingDotsBoard`، `FiveFrameBoard` و سیاست Bounce/Reduce Motion را کنترل می‌کند.
+- Contracts Run #95 روی Commit `a3a0590`: [PASS](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46464924524).
+- Android Job در Run #95: **PASS کامل** — JUnit، Lint، کامپایل AndroidTest، Debug/unsigned Release APK، checksum هر دو APK، Artifact و KSP Room schema registration موفق شدند. [Run 46464924409](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46464924409).
+- Job دوم `room-instrumentation` در Run #95 هنوز در حال اجرای تست‌های Room/Compose/Accessibility روی Emulator است؛ نتیجه و تعداد نهایی تست‌ها تا پایان آن اعلام نمی‌شود. خط مبنای تأییدشدهٔ Step 1 برابر 38/38 بود.
+- محتوای آموزشی ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند تأیید آموزگار است. APK Release unsigned است و Tag انتشار ساخته نشده است.
 
 ### سخت‌سازی انتشار
 - `isMinifyEnabled=true` و `isShrinkResources=true` در Release.
