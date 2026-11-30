@@ -37,6 +37,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -100,6 +101,8 @@ internal fun CurriculumMapScreen(
     onOpenLesson: (String) -> Unit,
     onBack: () -> Unit,
 ) {
+    val orderedWorlds = remember(curriculum.worlds) { curriculum.worlds.sortedBy { it.order } }
+    val sectionsByWorld = remember(curriculum.sections) { curriculum.sections.groupBy { it.worldId } }
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
             modifier = Modifier.fillMaxSize().padding(insets).padding(horizontal = 18.dp, vertical = 14.dp).verticalScroll(rememberScrollState()),
@@ -132,14 +135,16 @@ internal fun CurriculumMapScreen(
                     }
                 }
             }
-            curriculum.worlds.sortedBy { it.order }.forEach { world ->
-                WorldRoadmapCard(
-                    world = world,
-                    sections = curriculum.sections.filter { it.worldId == world.worldId }.sortedBy { it.sectionNumber },
-                    lessons = lessons,
-                    completedActivityIds = completedActivityIds,
-                    onOpenLesson = onOpenLesson,
-                )
+            orderedWorlds.forEach { world ->
+                key(world.worldId) {
+                    WorldRoadmapCard(
+                        world = world,
+                        sections = sectionsByWorld[world.worldId].orEmpty().sortedBy { it.sectionNumber },
+                        lessons = lessons,
+                        completedActivityIds = completedActivityIds,
+                        onOpenLesson = onOpenLesson,
+                    )
+                }
             }
             Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(18.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
                 Text(
@@ -217,13 +222,17 @@ internal fun WorldRoadmapCard(
             if (expanded) {
                 Text(world.descriptionFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
                 sections.forEach { section ->
-                    val sectionLessons = lessons.filter { section.sectionNumber in it.relatedSections }
-                    CurriculumSectionRow(
-                        section = section,
-                        lessons = sectionLessons,
-                        completedActivityIds = completedActivityIds,
-                        onOpenLesson = onOpenLesson,
-                    )
+                    key(section.sectionNumber) {
+                        val sectionLessons = remember(lessons, section.sectionNumber) {
+                            lessons.filter { section.sectionNumber in it.relatedSections }
+                        }
+                        CurriculumSectionRow(
+                            section = section,
+                            lessons = sectionLessons,
+                            completedActivityIds = completedActivityIds,
+                            onOpenLesson = onOpenLesson,
+                        )
+                    }
                 }
                 Text(world.statusLabelFa, style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
             }
@@ -238,9 +247,13 @@ internal fun CurriculumSectionRow(
     completedActivityIds: Set<String>,
     onOpenLesson: (String) -> Unit,
 ) {
-    val availableLessons = if (section.sectionNumber in 1..5) lessons.filter { it.activityIds.isNotEmpty() } else emptyList()
-    val totalActivityCount = availableLessons.sumOf { it.activityIds.size }
-    val completedCount = availableLessons.sumOf { lesson -> lesson.activityIds.count { it in completedActivityIds } }
+    val availableLessons = remember(section.sectionNumber, lessons) {
+        if (section.sectionNumber in 1..5) lessons.filter { it.activityIds.isNotEmpty() } else emptyList()
+    }
+    val totalActivityCount = remember(availableLessons) { availableLessons.sumOf { it.activityIds.size } }
+    val completedCount = remember(availableLessons, completedActivityIds) {
+        availableLessons.sumOf { lesson -> lesson.activityIds.count { it in completedActivityIds } }
+    }
     val statusText = when {
         availableLessons.isEmpty() -> "در حال توسعه"
         completedCount == totalActivityCount && completedCount > 0 -> "همهٔ فعالیت‌های ثبت‌شده تکمیل شده‌اند"

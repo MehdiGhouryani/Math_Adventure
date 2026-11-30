@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -80,6 +82,7 @@ internal fun ReviewLibraryScreen(
     onBack: () -> Unit,
     onSelectActivity: (ActivityTask) -> Unit,
 ) {
+    val lessonGroups = remember(activities) { activities.groupBy { it.lessonId to it.lessonTitleFa }.values.map { it.toList() } }
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
             modifier = Modifier
@@ -105,12 +108,12 @@ internal fun ReviewLibraryScreen(
                     )
                 }
             }
-            if (activities.isEmpty()) {
+            if (lessonGroups.isEmpty()) {
                 Surface(color = AdventurePalette.surface, shape = MaterialTheme.shapes.large, border = BorderStroke(1.dp, AdventurePalette.border)) {
                     Text("هنوز فعالیتی برای مرور آماده نیست.", modifier = Modifier.padding(18.dp), color = AdventurePalette.ink)
                 }
             } else {
-                activities.groupBy { it.lessonId to it.lessonTitleFa }.values.forEach { lessonActivities ->
+                lessonGroups.forEach { lessonActivities ->
                     val firstActivity = lessonActivities.first()
                     val sectionNumber = firstActivity.relatedSections.firstOrNull() ?: 1
                     val worldOrder = ((sectionNumber - 1) / 5 + 1).coerceIn(1, 5)
@@ -136,6 +139,7 @@ internal fun ReviewLibraryScreen(
                                 }
                             }
                             lessonActivities.forEachIndexed { index, activity ->
+                                key(activity.activityId) {
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
                                     color = AdventurePalette.cream,
@@ -165,10 +169,11 @@ internal fun ReviewLibraryScreen(
                                         }
                                         OutlinedButton(
                                             onClick = { onSelectActivity(activity) },
-                                            modifier = Modifier.height(48.dp),
+                                            modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 56.dp),
                                             shape = RoundedCornerShape(14.dp),
                                         ) { Text("بازی") }
                                     }
+                                }
                                 }
                             }
                         }

@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -127,10 +128,11 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(20.dp),
+        border = BorderStroke(1.dp, AdventurePalette.border),
     ) {
         Column(
-            modifier = Modifier.padding(if (compact) 14.dp else 18.dp),
+            modifier = Modifier.fillMaxWidth().padding(if (compact) 14.dp else 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
@@ -145,7 +147,7 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
                 color = AdventurePalette.ink,
             )
             trail.lessons.forEachIndexed { index, lesson ->
-                LessonTrailRow(index + 1, lesson)
+                key(lesson.titleFa) { LessonTrailRow(index + 1, lesson) }
             }
             if (!compact) {
                 Text(

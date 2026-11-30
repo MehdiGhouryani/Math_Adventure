@@ -20,7 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
@@ -32,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -77,6 +77,7 @@ import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
 import com.mathadventure.app.ui.components.WorldStageProgressBar
+import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
 
 @Composable
@@ -92,11 +93,11 @@ internal fun LessonIntroScreen(
         containerColor = AdventurePalette.cream,
         bottomBar = {
             Surface(color = AdventurePalette.surface, tonalElevation = 4.dp, shadowElevation = 5.dp) {
-                Button(
+                Tactile3DButton(
+                    labelFa = "شروع بازی!",
                     onClick = onStart,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(20.dp),
-                ) { Text("شروع بازی!", style = MaterialTheme.typography.titleLarge) }
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                )
             }
         },
     ) { insets ->
@@ -198,15 +199,17 @@ internal fun LessonCompleteScreen(
                 ) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         Text("شواهد ثبت‌شدهٔ مهارت‌ها", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
-                        evidenceLines.forEach { line -> Text(line, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink) }
+                        evidenceLines.forEachIndexed { index, line -> key("evidence-$index") { Text(line, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink) } }
                         Text("این گزارش خلاصهٔ تلاش و راهنمایی است و به‌تنهایی نشان‌دهندهٔ تسلط نیست.", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
                     }
                 }
             }
             Spacer(Modifier.height(20.dp))
-            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
-                Text("شواهد را دیدم؛ ادامهٔ ماجراجویی", style = MaterialTheme.typography.titleMedium)
-            }
+            Tactile3DButton(
+                labelFa = "شواهد را دیدم؛ ادامهٔ ماجراجویی",
+                onClick = onContinue,
+                modifier = Modifier.fillMaxWidth(),
+            )
             TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
         }
     }
@@ -266,9 +269,11 @@ internal fun CompletionScreen(
             Spacer(Modifier.height(14.dp))
             LearningTrailCard(learningTrail, compact = true)
             Spacer(Modifier.height(20.dp))
-            Button(onClick = onRestart, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
-                Text("شروع دوباره از ابتدا", style = MaterialTheme.typography.titleMedium)
-            }
+            Tactile3DButton(
+                labelFa = "شروع دوباره از ابتدا",
+                onClick = onRestart,
+                modifier = Modifier.fillMaxWidth(),
+            )
             OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(18.dp)) {
                 Text("انتخاب یک فعالیت برای مرور")
             }

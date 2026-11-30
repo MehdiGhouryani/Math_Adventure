@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import com.mathadventure.app.ui.components.TactileMathToken
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.Tactile3DButton
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -667,6 +668,94 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ رنگی").performClick()
         composeRule.runOnIdle { assertEquals("lesson-two", opened) }
+    }
+
+    @Test
+    fun tactilePrimaryButtonIsReadableAndTapAccessibleAt360RtlFontScaleWithReduceMotion() {
+        var tapped = false
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        Tactile3DButton(
+                            labelFa = "شروع ماجراجویی",
+                            onClick = { tapped = true },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("شروع ماجراجویی")
+            .assertExists()
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(true, tapped) }
+    }
+
+    @Test
+    fun pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion() {
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PilotBottomFeedbackPanel(
+                            hintFa = "از روی تعداد برگ‌ها دوباره بشمار.",
+                            feedbackTitleFa = "یک‌بار دیگر نگاه کن",
+                            feedbackMessageFa = "هر برگ را فقط یک بار بشمار.",
+                            feedbackStrategyFa = "از سمت راست شروع کن و یکی‌یکی پیش برو.",
+                            isCorrect = false,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assertExists()
+        composeRule.onNodeWithText("یک‌بار دیگر نگاه کن").assertExists()
+        composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertExists()
+    }
+
+    @Test
+    fun windingGardenPathKeepsCircularNodesAccessibleInRtlWithReduceMotion() {
+        var opened: String? = null
+        val lessons = listOf(
+            LessonContent("spiral-one", "باغ نخست", "شمارش", listOf("s1"), listOf(1), listOf("p1")),
+            LessonContent("spiral-two", "باغ دوم", "الگو", listOf("s2"), listOf(1), listOf("p2")),
+            LessonContent("spiral-three", "باغ سوم", "شکل", listOf("s3"), listOf(1), listOf("p3")),
+            LessonContent("spiral-four", "باغ چهارم", "داده", listOf("s4"), listOf(1), listOf("p4")),
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        AdventureLessonPath(lessons, setOf("p1")) { opened = it }
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("درس باغ نخست").assertExists().assertHeightIsAtLeast(70.dp)
+        composeRule.onNodeWithContentDescription("درس باغ دوم")
+            .assertExists()
+            .assertHeightIsAtLeast(70.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals("spiral-two", opened) }
+        composeRule.onNodeWithText("این بخش از باغچه شکوفا شد").assertExists()
+        composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
     }
 
 }

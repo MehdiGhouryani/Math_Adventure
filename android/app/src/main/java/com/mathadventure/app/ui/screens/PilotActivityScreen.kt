@@ -74,6 +74,7 @@ import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
 
 @Composable
@@ -94,10 +95,10 @@ internal fun PilotActivityScreen(
 ) {
     val task = state.currentActivity ?: return
     val hintsUsed = state.currentHintsUsed
-    val lesson = state.pack?.lessons?.firstOrNull { it.lessonId == task.lessonId }
-    val lessonActivities = state.activities.filter { it.lessonId == task.lessonId }
-    val lessonStep = (lessonActivities.indexOfFirst { it.activityId == task.activityId } + 1).coerceAtLeast(1)
-    val lessonActivityCount = lessonActivities.size.coerceAtLeast(1)
+    val lesson = remember(state.pack, task.lessonId) { state.pack?.lessons?.firstOrNull { it.lessonId == task.lessonId } }
+    val lessonActivities = remember(state.activities, task.lessonId) { state.activities.filter { it.lessonId == task.lessonId } }
+    val lessonStep = remember(lessonActivities, task.activityId) { (lessonActivities.indexOfFirst { it.activityId == task.activityId } + 1).coerceAtLeast(1) }
+    val lessonActivityCount = remember(lessonActivities) { lessonActivities.size.coerceAtLeast(1) }
     val stage = lesson?.stageMap?.firstOrNull { it.stageId == task.stageId }
     val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
@@ -143,34 +144,47 @@ internal fun PilotActivityScreen(
                     shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        if (state.isCurrentCorrect) {
-                            PrimaryAction(
-                                labelFa = when {
-                                    state.isReviewMode -> "پایان مرور"
-                                    lessonStep == lessonActivityCount -> "پایان درس"
-                                    else -> "فعالیت بعدی"
-                                },
-                                onClick = onNext,
-                            )
-                        } else {
-                            if (state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT) {
-                                OutlinedButton(
-                                    onClick = onRetry,
-                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                ) { Text("دوباره تلاش کن") }
+                        PilotBottomFeedbackPanel(
+                            hintFa = state.currentHint,
+                            feedbackTitleFa = state.currentFeedback?.titleFa,
+                            feedbackMessageFa = state.currentFeedback?.messageFa,
+                            feedbackStrategyFa = state.currentFeedback?.strategyFa,
+                            isCorrect = state.isCurrentCorrect,
+                        )
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (state.isCurrentCorrect) {
+                                Tactile3DButton(
+                                    labelFa = when {
+                                        state.isReviewMode -> "پایان مرور"
+                                        lessonStep == lessonActivityCount -> "پایان درس"
+                                        else -> "فعالیت بعدی"
+                                    },
+                                    onClick = onNext,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            } else {
+                                if (state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT) {
+                                    OutlinedButton(
+                                        onClick = onRetry,
+                                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                                        shape = RoundedCornerShape(16.dp),
+                                    ) { Text("دوباره تلاش کن") }
+                                }
+                                Tactile3DButton(
+                                    labelFa = "راهنمایی ${hintsUsed.toPersianDigits()}/${task.hintsFa.size.toPersianDigits()}",
+                                    onClick = onRevealHint,
+                                    enabled = hintsUsed < task.hintsFa.size,
+                                    modifier = Modifier.weight(1f),
+                                )
                             }
-                            OutlinedButton(
-                                onClick = onRevealHint,
-                                enabled = hintsUsed < task.hintsFa.size,
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                shape = RoundedCornerShape(16.dp),
-                            ) { Text("راهنمایی ${hintsUsed.toPersianDigits()}/${task.hintsFa.size.toPersianDigits()}") }
                         }
                     }
                 }
@@ -282,17 +296,49 @@ internal fun PilotActivityScreen(
                         visualFirst = isVisualFirstStage,
                     )
                 }
-                state.currentHint?.let { hint -> HintPanel(hintFa = hint) }
-                state.currentFeedback?.let { feedback ->
-                    FeedbackPanel(
-                        feedback = feedback,
-                        isCorrect = state.isCurrentCorrect,
-                        compactStudent = isVisualFirstStage,
-                        shakeTrigger = if (
-                            state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT
-                        ) 1 else 0,
-                    )
-                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun PilotBottomFeedbackPanel(
+    hintFa: String?,
+    feedbackTitleFa: String?,
+    feedbackMessageFa: String?,
+    feedbackStrategyFa: String?,
+    isCorrect: Boolean,
+) {
+    val hasHint = !hintFa.isNullOrBlank()
+    val hasFeedback = !feedbackTitleFa.isNullOrBlank() || !feedbackMessageFa.isNullOrBlank() ||
+        !feedbackStrategyFa.isNullOrBlank()
+    if (!hasHint && !hasFeedback) return
+
+    Surface(
+        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
+            contentDescription = "پنل بازخورد پایین"
+        },
+        color = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.softBlue,
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, AdventurePalette.border),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (hasHint) {
+                Text("یک راهنمایی", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
+                Text(hintFa.orEmpty(), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
+            }
+            if (!feedbackTitleFa.isNullOrBlank()) {
+                Text(feedbackTitleFa, style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
+            }
+            if (!feedbackMessageFa.isNullOrBlank()) {
+                Text(feedbackMessageFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
+            }
+            if (!feedbackStrategyFa.isNullOrBlank()) {
+                Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+                Text(feedbackStrategyFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
             }
         }
     }

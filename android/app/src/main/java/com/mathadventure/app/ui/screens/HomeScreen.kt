@@ -93,8 +93,10 @@ internal fun HomeScreen(
         state.completedActivityIds,
         state.skillEvidence,
     ) { state.learningTrail }
-    val active = state.latestSession?.status == PilotProgressRepository.STATUS_ACTIVE
-    val canStart = !state.isLoading && state.errorMessage == null && state.activities.isNotEmpty()
+    val active = remember(state.latestSession?.status) { state.latestSession?.status == PilotProgressRepository.STATUS_ACTIVE }
+    val canStart = remember(state.isLoading, state.errorMessage, state.activities) {
+        !state.isLoading && state.errorMessage == null && state.activities.isNotEmpty()
+    }
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
             modifier = Modifier
