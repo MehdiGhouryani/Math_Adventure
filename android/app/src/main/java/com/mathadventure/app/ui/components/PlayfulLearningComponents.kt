@@ -68,19 +68,35 @@ internal fun AnimatedMascotView(
     modifier: Modifier = Modifier.size(64.dp),
 ) {
     val reduceMotion = LocalReduceMotion.current
-    val transition = rememberInfiniteTransition(label = "mascot-breathing")
-    val breathingScale by transition.animateFloat(
-        initialValue = 1f,
-        targetValue = if (reduceMotion) 1f else 1.018f,
-        animationSpec = infiniteRepeatable(tween(1700), repeatMode = RepeatMode.Reverse),
-        label = "mascot-breathing-scale",
-    )
-    val hintGlowAlpha by transition.animateFloat(
-        initialValue = 0.14f,
-        targetValue = if (reduceMotion) 0.14f else 0.28f,
-        animationSpec = infiniteRepeatable(tween(1100), repeatMode = RepeatMode.Reverse),
-        label = "mascot-hint-glow",
-    )
+    val breathingScale: Float
+    val hintGlowAlpha: Float
+    if (reduceMotion) {
+        // Do not start an infinite transition at all when system motion is reduced.
+        breathingScale = 1f
+        hintGlowAlpha = 0.18f
+    } else {
+        val transition = rememberInfiniteTransition(label = "mascot-breathing")
+        val animatedScale by transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.018f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1700),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "mascot-breathing-scale",
+        )
+        val animatedGlow by transition.animateFloat(
+            initialValue = 0.14f,
+            targetValue = 0.28f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1100),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "mascot-hint-glow",
+        )
+        breathingScale = animatedScale
+        hintGlowAlpha = animatedGlow
+    }
 
     Box(
         modifier = modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
