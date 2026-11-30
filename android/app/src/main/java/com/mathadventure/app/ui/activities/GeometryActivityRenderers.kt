@@ -6,6 +6,7 @@ import com.mathadventure.app.core.learning.ActivityAccessibilityText
 
 
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -44,6 +46,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
 import kotlin.math.atan2
 
 @Composable
@@ -124,6 +128,8 @@ private fun ShapeFeatureGlyph(shapeId: String, feature: String, selectedIndices:
         "square" -> listOf(Offset(0.18f, 0.15f), Offset(0.82f, 0.15f), Offset(0.82f, 0.85f), Offset(0.18f, 0.85f))
         else -> listOf(Offset(0.13f, 0.2f), Offset(0.87f, 0.2f), Offset(0.87f, 0.8f), Offset(0.13f, 0.8f))
     }
+    val reduceMotion = LocalReduceMotion.current
+    val emphasis by animateFloatAsState(if (selectedIndices.isEmpty()) 1f else 1.22f, animationSpec = mathAdventureMotionSpec(reduceMotion), label = "shape-feature-highlight")
     Canvas(Modifier.fillMaxWidth().height(128.dp).semantics {
         contentDescription = when (shapeId) { "triangle" -> "مثلث"; "square" -> "مربع"; else -> "مستطیل" } + " با ${selectedIndices.size.toPersianDigits()} ${featureLabelFa(feature)} مشخص‌شده"
     }) {
@@ -142,12 +148,12 @@ private fun ShapeFeatureGlyph(shapeId: String, feature: String, selectedIndices:
                     if (index in selectedIndices) {
                         val start = pixelPoints[index]
                         val end = pixelPoints[(index + 1) % pixelPoints.size]
-                        drawLine(AdventurePalette.orange, start, end, strokeWidth = 7.dp.toPx())
+                        drawLine(Color(0xFFFFA64D), start, end, strokeWidth = 6.dp.toPx() * emphasis)
                     }
                 }
             } else {
                 pixelPoints.forEachIndexed { index, point ->
-                    if (index in selectedIndices) drawCircle(AdventurePalette.orange, radius = 9.dp.toPx(), center = point)
+                    if (index in selectedIndices) { drawCircle(Color(0xFFFFD08A), radius = 14.dp.toPx() * emphasis, center = point); drawCircle(Color(0xFFE28B37), radius = 8.dp.toPx() * emphasis, center = point) }
                 }
             }
         }

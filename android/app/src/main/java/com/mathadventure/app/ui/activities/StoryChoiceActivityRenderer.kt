@@ -6,6 +6,7 @@ package com.mathadventure.app.ui
 
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -79,10 +82,12 @@ internal fun StoryChoiceBoard(
             )
             val outline by animateColorAsState(
                 if (selected) AdventurePalette.teal else AdventurePalette.border,
+                animationSpec = mathAdventureMotionSpec(reduceMotion),
                 label = "story-choice-outline",
             )
+            val symbolScale by animateFloatAsState(if (selected) 1.12f else 1f, animationSpec = mathAdventureMotionSpec(reduceMotion), label = "story-choice-symbol-land")
             Surface(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 66.dp)
+                modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp)
                     .semantics {
                         contentDescription = "$symbol، ${option.labelFa}"
                         role = Role.Button
@@ -102,10 +107,31 @@ internal fun StoryChoiceBoard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Surface(color = AdventurePalette.softBlue, shape = CircleShape) {
-                        Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) { Text(symbol, fontSize = 25.sp, color = AdventurePalette.tealDark, textAlign = TextAlign.Center) }
+                    Surface(
+                        color = when (option.visualType) {
+                            "combine" -> Color(0xFFFFE8C4)
+                            "remove" -> Color(0xFFFFE3DC)
+                            "equal" -> Color(0xFFDDF1E4)
+                            "not_equal" -> Color(0xFFE1ECFA)
+                            else -> AdventurePalette.softBlue
+                        },
+                        shape = RoundedCornerShape(15.dp),
+                        modifier = Modifier.size(58.dp).graphicsLayer { scaleX = symbolScale; scaleY = symbolScale },
+                    ) {
+                        Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) { Text(symbol, fontSize = 31.sp, color = AdventurePalette.tealDark, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold) }
                     }
-                    Text(option.labelFa, modifier = Modifier.weight(1f), color = AdventurePalette.ink, textAlign = TextAlign.Start)
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(option.labelFa, color = AdventurePalette.ink, textAlign = TextAlign.Start, fontWeight = FontWeight.SemiBold)
+                        Text(when (option.visualType) {
+                            "combine" -> "دو دسته کنار هم"
+                            "remove" -> "برداشتن از یک دسته"
+                            "equal" -> "مقدارهای برابر"
+                            "not_equal" -> "مقدارهای نابرابر"
+                            "greater_than" -> "بزرگ‌تر بودن"
+                            "less_than" -> "کوچک‌تر بودن"
+                            else -> "به تصویر نگاه کن و انتخاب کن"
+                        }, color = AdventurePalette.muted, style = MaterialTheme.typography.labelSmall)
+                    }
                     if (selected) Text("✓", color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
                 }
             }

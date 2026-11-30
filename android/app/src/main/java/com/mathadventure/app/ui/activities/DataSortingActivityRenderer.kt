@@ -5,6 +5,8 @@ package com.mathadventure.app.ui
 
 
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,6 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -42,6 +45,9 @@ import androidx.compose.ui.unit.sp
 import com.mathadventure.app.core.learning.DataSortingEngine
 import com.mathadventure.app.core.learning.SortItem
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 @Composable
 internal fun CategorySortingBoard(
@@ -90,7 +96,7 @@ internal fun CategorySortingBoard(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
     ) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp).animateContentSizeForMotion(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (showPromptText) {
                 Text(questionFa, color = AdventurePalette.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(), fontWeight = FontWeight.SemiBold)
                 Text(
@@ -107,8 +113,10 @@ internal fun CategorySortingBoard(
                     items.forEach { item ->
                         val isSelected = state.selectedItemId == item.itemId
                         val assignedCategoryLabel = categories.firstOrNull { it.first == state.assignments[item.itemId] }?.second
+                        val itemScale by animateFloatAsState(if (isSelected) 1.045f else 1f, animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current), label = "sorting-item-bounce")
+                        val itemBackground by animateColorAsState(if (isSelected) AdventurePalette.softOrange else AdventurePalette.surface, animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current), label = "sorting-item-background")
                         Surface(
-                            modifier = Modifier
+                            modifier = Modifier.graphicsLayer { scaleX = itemScale; scaleY = itemScale }
                                 .height(56.dp)
                                 .clickable(enabled = enabled, role = Role.Button) {
                                     val next = DataSortingEngine.selectItem(state, item.itemId)
@@ -119,7 +127,7 @@ internal fun CategorySortingBoard(
                                     contentDescription = item.itemLabelFa
                                     stateDescription = if (isSelected) "انتخاب شده" else "انتخاب نشده"
                                 },
-                            color = if (isSelected) AdventurePalette.softOrange else AdventurePalette.surface,
+                            color = itemBackground,
                             shape = RoundedCornerShape(14.dp),
                             border = androidx.compose.foundation.BorderStroke(2.dp, if (isSelected) AdventurePalette.orange else AdventurePalette.border),
                         ) {
@@ -140,10 +148,13 @@ internal fun CategorySortingBoard(
             if (showPromptText) Text("حالا دستهٔ مناسب را لمس کن", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
             categories.forEach { (categoryId, labelFa) ->
                 val assignedItems = items.filter { state.assignments[it.itemId] == categoryId }
+                val basketScale by animateFloatAsState(if (assignedItems.isEmpty()) 1f else 1.025f, animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current), label = "sorting-basket-arrival")
+                val basketBackground by animateColorAsState(if (state.selectedItemId != null) AdventurePalette.softBlue else AdventurePalette.surface, animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current), label = "sorting-basket-highlight")
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 64.dp)
+                        .graphicsLayer { scaleX = basketScale; scaleY = basketScale }
                         .clickable(enabled = enabled && state.selectedItemId != null, role = Role.Button) {
                             val next = DataSortingEngine.assignSelected(state, categoryId)
                             if (next != state) {
@@ -155,7 +166,7 @@ internal fun CategorySortingBoard(
                             contentDescription = "دستهٔ $labelFa"
                             stateDescription = "${assignedItems.size.toPersianDigits()} شیء"
                         },
-                    color = if (state.selectedItemId != null) AdventurePalette.softBlue else AdventurePalette.surface,
+                    color = basketBackground,
                     shape = RoundedCornerShape(15.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
                 ) {

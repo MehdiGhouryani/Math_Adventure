@@ -6,6 +6,7 @@ package com.mathadventure.app.ui
 
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -58,8 +60,14 @@ internal fun PatternStrip(sequence: List<String>, repeatingUnit: List<String>) {
             maxItemsInEachRow = 5,
         ) {
             sequence.forEachIndexed { index, value ->
-                val inFirstUnit = index < repeatingUnit.size
+                val inFirstUnit = repeatingUnit.isNotEmpty() && index < repeatingUnit.size
+                val unitScale by animateFloatAsState(
+                    if (inFirstUnit) 1.045f else 1f,
+                    animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current),
+                    label = "pattern-repeat-unit-emphasis",
+                )
                 Surface(
+                    modifier = Modifier.graphicsLayer { scaleX = unitScale; scaleY = unitScale },
                     color = if (inFirstUnit) AdventurePalette.softOrange else AdventurePalette.softGreen,
                     shape = RoundedCornerShape(12.dp),
                     border = androidx.compose.foundation.BorderStroke(
@@ -117,7 +125,14 @@ internal fun PatternChoiceBoard(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        Text("کدام گزینه ادامهٔ الگو را نشان می‌دهد؟", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
+        Surface(
+            color = if (selectedOption.isBlank()) AdventurePalette.softOrange.copy(alpha = 0.48f) else AdventurePalette.softGreen.copy(alpha = 0.65f),
+            shape = RoundedCornerShape(14.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.orange.copy(alpha = 0.55f)),
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = "جای خالی الگو؛ هالهٔ راهنما، گزینهٔ ادامه را انتخاب کن" },
+        ) {
+            Text("جای خالی الگو · کدام قطعه می‌آید؟", modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp), style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark)
+        }
         options.forEachIndexed { index, option ->
             val selected = selectedOption == option
             val background by animateColorAsState(
@@ -126,10 +141,16 @@ internal fun PatternChoiceBoard(
             )
             val outline by animateColorAsState(
                 if (selected) AdventurePalette.teal else AdventurePalette.border,
+                animationSpec = mathAdventureMotionSpec(reduceMotion),
                 label = "pattern-choice-outline",
             )
+            val choiceScale by animateFloatAsState(
+                if (selected) 1.035f else 1f,
+                animationSpec = mathAdventureMotionSpec(reduceMotion),
+                label = "pattern-choice-spring",
+            )
             Surface(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).graphicsLayer { scaleX = choiceScale; scaleY = choiceScale }
                     .semantics {
                         contentDescription = "گزینهٔ ${(index + 1).toPersianDigits()}: ${answerLabels[option] ?: option.toPatternNameFa()}"
                         role = Role.Button
