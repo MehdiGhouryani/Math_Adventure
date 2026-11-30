@@ -329,7 +329,7 @@ internal fun PilotActivityScreen(
                 }
             }
         }
-    }    }
+    }
 }
 
 @Composable
