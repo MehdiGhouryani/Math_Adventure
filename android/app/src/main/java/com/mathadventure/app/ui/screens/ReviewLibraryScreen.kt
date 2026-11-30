@@ -133,7 +133,7 @@ internal fun ReviewLibraryScreen(
                     ) {
                         Column(Modifier.fillMaxWidth().padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                ImageArtwork(worldArt, "تصویر جهان $worldOrder", Modifier.size(66.dp))
+                                ImageArtwork(worldArt, "تصویر جهان ${worldOrder.toPersianDigits()}", Modifier.size(66.dp))
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                     Text(firstActivity.lessonTitleFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
                                     Text("${lessonActivities.size.toPersianDigits()} تمرین در این درس", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)

@@ -324,8 +324,9 @@ internal fun AdventureLessonPath(
             ) {
                 Canvas(Modifier.fillMaxSize()) {
                     if (ordered.size > 1) {
-                        val logicalEndX = if (layoutDirection == LayoutDirection.Ltr) size.width * 0.82f else size.width * 0.18f
-                        val logicalStartX = if (layoutDirection == LayoutDirection.Ltr) size.width * 0.18f else size.width * 0.82f
+                        val nodeCenterInset = 47.dp.toPx()
+                        val logicalEndX = if (layoutDirection == LayoutDirection.Ltr) size.width - nodeCenterInset else nodeCenterInset
+                        val logicalStartX = if (layoutDirection == LayoutDirection.Ltr) nodeCenterInset else size.width - nodeCenterInset
                         val points = ordered.indices.map { index ->
                             Offset(
                                 x = if (index % 2 == 0) logicalEndX else logicalStartX,
