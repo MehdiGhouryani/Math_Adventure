@@ -16,6 +16,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -103,6 +105,7 @@ class DomainActivityBoardsTest {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
             ) {
                 MaterialTheme {
                     Surface(Modifier.width(360.dp)) {
@@ -128,6 +131,9 @@ class DomainActivityBoardsTest {
             .assertExists()
             .assertHeightIsAtLeast(48.dp)
         composeRule.onNodeWithText("۱ نشانه").assertExists()
+        composeRule.onNodeWithText("ثبت جدول و پاسخ")
+            .assertExists()
+            .assertHeightIsAtLeast(56.dp)
     }
 
     @Test
