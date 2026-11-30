@@ -2,7 +2,7 @@
 
 - Release build با R8 minification و resource shrinking فعال شد؛ قواعد Room/annotations در `android/app/proguard-rules.pro` ثبت شدند.
 - Android CI اکنون Lint برای Debug/Release، کامپایل AndroidTest، ساخت Debug و unsigned Release، checksum هر دو APK و آپلود Artifact را اجرا می‌کند.
-- روی commit پایه `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`، Contracts و Android job موفق شدند؛ Emulator هنوز در حال اجرا بود. Commit سخت‌سازی instrumentation `5696a607ba0ba5b681a7eab6072a04cb15e02457` runهای جدید Android/Contracts را فعال کرد که هنگام ثبت این تغییر در حال اجرا بودند. Tag تا سبز شدن CI آخرین SHA ساخته نمی‌شود.
+- روی commit `735c731139992547b039e8325a3540b326b8402c`، Contracts و تمام jobهای Android PASS شدند؛ AndroidJUnitRunner روی Emulator نیز **36/36 تست** را PASS کرد. Artifactهای Debug و unsigned Release همراه checksum آپلود شدند.
 - README با API واقعی Emulator در CI (API 30 / default / x86_64) همگام شد.
 - اسکریپت instrumentation خروجی `OK (0 tests)` را رد می‌کند و exit code واقعی نصب APK را از pipeline ثبت می‌کند.
 - GitHub Actions به نسخه‌های دارای Node 24 ارتقا یافت تا هشدار منسوخ‌شدن Node 20 رفع شود.

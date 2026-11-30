@@ -34,8 +34,6 @@ android {
         abortOnError = true
         checkReleaseBuilds = true
         warningsAsErrors = false
-        xmlReport = true
-        htmlReport = true
     }
 
     compileOptions {

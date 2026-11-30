@@ -2,39 +2,38 @@
 
 تاریخ ممیزی: 2026-11-30
 
-## وضعیت فعلی Release Candidate
+## نتیجهٔ تأییدشدهٔ CI
 
-- آخرین commit قبل از اصلاح validator: `f6f47027cd7a43116fa44886e0297624c0a1ed2f`.
-- Contracts [Run 46353689525](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689525): **FAIL** در `validate_android_foundation.py`؛ علت، انتظار ثابت `gradle/actions/setup-gradle@v4` پس از ارتقای صحیح به v6 بود. validator با بررسی major نسخه اصلاح شده؛ نتیجهٔ جدید روی آخرین SHA در حال انتظار است.
-- Android [Run 46353689624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689624): در آخرین مشاهده در Gradle JUnit بود؛ نتیجهٔ نهایی هنوز ثبت نشده.
-- Android job پایهٔ Release روی SHA `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`: PASS؛ JUnit، Lint Debug/Release، AndroidTest compile، Debug/Release APK با R8، checksum، Artifact upload و KSP.
-- Contracts روی SHA پایهٔ Release: PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
-- Emulator روی SHA قدیمی‌تر `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71`: **PASS — 36/36** در [Run 46351500882](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351500882). اجرای Emulator روی آخرین SHA همچنان لازم است.
-- Artifact پایه: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365) — Debug APK و unsigned Release APK با checksum.
-- Release APK **unsigned** است؛ signing/Play publishing انجام نشده. نسخه `0.37.0`, versionCode `37`; ۷ درس، ۴۱ Activity و ۴۹ Stage هنوز نیازمند تأیید آموزگارند.
-- Tag `v1.0.0-mvp-rc1` تا PASS شدن Contracts، JUnit، Lint، Debug/Release Build و Emulator روی آخرین SHA ساخته نمی‌شود.
-## اصلاحات تکمیلی
-
-- README با تنظیم CI واقعی Emulator (API 30، default، x86_64) همگام شد.
-- اسکریپت Emulator خروجی `OK (0 tests)` را رد می‌کند و exit code واقعی نصب APK را از pipeline ثبت می‌کند.
-- اکشن‌های checkout، setup-java، setup-python، upload-artifact و setup-gradle به نسخه‌های رسمی Node 24 ارتقا یافتند. static validator نیز از hard-code شدن نسخهٔ قبلی setup-gradle اصلاح می‌شود.
-- نام commit فاز ۴ با GitHub تأیید شد: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
-## Phase 4 — UX فارسی و Accessibility
-
-- commit پیاده‌سازی کد/UI: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
-- Pilot sample: ۷ درس، ۴۱ Activity و ۴۹ Stage؛ حداکثر متن ۶۷ نویسه و رقم ASCII صفر.
-- semantics فارسی، کنترل‌های لمسی حداقل ۴۸dp، CTA حداقل ۵۶dp، RTL و Font Scale=۱٫۵ در تست‌ها لحاظ شده‌اند.
-- تأیید اجرای Emulator و بررسی میدانی TalkBack/contrast/Reduce Motion همچنان باز است.
+- Commit تأییدشده: `735c731139992547b039e8325a3540b326b8402c`.
+- Contracts: **PASS** — [Run 46353992540](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992540).
+- Android: **PASS** — در [Run 46353992546](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546):
+  - Gradle JUnit regression tests: PASS.
+  - Android Lint: Debug و Release PASS.
+  - `compileDebugAndroidTestKotlin`: PASS.
+  - `assembleDebug` و `assembleRelease`: PASS؛ Release با R8 minification و resource shrinking.
+  - SHA-256 هر دو APK ساخته شد؛ Artifact با نام `math-adventure-android-apks` آپلود شد.
+  - KSP Room schema registration: PASS؛ Snapshot با وضعیت موجود یکسان بود.
+- Android Emulator: **PASS — 36/36 تست** با AndroidJUnitRunner. اجرای Room persistence، Migrationها، Compose board interactions و سناریوهای Accessibility/RTL/Font Scale موفق بود.
+- Instrumentation artifact: `math-adventure-instrumentation-results` در همان Run.
+- Android APK artifact: [دانلود از GitHub Actions](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546)؛ شامل Debug APK و unsigned Release APK با checksum.
+- Tag `v1.0.0-mvp-rc1` هنوز ساخته نشده؛ cleanup جدید Lint پس از commit باید دوباره در CI تأیید شود.
 
 ## Phase 5 — Release hardening
 
-- Release build با `isMinifyEnabled=true` و `isShrinkResources=true`.
-- ProGuard/R8 rules برای Room و annotationها اضافه شده؛ قواعد serializer reflection بدون وابستگی واقعی اضافه نشدند.
-- Lint با `abortOnError=true` و `checkReleaseBuilds=true` اجرا می‌شود؛ Warningها فعلاً error نیستند.
-- Artifact CI: `math-adventure-android-apks`؛ checksum برای Debug و unsigned Release تولید می‌شود.
+- Release با `isMinifyEnabled=true` و `isShrinkResources=true` ساخته شد.
+- ProGuard/R8 برای Room و annotationها تنظیم شد؛ serializer reflection ناموجود فرض نشده است.
+- Lint با `abortOnError=true` و `checkReleaseBuilds=true` فعال است. `xmlReport` و `htmlReport` به علت deprecated بودن گزینه‌ها حذف می‌شوند؛ Gradle Lint همچنان گزارش‌ها را به‌صورت پیش‌فرض تولید می‌کند.
+- اکشن‌های GitHub به نسخه‌های سازگار با Node 24 ارتقا یافته‌اند.
+- APK انتشار unsigned است و signing/Play publishing هنوز انجام نشده است.
+
+## Phase 4 — UX فارسی و Accessibility
+
+- commit پیاده‌سازی کد/UI: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
+- ۷ درس، ۴۱ Activity، ۴۹ Stage؛ حداکثر متن کودک‌نما ۶۷ نویسه و ارقام ASCII صفر.
+- semantics فارسی، کنترل لمسی حداقل ۴۸dp، CTA حداقل ۵۶dp، RTL و Font Scale=۱٫۵.
+- Emulator suite روی commit `735c731...`: ۳۶/۳۶ PASS. آزمون میدانی با کاربر TalkBack/contrast/Reduce Motion همچنان جداگانه توصیه می‌شود.
 
 ---
-
 ## سوابق تاریخی QA و Room
 ## Room Schema v5
 

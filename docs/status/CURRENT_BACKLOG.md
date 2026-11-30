@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **مسدودکنندهٔ Tag:** تست Emulator روی SHA قدیمی `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71` با ۳۶/۳۶ موفق شد. بعد از ارتقای Node 24، Contracts در Run `46353689525` به‌علت hard-code بودن `setup-gradle@v4` در static validator شکست خورد؛ validator اکنون major نسخه را عددی می‌سنجد. سپس CI و Emulator باید روی آخرین SHA سبز شوند.
+1. **گیت نهایی RC:** Contracts و Android/Emulator روی `735c731139992547b039e8325a3540b326b8402c` PASS شدند؛ Emulator با ۳۶/۳۶ تست. یک cleanup کوچک Lint (`xmlReport`/`htmlReport` deprecated) در commit بعدی انجام می‌شود و CI آخرین SHA باید دوباره PASS شود؛ سپس Tag قابل ثبت است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
@@ -43,4 +43,4 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 ## P2 — کیفیت و تصمیم‌های محصول
 
 21. گسترش محتوا به World بعدی فقط پس از تأیید آموزگار و پایدار شدن QA بومی.
-22. **انجام شد در Phase 5:** R8، Resource Shrinking، Lint، ساخت APKهای Debug/Release و checksum در CI. باقی‌مانده: تأیید Emulator و سپس بازبینی جداگانهٔ signing، privacy/policy و Release checklist پیش از انتشار عمومی.
+22. **انجام شد در Phase 5:** R8، Resource Shrinking، Lint، Debug/Release APK و checksum در CI؛ Emulator هم ۳۶/۳۶ PASS شد. باقی‌مانده: ثبت Tag پس از CI آخرین SHA و بازبینی signing، privacy/policy و Release checklist پیش از انتشار عمومی.

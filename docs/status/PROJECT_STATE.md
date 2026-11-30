@@ -2,30 +2,26 @@
 
 آخرین به‌روزرسانی: 2026-11-30
 
-## وضعیت جاری — Phase 5 Release Hardening / گیت نهایی Phase 4
+## وضعیت جاری — Phase 5 Release Hardening و گیت Phase 4
 
-**آخرین SHA تولیدکنندهٔ Artifact و Build موفق پایه:** `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`  
-**Commit سخت‌سازی instrumentation و همگام‌سازی اولیهٔ وضعیت:** `5696a607ba0ba5b681a7eab6072a04cb15e02457`  
-**Commit آخرین هماهنگ‌سازی QA:** `b484239b6352e4ea8bcf029ef263c0ac417fa54b`  
-**نسخه:** Android `0.37.0` / `versionCode=37`  
-**وضعیت:** سخت‌سازی و Build انتشار موفق؛ تست Android Emulator هنوز در حال اجراست. هیچ RC tag ساخته نشده است.
+**آخرین SHA تأییدشدهٔ کد:** `735c731139992547b039e8325a3540b326b8402c`  
+**Contracts:** PASS — [Run 46353992540](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992540)  
+**Android + Emulator:** PASS — [Run 46353992546](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546)
 
-- **CI پس از ارتقای Node 24:** اجرای Contracts [Run 46353689525](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689525) یک assertion قدیمی با نسخهٔ setup-gradle را آشکار کرد؛ همهٔ کنترل‌های قبل از Android foundation static PASS بودند. validator اکنون نسخه‌های major سازگار با Node 24 را به‌صورت عددی بررسی می‌کند. Android [Run 46353689624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689624) در JUnit بود و اجرای تازه روی آخرین SHA لازم است.
-- **Android job:** PASS — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). JUnit، Lint برای Debug/Release، کامپایل AndroidTest، Debug APK، Release APK با R8 و Resource Shrinking، checksumها، آپلود Artifact و ثبت KSP/Room schema همگی موفق شدند.
-- **Android instrumentation:** اجرای قدیمی روی SHA `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71` در [Run 46351500882](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351500882) با **۳۶/۳۶ تست PASS** کامل شد. اجرای جدید روی SHA سخت‌سازی/Node24 باید روی آخرین `main` هم موفق شود.
-- **Artifact:** `math-adventure-android-apks` — [دانلود از اجرای CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). شامل Debug APK، Release unsigned APK و فایل‌های SHA-256 است.
-- **Release:** R8 minification و resource shrinking فعال است؛ Lint خطاهای بحرانی را fail می‌کند. APK انتشار unsigned است و امضای Play/انتشار عمومی انجام نشده است.
-- **KSP:** مرحلهٔ ثبت Snapshot واقعی Room موفق شد؛ Artifact این run روی SHA بالا ساخته شده است. آخرین HEAD باید پیش از Tag مجدداً کنترل شود تا push خودکار احتمالی schema از قلم نیفتد.
-- **گیت Phase 4:** اصلاحات RTL، TalkBack semantics، کنترل‌های لمسی و Font Scale در کد ثبت شده‌اند؛ تأیید اجرای نهایی آن‌ها به تکمیل همین Emulator suite وابسته است.
-- **محتوا:** ۷ درس، ۴۱ Activity و ۴۹ Stage هنوز Draft هستند و نیازمند تأیید آموزگارند؛ Build موفق به معنی تأیید آموزشی نیست.
+- Android job: JUnit، Lint Debug/Release، کامپایل AndroidTest، Debug APK، unsigned Release APK با R8 و Resource Shrinking، checksum، Artifact upload و KSP schema verification همگی موفق.
+- Android Emulator: **AndroidJUnitRunner — 36/36 تست PASS**؛ شامل تست‌های Room persistence، migration، Compose interaction و accessibility/RTL/Font Scale.
+- GitHub Actions به نسخه‌های Node 24 ارتقا یافتند؛ validator نیز majorهای سازگار را بررسی می‌کند.
+- APK artifact: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546) (Debug + unsigned Release + SHA-256). Instrumentation artifact نیز در همان run آپلود شده است.
+- Release build با R8 و resource shrinking موفق است؛ APK انتشار هنوز unsigned است و برای Play نیاز به signing و بررسی سیاست/حریم خصوصی دارد.
+- وضعیت محتوای آموزشی تغییر نکرده: ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند تأیید آموزگارند.
+- Commit بهبود بعدی Lint، گزینه‌های منسوخ `xmlReport` و `htmlReport` را حذف می‌کند؛ گزارش‌های XML/HTML به‌صورت پیش‌فرض تولید می‌شوند. CI باید این commit جدید را دوباره تأیید کند.
+- Tag `v1.0.0-mvp-rc1` هنوز ایجاد نشده؛ بعد از سبز شدن CI روی commit نهایی قابل ثبت است.
 
-### آخرین تغییرات Release Engineering
-- Build type انتشار با `isMinifyEnabled=true` و `isShrinkResources=true`.
-- فایل `android/app/proguard-rules.pro` برای Room/annotations اضافه شد؛ قواعد serializer reflection بدون وابستگی واقعی اضافه نشدند.
-- اکشن‌های GitHub به نسخه‌های دارای Node 24 ارتقا یافتند تا هشدار deprecated شدن Node 20 برطرف شود.
-- CI اکنون `lintDebug`، `lintRelease`، `assembleDebug`، `assembleRelease` و کامپایل AndroidTest را اجرا می‌کند.
-- فقط پس از PASS شدن Contracts، تمام jobهای Android و Emulator روی آخرین SHA، Tag `v1.0.0-mvp-rc1` مجاز است.
-
+### سخت‌سازی انتشار
+- `isMinifyEnabled=true` و `isShrinkResources=true` در Release.
+- قواعد ProGuard/R8 برای Room و annotationها؛ بدون keep rule بی‌دلیل برای serializerهای غایب.
+- Lint با `abortOnError=true` و `checkReleaseBuilds=true`؛ Warningها فعلاً مانع Build نیستند.
+- اکشن‌های checkout/setup-java/setup-python/upload-artifact/setup-gradle روی نسخه‌های سازگار با Node 24.
 ## نتیجهٔ گیت فاز ۳ (CI و Room)
 
 **وضعیت: CI روی commit کد و Emulator موفق؛ اجرای نهایی روی commit مستندات در حال انتظار پس از push این گزارش است.**
