@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -359,8 +361,15 @@ internal fun AdventureLessonPath(
                         val count = remember(lesson.activityIds, completedActivityIds) {
                             lesson.activityIds.count { it in completedActivityIds }
                         }
+                        val nodeInteractionSource = remember(lesson.lessonId) { MutableInteractionSource() }
+                        val nodePressed by nodeInteractionSource.collectIsPressedAsState()
                         val nodeScale by animateFloatAsState(
-                            targetValue = if (active && !reduceMotion) 1.04f else 1f,
+                            targetValue = when {
+                                reduceMotion -> 1f
+                                nodePressed -> 0.94f
+                                active -> 1.04f
+                                else -> 1f
+                            },
                             animationSpec = mathAdventureMotionSpec(reduceMotion),
                             label = "garden-path-node-scale",
                         )
@@ -435,9 +444,12 @@ internal fun AdventureLessonPath(
                                                     else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
                                                 }
                                             }
-                                            .clickable(enabled = !locked, role = Role.Button) {
-                                                onOpenLesson(lesson.lessonId)
-                                            },
+                                            .clickable(
+                                                enabled = !locked,
+                                                role = Role.Button,
+                                                interactionSource = nodeInteractionSource,
+                                                indication = null,
+                                            ) { onOpenLesson(lesson.lessonId) },
                                         color = when {
                                             complete -> Color(0xFFDCEFD7)
                                             active -> Color(0xFFFFE5B7)
