@@ -101,13 +101,19 @@ internal fun PilotActivityScreen(
     val stage = lesson?.stageMap?.firstOrNull { it.stageId == task.stageId }
     val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
+    val isCoreCountingActivity = task.lessonId == "g1-counting-001" &&
+        task.activityId in setOf(
+            "g1-counting-001-a1", "g1-counting-001-a2", "g1-counting-001-a3",
+            "g1-counting-001-a4", "g1-counting-001-a5",
+        )
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
     val mascotMood = when {
+        state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> MascotMood.CELEBRATE
         state.isCurrentCorrect -> MascotMood.SUCCESS
         state.currentHint != null -> MascotMood.HINT
         state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT -> MascotMood.SURPRISE
         state.currentFeedback != null -> MascotMood.HINT
-        state.adaptiveSupportTip != null -> MascotMood.POINT
+        state.currentTappedIds.isNotEmpty() || state.adaptiveSupportTip != null -> MascotMood.POINT
         else -> MascotMood.IDLE
     }
     val mascotResource = when (mascotMood) {
@@ -119,8 +125,10 @@ internal fun PilotActivityScreen(
         MascotMood.IDLE -> R.drawable.mascot_idle
     }
     val mascotDescription = when {
+        state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "راهنمای قطب‌نما جشن می‌گیرد؛ پنج برگ شمرده شده‌اند"
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
         state.currentHint != null || state.currentFeedback != null -> "راهنمای قطب‌نما برای فکرکردن بیشتر کمک می‌کند"
+        state.currentTappedIds.isNotEmpty() -> "راهنمای قطب‌نما همراه شمارش است؛ ${state.currentTappedIds.size.toPersianDigits()} شیء لمس شده"
         else -> "راهنمای قطب‌نما کنار کودک است"
     }
 
@@ -231,12 +239,17 @@ internal fun PilotActivityScreen(
                 // Activity-specific renderers already provide the learning stimulus.
                 // Do not repeat the full lesson story scene here: it can distract from,
                 // or contradict, the concrete quantities and objects in the current prompt.
-                if (state.isCurrentCorrect || state.currentFeedback != null || state.currentHint != null) {
+                if (isCoreCountingActivity || state.isCurrentCorrect || state.currentFeedback != null || state.currentHint != null) {
                     MascotGuide(
-                        messageFa = if (state.isCurrentCorrect) {
-                            "آفرین! 🌟"
-                        } else {
-                            stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "یک‌بار دیگر نگاه کن!"
+                        messageFa = when {
+                            state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "پنج برگ را شمردی؛ چه کشف قشنگی! 🌿"
+                            state.isCurrentCorrect -> "آفرین! 🌟"
+                            state.currentHint != null -> "راهنما کنارته؛ با دقت نگاه کن."
+                            state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
+                                stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
+                            state.currentTappedIds.isNotEmpty() -> "${state.currentTappedIds.size.toPersianDigits()} تا را شمردی؛ ادامه بده!"
+                            isCoreCountingActivity -> "با هم یکی‌یکی لمس می‌کنیم و می‌شماریم."
+                            else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "یک‌بار دیگر نگاه کن!"
                         },
                         descriptionFa = if (state.isCurrentCorrect) {
                             "$mascotDescription. ${stage?.successFeedbackFa.orEmpty()}"

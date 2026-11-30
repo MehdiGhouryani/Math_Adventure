@@ -120,6 +120,13 @@ internal fun ActivityPromptRenderer(
                         }
                     }
                 }
+                if (prompt.layoutVariant == "scattered-not-overlapping") {
+                    CountProgressTray(
+                        totalCount = prompt.objectIds.size,
+                        selectedCount = currentTappedIds.size,
+                        objectNameFa = objectNameFa,
+                    )
+                }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = onUndoCount,
@@ -219,7 +226,7 @@ internal fun ActivityPromptRenderer(
                         )
                     }
                 } else when (prompt.layoutVariant) {
-                    "new-layout" -> StaggeredCountTotalObjects(prompt.objectCount, prompt.objectAssetId, objectNameFa)
+                    "new-layout" -> GardenCountTotalBoard(prompt.objectCount, prompt.objectAssetId)
                     "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)
                     "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId)
                     "finger-model" -> FingerModelBoard(prompt.objectCount)

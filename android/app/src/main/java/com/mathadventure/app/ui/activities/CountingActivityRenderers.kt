@@ -5,6 +5,17 @@ package com.mathadventure.app.ui
 
 
 
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.components.TactileMathToken
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.background
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,24 +63,319 @@ import com.mathadventure.app.ui.theme.AdventurePalette
 
 @Composable
 internal fun FiveFrameBoard(count: Int, assetId: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+    val safeCount = count.coerceIn(0, 5)
+    val reduceMotion = LocalReduceMotion.current
+    var visibleCount by remember(safeCount, reduceMotion) {
+        mutableIntStateOf(if (reduceMotion) safeCount else 0)
+    }
+
+    LaunchedEffect(safeCount, reduceMotion) {
+        if (reduceMotion) {
+            visibleCount = safeCount
+        } else {
+            visibleCount = 0
+            for (step in 1..safeCount) {
+                delay(95)
+                visibleCount = step
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .semantics {
+                contentDescription = "قاب پنج‌خانه‌ای؛ ${visibleCount.toPersianDigits()} از پنج خانه پر"
+            },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        repeat(5) { index ->
-            Surface(
-                modifier = Modifier.size(54.dp).padding(2.dp),
-                color = if (index < count) AdventurePalette.softGreen else AdventurePalette.cream,
-                shape = RoundedCornerShape(10.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (index < count) CountingObjectToken(assetId, Modifier.size(30.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .background(Color(0xFFD8B88D), RoundedCornerShape(19.dp))
+                .padding(horizontal = 7.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            repeat(5) { index ->
+                val filled = index < visibleCount
+                val cellColor by animateColorAsState(
+                    targetValue = if (filled) Color(0xFFF3F8E8) else Color(0xFFFFF9ED),
+                    animationSpec = mathAdventureMotionSpec(reduceMotion),
+                    label = "five-frame-cell-${index + 1}",
+                )
+                Surface(
+                    modifier = Modifier.padding(horizontal = 2.dp).size(54.dp)
+                        .semantics {
+                            contentDescription = "خانهٔ ${(index + 1).toPersianDigits()} از پنج؛ ${if (filled) "پر" else "خالی"}"
+                        },
+                    color = cellColor,
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        if (filled) Color(0xFF7C9F68) else Color(0xFFB18B61),
+                    ),
+                    shadowElevation = if (filled) 2.dp else 0.dp,
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        if (filled) {
+                            TactileMathToken(
+                                assetId = assetId,
+                                objectNameFa = assetId.objectNameFaForCounting(),
+                                objectOrdinal = index + 1,
+                                modifier = Modifier.size(48.dp),
+                                minimumTouchTarget = 48.dp,
+                                glyphSize = 34.dp,
+                                selected = true,
+                                selectedStateFa = "خانهٔ قاب پر است",
+                            )
+                        } else {
+                            Text("·", color = Color(0xFFB18B61), fontSize = 22.sp)
+                        }
+                    }
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "تعداد خانه‌های پر",
+                style = MaterialTheme.typography.labelMedium,
+                color = AdventurePalette.tealDark,
+            )
+            Text(
+                "  ${visibleCount.toPersianDigits()} از ۵",
+                style = MaterialTheme.typography.titleMedium,
+                color = AdventurePalette.tealDark,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun SubitizingDotsBoard(count: Int, assetId: String) {
+    val safeCount = count.coerceIn(0, 9)
+    val positions = when (safeCount) {
+        1 -> listOf(80 to 40)
+        2 -> listOf(45 to 40, 115 to 40)
+        3 -> listOf(80 to 0, 22 to 72, 138 to 72)
+        4 -> listOf(22 to 8, 138 to 8, 22 to 76, 138 to 76)
+        5 -> listOf(22 to 8, 138 to 8, 80 to 42, 22 to 76, 138 to 76)
+        else -> (0 until safeCount).map { (it % 3) * 58 to (it / 3) * 56 }
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = Color(0xFFFFFEFA),
+        shape = RoundedCornerShape(22.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
+        shadowElevation = 1.dp,
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().height(158.dp)
+                .semantics {
+                    contentDescription = "خوشهٔ دیداری؛ ${safeCount.toPersianDigits()} مهره برای تشخیص سریع مقدار"
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(width = 210.dp, height = 132.dp)) {
+                positions.forEachIndexed { index, position ->
+                    TactileMathToken(
+                        assetId = assetId,
+                        objectNameFa = assetId.objectNameFaForCounting(),
+                        objectOrdinal = index + 1,
+                        modifier = Modifier.offset(x = position.first.dp, y = position.second.dp).size(56.dp),
+                        minimumTouchTarget = 52.dp,
+                        glyphSize = 40.dp,
+                        selectedStateFa = "مهرهٔ خوشهٔ دیداری",
+                        unselectedStateFa = "مهرهٔ خوشهٔ دیداری",
+                    )
                 }
             }
         }
     }
+}
+
+@Composable
+internal fun GardenCountTotalBoard(objectCount: Int, assetId: String) {
+    val safeCount = objectCount.coerceIn(0, 10)
+    var inspectedOrdinal by rememberSaveable(safeCount, assetId) { mutableStateOf(0) }
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = Color(0xFFEAF4E4),
+        shape = RoundedCornerShape(24.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF9DBB83)),
+        shadowElevation = 2.dp,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 11.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                "باغچهٔ برگ‌ها",
+                style = MaterialTheme.typography.titleSmall,
+                color = Color(0xFF356B47),
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "هر برگ را لمس کن تا بهتر ببینی؛ بعد عدد درست را انتخاب کن.",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF345744),
+                textAlign = TextAlign.Center,
+            )
+            Canvas(Modifier.fillMaxWidth().height(18.dp)) {
+                val ground = size.height * 0.82f
+                drawLine(
+                    color = Color(0xFF8EAD6D),
+                    start = Offset(0f, ground),
+                    end = Offset(size.width, ground),
+                    strokeWidth = 3.dp.toPx(),
+                )
+                repeat(11) { blade ->
+                    val x = size.width * (blade / 10f)
+                    drawLine(
+                        color = Color(0xFF72A66B),
+                        start = Offset(x, ground),
+                        end = Offset(x + if (blade % 2 == 0) 4.dp.toPx() else -4.dp.toPx(), ground - 7.dp.toPx()),
+                        strokeWidth = 1.7.dp.toPx(),
+                    )
+                }
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                repeat(minOf(2, safeCount)) { index ->
+                    GardenLeafToken(
+                        ordinal = index + 1,
+                        assetId = assetId,
+                        selected = inspectedOrdinal == index + 1,
+                        onInspect = { inspectedOrdinal = if (inspectedOrdinal == index + 1) 0 else index + 1 },
+                    )
+                }
+            }
+            if (safeCount > 2) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    repeat(safeCount - 2) { index ->
+                        val ordinal = index + 3
+                        GardenLeafToken(
+                            ordinal = ordinal,
+                            assetId = assetId,
+                            selected = inspectedOrdinal == ordinal,
+                            onInspect = { inspectedOrdinal = if (inspectedOrdinal == ordinal) 0 else ordinal },
+                        )
+                    }
+                }
+            }
+            if (inspectedOrdinal > 0) {
+                Text(
+                    "برگ شمارهٔ ${inspectedOrdinal.toPersianDigits()} را بررسی می‌کنی.",
+                    color = Color(0xFF356B47),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GardenLeafToken(
+    ordinal: Int,
+    assetId: String,
+    selected: Boolean,
+    onInspect: () -> Unit,
+) {
+    TactileMathToken(
+        assetId = assetId,
+        objectNameFa = "برگ",
+        objectOrdinal = ordinal,
+        contentDescriptionFa = "برگ شمارهٔ ${ordinal.toPersianDigits()}",
+        selected = selected,
+        enabled = true,
+        onClick = onInspect,
+        modifier = Modifier.size(68.dp),
+        minimumTouchTarget = 56.dp,
+        glyphSize = 44.dp,
+        selectedStateFa = "برگ برجسته شده برای بررسی",
+        unselectedStateFa = "برای برجسته‌کردن لمس کن",
+    )
+}
+
+/** Count tray links the order number shown on each tapped object to the total quantity. */
+@Composable
+internal fun CountProgressTray(totalCount: Int, selectedCount: Int, objectNameFa: String = "مهره") {
+    val total = totalCount.coerceAtLeast(1)
+    val selected = selectedCount.coerceIn(0, total)
+    val reduceMotion = LocalReduceMotion.current
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .animateContentSizeForMotion()
+            .semantics {
+                contentDescription = "سینی شمارش؛ ${selected.toPersianDigits()} از ${total.toPersianDigits()} $objectNameFa شمرده شده"
+            }
+            .background(Color(0xFFFFF5DF), RoundedCornerShape(17.dp))
+            .padding(horizontal = 11.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("سینی شمارش", style = MaterialTheme.typography.labelLarge, color = Color(0xFF76502F))
+            Text(
+                "${selected.toPersianDigits()} از ${total.toPersianDigits()}",
+                style = MaterialTheme.typography.titleSmall,
+                color = AdventurePalette.tealDark,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            repeat(total) { index ->
+                val filled = index < selected
+                val fillColor by animateColorAsState(
+                    targetValue = if (filled) Color(0xFF4D9A70) else Color(0xFFFFFEF9),
+                    animationSpec = mathAdventureMotionSpec(reduceMotion),
+                    label = "count-tray-slot-${index + 1}",
+                )
+                Surface(
+                    modifier = Modifier.weight(1f).height(34.dp)
+                        .semantics {
+                            contentDescription = "جایگاه شمارش ${(index + 1).toPersianDigits()}؛ ${if (filled) "پر" else "خالی"}"
+                        },
+                    color = fillColor,
+                    shape = RoundedCornerShape(9.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFC9AD7E)),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            if (filled) (index + 1).toPersianDigits() else "○",
+                            color = if (filled) Color.White else Color(0xFF9D8055),
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun String.objectNameFaForCounting(): String = when (this) {
+    "leaf.token" -> "برگ"
+    "bead.teal" -> "مهره"
+    else -> "مهره"
 }
 
 @Composable

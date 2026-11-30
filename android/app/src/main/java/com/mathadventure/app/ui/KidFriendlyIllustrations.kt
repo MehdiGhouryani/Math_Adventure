@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
@@ -100,18 +101,46 @@ internal fun PatternGlyph(value: String, modifier: Modifier = Modifier.size(26.d
         val d = size.minDimension
         when (value) {
             "leaf" -> {
-                drawOval(
-                    color = Color(0xFF67A978),
-                    topLeft = Offset(d * 0.18f, d * 0.12f),
-                    size = Size(d * 0.64f, d * 0.72f),
+                val leafPath = Path().apply {
+                    moveTo(d * 0.17f, d * 0.78f)
+                    cubicTo(d * 0.08f, d * 0.48f, d * 0.17f, d * 0.12f, d * 0.55f, d * 0.08f)
+                    cubicTo(d * 0.92f, d * 0.10f, d * 0.90f, d * 0.47f, d * 0.69f, d * 0.75f)
+                    cubicTo(d * 0.48f, d * 0.98f, d * 0.27f, d * 0.94f, d * 0.17f, d * 0.78f)
+                    close()
+                }
+                drawPath(
+                    leafPath,
+                    brush = Brush.linearGradient(
+                        colors = listOf(Color(0xFFB5D98B), Color(0xFF5E9F57), Color(0xFF34784D)),
+                        start = Offset(d * 0.20f, d * 0.05f),
+                        end = Offset(d * 0.78f, d * 0.92f),
+                    ),
+                )
+                drawPath(
+                    leafPath,
+                    color = Color(0xFF2F6F45).copy(alpha = 0.55f),
+                    style = Stroke(width = d * 0.035f),
                 )
                 drawLine(
-                    color = Color(0xFFE7F5E9),
-                    start = Offset(d * 0.30f, d * 0.74f),
-                    end = Offset(d * 0.68f, d * 0.25f),
-                    strokeWidth = d * 0.07f,
+                    color = Color(0xFFE9F6D8),
+                    start = Offset(d * 0.23f, d * 0.82f),
+                    end = Offset(d * 0.75f, d * 0.22f),
+                    strokeWidth = d * 0.045f,
                     cap = androidx.compose.ui.graphics.StrokeCap.Round,
                 )
+                listOf(
+                    Offset(d * 0.36f, d * 0.65f) to Offset(d * 0.25f, d * 0.44f),
+                    Offset(d * 0.48f, d * 0.52f) to Offset(d * 0.43f, d * 0.29f),
+                    Offset(d * 0.57f, d * 0.41f) to Offset(d * 0.72f, d * 0.34f),
+                ).forEach { (from, to) ->
+                    drawLine(
+                        color = Color(0xFFDDF0C8).copy(alpha = 0.85f),
+                        start = from,
+                        end = to,
+                        strokeWidth = d * 0.025f,
+                        cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                    )
+                }
             }
             "star" -> {
                 val path = Path()

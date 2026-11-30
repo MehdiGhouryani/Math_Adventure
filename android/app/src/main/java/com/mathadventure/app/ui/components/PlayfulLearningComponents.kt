@@ -2,7 +2,10 @@ package com.mathadventure.app.ui.components
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -28,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -146,6 +150,7 @@ internal fun TactileMathToken(
     contentDescriptionFa: String? = null,
     displayTextFa: String? = null,
     countLabelFa: String? = null,
+    bounceTrigger: Int = 0,
     selected: Boolean = false,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
@@ -163,6 +168,36 @@ internal fun TactileMathToken(
         animationSpec = mathAdventureMotionSpec(reduceMotion),
         label = "math-token-press-scale",
     )
+    val bounceScale = remember { Animatable(1f) }
+    LaunchedEffect(bounceTrigger, reduceMotion) {
+        if (reduceMotion || bounceTrigger <= 0) {
+            bounceScale.snapTo(1f)
+        } else {
+            bounceScale.snapTo(1f)
+            bounceScale.animateTo(
+                targetValue = 1.15f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessMedium,
+                ),
+            )
+            bounceScale.animateTo(
+                targetValue = 1f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessMediumLow,
+                ),
+            )
+        }
+    }
+    val isLeaf = assetId == "leaf.token"
+    val tokenShape = if (isLeaf) {
+        RoundedCornerShape(topStart = 24.dp, topEnd = 12.dp, bottomEnd = 24.dp, bottomStart = 12.dp)
+    } else {
+        CircleShape
+    }
+    val idleColor = if (isLeaf) Color(0xFFF0F8E8) else Color(0xFFE4F3F4)
+    val outlineColor = if (isLeaf) Color(0xFF88B36F) else AdventurePalette.teal.copy(alpha = 0.55f)
     val accessibleName = contentDescriptionFa ?: buildString {
         append(objectNameFa)
         objectOrdinal?.let { append(" ${it.toPersianDigits()}") }
@@ -182,22 +217,32 @@ internal fun TactileMathToken(
             minWidth = minimumTouchTarget.coerceAtLeast(48.dp),
             minHeight = minimumTouchTarget.coerceAtLeast(48.dp),
         ).graphicsLayer {
-            scaleX = scale
-            scaleY = scale
+            scaleX = scale * bounceScale.value
+            scaleY = scale * bounceScale.value
         }.semantics(mergeDescendants = true) {
             contentDescription = accessibleName
             if (onClick != null) role = Role.Button
             stateDescription = if (selected) selectedStateFa else unselectedStateFa
         }.then(clickModifier),
-        color = if (selected) AdventurePalette.softGreen else AdventurePalette.surface,
-        shape = CircleShape,
+        color = if (selected) AdventurePalette.softGreen else idleColor,
+        shape = tokenShape,
         border = androidx.compose.foundation.BorderStroke(
             if (selected) 2.dp else 1.dp,
-            if (selected) AdventurePalette.teal else AdventurePalette.border,
+            if (selected) AdventurePalette.tealDark else outlineColor,
         ),
-        shadowElevation = if (pressed && !reduceMotion) 1.dp else 3.dp,
+        shadowElevation = when {
+            pressed && !reduceMotion -> 1.dp
+            selected -> 5.dp
+            isLeaf -> 4.dp
+            else -> 3.dp
+        },
     ) {
         Box(contentAlignment = Alignment.Center) {
+            Surface(
+                modifier = Modifier.align(Alignment.TopStart).padding(start = 9.dp, top = 8.dp).size(9.dp),
+                color = Color.White.copy(alpha = if (reduceMotion) 0.35f else 0.52f),
+                shape = CircleShape,
+            ) {}
             when {
                 displayTextFa != null -> Text(displayTextFa, color = AdventurePalette.tealDark, style = MaterialTheme.typography.titleMedium)
                 assetId == "apple.red" -> AppleTokenGlyph(Modifier.size(glyphSize))

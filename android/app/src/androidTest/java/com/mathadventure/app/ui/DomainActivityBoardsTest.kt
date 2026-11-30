@@ -1,6 +1,11 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import com.mathadventure.app.core.learning.ActivityPrompt
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -385,6 +390,162 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithContentDescription("راهنمای قطب‌نما راهنمایی می‌کند")
             .assertExists()
+    }
+
+    @Test
+    fun countingSequenceShowsPersianTapOrderAndProgressForBeadsAndLeavesWithReduceMotion() {
+        listOf("bead.teal" to "مهره", "leaf.token" to "برگ").forEach { (assetId, label) ->
+            composeRule.setContent {
+                CompositionLocalProvider(LocalReduceMotion provides true) {
+                    MaterialTheme {
+                        Surface(Modifier.width(360.dp)) {
+                            var tappedIds by remember { mutableStateOf(emptyList<String>()) }
+                            ActivityPromptRenderer(
+                                prompt = ActivityPrompt.CountSequence(
+                                    objectIds = listOf("object_1", "object_2", "object_3", "object_4"),
+                                    objectAssetId = assetId,
+                                    layoutVariant = "scattered-not-overlapping",
+                                ),
+                                currentTappedIds = tappedIds,
+                                isCurrentCorrect = false,
+                                onTapObject = { id -> if (id !in tappedIds) tappedIds = tappedIds + id },
+                                onSubmitNumber = {},
+                                onSubmitChoice = {},
+                                onResetCount = { tappedIds = emptyList() },
+                                onUndoCount = { tappedIds = tappedIds.dropLast(1) },
+                                interactionDraft = null,
+                                onInteractionDraftChanged = {},
+                                visualFirst = true,
+                            )
+                        }
+                    }
+                }
+            }
+
+            composeRule.onNodeWithContentDescription("$label شماره ۱")
+                .assertExists()
+                .assertHeightIsAtLeast(48.dp)
+                .performClick()
+            composeRule.onNodeWithText("۱ از ۴").assertExists()
+            composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ $label شمرده شده").assertExists()
+        }
+    }
+
+    @Test
+    fun fiveFrameFillsImmediatelyWithReduceMotionAndKeepsNumberChoiceTappable() {
+        var submitted: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 5,
+                                objectAssetId = "leaf.token",
+                                answerOptions = listOf(4, 5, 6),
+                                layoutVariant = "five-frame",
+                                questionMode = "symbol_match",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = { submitted = it },
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("قاب پنج‌خانه‌ای؛ ۵ از پنج خانه پر").assertExists()
+        composeRule.onNode(hasText("۵") and hasClickAction())
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(5, submitted) }
+    }
+
+    @Test
+    fun subitizingClusterUsesLargePersianNumberChoicesOnProductionPromptPath() {
+        var submitted: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 3,
+                                objectAssetId = "bead.teal",
+                                answerOptions = listOf(2, 3, 4),
+                                layoutVariant = "subitizing-dots",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = { submitted = it },
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("خوشهٔ دیداری؛ ۳ مهره برای تشخیص سریع مقدار").assertExists()
+        composeRule.onNode(hasText("۳") and hasClickAction())
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(3, submitted) }
+    }
+
+    @Test
+    fun gardenLeafInspectionDoesNotConsumeAnswerAndNumberChoiceStillSubmits() {
+        var submitted: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 5,
+                                objectAssetId = "leaf.token",
+                                answerOptions = listOf(4, 5, 6),
+                                layoutVariant = "new-layout",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = { submitted = it },
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("برگ شمارهٔ ۱")
+            .assertExists()
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.onNodeWithText("برگ شمارهٔ ۱ را بررسی می‌کنی.").assertExists()
+        composeRule.runOnIdle { assertEquals(null, submitted) }
+        composeRule.onNode(hasText("۵") and hasClickAction())
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(5, submitted) }
     }
 
 }

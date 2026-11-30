@@ -237,11 +237,25 @@ for token in (
 ):
     if token not in prompt_renderer_ui:
         raise SystemExit(f"FAIL: UI prompt renderer missing {token}")
-for token in ("prompt.layoutVariant", "prompt.objectAssetId", "ScatteredCountObjects", "StaggeredCountTotalObjects", "prompt.leftLabelFa", "prompt.rightLabelFa"):
+for token in (
+    "prompt.layoutVariant",
+    "prompt.objectAssetId",
+    "ScatteredCountObjects",
+    "CountProgressTray",
+    "GardenCountTotalBoard",
+    "SubitizingDotsBoard",
+    "FiveFrameBoard",
+    "prompt.leftLabelFa",
+    "prompt.rightLabelFa",
+):
     if token not in prompt_renderer_ui:
         raise SystemExit(f"FAIL: prompt JSON visual metadata is not consumed by Compose: {token}")
 if "CountingObjectToken" not in read("android/app/src/main/java/com/mathadventure/app/ui/KidFriendlyIllustrations.kt"):
     raise SystemExit("FAIL: whitelisted object-asset renderer is missing")
+tactile_components = read("android/app/src/main/java/com/mathadventure/app/ui/components/PlayfulLearningComponents.kt")
+for token in ("bounceTrigger", "Spring.DampingRatioMediumBouncy", "LocalReduceMotion"):
+    if token not in tactile_components:
+        raise SystemExit(f"FAIL: tactile counting token is missing motion policy {token}")
 if "when (val prompt = task.prompt)" in read("android/app/src/main/java/com/mathadventure/app/ui/MathAdventureApp.kt"):
     raise SystemExit("FAIL: activity-specific rendering must stay outside the screen/navigation shell")
 asset_test = read("android/app/src/androidTest/java/com/mathadventure/app/data/content/LearningCatalogAssetTest.kt")
