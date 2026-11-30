@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -137,8 +138,8 @@ internal fun PairingBoard(
             }
             Text("${state.pairedCount.toPersianDigits()} جفت ساخته شد · ${state.unpairedLeft.size.toPersianDigits()} شیء در طرف اول و ${state.unpairedRight.size.toPersianDigits()} شیء در طرف دوم بدون جفت مانده‌اند", color = AdventurePalette.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { encodedPairs = ""; selectedLeft = -1; onDraftChanged("") }, enabled = enabled && (pairs.isNotEmpty() || selectedLeftIndex >= 0), modifier = Modifier.weight(1f)) { Text("شروع دوباره") }
-                androidx.compose.material3.Button(onClick = { onComplete(state.comparison) }, enabled = enabled && state.isComplete, modifier = Modifier.weight(1f)) { Text("ثبت مقایسه") }
+                OutlinedButton(onClick = { encodedPairs = ""; selectedLeft = -1; onDraftChanged("") }, enabled = enabled && (pairs.isNotEmpty() || selectedLeftIndex >= 0), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("شروع دوباره") }
+                androidx.compose.material3.Button(onClick = { onComplete(state.comparison) }, enabled = enabled && state.isComplete, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) { Text("ثبت مقایسه") }
             }
         }
     }
