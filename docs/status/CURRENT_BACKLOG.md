@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **مسدودکنندهٔ Tag:** Contracts و Android job روی commit `7974680dd4d05abe9e5d9ccccca342dc30dcfad1` PASS هستند؛ job `room-instrumentation` در Run `46352122365` باید با نتیجهٔ موفق و خلاصهٔ تعداد تست‌ها تمام شود. پس از مستندات نهایی نیز CI روی آخرین SHA دوباره تأیید شود.
+1. **مسدودکنندهٔ Tag:** Build پایه روی `7974680dd4d05abe9e5d9ccccca342dc30dcfad1` موفق است، اما Emulator هنوز تأیید نشده. Commit سخت‌سازی `5696a607ba0ba5b681a7eab6072a04cb15e02457` و اجرای جدید Contracts/Android (Runs `46353204116` و `46353204065`) در حال اعتبارسنجی‌اند؛ پس از آخرین commit مستندات نیز فقط نتیجهٔ سبز تمام jobها روی آخرین `main` قابل‌قبول است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.

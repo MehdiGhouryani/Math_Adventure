@@ -4,11 +4,12 @@
 
 ## وضعیت جاری — Phase 5 Release Hardening / گیت نهایی Phase 4
 
-**مبنای کد روی `main`:** `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`  
+**آخرین SHA تولیدکنندهٔ Artifact و Build موفق پایه:** `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`  
+**Commit سخت‌سازی instrumentation و همگام‌سازی اولیهٔ وضعیت:** `5696a607ba0ba5b681a7eab6072a04cb15e02457`  
 **نسخه:** Android `0.37.0` / `versionCode=37`  
 **وضعیت:** سخت‌سازی و Build انتشار موفق؛ تست Android Emulator هنوز در حال اجراست. هیچ RC tag ساخته نشده است.
 
-- **Contracts:** PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
+- **CI روی commit سخت‌سازی:** Contracts [Run 46353204116](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353204116) و Android [Run 46353204065](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353204065) هنگام ثبت این snapshot در حال اجرا بودند؛ commit اصلاح نهایی مستندات نیز اجرای جدیدی ایجاد می‌کند.
 - **Android job:** PASS — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). JUnit، Lint برای Debug/Release، کامپایل AndroidTest، Debug APK، Release APK با R8 و Resource Shrinking، checksumها، آپلود Artifact و ثبت KSP/Room schema همگی موفق شدند.
 - **Android instrumentation:** job جداگانهٔ `room-instrumentation` در آخرین مشاهده هنوز در گام اجرای AndroidJUnitRunner بود. تا تکمیل این job تعداد تست‌های اجراشده و نتیجهٔ نهایی تأییدشده نیست.
 - **Artifact:** `math-adventure-android-apks` — [دانلود از اجرای CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). شامل Debug APK، Release unsigned APK و فایل‌های SHA-256 است.
@@ -23,7 +24,6 @@
 - CI اکنون `lintDebug`، `lintRelease`، `assembleDebug`، `assembleRelease` و کامپایل AndroidTest را اجرا می‌کند.
 - فقط پس از PASS شدن Contracts، تمام jobهای Android و Emulator روی آخرین SHA، Tag `v1.0.0-mvp-rc1` مجاز است.
 
-## Snapshot تاریخی Phase 4 — زمان ثبت مستندات قبلی
 ## نتیجهٔ گیت فاز ۳ (CI و Room)
 
 **وضعیت: CI روی commit کد و Emulator موفق؛ اجرای نهایی روی commit مستندات در حال انتظار پس از push این گزارش است.**
