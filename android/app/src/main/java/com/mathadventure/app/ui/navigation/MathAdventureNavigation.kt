@@ -142,6 +142,8 @@ internal fun MathAdventureNavigation() {
                 ?: uiState.pack?.lessons?.firstOrNull()
             LessonIntroScreen(
                 lesson = lesson,
+                activities = uiState.activities.filter { it.lessonId == lesson?.lessonId },
+                completedActivityIds = uiState.completedActivityIds,
                 onStart = {
                     scope.launch {
                         viewModel.startNewSession(lesson?.lessonId)
@@ -163,9 +165,14 @@ internal fun MathAdventureNavigation() {
             )
         }
         composable(AppRoute.LESSON_COMPLETE) {
+            val completedLessonForScreen = uiState.pack?.lessons?.firstOrNull { it.titleFa == completedLessonTitle }
+            val completedActivitiesForScreen = uiState.activities.filter { it.lessonId == completedLessonForScreen?.lessonId }
             LessonCompleteScreen(
                 lessonTitle = completedLessonTitle,
                 activityCount = completedLessonActivityCount,
+                stages = completedLessonForScreen?.stageMap.orEmpty(),
+                activities = completedActivitiesForScreen,
+                completedActivityIds = uiState.completedActivityIds,
                 evidenceLines = completedEvidenceLines,
                 evidenceNarrative = completedEvidenceNarrative,
                 evidencePrompt = completedEvidencePrompt,
@@ -215,10 +222,14 @@ internal fun MathAdventureNavigation() {
                     onBack = { navController.popBackStack() },
                 )
             } else if (!uiState.isReviewMode && session?.status == PilotProgressRepository.STATUS_COMPLETED) {
+                val lastLessonForCompletion = uiState.pack?.lessons?.lastOrNull()
                 CompletionScreen(
                     correctCount = session.correctCount,
                     activityCount = uiState.activities.size,
                     learningTrail = uiState.learningTrail,
+                    stages = lastLessonForCompletion?.stageMap.orEmpty(),
+                    activities = uiState.activities.filter { it.lessonId == lastLessonForCompletion?.lessonId },
+                    completedActivityIds = uiState.completedActivityIds,
                     evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap
                         ?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
                     onRestart = {

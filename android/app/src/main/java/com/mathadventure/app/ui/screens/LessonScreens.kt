@@ -69,15 +69,21 @@ import com.mathadventure.app.data.content.CurriculumSection
 import com.mathadventure.app.data.content.LessonTrailItem
 import com.mathadventure.app.data.content.LessonTrailStatus
 import com.mathadventure.app.data.content.LessonContent
+import com.mathadventure.app.data.content.LessonStageContent
 import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.components.AnimatedMascotView
+import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.WorldStageProgressBar
 import kotlinx.coroutines.launch
 
 @Composable
 internal fun LessonIntroScreen(
     lesson: LessonContent?,
+    activities: List<ActivityTask> = emptyList(),
+    completedActivityIds: Set<String> = emptySet(),
     onStart: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -103,6 +109,20 @@ internal fun LessonIntroScreen(
                 TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
                 Spacer(Modifier.weight(1f))
                 Text("ماجراجویی ریاضی", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
+            }
+            AnimatedMascotView(
+                mood = MascotMood.IDLE,
+                descriptionFa = "راهنمای قطب‌نما برای شروع درس آماده است",
+                modifier = Modifier.size(78.dp),
+            )
+            lesson?.let { currentLesson ->
+                WorldStageProgressBar(
+                    stages = currentLesson.stageMap,
+                    activities = activities,
+                    completedActivityIds = completedActivityIds,
+                    currentStageId = storyStage?.stageId ?: currentLesson.stageMap.firstOrNull()?.stageId,
+                    isReview = false,
+                )
             }
             Text(
                 lesson?.titleFa ?: "بیا بازی کنیم!",
@@ -132,6 +152,9 @@ internal fun LessonIntroScreen(
 internal fun LessonCompleteScreen(
     lessonTitle: String,
     activityCount: Int,
+    stages: List<LessonStageContent> = emptyList(),
+    activities: List<ActivityTask> = emptyList(),
+    completedActivityIds: Set<String> = emptySet(),
     evidenceLines: List<String>,
     evidenceNarrative: String,
     evidencePrompt: String,
@@ -144,7 +167,18 @@ internal fun LessonCompleteScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            ImageArtwork(R.drawable.mascot_celebrate, "راهنمای قطب‌نما با شادی دست‌هایش را بالا برده است", Modifier.size(174.dp))
+            AnimatedMascotView(
+                mood = MascotMood.CELEBRATE,
+                descriptionFa = "راهنمای قطب‌نما از شکوفایی باغچه خوشحال است",
+                modifier = Modifier.size(174.dp),
+            )
+            WorldStageProgressBar(
+                stages = stages,
+                activities = activities,
+                completedActivityIds = completedActivityIds,
+                currentStageId = stages.lastOrNull()?.stageId,
+                isReview = false,
+            )
             Spacer(Modifier.height(12.dp))
             Text("آفرین! یک درس را تمام کردی", style = MaterialTheme.typography.headlineSmall, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
             Text(lessonTitle, style = MaterialTheme.typography.titleLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
@@ -183,6 +217,9 @@ internal fun CompletionScreen(
     correctCount: Int,
     activityCount: Int,
     learningTrail: LearningTrailSummary,
+    stages: List<LessonStageContent> = emptyList(),
+    activities: List<ActivityTask> = emptyList(),
+    completedActivityIds: Set<String> = emptySet(),
     evidenceNarrative: String,
     onRestart: () -> Unit,
     onReview: () -> Unit,
@@ -194,7 +231,18 @@ internal fun CompletionScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            ImageArtwork(R.drawable.mascot_celebrate, "راهنمای قطب‌نما با شادی جشن می‌گیرد", Modifier.size(164.dp))
+            AnimatedMascotView(
+                mood = MascotMood.CELEBRATE,
+                descriptionFa = "راهنمای قطب‌نما از پایان مسیر شاد است",
+                modifier = Modifier.size(164.dp),
+            )
+            WorldStageProgressBar(
+                stages = stages,
+                activities = activities,
+                completedActivityIds = completedActivityIds,
+                currentStageId = stages.lastOrNull()?.stageId,
+                isReview = false,
+            )
             Spacer(Modifier.height(8.dp))
             Text(
                 "آفرین! مسیر نمونه را به پایان رساندی.",

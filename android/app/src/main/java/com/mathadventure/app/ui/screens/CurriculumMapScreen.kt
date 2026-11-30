@@ -4,6 +4,7 @@ import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -75,6 +77,8 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
 import kotlinx.coroutines.launch
 
 @Composable
@@ -253,16 +257,110 @@ internal fun CurriculumSectionRow(
                     Text(statusText, style = MaterialTheme.typography.labelSmall, color = if (availableLessons.isNotEmpty()) Color(0xFF8A5A18) else AdventurePalette.muted)
                 }
             }
-            availableLessons.forEach { lesson ->
-                val lessonDone = lesson.activityIds.count { it in completedActivityIds }
-                OutlinedButton(
-                    onClick = { onOpenLesson(lesson.lessonId) },
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
-                    shape = RoundedCornerShape(13.dp),
+            AdventureLessonPath(
+                lessons = availableLessons,
+                completedActivityIds = completedActivityIds,
+                onOpenLesson = onOpenLesson,
+            )
+        }
+    }
+}
+
+/** World 1 garden journey: completed lessons bloom, the next node is active, later nodes wait. */
+@Composable
+internal fun AdventureLessonPath(
+    lessons: List<LessonContent>,
+    completedActivityIds: Set<String>,
+    onOpenLesson: (String) -> Unit,
+) {
+    val ordered = lessons
+    val firstIncomplete = ordered.indexOfFirst { lesson ->
+        lesson.activityIds.isNotEmpty() && !lesson.activityIds.all { id -> id in completedActivityIds }
+    }.let { if (it < 0) ordered.size else it }
+    Column(
+        Modifier.fillMaxWidth().animateContentSizeForMotion(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text("مسیر شکوفایی باغچه", color = AdventurePalette.tealDark, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+        ordered.forEachIndexed { index, lesson ->
+            val complete = lesson.activityIds.isNotEmpty() && lesson.activityIds.all { it in completedActivityIds }
+            val active = index == firstIncomplete && !complete
+            val locked = index > firstIncomplete
+            val count = lesson.activityIds.count { it in completedActivityIds }
+            val scale by animateFloatAsState(
+                if (active) 1.035f else 1f,
+                animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current),
+                label = "adventure-lesson-node",
+            )
+            Surface(
+                Modifier.fillMaxWidth().graphicsLayer { scaleX = scale; scaleY = scale }
+                    .semantics {
+                        contentDescription = "درس " + lesson.titleFa
+                        stateDescription = when {
+                            complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
+                            active -> "مسیر فعال؛ آمادهٔ ادامه"
+                            else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
+                        }
+                    }
+                    .clickable(enabled = !locked, role = Role.Button) { onOpenLesson(lesson.lessonId) },
+                color = when {
+                    complete -> Color(0xFFE3F3DF)
+                    active -> Color(0xFFFFF0D8)
+                    else -> Color(0xFFF1F0EA)
+                },
+                shape = RoundedCornerShape(17.dp),
+                border = BorderStroke(
+                    if (active) 2.dp else 1.dp,
+                    when {
+                        complete -> Color(0xFF7DAA74)
+                        active -> AdventurePalette.orange
+                        else -> AdventurePalette.border
+                    },
+                ),
+                shadowElevation = if (active) 2.dp else 0.dp,
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(11.dp),
                 ) {
-                    Text("${lesson.titleFa}  ·  ${lessonDone.toPersianDigits()}/${lesson.activityIds.size.toPersianDigits()}  ·  ورود به درس")
+                    Surface(
+                        Modifier.size(46.dp),
+                        color = when {
+                            complete -> Color(0xFFD3EACB)
+                            active -> Color(0xFFFFE0AF)
+                            else -> AdventurePalette.cream
+                        },
+                        shape = CircleShape,
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(when { complete -> "🌼"; active -> "🌱"; else -> "🔒" }, style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(lesson.titleFa, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            when {
+                                complete -> "این بخش از باغچه شکوفا شد"
+                                active -> "گام بعدی ماجراجویی تو"
+                                else -> "پس از شکوفایی بخش‌های قبلی آشکار می‌شود"
+                            },
+                            color = AdventurePalette.muted,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                        Text(count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " فعالیت", color = AdventurePalette.tealDark, style = MaterialTheme.typography.labelSmall)
+                    }
+                    Text(if (complete) "✓" else if (active) "ورود" else "●", color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
                 }
             }
+            if (index < ordered.lastIndex) {
+                Box(
+                    Modifier.width(4.dp).height(12.dp)
+                        .background(if (complete) Color(0xFF8FB77E) else AdventurePalette.border, CircleShape),
+                )
+            }
         }
+        Text("هر درس که کامل می‌شود، یک گوشه از باغچه جان می‌گیرد.", color = AdventurePalette.muted, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
     }
 }

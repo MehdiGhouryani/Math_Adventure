@@ -253,12 +253,20 @@ internal fun HomeScreen(
 
 @Composable
 internal fun ImageArtwork(resource: Int, description: String, modifier: Modifier = Modifier) {
-    androidx.compose.foundation.Image(
-        painter = painterResource(resource),
-        contentDescription = description,
+    Surface(
         modifier = modifier,
-        contentScale = ContentScale.Fit,
-    )
+        color = AdventurePalette.surface,
+        shape = RoundedCornerShape(22.dp),
+        border = BorderStroke(1.dp, AdventurePalette.border),
+        shadowElevation = 3.dp,
+    ) {
+        androidx.compose.foundation.Image(
+            painter = painterResource(resource),
+            contentDescription = description,
+            modifier = Modifier.fillMaxSize().padding(5.dp),
+            contentScale = ContentScale.Fit,
+        )
+    }
 }
 
 @Composable
