@@ -250,6 +250,14 @@ internal fun WorldStageProgressBar(
         append(if (isReview) "مرور" else "مسیر یادگیری")
         append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: ${currentStage.titleFa}")
         if (currentActivityIndex >= 0) append("؛ فعالیت ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}")
+        when (currentStage.completionMode) {
+            "lesson_entry" -> append("؛ زمینه‌سازی درس؛ بدون امتیاز")
+            "evidence_summary" -> append("؛ مرور شواهد یادگیری؛ بدون ارزیابی مستقل")
+            else -> when {
+                currentActivities.isEmpty() -> append("؛ فعالیت مستقل هنوز ندارد")
+                currentActivities.all { it.activityId in completedActivityIds } -> append("؛ همه فعالیت‌ها تمام شد")
+            }
+        }
     }
     Column(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion()

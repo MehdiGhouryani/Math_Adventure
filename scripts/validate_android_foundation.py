@@ -292,8 +292,11 @@ ui_source = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/
 if "AdaptiveSupportCard" not in ui_source:
     raise SystemExit("FAIL: adaptive support card is not rendered")
 lesson_ui = read("android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt")
-if "fun LessonStageProgress" not in lesson_ui or "فعالیت مستقل هنوز ندارد" not in lesson_ui or "زمینه‌سازی درس" not in lesson_ui or "همه فعالیت‌ها تمام شد" not in lesson_ui:
-    raise SystemExit("FAIL: runtime lesson-stage status strip is missing or does not distinguish story, evidence and unimplemented stages")
+playful_ui = read("android/app/src/main/java/com/mathadventure/app/ui/components/PlayfulLearningComponents.kt")
+if "fun LessonStageProgress" not in lesson_ui or "WorldStageProgressBar(" not in lesson_ui:
+    raise SystemExit("FAIL: production Pilot is not connected to the shared world-stage progress component")
+if any(token not in playful_ui for token in ("فعالیت مستقل هنوز ندارد", "زمینه‌سازی درس", "همه فعالیت‌ها تمام شد", "مرور شواهد یادگیری")):
+    raise SystemExit("FAIL: shared stage progress semantics must distinguish story, evidence, completed and unimplemented stages")
 if "LessonStageProgress(" not in ui_source:
     raise SystemExit("FAIL: per-stage runtime status is not connected to the activity screen")
 ui_digit_declarations = sum(
