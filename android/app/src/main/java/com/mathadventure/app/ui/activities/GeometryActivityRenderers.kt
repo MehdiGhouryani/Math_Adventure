@@ -2,6 +2,7 @@
 
 package com.mathadventure.app.ui
 
+import com.mathadventure.app.core.learning.ActivityAccessibilityText
 
 
 
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -96,7 +98,7 @@ private fun ShapeFeatureHighlighter(shapeId: String, feature: String, enabled: B
         Text("هر $featureLabel را روی شکل لمس کن تا پررنگ شود.", color = AdventurePalette.ink, textAlign = TextAlign.Center)
         repeat(total) { index ->
             AccessibleChoice(
-                labelFa = "$featureLabel ${index + 1}",
+                labelFa = "$featureLabel ${(index + 1).toPersianDigits()}",
                 selected = index in selected,
                 enabled = enabled,
                 onClick = {
@@ -110,7 +112,7 @@ private fun ShapeFeatureHighlighter(shapeId: String, feature: String, enabled: B
         Text("${selected.size.toPersianDigits()} از ${total.toPersianDigits()} $featureLabel انتخاب شد", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { selectedEncoded = ""; onDraftChanged("") }, enabled = enabled && selected.isNotEmpty(), modifier = Modifier.weight(1f)) { Text("پاک کردن") }
-            androidx.compose.material3.Button(onClick = { onSubmit(selected.size.toString()) }, enabled = enabled && selected.size == total, modifier = Modifier.weight(1f)) { Text("ثبت تعداد") }
+            androidx.compose.material3.Button(onClick = { onSubmit(selected.size.toString()) }, enabled = enabled && selected.size == total, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) { Text("ثبت تعداد") }
         }
     }
 }
@@ -254,7 +256,7 @@ internal fun ShapeGridBuilder(
                 modifier = Modifier.offset(x = x, y = y).size(50.dp)
                     .clickable(enabled = enabled && !selected, role = Role.Button) { onSelect(id) }
                     .semantics {
-                        contentDescription = "نقطهٔ ردیف ${row + 1} ستون ${col + 1}"
+                        contentDescription = ActivityAccessibilityText.shapePointLabel(row + 1, col + 1)
                         stateDescription = if (selected) "انتخاب شده" else "انتخاب نشده"
                     },
                 color = if (selected) AdventurePalette.orange else AdventurePalette.surface,

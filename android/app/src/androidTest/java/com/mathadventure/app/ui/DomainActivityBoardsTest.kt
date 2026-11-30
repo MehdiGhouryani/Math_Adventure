@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -14,6 +15,11 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -53,10 +59,10 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("سیب، 1").performClick()
-        composeRule.onNodeWithContentDescription("بشقاب، 1").performClick()
-        composeRule.onNodeWithContentDescription("سیب، 2").performClick()
-        composeRule.onNodeWithContentDescription("بشقاب، 2").performClick()
+        composeRule.onNodeWithContentDescription("سیب، ۱").performClick()
+        composeRule.onNodeWithContentDescription("بشقاب، ۱").performClick()
+        composeRule.onNodeWithContentDescription("سیب، ۲").performClick()
+        composeRule.onNodeWithContentDescription("بشقاب، ۲").performClick()
         composeRule.onNodeWithText("ثبت مقایسه").performClick()
 
         composeRule.runOnIdle { assertEquals("equal", answer) }
@@ -92,6 +98,39 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun tallyControlsExposePersianTalkBackLabelsAtLargeFontScaleAnd360Dp() {
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.5f),
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        DataGridBoard(
+                            categories = listOf(DataCategory("red", "قرمز", 2)),
+                            visualMode = "tally",
+                            targetCategoryId = "red",
+                            enabled = true,
+                            initialDraft = null,
+                            onDraftChanged = {},
+                            onSubmitCount = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("افزودن یک نشانه به ردیف قرمز")
+            .assertExists()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithContentDescription("کم‌کردن یک نشانه از ردیف قرمز")
+            .assertExists()
+            .assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("۱ نشانه").assertExists()
+    }
+
+    @Test
     fun combineBoardSupportsMovingAndUndoingObjectsByTap() {
         composeRule.setContent {
             MaterialTheme {
@@ -109,7 +148,7 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("مهرهٔ first-0 در گروه اول").performClick()
+        composeRule.onNodeWithContentDescription("گروه اول، مهرهٔ شماره ۱").performClick()
         composeRule.onAllNodesWithText("سینی مشترک")[0].performClick()
         composeRule.onNodeWithText("۱ از ۳ مهره در سینی مشترک").assertExists()
         composeRule.onNodeWithText("بازگردانی").performClick()
@@ -136,16 +175,16 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("برداشتن مهره item-0").performClick()
-        composeRule.onNodeWithContentDescription("برداشتن مهره item-1").performClick()
+        composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performClick()
+        composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۲").performClick()
         composeRule.onNodeWithText("۲ از ۲ مهره برداشته شده · ۱ مهره مانده").assertExists()
         composeRule.onNodeWithText("برگرداندن آخرین تغییر").performClick()
         composeRule.onNodeWithText("۱ از ۲ مهره برداشته شده · ۲ مهره مانده").assertExists()
-        composeRule.onNodeWithContentDescription("بازگرداندن مهره item-0").performClick()
+        composeRule.onNodeWithContentDescription("بازگرداندن مهرهٔ شماره ۱").performClick()
         composeRule.onNodeWithText("۰ از ۲ مهره برداشته شده · ۳ مهره مانده").assertExists()
-        composeRule.onNodeWithContentDescription("برداشتن مهره item-2").performClick()
+        composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۲").performClick()
         composeRule.onNodeWithText("بازنشانی").performClick()
-        composeRule.onNodeWithContentDescription("برداشتن مهره item-2").assertExists()
+        composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۳").assertExists()
         composeRule.runOnIdle { assertEquals(null, answer) }
     }
 
@@ -168,9 +207,9 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("گوشه 3").performClick()
-        composeRule.onNodeWithText("گوشه 1").performClick()
-        composeRule.onNodeWithText("گوشه 2").performClick()
+        composeRule.onNodeWithText("گوشه ۳").performClick()
+        composeRule.onNodeWithText("گوشه ۱").performClick()
+        composeRule.onNodeWithText("گوشه ۲").performClick()
         composeRule.onNodeWithText("ثبت تعداد").performClick()
         composeRule.runOnIdle { assertEquals("3", answer) }
     }

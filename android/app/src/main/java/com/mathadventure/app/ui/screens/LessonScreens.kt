@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -169,7 +170,7 @@ internal fun LessonCompleteScreen(
                 }
             }
             Spacer(Modifier.height(20.dp))
-            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)) {
+            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
                 Text("شواهد را دیدم؛ ادامهٔ ماجراجویی", style = MaterialTheme.typography.titleMedium)
             }
             TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
@@ -220,7 +221,7 @@ internal fun CompletionScreen(
             Button(onClick = onRestart, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)) {
                 Text("شروع دوباره از ابتدا", style = MaterialTheme.typography.titleMedium)
             }
-            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(18.dp)) {
+            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(18.dp)) {
                 Text("انتخاب یک فعالیت برای مرور")
             }
             TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
@@ -239,7 +240,7 @@ internal fun CompletionScreen(
 internal fun LoadingOrErrorScreen(loading: Boolean, error: String?, onBack: () -> Unit) {
     Scaffold(containerColor = AdventurePalette.cream) { padding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
+            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

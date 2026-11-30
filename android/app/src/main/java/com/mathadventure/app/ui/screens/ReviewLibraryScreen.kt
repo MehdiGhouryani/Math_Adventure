@@ -157,7 +157,7 @@ internal fun ReviewLibraryScreen(
                                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                             Text("تمرین ${index.plus(1).toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
                                             Text(
-                                                activity.objectiveFa.ifBlank { activity.instructionFa },
+                                                activity.instructionFa.ifBlank { activity.objectiveFa },
                                                 style = MaterialTheme.typography.bodySmall,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = AdventurePalette.ink,

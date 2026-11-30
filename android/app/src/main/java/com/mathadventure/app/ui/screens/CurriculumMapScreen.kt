@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -176,9 +177,12 @@ internal fun WorldRoadmapCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(92.dp)
+                    .heightIn(min = 92.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
-                    .semantics { contentDescription = "${world.titleFa}، ${if (expanded) "بستن بخش‌ها" else "نمایش بخش‌ها"}" },
+                    .semantics {
+                        contentDescription = "${world.titleFa}، ${if (expanded) "بستن بخش‌ها" else "نمایش بخش‌ها"}"
+                        stateDescription = if (expanded) "بخش‌ها باز هستند" else "بخش‌ها بسته هستند"
+                    },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {

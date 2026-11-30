@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -92,7 +93,12 @@ internal fun AdaptiveSupportCard(tip: AdaptiveSupportTip, compactStudent: Boolea
             ) {
                 Text("💡", fontSize = 23.sp)
                 Text("با یک راه دیگر امتحان کن!", modifier = Modifier.weight(1f), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { expanded = !expanded }, modifier = Modifier.height(42.dp)) {
+                TextButton(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics {
+                        contentDescription = if (expanded) "بستن راهنمایی" else "نمایش راهنمایی"
+                    },
+                ) {
                     Text(if (expanded) "کمتر" else "راهنما")
                 }
             }

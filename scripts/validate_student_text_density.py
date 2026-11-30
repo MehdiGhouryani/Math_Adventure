@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ensure early Grade 1 screens are image-first and keep long copy out of the default view."""
 from pathlib import Path
+import json
 import re
 ROOT=Path(__file__).resolve().parents[1]
 ui=ROOT/'android/app/src/main/java/com/mathadventure/app/ui'
@@ -55,6 +56,42 @@ if set(lesson_ids)!=expected: errors.append(f'lesson illustration mapping mismat
 assets=ROOT/'android/app/src/main/res/drawable-nodpi'
 for name in ('counting','pattern','compare','number_path','five_frame','shapes_data','combine_remove','celebration'):
     if not (assets/f'stage_scene_{name}.webp').is_file(): errors.append(f'missing packaged scene asset: {name}')
+
+# Keep authored learner-facing sample copy concise and consistently Persian.
+sample_path=ROOT/'android/app/src/main/assets/pilot_pack_01.sample.json'
+try:
+    sample=json.loads(sample_path.read_text(encoding='utf-8'))
+except (OSError, json.JSONDecodeError) as exc:
+    errors.append(f'cannot parse student sample pack: {exc}')
+else:
+    learner_fields=[]
+    for lesson in sample.get('lessons', []):
+        for activity in lesson.get('activities', []):
+            instruction=activity.get('instruction') or {}
+            learner_fields.append((activity.get('activityId', 'activity'), 'instruction', instruction.get('textFa')))
+            for index, hint in enumerate(activity.get('hints', []), start=1):
+                learner_fields.append((activity.get('activityId', 'activity'), f'hint{index}', hint.get('textFa')))
+            feedback=activity.get('feedback') or {}
+            learner_fields.append((activity.get('activityId', 'activity'), 'correct', feedback.get('correctTextFa')))
+            learner_fields.append((activity.get('activityId', 'activity'), 'incorrect', feedback.get('incorrectTextFa')))
+        for stage in lesson.get('stageMap', []):
+            stage_id=f"{lesson.get('lessonId', 'lesson')}/{stage.get('stageId', 'stage')}"
+            for field in ('hookTitleFa', 'childPromptFa', 'successFeedbackFa', 'gentleCorrectionFa'):
+                learner_fields.append((stage_id, field, stage.get(field)))
+    for owner, field, value in learner_fields:
+        if not isinstance(value, str) or not value.strip():
+            continue
+        if len(value) > 80:
+            errors.append(f'learner copy exceeds 80 characters: {owner}.{field} ({len(value)})')
+        if re.search(r'[0-9]', value):
+            errors.append(f'learner copy contains ASCII digits: {owner}.{field}')
+    if len(sample.get('lessons', [])) != 7:
+        errors.append('sample pack lesson count changed during student-copy editing')
+    activity_count=sum(len(lesson.get('activities', [])) for lesson in sample.get('lessons', []))
+    stage_count=sum(len(lesson.get('stageMap', [])) for lesson in sample.get('lessons', []))
+    if (activity_count, stage_count) != (41, 49):
+        errors.append(f'sample pack coverage drifted: {activity_count} activities / {stage_count} stages')
+
 if errors:
     for error in errors: print('FAIL:',error)
     raise SystemExit(1)

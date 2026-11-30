@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -43,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mathadventure.app.core.learning.ActivityAccessibilityText
 import com.mathadventure.app.core.learning.DataCategory
 import com.mathadventure.app.core.learning.TallyBoardState
 import com.mathadventure.app.core.learning.TallyEngine
@@ -191,6 +193,7 @@ internal fun DataGridBoard(
                             repeat(5) { cell ->
                                 DataCell(
                                     modifier = Modifier.weight(1f),
+                                    rowLabelFa = item.labelFa,
                                     index = cell + 1,
                                     filled = cell < state.countAt(rowIndex),
                                     enabled = enabled,
@@ -205,6 +208,7 @@ internal fun DataGridBoard(
                         }
                     }
                     TallyInput(
+                        rowLabelFa = item.labelFa,
                         value = state.countAt(rowIndex),
                         enabled = enabled,
                         onDecrease = {
@@ -231,7 +235,7 @@ internal fun DataGridBoard(
             androidx.compose.material3.Button(
                 onClick = { onSubmitCount(state.countAt(targetIndex)) },
                 enabled = enabled && isComplete,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 shape = RoundedCornerShape(15.dp),
             ) { Text("ثبت جدول و پاسخ") }
         }
@@ -239,10 +243,10 @@ internal fun DataGridBoard(
 }
 
 @Composable
-private fun DataCell(modifier: Modifier, index: Int, filled: Boolean, enabled: Boolean, onClick: () -> Unit) {
+private fun DataCell(modifier: Modifier, rowLabelFa: String, index: Int, filled: Boolean, enabled: Boolean, onClick: () -> Unit) {
     Surface(
         modifier = modifier.height(48.dp).clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = "خانهٔ ${index.toPersianDigits()}"; stateDescription = if (filled) "پر" else "خالی" },
+            .semantics { contentDescription = ActivityAccessibilityText.gridCellLabel(rowLabelFa, index); stateDescription = if (filled) "پر" else "خالی" },
         color = if (filled) AdventurePalette.teal else AdventurePalette.surface,
         shape = RoundedCornerShape(7.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
@@ -269,11 +273,21 @@ private fun TallyGroup(count: Int) {
 }
 
 @Composable
-private fun TallyInput(value: Int, enabled: Boolean, onDecrease: () -> Unit, onIncrease: () -> Unit) {
+private fun TallyInput(rowLabelFa: String, value: Int, enabled: Boolean, onDecrease: () -> Unit, onIncrease: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        OutlinedButton(onClick = onDecrease, enabled = enabled && value > 0, modifier = Modifier.size(48.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text("−", fontSize = 22.sp) }
+        OutlinedButton(
+            onClick = onDecrease,
+            enabled = enabled && value > 0,
+            modifier = Modifier.size(48.dp).semantics { contentDescription = ActivityAccessibilityText.tallyDecreaseAction(rowLabelFa) },
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+        ) { Text("−", fontSize = 22.sp) }
         Text("${value.toPersianDigits()} نشانه", modifier = Modifier.padding(horizontal = 16.dp), color = AdventurePalette.ink, fontWeight = FontWeight.SemiBold)
-        OutlinedButton(onClick = onIncrease, enabled = enabled && value < 5, modifier = Modifier.size(48.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text("+", fontSize = 22.sp) }
+        OutlinedButton(
+            onClick = onIncrease,
+            enabled = enabled && value < 5,
+            modifier = Modifier.size(48.dp).semantics { contentDescription = ActivityAccessibilityText.tallyIncreaseAction(rowLabelFa) },
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+        ) { Text("+", fontSize = 22.sp) }
     }
 }
 

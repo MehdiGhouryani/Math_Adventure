@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mathadventure.app.core.learning.ActivityAccessibilityText
 import com.mathadventure.app.core.learning.ObjectManipulationEngine
 import com.mathadventure.app.core.learning.ObjectManipulationState
 import com.mathadventure.app.core.learning.ObjectManipulationSnapshot
@@ -111,7 +113,7 @@ internal fun CombineGroupsBoard(
             ) { id -> selectedMoveId = if (selectedMoveId == id) "" else id }
         }
         if (selectedMoveId.isNotBlank()) {
-            Text("مهرهٔ انتخاب‌شده: $selectedMoveId", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            Text("یک مهره انتخاب شد؛ مقصد را لمس کن.", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 OutlinedButton(
                     onClick = { commit(ObjectManipulationEngine.moveBetweenGroups(state, selectedMoveId)) },
@@ -150,7 +152,7 @@ internal fun CombineGroupsBoard(
         androidx.compose.material3.Button(
             onClick = { onSubmitNumber(state.totalCount) },
             enabled = enabled && state.firstGroup.isEmpty() && state.secondGroup.isEmpty() && state.combinedGroup.size == state.totalCount,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         ) { Text("ترکیب کامل شد؛ ثبت تعداد") }
     }
 }
@@ -169,10 +171,14 @@ private fun ObjectGroup(
         Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
             FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                ids.forEach { id ->
+                ids.forEachIndexed { index, id ->
+                    val objectNumber = id.substringAfterLast('-').toIntOrNull()?.plus(1) ?: index + 1
                     Surface(
                         modifier = Modifier.padding(2.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) { onTap(id) }
-                            .semantics { contentDescription = "مهرهٔ $id در $label"; stateDescription = if (selectedId == id) "انتخاب شده" else "انتخاب نشده" },
+                            .semantics {
+                                contentDescription = ActivityAccessibilityText.objectInGroupLabel(objectNumber, label)
+                                stateDescription = if (selectedId == id) "انتخاب شده" else "انتخاب نشده"
+                            },
                         color = if (selectedId == id) AdventurePalette.softOrange else AdventurePalette.softGreen,
                         shape = CircleShape,
                         border = androidx.compose.foundation.BorderStroke(1.dp, if (selectedId == id) AdventurePalette.orange else AdventurePalette.border),
@@ -239,11 +245,14 @@ internal fun RemoveObjectsBoard(
         Text("برای برداشتن، هر مهره را لمس کن. برای اصلاح، مهرهٔ برداشته‌شده را لمس کن.", color = AdventurePalette.ink, textAlign = TextAlign.Center)
         Text("مهره‌های باقی‌مانده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
         FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth()) {
-            state.firstGroup.forEach { id ->
+            state.firstGroup.forEachIndexed { index, id ->
                 Surface(
                     modifier = Modifier.padding(3.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) {
                         commit(ObjectManipulationEngine.remove(state, id))
-                    }.semantics { contentDescription = "برداشتن مهره $id" },
+                    }.semantics {
+                        contentDescription = ActivityAccessibilityText.objectActionLabel("برداشتن", index + 1)
+                        stateDescription = "هنوز برداشته نشده"
+                    },
                     color = AdventurePalette.softGreen,
                     shape = CircleShape,
                     border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
@@ -254,11 +263,14 @@ internal fun RemoveObjectsBoard(
         if (state.removedItems.isNotEmpty()) {
             Text("برداشته‌شده‌ها؛ لمس کن تا برگردند", color = AdventurePalette.muted, style = MaterialTheme.typography.labelMedium)
             FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                state.removedItems.forEach { id ->
+                state.removedItems.forEachIndexed { index, id ->
                     Surface(
                         modifier = Modifier.padding(3.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) {
                             commit(ObjectManipulationEngine.restoreRemoved(state, id))
-                        }.semantics { contentDescription = "بازگرداندن مهره $id" },
+                        }.semantics {
+                            contentDescription = ActivityAccessibilityText.objectActionLabel("بازگرداندن", index + 1)
+                            stateDescription = "برداشته شده"
+                        },
                         color = AdventurePalette.softOrange.copy(alpha = 0.55f), shape = CircleShape,
                         border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.orange),
                     ) { Box(contentAlignment = Alignment.Center) { CountingObjectToken(objectAssetId, Modifier.size(30.dp)) } }

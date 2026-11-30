@@ -10,6 +10,12 @@ fun runActivityAccessibilityTextChecks() {
     check(ActivityAccessibilityText.countSequenceObjectLabel(4) == "مهره شماره ۴")
     check(ActivityAccessibilityText.countSequenceObjectState(false) == "هنوز شمرده نشده")
     check(ActivityAccessibilityText.countSequenceObjectState(true) == "شمرده شده")
+    check(ActivityAccessibilityText.tallyDecreaseAction("قرمز") == "کم‌کردن یک نشانه از ردیف قرمز")
+    check(ActivityAccessibilityText.tallyIncreaseAction("قرمز") == "افزودن یک نشانه به ردیف قرمز")
+    check(ActivityAccessibilityText.gridCellLabel("گل‌ها", 2) == "گل‌ها، خانهٔ ۲")
+    check(ActivityAccessibilityText.objectInGroupLabel(3, "گروه دوم") == "گروه دوم، مهرهٔ شماره ۳")
+    check(ActivityAccessibilityText.objectActionLabel("برداشتن", 1) == "برداشتن مهرهٔ شماره ۱")
+    check(ActivityAccessibilityText.shapePointLabel(2, 3) == "نقطهٔ ردیف ۲ ستون ۳")
     val removalDescription = ActivityAccessibilityText.removedObjects(7, 2)
     check(removalDescription == "از ۷ مهره، ۲ مهره برداشته شده‌اند.")
     check("۵" !in removalDescription && "باقی مانده" !in removalDescription) {

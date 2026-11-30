@@ -86,7 +86,7 @@ internal fun PairingBoard(
                     Text(leftLabel, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
                     repeat(leftCount) { index ->
                         PairItem(
-                            label = "${leftLabel}، ${index + 1}", assetId = assetId,
+                            label = "${leftLabel}، ${(index + 1).toPersianDigits()}", assetId = assetId,
                             selected = selectedLeftIndex == index, paired = index in pairs,
                             enabled = enabled,
                             onClick = {
@@ -106,7 +106,7 @@ internal fun PairingBoard(
                     repeat(rightCount) { index ->
                         val isPaired = index in pairs.values
                         PairItem(
-                            label = "${rightLabel}، ${index + 1}", assetId = assetId,
+                            label = "${rightLabel}، ${(index + 1).toPersianDigits()}", assetId = assetId,
                             selected = false, paired = isPaired, enabled = enabled && selectedLeftIndex >= 0 && !isPaired,
                             onClick = {
                                 if (selectedLeftIndex >= 0 && !isPaired) {
@@ -126,7 +126,7 @@ internal fun PairingBoard(
                 Text("جفت‌های ساخته‌شده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
                 pairs.entries.sortedBy { it.key }.forEach { (left, right) ->
                     PairConnector(
-                        label = "${left + 1}  ↔  ${right + 1}",
+                        label = "${(left + 1).toPersianDigits()}  ↔  ${(right + 1).toPersianDigits()}",
                         enabled = enabled,
                         onRemove = {
                             encodedPairs = PairingEngine.disconnect(state, left).pairs.entries.joinToString(";") { "${it.key}:${it.value}" }

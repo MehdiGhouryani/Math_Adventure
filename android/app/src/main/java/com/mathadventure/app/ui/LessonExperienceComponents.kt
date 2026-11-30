@@ -221,7 +221,12 @@ internal fun StageStoryCard(
                 if (includeAudio && stage.audioScriptFa.isNotBlank()) {
                     AudioInstruction(stage.audioScriptFa, isPaused = isPaused, compact = true)
                 }
-                TextButton(onClick = { expanded = !expanded }, modifier = Modifier.height(46.dp)) {
+                TextButton(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics {
+                        contentDescription = if (expanded) "بستن داستان" else "نمایش داستان"
+                    },
+                ) {
                     Text(if (expanded) "کمتر" else "داستان")
                 }
             }
@@ -237,7 +242,9 @@ internal fun StageStoryCard(
                 if (stage.hintFa.isNotBlank()) {
                     OutlinedButton(
                         onClick = { if (!showHint) onRevealHint(); showHint = !showHint },
-                        modifier = Modifier.height(44.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).semantics {
+                            contentDescription = if (showHint) "بستن راهنمای مرحله" else "نمایش راهنمای مرحله"
+                        },
                         shape = RoundedCornerShape(14.dp),
                     ) { Text(if (showHint) "بستن راهنما" else "راهنما") }
                     if (showHint) {
@@ -388,7 +395,7 @@ internal fun HintPanel(hintFa: String, onDismiss: (() -> Unit)? = null) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("یک راهنمایی", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
-                if (onDismiss != null) TextButton(onClick = onDismiss, modifier = Modifier.height(40.dp)) { Text("بستن") }
+                if (onDismiss != null) TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { Text("بستن") }
             }
             Text(hintFa, color = AdventurePalette.ink, style = MaterialTheme.typography.bodyMedium)
         }
@@ -425,7 +432,12 @@ internal fun FeedbackPanel(
                     fontWeight = FontWeight.Bold,
                 )
                 if (!isCorrect && (feedback.messageFa.isNotBlank() || !feedback.strategyFa.isNullOrBlank())) {
-                    TextButton(onClick = { expanded = !expanded }, modifier = Modifier.height(42.dp)) {
+                    TextButton(
+                        onClick = { expanded = !expanded },
+                        modifier = Modifier.heightIn(min = 48.dp).semantics {
+                            contentDescription = if (expanded) "بستن راهنمای پاسخ" else "نمایش راهنمای پاسخ"
+                        },
+                    ) {
                         Text(if (expanded) "کمتر" else "راهنما")
                     }
                 }
@@ -500,7 +512,7 @@ internal fun AccessibleChoice(
 
 @Composable
 internal fun PrimaryAction(labelFa: String, enabled: Boolean = true, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(18.dp)) {
+    Button(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
         Text(labelFa, style = MaterialTheme.typography.labelLarge)
     }
 }

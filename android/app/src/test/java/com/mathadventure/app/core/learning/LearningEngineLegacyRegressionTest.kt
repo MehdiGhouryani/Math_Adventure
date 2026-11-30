@@ -86,7 +86,16 @@ fun learningEngineChecks() {
         "Session hint snapshots must not be summed repeatedly for the same activity"
     }
 
-    check(ActivityRendererRegistry.all().size == 10)
+    val expectedRendererIds = setOf(
+        "count_objects", "make_quantity", "match_one_to_one", "shape_classify",
+        "continue_pattern", "compare_sets", "number_neighbor", "combine_groups",
+        "remove_objects", "data_grid", "shape_question", "story_choice", "category_sort",
+    )
+    val actualRendererIds = ActivityRendererRegistry.all().map { it.rendererId }.toSet()
+    check(actualRendererIds == expectedRendererIds) {
+        "Renderer registry drift: expected $expectedRendererIds, got $actualRendererIds"
+    }
+    check(ActivityRendererRegistry.all().size == expectedRendererIds.size)
     check(ActivityRendererRegistry.require("compare_sets").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("data_grid").expectedAnswerTypes == setOf("numeric_value"))
     check(ActivityRendererRegistry.require("shape_question").expectedAnswerTypes == setOf("exact_choice"))

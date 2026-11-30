@@ -18,6 +18,22 @@ object ActivityAccessibilityText {
     fun countSequenceObjectState(isCounted: Boolean): String =
         if (isCounted) "شمرده شده" else "هنوز شمرده نشده"
 
+    fun tallyDecreaseAction(rowLabelFa: String): String = "کم‌کردن یک نشانه از ردیف $rowLabelFa"
+
+    fun tallyIncreaseAction(rowLabelFa: String): String = "افزودن یک نشانه به ردیف $rowLabelFa"
+
+    fun gridCellLabel(rowLabelFa: String, oneBasedIndex: Int): String =
+        "$rowLabelFa، خانهٔ ${oneBasedIndex.toPersianDigits()}"
+
+    fun objectInGroupLabel(oneBasedIndex: Int, groupLabelFa: String): String =
+        "$groupLabelFa، مهرهٔ شماره ${oneBasedIndex.toPersianDigits()}"
+
+    fun objectActionLabel(actionFa: String, oneBasedIndex: Int): String =
+        "$actionFa مهرهٔ شماره ${oneBasedIndex.toPersianDigits()}"
+
+    fun shapePointLabel(row: Int, column: Int): String =
+        "نقطهٔ ردیف ${row.toPersianDigits()} ستون ${column.toPersianDigits()}"
+
     /** Describes the visible quantities but intentionally does not announce the remainder (the answer). */
     fun removedObjects(totalCount: Int, removedCount: Int): String {
         require(totalCount >= 0 && removedCount in 0..totalCount)

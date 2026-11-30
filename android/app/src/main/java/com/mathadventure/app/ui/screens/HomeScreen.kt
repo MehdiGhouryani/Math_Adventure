@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -168,7 +169,7 @@ internal fun HomeScreen(
                     Button(
                         onClick = if (active) onStartOrResume else onStartNew,
                         enabled = canStart,
-                        modifier = Modifier.fillMaxWidth().height(58.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                         shape = RoundedCornerShape(20.dp),
                     ) {
                         Text(
@@ -213,7 +214,7 @@ internal fun HomeScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
                     onClick = onOpenCurriculum,
-                    modifier = Modifier.weight(1f).height(52.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
                 ) { Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge) }
@@ -227,7 +228,7 @@ internal fun HomeScreen(
             }
             OutlinedButton(
                 onClick = onOpenVerticalSlice,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(1.dp, AdventurePalette.orange.copy(alpha = 0.55f)),
             ) {

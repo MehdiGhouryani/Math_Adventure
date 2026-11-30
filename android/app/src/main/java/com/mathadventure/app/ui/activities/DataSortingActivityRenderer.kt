@@ -206,7 +206,7 @@ internal fun CategorySortingBoard(
                 androidx.compose.material3.Button(
                     onClick = { onSelect(DataSortingEngine.encodeDraft(state)) },
                     enabled = enabled,
-                    modifier = Modifier.fillMaxWidth().height(52.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                     shape = RoundedCornerShape(15.dp),
                 ) { Text("ثبت دسته‌بندی") }
             }
