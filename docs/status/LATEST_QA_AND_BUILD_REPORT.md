@@ -1,7 +1,20 @@
-# گزارش یکپارچهٔ QA، Build و Refactor — Math Adventure v0.37.0
+# گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 4
 
-تاریخ ممیزی: 2026-11-29  
-وضعیت: **Android/Emulator PASS روی اجرای مرتبط با Snapshot v5؛ Contracts PASS روی commit والد؛ اجرای نهایی هر دو Workflow روی HEAD پس از این گزارش لازم است.**
+تاریخ ممیزی: 2026-11-30  
+وضعیت: **پیاده‌سازی Phase 4 روی main ثبت شده؛ اجرای CI روی HEAD جدید هنوز در GitHub Actions ظاهر نشده است. تأیید نهایی فاز مشروط به Contracts، JUnit، Build و Emulator است.**
+
+## Phase 4 — وضعیت واقعی روی main
+
+- Commit پیاده‌سازی: `4781fbf5c235f5cf8566d0c050a13f6d9644073c`.
+- آخرین اجراهای قابل‌مشاهده پیش از commit پیاده‌سازی، هر دو به SHA قدیمی `b302c867b2e2fdb621ecf1a0de7d71881aec03a2` مربوط بودند:
+  - Contracts: [Run 46293650374](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46293650374) — PASS.
+  - Android: [Run 46293650871](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46293650871) — FAIL در JUnit به‌علت انتظار ثابت ۱۰ Renderer.
+- assertion قدیمی اصلاح شد و اکنون تمام ۱۳ شناسهٔ Renderer را کنترل می‌کند؛ اما برای commit جدید `4781fbf` هنوز Workflow Run یا Check Status ثبت نشده است.
+- بنابراین روی کد Phase 4: **Contracts NOT VERIFIED؛ JUnit NOT VERIFIED؛ AndroidTest compilation NOT VERIFIED؛ APK Build NOT VERIFIED؛ Emulator NOT VERIFIED.** موفقیت runهای قدیمی Phase 3 را نباید به این commit نسبت داد.
+- ۱۶ فایل Kotlin/Compose و Test در تخته‌ها و صفحه‌ها بهبود یافتند؛ JUnit جدید برای Accessibility text و تست Instrumentation برای برچسب فارسی plus/minus در ۳۶۰dp و Font Scale=۱٫۵ افزوده شد.
+- Pilot sample: ۷ Lesson، ۴۱ Activity، ۴۹ Stage و ۴۰۱ فیلد متنی کودک‌نما. حداکثر طول متن قابل‌نمایش ۶۷ نویسه، رقم ASCII صفر؛ JSON مجدداً parse شد و validator برای حدود ۸۰ نویسه/ارقام فارسی/coverage توسعه یافت.
+- RTL سراسری در MainActivity از قبل فعال بود؛ کنترل‌های دارای ارتفاع ثابت به min-height یا scroll تغییر کردند. تست فیزیکی TalkBack و RTL focus هنوز انجام نشده است.
+- Room schema v5، database version و Migrationها در این فاز تغییر نکردند.
 
 ## خلاصهٔ گیت و commitها
 

@@ -1,3 +1,13 @@
+## Phase 4 — Accessibility, Persian student UX and text reduction — 2026-11-30
+
+- Commit پیاده‌سازی مستقیم روی `main`: `4781fbf5c235f5cf8566d0c050a13f6d9644073c`.
+- assertion قدیمی رجیستری از شمار ثابت ۱۰ به کنترل مجموعهٔ دقیق ۱۳ Renderer تغییر کرد.
+- برچسب‌های فارسی TalkBack برای سلول/ردیف شمارش، دکمه‌های افزایش/کاهش، مهره‌ها، وضعیت انتخاب، نقاط هندسی و گزینه‌ها؛ شناسه‌های داخلی انگلیسی دیگر به‌عنوان متن راهنما خوانده نمی‌شوند.
+- اهداف تعاملی کودک حداقل ۴۸dp و CTA اصلی حداقل ۵۶dp؛ ارتفاع ثابت صفحات کلیدی به حداقل ارتفاع یا scroll تبدیل شد تا متن بزرگ‌تر بریده نشود.
+- Pilot sample: متن دستورها، hintها و بازخوردها کوتاه شد؛ ۷ درس، ۴۱ فعالیت و ۴۹ Stage حفظ شدند. validator اکنون حد ۸۰ نویسه، رقم فارسی و پوشش ثابت را کنترل می‌کند.
+- JUnit برای متن‌های Accessibility و Instrumentation برای TalkBack labels، عرض ۳۶۰dp و Font Scale=۱٫۵ افزوده شد.
+- **CI هنوز روی commit پیاده‌سازی اجرا/ثبت نشده است.** آخرین run قدیمی روی `b302c867` در Contracts موفق و در Android به‌علت assertion قدیمی JUnit ناموفق بود؛ فاز ۴ تا PASS شدن Contracts/JUnit/Build/Emulator بسته‌شده محسوب نمی‌شود.
+
 ## Phase 3 architecture refactor and Room snapshot — 2026-11-29
 - Room/KSP schema snapshot واقعی نسخهٔ ۵ در `android/app/schemas/com.mathadventure.app.data.local.MathAdventureDatabase/5.json` تولید و در `main` ثبت شد؛ نسخهٔ دیتابیس و ساختار schema تغییر نکرد. Snapshotهای تاریخی v1-v4 در Git history baseline موجود نبودند و به‌صورت ساختگی بازسازی نشدند.
 - ۱۰ فایل legacy `*Checks.kt` حذف و سناریوهای آن‌ها به JUnit منتقل شد؛ اکنون ۱۹ فایل استاندارد JUnit با ۳۸ متد `@Test` وجود دارد. `test-domain.sh` از Gradle `:app:testDebugUnitTest` استفاده می‌کند.
