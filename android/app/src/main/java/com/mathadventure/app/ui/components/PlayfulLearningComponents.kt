@@ -15,6 +15,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -46,6 +49,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -62,6 +66,74 @@ import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+
+/** A warm, pressable primary action with a visible darker lower edge. */
+@Composable
+internal fun Tactile3DButton(
+    labelFa: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    minHeight: Dp = 56.dp,
+) {
+    val reduceMotion = LocalReduceMotion.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val pressOffset by animateFloatAsState(
+        targetValue = if (pressed && enabled && !reduceMotion) 5f else 0f,
+        animationSpec = mathAdventureMotionSpec(reduceMotion),
+        label = "tactile-primary-press",
+    )
+    val shape = RoundedCornerShape(20.dp)
+    val foreground = if (enabled) AdventurePalette.teal else AdventurePalette.border
+    val lowerEdge = if (enabled) AdventurePalette.tealDark else AdventurePalette.muted
+
+    Box(modifier = modifier.heightIn(min = minHeight + 5.dp)) {
+        Surface(
+            modifier = Modifier.align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .heightIn(min = minHeight),
+            color = lowerEdge,
+            shape = shape,
+        ) {}
+        Surface(
+            modifier = Modifier.align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .heightIn(min = minHeight)
+                .offset(y = pressOffset.dp)
+                .semantics(mergeDescendants = true) {
+                    contentDescription = labelFa
+                    role = Role.Button
+                    stateDescription = if (enabled) "آماده برای لمس" else "فعلاً در دسترس نیست"
+                    if (!enabled) disabled()
+                }
+                .clickable(
+                    enabled = enabled,
+                    role = Role.Button,
+                    interactionSource = interactionSource,
+                    indication = null,
+                    onClick = onClick,
+                ),
+            color = foreground,
+            shape = shape,
+            border = BorderStroke(1.dp, lowerEdge.copy(alpha = 0.35f)),
+            shadowElevation = if (enabled && !pressed) 2.dp else 0.dp,
+        ) {
+            Box(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 15.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    labelFa,
+                    color = if (enabled) Color.White else AdventurePalette.muted,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+            }
+        }
+    }
+}
 
 internal enum class MascotMood { IDLE, POINT, HINT, SUCCESS, CELEBRATE, SURPRISE }
 

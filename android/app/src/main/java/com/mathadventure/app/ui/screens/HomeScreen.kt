@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
@@ -75,6 +74,7 @@ import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
 
 @Composable
@@ -130,28 +130,37 @@ internal fun HomeScreen(
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth()
                         .background(Brush.linearGradient(listOf(Color(0xFFEAF8F2), Color(0xFFFFF1D9))))
-                        .padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                         AnimatedMascotView(
                             mood = MascotMood.IDLE,
-                            descriptionFa = "راهنمای قطب‌نما که به کودک سلام می‌کند",
-                            modifier = Modifier.size(112.dp),
+                            descriptionFa = "راهنمای قطب‌نما کنار باغ شمارش آمادهٔ بازی است",
+                            modifier = Modifier.size(88.dp),
                         )
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                            Text("سلام قهرمان کوچک!", style = MaterialTheme.typography.titleLarge, color = AdventurePalette.tealDark)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
                             Text(
-                                "آماده‌ای با هم بشماریم و چیزهای تازه پیدا کنیم؟",
+                                "سلام قهرمان کوچک!",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = AdventurePalette.tealDark,
+                            )
+                            Text(
+                                "بیا در باغ شمارش چیزهای تازه کشف کنیم.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AdventurePalette.ink,
                             )
-                            Surface(color = AdventurePalette.surface.copy(alpha = 0.88f), shape = RoundedCornerShape(50)) {
+                            Surface(color = AdventurePalette.surface.copy(alpha = 0.9f), shape = RoundedCornerShape(50)) {
                                 Text(
-                                    "جهان ۱  ·  باغ شمارش",
+                                    "جهان ۱ · باغ شمارش",
                                     modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = AdventurePalette.tealDark,
@@ -159,6 +168,11 @@ internal fun HomeScreen(
                             }
                         }
                     }
+                    ImageArtwork(
+                        resource = R.drawable.world_counting_garden,
+                        description = "صحنهٔ گرم باغ شمارش با درخت‌ها و مهره‌های رنگی",
+                        modifier = Modifier.fillMaxWidth().height(132.dp),
+                    )
                     Text(
                         text = when {
                             state.isLoading -> "داریم وسایل ماجراجویی را آماده می‌کنیم…"
@@ -168,47 +182,18 @@ internal fun HomeScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
                     )
-                    Button(
+                    Tactile3DButton(
+                        labelFa = when {
+                            state.isLoading -> "در حال آماده‌سازی…"
+                            active -> "ادامهٔ ماجراجویی"
+                            else -> "شروع ماجراجویی"
+                        },
                         onClick = if (active) onStartOrResume else onStartNew,
                         enabled = canStart,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                        shape = RoundedCornerShape(20.dp),
-                    ) {
-                        Text(
-                            text = when {
-                                state.isLoading -> "در حال آماده‌سازی…"
-                                active -> "ادامه ماجراجویی"
-                                else -> "شروع ماجراجویی"
-                            },
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                     state.errorMessage?.let { message ->
                         Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                border = BorderStroke(1.dp, AdventurePalette.border),
-                colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    ImageArtwork(
-                        resource = R.drawable.world_counting_garden,
-                        description = "تصویر باغ شمارش با درخت‌ها و مهره‌های رنگی",
-                        modifier = Modifier.size(104.dp),
-                    )
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text("ماجراجویی این روزها", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
-                        Text("باغ شمارش", style = MaterialTheme.typography.titleLarge, color = AdventurePalette.tealDark)
-                        Text("با لمس مهره‌ها بشمار و تعدادشان را پیدا کن.", style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
                     }
                 }
             }
@@ -228,13 +213,11 @@ internal fun HomeScreen(
                     border = BorderStroke(1.dp, AdventurePalette.border),
                 ) { Text("مرور تمرین‌ها", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink) }
             }
-            OutlinedButton(
+            TextButton(
                 onClick = onOpenVerticalSlice,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, AdventurePalette.orange.copy(alpha = 0.55f)),
             ) {
-                Text("پیش‌نمایش هفت‌مرحله‌ای درس شمارش · آزمایشی", style = MaterialTheme.typography.labelLarge)
+                Text("پیش‌نمایش هفت‌مرحله‌ای درس شمارش · آزمایشی", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
             }
 
             if (learningTrail.lessons.isNotEmpty()) {

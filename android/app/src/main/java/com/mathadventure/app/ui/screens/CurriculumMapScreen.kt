@@ -4,6 +4,7 @@ import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,6 +45,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -53,8 +60,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -79,6 +88,8 @@ import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.components.AnimatedMascotView
+import com.mathadventure.app.ui.components.MascotMood
 import kotlinx.coroutines.launch
 
 @Composable
@@ -273,94 +284,192 @@ internal fun AdventureLessonPath(
     completedActivityIds: Set<String>,
     onOpenLesson: (String) -> Unit,
 ) {
-    val ordered = lessons
-    val firstIncomplete = ordered.indexOfFirst { lesson ->
-        lesson.activityIds.isNotEmpty() && !lesson.activityIds.all { id -> id in completedActivityIds }
-    }.let { if (it < 0) ordered.size else it }
+    val ordered = remember(lessons) { lessons.toList() }
+    val firstIncomplete = remember(ordered, completedActivityIds) {
+        ordered.indexOfFirst { lesson ->
+            lesson.activityIds.isNotEmpty() && !lesson.activityIds.all { id -> id in completedActivityIds }
+        }.let { if (it < 0) ordered.size else it }
+    }
+    val reduceMotion = LocalReduceMotion.current
+    val layoutDirection = LocalLayoutDirection.current
+    val rowHeight = 118.dp
+
     Column(
         Modifier.fillMaxWidth().animateContentSizeForMotion(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text("مسیر شکوفایی باغچه", color = AdventurePalette.tealDark, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-        ordered.forEachIndexed { index, lesson ->
-            val complete = lesson.activityIds.isNotEmpty() && lesson.activityIds.all { it in completedActivityIds }
-            val active = index == firstIncomplete && !complete
-            val locked = index > firstIncomplete
-            val count = lesson.activityIds.count { it in completedActivityIds }
-            val scale by animateFloatAsState(
-                if (active) 1.035f else 1f,
-                animationSpec = mathAdventureMotionSpec(LocalReduceMotion.current),
-                label = "adventure-lesson-node",
-            )
-            Surface(
-                Modifier.fillMaxWidth().graphicsLayer { scaleX = scale; scaleY = scale }
-                    .semantics {
-                        contentDescription = "درس " + lesson.titleFa
-                        stateDescription = when {
-                            complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
-                            active -> "مسیر فعال؛ آمادهٔ ادامه"
-                            else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
-                        }
-                    }
-                    .clickable(enabled = !locked, role = Role.Button) { onOpenLesson(lesson.lessonId) },
-                color = when {
-                    complete -> Color(0xFFE3F3DF)
-                    active -> Color(0xFFFFF0D8)
-                    else -> Color(0xFFF1F0EA)
-                },
-                shape = RoundedCornerShape(17.dp),
-                border = BorderStroke(
-                    if (active) 2.dp else 1.dp,
-                    when {
-                        complete -> Color(0xFF7DAA74)
-                        active -> AdventurePalette.orange
-                        else -> AdventurePalette.border
-                    },
-                ),
-                shadowElevation = if (active) 2.dp else 0.dp,
+        Text(
+            "مسیر مارپیچ باغچه",
+            color = AdventurePalette.tealDark,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+        )
+        if (ordered.isNotEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(rowHeight * ordered.size),
             ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(11.dp),
-                ) {
-                    Surface(
-                        Modifier.size(46.dp),
-                        color = when {
-                            complete -> Color(0xFFD3EACB)
-                            active -> Color(0xFFFFE0AF)
-                            else -> AdventurePalette.cream
-                        },
-                        shape = CircleShape,
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(when { complete -> "🌼"; active -> "🌱"; else -> "🔒" }, style = MaterialTheme.typography.titleMedium)
+                Canvas(Modifier.fillMaxSize()) {
+                    if (ordered.size > 1) {
+                        val logicalEndX = if (layoutDirection == LayoutDirection.Ltr) size.width * 0.82f else size.width * 0.18f
+                        val logicalStartX = if (layoutDirection == LayoutDirection.Ltr) size.width * 0.18f else size.width * 0.82f
+                        val points = ordered.indices.map { index ->
+                            Offset(
+                                x = if (index % 2 == 0) logicalEndX else logicalStartX,
+                                y = rowHeight.toPx() * (index + 0.5f),
+                            )
+                        }
+                        val route = Path().apply {
+                            moveTo(points.first().x, points.first().y)
+                            for (index in 0 until points.lastIndex) {
+                                val from = points[index]
+                                val to = points[index + 1]
+                                val controlX = (from.x + to.x) / 2f
+                                cubicTo(controlX, from.y, controlX, to.y, to.x, to.y)
+                            }
+                        }
+                        drawPath(
+                            route,
+                            color = Color(0xFF9FC58F),
+                            style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round),
+                        )
+                    }
+                }
+
+                ordered.forEachIndexed { index, lesson ->
+                    key(lesson.lessonId) {
+                        val complete = lesson.activityIds.isNotEmpty() &&
+                            lesson.activityIds.all { it in completedActivityIds }
+                        val active = index == firstIncomplete && !complete
+                        val locked = index > firstIncomplete
+                        val count = remember(lesson.activityIds, completedActivityIds) {
+                            lesson.activityIds.count { it in completedActivityIds }
+                        }
+                        val nodeScale by animateFloatAsState(
+                            targetValue = if (active && !reduceMotion) 1.04f else 1f,
+                            animationSpec = mathAdventureMotionSpec(reduceMotion),
+                            label = "garden-path-node-scale",
+                        )
+                        val nodeAlignment = if (index % 2 == 0) Alignment.CenterEnd else Alignment.CenterStart
+                        val labelAlignment = if (index % 2 == 0) Alignment.CenterStart else Alignment.CenterEnd
+
+                        Box(Modifier.fillMaxWidth().height(rowHeight)) {
+                            Column(
+                                modifier = Modifier.align(labelAlignment)
+                                    .widthIn(max = 154.dp)
+                                    .padding(horizontal = 7.dp),
+                                verticalArrangement = Arrangement.spacedBy(3.dp),
+                            ) {
+                                Text(
+                                    lesson.titleFa,
+                                    color = AdventurePalette.tealDark,
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    maxLines = 2,
+                                )
+                                Text(
+                                    when {
+                                        complete -> "این بخش از باغچه شکوفا شد"
+                                        active -> "گام بعدی ماجراجویی تو"
+                                        else -> "پس از شکوفایی بخش‌های قبلی آشکار می‌شود"
+                                    },
+                                    color = AdventurePalette.muted,
+                                    style = MaterialTheme.typography.labelSmall,
+                                )
+                                Text(
+                                    count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " فعالیت",
+                                    color = AdventurePalette.tealDark,
+                                    style = MaterialTheme.typography.labelSmall,
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.align(nodeAlignment).padding(horizontal = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                            ) {
+                                if (index % 2 == 0) {
+                                    if (active) {
+                                        AnimatedMascotView(
+                                            mood = MascotMood.POINT,
+                                            descriptionFa = "راهنمای قطب‌نما کنار گام فعال باغچه است",
+                                            modifier = Modifier.size(44.dp),
+                                        )
+                                    }
+                                }
+                                Box(
+                                    modifier = Modifier.size(82.dp).graphicsLayer {
+                                        scaleX = nodeScale
+                                        scaleY = nodeScale
+                                    },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (active) {
+                                        Surface(
+                                            modifier = Modifier.size(82.dp),
+                                            color = AdventurePalette.softOrange.copy(alpha = 0.8f),
+                                            shape = CircleShape,
+                                        ) {}
+                                    }
+                                    Surface(
+                                        modifier = Modifier.size(70.dp)
+                                            .semantics(mergeDescendants = true) {
+                                                contentDescription = "درس " + lesson.titleFa
+                                                stateDescription = when {
+                                                    complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
+                                                    active -> "مسیر فعال؛ آمادهٔ ادامه"
+                                                    else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
+                                                }
+                                            }
+                                            .clickable(enabled = !locked, role = Role.Button) {
+                                                onOpenLesson(lesson.lessonId)
+                                            },
+                                        color = when {
+                                            complete -> Color(0xFFDCEFD7)
+                                            active -> Color(0xFFFFE5B7)
+                                            else -> Color(0xFFF0EEE7)
+                                        },
+                                        shape = CircleShape,
+                                        border = BorderStroke(
+                                            if (active) 3.dp else 2.dp,
+                                            when {
+                                                complete -> Color(0xFF6E9F68)
+                                                active -> AdventurePalette.orange
+                                                else -> AdventurePalette.border
+                                            },
+                                        ),
+                                        shadowElevation = if (active) 6.dp else if (complete) 3.dp else 0.dp,
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(
+                                                when {
+                                                    complete -> "🌼"
+                                                    active -> "🌱"
+                                                    else -> "🔒"
+                                                },
+                                                style = MaterialTheme.typography.titleLarge,
+                                            )
+                                        }
+                                    }
+                                }
+                                if (index % 2 != 0 && active) {
+                                    AnimatedMascotView(
+                                        mood = MascotMood.POINT,
+                                        descriptionFa = "راهنمای قطب‌نما کنار گام فعال باغچه است",
+                                        modifier = Modifier.size(44.dp),
+                                    )
+                                }
+                            }
                         }
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(lesson.titleFa, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            when {
-                                complete -> "این بخش از باغچه شکوفا شد"
-                                active -> "گام بعدی ماجراجویی تو"
-                                else -> "پس از شکوفایی بخش‌های قبلی آشکار می‌شود"
-                            },
-                            color = AdventurePalette.muted,
-                            style = MaterialTheme.typography.labelSmall,
-                        )
-                        Text(count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " فعالیت", color = AdventurePalette.tealDark, style = MaterialTheme.typography.labelSmall)
-                    }
-                    Text(if (complete) "✓" else if (active) "ورود" else "●", color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
                 }
             }
-            if (index < ordered.lastIndex) {
-                Box(
-                    Modifier.width(4.dp).height(12.dp)
-                        .background(if (complete) Color(0xFF8FB77E) else AdventurePalette.border, CircleShape),
-                )
-            }
         }
-        Text("هر درس که کامل می‌شود، یک گوشه از باغچه جان می‌گیرد.", color = AdventurePalette.muted, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+        Text(
+            "هر درس که کامل می‌شود، یک گوشه از باغچه شکوفا می‌شود.",
+            color = AdventurePalette.muted,
+            style = MaterialTheme.typography.labelSmall,
+            textAlign = TextAlign.Center,
+        )
     }
 }
