@@ -10,9 +10,9 @@
 **نسخه:** Android `0.37.0` / `versionCode=37`  
 **وضعیت:** سخت‌سازی و Build انتشار موفق؛ تست Android Emulator هنوز در حال اجراست. هیچ RC tag ساخته نشده است.
 
-- **CI روی commit آخرین مستندات:** Contracts [Run 46353359601](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359601) — PASS؛ Android [Run 46353359545](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359545) در آخرین مشاهده در حال اجرای Lint/Build بود. پس از commit ارتقای Actionها، CI باید روی SHA جدید دوباره سبز شود.
+- **CI پس از ارتقای Node 24:** Contracts [Run 46353689525](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689525) شکست خورد؛ همهٔ کنترل‌ها تا Android foundation static PASS بودند و شکست از assertion قدیمی `gradle/actions/setup-gradle@v4` در validator ناشی شد، نه از کد Android. Android [Run 46353689624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689624) هنگام آخرین مشاهده در JUnit بود. validator در این commit اصلاح می‌شود و اجرای تازه لازم است.
 - **Android job:** PASS — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). JUnit، Lint برای Debug/Release، کامپایل AndroidTest، Debug APK، Release APK با R8 و Resource Shrinking، checksumها، آپلود Artifact و ثبت KSP/Room schema همگی موفق شدند.
-- **Android instrumentation:** job جداگانهٔ `room-instrumentation` در آخرین مشاهده هنوز در گام اجرای AndroidJUnitRunner بود. تا تکمیل این job تعداد تست‌های اجراشده و نتیجهٔ نهایی تأییدشده نیست.
+- **Android instrumentation:** اجرای قدیمی روی SHA `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71` در [Run 46351500882](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351500882) با **۳۶/۳۶ تست PASS** کامل شد. اجرای جدید روی SHA سخت‌سازی/Node24 باید روی آخرین `main` هم موفق شود.
 - **Artifact:** `math-adventure-android-apks` — [دانلود از اجرای CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). شامل Debug APK، Release unsigned APK و فایل‌های SHA-256 است.
 - **Release:** R8 minification و resource shrinking فعال است؛ Lint خطاهای بحرانی را fail می‌کند. APK انتشار unsigned است و امضای Play/انتشار عمومی انجام نشده است.
 - **KSP:** مرحلهٔ ثبت Snapshot واقعی Room موفق شد؛ Artifact این run روی SHA بالا ساخته شده است. آخرین HEAD باید پیش از Tag مجدداً کنترل شود تا push خودکار احتمالی schema از قلم نیفتد.

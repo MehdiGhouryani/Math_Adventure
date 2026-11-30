@@ -4,22 +4,20 @@
 
 ## وضعیت فعلی Release Candidate
 
-- آخرین commit مستندات پیش از ارتقای Node 24: `b484239b6352e4ea8bcf029ef263c0ac417fa54b`.
-- Contracts روی همین SHA: PASS — [Run 46353359601](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359601).
-- Android روی همین SHA: [Run 46353359545](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353359545) هنگام آخرین مشاهده در Lint/Build بود.
-- Android job روی commit پایهٔ Release `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`: PASS؛ JUnit، Lint Debug/Release، AndroidTest compile، Debug/Release APK با R8، checksum، Artifact upload و KSP موفق شدند.
-- Contracts روی همان SHA: PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
-- Emulator روی commit قدیمی‌تر `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71`: **PASS — 36/36** در [Run 46351500882](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351500882). این نتیجه جایگزین اجرای Emulator روی آخرین SHA نیست.
-- اکشن‌های GitHub اکنون نسخه‌های دارای Node 24 هستند؛ CI روی commit تازه باید دوباره تأیید شود.
+- آخرین commit قبل از اصلاح validator: `f6f47027cd7a43116fa44886e0297624c0a1ed2f`.
+- Contracts [Run 46353689525](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689525): **FAIL** در `validate_android_foundation.py`؛ علت دقیق، انتظار ثابت `gradle/actions/setup-gradle@v4` پس از ارتقای صحیح به v6 بود. تمام چک‌های قبلی همان job PASS شدند.
+- Android [Run 46353689624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689624): در آخرین مشاهده در Gradle JUnit بود؛ نتیجهٔ نهایی هنوز ثبت نشده.
+- Android job پایهٔ Release روی SHA `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`: PASS؛ JUnit، Lint Debug/Release، AndroidTest compile، Debug/Release APK با R8، checksum، Artifact upload و KSP.
+- Contracts روی SHA پایهٔ Release: PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
+- Emulator روی SHA قدیمی‌تر `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71`: **PASS — 36/36** در [Run 46351500882](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351500882). اجرای Emulator روی آخرین SHA همچنان لازم است.
 - Artifact پایه: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365) — Debug APK و unsigned Release APK با checksum.
 - Release APK **unsigned** است؛ signing/Play publishing انجام نشده. نسخه `0.37.0`, versionCode `37`; ۷ درس، ۴۱ Activity و ۴۹ Stage هنوز نیازمند تأیید آموزگارند.
 - Tag `v1.0.0-mvp-rc1` تا PASS شدن Contracts، JUnit، Lint، Debug/Release Build و Emulator روی آخرین SHA ساخته نمی‌شود.
-
 ## اصلاحات تکمیلی
 
 - README با تنظیم CI واقعی Emulator (API 30، default، x86_64) همگام شد.
 - اسکریپت Emulator خروجی `OK (0 tests)` را رد می‌کند و exit code واقعی نصب APK را از pipeline ثبت می‌کند.
-- اکشن‌های checkout، setup-java، setup-python، upload-artifact و setup-gradle به نسخه‌های رسمی Node 24 ارتقا یافتند.
+- اکشن‌های checkout، setup-java، setup-python، upload-artifact و setup-gradle به نسخه‌های رسمی Node 24 ارتقا یافتند. static validator نیز از hard-code شدن نسخهٔ قبلی setup-gradle اصلاح می‌شود.
 - نام commit فاز ۴ با GitHub تأیید شد: `b888ca118ba5c13700ed58d52b858100bed0e78e`.
 ## Phase 4 — UX فارسی و Accessibility
 

@@ -2,6 +2,7 @@
 """Static validation for the local-first Android learning foundation."""
 from __future__ import annotations
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -354,8 +355,22 @@ __import__("subprocess").run(["bash", "-n", str(ROOT / "android/scripts/run-inst
 workflow = read(".github/workflows/android.yml")
 if "script: bash android/scripts/run-instrumentation-on-emulator.sh" not in workflow:
     raise SystemExit("FAIL: emulator action must call the standalone preflight script without nested shell quoting")
-if "bootstrap-gradle-wrapper.sh" not in workflow or "gradle/actions/setup-gradle@v4" not in workflow:
+if "bootstrap-gradle-wrapper.sh" not in workflow:
     raise SystemExit("FAIL: CI must download and validate the official Gradle Wrapper JAR")
+contracts_workflow = read(".github/workflows/contracts.yml")
+all_workflows = workflow + "\n" + contracts_workflow
+# Require action majors that run on Node 24; allow future major upgrades without pinning a deprecated tag.
+node24_action_minimums = {
+    "actions/checkout": 7,
+    "actions/setup-java": 6,
+    "actions/setup-python": 6,
+    "actions/upload-artifact": 6,
+    "gradle/actions/setup-gradle": 6,
+}
+for action, minimum_major in node24_action_minimums.items():
+    versions = re.findall(rf"{re.escape(action)}@v(\\d+)", all_workflows)
+    if not versions or any(int(version) < minimum_major for version in versions):
+        raise SystemExit(f"FAIL: {action} must use a Node 24-compatible major version (v{minimum_major} or newer)")
 if "recordReviewAttempt" not in view_model or "finishReview" not in view_model or "reviewActivityId" not in view_model:
     raise SystemExit("FAIL: ViewModel review mode is not fully wired")
 if "REVIEW_LIBRARY" not in ui_source or "ReviewLibraryScreen" not in ui_source or "کدام بازی را دوباره انجام می‌دهی؟" not in ui_source:
