@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **مسدودکنندهٔ Tag:** تست Emulator روی SHA قدیمی `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71` با ۳۶/۳۶ موفق شد. بعد از ارتقای Node 24، Contracts در Run `46353689525` به‌علت hard-code بودن `setup-gradle@v4` در static validator شکست خورد؛ validator اکنون به حداقل نسخه‌های Node24 اصلاح می‌شود. سپس CI و Emulator باید روی آخرین SHA سبز شوند.
+1. **مسدودکنندهٔ Tag:** تست Emulator روی SHA قدیمی `2c2ab47b3ba3a3e1b5f380c9ef0ed2f0323dcc71` با ۳۶/۳۶ موفق شد. بعد از ارتقای Node 24، Contracts در Run `46353689525` به‌علت hard-code بودن `setup-gradle@v4` در static validator شکست خورد؛ validator اکنون major نسخه را عددی می‌سنجد. سپس CI و Emulator باید روی آخرین SHA سبز شوند.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.

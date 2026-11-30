@@ -368,7 +368,7 @@ node24_action_minimums = {
     "gradle/actions/setup-gradle": 6,
 }
 for action, minimum_major in node24_action_minimums.items():
-    versions = re.findall(rf"{re.escape(action)}@v(\\d+)", all_workflows)
+    versions = re.findall(re.escape(action) + "@v([0-9]+)", all_workflows)
     if not versions or any(int(version) < minimum_major for version in versions):
         raise SystemExit(f"FAIL: {action} must use a Node 24-compatible major version (v{minimum_major} or newer)")
 if "recordReviewAttempt" not in view_model or "finishReview" not in view_model or "reviewActivityId" not in view_model:

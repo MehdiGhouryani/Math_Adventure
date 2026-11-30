@@ -5,7 +5,7 @@
 ## وضعیت فعلی Release Candidate
 
 - آخرین commit قبل از اصلاح validator: `f6f47027cd7a43116fa44886e0297624c0a1ed2f`.
-- Contracts [Run 46353689525](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689525): **FAIL** در `validate_android_foundation.py`؛ علت دقیق، انتظار ثابت `gradle/actions/setup-gradle@v4` پس از ارتقای صحیح به v6 بود. تمام چک‌های قبلی همان job PASS شدند.
+- Contracts [Run 46353689525](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689525): **FAIL** در `validate_android_foundation.py`؛ علت، انتظار ثابت `gradle/actions/setup-gradle@v4` پس از ارتقای صحیح به v6 بود. validator با بررسی major نسخه اصلاح شده؛ نتیجهٔ جدید روی آخرین SHA در حال انتظار است.
 - Android [Run 46353689624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353689624): در آخرین مشاهده در Gradle JUnit بود؛ نتیجهٔ نهایی هنوز ثبت نشده.
 - Android job پایهٔ Release روی SHA `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`: PASS؛ JUnit، Lint Debug/Release، AndroidTest compile، Debug/Release APK با R8، checksum، Artifact upload و KSP.
 - Contracts روی SHA پایهٔ Release: PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
