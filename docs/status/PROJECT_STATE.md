@@ -2,20 +2,32 @@
 
 آخرین به‌روزرسانی: 2026-11-30
 
-## وضعیت جاری — Phase 5 Release Hardening و گیت Phase 4
+## وضعیت جاری — Phase 5 Release Hardening و Sprint بصری گام ۱
 
-**آخرین SHA تأییدشدهٔ کد:** `735c731139992547b039e8325a3540b326b8402c`  
-**Contracts:** PASS — [Run 46353992540](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992540)  
-**Android + Emulator:** PASS — [Run 46353992546](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546)
+**آخرین Commit کد Sprint:** `ce4126a3c428779d4923643148ebed0b7c84fcf1`  
+**Branch:** `main` · **نسخهٔ Android:** `0.37.0`
 
-- Android job: JUnit، Lint Debug/Release، کامپایل AndroidTest، Debug APK، unsigned Release APK با R8 و Resource Shrinking، checksum، Artifact upload و KSP schema verification همگی موفق.
-- Android Emulator: **AndroidJUnitRunner — 36/36 تست PASS**؛ شامل تست‌های Room persistence، migration، Compose interaction و accessibility/RTL/Font Scale.
-- GitHub Actions به نسخه‌های Node 24 ارتقا یافتند؛ validator نیز majorهای سازگار را بررسی می‌کند.
-- APK artifact: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546) (Debug + unsigned Release + SHA-256). Instrumentation artifact نیز در همان run آپلود شده است.
-- Release build با R8 و resource shrinking موفق است؛ APK انتشار هنوز unsigned است و برای Play نیاز به signing و بررسی سیاست/حریم خصوصی دارد.
-- وضعیت محتوای آموزشی تغییر نکرده: ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند تأیید آموزگارند.
-- Commit بهبود بعدی Lint، گزینه‌های منسوخ `xmlReport` و `htmlReport` را حذف می‌کند؛ گزارش‌های XML/HTML به‌صورت پیش‌فرض تولید می‌شوند. CI باید این commit جدید را دوباره تأیید کند.
-- Tag `v1.0.0-mvp-rc1` هنوز ایجاد نشده؛ بعد از سبز شدن CI روی commit نهایی قابل ثبت است.
+### خط مبنای تأییدشده پیش از Sprint
+- HEAD خط مبنا: `30c50e05139dc114ba4fe2bc328144acb54b190f`.
+- Contracts: [Run 46417122905](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122905) — PASS.
+- Android + Emulator: [Run 46417122452](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122452) — هر دو Job PASS؛ AndroidJUnitRunner برابر **36/36 تست PASS**.
+- APKهای Debug و unsigned Release همراه SHA-256 به‌عنوان Artifact ثبت شدند؛ Release امضاشده نیست.
+
+### وضعیت Sprint بصری — گام ۱
+- مسیر دکمهٔ پیش‌نمایش در Home اکنون مستقیماً به `COUNTING_VERTICAL_SLICE` می‌رود؛ Validator مقصد واقعی Callback را بررسی می‌کند.
+- متادیتای `g1-counting-001-a5` با Prompt هماهنگ شد: `leaf.token` و Alt فارسی «برگ کوچک سبز».
+- `MathAdventureMotion.kt`، `LocalReduceMotion` و مشاهده‌گر `Settings.Global.ANIMATOR_DURATION_SCALE` اضافه شدند؛ مقدار صفر Reduce Motion را فعال می‌کند و تنظیم سیستم فقط خوانده می‌شود.
+- `AnimatedMascotView`، `TactileMathToken` و `WorldStageProgressBar` در UI تولیدی Pilot به‌کار رفته‌اند؛ شمارش، گروه‌های ترکیب، راهنمای مسکات، بازخورد خطای ملایم و Progress مسیر از آن‌ها استفاده می‌کنند.
+- انیمیشن‌های انتخاب و تغییر اندازه در Rendererهای Number Path، Pattern، Story Choice و Progress به سیاست مشترک Motion متصل شدند. در Reduce Motion، تنفس/Pulse نامحدود مسکات کاملاً متوقف و انتقال‌ها کوتاه/کم‌حرکت می‌شوند.
+- `ActivityAnswerEvaluator`، Activity IDها، مدل پاسخ، Room v5 و Migrationها تغییر نکرده‌اند.
+- تست JVM سیاست Reduce Motion و دو تست Compose/Instrumentation برای Token و Mascot اضافه شده‌اند.
+
+### وضعیت CI روی آخرین Commit کد
+- Contracts: [Run 46425704712](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704712) — **PASS** روی `ce4126a`.
+- Android: [Run 46425704610](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704610) — در زمان به‌روزرسانی این سند **در حال اجرا** است؛ نتیجهٔ Build، APK و Emulator هنوز تأیید نشده است.
+- CIهای میانی Sprint چند خطای Validator/کامپایل را آشکار کردند؛ اصلاح شدند و نتیجهٔ نهایی فقط بر اساس اجرای Commit جاری اعلام می‌شود.
+- Room همچنان v5 است؛ محتوای ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند تأیید آموزگار است.
+- Tag انتشار ساخته نشده است؛ APK انتشار unsigned باقی می‌ماند تا signing و بررسی سیاست/حریم خصوصی انجام شود.
 
 ### سخت‌سازی انتشار
 - `isMinifyEnabled=true` و `isShrinkResources=true` در Release.

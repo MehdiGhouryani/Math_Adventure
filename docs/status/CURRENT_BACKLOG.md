@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **گیت نهایی RC:** Contracts و Android/Emulator روی `735c731139992547b039e8325a3540b326b8402c` PASS شدند؛ Emulator با ۳۶/۳۶ تست. یک cleanup کوچک Lint (`xmlReport`/`htmlReport` deprecated) در commit بعدی انجام می‌شود و CI آخرین SHA باید دوباره PASS شود؛ سپس Tag قابل ثبت است.
+1. **گیت نهایی RC:** خط مبنای `30c50e0` با Contracts و Android/Emulator PASS و ۳۶/۳۶ تست تأیید شد. Contracts روی Sprint code `ce4126a` نیز PASS است؛ Android Run 46425704610 هنوز هنگام آخرین به‌روزرسانی در حال اجرا بود. Tag فقط پس از PASS شدن Build/Emulator روی HEAD نهایی و تکمیل signing/policy review قابل ثبت است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
@@ -19,11 +19,11 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 7. افزودن تست migration برای هر مسیر واقعی که از تحلیل داده/fixture قدیمی به دست می‌آید؛ بدون ساخت fixture فرضی.
 8. اجرای force-stop/process-death روی دستگاه واقعی و آزمون بازیابی session/draft/feedback.
 
-## P0 — UX کودک، فارسی و Accessibility (پیاده‌سازی انجام شد؛ تأیید اجرا/میدانی باز است)
+## P0 — UX کودک، فارسی و Accessibility (زیرساخت گام ۱ پیاده‌سازی شد؛ QA اجرایی/میدانی باز است)
 
 9. برچسب‌های فارسی و state semantics برای تخته‌های تعاملی و کنترل‌های سفارشی اعمال شد؛ JUnit اضافه است. اجرای تست و ممیزی TalkBack/RTL focus روی دستگاه واقعی باقی است.
 10. کنترل‌های انعطاف‌پذیر و scroll برای Font Scale بزرگ افزوده شد؛ تست Instrumentation در RTL، عرض ۳۶۰dp و Font Scale=۱٫۵ اضافه شده است. اجرای Emulator و بررسی overlap روی دستگاه واقعی باقی است.
-11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ semantics سفارشی تقویت شد. contrast و Reduce Motion هنوز نیازمند آزمون میدانی‌اند.
+11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ semantics سفارشی تقویت شد. سیستم مشترک Motion/Reduce Motion و کامپوننت‌های AnimatedMascotView، TactileMathToken و WorldStageProgressBar در Pilot اضافه شدند؛ آزمون میدانی contrast، TalkBack focus و Reduce Motion همچنان باز است.
 12. TTS فارسی، lifecycle، توقف/ادامه و موتور TTS غایب روی دستگاه واقعی آزموده شود.
 
 ## P0 — محتوا و ارزیابی آموزشی World 1
@@ -33,7 +33,10 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 15. بررسی هدایت‌شده با کودک/آموزگار برای cueها، affordanceهای لمسی، retry و hintها.
 16. چرخهٔ `MA-G1-CNT-006 ↔ MA-G1-NUM-008` فقط با تصمیم مستند متخصص آموزش اصلاح شود.
 
-## P1 — ادامهٔ محصول پس از عبور گیت فاز ۴
+## P1 — ادامهٔ محصول پس از عبور گیت فاز ۴ و Sprint بصری گام ۱
+
+- **گام ۱ زیرساخت بصری:** پیاده‌سازی روی main انجام شد؛ شامل Navigation validation، اصلاح metadata فعالیت انتقال، Motion/Reduce Motion، Mascot/Token/Progress مشترک و تست‌های پایه. تکمیل Gate به PASS شدن Android/Emulator روی HEAD نهایی وابسته است.
+- **گام ۲ بعدی:** ارتقای مستقل و قابل‌اندازه‌گیری Activityهای Pilot با شروع از شمارش `g1-counting-001-a1…a5`؛ پاسخ‌ها و evaluator بدون تغییر بمانند.
 
 17. Gap analysis سیستماتیک تمام ۴۱ Activity و ۴۹ Stage در مقابل schema، Pilot Pack، curriculum map، skill graph و Renderer Registry.
 18. تکمیل/تست چرخهٔ AdaptiveLearningEngine، FeedbackEngine، Review Mode و داشبورد والدین با دادهٔ واقعی و قابل‌فهم.

@@ -2,21 +2,24 @@
 
 تاریخ ممیزی: 2026-11-30
 
-## نتیجهٔ تأییدشدهٔ CI
+## نتیجهٔ تأییدشدهٔ CI و Sprint بصری
 
-- Commit تأییدشده: `735c731139992547b039e8325a3540b326b8402c`.
-- Contracts: **PASS** — [Run 46353992540](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992540).
-- Android: **PASS** — در [Run 46353992546](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546):
-  - Gradle JUnit regression tests: PASS.
-  - Android Lint: Debug و Release PASS.
-  - `compileDebugAndroidTestKotlin`: PASS.
-  - `assembleDebug` و `assembleRelease`: PASS؛ Release با R8 minification و resource shrinking.
-  - SHA-256 هر دو APK ساخته شد؛ Artifact با نام `math-adventure-android-apks` آپلود شد.
-  - KSP Room schema registration: PASS؛ Snapshot با وضعیت موجود یکسان بود.
-- Android Emulator: **PASS — 36/36 تست** با AndroidJUnitRunner. اجرای Room persistence، Migrationها، Compose board interactions و سناریوهای Accessibility/RTL/Font Scale موفق بود.
-- Instrumentation artifact: `math-adventure-instrumentation-results` در همان Run.
-- Android APK artifact: [دانلود از GitHub Actions](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46353992546)؛ شامل Debug APK و unsigned Release APK با checksum.
-- Tag `v1.0.0-mvp-rc1` هنوز ساخته نشده؛ cleanup جدید Lint پس از commit باید دوباره در CI تأیید شود.
+### خط مبنای پیش از Sprint
+- Commit: `30c50e05139dc114ba4fe2bc328144acb54b190f`.
+- Contracts: **PASS** — [Run 46417122905](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122905).
+- Android + Emulator: **PASS** — [Run 46417122452](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46417122452).
+- AndroidJUnitRunner: **36/36 تست PASS** روی Emulator API 30؛ شامل Room، Migration، Compose و Accessibility instrumentation.
+- Debug و unsigned Release APK، checksum و Instrumentation artifact آپلود شدند.
+
+### Sprint بصری گام ۱ — آخرین Commit کد
+- HEAD کد: `ce4126a3c428779d4923643148ebed0b7c84fcf1` روی `main`.
+- Contracts: **PASS** — [Run 46425704712](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704712).
+- Android: [Run 46425704610](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46425704610) — **در حال اجرا هنگام ثبت این گزارش**؛ Lint هنوز در حال اجرا بود و Build/Emulator نتیجهٔ قطعی نداشتند.
+- اصلاح مسیر Home Preview و متادیتای انتقال برگ در Pilot Pack انجام شد؛ Validator اکنون مقصد واقعی Navigation و تطابق Asset Manifest با Prompt Data را بررسی می‌کند.
+- سیستم Motion و Reduce Motion بر پایهٔ تنظیم Global اندروید و CompositionLocal اضافه شد. System setting فقط خوانده می‌شود؛ در Reduce Motion، حرکت پیوستهٔ Mascot متوقف می‌شود.
+- کامپوننت‌های مشترک Mascot، Token لمسی و World Stage Progress در Pilot تولیدی استفاده شده‌اند؛ منطق Answer Evaluation و Room v5 دست‌نخورده‌اند.
+- تست JVM برای سیاست Reduce Motion و دو تست Compose/Instrumentation برای semantics و Touch Target افزوده شدند.
+- نتیجهٔ Instrumentation جدید و تعداد نهایی تست‌ها هنوز **اعلام نشده**؛ تا پایان Run جاری، مقدار 36/36 فقط خط مبنای قبلی است.
 
 ## Phase 5 — Release hardening
 

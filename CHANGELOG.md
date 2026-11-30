@@ -1,3 +1,16 @@
+## Sprint بصری — گام ۱: Motion، Reduce Motion و کامپوننت‌های مشترک Pilot — 2026-11-30
+
+- مرجع پیاده‌سازی تولیدی صریحاً Pilot باقی ماند: `PilotActivityScreen`، Rendererهای `ui/activities/` و `pilot_pack_01.sample.json`. پیش‌نمایش هفت‌مرحله‌ای مستقل فقط از مسیر اختصاصی خودش قابل‌دسترسی است.
+- مسیر دکمهٔ Preview در Home به `COUNTING_VERTICAL_SLICE` اصلاح شد و `scripts/validate_native_counting_preview.py` مقصد واقعی Navigation و تطابق Asset Manifest فعالیت انتقال با اشیای Prompt را بررسی می‌کند.
+- Asset Manifest فعالیت `g1-counting-001-a5` با `leaf.token` و Alt فارسی «برگ کوچک سبز» هماهنگ شد.
+- `ui/theme/MathAdventureMotion.kt` اضافه شد: `LocalReduceMotion` از `Settings.Global.ANIMATOR_DURATION_SCALE` تغذیه می‌شود؛ مقدار صفر حرکت را کاهش می‌دهد. برنامه فقط این Setting را می‌خواند و آن را تغییر نمی‌دهد.
+- `ui/components/PlayfulLearningComponents.kt` اضافه شد: `AnimatedMascotView` با شش ژست موجود، `TactileMathToken` با Touch Target حداقل ۴۸dp و semantics فارسی، و `WorldStageProgressBar` هفت‌مرحله‌ای.
+- کامپوننت‌های جدید در Home و مسیر واقعی Pilot استفاده شدند؛ Token شمارش و Token گروه‌های ترکیب، Mascot راهنما/بازخورد و Progress درس از زیرساخت مشترک بهره می‌گیرند. بازخورد نادرست فقط یک تکان بسیار ملایم و غیرتنبیهی دارد.
+- انتقال‌های رنگ/اندازه در Number Path، Pattern، Story Choice، نقشه و Progress به سیاست مشترک Motion متصل شدند؛ حرکت نفس‌کشیدن/Pulse مسکات در Reduce Motion کاملاً متوقف می‌شود.
+- تست JVM برای policy صفر/غیرصفر Animator Scale و دو تست Compose/Instrumentation برای Touch Target، برچسب فارسی و توضیح دسترس‌پذیر Mascot اضافه شدند.
+- `ActivityAnswerEvaluator`، قرارداد پاسخ، شناسه‌های Activity، Room v5 و Migrationها تغییر نکردند.
+- Contracts روی `ce4126a` PASS است؛ اجرای Android Run 46425704610 هنگام ثبت Changelog هنوز در جریان بود. نتیجهٔ نهایی Build/Emulator و تعداد تست‌های جدید باید از همان اجرای CI تأیید شود.
+
 ## Phase 5 — Release hardening and CI verification — 2026-11-30
 
 - Release build با R8 minification و resource shrinking فعال شد؛ قواعد Room/annotations در `android/app/proguard-rules.pro` ثبت شدند.
