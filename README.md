@@ -2,7 +2,7 @@
 
 **Android source:** 0.37.0 · **Content release:** world-1-0.37.0-draft-001  
 **Scope:** World 1 · 7 lessons · 41 activities · 18 pilot skills · 10 renderer families · 49 stage records  
-**Release status:** Not release-ready. Curriculum content remains draft and the native Android build/runtime still requires verification in a configured Android environment.
+**Release status:** MVP release candidate validation in progress. Curriculum content remains draft and requires educator review; Android release hardening and Emulator validation are enforced in CI.
 
 Math Adventure is a local-first, child-first Android learning experience. The MVP uses Kotlin, Jetpack Compose and Room/SQLite. The active product scope prioritizes the learning and activity engines; parent identity, authentication, remote APIs, PostgreSQL and sync are deferred.
 
@@ -13,7 +13,7 @@ Math Adventure is a local-first, child-first Android learning experience. The MV
 - The student experience uses short, visual-first cues. Full instructions and accessible descriptions remain available through semantics and optional speech.
 - All 49 authored stage records and the pilot learning content remain draft_requires_educator_review; they are not approved curriculum.
 - The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
-- Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. Toolchain resolution is now pinned to the published AGP 9.3.3 / Gradle 9.7.0 combination. The Android GitHub Actions workflow is executing the JUnit, AndroidTest compile and debug APK tasks; release readiness remains unconfirmed until Android and Room instrumentation workflows complete.
+- Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. Toolchain resolution is now pinned to the published AGP 9.3.3 / Gradle 9.7.0 combination. The Android GitHub Actions workflow runs JUnit, Android Lint, Debug APK, minified/shrunk unsigned Release APK, and Room/Compose instrumentation on an Android Emulator. A successful build does not imply curriculum approval or Play signing readiness.
 
 See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status/CURRENT_BACKLOG.md), and [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md).
 
@@ -71,7 +71,7 @@ From the repository root:
 cd android
 bash scripts/bootstrap-gradle-wrapper.sh
 bash scripts/doctor.sh --require-sdk
-./gradlew --no-daemon :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug
+./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:lintRelease :app:compileDebugAndroidTestKotlin :app:assembleDebug :app:assembleRelease
 ```
 
 Room instrumentation additionally requires an Android Emulator with the configured API 36 Google APIs image:

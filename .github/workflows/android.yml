@@ -33,19 +33,26 @@ jobs:
       - name: Run legacy domain regression suites through Gradle JUnit
         working-directory: android
         run: bash scripts/test-domain.sh
-      - name: Compile Android tests and assemble debug APK
+      - name: Run Android lint
         working-directory: android
-        run: ./gradlew --no-daemon :app:compileDebugAndroidTestKotlin :app:assembleDebug
+        run: ./gradlew --no-daemon :app:lintDebug :app:lintRelease
+      - name: Compile Android tests and assemble debug and minified release APKs
+        working-directory: android
+        run: ./gradlew --no-daemon :app:compileDebugAndroidTestKotlin :app:assembleDebug :app:assembleRelease
       - name: Generate APK SHA-256
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
-      - name: Upload debug APK
+      - name: Generate release APK SHA-256
+        run: sha256sum android/app/build/outputs/apk/release/app-release-unsigned.apk > android/app/build/outputs/apk/release/app-release-unsigned.apk.sha256
+      - name: Upload debug and unsigned release APKs
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: math-adventure-debug-apk
+          name: math-adventure-android-apks
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/apk/debug/app-debug.apk.sha256
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/release/app-release-unsigned.apk.sha256
           if-no-files-found: error
       - name: Register KSP-generated Room schema snapshots on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
