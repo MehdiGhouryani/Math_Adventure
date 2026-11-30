@@ -74,7 +74,7 @@ bash scripts/doctor.sh --require-sdk
 ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:lintRelease :app:compileDebugAndroidTestKotlin :app:assembleDebug :app:assembleRelease
 ```
 
-Room instrumentation additionally requires an Android Emulator with the configured API 36 Google APIs image:
+Room and Compose instrumentation is executed in CI on an API 30, x86_64 Android Emulator using the `default` system-image target. For a local run, start a compatible emulator, then execute:
 
 ```bash
 ./gradlew --no-daemon :app:connectedDebugAndroidTest

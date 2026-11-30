@@ -2,23 +2,28 @@
 
 آخرین به‌روزرسانی: 2026-11-30
 
-## وضعیت فاز ۴ — Accessibility، UX فارسی و متن دانش‌آموز
+## وضعیت جاری — Phase 5 Release Hardening / گیت نهایی Phase 4
 
-**وضعیت: پیاده‌سازی در `main` ثبت شده؛ گیت نهایی Android/Emulator هنوز در حال اجراست و فاز هنوز قطعی بسته اعلام نمی‌شود.**
+**مبنای کد روی `main`:** `7974680dd4d05abe9e5d9ccccca342dc30dcfad1`  
+**نسخه:** Android `0.37.0` / `versionCode=37`  
+**وضعیت:** سخت‌سازی و Build انتشار موفق؛ تست Android Emulator هنوز در حال اجراست. هیچ RC tag ساخته نشده است.
 
-- آخرین Commit کد/UI: `b888ca118ba5c13700ed58d52b858100bed0e78e`؛ همهٔ تغییرات مستقیم روی `main` و بدون Branch/PR ثبت شده‌اند.
-- Contracts روی همین SHA: **PASS** — [Run 46351293856](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351293856).
-- Android روی همین SHA: [Run 46351293731](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46351293731) — آخرین مشاهده: job اصلی در JUnit در حال اجرا؛ Build و Emulator برای همین SHA هنوز تأیید نشده‌اند.
-- اجرای نزدیک قبلی روی `08fd077aff5c745245c55a6cfdb9f25fa673cfe3`: JUnit، AndroidTest compile، Debug APK، checksum، upload و KSP schema registration همگی PASS؛ job جداگانهٔ Emulator در آخرین مشاهده هنوز در حال assemble تست بود.
-- اصلاح assertion قدیمی رجیستری از عدد ثابت ۱۰ به مجموعهٔ دقیق ۱۳ شناسهٔ Renderer؛ JUnit جدید برای متن‌های Accessibility اضافه شد.
-- بردهای شمارش، ترکیب/برداشتن، جفت‌سازی، دسته‌بندی و هندسه: contentDescription فارسی برای کنترل‌های سفارشی، stateDescription برای انتخاب/پرشدن، حذف شناسه‌های داخلی انگلیسی از گفتار، و ارقام فارسی برای شماره‌ها/مختصات.
-- دکمه‌های افزایش/کاهش جدول نام مستقل و وابسته به ردیف دارند؛ کنترل‌های راهنما/داستان/بازگشت حداقل ۴۸dp و CTAهای اصلی حداقل ۵۶dp هستند.
-- صفحات Home، Pilot، Lesson، نقشهٔ درس، مرور و وضعیت خطا برای رشد ارتفاع و Font Scale بزرگ سازگارتر شدند؛ محتوای طولانی در صفحهٔ خطا scroll می‌شود.
-- RTL سراسری در `MainActivity` از قبل برقرار بود و حفظ شد. Instrumentation عرض ۳۶۰dp، RTL و Font Scale=۱٫۵ را بررسی می‌کند؛ اجرای Emulator آن هنوز pending است.
-- Pilot sample: ۷ درس، ۴۱ Activity، ۴۹ Stage؛ ۴۰۱ فیلد کودک‌نما بررسی شد، حداکثر طول نهایی ۶۷ نویسه و رقم ASCII صفر. JSON معتبر و ساختار/Schema حفظ شده‌اند.
-- `validate_student_text_density.py` اکنون حد ۸۰ نویسه، منع ارقام ASCII و شمار ۷/۴۱/۴۹ را enforce می‌کند؛ Contracts روی HEAD فعلی PASS است.
-- Room v5، database version و Migrationها تغییر نکردند. آزمون میدانی TalkBack، RTL focus، contrast و Reduce Motion هنوز در backlog است.
+- **Contracts:** PASS — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
+- **Android job:** PASS — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). JUnit، Lint برای Debug/Release، کامپایل AndroidTest، Debug APK، Release APK با R8 و Resource Shrinking، checksumها، آپلود Artifact و ثبت KSP/Room schema همگی موفق شدند.
+- **Android instrumentation:** job جداگانهٔ `room-instrumentation` در آخرین مشاهده هنوز در گام اجرای AndroidJUnitRunner بود. تا تکمیل این job تعداد تست‌های اجراشده و نتیجهٔ نهایی تأییدشده نیست.
+- **Artifact:** `math-adventure-android-apks` — [دانلود از اجرای CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365). شامل Debug APK، Release unsigned APK و فایل‌های SHA-256 است.
+- **Release:** R8 minification و resource shrinking فعال است؛ Lint خطاهای بحرانی را fail می‌کند. APK انتشار unsigned است و امضای Play/انتشار عمومی انجام نشده است.
+- **KSP:** مرحلهٔ ثبت Snapshot واقعی Room موفق شد؛ Artifact این run روی SHA بالا ساخته شده است. آخرین HEAD باید پیش از Tag مجدداً کنترل شود تا push خودکار احتمالی schema از قلم نیفتد.
+- **گیت Phase 4:** اصلاحات RTL، TalkBack semantics، کنترل‌های لمسی و Font Scale در کد ثبت شده‌اند؛ تأیید اجرای نهایی آن‌ها به تکمیل همین Emulator suite وابسته است.
+- **محتوا:** ۷ درس، ۴۱ Activity و ۴۹ Stage هنوز Draft هستند و نیازمند تأیید آموزگارند؛ Build موفق به معنی تأیید آموزشی نیست.
 
+### آخرین تغییرات Release Engineering
+- Build type انتشار با `isMinifyEnabled=true` و `isShrinkResources=true`.
+- فایل `android/app/proguard-rules.pro` برای Room/annotations اضافه شد؛ قواعد serializer reflection بدون وابستگی واقعی اضافه نشدند.
+- CI اکنون `lintDebug`، `lintRelease`، `assembleDebug`، `assembleRelease` و کامپایل AndroidTest را اجرا می‌کند.
+- فقط پس از PASS شدن Contracts، تمام jobهای Android و Emulator روی آخرین SHA، Tag `v1.0.0-mvp-rc1` مجاز است.
+
+## Snapshot تاریخی Phase 4 — زمان ثبت مستندات قبلی
 ## نتیجهٔ گیت فاز ۳ (CI و Room)
 
 **وضعیت: CI روی commit کد و Emulator موفق؛ اجرای نهایی روی commit مستندات در حال انتظار پس از push این گزارش است.**

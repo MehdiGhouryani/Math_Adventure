@@ -42,6 +42,47 @@
 
 توجه: جدول و runهای Phase 3 در این فایل تاریخچهٔ گیت قبلی هستند؛ وضعیت جاری Phase 4 فقط در بخش بالای این گزارش و لینک‌های run همان SHA ثبت شده است.
 
+# گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 5
+
+تاریخ ممیزی: 2026-11-30
+
+## گیت جاری روی main
+
+- SHA کد مبنا: `7974680dd4d05abe9e5d9ccccca342dc30dcfad1` — [Commit](https://github.com/MehdiGhouryani/Math_Adventure/commit/7974680dd4d05abe9e5d9ccccca342dc30dcfad1).
+- Contracts: **PASS** — [Run 46352122367](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122367).
+- Android job: **PASS** — [Run 46352122365](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365).
+  - Gradle JUnit regression tests: PASS.
+  - `:app:lintDebug` و `:app:lintRelease`: PASS.
+  - `:app:compileDebugAndroidTestKotlin`: PASS.
+  - `:app:assembleDebug` و `:app:assembleRelease`: PASS.
+  - R8 minification و resource shrinking روی Release فعال و Build شده‌اند.
+  - SHA-256 فایل‌های APK ساخته و Artifact با نام `math-adventure-android-apks` آپلود شد.
+  - KSP Room schema registration: PASS.
+- Android Emulator: job جداگانهٔ `room-instrumentation` در آخرین مشاهده هنوز در گام اجرای AndroidJUnitRunner بود؛ نتیجه و تعداد تست‌ها **تأیید نشده** است. گزارش نهایی فقط پس از پایان همین job ثبت می‌شود.
+- Artifact: [math-adventure-android-apks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46352122365) — شامل Debug APK و unsigned Release APK به همراه checksum.
+- APK انتشار **unsigned** است؛ keystore، امضای Play و انتشار عمومی در این فاز انجام نشده‌اند.
+- نسخهٔ فعلی: `versionName=0.37.0`، `versionCode=37`. محتوا همچنان Draft نیازمند تأیید آموزگار است.
+- Tag `v1.0.0-mvp-rc1` تا PASS شدن Emulator و CI روی آخرین SHA ساخته نمی‌شود.
+
+## اصلاحات تکمیلی در بازبینی
+
+- راهنمای README از API 36/Google APIs به محیط واقعی CI یعنی API 30، target `default` و x86_64 اصلاح شد.
+- اسکریپت instrumentation با `OK (0 tests)` دیگر نتیجهٔ موفق کاذب نمی‌دهد؛ تعداد تست باید عدد صحیح بزرگ‌تر از صفر باشد.
+- نام stepهای workflow با اجرای واقعی Room، Compose و accessibility همگام شد.
+
+## Phase 4 — پیاده‌سازی UX فارسی و Accessibility
+
+- commit پیاده‌سازی کد/UI: `b888ca118ba5c13700ed58c9ccccca342dc30dcfad1`.
+- محتوا: ۷ درس، ۴۱ Activity، ۴۹ Stage؛ حداکثر متن ۶۷ نویسه و ارقام ASCII صفر.
+- semantics فارسی، کنترل لمسی حداقل ۴۸dp، CTA حداقل ۵۶dp، RTL و Font Scale=۱٫۵ در تست‌ها لحاظ شده‌اند.
+- نتیجهٔ اجرای Emulator روی همین مجموعه هنوز باید از Run فوق تأیید شود؛ تست میدانی TalkBack/contrast/Reduce Motion نیز جداگانه باز است.
+
+## Phase 5 — Release hardening
+
+- Release build با `isMinifyEnabled=true` و `isShrinkResources=true`.
+- ProGuard/R8 rules برای Room و annotationها اضافه شد؛ قواعد reflection serializer فقط در صورت اضافه شدن serializer واقعی باید افزوده شوند.
+- Lint با `abortOnError=true` و `checkReleaseBuilds=true` اجرا می‌شود؛ warningها فعلاً error نیستند.
+- Artifact CI: `math-adventure-android-apks`؛ checksum برای Debug و unsigned Release ساخته می‌شود.
 ## Room Schema v5
 
 مسیر ثبت‌شده:

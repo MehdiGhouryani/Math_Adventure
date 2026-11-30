@@ -134,4 +134,10 @@ if [[ -z "$TEST_SUMMARY" ]]; then
   exit 1
 fi
 
+TEST_COUNT="$(sed -E 's/^OK \(([0-9]+) tests?\)$/\1/' <<< "$TEST_SUMMARY")"
+if [[ ! "$TEST_COUNT" =~ ^[1-9][0-9]*$ ]]; then
+  echo "FAIL: AndroidJUnitRunner reported zero tests; refusing a false-green instrumentation result." >&2
+  exit 1
+fi
+
 echo "ANDROID INSTRUMENTATION SUMMARY: $TEST_SUMMARY" | tee -a "$REPORT_FILE"

@@ -1,3 +1,11 @@
+## Phase 5 — Release hardening and CI verification — 2026-11-30
+
+- Release build با R8 minification و resource shrinking فعال شد؛ قواعد Room/annotations در `android/app/proguard-rules.pro` ثبت شدند.
+- Android CI اکنون Lint برای Debug/Release، کامپایل AndroidTest، ساخت Debug و unsigned Release، checksum هر دو APK و آپلود Artifact را اجرا می‌کند.
+- Contracts و Android job روی `7974680dd4d05abe9e5d9ccccca342dc30dcfad1` موفق شدند؛ job Emulator در آخرین مشاهده هنوز در حال اجرای instrumentation بود. Tag تا PASS نهایی Emulator و CI روی آخرین SHA ساخته نمی‌شود.
+- README با API واقعی Emulator در CI (API 30 / default / x86_64) همگام شد.
+- اسکریپت instrumentation خروجی `OK (0 tests)` را رد می‌کند.
+
 ## Phase 4 — Accessibility, Persian student UX and text reduction — 2026-11-30
 
 - آخرین Commit کد/UI مستقیم روی `main`: `b888ca118ba5c13700ed58d52b858100bed0e78e`؛ Branch/PR ساخته نشد.
@@ -6,7 +14,7 @@
 - اهداف تعاملی کودک حداقل ۴۸dp و CTA اصلی حداقل ۵۶dp؛ ارتفاع ثابت صفحات کلیدی به min-height یا scroll تبدیل شد.
 - Pilot sample: متن دستورها، hintها و feedbackها کوتاه شد؛ ۷ درس، ۴۱ فعالیت و ۴۹ Stage حفظ شدند. ۴۰۱ فیلد بررسی، حداکثر ۶۷ نویسه و رقم ASCII صفر؛ validator حد ۸۰ نویسه/ارقام فارسی/coverage را enforce می‌کند.
 - Instrumentation برای برچسب فارسی، RTL، عرض ۳۶۰dp و Font Scale=۱٫۵ و CTA ۵۶dp اضافه شد؛ JUnit نیز helperهای دسترس‌پذیری را پوشش می‌دهد.
-- CI روی آخرین SHA: Contracts PASS؛ Android run در حال اجرای JUnit است؛ Build و Emulator هنوز نتیجهٔ نهایی ندارند. اجرای قبلی `08fd077`، JUnit/Build/APK/KSP را PASS کرد اما Emulator job همچنان در assemble بود. **فاز ۴ تا PASS شدن Android و Emulator بسته‌شده نیست.**
+- در Run `46352122365`، Android job شامل JUnit، Lint و Debug/Release Build موفق شد؛ job Emulator برای اجرای نهایی تست‌های دستگاه در حال اجرا بود. تأیید accessibility runtime به PASS شدن همین job وابسته است.
 
 ## Phase 3 architecture refactor and Room snapshot — 2026-11-29
 - Room/KSP schema snapshot واقعی نسخهٔ ۵ در `android/app/schemas/com.mathadventure.app.data.local.MathAdventureDatabase/5.json` تولید و در `main` ثبت شد؛ نسخهٔ دیتابیس و ساختار schema تغییر نکرد. Snapshotهای تاریخی v1-v4 در Git history baseline موجود نبودند و به‌صورت ساختگی بازسازی نشدند.

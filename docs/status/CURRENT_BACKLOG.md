@@ -1,13 +1,13 @@
-# بک‌لاگ جاری — پس از پیاده‌سازی UX فاز ۴
+# بک‌لاگ جاری — Release Candidate و کیفیت محصول
 
 آخرین ممیزی: 2026-11-30  
 Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 این فایل اولویت‌های باز را نگه می‌دارد؛ جزئیات taskهای تاریخی در [IMPLEMENTATION_BACKLOG.csv](../architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) باقی است.
 
-## P0 — گیت نهایی فاز ۴ و پایداری
+## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **مسدودکنندهٔ فاز ۴:** Contracts روی `b888ca1` PASS است؛ Android run `46351293731` هنوز در JUnit است و باید JUnit/Build/Emulator روی همین SHA نهایی شود.
+1. **مسدودکنندهٔ Tag:** Contracts و Android job روی commit `7974680dd4d05abe9e5d9ccccca342dc30dcfad1` PASS هستند؛ job `room-instrumentation` در Run `46352122365` باید با نتیجهٔ موفق و خلاصهٔ تعداد تست‌ها تمام شود. پس از مستندات نهایی نیز CI روی آخرین SHA دوباره تأیید شود.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
@@ -43,4 +43,4 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 ## P2 — کیفیت و تصمیم‌های محصول
 
 21. گسترش محتوا به World بعدی فقط پس از تأیید آموزگار و پایدار شدن QA بومی.
-22. سخت‌سازی انتشار MVP، policy/privacy review، versioning و release checklist در فاز ۵.
+22. **انجام شد در Phase 5:** R8، Resource Shrinking، Lint، ساخت APKهای Debug/Release و checksum در CI. باقی‌مانده: تأیید Emulator و سپس بازبینی جداگانهٔ signing، privacy/policy و Release checklist پیش از انتشار عمومی.
