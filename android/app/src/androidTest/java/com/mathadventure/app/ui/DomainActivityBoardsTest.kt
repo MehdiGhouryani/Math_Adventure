@@ -15,6 +15,11 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.size
+import com.mathadventure.app.ui.components.TactileMathToken
+import com.mathadventure.app.ui.components.AnimatedMascotView
+import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.theme.LocalReduceMotion
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -332,6 +337,54 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("دو دسته برابرند (=)").assertExists().performClick()
         composeRule.onNodeWithText("دو دسته برابر نیستند (≠)").assertExists()
         composeRule.runOnIdle { assertEquals("equal", answer) }
+    }
+
+    @Test
+    fun tactileMathTokenKeepsPersianSemanticsAndMinimumTouchTargetWithReduceMotion() {
+        var tapped = false
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface {
+                        TactileMathToken(
+                            assetId = "leaf.token",
+                            objectNameFa = "برگ",
+                            objectOrdinal = 4,
+                            enabled = true,
+                            onClick = { tapped = true },
+                            modifier = Modifier.size(48.dp),
+                            minimumTouchTarget = 48.dp,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("برگ ۴")
+            .assertExists()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(true, tapped) }
+    }
+
+    @Test
+    fun animatedMascotExposesOnePersianAccessibleDescription() {
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface {
+                        AnimatedMascotView(
+                            mood = MascotMood.HINT,
+                            descriptionFa = "راهنمای قطب‌نما راهنمایی می‌کند",
+                            modifier = Modifier.size(64.dp),
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("راهنمای قطب‌نما راهنمایی می‌کند")
+            .assertExists()
     }
 
 }
