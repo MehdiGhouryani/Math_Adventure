@@ -19,9 +19,9 @@
 - کامپایل AndroidTest: **PASS**.
 - Debug و unsigned Release APK: **PASS**؛ هر دو SHA-256 تولید و Artifact `math-adventure-android-apks` آپلود شد.
 - KSP Room schema registration: **PASS**؛ نسخه و Snapshot Room v5 تغییر نکرد.
-- Job دوم Room/Compose/Accessibility instrumentation روی Emulator هنوز **در حال اجرا** است؛ تعداد نهایی تست‌ها Pending باقی می‌ماند.
+- پس از رفع خطای setContent تکراری، Run #97 روی Commit 610b20b در Android و Contracts کامل PASS شد؛ Emulator با 42/42 تست PASS ثبت کرد. Android Run #97: https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46470883732 ؛ Contracts Run #97: https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46470883694.
 - چهار تست Compose برای Tap-to-Count مهره/برگ، پنج‌خانه در Reduce Motion، خوشه Subitizing با انتخاب عدد، و بررسی برگ بدون مصرف پاسخ افزوده شده‌اند.
-- به علت Pending بودن Emulator، هنوز ادعای PASS برای تست‌های جدید Compose یا عدد نهایی instrumentation ارائه نمی‌شود. عدد تأییدشدهٔ قبلی 38/38 است.
+- گیت پایهٔ Step 2 اکنون قطعی است: 42/42 PASS روی Emulator؛ خطای تست با یک setContent و تعویض state مهره/برگ اصلاح شد.
 
 ### ممیزی رفتار مسیر تولیدی
 - `a1` و `a5` از مسیر واقعی `ActivityPrompt.CountSequence` و همان `onTapObject` در Pilot استفاده می‌کنند؛ Tap برای تکمیل کافی است و سینی شمارش با ترتیب لمس فارسی پر می‌شود.
@@ -30,6 +30,27 @@
 - Reduce Motion برای Five Frame پرشدن مستقیم دارد؛ Bounce و انیمیشن پله‌ای به حرکت اجباری تبدیل نمی‌شوند.
 - پاسخ‌ها و semantics فارسی حفظ شده‌اند؛ Drag هیچ‌گاه جایگزین Tap نشده است.
 - `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، `contracts/` و Room v5 تغییر نکرده‌اند.
+
+## گام ۳ — تعمیم رندرها و صفحات World 1
+
+- Arithmetic: گروه‌های رنگی، شمارندهٔ فارسی و تغییر اندازهٔ نرم هنگام تغییر تعداد.
+- Number Path: سنگ‌فرش باغچه‌ای، ردپای روشن تا انتخاب و نشانگر کاراکتر.
+- Pairing: اتصال دیداری جفت‌ها با خط رابط، نشان مرکزی و Spring.
+- Pattern: واحد تکرار برجسته، جای خالی دارای هاله و گزینهٔ منتخب با Spring.
+- Data Sorting: بازخورد آیتم و سبد مقصد هنگام دسته‌بندی.
+- Geometry: تأکید واضح‌تر ضلع و گوشهٔ انتخابی روی Canvas.
+- Story Choice: نمادهای بزرگ‌تر، رنگ‌بندی دیداری و متن کمکی کوتاه.
+- Home: قاب یکپارچهٔ تصاویر با گوشه‌های گرد و سایه.
+- Curriculum Map: مسیر باغچه‌ای World 1 با گره‌های کامل/فعال/قفل.
+- Lesson Intro/Complete/Completion: Mascot و WorldStageProgressBar متصل به دادهٔ واقعی درس.
+
+### چهار تست Compose جدید — هر تست با یک setContent
+1. numberPathGardenStonesIlluminateTrailAndRemainTapAccessibleWithReduceMotion
+2. pairingBoardShowsAccessibleSpringConnectorAfterTapPairingWithReduceMotion
+3. patternMissingSlotHintGlowAndSpringChoiceRemainAccessibleWithReduceMotion
+4. curriculumAdventurePathShowsBloomingActiveAndLockedNodesWithReduceMotion
+
+CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزمون TalkBack/contrast و Font Scaleهای دیگر در QA باقی می‌مانند.
 
 ## Phase 5 — Release hardening
 

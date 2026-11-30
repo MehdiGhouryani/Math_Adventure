@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-1. **گیت نهایی RC:** Step 1 روی Run #93 (Commit `783c110`) با Contracts و Android/Room Emulator PASS و 38/38 تست تأیید شد. Step 2 code commit `a3a0590` در Run #95 دارای Contracts، JUnit، Lint، AndroidTest compile، Debug/Release APK، checksum و KSP Room schema registration همگی PASS است؛ فقط Room/Compose/Accessibility Emulator instrumentation در حال اجراست. Tag انتشار تا PASS شدن Emulator و تکمیل signing/policy review ثبت نمی‌شود.
+1. **گیت پایه گام ۲ قطعی شد:** Run #97 روی 610b20b با Contracts و Android/Room Emulator PASS و 42/42 تست تأیید شد. تست Counting sequence با یک setContent اصلاح شد. اجرای CI گام ۳ روی HEAD جدید 5b0585d باید پیش از ادعای سبز بودن بررسی شود؛ Tag انتشار همچنان نیازمند signing/policy review است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
 4. انجام ممیزی کامل Compose Stability، LazyColumn/LazyRow keys، derived state و recomposition؛ تغییر فقط همراه تست/اندازه‌گیری.
@@ -23,7 +23,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 9. برچسب‌های فارسی و state semantics برای تخته‌های تعاملی و کنترل‌های سفارشی اعمال شد؛ JUnit اضافه است. اجرای تست و ممیزی TalkBack/RTL focus روی دستگاه واقعی باقی است.
 10. کنترل‌های انعطاف‌پذیر و scroll برای Font Scale بزرگ افزوده شد؛ تست Instrumentation در RTL، عرض ۳۶۰dp و Font Scale=۱٫۵ اضافه شده است. اجرای Emulator و بررسی overlap روی دستگاه واقعی باقی است.
-11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ semantics سفارشی تقویت شد. سیستم Motion/Reduce Motion، Mascot/Token/Progress مشترک و ارتقای تولیدی شمارش a1-a5 اضافه شدند؛ JUnit و Lint روی Commit `a3a0590` PASS، ولی Emulator و بررسی میدانی contrast، TalkBack focus و Reduce Motion هنوز باز است.
+11. دکمه‌های کودک حداقل ۴۸dp و CTAهای اصلی ۵۶dp شدند؛ semantics سفارشی تقویت شد. زیرساخت Motion/Reduce Motion و Mascot/Token/Progress مشترک است. Run #97 پس از رفع تست Counting sequence روی Emulator 42/42 PASS شد؛ ممیزی دستگاهی contrast، TalkBack focus و Reduce Motion همچنان باز است.
 12. TTS فارسی، lifecycle، توقف/ادامه و موتور TTS غایب روی دستگاه واقعی آزموده شود.
 
 ## P0 — محتوا و ارزیابی آموزشی World 1
@@ -36,7 +36,8 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 ## P1 — ادامهٔ محصول پس از عبور گیت فاز ۴ و Sprint بصری گام‌های ۱ و ۲
 
 - **گام ۱:** روی main پیاده‌سازی و Run #93 کامل PASS شد؛ شامل Navigation validation، اصلاح metadata انتقال برگ، Motion/Reduce Motion و کامپوننت‌های مشترک.
-- **گام ۲:** ارتقای تولیدی a1-a5 انجام شد؛ سینی شمارش و شماره فارسی برای Tap-to-Count، بوم باغچه و برگ‌های قابل بررسی، خوشه Subitizing، Five Frame چوبی با Reduce Motion و واکنش زنده Mascot. چهار تست Compose اضافه شده‌اند؛ Contracts، JUnit، Lint، AndroidTest compile و APK build PASS، ولی Room/Compose/Accessibility Emulator Run #95 هنوز Pending است.
+- **گام ۲:** ارتقای تولیدی a1-a5 انجام شد؛ سینی شمارش و شماره فارسی برای Tap-to-Count، بوم باغچه و برگ‌های قابل بررسی، خوشه Subitizing، Five Frame با Reduce Motion و Mascot. Run #97 روی 610b20b تمام گیت‌ها را PASS کرد و Emulator 42/42 ثبت شد.
+- **گام ۳:** ارتقای تعامل Arithmetic/Path/Pairing/Pattern/Sorting/Geometry/Story Choice و مسیر باغچه‌ای Home/Curriculum/Lesson screens انجام شد؛ چهار تست Compose جدید با یک setContent برای هر تست اضافه شده‌اند. CI روی HEAD گام ۳ هنوز باید تأیید شود.
 
 17. Gap analysis سیستماتیک تمام ۴۱ Activity و ۴۹ Stage در مقابل schema، Pilot Pack، curriculum map، skill graph و Renderer Registry.
 18. تکمیل/تست چرخهٔ AdaptiveLearningEngine، FeedbackEngine، Review Mode و داشبورد والدین با دادهٔ واقعی و قابل‌فهم.

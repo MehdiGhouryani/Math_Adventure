@@ -2,37 +2,43 @@
 
 آخرین به‌روزرسانی: 2026-11-30
 
-## وضعیت جاری — Phase 5 Release Hardening و Sprint بصری گام ۲
+## وضعیت جاری — گام ۳: تعمیم تجربهٔ باغچه به رندرها و مسیر World 1
 
-**آخرین Commit کد:** `a3a0590e85ee014aba6fb415dc526081ce2341d1`  
-**Branch:** `main` · **نسخهٔ Android:** `0.37.0`
+**آخرین Commit کد/تست:** 5b0585d3d5ffa90e143a5cb8b7e88df93512c7bf روی main.
+**گیت پایهٔ گام ۲:** Run #97 روی 610b20be6a7443ed4fcbfe6cdb413238fa65dec5 — Android PASS، Contracts PASS، Emulator با 42/42 PASS.
 
-### گیت گام ۱ — تأییدشده
-- Run #93، Commit `783c110ef6b4b2ee7c292a4646b5a251e735b21b`: [Android pilot build](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46426278949) و [Contracts](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46426278812) هر دو PASS شدند.
-- Android Job و Room Instrumentation هر دو PASS؛ AndroidJUnitRunner برابر **38/38 تست PASS** ثبت کرد. Lint، کامپایل AndroidTest، ساخت Debug و unsigned Release APK، checksum و Room schema registration نیز موفق بودند.
+### گیت قطعی گام ۲
+- Android Run #97: https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46470883732 — Jobهای android و room-instrumentation هر دو PASS.
+- Contracts Run #97: https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46470883694 — PASS.
+- لاگ نهایی Emulator: OK (42 tests) و ANDROID INSTRUMENTATION SUMMARY: OK (42 tests).
+- تست شمارش مهره/برگ با یک setContent و تعویض state در همان Compose root تثبیت شد.
 
-### گام ۲ — هسته شمارش در Pilot تولیدی
-- مرجع تولیدی: `PilotActivityScreen` + `ActivityPromptRenderer` + `ui/activities/CountingActivityRenderers.kt` + `pilot_pack_01.sample.json`. مسیر Preview مستقل جایگزین مسیر Pilot نشده است.
-- **a1 / a5:** مهره‌ها و برگ‌ها از `TactileMathToken` استفاده می‌کنند؛ شمارهٔ ترتیب لمس با رقم فارسی روی شیء ظاهر می‌شود و `CountProgressTray` سینی شمارش را هم‌زمان پر می‌کند. لمس همچنان مسیر اصلی و کافی تکمیل است.
-- **a2:** پنج برگ در بوم باغچه با بردار برگ لایه‌دار، رنگ/سایهٔ گیاهی و حالت بررسی/برجسته‌سازی قابل لمس نمایش داده می‌شوند. لمس برگ فقط حالت بررسی را عوض می‌کند و پاسخ عددی را ارسال نمی‌کند.
-- **a3:** سه مهره در خوشهٔ دیداری خلوت با هدف لمسی بزرگ نمایش داده می‌شوند؛ گزینه‌های عددی فارسی همچنان دکمه‌های لمسی ۶۰dp هستند.
-- **a4:** قاب چوبی پنج‌خانه با مرزبندی روشن، پرشدن پله‌ای در حالت عادی و نمایش مستقیم در `LocalReduceMotion=true` ساخته شد؛ تعداد خانه‌های پر به فارسی و در semantics قابل فهم است.
-- **PilotActivityScreen:** وضعیت عادی/لمس به `idle/point`، Hint به `hint`، پاسخ نادرست به `surprise` همراه Gentle Shake ملایم موجود، پاسخ درست به `success` و انتقال `a5` به `celebrate` متصل شد. `WorldStageProgressBar` مسیر تولیدی همچنان حفظ شده است.
-- برگ و مهره از نظر شکل، رنگ، سایه و بافت بصری متمایزند. همهٔ حرکت‌ها از Motion مشترک تبعیت می‌کنند؛ در Reduce Motion پرشدن قاب مستقیم و Bounce متوقف می‌شود.
-- Drag اضافه یا اجباری نشده؛ هیچ Streak، جان، سکه، فروشگاه، Loot Box یا Leaderboard ساخته نشده است.
-- `ActivityAnswerEvaluator`، `ActivityRendererRegistry`، قراردادهای `contracts/`، پاسخ‌های Pilot Pack، Room v5 و Migrationها بدون تغییر شکستنده باقی مانده‌اند.
+### پیاده‌سازی گام ۳
+- Arithmetic: تغییر اندازهٔ نرم گروه/سینی هنگام افزودن و برداشتن، رنگ متمایز گروه اول/دوم و شمارندهٔ فارسی؛ Tap و Undo حفظ شده‌اند.
+- Number Path: خانه‌ها به سنگ‌فرش‌های باغچه‌ای تبدیل شدند؛ مسیر تا عدد انتخابی روشن می‌شود و نشانگر کاراکتر روی سنگ منتخب حرکت مقیاس‌دار دارد.
+- Pairing: اتصال دیداری با خط رابط و نشان مرکزی بین دو عضو جفت؛ حالت جفت‌شده و انتخاب‌شده با Spring برجسته می‌شود.
+- Pattern: واحد تکرار برجسته، جای خالی دارای Hint Glow و گزینهٔ منتخب با فرود فنری.
+- Data Sorting: آیتم منتخب و سبد مقصد بازخورد مقیاس/رنگ می‌گیرند؛ شمارش فارسی دسته‌ها حفظ شد.
+- Geometry: ضلع انتخابی ضخیم‌تر و گوشه با هاله/نقطهٔ مرکزی روی Canvas برجسته می‌شود.
+- Story Choice: قاب گزینه‌ها بزرگ‌تر، نماد بر اساس نوع روایت رنگ‌بندی‌شده و متن کمکی کوتاه افزوده شد.
+- Home: تصاویر در قاب یکپارچهٔ گرد با حاشیه و سایهٔ نرم قرار گرفتند.
+- Curriculum Map: فهرست خشک درس‌ها با مسیر باغچه‌ای جایگزین شد؛ گره‌های تکمیل‌شده/فعال/قفل‌شده و شکوفایی بدون امتیاز/ارز.
+- Lesson Intro/Complete/Completion: AnimatedMascotView و WorldStageProgressBar به دادهٔ واقعی Stage/Activity متصل شدند.
 
-### تست و CI گام ۲
-- چهار تست Compose به `DomainActivityBoardsTest` افزوده شد:
-  1. `countingSequenceShowsPersianTapOrderAndProgressForBeadsAndLeavesWithReduceMotion`
-  2. `fiveFrameFillsImmediatelyWithReduceMotionAndKeepsNumberChoiceTappable`
-  3. `subitizingClusterUsesLargePersianNumberChoicesOnProductionPromptPath`
-  4. `gardenLeafInspectionDoesNotConsumeAnswerAndNumberChoiceStillSubmits`
-- Validator Android Foundation اکنون کامپوننت‌های جدید `CountProgressTray`، `GardenCountTotalBoard`، `SubitizingDotsBoard`، `FiveFrameBoard` و سیاست Bounce/Reduce Motion را کنترل می‌کند.
-- Contracts Run #95 روی Commit `a3a0590`: [PASS](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46464924524).
-- Android Job در Run #95: **PASS کامل** — JUnit، Lint، کامپایل AndroidTest، Debug/unsigned Release APK، checksum هر دو APK، Artifact و KSP Room schema registration موفق شدند. [Run 46464924409](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46464924409).
-- Job دوم `room-instrumentation` در Run #95 هنوز در حال اجرای تست‌های Room/Compose/Accessibility روی Emulator است؛ نتیجه و تعداد نهایی تست‌ها تا پایان آن اعلام نمی‌شود. خط مبنای تأییدشدهٔ Step 1 برابر 38/38 بود.
-- محتوای آموزشی ۷ درس، ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند تأیید آموزگار است. APK Release unsigned است و Tag انتشار ساخته نشده است.
+### Motion، Tap و دسترس‌پذیری
+- انتقال‌ها از mathAdventureMotionSpec و LocalReduceMotion استفاده می‌کنند؛ Reduce Motion به انیمیشن طولانی یا اجباری وابسته نیست.
+- Tap مسیر کافی تعامل باقی ماند؛ Drag اجباری یا جایگزین Tap نشد.
+- چهار تست Compose گام ۳ اضافه شدند؛ هر تست دقیقاً یک بار setContent فراخوانی می‌کند.
+- ActivityAnswerEvaluator، ActivityRendererRegistry، contracts/ و Room v5/Migrations دست‌نخورده باقی ماندند.
+- هیچ Streak، جان، سکه/ارز، فروشگاه، Loot Box یا Leaderboard اضافه نشده است.
+- محتوای World 1 همچنان Draft و نیازمند بازبینی آموزگار است.
+
+### کامیت‌های مستقیم گام ۳ روی main
+- dbbbd708c888e6fe1545fb50512fd85f7fd45934 — Arithmetic / Number Path / Pairing.
+- 3183aa7c8c93135b55c47d0ee3c1d07151d4ee51 — Pattern / Data Sorting / Geometry / Story Choice.
+- ae76cf4eb155f58c749809e8a5ac10b769ae16df — Home / Curriculum Map / Lesson Screens / Navigation.
+- 5b0585d3d5ffa90e143a5cb8b7e88df93512c7bf — چهار تست Compose و تکمیل بازخورد Number Path.
+- نتیجهٔ CI مربوط به HEAD نهایی این گام باید پس از اجرای Workflow ثبت شود.
 
 ### سخت‌سازی انتشار
 - `isMinifyEnabled=true` و `isShrinkResources=true` در Release.

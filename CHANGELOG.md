@@ -1,3 +1,19 @@
+## Sprint بصری — گام ۳: تعمیم تجربهٔ باغچه به Rendererها و صفحات World 1 — 2026-11-30
+
+- Arithmetic: تغییر اندازهٔ نرم گروه‌ها/سینی، رنگ مجزای گروه اول و دوم و شمارندهٔ فارسی؛ Tap و Undo حفظ شدند.
+- Number Path: خانه‌های مسیر به سنگ‌فرش‌های باغچه‌ای تبدیل شدند؛ ردپای مسیر تا عدد انتخابی روشن و نشانگر کاراکتر روی سنگ منتخب ظاهر می‌شود.
+- Pairing: اتصال دیداری جفت‌ها با خط رابط و نشان مرکزی، semantics فارسی و بازخورد Spring.
+- Pattern: برجسته‌سازی واحد تکرار، هالهٔ نرم جای خالی و Spring گزینهٔ منتخب.
+- Data Sorting: آیتم‌های انتخاب‌شده و سبد مقصد هنگام دسته‌بندی واکنش دیداری دارند.
+- Geometry: ضلع انتخابی پررنگ‌تر و گوشه با هاله روی Canvas مشخص می‌شود.
+- Story Choice: نمادهای بزرگ‌تر و رنگ‌بندی‌شده، قاب‌بندی منسجم و متن کمکی کوتاه.
+- Home: قاب مشترک تصاویر جهان/مرحله با گوشه‌های گرد، حاشیه و سایه.
+- Curriculum Map: مسیر عمودی ماجراجویی World 1 با گره‌های تکمیل‌شده، فعال و قفل‌شده و شکوفایی باغچه.
+- Lesson Intro/Complete/Completion: اتصال AnimatedMascotView و WorldStageProgressBar به Stage/Activity واقعی درس.
+- چهار تست Compose برای مسیر عددی، جفت‌سازی، الگو و مسیر Curriculum در LocalReduceMotion=true اضافه شد؛ هر تست دقیقاً یک setContent دارد.
+- گیت پایه: Run #97 روی 610b20b با Contracts PASS و Emulator برابر 42/42 PASS.
+- CI گام ۳ روی HEAD کد 5b0585d باید پیش از اعلام نهایی PASS بررسی شود.
+
 ## Sprint بصری — گام ۲: Counting Core در Pilot تولیدی — 2026-11-30
 
 - تغییرات مستقیماً روی `main` اعمال شدند؛ مسیر مرجع `PilotActivityScreen` + `ActivityPromptRenderer` + `ui/activities/CountingActivityRenderers.kt` و Pilot Pack اجرایی است.
