@@ -88,7 +88,7 @@ internal fun LessonIntroScreen(
             Surface(color = AdventurePalette.surface, tonalElevation = 4.dp, shadowElevation = 5.dp) {
                 Button(
                     onClick = onStart,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).height(58.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 56.dp),
                     shape = RoundedCornerShape(20.dp),
                 ) { Text("شروع بازی!", style = MaterialTheme.typography.titleLarge) }
             }
@@ -218,7 +218,7 @@ internal fun CompletionScreen(
             Spacer(Modifier.height(14.dp))
             LearningTrailCard(learningTrail, compact = true)
             Spacer(Modifier.height(20.dp))
-            Button(onClick = onRestart, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)) {
+            Button(onClick = onRestart, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
                 Text("شروع دوباره از ابتدا", style = MaterialTheme.typography.titleMedium)
             }
             OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(18.dp)) {

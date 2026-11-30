@@ -221,7 +221,7 @@ internal fun HomeScreen(
                 OutlinedButton(
                     onClick = onOpenReview,
                     enabled = canStart,
-                    modifier = Modifier.weight(1f).height(52.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),
                 ) { Text("مرور تمرین‌ها", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink) }

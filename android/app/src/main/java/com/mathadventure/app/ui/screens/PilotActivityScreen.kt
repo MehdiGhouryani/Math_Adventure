@@ -148,7 +148,7 @@ internal fun PilotActivityScreen(
                             OutlinedButton(
                                 onClick = onRevealHint,
                                 enabled = hintsUsed < task.hintsFa.size,
-                                modifier = Modifier.weight(1f).height(54.dp),
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                                 shape = RoundedCornerShape(16.dp),
                             ) { Text("راهنمایی ${hintsUsed.toPersianDigits()}/${task.hintsFa.size.toPersianDigits()}") }
                         }
