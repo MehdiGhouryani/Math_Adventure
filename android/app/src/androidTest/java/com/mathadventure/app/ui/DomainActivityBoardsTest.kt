@@ -40,6 +40,7 @@ import com.mathadventure.app.core.learning.DataSortingEngine
 import com.mathadventure.app.core.learning.SortCategory
 import com.mathadventure.app.core.learning.SortItem
 import com.mathadventure.app.core.learning.StoryChoiceOption
+import com.mathadventure.app.data.content.LessonContent
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -563,6 +564,109 @@ class DomainActivityBoardsTest {
             .assertHeightIsAtLeast(56.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals(5, submitted) }
+    }
+
+    @Test
+    fun numberPathGardenStonesIlluminateTrailAndRemainTapAccessibleWithReduceMotion() {
+        var selected: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        NumberPathBoard(
+                            shownNumber = 3,
+                            relationLabel = "بزرگ‌تر از",
+                            answerOptions = listOf(1, 2, 3, 4),
+                            enabled = true,
+                            onSelect = { selected = it },
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+            .assertExists()
+            .assertHeightIsAtLeast(58.dp)
+            .performClick()
+        composeRule.onNodeWithText("ردپای باغچه تا عدد ۳ روشن شده است.").assertExists()
+        composeRule.runOnIdle { assertEquals(3, selected) }
+    }
+
+    @Test
+    fun pairingBoardShowsAccessibleSpringConnectorAfterTapPairingWithReduceMotion() {
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PairingBoard(
+                            leftLabel = "سیب",
+                            leftCount = 2,
+                            rightLabel = "بشقاب",
+                            rightCount = 2,
+                            assetId = "bead.teal",
+                            enabled = true,
+                            initialDraft = null,
+                            onDraftChanged = {},
+                            onComplete = {},
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("سیب، ۱").performClick()
+        composeRule.onNodeWithContentDescription("بشقاب، ۱").performClick()
+        composeRule.onNodeWithContentDescription("اتصال جفت‌شده؛ ۱  ↔  ۱").assertExists()
+    }
+
+    @Test
+    fun patternMissingSlotHintGlowAndSpringChoiceRemainAccessibleWithReduceMotion() {
+        var chosen: String? = null
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PatternChoiceBoard(
+                            options = listOf("leaf", "star"),
+                            enabled = true,
+                            onSelect = { chosen = it },
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("جای خالی الگو؛ هالهٔ راهنما، گزینهٔ ادامه را انتخاب کن").assertExists()
+        composeRule.onNodeWithContentDescription("گزینهٔ ۱: برگ")
+            .assertExists()
+            .assertHeightIsAtLeast(64.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals("leaf", chosen) }
+    }
+
+    @Test
+    fun curriculumAdventurePathShowsBloomingActiveAndLockedNodesWithReduceMotion() {
+        var opened: String? = null
+        val lessons = listOf(
+            LessonContent("lesson-one", "باغ کوچک", "شمارش", listOf("s1"), listOf(1), listOf("a1")),
+            LessonContent("lesson-two", "باغ رنگی", "الگو", listOf("s2"), listOf(1), listOf("a2", "a3")),
+            LessonContent("lesson-three", "باغ شکل‌ها", "شکل", listOf("s3"), listOf(1), listOf("a4")),
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        AdventureLessonPath(lessons, setOf("a1")) { opened = it }
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("درس باغ کوچک").assertExists()
+        composeRule.onNodeWithContentDescription("درس باغ رنگی").assertExists()
+        composeRule.onNodeWithContentDescription("درس باغ شکل‌ها").assertExists()
+        composeRule.onNodeWithText("این بخش از باغچه شکوفا شد").assertExists()
+        composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
+        composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
+        composeRule.onNodeWithContentDescription("درس باغ رنگی").performClick()
+        composeRule.runOnIdle { assertEquals("lesson-two", opened) }
     }
 
 }
