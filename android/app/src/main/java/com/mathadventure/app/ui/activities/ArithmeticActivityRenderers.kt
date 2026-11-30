@@ -168,24 +168,37 @@ private fun ObjectGroup(
     selectedId: String,
     onTap: (String) -> Unit,
 ) {
-    Card(modifier = modifier, shape = RoundedCornerShape(15.dp), colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream)) {
-        Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(15.dp),
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
-            FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.Center,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 ids.forEachIndexed { index, id ->
-                val objectNumber = id.substringAfterLast('-').toIntOrNull()?.plus(1) ?: index + 1
-                TactileMathToken(
-                    assetId = assetId,
-                    objectNameFa = ActivityAccessibilityText.objectInGroupLabel(objectNumber, label),
-                    selected = selectedId == id,
-                    enabled = enabled,
-                    onClick = { onTap(id) },
-                    modifier = Modifier.padding(2.dp).size(48.dp),
-                    minimumTouchTarget = 48.dp,
-                    glyphSize = 28.dp,
-                    selectedStateFa = "انتخاب‌شده",
-                    unselectedStateFa = "انتخاب‌نشده",
-                )
+                    val objectNumber = id.substringAfterLast('-').toIntOrNull()?.plus(1) ?: index + 1
+                    TactileMathToken(
+                        assetId = assetId,
+                        objectNameFa = ActivityAccessibilityText.objectInGroupLabel(objectNumber, label),
+                        selected = selectedId == id,
+                        enabled = enabled,
+                        onClick = { onTap(id) },
+                        modifier = Modifier.padding(2.dp).size(48.dp),
+                        minimumTouchTarget = 48.dp,
+                        glyphSize = 28.dp,
+                        selectedStateFa = "انتخاب‌شده",
+                        unselectedStateFa = "انتخاب‌نشده",
+                    )
+                }
+                if (ids.isEmpty()) Text("خالی", color = AdventurePalette.muted, style = MaterialTheme.typography.labelSmall)
             }
         }
     }

@@ -14,10 +14,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.awaitDispose
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -34,22 +34,24 @@ internal val LocalReduceMotion = staticCompositionLocalOf { false }
 @Composable
 internal fun MathAdventureMotionProvider(content: @Composable () -> Unit) {
     val appContext = LocalContext.current.applicationContext
-    val reduceMotion by produceState(
-        initialValue = readReduceMotionSetting(appContext),
-        key1 = appContext,
-    ) {
+    val reduceMotion = remember(appContext) {
+        mutableStateOf(readReduceMotionSetting(appContext))
+    }
+
+    DisposableEffect(appContext) {
         val resolver = appContext.contentResolver
         val settingUri = Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE)
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
-                value = readReduceMotionSetting(appContext)
+                reduceMotion.value = readReduceMotionSetting(appContext)
             }
         }
         resolver.registerContentObserver(settingUri, false, observer)
-        value = readReduceMotionSetting(appContext)
-        awaitDispose { resolver.unregisterContentObserver(observer) }
+        reduceMotion.value = readReduceMotionSetting(appContext)
+        onDispose { resolver.unregisterContentObserver(observer) }
     }
-    CompositionLocalProvider(LocalReduceMotion provides reduceMotion, content = content)
+
+    CompositionLocalProvider(LocalReduceMotion provides reduceMotion.value, content = content)
 }
 
 private fun readReduceMotionSetting(context: Context): Boolean {
