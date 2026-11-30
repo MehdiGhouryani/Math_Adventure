@@ -6,7 +6,6 @@ package com.mathadventure.app.ui
 
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +35,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 @Composable
 internal fun NumberPathBoard(
@@ -45,9 +47,10 @@ internal fun NumberPathBoard(
     enabled: Boolean,
     onSelect: (Int) -> Unit,
 ) {
+    val reduceMotion = LocalReduceMotion.current
     var selectedValue by rememberSaveable(shownNumber, answerOptions.joinToString("|")) { mutableStateOf(-1) }
     Column(
-        Modifier.fillMaxWidth().animateContentSize(),
+        Modifier.fillMaxWidth().animateContentSizeForMotion(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

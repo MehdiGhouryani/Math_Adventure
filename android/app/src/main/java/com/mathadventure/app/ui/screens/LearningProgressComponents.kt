@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateContentSize
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -79,7 +80,7 @@ import kotlinx.coroutines.launch
 internal fun AdaptiveSupportCard(tip: AdaptiveSupportTip, compactStudent: Boolean = false) {
     var expanded by rememberSaveable(tip.titleFa, compactStudent) { mutableStateOf(false) }
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize().semantics {
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion().semantics {
             if (compactStudent) contentDescription = "${tip.titleFa}. ${tip.messageFa}"
         },
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.softGreen),

@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateContentSize
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -168,7 +169,7 @@ internal fun WorldRoadmapCard(
         else -> R.drawable.world_problem_land
     }
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         shape = MaterialTheme.shapes.large,
         border = BorderStroke(1.dp, AdventurePalette.border),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),

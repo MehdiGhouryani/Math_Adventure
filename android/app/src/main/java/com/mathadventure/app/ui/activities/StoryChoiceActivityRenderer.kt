@@ -6,7 +6,6 @@ package com.mathadventure.app.ui
 
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +38,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mathadventure.app.core.learning.StoryChoiceOption
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 @Composable
 internal fun StoryChoiceBoard(
@@ -49,10 +51,11 @@ internal fun StoryChoiceBoard(
     onSelect: (String) -> Unit,
     showPromptText: Boolean = true,
 ) {
+    val reduceMotion = LocalReduceMotion.current
     var selectedOption by rememberSaveable(storyFa, questionFa, options.joinToString("|") { it.optionId }) {
         mutableStateOf("")
     }
-    Column(Modifier.fillMaxWidth().animateContentSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().animateContentSizeForMotion(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (showPromptText) {
             Surface(color = AdventurePalette.softOrange, shape = RoundedCornerShape(18.dp)) {
                 Text(storyFa, modifier = Modifier.fillMaxWidth().padding(14.dp), color = AdventurePalette.ink, textAlign = TextAlign.Center)

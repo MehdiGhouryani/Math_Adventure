@@ -6,7 +6,6 @@ package com.mathadventure.app.ui
 
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +38,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 @Composable
 internal fun PatternStrip(sequence: List<String>, repeatingUnit: List<String>) {
@@ -109,9 +111,10 @@ internal fun PatternChoiceBoard(
     onSelect: (String) -> Unit,
     selectionKey: String = "",
 ) {
+    val reduceMotion = LocalReduceMotion.current
     var selectedOption by rememberSaveable(selectionKey, options.joinToString("|")) { mutableStateOf("") }
     Column(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Text("کدام گزینه ادامهٔ الگو را نشان می‌دهد؟", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
