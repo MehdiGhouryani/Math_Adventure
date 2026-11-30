@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -416,34 +417,6 @@ internal fun FingerModelBoard(count: Int) {
                         shape = RoundedCornerShape(50),
                         border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
                     ) {}
-                }
-            }
-        }
-    }
-}
-
-@Composable
-internal fun SubitizingDotsBoard(count: Int, assetId: String) {
-    val positions = when (count) {
-        1 -> listOf(4)
-        2 -> listOf(1, 7)
-        3 -> listOf(1, 4, 7)
-        4 -> listOf(0, 2, 6, 8)
-        5 -> listOf(0, 2, 4, 6, 8)
-        else -> (0 until count.coerceAtMost(9)).toList()
-    }
-    Column(
-        modifier = Modifier.fillMaxWidth().height(150.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        repeat(3) { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                repeat(3) { col ->
-                    val index = row * 3 + col
-                    Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) {
-                        if (index in positions) CountingObjectToken(assetId, Modifier.size(28.dp))
-                    }
                 }
             }
         }
