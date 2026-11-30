@@ -6,6 +6,7 @@ package com.mathadventure.app.ui
 
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -66,12 +69,26 @@ internal fun NumberPathBoard(
                     Text("—", color = AdventurePalette.muted, modifier = Modifier.padding(horizontal = 3.dp))
                 }
                 val selected = selectedValue == value
+                val trailLit = selectedValue >= 0 && value <= selectedValue
+                val reduceMotion = LocalReduceMotion.current
+                val markerScale by animateFloatAsState(
+                    if (selected) 1.12f else 1f,
+                    animationSpec = mathAdventureMotionSpec(reduceMotion),
+                    label = "number-path-marker-hop",
+                )
                 val background by animateColorAsState(
-                    if (selected) AdventurePalette.softGreen else if (value == shownNumber) AdventurePalette.softOrange else AdventurePalette.surface,
+                    when {
+                        selected -> AdventurePalette.softOrange
+                        trailLit -> AdventurePalette.softGreen
+                        value == shownNumber -> AdventurePalette.softBlue
+                        else -> AdventurePalette.surface
+                    },
+                    animationSpec = mathAdventureMotionSpec(reduceMotion),
                     label = "number-path-node",
                 )
                 val borderColor by animateColorAsState(
-                    if (selected) AdventurePalette.teal else AdventurePalette.border,
+                    if (selected || trailLit) AdventurePalette.teal else AdventurePalette.border,
+                    animationSpec = mathAdventureMotionSpec(reduceMotion),
                     label = "number-path-border",
                 )
                 Surface(
@@ -80,23 +97,40 @@ internal fun NumberPathBoard(
                         .semantics {
                             contentDescription = "عدد ${value.toPersianDigits()} روی مسیر"
                             role = Role.Button
-                            stateDescription = when { selected -> "انتخاب‌شده"; value == shownNumber -> "عدد داده‌شده"; else -> "برای انتخاب لمس کن" }
+                            stateDescription = when {
+                                selected -> "نشانگر روی این سنگ است؛ انتخاب‌شده"
+                                trailLit -> "ردپای مسیر روشن است"
+                                value == shownNumber -> "عدد راهنما"
+                                else -> "برای رفتن به این سنگ لمس کن"
+                            }
                         }
                         .clickable(enabled = enabled) {
                             selectedValue = value
                             onSelect(value)
                         },
                     color = background,
-                    shape = CircleShape,
-                    border = androidx.compose.foundation.BorderStroke(if (selected) 2.dp else 1.dp, borderColor),
-                    shadowElevation = if (selected) 3.dp else 0.dp,
+                    shape = RoundedCornerShape(17.dp),
+                    border = androidx.compose.foundation.BorderStroke(if (selected || trailLit) 2.dp else 1.dp, borderColor),
+                    shadowElevation = if (selected || trailLit) 4.dp else 1.dp,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text(value.toPersianDigits(), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                            if (selected) {
+                                Text("🐦", fontSize = 16.sp, modifier = Modifier.graphicsLayer { scaleX = markerScale; scaleY = markerScale })
+                            } else {
+                                Text(if (trailLit) "•" else "✦", color = AdventurePalette.teal, fontSize = 12.sp)
+                            }
+                            Text(value.toPersianDigits(), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        }
                     }
                 }
             }
         }
-        Text("می‌توانی هر عدد را لمس کنی؛ لازم نیست عجله کنی.", style = MaterialTheme.typography.bodySmall, color = AdventurePalette.muted)
+        Text(
+            if (selectedValue >= 0) "ردپای باغچه تا عدد " + selectedValue.toPersianDigits() + " روشن شده است."
+            else "هر سنگ را لمس کن تا ردپای مسیر روشن شود؛ عجله‌ای نیست.",
+            style = MaterialTheme.typography.bodySmall,
+            color = AdventurePalette.muted,
+        )
     }
 }

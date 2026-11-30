@@ -5,7 +5,10 @@ package com.mathadventure.app.ui
 
 
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +48,9 @@ import com.mathadventure.app.core.learning.ObjectManipulationEngine
 import com.mathadventure.app.core.learning.ObjectManipulationState
 import com.mathadventure.app.core.learning.ObjectManipulationSnapshot
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import com.mathadventure.app.ui.components.TactileMathToken
 
 private fun ObjectManipulationState.toCombineDraft(): String {
@@ -168,18 +174,34 @@ private fun ObjectGroup(
     selectedId: String,
     onTap: (String) -> Unit,
 ) {
+    val reduceMotion = LocalReduceMotion.current
+    val countScale by animateFloatAsState(
+        if (ids.isEmpty()) 0.96f else 1f,
+        animationSpec = mathAdventureMotionSpec(reduceMotion),
+        label = "object-group-arrival",
+    )
     Card(
-        modifier = modifier,
+        modifier = modifier.animateContentSizeForMotion(),
         shape = RoundedCornerShape(15.dp),
-        colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
+        colors = CardDefaults.cardColors(containerColor = when (label) {
+            "گروه اول" -> Color(0xFFFFF3DE)
+            "گروه دوم" -> Color(0xFFEAF4F4)
+            else -> AdventurePalette.cream
+        }),
     ) {
         Column(
             Modifier.fillMaxWidth().padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
+                Surface(color = AdventurePalette.surface, shape = CircleShape) {
+                    Text(ids.size.toPersianDigits(), modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
+                }
+            }
             FlowRow(
+                modifier = Modifier.animateContentSizeForMotion().graphicsLayer { scaleX = countScale; scaleY = countScale },
                 horizontalArrangement = Arrangement.Center,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -255,10 +277,10 @@ internal fun RemoveObjectsBoard(
         onDraftChanged(encodedState)
     }
 
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().animateContentSizeForMotion(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text("برای برداشتن، هر مهره را لمس کن. برای اصلاح، مهرهٔ برداشته‌شده را لمس کن.", color = AdventurePalette.ink, textAlign = TextAlign.Center)
         Text("مهره‌های باقی‌مانده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
-        FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth()) {
+        FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().animateContentSizeForMotion()) {
             state.firstGroup.forEachIndexed { index, id ->
                 Surface(
                     modifier = Modifier.padding(3.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) {
@@ -276,7 +298,7 @@ internal fun RemoveObjectsBoard(
         }
         if (state.removedItems.isNotEmpty()) {
             Text("برداشته‌شده‌ها؛ لمس کن تا برگردند", color = AdventurePalette.muted, style = MaterialTheme.typography.labelMedium)
-            FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.animateContentSizeForMotion()) {
                 state.removedItems.forEachIndexed { index, id ->
                     Surface(
                         modifier = Modifier.padding(3.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) {

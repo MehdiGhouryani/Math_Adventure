@@ -5,6 +5,8 @@ package com.mathadventure.app.ui
 
 
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +31,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -40,6 +45,9 @@ import androidx.compose.ui.unit.dp
 import com.mathadventure.app.core.learning.PairingEngine
 import com.mathadventure.app.core.learning.PairingState
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
+import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 
 @Composable
 internal fun PairingBoard(
@@ -76,7 +84,7 @@ internal fun PairingBoard(
     val selectedLeftIndex = selectedLeft.takeIf { it in 0 until leftCount && it !in pairs } ?: -1
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
         shape = RoundedCornerShape(18.dp),
     ) {
@@ -154,8 +162,14 @@ private fun PairItem(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val reduceMotion = LocalReduceMotion.current
+    val scale by animateFloatAsState(
+        if (selected || paired) 1.045f else 1f,
+        animationSpec = mathAdventureMotionSpec(reduceMotion),
+        label = "pair-item-spring",
+    )
     Surface(
-        modifier = Modifier.fillMaxWidth().height(48.dp).clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+        modifier = Modifier.fillMaxWidth().height(48.dp).graphicsLayer { scaleX = scale; scaleY = scale }.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label; stateDescription = when { paired -> "جفت‌شده"; selected -> "انتخاب‌شده"; else -> "آزاد" } },
         color = when { paired -> AdventurePalette.softGreen; selected -> AdventurePalette.softOrange; else -> AdventurePalette.surface },
         shape = RoundedCornerShape(13.dp),
@@ -170,9 +184,24 @@ private fun PairItem(
 
 @Composable
 private fun PairConnector(label: String, enabled: Boolean, onRemove: () -> Unit) {
-    Surface(color = AdventurePalette.softGreen, shape = RoundedCornerShape(50), border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border)) {
+    val reduceMotion = LocalReduceMotion.current
+    val scale by animateFloatAsState(1.025f, animationSpec = mathAdventureMotionSpec(reduceMotion), label = "pair-connector-arrival")
+    Surface(
+        color = AdventurePalette.softGreen,
+        shape = RoundedCornerShape(50),
+        border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
+        modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale }
+            .semantics { contentDescription = "اتصال جفت‌شده؛ " + label },
+    ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Canvas(Modifier.size(26.dp, 18.dp)) {
+                    val mid = size.height / 2f
+                    drawLine(Color(0xFF4F9B78), Offset(1.dp.toPx(), mid), Offset(size.width - 1.dp.toPx(), mid), strokeWidth = 3.dp.toPx())
+                    drawCircle(Color(0xFFFFB85C), radius = 4.dp.toPx(), center = Offset(size.width / 2f, mid))
+                }
+                Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+            }
             androidx.compose.material3.TextButton(
                 onClick = onRemove,
                 enabled = enabled,
