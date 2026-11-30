@@ -97,6 +97,7 @@ internal fun LessonIntroScreen(
                     labelFa = "شروع بازی!",
                     onClick = onStart,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    content = { Text("شروع بازی!", style = MaterialTheme.typography.titleLarge, color = Color.White) },
                 )
             }
         },

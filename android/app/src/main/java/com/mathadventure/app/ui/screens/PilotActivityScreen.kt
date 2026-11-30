@@ -315,7 +315,7 @@ internal fun PilotBottomFeedbackPanel(
     if (!hasHint && !hasFeedback) return
 
     Surface(
-        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
+        modifier = Modifier.fillMaxWidth().semantics {
             contentDescription = "پنل بازخورد پایین"
         },
         color = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.softBlue,

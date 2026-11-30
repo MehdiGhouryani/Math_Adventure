@@ -320,7 +320,7 @@ internal fun AdventureLessonPath(
         )
         if (ordered.isNotEmpty()) {
             Box(
-                modifier = Modifier.fillMaxWidth().height(rowHeight * ordered.size),
+                modifier = Modifier.fillMaxWidth().height(rowHeight * ordered.size.toFloat()),
             ) {
                 Canvas(Modifier.fillMaxSize()) {
                     if (ordered.size > 1) {

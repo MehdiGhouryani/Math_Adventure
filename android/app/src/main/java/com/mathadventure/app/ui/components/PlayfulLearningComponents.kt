@@ -75,6 +75,7 @@ internal fun Tactile3DButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     minHeight: Dp = 56.dp,
+    content: (@Composable () -> Unit)? = null,
 ) {
     val reduceMotion = LocalReduceMotion.current
     val interactionSource = remember { MutableInteractionSource() }
@@ -123,13 +124,17 @@ internal fun Tactile3DButton(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 15.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    labelFa,
-                    color = if (enabled) Color.White else AdventurePalette.muted,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                )
+                if (content != null) {
+                    content()
+                } else {
+                    Text(
+                        labelFa,
+                        color = if (enabled) Color.White else AdventurePalette.muted,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                }
             }
         }
     }
