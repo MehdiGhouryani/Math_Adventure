@@ -143,6 +143,7 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 - مشخص‌شدن تعداد واقعی Activity برای هر درس.
 - تصمیم دربارهٔ نیاز به Rendererهای جدید برای Number Symbol، Measurement و Symmetry.
 - بازبینی آموزشی تفاوت «نوشتن رقم» با «انتخاب نماد»؛ این دو شاهد یکسان نیستند.
+- شکاف فنی نوشتن رقم ۱ و ۲: Renderer فعلی انتخاب نماد را پوشش می‌دهد اما نوشتن/ترسیم رقم ندارد؛ طراحی Number Writing باید vertical slice مستقلی باشد.
 - بازبینی دامنهٔ مهارت‌های جمع/تفریق؛ هدف فعلی Skill Graph برای این دو تا ۵ است.
 - سیاست انتقال پیشرفت Release قدیمی؛ فعلاً طبق ADR-011 انتقال خودکار انجام نمی‌شود و دادهٔ قبلی فقط آرشیو می‌شود.
 
@@ -244,4 +245,46 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 3. اجرای validator اختصاصی، validator عمومی Stage Map و Contracts CI.
 4. Compose/Instrumentation tests برای PatternStrip، AnswerLabels، RTL، TalkBack و Reduce Motion.
 5. حفظ وضعیت Draft و عدم اتصال به Release تا تکمیل Release تجمیعی v0.38.
+
+
+## ۱۲. وضعیت تولید اولین برش از بخش ۷ — پیوند مقدارهای ۱ و ۲ با نماد
+
+**درس:** `g1-world2-number-symbols-1-2-001` — «مقدارهای یک و دو را به نماد پیوند بده»  
+**وضعیت:** Draft authoring؛ هنوز Runtime نیست.
+
+| خروجی | وضعیت |
+|---|---|
+| Lesson Design Spec | نوشته شد |
+| Stage Map | هفت مرحلهٔ canonical؛ schema-aligned draft |
+| Activity Candidate | پنج Activity برای مراحل ۲ تا ۶ |
+| Skill IDs | `MA-G1-NUM-001` و `MA-G1-TOOL-001` |
+| Rendererها | `count_objects/symbol_match` و `data_grid/tally`؛ همه موجودند |
+| اصلاح وابستهٔ Runtime | سؤال `symbol_match` اکنون تعداد واقعی Prompt را با رقم فارسی نمایش می‌دهد؛ دو Compose test برای ۱ و ۲ افزوده شده‌اند |
+| Assetهای جدید | لازم نیست؛ برگ، مهره، مدل انگشت، Five Frame و Tally موجودند |
+| Runtime Pack | دست‌نخورده؛ Release فعال همچنان `world-1-0.37.0-draft-001` است |
+
+**مسیر فایل‌ها:**
+- `docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-symbols-1-2-001/LESSON_DESIGN_SPEC_V0.1_FA.md`
+- `docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-symbols-1-2-001/STAGE_MAP_V0.1.json`
+- `docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-symbols-1-2-001/ACTIVITY_CANDIDATES_V0.1.json`
+
+### مرز پوشش
+
+- پنج Candidate فقط انتخاب نماد را می‌سنجند؛ نوشتن دست‌خطی رقم ۱ و ۲ پوشش داده نشده است.
+- الگو و ادامهٔ مسیر عددی بخش ۷ نیز خارج از این درس است و باید در Lesson جداگانه بررسی شود.
+- `CNT-001` در Curriculum Map بخش ۷ دیده می‌شود اما `relatedSections` آن در Skill Graph به ۱ تا ۵ محدود است؛ برای جلوگیری از انتساب نادرست، در این درس استفاده نشده است.
+
+### گیت اعتبارسنجی
+
+- `scripts/validate_world2_section07_numeral_vertical_slice.py` به Contracts Workflow وصل شد.
+- این Validator Stage Map و Candidateها را با Schema، عضویت Skill در Section 7، پاسخ مقدار-نماد، DataGrid هدف، عدم تداخل با Runtime و اصلاح متن سؤال Renderer بررسی می‌کند.
+- CI روی HEAD جدید هنوز تأیید نشده است.
+
+### کارهای باز برش بخش ۷
+
+1. تطبیق صفحه‌به‌صفحه با PDF/راهنمای تدریس و بازبینی آموزگار.
+2. بازبینی کیفیت گزینه‌های عددی و مدل‌های انگشت/قاب/چوب‌خط.
+3. اجرای validator اختصاصی، validator عمومی Stage Map و Contracts CI.
+4. طراحی مستقل Number Writing / Tracing برای رقم‌های ۱ و ۲ با قرارداد پاسخ و Compose Drawing Board.
+5. طراحی مستقل الگو و مسیر عددی بخش ۷؛ بدون افزودن آن اهداف به Lesson فعلی.
 
