@@ -1,5 +1,13 @@
 package com.mathadventure.app.ui
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideIntoContainer
+import androidx.compose.animation.slideOutOfContainer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -71,6 +79,7 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import kotlinx.coroutines.launch
 
@@ -106,8 +115,56 @@ internal fun MathAdventureNavigation() {
     var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
     var completedEvidencePrompt by rememberSaveable { mutableStateOf("") }
     var introLessonId by rememberSaveable { mutableStateOf("") }
+    val reduceMotion = LocalReduceMotion.current
 
-    NavHost(navController = navController, startDestination = AppRoute.HOME) {
+    NavHost(
+        navController = navController,
+        startDestination = AppRoute.HOME,
+        enterTransition = {
+            if (reduceMotion) {
+                EnterTransition.None
+            } else {
+                fadeIn(animationSpec = tween(durationMillis = 170)) +
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(durationMillis = 220),
+                    )
+            }
+        },
+        exitTransition = {
+            if (reduceMotion) {
+                ExitTransition.None
+            } else {
+                fadeOut(animationSpec = tween(durationMillis = 130)) +
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(durationMillis = 220),
+                    )
+            }
+        },
+        popEnterTransition = {
+            if (reduceMotion) {
+                EnterTransition.None
+            } else {
+                fadeIn(animationSpec = tween(durationMillis = 170)) +
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(durationMillis = 220),
+                    )
+            }
+        },
+        popExitTransition = {
+            if (reduceMotion) {
+                ExitTransition.None
+            } else {
+                fadeOut(animationSpec = tween(durationMillis = 130)) +
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(durationMillis = 220),
+                    )
+            }
+        },
+    ) {
         composable(AppRoute.HOME) {
             HomeScreen(
                 state = uiState,
