@@ -26,7 +26,7 @@ def main() -> int:
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
     skill_ids = {item["skillId"] for item in curriculum["skills"]}
     validator = Draft202012Validator(schema)
-    files = sorted((ROOT / "docs/curriculum/vertical_slices").glob("*/STAGE_MAP_*.json"))
+    files = sorted((ROOT / "docs/curriculum/vertical_slices").rglob("STAGE_MAP_*.json"))
     if not files:
         fail("no STAGE_MAP_*.json files found")
 
