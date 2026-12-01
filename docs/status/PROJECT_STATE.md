@@ -8,6 +8,7 @@
 - Release فعلی v0.37 دست‌نخورده می‌ماند؛ ۴۱ Activity فعلی World 1 باید prefix ثابت و دقیق Release بعدی باشند.
 - Release قدیمی و Session/Attemptهای آن حذف یا خودکار منتقل نمی‌شوند؛ انتقال نیازمند Migration مستقل و تست است. Room v5 فعلاً تغییر نمی‌کند.
 - برنامهٔ تولید World 2 با ۵ بخش، ۱۹ Skill ID و سناریوی اولیهٔ ۹ درس نوشته شد؛ ۹ درس پیشنهاد طراحی‌اند، نه تعداد تأییدشدهٔ کتاب.
+- `scripts/test_world1_release_prefix.py` به Contracts Workflow وصل شد تا ۴۱ Activity و ترتیب canonical دنیای ۱ قبل از افزودن محتوای جدید ثابت بمانند؛ نتیجهٔ اجرای CI روی HEAD فعلی هنوز تأیید نشده است.
 - Release جدید و Activityهای World 2 هنوز در Runtime ساخته نشده‌اند.
 
 ### پولیش بصری دنیای ۱ — 2026-12-01
