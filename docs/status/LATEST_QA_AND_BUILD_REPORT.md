@@ -1,6 +1,28 @@
 # گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 5
 
-تاریخ ممیزی: 2026-11-30
+تاریخ ممیزی: 2026-12-01
+
+## G2 — Retry، وضعیت‌های مشترک و Navigation Motion — 2026-12-01
+
+### وضعیت کد
+- آخرین SHA کد G2 پیش از ثبت مستندات: `3ebb950a4a8187b96025b3a568778b57bd8414f0` روی `main`.
+- Retry اولیهٔ Pilot اکنون بارگذاری محتوا و normalize کردن Session را مجدداً انجام می‌دهد؛ observer قدیمی لغو و observer تازه ساخته می‌شود.
+- سه state مشترک Loading/Empty/Error در Home، صفحهٔ Pilot و Review Library متصل شده‌اند.
+- Navigation Compose با جهت‌های Start/End برای مسیر forward و pop و با غیرفعال‌سازی همهٔ انیمیشن‌ها در Reduce Motion تنظیم شده است.
+- یک تست Instrumentation برای recovery از خطای موقت loader، سه تست Compose برای stateهای جدید و یک contract check برای جهت RTL/Reduce Motion اضافه شده‌اند.
+
+### وضعیت تأیید
+- روی SHA پایهٔ پیش از G2 یعنی `b9ade45fc1eeff7966a76ca6da57acb65ffb549f`، Android job در Run [46639492183](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46639492183) شامل JUnit، Lint، Debug/Release Build، checksum و artifact upload **PASS** بود.
+- در آخرین بررسی همان Run، job مربوط به Room/Compose/Accessibility instrumentation هنوز `in_progress` بود.
+- Contracts Run پایه نیز PASS گزارش شده بود؛ اما هیچ‌یک از این اجراها، تغییرات G2 را شامل نمی‌شدند.
+- **نتیجهٔ CI روی SHA کد G2 هنوز تأیید نشده است.** تست‌ها و validatorها در repository ثبت شده‌اند، ولی تا دریافت نتیجهٔ همان HEAD هیچ PASS کلی برای G2 یا Release Candidate اعلام نمی‌شود.
+
+### مرز تغییرات
+- Room v5، schemaها، migrationها، ActivityAnswerEvaluator و قراردادهای پاسخ تغییر نکرده‌اند.
+- این تغییرات مستقیماً روی `main` اعمال شدند؛ branch و PR جدیدی ایجاد نشد.
+- QA واقعی TalkBack، contrast، focus در RTL و رفتار روی دستگاه هدف همچنان جداگانه لازم است.
+
+---
 
 ## آخرین گیت قطعی و Sprint یکپارچه UI/UX — 2026-11-30
 
