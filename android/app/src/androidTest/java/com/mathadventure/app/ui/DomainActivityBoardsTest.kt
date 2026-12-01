@@ -669,7 +669,7 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("درس باغ کوچک").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ رنگی").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ شکل‌ها").assertExists()
-        composeRule.onNodeWithText("این بخش از باغچه شکوفا شد").assertExists()
+        composeRule.onNodeWithText("این بخش را با موفقیت تمام کردی").assertExists()
         composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
         composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ رنگی").performClick()
@@ -828,7 +828,7 @@ class DomainActivityBoardsTest {
             .assertHeightIsAtLeast(70.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals("spiral-two", opened) }
-        composeRule.onNodeWithText("این بخش از باغچه شکوفا شد").assertExists()
+        composeRule.onNodeWithText("این بخش را با موفقیت تمام کردی").assertExists()
         composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
     }
 
@@ -878,7 +878,7 @@ class DomainActivityBoardsTest {
         )
         val lesson = LessonContent(
             lessonId = "g1-world2-combine-001",
-            titleFa = "اردوی گروه‌های عددی",
+            titleFa = "اردوگاه گروه‌های عددی",
             descriptionFa = "تمرین ترکیب گروه‌ها",
             skillIds = listOf("MA-G1-ADD-001"),
             relatedSections = listOf(6),
