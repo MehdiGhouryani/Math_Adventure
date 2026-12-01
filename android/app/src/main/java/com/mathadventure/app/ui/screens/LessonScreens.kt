@@ -76,6 +76,8 @@ import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.PlayfulErrorState
+import com.mathadventure.app.ui.components.PlayfulLoadingState
 import com.mathadventure.app.ui.components.WorldStageProgressBar
 import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
@@ -291,20 +293,29 @@ internal fun CompletionScreen(
 }
 
 @Composable
-internal fun LoadingOrErrorScreen(loading: Boolean, error: String?, onBack: () -> Unit) {
+internal fun LoadingOrErrorScreen(
+    loading: Boolean,
+    error: String?,
+    onBack: () -> Unit,
+    onRetry: (() -> Unit)? = null,
+) {
     Scaffold(containerColor = AdventurePalette.cream) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            ImageArtwork(
-                if (loading) R.drawable.mascot_idle else R.drawable.mascot_surprise,
-                if (loading) "راهنمای قطب‌نما در حال آماده‌سازی است" else "راهنمای قطب‌نما از توقف مسیر شگفت‌زده شده است",
-                Modifier.size(132.dp),
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(if (loading) "در حال آماده‌سازی مسیر…" else error ?: "مسیر در دسترس نیست.", textAlign = TextAlign.Center)
+            if (loading) {
+                PlayfulLoadingState(
+                    titleFa = "در حال آماده‌سازی مسیر…",
+                    messageFa = "راهنمای قطب‌نما دارد وسایل بازی را مرتب می‌کند.",
+                )
+            } else {
+                PlayfulErrorState(
+                    messageFa = error ?: "مسیر در دسترس نیست.",
+                    onRetry = onRetry,
+                )
+            }
             TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
         }
     }
