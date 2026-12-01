@@ -1,3 +1,11 @@
+## پولیش بصری دنیای ۱ — 2026-12-01
+
+- Cueهای Emoji در حالت Visual-first به ۱۱ نشانهٔ برداری Compose تبدیل شدند: لمس، شمارش، گروه‌ها، الگو، مقایسه، جدول، شکل، انتخاب، مسیر، جمع و برداشتن.
+- متن کوتاه کودک‌محور و توضیح کامل semantics حفظ شدند؛ تغییر فقط در لایهٔ نشانه‌های راهنماست و مدل Prompt، پاسخ‌ها، Evaluator، Progress و Room v5 تغییر نکردند.
+- تست Compose برای رندر تمام Cueها و توضیح دسترس‌پذیر اضافه شد؛ `scripts/validate_student_text_density.py` نیز اتصال انواع Cue و حذف Emojiهای قبلی Renderer را بررسی می‌کند.
+- `docs/curriculum/reports/WORLD_1_ACCEPTANCE_REPORT.md` از v0.31 به وضعیت واقعی v0.37 به‌روزرسانی شد: ۷ درس، ۴۱ Activity، ۴۹ Stage، ۳۵ جایگاه فعالیت‌محور و ۱۴ جایگاه Story/Evidence بدون Activity مستقل.
+- تغییرات روی `main` انجام شدند. CI/Android Runtime روی HEAD جدید هنوز باید تأیید شود؛ هیچ PASS جدیدی از پیش ادعا نمی‌شود.
+
 ## Sprint پایداری راه‌اندازی و Navigation Motion — 2026-12-01
 
 - راه‌اندازی Pilot از جریان مشاهدهٔ Session جدا شد؛ `retryInitialLoad()` بارگذاری Pack و normalize کردن Session را دوباره اجرا می‌کند، observer قبلی را لغو می‌کند و observer تازه می‌سازد. Retryهای هم‌زمان نادیده گرفته می‌شوند و `CancellationException` بلعیده نمی‌شود.
