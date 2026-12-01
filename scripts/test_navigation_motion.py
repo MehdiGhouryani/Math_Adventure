@@ -33,7 +33,8 @@ sections = {
 }
 
 for name, section in sections.items():
-    expected_none = "EnterTransition.None" if "Enter" in name else "ExitTransition.None"
+    is_enter_transition = name in ("enterTransition", "popEnterTransition")
+    expected_none = "EnterTransition.None" if is_enter_transition else "ExitTransition.None"
     if "if (reduceMotion)" not in section or expected_none not in section:
         raise SystemExit(f"FAIL: {name} must disable motion when Reduce Motion is enabled")
 
