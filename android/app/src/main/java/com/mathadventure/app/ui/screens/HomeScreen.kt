@@ -74,6 +74,9 @@ import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
+import com.mathadventure.app.ui.components.PlayfulEmptyState
+import com.mathadventure.app.ui.components.PlayfulErrorState
+import com.mathadventure.app.ui.components.PlayfulLoadingState
 import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
 
@@ -85,6 +88,7 @@ internal fun HomeScreen(
     onOpenReview: () -> Unit,
     onOpenCurriculum: () -> Unit,
     onOpenVerticalSlice: () -> Unit,
+    onRetryLoad: () -> Unit,
 ) {
     val learningTrail = remember(
         state.pack,
@@ -175,27 +179,38 @@ internal fun HomeScreen(
                         description = "صحنهٔ گرم باغ شمارش با درخت‌ها و مهره‌های رنگی",
                         modifier = Modifier.fillMaxWidth().height(132.dp),
                     )
-                    Text(
-                        text = when {
-                            state.isLoading -> "داریم وسایل ماجراجویی را آماده می‌کنیم…"
-                            active -> "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
-                            else -> "چهار مهره منتظرند تا با هم بشماریم!"
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = AdventurePalette.muted,
-                    )
-                    Tactile3DButton(
-                        labelFa = when {
-                            state.isLoading -> "در حال آماده‌سازی…"
-                            active -> "ادامهٔ ماجراجویی"
-                            else -> "شروع ماجراجویی"
-                        },
-                        onClick = if (active) onStartOrResume else onStartNew,
-                        enabled = canStart,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    state.errorMessage?.let { message ->
-                        Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    when {
+                        state.isLoading -> PlayfulLoadingState(
+                            titleFa = "داریم وسایل ماجراجویی را آماده می‌کنیم…",
+                            messageFa = "تا چند لحظهٔ دیگر باغ شمارش آماده است.",
+                            compact = true,
+                        )
+                        state.errorMessage != null -> PlayfulErrorState(
+                            messageFa = state.errorMessage.orEmpty(),
+                            onRetry = onRetryLoad,
+                            compact = true,
+                        )
+                        state.activities.isEmpty() -> PlayfulEmptyState(
+                            titleFa = "هنوز بازی‌ای آماده نیست",
+                            messageFa = "به‌زودی تمرین‌های باغ شمارش اینجا قرار می‌گیرند.",
+                        )
+                        else -> {
+                            Text(
+                                text = if (active) {
+                                    "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
+                                } else {
+                                    "چهار مهره منتظرند تا با هم بشماریم!"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AdventurePalette.muted,
+                            )
+                            Tactile3DButton(
+                                labelFa = if (active) "ادامهٔ ماجراجویی" else "شروع ماجراجویی",
+                                onClick = if (active) onStartOrResume else onStartNew,
+                                enabled = canStart,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }
