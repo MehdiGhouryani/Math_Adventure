@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-combine-remove-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      6
+    ],
+    "printedPages": [
+      36,
+      42
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "Source Coverage Register v0.4 فقط پوشش کلی بخش ۶ را گزارش می‌کند؛ ریزتمرین‌های صفحه‌به‌صفحه و راهنمای تدریس در این گام بررسی نشده‌اند. همه مثال‌های عددی و متن‌های Activity در این برش، تألیف اصیل اپ هستند."
+  },
+  "skillIds": [
+    "MA-G1-ADD-001",
+    "MA-G1-SUB-001",
+    "MA-G1-PRO-001"
+  ],
+  "objectiveFa": "کودک با اشیای عینی دو گروه را ترکیب می‌کند و تعداد کل را می‌یابد؛ سپس از یک مجموعه کوچک اشیا برمی‌دارد و باقی‌مانده را پیدا می‌کند؛ دامنه هر مجموعه تا پنج است.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک موقعیت اردوگاه را می‌شناسد و می‌فهمد قرار است گروهی از اشیا را کنار هم بگذارد یا تعدادی را کنار بگذارد.",
+      "experienceFa": "راهنمای اردوگاه دو گروه کوچک برگ و مهره را نشان می‌دهد و از کودک کمک می‌خواهد آن‌ها را در سینی مشترک بچیند؛ بعد در موقعیتی تازه چند شیء کنار گذاشته می‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement",
+        "primaryActionFa": "شروع مأموریت"
+      },
+      "hookTitleFa": "اردوگاه برای آماده‌شدن به کمک تو نیاز دارد!",
+      "narrativeFa": "در اردوگاه دو گروه کوچک داریم. گاهی آن‌ها را کنار هم می‌گذاریم و گاهی چندتا را کنار می‌گذاریم تا ببینیم چه تعداد باقی می‌ماند.",
+      "childPromptFa": "آماده‌ای با مهره‌ها و برگ‌ها کار کنیم؟",
+      "hintFa": "به دو گروه نگاه کن؛ فعلاً لازم نیست جواب عددی بدهی.",
+      "successFeedbackFa": "عالیه؛ بزن بریم!",
+      "gentleCorrectionFa": "اول داستان را نگاه کنیم و بعد با اشیا امتحان کنیم.",
+      "misconceptionFa": "شروع درس و انتخاب CTA، شاهد پاسخ ریاضی یا تسلط نیست.",
+      "pedagogyNoteFa": "زمینه‌سازی کوتاه؛ نه آموزش نماد جمع/تفریق و نه لو دادن جواب.",
+      "evidencePlanFa": "فقط ورود به درس ثبت می‌شود؛ بدون Attempt سنجشی.",
+      "interactionPlanFa": "مشاهدهٔ صحنه، شنیدن روایت اختیاری و انتخاب دکمهٔ شروع.",
+      "audioScriptFa": "در اردوگاه دو گروه کوچک داریم. بیا با هم ببینیم وقتی آن‌ها را کنار هم می‌گذاریم یا چندتا را برمی‌داریم، چه اتفاقی می‌افتد.",
+      "accessibilityFa": "متن فارسی کوتاه، RTL، صوت اختیاری با متن جایگزین و CTA حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی",
+      "status": "draft",
+      "objectiveFa": "دو گروه کوچک را با جابه‌جایی اشیا در سینی مشترک ترکیب کن و تعداد کل را بیاب.",
+      "experienceFa": "دو برگ در گروه اول و یک برگ در گروه دوم است. هر برگ را لمس کن و به سینی مشترک ببر؛ سپس تعداد کل را ثبت کن.",
+      "components": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "CountableToken",
+        "TactileMathToken"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-combine-remove-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "firstCount": 2,
+        "secondCount": 1,
+        "total": 3,
+        "assetId": "leaf.token",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "دو گروه برگ را به سینی مشترک ببر",
+      "narrativeFa": "دو برگ در یک گروه و یک برگ در گروه دیگر قرار دارند. می‌توانی هر برگ را لمس کنی و به سینی مشترک ببری.",
+      "childPromptFa": "همهٔ برگ‌ها را در سینی مشترک قرار می‌دهی؟",
+      "hintFa": "اول یک برگ را لمس کن؛ بعد مقصد آن را انتخاب کن.",
+      "successFeedbackFa": "آفرین؛ همهٔ برگ‌ها کنار هم قرار گرفتند.",
+      "gentleCorrectionFa": "یک گروه هنوز خالی نشده؛ برگ‌های باقی‌مانده را هم جابه‌جا کن.",
+      "misconceptionFa": "کودک ممکن است یک گروه را جا بگذارد یا فقط یکی از گروه‌ها را بشمارد.",
+      "pedagogyNoteFa": "Tap روی شیء و انتخاب مقصد؛ Drag اجباری نیست. ترتیب حرکت معیار صحت نیست.",
+      "evidencePlanFa": "Attempt فعالیت ترکیب، درستی پاسخ، تعداد Hint و روش پاسخ ثبت می‌شود.",
+      "interactionPlanFa": "هر برگ جداگانه لمس می‌شود؛ مقصد «سینی مشترک» با Tap انتخاب می‌شود؛ Undo و Reset در دسترس می‌ماند.",
+      "audioScriptFa": "دو برگ و یک برگ دیگر داریم. هر برگ را لمس کن و به سینی مشترک ببر. وقتی همه کنار هم قرار گرفتند، تعداد کل را پیدا کن.",
+      "accessibilityFa": "نام دسترس‌پذیر برای هر برگ و مقصد، اهداف حداقل ۴۸dp، وضعیت انتخاب‌شده غیرمتکی به رنگ، RTL و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "از یک داستان تصویری، پیوستن عضو تازه به گروه را از برداشتن عضو تشخیص بده.",
+      "experienceFa": "دو پرنده کنار چادر هستند و یک پرندهٔ دیگر به آن‌ها می‌پیوندد. کودک مدلی را انتخاب می‌کند که به تغییر داستان شباهت دارد.",
+      "components": [
+        "StoryProblemScene",
+        "StoryChoiceBoard",
+        "VisualChoiceCard"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-combine-remove-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001"
+      ],
+      "interaction": {
+        "type": "story_choice",
+        "options": [
+          "combine",
+          "remove"
+        ],
+        "expected": "combine"
+      },
+      "hookTitleFa": "تصویر اردوگاه را با دقت نگاه کن",
+      "narrativeFa": "دو پرنده کنار چادر بودند و پرندهٔ دیگری به آن‌ها پیوست. در تصویر، گروه پرنده‌ها بزرگ‌تر شده است.",
+      "childPromptFa": "کدام مدل نشان می‌دهد یک پرنده به گروه پیوسته است؟",
+      "hintFa": "به اتفاقی که برای گروه افتاد نگاه کن؛ چیزی اضافه شد یا برداشته شد؟",
+      "successFeedbackFa": "درست دیدی؛ یک پرنده به گروه پیوست.",
+      "gentleCorrectionFa": "یک بار دیگر ببین پرندهٔ تازه آمد یا یکی از پرنده‌ها رفت.",
+      "misconceptionFa": "ممکن است کودک فقط تعداد آغازین را ببیند و تغییر داستان را نادیده بگیرد.",
+      "pedagogyNoteFa": "هدف این گام تشخیص معنای تغییر در تصویر است، نه محاسبهٔ نمادین.",
+      "evidencePlanFa": "انتخاب مدل و تعداد Hint ثبت می‌شود؛ نتیجه فقط شاهدی برای PRO-001 است.",
+      "interactionPlanFa": "انتخاب یکی از دو مدل تصویری «پیوستن» یا «برداشتن» با Tap.",
+      "audioScriptFa": "دو پرنده بودند و یک پرندهٔ دیگر به آن‌ها پیوست. کدام تصویر این اتفاق را نشان می‌دهد؟",
+      "accessibilityFa": "متن هر گزینه در TalkBack خوانده شود؛ معنا فقط با رنگ منتقل نشود؛ Tap کافی باشد.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. بیان تعداد کل",
+      "status": "draft",
+      "objectiveFa": "پس از ترکیب گروه‌ها، تعداد کل اشیا را با شمارش و انتخاب عدد بیان کن.",
+      "experienceFa": "سه برگ در سینی مشترک دیده می‌شود. کودک آن‌ها را می‌شمارد و تعداد کل را انتخاب می‌کند.",
+      "components": [
+        "FiveFrame",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "PersianNumberText"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-combine-remove-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "objectCount": 3,
+        "assetId": "leaf.token",
+        "layoutVariant": "five-frame",
+        "answerOptions": [
+          2,
+          3,
+          4
+        ]
+      },
+      "hookTitleFa": "حالا بگو همهٔ برگ‌ها چندتا هستند",
+      "narrativeFa": "برگ‌ها در سینی مشترک کنار هم قرار گرفته‌اند. می‌توانی آن‌ها را یکی‌یکی بشماری و تعداد همه را بگویی.",
+      "childPromptFa": "همهٔ برگ‌های سینی مشترک چندتا هستند؟",
+      "hintFa": "هر برگ را یک بار بشمار؛ عدد آخر تعداد کل را نشان می‌دهد.",
+      "successFeedbackFa": "آفرین؛ تعداد کل را پیدا کردی.",
+      "gentleCorrectionFa": "همهٔ برگ‌ها را با هم بشمار، نه فقط برگ‌های یک گروه را.",
+      "misconceptionFa": "ممکن است کودک فقط تعداد گروه اول یا گروه دوم را انتخاب کند، نه تعداد کل را.",
+      "pedagogyNoteFa": "این گام بیان تعداد کل پس از تجربهٔ عینی است؛ آموزش نماد + در دامنهٔ این درس نیست.",
+      "evidencePlanFa": "Attempt انتخاب تعداد کل با Skill ADD-001 ثبت می‌شود.",
+      "interactionPlanFa": "نمایش سه برگ در Five Frame و انتخاب مقدار از گزینه‌ها.",
+      "audioScriptFa": "همهٔ برگ‌هایی را که در سینی مشترک هستند بشمار. چند برگ داریم؟",
+      "accessibilityFa": "رقم‌ها با PersianNumberText، برچسب فارسی گزینه‌ها، TalkBack و اهداف لمسی بزرگ.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "در چیدمانی تازه، دو گروه را با هم ترکیب کن و تعداد کل را پیدا کن.",
+      "experienceFa": "یک مهره در گروه اول و سه مهره در گروه دوم است. مهره‌ها را به سینی مشترک منتقل کن و تعداد کل را انتخاب کن.",
+      "components": [
+        "GuidedPracticeShell",
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "HintPanel",
+        "FeedbackPanel",
+        "RetryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-combine-remove-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "firstCount": 1,
+        "secondCount": 3,
+        "total": 4,
+        "assetId": "bead.teal",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "این بار با مهره‌ها تمرین می‌کنیم",
+      "narrativeFa": "یک مهره در گروه اول و سه مهره در گروه دوم هستند. همه را در سینی مشترک بگذار.",
+      "childPromptFa": "بعد از کنار هم گذاشتن همهٔ مهره‌ها، چند مهره خواهی داشت؟",
+      "hintFa": "گروه‌ها را جدا ببین؛ بعد همهٔ مهره‌ها را در سینی مشترک قرار بده.",
+      "successFeedbackFa": "چهار مهره را درست کنار هم گذاشتی.",
+      "gentleCorrectionFa": "یک مهره هنوز در گروه خودش مانده؛ دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک جمع را با تعداد یکی از گروه‌ها اشتباه بگیرد یا یک مهره را جا بیندازد.",
+      "pedagogyNoteFa": "Hint درخواستی و بازخورد اصلاحی؛ بدون زمان‌سنج، جان یا تنبیه.",
+      "evidencePlanFa": "صحت پاسخ، تلاش‌ها، استفاده از Hint و تعاملات ناقص ثبت می‌شود.",
+      "interactionPlanFa": "Tap-to-move، مقصد با Tap، امکان Undo/Reset، سپس انتخاب تعداد کل.",
+      "audioScriptFa": "یک مهره و سه مهرهٔ دیگر داریم. آن‌ها را کنار هم بگذار و تعداد همه را پیدا کن.",
+      "accessibilityFa": "قابلیت Tap بدون Drag، semantics نام هر مهره و گروه، وضعیت انتخابی، RTL و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال یادگیری",
+      "status": "draft",
+      "objectiveFa": "در زمینه‌ای تازه، از یک مجموعه برگ بردار و تعداد باقی‌مانده را پیدا کن.",
+      "experienceFa": "پنج برگ در سینی است. دو برگ را جدا کن؛ سپس برگ‌هایی را که مانده‌اند بشمار.",
+      "components": [
+        "TransferScene",
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray",
+        "TallyResult"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-combine-remove-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "interaction": {
+        "type": "remove_objects",
+        "totalCount": 5,
+        "removedCount": 2,
+        "expectedRemaining": 3,
+        "assetId": "leaf.token",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "حالا ببین چند برگ باقی می‌ماند",
+      "narrativeFa": "این بار به‌جای ترکیب گروه‌ها، باید چند برگ را کنار بگذاری و آنچه باقی مانده را بشماری.",
+      "childPromptFa": "اگر دو برگ را کنار بگذاریم، چند برگ در سینی می‌ماند؟",
+      "hintFa": "اول دو برگ را از سینی جدا کن؛ بعد برگ‌های باقی‌مانده را بشمار.",
+      "successFeedbackFa": "درست است؛ سه برگ باقی مانده است.",
+      "gentleCorrectionFa": "فقط برگ‌هایی را بشمار که هنوز در سینی مانده‌اند.",
+      "misconceptionFa": "ممکن است کودک تعداد برداشته‌شده را به‌جای تعداد باقی‌مانده انتخاب کند.",
+      "pedagogyNoteFa": "انتقال با تغییر شیء/زمینه و همان مفهوم باقی‌مانده؛ همهٔ مجموعه‌ها تا پنج.",
+      "evidencePlanFa": "Attempt مستقل SUB-001 در زمینهٔ تازه ثبت می‌شود؛ بدون آستانهٔ Mastery.",
+      "interactionPlanFa": "هر برگ باقی‌مانده با وضعیت روشن نمایش داده می‌شود؛ برگ برداشته‌شده قابل بازگردانی و Tap کافی است.",
+      "audioScriptFa": "دو برگ را کنار بگذار. حالا برگ‌هایی را که در سینی مانده‌اند بشمار.",
+      "accessibilityFa": "وضعیت باقی‌مانده/برداشته‌شده با متن و semantics اعلام شود، نه فقط رنگ؛ Tap و RTL حفظ شوند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد ثبت‌شده دربارهٔ ترکیب گروه‌ها، تشخیص تغییر داستان و یافتن باقی‌مانده را مرور کن.",
+      "experienceFa": "در پایان درس، تلاش‌ها، پاسخ‌ها و راهنمایی‌های ثبت‌شده برای سه مهارت مرور می‌شوند؛ این خلاصه به‌تنهایی اعلام تسلط نیست.",
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult",
+        "NextStepAction"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-PRO-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review",
+        "masteryPromotion": false
+      },
+      "hookTitleFa": "با هم نتیجهٔ تلاش‌هایت را مرور کنیم",
+      "narrativeFa": "امروز گروه‌ها را کنار هم گذاشتی، تغییر داستان را تشخیص دادی و دیدی بعد از برداشتن چند برگ چه چیزی باقی می‌ماند.",
+      "childPromptFa": "کدام کار را با اشیا انجام دادی و کدام تغییر را در داستان تشخیص دادی؟",
+      "hintFa": "اگر کاری هنوز سخت است، می‌توانیم آن را در تمرین بعدی دوباره امتحان کنیم.",
+      "successFeedbackFa": "تلاشت ثبت شد؛ برای ماجراجویی بعدی آماده‌ای.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "خلاصهٔ شواهد یا نبودن Attempt برای یک مهارت، به‌تنهایی به معنی تسلط یا ناتوانی نیست.",
+      "pedagogyNoteFa": "Attemptهای هر Skill جدا نگه داشته شوند؛ هیچ درصد، آستانه یا Mastery خودکار ساخته نشود.",
+      "evidencePlanFa": "مرور Attemptهای A1/A3/A4 برای ADD-001، A2 برای PRO-001 و A5 برای SUB-001؛ هیچ Attempt مصنوعی تولید نشود.",
+      "interactionPlanFa": "نمایش خلاصهٔ پاسخ‌ها، تعداد راهنما و گام بعدی پیشنهادی بدون قضاوت قطعی.",
+      "audioScriptFa": "با هم ببینیم امروز چه چیزهایی را کشف کردی و کجا از راهنما کمک گرفتی.",
+      "accessibilityFa": "متن کوتاه فارسی، semantics برای وضعیت شواهد، عدم اتکا به رنگ و امکان مرور با TalkBack.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
