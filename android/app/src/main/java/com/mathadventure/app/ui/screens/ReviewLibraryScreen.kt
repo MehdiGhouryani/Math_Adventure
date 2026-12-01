@@ -1,5 +1,7 @@
 package com.mathadventure.app.ui
 
+import com.mathadventure.app.ui.components.PlayfulEmptyState
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -110,9 +112,10 @@ internal fun ReviewLibraryScreen(
                 }
             }
             if (lessonGroups.isEmpty()) {
-                Surface(color = AdventurePalette.surface, shape = MaterialTheme.shapes.large, border = BorderStroke(1.dp, AdventurePalette.border)) {
-                    Text("هنوز فعالیتی برای مرور آماده نیست.", modifier = Modifier.padding(18.dp), color = AdventurePalette.ink)
-                }
+                PlayfulEmptyState(
+                    titleFa = "هنوز فعالیتی برای مرور آماده نیست.",
+                    messageFa = "بعد از انجام تمرین‌ها، بازی‌های تکمیل‌شده اینجا برای مرور قرار می‌گیرند.",
+                )
             } else {
                 lessonGroups.forEach { lessonActivities ->
                     val firstActivity = lessonActivities.first()
