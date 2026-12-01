@@ -421,10 +421,27 @@ internal fun AdventureLessonPath(
                                     }
                                 }
                                 Box(
-                                    modifier = Modifier.size(82.dp).graphicsLayer {
-                                        scaleX = nodeScale
-                                        scaleY = nodeScale
-                                    },
+                                    modifier = Modifier.size(82.dp)
+                                        .graphicsLayer {
+                                            scaleX = nodeScale
+                                            scaleY = nodeScale
+                                        }
+                                        // Keep the full visual node as the stable touch target.
+                                        // The decorative circle must not own a smaller hit region.
+                                        .clickable(
+                                            enabled = !locked,
+                                            role = Role.Button,
+                                            interactionSource = nodeInteractionSource,
+                                            indication = null,
+                                        ) { onOpenLesson(lesson.lessonId) }
+                                        .semantics(mergeDescendants = true) {
+                                            contentDescription = "درس " + lesson.titleFa
+                                            stateDescription = when {
+                                                complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
+                                                active -> "مسیر فعال؛ آمادهٔ ادامه"
+                                                else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
+                                            }
+                                        },
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     if (active) {
@@ -435,21 +452,7 @@ internal fun AdventureLessonPath(
                                         ) {}
                                     }
                                     Surface(
-                                        modifier = Modifier.size(70.dp)
-                                            .semantics(mergeDescendants = true) {
-                                                contentDescription = "درس " + lesson.titleFa
-                                                stateDescription = when {
-                                                    complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
-                                                    active -> "مسیر فعال؛ آمادهٔ ادامه"
-                                                    else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
-                                                }
-                                            }
-                                            .clickable(
-                                                enabled = !locked,
-                                                role = Role.Button,
-                                                interactionSource = nodeInteractionSource,
-                                                indication = null,
-                                            ) { onOpenLesson(lesson.lessonId) },
+                                        modifier = Modifier.size(70.dp),
                                         color = when {
                                             complete -> Color(0xFFDCEFD7)
                                             active -> Color(0xFFFFE5B7)
