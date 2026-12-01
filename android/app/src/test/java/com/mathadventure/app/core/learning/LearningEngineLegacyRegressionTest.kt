@@ -87,7 +87,7 @@ fun learningEngineChecks() {
     }
 
     val expectedRendererIds = setOf(
-        "count_objects", "make_quantity", "match_one_to_one", "shape_classify",
+        "count_objects", "trace_number", "make_quantity", "match_one_to_one", "shape_classify",
         "continue_pattern", "compare_sets", "number_neighbor", "combine_groups",
         "remove_objects", "data_grid", "shape_question", "story_choice", "category_sort",
     )
@@ -101,6 +101,8 @@ fun learningEngineChecks() {
     check(ActivityRendererRegistry.require("shape_question").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("story_choice").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("category_sort").expectedAnswerTypes == setOf("exact_choice", "category_assignments"))
+    check(ActivityRendererRegistry.require("trace_number").supportedResponseModes == setOf("draw_trace"))
+    check(ActivityRendererRegistry.require("trace_number").expectedAnswerTypes == setOf("number_trace"))
     check(ActivityRendererRegistry.find("unknown_renderer") == null)
 }
 
