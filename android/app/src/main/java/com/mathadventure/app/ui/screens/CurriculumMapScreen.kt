@@ -407,7 +407,22 @@ internal fun AdventureLessonPath(
                             }
 
                             Row(
-                                modifier = Modifier.align(nodeAlignment).padding(horizontal = 6.dp),
+                                modifier = Modifier.align(nodeAlignment)
+                                    .clickable(
+                                        enabled = !locked,
+                                        role = Role.Button,
+                                        interactionSource = nodeInteractionSource,
+                                        indication = null,
+                                    ) { onOpenLesson(lesson.lessonId) }
+                                    .semantics(mergeDescendants = true) {
+                                        contentDescription = "درس " + lesson.titleFa
+                                        stateDescription = when {
+                                            complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
+                                            active -> "مسیر فعال؛ آمادهٔ ادامه"
+                                            else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
+                                        }
+                                    }
+                                    .padding(horizontal = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                             ) {
@@ -426,22 +441,7 @@ internal fun AdventureLessonPath(
                                             scaleX = nodeScale
                                             scaleY = nodeScale
                                         }
-                                        // Keep the full visual node as the stable touch target.
-                                        // The decorative circle must not own a smaller hit region.
-                                        .clickable(
-                                            enabled = !locked,
-                                            role = Role.Button,
-                                            interactionSource = nodeInteractionSource,
-                                            indication = null,
-                                        ) { onOpenLesson(lesson.lessonId) }
-                                        .semantics(mergeDescendants = true) {
-                                            contentDescription = "درس " + lesson.titleFa
-                                            stateDescription = when {
-                                                complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
-                                                active -> "مسیر فعال؛ آمادهٔ ادامه"
-                                                else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
-                                            }
-                                        },
+,
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     if (active) {
