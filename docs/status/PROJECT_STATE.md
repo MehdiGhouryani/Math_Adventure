@@ -2,6 +2,16 @@
 
 آخرین به‌روزرسانی: 2026-12-01
 
+### اولین برش محتوایی دنیای ۲ — بخش ۶ — 2026-12-01
+
+- درس Draft `g1-world2-combine-remove-001` با ۷ Stage و ۵ Activity Candidate نوشته شد؛ مهارت‌ها: `MA-G1-ADD-001`, `MA-G1-SUB-001`, `MA-G1-PRO-001`.
+- Rendererهای فعلی `combine_groups`, `story_choice`, `count_objects/finger-model`, `remove_objects` بازاستفاده شده‌اند؛ Renderer و Room schema جدیدی ایجاد نشد.
+- Spec، Stage Map و Candidateها در مسیر `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-combine-remove-001/` ثبت شدند.
+- اعتبارسنج `scripts/validate_world2_section06_vertical_slice.py` به Contracts Workflow متصل شده است؛ اجرای CI روی HEAD جدید هنوز تأیید نشده است.
+- محتوای مثال‌ها اصیل اپ و فقط در سطح کلی بخش ۶ / صفحات ۳۶ تا ۴۲ Trace شده‌اند؛ صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند.
+- ناهماهنگی Section membership در چهار Skill ID بین Curriculum Map و Skill Graph ثبت شد. `PRO-002` از این درس حذف است تا اختلاف منبع بدون تأیید اصلاح نشود.
+- هیچ‌یک از پنج Candidate به Pack اجرایی اضافه نشده‌اند؛ Release فعال `world-1-0.37.0-draft-001` و Room v5 بدون تغییرند.
+
 ### تصمیم معماری محتوای دنیای ۲ — 2026-12-01
 
 - ADR-019 ثبت شد: برای مسیر فعلی، یک Pack تجمیعی برای کل پایهٔ اول انتخاب شده است؛ Pack هدف `g1-grade-1-pack` و Release پیشنهادی `grade1-0.38.0-draft-001` است.
