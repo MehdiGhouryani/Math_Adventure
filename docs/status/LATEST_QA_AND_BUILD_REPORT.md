@@ -2,6 +2,20 @@
 
 تاریخ ممیزی: 2026-12-01
 
+## دومین برش محتوایی دنیای ۲ — الگوی تکراری — 2026-12-01
+
+- Lesson Design Spec، Stage Map و پنج Activity Candidate برای `g1-world2-repeat-pattern-001` ایجاد شدند.
+- Skill هدف `MA-G1-PAT-001` است؛ در نگاشت Section 6 در Curriculum Map و Skill Graph وجود دارد.
+- Candidateها از `continue_pattern` و PatternStrip/PatternChoiceBoard/RepeatUnitHighlighter موجود استفاده می‌کنند؛ تغییر Runtime/Renderer/Room schema صورت نگرفته است.
+- `scripts/validate_world2_section06_pattern_vertical_slice.py` به Contracts Workflow متصل شد؛ چرخهٔ هر الگو و جواب مورد انتظار را بررسی می‌کند.
+- `validate_lesson_stage_maps.py` اکنون همهٔ Stage Mapها را به‌صورت بازگشتی پیدا می‌کند تا مسیرهای nested نیز اعتبارسنجی شوند.
+- بررسی ساختاری دستی: ۷ Stage، ۵ Candidate، همهٔ Activityها با Stage درست پیوند خورده‌اند؛ هر الگوی sequence با repeatingUnit اعلام‌شده سازگار است و پاسخ بعدی با چرخه تطبیق دارد. این بررسی جای اجرای validator و CI را نمی‌گیرد.
+- محتوای الگوها اصیل اپ و فقط در سطح کلی بخش ۶ / صفحات چاپی ۳۶ تا ۴۲ Trace شده است؛ PDF صفحه‌به‌صفحه و راهنمای معلم بررسی نشده‌اند.
+- Release v0.37 و Runtime دست‌نخورده‌اند؛ Candidateها هنوز فعال نشده‌اند.
+- **CI روی HEAD جدید هنوز تأیید نشده است.**
+
+---
+
 ## اولین برش محتوایی دنیای ۲ — بخش ۶ — 2026-12-01
 
 - Lesson Design Spec، Stage Map هفت‌مرحله‌ای و پنج Activity Candidate برای `g1-world2-combine-remove-001` ایجاد شدند.
