@@ -26,6 +26,9 @@ import com.mathadventure.app.ui.components.TactileMathToken
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
 import com.mathadventure.app.ui.components.Tactile3DButton
+import com.mathadventure.app.ui.components.PlayfulEmptyState
+import com.mathadventure.app.ui.components.PlayfulErrorState
+import com.mathadventure.app.ui.components.PlayfulLoadingState
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -698,6 +701,66 @@ class DomainActivityBoardsTest {
             .assertHeightIsAtLeast(56.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals(true, tapped) }
+    }
+
+    @Test
+    fun playfulErrorStateRetryActionIsAccessibleAndInvokedOnce() {
+        var retries = 0
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PlayfulErrorState(
+                            messageFa = "بارگذاری بازی کامل نشد.",
+                            onRetry = { retries += 1 },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("بارگذاری بازی کامل نشد.").assertExists()
+        composeRule.onNodeWithText("دوباره تلاش کنیم")
+            .assertExists()
+            .assertIsEnabled()
+            .performClick()
+        composeRule.runOnIdle { assertEquals(1, retries) }
+    }
+
+    @Test
+    fun playfulEmptyStateExplainsWhyReviewLibraryHasNoActivities() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    PlayfulEmptyState(
+                        titleFa = "هنوز فعالیتی برای مرور آماده نیست.",
+                        messageFa = "بعد از انجام تمرین‌ها، بازی‌های تکمیل‌شده اینجا برای مرور قرار می‌گیرند.",
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("هنوز فعالیتی برای مرور آماده نیست.").assertExists()
+        composeRule.onNodeWithText("بعد از انجام تمرین‌ها، بازی‌های تکمیل‌شده اینجا برای مرور قرار می‌گیرند.").assertExists()
+    }
+
+    @Test
+    fun playfulLoadingStateRemainsReadableWithReduceMotionEnabled() {
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PlayfulLoadingState(
+                            titleFa = "در حال آماده‌سازی مسیر…",
+                            messageFa = "راهنمای قطب‌نما دارد وسایل بازی را مرتب می‌کند.",
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("در حال آماده‌سازی مسیر…").assertExists()
+        composeRule.onNodeWithText("راهنمای قطب‌نما دارد وسایل بازی را مرتب می‌کند.").assertExists()
     }
 
     @Test
