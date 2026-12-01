@@ -48,6 +48,8 @@
 
 **تعداد prefix:** دقیقاً ۴۱ Activity یکتا، در ۷ درس و ۴۹ Stage position.
 
+این ترتیب به‌صورت کد در `scripts/test_world1_release_prefix.py` کنترل و در Contracts Workflow اجرا می‌شود.
+
 ## گیت نسخهٔ هدف
 
 پیش از فعال‌سازی Release هدف:
