@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -376,7 +377,11 @@ internal fun AdventureLessonPath(
                         val nodeAlignment = if (index % 2 == 0) Alignment.CenterEnd else Alignment.CenterStart
                         val labelAlignment = if (index % 2 == 0) Alignment.CenterStart else Alignment.CenterEnd
 
-                        Box(Modifier.fillMaxWidth().height(rowHeight)) {
+                        Box(
+                            Modifier.fillMaxWidth()
+                                .height(rowHeight)
+                                .offset(y = rowHeight * index),
+                        ) {
                             Column(
                                 modifier = Modifier.align(labelAlignment)
                                     .widthIn(max = 154.dp)

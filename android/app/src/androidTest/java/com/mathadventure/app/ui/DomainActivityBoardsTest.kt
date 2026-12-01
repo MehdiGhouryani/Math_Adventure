@@ -752,6 +752,11 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithContentDescription("درس باغ نخست").assertExists().assertHeightIsAtLeast(70.dp)
         composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
+        val firstNodeTop = composeRule.onNodeWithContentDescription("درس باغ نخست")
+            .fetchSemanticsNode().boundsInRoot.top
+        val secondNodeTop = composeRule.onNodeWithContentDescription("درس باغ دوم")
+            .fetchSemanticsNode().boundsInRoot.top
+        composeRule.runOnIdle { assertEquals(true, secondNodeTop > firstNodeTop) }
         composeRule.onNodeWithContentDescription("درس باغ دوم")
             .assertExists()
             .assert(hasClickAction())
