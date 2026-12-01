@@ -241,6 +241,7 @@
           "contentReadiness": {
             "enum": [
               "content_draft_ready_for_educator_review",
+              "activity_content_draft_requires_educator_review",
               "content_requires_revision",
               "approved_for_runtime"
             ]
