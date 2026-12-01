@@ -30,15 +30,20 @@ if 'StageSceneIllustration(lessonId' not in story:
 if 'val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")' not in pilot or 'visualFirst = isVisualFirstStage' not in pilot:
     errors.append('visual-first stage routing is missing')
 for token in (
-    'PromptVisualCue("👆", "هرکدام را لمس کن"',
-    'PromptVisualCue("👀", "چندتاست؟"',
-    'PromptVisualCue("🔁", "بعدش چی می‌آید؟"',
-    'PromptVisualCue("🧩", "کدام را برمی‌داری؟"',
-    'PromptVisualCue("🧺", "هرکدام کجا می‌رود؟"',
-    'PromptVisualCue("➕", "باهم چندتا؟"',
-    'PromptVisualCue("➖", "چندتا ماند؟"',
+    'PromptVisualCue(PromptCueKind.TOUCH, "هرکدام را لمس کن"',
+    'PromptVisualCue(PromptCueKind.COUNT, "چندتاست؟"',
+    'PromptVisualCue(PromptCueKind.PATTERN, "بعدش چی می‌آید؟"',
+    'PromptVisualCue(PromptCueKind.CHOICE, "کدام را برمی‌داری؟"',
+    'PromptVisualCue(PromptCueKind.GROUPS, "هرکدام کجا می‌رود؟"',
+    'PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟"',
+    'PromptVisualCue(PromptCueKind.REMOVE, "چندتا ماند؟"',
 ):
     if token not in render: errors.append(f'visual cue missing: {token}')
+for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'PATH', 'ADD', 'REMOVE'):
+    if f'PromptCueKind.{cue_kind}' not in render or f'PromptCueKind.{cue_kind}' not in illustrations:
+        errors.append(f'vector cue kind is not wired: {cue_kind}')
+if 'PromptVisualCue(symbol: String' in render or any(symbol in render for symbol in ('👆', '👀', '🔁', '🧩', '⚖️', '🔷', '👣', '➕', '➖')):
+    errors.append('emoji-based activity prompt cues remain in the renderer')
 if 'showPromptText = !visualFirst' not in render:
     errors.append('long board prompt text is not hidden in visual-first mode')
 if 'AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)' not in pilot:
