@@ -44,3 +44,5 @@ jobs:
         run: python scripts/validate_native_counting_preview.py
       - name: Validate native splash screen and startup theme wiring
         run: python scripts/test_native_splash.py
+      - name: Validate RTL-aware navigation and reduced-motion transitions
+        run: python scripts/test_navigation_motion.py
