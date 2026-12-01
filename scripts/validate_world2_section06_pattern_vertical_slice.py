@@ -191,8 +191,8 @@ def main() -> None:
 
     lesson_markdown = LESSON_PATH.read_text(encoding="utf-8")
     if (
-        "PDF منبع در این گام به‌صورت صفحه‌به‌صفحه بازبینی نشده" not in lesson_markdown
-        or "به تمرین خاصی از کتاب نسبت داده نمی‌شوند" not in lesson_markdown
+        "پنج Activity در سطح بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ Trace می‌شوند" not in lesson_markdown
+        or "این سند هیچ Activity را به شمارهٔ صفحه یا تمرین مشخصی از کتاب نسبت نمی‌دهد" not in lesson_markdown
     ):
         fail("lesson spec must preserve its section-level source-trace caveat")
     if "MA-G1-PAT-001" not in lesson_markdown:
