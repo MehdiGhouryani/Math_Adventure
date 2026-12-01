@@ -1,12 +1,13 @@
 # بک‌لاگ جاری — Release Candidate و کیفیت محصول
 
-آخرین ممیزی: 2026-11-30  
+آخرین ممیزی: 2026-12-01  
 Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 این فایل اولویت‌های باز را نگه می‌دارد؛ جزئیات taskهای تاریخی در [IMPLEMENTATION_BACKLOG.csv](../architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) باقی است.
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
+0. **گیت CI برای G2 هنوز باز است:** HEAD کد `3ebb950a4a8187b96025b3a568778b57bd8414f0` شامل Retry واقعی، وضعیت‌های مشترک UI و Navigation Motion است. تست‌های JVM/Instrumentation/Compose به مخزن اضافه شده‌اند، اما اجرای نهایی Contracts، Android build و Emulator روی همین HEAD باید تأیید شود؛ PASS اجراهای SHAهای قبلی جایگزین این گیت نیست.
 1. **گیت گام ۳ دنیای ۱ بسته شد:** Run #102 روی SHA `6c7e7fcc` با Android/Contracts PASS و Emulator `46/46` تأیید شد. Sprint یکپارچه UI/UX گام ۱ روی HEAD `6ae717c` مستقیماً روی main پیاده‌سازی شده است. Contracts Run #110 PASS است؛ Android Run #110 هنگام آخرین ثبت در حال اجرا بود؛ تا تکمیل Lint/Build/Emulator ادعای CI سبز برای HEAD جدید نکنید. Tag انتشار همچنان نیازمند signing/policy review است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
