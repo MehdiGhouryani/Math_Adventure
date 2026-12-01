@@ -41,6 +41,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 - **معماری و برنامهٔ تولید دنیای ۲:** ADR-019 یک Pack تجمیعی پایهٔ اول را برای Release بعدی تعیین کرد؛ برنامهٔ تولید ۹ درس پیشنهادی و فهرست دقیق prefix ۴۱ Activity فعلی World 1 ثبت شدند. Runtime هنوز Pack v0.37 را اجرا می‌کند؛ گام بعد authoring صفحه‌به‌صفحهٔ بخش ۶ و سپس ساخت vertical slice اول است.
 - **گیت prefix محتوایی:** `scripts/test_world1_release_prefix.py` به Contracts Workflow اضافه شد؛ نتیجهٔ CI روی HEAD جدید هنوز باید دریافت شود.
 - **برش اول بخش ۶ دنیای ۲:** Lesson Draft هفت‌مرحله‌ای و پنج Activity Candidate آماده شدند؛ validator `validate_world2_section06_vertical_slice.py` به CI افزوده شد. بازبینی آموزگار، تطبیق صفحه‌ای منبع و نتیجهٔ CI باز هستند؛ Runtime Pack هنوز v0.37 است.
+- **برش دوم بخش ۶ دنیای ۲:** درس Draft الگوی تکراری با ۷ Stage و ۵ Activity Candidate (`MA-G1-PAT-001`) نوشته شد؛ validator اختصاصی به Contracts متصل و جست‌وجوی عمومی Stage Mapها recursive شد. بازبینی آموزگار، تطبیق صفحه‌ای منبع و اجرای CI باز است؛ Runtime همچنان v0.37.
 - **تطبیق Skill Graph:** چهار اختلاف Section membership برای PRO-002، GEO-004، CNT-001 و MEA-002 ثبت شد؛ اصلاح فقط پس از تطبیق منبع و تأیید آموزشی انجام شود.
 - **تطبیق Section 6 با منبع:** اندازه‌گیری در Source Coverage آمده اما Skill MEA به Section 6 متصل نیست؛ ساخت/تکمیل شکل نیز باید با هدف GEO-004 (تقارن) تطبیق داده شود. پیش از درس دوم و تغییر Skill Graph، PDF/راهنمای معلم و نظر آموزگار لازم است.
 
