@@ -831,4 +831,33 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
     }
 
+    @Test
+    fun visualFirstPromptCuesUseConsistentVectorIconsAndAccessibleDescriptions() {
+        val cues = PromptCueKind.values().map { kind ->
+            kind to "توضیح دسترس‌پذیر ${kind.name}"
+        }
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        Column(Modifier.verticalScroll(rememberScrollState())) {
+                            cues.forEach { (kind, description) ->
+                                PromptVisualCue(
+                                    kind = kind,
+                                    shortLabel = "نشانهٔ دیداری",
+                                    fullDescription = description,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        cues.forEach { (_, description) ->
+            composeRule.onNodeWithContentDescription(description).assertExists()
+        }
+        composeRule.onNodeWithText("نشانهٔ دیداری").assertExists()
+    }
+
 }
