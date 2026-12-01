@@ -66,6 +66,9 @@ def main() -> None:
     if errors:
         fail("Stage Map schema: " + "; ".join(error.message for error in errors))
 
+    if candidate_doc.get("lessonId") != stage_doc.get("lessonId"):
+        fail("Stage Map and Activity Candidate lesson IDs must match")
+
     activities = candidate_doc.get("activities", [])
     if candidate_doc.get("status") != "design_draft_not_for_production":
         fail("Activity candidate set must remain design_draft_not_for_production")
@@ -74,6 +77,11 @@ def main() -> None:
 
     activity_validator = Draft202012Validator(activity_schema)
     for activity in activities:
+        trace = activity.get("sourceTrace", {})
+        if trace.get("sectionNumbers") != [6] or trace.get("printedPages") != [36, 42]:
+            fail(f"{activity.get('activityId')}: Activity sourceTrace must remain section-level 6 / pages 36..42")
+        if trace.get("sourceType") != "original_product_content":
+            fail(f"{activity.get('activityId')}: candidate content must remain identified as original app-authored content")
         errors = sorted(
             activity_validator.iter_errors(activity),
             key=lambda error: list(error.path),
