@@ -252,3 +252,10 @@
 - Multi-family interactive engines, Room v5 draft persistence, interaction status, official wrapper bootstrap and Android CI setup.
 - Android Build/Runtime remained blocked by missing Wrapper JAR and SDK.
 
+ 
+## 0.38 Draft — guided numeral tracing prototype
+
+- Added a typed `trace_number` prompt/answer contract for Persian numerals ۱ and ۲, a touch-first Compose tracing board, undo/reset, bounded geometric path evaluation, and response/draft persistence.
+- Added two Section 7 Candidate Activities only; Runtime v0.37 and the Room v5 schema remain unchanged.
+- The guide paths are app-authored prototypes awaiting educator approval. The evaluator is a bounded guided-path matcher, not OCR or freehand handwriting recognition.
+- Added unit/Compose tests and a Contracts validator. CI/build execution on the resulting commit must still be verified.

@@ -8,6 +8,8 @@ import com.mathadventure.app.core.learning.ActivityAnswerEvaluator
 import com.mathadventure.app.core.learning.AdaptiveLearningEngine
 import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityResponse
+import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.core.learning.DataSortingEngine
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.ActivityInteractionEvent
@@ -59,6 +61,7 @@ private fun ActivityTask.interactionDraftType(): String? = when (val activityPro
             PilotProgressRepository.DRAFT_TYPE_SHAPE_FEATURES else null
     is com.mathadventure.app.core.learning.ActivityPrompt.CategorySort ->
         if (activityPrompt.items.isNotEmpty()) PilotProgressRepository.DRAFT_TYPE_CATEGORY_SORT else null
+    is ActivityPrompt.TraceNumber -> PilotProgressRepository.DRAFT_TYPE_NUMBER_TRACE
     else -> null
 }
 
@@ -450,6 +453,12 @@ class PilotSessionViewModel(
 
     suspend fun submitNumeric(value: Int) {
         submitResponse(ActivityResponse.NumericValue(value))
+    }
+
+    suspend fun submitNumberTrace(strokes: List<NumberTraceStroke>) {
+        val currentTask = _uiState.value.currentActivity ?: return
+        if (currentTask.prompt !is ActivityPrompt.TraceNumber) return
+        submitResponse(ActivityResponse.NumberTrace(strokes), task = currentTask)
     }
 
     suspend fun submitChoice(value: String) {

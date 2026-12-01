@@ -23,6 +23,12 @@ sealed interface ActivityPrompt {
         val layoutVariant: String = "grid",
         val questionMode: String = "count_total",
     ) : ActivityPrompt
+
+    /** Guided tracing of a whitelisted Persian numeral; not freehand handwriting recognition. */
+    data class TraceNumber(
+        val number: Int,
+        val templateVersion: String = "fa-grade1-v1",
+    ) : ActivityPrompt
     data class ContinuePattern(
         val sequence: List<String>,
         val answerOptions: List<String>,
@@ -137,6 +143,10 @@ data class SortItem(
     val glyphFa: String = "",
 )
 
+/** Normalized drawing evidence. Coordinates are canvas-relative and are never RTL-mirrored. */
+data class NumberTracePoint(val x: Float, val y: Float)
+data class NumberTraceStroke(val points: List<NumberTracePoint>)
+
 /** Whitelisted visual IDs and arrangements understood by the native prompt renderer. */
 object ActivityPromptVisualContract {
     val objectAssetIds: Set<String> = setOf("bead.teal", "leaf.token", "token.default", "grid.point")
@@ -156,6 +166,7 @@ sealed interface ExpectedAnswer {
     data class NumericValue(val acceptedValues: Set<Int>) : ExpectedAnswer
     data class ExactChoice(val acceptedValues: Set<String>) : ExpectedAnswer
     data class CategoryAssignments(val acceptedAssignments: Map<String, String>) : ExpectedAnswer
+    data class NumberTrace(val targetNumber: Int) : ExpectedAnswer
 }
 
 sealed interface ActivityResponse {
@@ -167,6 +178,7 @@ sealed interface ActivityResponse {
         val assignments: Map<String, String>,
         val eventTrace: List<String> = emptyList(),
     ) : ActivityResponse
+    data class NumberTrace(val strokes: List<NumberTraceStroke>) : ActivityResponse
 }
 
 enum class EvaluationResult {
@@ -204,6 +216,8 @@ data class ActivityTask(
 object ActivityAnswerEvaluator {
     fun evaluate(expected: ExpectedAnswer, response: ActivityResponse): EvaluationResult =
         when {
+            expected is ExpectedAnswer.NumberTrace && response is ActivityResponse.NumberTrace ->
+                NumberTraceEvaluator.evaluate(expected.targetNumber, response.strokes)
             expected is ExpectedAnswer.UniqueIds && response is ActivityResponse.OrderedIds -> {
                 when {
                     response.values.isEmpty() -> EvaluationResult.INCOMPLETE

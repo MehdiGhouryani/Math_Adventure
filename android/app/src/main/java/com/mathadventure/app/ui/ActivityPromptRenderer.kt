@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.mathadventure.app.core.learning.ActivityAccessibilityText
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.NumberRelation
+import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.components.TactileMathToken
 
@@ -61,6 +62,7 @@ internal fun ActivityPromptRenderer(
     interactionDraft: String?,
     onInteractionDraftChanged: (String) -> Unit,
     visualFirst: Boolean = false,
+    onSubmitTrace: (List<NumberTraceStroke>) -> Unit = {},
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (visualFirst) 9.dp else 13.dp),
@@ -68,6 +70,15 @@ internal fun ActivityPromptRenderer(
         verticalArrangement = Arrangement.spacedBy(if (visualFirst) 8.dp else 12.dp),
     ) {
         when (prompt) {
+            is ActivityPrompt.TraceNumber -> {
+                NumberWritingBoard(
+                    number = prompt.number,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmit = onSubmitTrace,
+                )
+            }
             is ActivityPrompt.CountSequence -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
                 val instructionText = if (prompt.layoutVariant == "shape-grid-square") {

@@ -60,3 +60,11 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 21. گسترش محتوا به World بعدی فقط پس از تأیید آموزگار و پایدار شدن QA بومی.
 22. **انجام شد در Phase 5:** R8، Resource Shrinking، Lint، Debug/Release APK و checksum در CI؛ Emulator هم ۳۶/۳۶ PASS شد. باقی‌مانده: ثبت Tag پس از CI آخرین SHA و بازبینی signing، privacy/policy و Release checklist پیش از انتشار عمومی.
+
+ 
+## P1 — Number Writing vertical slice
+- [ ] اجرای Contracts CI و Android lint/build روی SHA جدید؛ بدون ادعای PASS تا دریافت نتیجه.
+- [ ] اجرای Compose instrumentation و بررسی لمس واقعی/RTL/Resume/Restore روی Emulator.
+- [ ] تأیید آموزگار دربارهٔ شکل رقم، نقطهٔ شروع، جهت حرکت و تعداد strokeهای مسیرهای ۱ و ۲.
+- [ ] بررسی دقیق PDF کتاب و راهنمای معلم؛ Source Trace فعلی فقط در سطح Section 7 / صفحات ۴۳ تا ۴۹ است.
+- [ ] پس از تأیید آموزشی، بررسی اینکه آیا تمرین نوشتن آزاد لازم است و چه شواهدی برای آن معتبر خواهد بود.

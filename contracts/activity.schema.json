@@ -84,7 +84,8 @@
             "data_grid",
             "shape_question",
             "story_choice",
-            "category_sort"
+            "category_sort",
+            "trace_number"
           ]
         },
         "promptData": {
@@ -96,7 +97,8 @@
             "pair_select",
             "stepper",
             "tap_sequence",
-            "tap_select_target"
+            "tap_select_target",
+            "draw_trace"
           ]
         },
         "fallbackResponseMode": {
@@ -105,7 +107,8 @@
             "pair_select",
             "stepper",
             "tap_sequence",
-            "tap_select_target"
+            "tap_select_target",
+            "draw_trace"
           ]
         }
       },
@@ -628,6 +631,41 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "trace_number"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "required": [
+                  "number",
+                  "templateVersion"
+                ],
+                "properties": {
+                  "number": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2
+                    ]
+                  },
+                  "templateVersion": {
+                    "const": "fa-grade1-v1"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -645,7 +683,8 @@
             "pair_mapping",
             "ordered_sequence",
             "unique_selection",
-            "category_assignments"
+            "category_assignments",
+            "number_trace"
           ]
         },
         "expected": {},

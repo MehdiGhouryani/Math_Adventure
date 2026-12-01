@@ -682,6 +682,7 @@ class PilotProgressRepository(
         const val DRAFT_TYPE_REMOVE = "remove_state"
         const val DRAFT_TYPE_SHAPE_FEATURES = "shape_features_state"
         const val DRAFT_TYPE_CATEGORY_SORT = "category_sort_state"
+        const val DRAFT_TYPE_NUMBER_TRACE = "number_trace_state"
         val INTERACTION_DRAFT_TYPES = setOf(
             DRAFT_TYPE_PAIRING,
             DRAFT_TYPE_DATA_GRID,
@@ -689,6 +690,7 @@ class PilotProgressRepository(
             DRAFT_TYPE_REMOVE,
             DRAFT_TYPE_SHAPE_FEATURES,
             DRAFT_TYPE_CATEGORY_SORT,
+            DRAFT_TYPE_NUMBER_TRACE,
         )
         private const val MAX_DRAFT_JSON_LENGTH = 4_096
     }

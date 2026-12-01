@@ -150,6 +150,10 @@ class PilotContentRepository(
         val renderer = ActivityRendererRegistry.require(rendererId)
         val promptData = interaction.getJSONObject("promptData")
         val prompt = when (rendererId) {
+            "trace_number" -> ActivityPrompt.TraceNumber(
+                number = promptData.getInt("number"),
+                templateVersion = promptData.optString("templateVersion", "fa-grade1-v1"),
+            )
             "make_quantity" -> {
                 val objects = promptData.getJSONArray("objects")
                 val objectAssetIds = (0 until objects.length()).map { index ->
@@ -305,6 +309,7 @@ class PilotContentRepository(
             "Evaluation type $evaluationType is not supported by $rendererId"
         }
         val expected = when (evaluationType) {
+            "number_trace" -> ExpectedAnswer.NumberTrace(answerKey.getInt("expected"))
             "ordered_sequence" -> ExpectedAnswer.OrderedIds(answerKey.getJSONArray("expected").toStringList())
             "quantity_selection" -> ExpectedAnswer.QuantitySelection(answerKey.getInt("expected"))
             "unique_selection" -> {

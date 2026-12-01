@@ -10,6 +10,7 @@ data class ActivityRendererDefinition(
 object ActivityRendererRegistry {
     private val definitions = listOf(
         ActivityRendererDefinition("count_objects", setOf("tap_select"), setOf("unique_selection", "numeric_value")),
+        ActivityRendererDefinition("trace_number", setOf("draw_trace"), setOf("number_trace")),
         ActivityRendererDefinition("make_quantity", setOf("tap_sequence"), setOf("quantity_selection")),
         ActivityRendererDefinition("match_one_to_one", setOf("pair_select"), setOf("exact_choice")),
         ActivityRendererDefinition("shape_classify", setOf("tap_select_target"), setOf("category_assignments")),

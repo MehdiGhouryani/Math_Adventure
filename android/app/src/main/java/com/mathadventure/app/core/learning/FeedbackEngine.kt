@@ -17,6 +17,7 @@ enum class FeedbackKind {
     SHAPE_REVIEW,
     STORY_MODEL_REVIEW,
     CATEGORY_SORT_REVIEW,
+    NUMBER_TRACE_REVIEW,
     INCOMPLETE_RESPONSE,
     INVALID_RESPONSE,
 }
@@ -92,6 +93,15 @@ object FeedbackEngine {
                 authoredIncorrectFeedback,
                 "روش پیشنهادی",
                 "هر شیء را یک بار بشمار؛ آخرین عددی که می‌گویی، تعداد کل است.",
+                true,
+            )
+
+            is ActivityPrompt.TraceNumber -> FeedbackPresentation(
+                FeedbackKind.NUMBER_TRACE_REVIEW,
+                "مسیر رقم را دوباره دنبال کنیم",
+                authoredIncorrectFeedback,
+                "راهنمای مسیر",
+                "از نقطهٔ سبز شروع کن، مسیر کم‌رنگ را با یک حرکت آرام دنبال کن و به نقطهٔ نارنجی برس.",
                 true,
             )
 

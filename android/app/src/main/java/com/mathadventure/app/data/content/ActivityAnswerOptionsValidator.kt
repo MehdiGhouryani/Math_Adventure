@@ -13,6 +13,11 @@ internal object ActivityAnswerOptionsValidator {
         ): List<String> {
             val errors = mutableListOf<String>()
             when (prompt) {
+                is ActivityPrompt.TraceNumber -> {
+                    if (expected !is ExpectedAnswer.NumberTrace || expected.targetNumber != prompt.number) {
+                        errors += "پاسخ ردگیری $activityId باید با رقم هدف ${prompt.number} برابر باشد."
+                    }
+                }
                 is ActivityPrompt.CountSequence -> {
                     if (expected !is ExpectedAnswer.UniqueIds || expected.values != prompt.objectIds.toSet()) {
                         errors += "پاسخ شمارش فعالیت $activityId باید شامل همه شناسه‌های شیء، دقیقاً یک‌بار و بدون وابستگی به ترتیب لمس باشد."

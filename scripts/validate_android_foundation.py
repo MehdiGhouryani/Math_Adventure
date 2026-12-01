@@ -74,6 +74,8 @@ if "data class UniqueIds" not in learning_models or "ExpectedAnswer.UniqueIds" n
     raise SystemExit("FAIL: order-independent unique-object selection semantics are missing")
 if "unique_selection" not in renderer_registry:
     raise SystemExit("FAIL: count_objects renderer does not register unique_selection")
+if 'ActivityRendererDefinition("trace_number", setOf("draw_trace"), setOf("number_trace"))' not in renderer_registry:
+    raise SystemExit("FAIL: guided numeral tracing renderer contract is missing")
 if "ActivityPromptVisualContract" not in content_validator:
     raise SystemExit("FAIL: prompt asset/layout whitelist is missing")
 content_checks = read("android/app/src/test/java/com/mathadventure/app/data/content/ActivityContentValidatorLegacyRegressionTest.kt")
@@ -184,7 +186,7 @@ if "currentEvaluation = restoredAttempt?.result ?: restoredDraft.lastEvaluationR
 if start_resume.count("currentFeedback =") != 1 or start_resume.count("currentEvaluation =") != 1:
     raise SystemExit("FAIL: restored feedback/evaluation must not be overwritten in the same state update")
 feedback_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/FeedbackEngine.kt")
-for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_REVIEW", "FeedbackKind.PATTERN_REVIEW", "FeedbackKind.SET_COMPARISON_REVIEW", "FeedbackKind.NUMBER_DIRECTION_REVIEW", "FeedbackKind.COMBINE_GROUPS_REVIEW", "FeedbackKind.REMAINING_OBJECTS_REVIEW", "FeedbackKind.INCOMPLETE_RESPONSE", "FeedbackKind.INVALID_RESPONSE", "createInputGuidance", "authoredIncorrectFeedback", "retryAllowed"):
+for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_REVIEW", "FeedbackKind.PATTERN_REVIEW", "FeedbackKind.SET_COMPARISON_REVIEW", "FeedbackKind.NUMBER_DIRECTION_REVIEW", "FeedbackKind.COMBINE_GROUPS_REVIEW", "FeedbackKind.REMAINING_OBJECTS_REVIEW", "FeedbackKind.INCOMPLETE_RESPONSE", "FeedbackKind.INVALID_RESPONSE", "FeedbackKind.NUMBER_TRACE_REVIEW", "createInputGuidance", "authoredIncorrectFeedback", "retryAllowed"):
     if token not in feedback_engine:
         raise SystemExit(f"FAIL: Feedback Engine missing {token}")
 if "FeedbackEngine.create" not in view_model or "observeLatestAttempt" not in view_model:
@@ -338,7 +340,7 @@ if "ForeignKey" in review_attempt_entity or "ForeignKey" in review_draft_entity:
 for token in ("recordReviewAttempt", "saveReviewDraft", "getReviewDraft", "getReviewAttemptCount"):
     if token not in repository:
         raise SystemExit(f"FAIL: independent review repository is missing {token}")
-for token in ("saveInteractionDraft", "observeInteractionDraft", "saveReviewInteractionDraft", "DRAFT_TYPE_PAIRING", "DRAFT_TYPE_DATA_GRID", "DRAFT_TYPE_COMBINE", "DRAFT_TYPE_REMOVE", "DRAFT_TYPE_SHAPE_FEATURES", "DRAFT_TYPE_CATEGORY_SORT"):
+for token in ("saveInteractionDraft", "observeInteractionDraft", "saveReviewInteractionDraft", "DRAFT_TYPE_PAIRING", "DRAFT_TYPE_DATA_GRID", "DRAFT_TYPE_COMBINE", "DRAFT_TYPE_REMOVE", "DRAFT_TYPE_SHAPE_FEATURES", "DRAFT_TYPE_CATEGORY_SORT", "DRAFT_TYPE_NUMBER_TRACE"):
     if token not in repository:
         raise SystemExit(f"FAIL: interactive Draft persistence is missing {token}")
 interactive_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/InteractiveActivityEngines.kt")

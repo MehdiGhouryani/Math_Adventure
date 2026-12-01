@@ -8,6 +8,10 @@ internal object ActivityPromptStructureValidator {
     fun validate(activityId: String, prompt: ActivityPrompt): List<String> {
             val errors = mutableListOf<String>()
             when (prompt) {
+                is ActivityPrompt.TraceNumber -> {
+                    if (prompt.number !in 1..2) errors += "ردگیری رقم در $activityId فقط برای رقم‌های ۱ و ۲ پشتیبانی می‌شود."
+                    if (prompt.templateVersion != "fa-grade1-v1") errors += "نسخه الگوی ردگیری در $activityId پشتیبانی نمی‌شود."
+                }
                 is ActivityPrompt.CountSequence -> {
                     if (prompt.objectIds.isEmpty() || prompt.objectIds.size > 10) errors += "تعداد اشیای $activityId باید بین ۱ تا ۱۰ باشد."
                     if (prompt.objectIds.any(String::isBlank)) errors += "شناسه خالی در اشیای $activityId وجود دارد."

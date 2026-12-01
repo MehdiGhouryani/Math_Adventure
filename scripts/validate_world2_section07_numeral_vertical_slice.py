@@ -37,7 +37,7 @@ RUNTIME_STAGE_IDS = {
     "transfer": "learning_transfer",
     "evidence": "learning_evidence",
 }
-EXPECTED_ACTIVITY_COUNT = 5
+EXPECTED_ACTIVITY_COUNT = 7
 EXPECTED_SKILLS = {"MA-G1-NUM-001", "MA-G1-TOOL-001"}
 
 
@@ -156,9 +156,18 @@ def main() -> None:
     for activity in activities:
         interaction = activity["interaction"]
         prompt = interaction["promptData"]
-        expected = activity["answerKey"]["expected"]
+        answer_key = activity["answerKey"]
+        expected = answer_key["expected"]
         options = prompt.get("answerOptions", [])
-        if expected not in options:
+
+        if interaction["type"] == "trace_number":
+            if interaction["responseMode"] != "draw_trace" or answer_key["evaluationType"] != "number_trace":
+                fail(f"{activity['activityId']}: tracing requires draw_trace / number_trace")
+            if prompt.get("number") not in (1, 2) or expected != prompt.get("number"):
+                fail(f"{activity['activityId']}: trace target and expected answer must match numeral 1 or 2")
+            if prompt.get("templateVersion") != "fa-grade1-v1":
+                fail(f"{activity['activityId']}: unsupported prototype trace template")
+        elif interaction["type"] in ("count_objects", "data_grid") and expected not in options:
             fail(f"{activity['activityId']}: expected answer is not one of its answer options")
 
         if interaction["type"] == "count_objects":
@@ -179,6 +188,13 @@ def main() -> None:
                 fail(f"{activity['activityId']}: transfer activity must keep the authored tally mode")
             if expected not in (1, 2):
                 fail(f"{activity['activityId']}: tally candidate must remain within numeral range 1..2")
+        elif interaction["type"] == "trace_number":
+            if activity["stageId"] not in ("guided_practice", "learning_transfer"):
+                fail(f"{activity['activityId']}: trace candidates must remain in guided/transfer stages")
+            if activity.get("skillIds") != ["MA-G1-NUM-001"]:
+                fail(f"{activity['activityId']}: trace candidates must only claim NUM-001")
+            if "نوشتن آزاد" not in activity["feedback"]["explanationFa"]:
+                fail(f"{activity['activityId']}: guided trace disclaimer is missing")
         else:
             fail(f"{activity['activityId']}: unsupported interaction type for this vertical slice")
 
@@ -196,6 +212,10 @@ def main() -> None:
         fail("lesson spec must explicitly distinguish numeral selection from handwriting")
     if "PDF در این گام به‌صورت صفحه‌به‌صفحه" not in lesson_markdown:
         fail("lesson spec must preserve its source review limitation")
+    if "این قابلیت OCR یا تشخیص دست‌خط آزاد نیست" not in lesson_markdown:
+        fail("lesson spec must disclose the guided-trace recognition limitation")
+    if "تأیید آموزگار" not in lesson_markdown:
+        fail("lesson spec must keep the trace template under educator review")
 
     if runtime_pack.get("contentReleaseId") != "world-1-0.37.0-draft-001":
         fail("the active Runtime Release changed unexpectedly while authoring Section 7")

@@ -60,6 +60,7 @@ import com.mathadventure.app.MathAdventureApplication
 import com.mathadventure.app.R
 import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
 import com.mathadventure.app.data.content.Grade1CurriculumMap
@@ -83,6 +84,7 @@ internal fun PilotActivityScreen(
     onTapObject: (String) -> Unit,
     onSubmitNumber: (Int) -> Unit,
     onSubmitChoice: (String) -> Unit,
+    onSubmitTrace: (List<NumberTraceStroke>) -> Unit,
     onRevealHint: () -> Unit,
     onResetCount: () -> Unit,
     onUndoCount: () -> Unit,
@@ -324,6 +326,7 @@ internal fun PilotActivityScreen(
                             interactionDraft = state.currentInteractionDraftJson,
                             onInteractionDraftChanged = onSaveInteractionDraft,
                             visualFirst = isVisualFirstStage,
+                            onSubmitTrace = onSubmitTrace,
                         )
                     }
                 }

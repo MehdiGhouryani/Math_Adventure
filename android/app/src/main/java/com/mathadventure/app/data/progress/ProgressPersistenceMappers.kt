@@ -3,6 +3,8 @@ package com.mathadventure.app.data.progress
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.EvaluationResult
 import com.mathadventure.app.core.learning.RecordedActivityAttempt
+import com.mathadventure.app.core.learning.NumberTracePoint
+import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.data.local.ActivityAttemptEntity
 import com.mathadventure.app.data.local.ActivityDraftEntity
 import com.mathadventure.app.data.local.ReviewAttemptEntity
@@ -52,6 +54,23 @@ internal fun ActivityDraftEntity?.toCountSequenceDraft(validObjectIds: List<Stri
         "ordered_ids" -> ActivityResponse.OrderedIds(getJSONArray("values").toStringList())
         "numeric_value" -> ActivityResponse.NumericValue(getInt("value"))
         "exact_choice" -> ActivityResponse.ExactChoice(getString("value"))
+        "number_trace" -> {
+            val encodedStrokes = getJSONArray("strokes")
+            require(encodedStrokes.length() in 1..2)
+            ActivityResponse.NumberTrace(
+                (0 until encodedStrokes.length()).map { strokeIndex ->
+                    val encodedPoints = encodedStrokes.getJSONArray(strokeIndex)
+                    require(encodedPoints.length() in 2..96)
+                    NumberTraceStroke(
+                        (0 until encodedPoints.length()).map { pointIndex ->
+                            val point = encodedPoints.getJSONArray(pointIndex)
+                            require(point.length() == 2)
+                            NumberTracePoint(point.getDouble(0).toFloat(), point.getDouble(1).toFloat())
+                        },
+                    )
+                },
+            )
+        }
         "category_assignments" -> {
             val encoded = getJSONObject("assignments")
             val assignments = buildMap {
@@ -83,4 +102,15 @@ internal fun ActivityDraftEntity?.toCountSequenceDraft(validObjectIds: List<Stri
             .put("type", "category_assignments")
             .put("assignments", JSONObject(assignments))
             .put("eventTrace", JSONArray(eventTrace))
+        is ActivityResponse.NumberTrace -> JSONObject()
+            .put("type", "number_trace")
+            .put("strokes", JSONArray().apply {
+                strokes.forEach { stroke ->
+                    put(JSONArray().apply {
+                        stroke.points.forEach { point ->
+                            put(JSONArray().put(point.x.toDouble()).put(point.y.toDouble()))
+                        }
+                    })
+                }
+            })
     }

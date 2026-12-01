@@ -161,6 +161,7 @@ object ActivityContentValidator {
     
 
     private fun rendererId(prompt: ActivityPrompt): String = when (prompt) {
+        is ActivityPrompt.TraceNumber -> "trace_number"
         is ActivityPrompt.CountSequence, is ActivityPrompt.CountTotal -> "count_objects"
         is ActivityPrompt.MakeQuantity -> "make_quantity"
         is ActivityPrompt.ContinuePattern -> "continue_pattern"
@@ -175,6 +176,7 @@ object ActivityContentValidator {
     }
 
     private fun answerType(answer: ExpectedAnswer): String = when (answer) {
+        is ExpectedAnswer.NumberTrace -> "number_trace"
         is ExpectedAnswer.UniqueIds -> "unique_selection"
         is ExpectedAnswer.QuantitySelection -> "quantity_selection"
         is ExpectedAnswer.OrderedIds -> "ordered_sequence"
