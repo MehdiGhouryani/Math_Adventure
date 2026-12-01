@@ -1,0 +1,388 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-repeat-pattern-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      6
+    ],
+    "printedPages": [
+      36,
+      42
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "فقط Source Coverage سطح بخش ۶ مبناست؛ الگوهای نمونه محتوای اصیل اپ‌اند و به صفحهٔ خاص نسبت داده نمی‌شوند."
+  },
+  "skillIds": [
+    "MA-G1-PAT-001"
+  ],
+  "objectiveFa": "کودک واحدهای دیداری تکرارشوندهٔ دو و سه‌عضوی را تشخیص می‌دهد، ترتیب آن‌ها را با واژه توصیف می‌کند و الگو را ادامه می‌دهد.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک می‌فهمد که نشان‌های مسیر اردوگاه با یک ترتیب تکراری چیده شده‌اند.",
+      "experienceFa": "راهنمای اردوگاه ردیفی از نشان‌های برگ، قلب و ستاره را نشان می‌دهد و از کودک می‌خواهد شکل بعدی را پیدا کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement",
+        "primaryActionFa": "شروع مأموریت"
+      },
+      "hookTitleFa": "نشان‌های مسیر اردوگاه را مرتب دنبال کن",
+      "narrativeFa": "در مسیر اردوگاه، نشان‌ها با یک ترتیب تکراری چیده شده‌اند. با دقت نگاه کن تا بفهمیم کدام شکل دوباره می‌آید.",
+      "childPromptFa": "آماده‌ای ترتیب نشان‌ها را پیدا کنی؟",
+      "hintFa": "به چند شکل اول نگاه کن؛ شاید ترتیب آن‌ها دوباره تکرار شود.",
+      "successFeedbackFa": "عالیه؛ شروع کنیم!",
+      "gentleCorrectionFa": "اول ردیف نشان‌ها را با هم نگاه کنیم.",
+      "misconceptionFa": "شروع درس و انتخاب CTA، شاهد تشخیص واحد تکرار نیست.",
+      "pedagogyNoteFa": "زمینه‌سازی کوتاه؛ قانون یا پاسخ فعالیت را پیش از مشاهده لو نده.",
+      "evidencePlanFa": "فقط ورود به درس ثبت می‌شود؛ بدون Attempt سنجشی.",
+      "interactionPlanFa": "مشاهدهٔ صحنه و انتخاب CTA شروع.",
+      "audioScriptFa": "نشان‌های مسیر اردوگاه یک ترتیب دارند. بیا با هم ببینیم چه شکلی دوباره تکرار می‌شود.",
+      "accessibilityFa": "متن فارسی کوتاه، RTL، صوت اختیاری با متن جایگزین و CTA حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی",
+      "status": "draft",
+      "objectiveFa": "واحد تکرار دوتایی قلب و برگ را دنبال کن و عضو بعدی را انتخاب کن.",
+      "experienceFa": "توالی قلب، برگ، قلب، برگ، قلب نمایش داده می‌شود؛ کودک شکل بعدی را با Tap انتخاب می‌کند.",
+      "components": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-repeat-pattern-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "type": "continue_pattern",
+        "sequence": [
+          "heart",
+          "leaf",
+          "heart",
+          "leaf",
+          "heart"
+        ],
+        "repeatingUnit": [
+          "heart",
+          "leaf"
+        ],
+        "answerOptions": [
+          "leaf",
+          "star",
+          "heart"
+        ]
+      },
+      "hookTitleFa": "قلب و برگ را یکی‌درمیان دنبال کن",
+      "narrativeFa": "قلب و برگ در مسیر اردوگاه یکی‌درمیان چیده شده‌اند. این ترتیب دوباره تکرار می‌شود.",
+      "childPromptFa": "بعد از آخرین قلب، کدام شکل می‌آید؟",
+      "hintFa": "دو شکل نخست را با هم در نظر بگیر.",
+      "successFeedbackFa": "درست است؛ بعد از قلب، برگ می‌آید.",
+      "gentleCorrectionFa": "به ترتیب قلب و برگ نگاه کن و همان را ادامه بده.",
+      "misconceptionFa": "کودک ممکن است فقط به آخرین شکل نگاه کند و واحد کامل را نبیند.",
+      "pedagogyNoteFa": "واحد دوتایی به‌صورت دیداری مشخص شود؛ پاسخ با Tap انتخاب می‌شود.",
+      "evidencePlanFa": "Attempt الگوی دوتایی با صحت پاسخ و Hint use برای PAT-001 ثبت می‌شود.",
+      "interactionPlanFa": "نمایش PatternStrip و انتخاب عضو بعدی از PatternChoiceBoard.",
+      "audioScriptFa": "قلب، برگ، قلب، برگ، قلب؛ حالا کدام شکل می‌آید؟",
+      "accessibilityFa": "نام فارسی هر glyph برای TalkBack، Tap، RTL و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "واحد سه‌عضوی برگ، ستاره، ستاره را در ردیف دیداری دنبال کن.",
+      "experienceFa": "دو بار واحد برگ، ستاره، ستاره نمایش داده می‌شود و کودک عضو بعدی را انتخاب می‌کند.",
+      "components": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-repeat-pattern-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "type": "continue_pattern",
+        "sequence": [
+          "leaf",
+          "star",
+          "star",
+          "leaf",
+          "star",
+          "star"
+        ],
+        "repeatingUnit": [
+          "leaf",
+          "star",
+          "star"
+        ],
+        "answerOptions": [
+          "leaf",
+          "star",
+          "heart"
+        ]
+      },
+      "hookTitleFa": "این بار سه شکل با هم تکرار می‌شوند",
+      "narrativeFa": "یک برگ و دو ستاره کنار هم قرار می‌گیرند؛ سپس همان سه شکل دوباره می‌آیند.",
+      "childPromptFa": "بعد از برگ، ستاره و ستاره، کدام شکل می‌آید؟",
+      "hintFa": "سه شکل اول را یک‌جا ببین.",
+      "successFeedbackFa": "آفرین؛ واحد سه‌شکلی را درست ادامه دادی.",
+      "gentleCorrectionFa": "ترتیب سه شکل نخست را دوباره دنبال کن.",
+      "misconceptionFa": "ممکن است کودک یکی از دو ستاره را نادیده بگیرد و واحد را ناقص تشخیص دهد.",
+      "pedagogyNoteFa": "پیچیدگی از واحد دوتایی به یک واحد سه‌عضوی تغییر می‌کند؛ این پیشروی باید با آموزگار تأیید شود.",
+      "evidencePlanFa": "Attempt مستقل برای همان Skill PAT-001 در الگوی سه‌عضوی.",
+      "interactionPlanFa": "PatternStrip واحد را نشان می‌دهد و کودک عضو بعدی را با Tap انتخاب می‌کند.",
+      "audioScriptFa": "برگ، ستاره، ستاره؛ دوباره برگ، ستاره، ستاره. حالا نوبت کدام شکل است؟",
+      "accessibilityFa": "نام و ترتیب glyphها برای TalkBack خوانده شوند؛ پاسخ با Tap.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و توصیف",
+      "status": "draft",
+      "objectiveFa": "ترتیب اعضای واحد تکرار را با یک توصیف کلامی درست پیوند بده.",
+      "experienceFa": "الگوی ستاره، قلب، برگ دو بار تکرار می‌شود؛ کودک جمله‌ای را انتخاب می‌کند که همین ترتیب را توصیف می‌کند.",
+      "components": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-repeat-pattern-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "type": "continue_pattern",
+        "sequence": [
+          "star",
+          "heart",
+          "leaf",
+          "star",
+          "heart",
+          "leaf"
+        ],
+        "repeatingUnit": [
+          "star",
+          "heart",
+          "leaf"
+        ],
+        "answerOptions": [
+          "unit_star_heart_leaf",
+          "unit_star_leaf_heart",
+          "unit_heart_star_leaf"
+        ],
+        "answerLabels": {
+          "unit_star_heart_leaf": "یک ستاره، سپس یک قلب، سپس یک برگ",
+          "unit_star_leaf_heart": "یک ستاره، سپس یک برگ، سپس یک قلب",
+          "unit_heart_star_leaf": "یک قلب، سپس یک ستاره، سپس یک برگ"
+        }
+      },
+      "hookTitleFa": "الگو را با واژه‌ها تعریف کن",
+      "narrativeFa": "این بار فقط شکل بعدی را پیدا نمی‌کنیم؛ می‌خواهیم بگوییم چه شکل‌هایی و با چه ترتیبی تکرار می‌شوند.",
+      "childPromptFa": "کدام جمله ترتیب ستاره، قلب و برگ را درست می‌گوید؟",
+      "hintFa": "سه شکل نخست را به همان ترتیب نام ببر.",
+      "successFeedbackFa": "درست گفتی؛ جمله با ترتیب دیداری هماهنگ است.",
+      "gentleCorrectionFa": "به ترتیب ستاره، قلب و برگ برگرد.",
+      "misconceptionFa": "ممکن است کودک شکل‌های درست را بشناسد اما ترتیب آن‌ها را جابه‌جا بگوید.",
+      "pedagogyNoteFa": "توصیف زبانی باید ترتیب را حفظ کند، نه فقط نام شکل‌ها را.",
+      "evidencePlanFa": "انتخاب توصیف کلامی و Hint use برای PAT-001 ثبت می‌شود.",
+      "interactionPlanFa": "گزینه‌های متنی در PatternChoiceBoard با Tap انتخاب می‌شوند.",
+      "audioScriptFa": "ستاره، قلب، برگ؛ کدام جمله همین ترتیب را توصیف می‌کند؟",
+      "accessibilityFa": "متن کامل گزینه‌ها در TalkBack خوانده شود؛ برچسب‌ها مستقل از رنگ باشند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "با راهنمایی درخواستی، واحد تکرار برگ، قلب، قلب را دنبال کن.",
+      "experienceFa": "الگوی سه‌عضوی در ادامهٔ توالی نمایش داده می‌شود و کودک عضو بعدی را انتخاب می‌کند.",
+      "components": [
+        "GuidedPracticeShell",
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-repeat-pattern-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "type": "continue_pattern",
+        "sequence": [
+          "leaf",
+          "heart",
+          "heart",
+          "leaf",
+          "heart"
+        ],
+        "repeatingUnit": [
+          "leaf",
+          "heart",
+          "heart"
+        ],
+        "answerOptions": [
+          "heart",
+          "leaf",
+          "star"
+        ]
+      },
+      "hookTitleFa": "با راهنمایی، جای بعدی را پیدا کن",
+      "narrativeFa": "برگ، قلب، قلب؛ این سه شکل دوباره کنار هم می‌آیند. ردیف را دنبال کن.",
+      "childPromptFa": "بعد از برگ و قلب، قلب، کدام شکل بعدی است؟",
+      "hintFa": "سه شکل را از ابتدای واحد تکرار بخوان.",
+      "successFeedbackFa": "آفرین؛ ترتیب واحد را حفظ کردی.",
+      "gentleCorrectionFa": "به سه شکل اول برگرد و واحد را دوباره دنبال کن.",
+      "misconceptionFa": "کودک ممکن است واحد را دوشکلی ببیند و عضو سوم را جا بیندازد.",
+      "pedagogyNoteFa": "Hint درخواستی است و کودک فرصت بازنگری دارد؛ پاسخ اشتباه جریمه نمی‌شود.",
+      "evidencePlanFa": "صحت پاسخ، تلاش‌ها و Hint use در Attempt ثبت می‌شوند.",
+      "interactionPlanFa": "PatternStrip، گزینه‌های Tap و راهنمایی مرحله‌ای.",
+      "audioScriptFa": "برگ، قلب، قلب را دنبال کن. کدام شکل جای بعدی می‌آید؟",
+      "accessibilityFa": "گزینه‌ها با Tap انتخاب می‌شوند، RTL و Reduce Motion رعایت می‌شوند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال یادگیری",
+      "status": "draft",
+      "objectiveFa": "الگوی دوتایی را با ترتیب شکل‌های تازه در موقعیتی دیگر ادامه بده.",
+      "experienceFa": "این بار قلب و ستاره در الگو تکرار می‌شوند؛ کودک پس از چند تکرار، عضو بعدی را انتخاب می‌کند.",
+      "components": [
+        "TransferScene",
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-repeat-pattern-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "type": "continue_pattern",
+        "sequence": [
+          "heart",
+          "star",
+          "heart",
+          "star",
+          "heart",
+          "star",
+          "heart"
+        ],
+        "repeatingUnit": [
+          "heart",
+          "star"
+        ],
+        "answerOptions": [
+          "star",
+          "leaf",
+          "heart"
+        ]
+      },
+      "hookTitleFa": "حالا الگو را در مسیر دیگری پیدا کن",
+      "narrativeFa": "نشان‌های این مسیر با ترتیب قلب و ستاره چیده شده‌اند. همان فکر قبلی را در این ترتیب تازه به کار ببر.",
+      "childPromptFa": "بعد از آخرین قلب، کدام نشان می‌آید؟",
+      "hintFa": "به دو شکل نخست این مسیر نگاه کن.",
+      "successFeedbackFa": "درست است؛ الگو را در ترتیب تازه ادامه دادی.",
+      "gentleCorrectionFa": "ترتیب قلب و ستاره را دوباره از ابتدا بخوان.",
+      "misconceptionFa": "ممکن است کودک به جای تشخیص واحد جدید، ترتیب الگوی تمرین قبلی را به خاطر بسپارد.",
+      "pedagogyNoteFa": "زمینه و ترتیب تغییر می‌کند اما مفهوم واحد تکرار ثابت می‌ماند.",
+      "evidencePlanFa": "Attempt انتقال مستقل برای PAT-001 با زمینهٔ تازه ثبت می‌شود.",
+      "interactionPlanFa": "نمایش ترتیب تازه و انتخاب عضو بعدی با Tap.",
+      "audioScriptFa": "این بار قلب و ستاره تکرار می‌شوند. کدام شکل بعدی می‌آید؟",
+      "accessibilityFa": "متن و نام شکل‌ها برای TalkBack، Tap، RTL و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد تشخیص واحد تکرار، حفظ ترتیب و ادامه‌دادن الگو را مرور کن.",
+      "experienceFa": "Attemptهای ثبت‌شده برای الگوهای دو و سه‌عضوی مرور می‌شوند؛ این خلاصه به‌تنهایی اعلام تسلط نیست.",
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult",
+        "NextStepAction"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review",
+        "masteryPromotion": false
+      },
+      "hookTitleFa": "ردّ الگوهایی را که پیدا کردی مرور کنیم",
+      "narrativeFa": "امروز ترتیب شکل‌ها را پیدا کردی، آن را با واژه گفتی و در مسیر تازه ادامه دادی.",
+      "childPromptFa": "چه چیزی به تو کمک کرد بفهمی کدام شکل بعدی است؟",
+      "hintFa": "اگر یک الگو هنوز سخت است، می‌توانیم دوباره تمرین کنیم.",
+      "successFeedbackFa": "تلاش تو ثبت شد؛ برای الگوی بعدی آماده‌ای.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم ترتیب را دوباره می‌بینیم.",
+      "misconceptionFa": "نبودن Attempt یا خلاصهٔ شواهد به‌تنهایی به معنی تسلط یا ناتوانی نیست.",
+      "pedagogyNoteFa": "شواهد تلاش، صحت و Hint مستقل بمانند؛ Mastery خودکار یا آستانهٔ عددی تولید نشود.",
+      "evidencePlanFa": "مرور Attemptهای همین درس برای Skill PAT-001؛ هیچ Attempt مصنوعی تولید نشود.",
+      "interactionPlanFa": "خلاصهٔ پاسخ‌ها و راهنمایی‌ها بدون رتبه‌بندی یا قضاوت قطعی.",
+      "audioScriptFa": "با هم ببینیم چه الگوهایی را پیدا کردی و کجا از راهنما کمک گرفتی.",
+      "accessibilityFa": "متن فارسی و RTL، semantics وضعیت شواهد و عدم اتکا به رنگ.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
