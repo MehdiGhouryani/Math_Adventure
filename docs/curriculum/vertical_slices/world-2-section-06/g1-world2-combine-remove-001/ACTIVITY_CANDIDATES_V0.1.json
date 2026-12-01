@@ -184,23 +184,22 @@
       "skillIds": [
         "MA-G1-ADD-001"
       ],
-      "objective": "تعداد کلِ مجموعهٔ ترکیب‌شده را بیان یا انتخاب کن.",
+      "objective": "پس از ترکیب گروه‌ها، نتیجه را با مدل انگشتان بازنمایی کن و تعداد کل را انتخاب کن.",
       "instruction": {
-        "textFa": "همهٔ برگ‌های سینی مشترک چندتا هستند؟",
+        "textFa": "انگشتان باز چه تعدادی را نشان می‌دهند؟",
         "audioAssetId": null
       },
       "interaction": {
         "type": "count_objects",
         "promptData": {
           "objectCount": 3,
-          "assetId": "leaf.token",
-          "layoutVariant": "five-frame",
+          "assetId": "token.default",
+          "layoutVariant": "finger-model",
           "answerOptions": [
             2,
             3,
             4
-          ],
-          "questionMode": "count_total"
+          ]
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"
@@ -214,33 +213,33 @@
         {
           "hintId": "h1",
           "level": 1,
-          "textFa": "برگ‌های سینی مشترک را یکی‌یکی بشمار."
+          "textFa": "به انگشتان باز نگاه کن."
         },
         {
           "hintId": "h2",
           "level": 2,
-          "textFa": "عدد آخر، تعداد کل برگ‌ها را نشان می‌دهد."
+          "textFa": "هر انگشت باز یک واحد را نشان می‌دهد؛ همه را بشمار."
         }
       ],
       "feedback": {
-        "correctTextFa": "درست است؛ سه برگ در سینی مشترک قرار دارند.",
-        "incorrectTextFa": "همهٔ برگ‌ها را یک بار بشمار و تعداد کل را انتخاب کن.",
-        "explanationFa": "پس از تجربهٔ ترکیب عینی، کودک نتیجه را به زبان تعداد کل پیوند می‌دهد؛ در این درس نماد جمع آموزش داده نمی‌شود."
+        "correctTextFa": "درست است؛ سه انگشت باز مقدار سه را نشان می‌دهند.",
+        "incorrectTextFa": "انگشتان باز را یکی‌یکی بشمار و دوباره انتخاب کن.",
+        "explanationFa": "پس از تجربهٔ ترکیب عینی، کودک نتیجه را با انگشتان بازنمایی و تعداد را بیان می‌کند."
       },
       "evidence": {
         "captureCorrectness": true,
         "captureHintUse": true,
         "captureResponseMode": true,
-        "contextVariant": "w2_section06_three_leaf_combined_total",
+        "contextVariant": "w2_section06_three_open_fingers_after_combining_groups",
         "masteryPolicyVersion": null
       },
       "assets": [
         {
-          "assetId": "leaf.token",
+          "assetId": "token.default",
           "purpose": "object",
           "rightsStatus": "owned",
           "licenseRef": null,
-          "altTextFa": "برگ کوچک سبز"
+          "altTextFa": "نشانگر ساده برای نمایش واحد"
         }
       ],
       "sourceTrace": {
