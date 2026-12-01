@@ -54,6 +54,7 @@
 ## اثر بر validatorها و CI
 
 - `validate_grade1_curriculum_map.py` باید نگاشت تمام پنج جهان/۲۵ بخش را حفظ کند و برای Activityهای جدید نیز Trace را بررسی کند.
+- `scripts/test_world1_release_prefix.py` ترتیب canonical فعلی ۴۱ Activity World 1 را به‌عنوان prefix ثابت کنترل می‌کند و به Contracts Workflow متصل است.
 - `validate_contracts.py` باید اعتبارسنجی عمومی کل Pack را انجام دهد؛ شمارهای ۴۱ Activity/۷ درس/۴۹ Stage به validator مستقل World 1 منتقل یا در همان validator به‌صورت World 1 subset کنترل شوند.
 - `validate_world1_stage_content.py` باید به‌عنوان گیت دقیق World 1 باقی بماند؛ یک validator مستقل برای Stageهای World 2 ساخته شود.
 - `validate_student_text_density.py` باید تعداد کل درس‌ها را از داده بخواند و هم‌زمان invariantهای World 1 را حفظ کند.
