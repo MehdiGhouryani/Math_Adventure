@@ -47,6 +47,7 @@ import com.mathadventure.app.core.learning.SortCategory
 import com.mathadventure.app.core.learning.SortItem
 import com.mathadventure.app.core.learning.StoryChoiceOption
 import com.mathadventure.app.data.content.LessonContent
+import com.mathadventure.app.data.content.CurriculumSection
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -858,6 +859,53 @@ class DomainActivityBoardsTest {
             composeRule.onNodeWithContentDescription(description).assertExists()
         }
         composeRule.onNodeWithText("نشانهٔ دیداری").assertExists()
+    }
+
+    @Test
+    fun curriculumSectionSixCanRenderAndOpenItsWorldTwoLesson() {
+        var opened: String? = null
+        val section = CurriculumSection(
+            sectionNumber = 6,
+            printedPageStart = 36,
+            printedPageEnd = 42,
+            workingTitleFa = "آمادگی جمع و تفریق با مدل عینی",
+            focusSummaryFa = "ترکیب و برداشتن با اشیای دیداری",
+            worldId = "world-2",
+            skillIds = listOf("MA-G1-ADD-001"),
+            pilotActivityIds = listOf("world2-activity-a1"),
+            pilotSkillIds = listOf("MA-G1-ADD-001"),
+            statusLabelFa = "در صف تولید",
+        )
+        val lesson = LessonContent(
+            lessonId = "g1-world2-combine-001",
+            titleFa = "اردوی گروه‌های عددی",
+            descriptionFa = "تمرین ترکیب گروه‌ها",
+            skillIds = listOf("MA-G1-ADD-001"),
+            relatedSections = listOf(6),
+            activityIds = listOf("world2-activity-a1", "world2-activity-a2"),
+        )
+
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        CurriculumSectionRow(
+                            section = section,
+                            lessons = listOf(lesson),
+                            completedActivityIds = emptySet(),
+                            onOpenLesson = { opened = it },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("درس اردوگاه گروه‌های عددی")
+            .assertExists()
+            .assertIsEnabled()
+            .performClick()
+        composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
+        composeRule.runOnIdle { assertEquals("g1-world2-combine-001", opened) }
     }
 
 }
