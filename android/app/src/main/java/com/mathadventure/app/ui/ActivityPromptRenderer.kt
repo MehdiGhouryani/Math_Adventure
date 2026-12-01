@@ -209,7 +209,7 @@ internal fun ActivityPromptRenderer(
             is ActivityPrompt.CountTotal -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
                 val questionText = if (prompt.questionMode == "symbol_match") {
-                    "کدام عدد نشان می‌دهد که پنج ${objectNameFa} داریم؟"
+                    "کدام عدد نشان می‌دهد که ${prompt.objectCount.toPersianDigits()} ${objectNameFa} داریم؟"
                 } else {
                     "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
                 }
