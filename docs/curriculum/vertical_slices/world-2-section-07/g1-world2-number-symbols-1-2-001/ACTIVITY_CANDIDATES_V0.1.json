@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-symbols-1-2-001",
+  "noteFa": "پنج Candidate تألیفی برای بررسی هستند؛ فقط انتخاب نماد را می‌سنجند و در Pilot Pack فعال قرار نگرفته‌اند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-number-symbols-1-2-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "objective": "مقدار یک برگ را با نماد عددی متناظر پیوند بده.",
+      "instruction": {
+        "textFa": "کدام عدد نشان می‌دهد که یک برگ داریم؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 1,
+          "assetId": "leaf.token",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            0,
+            1,
+            2
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 1,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "به تعداد برگ نگاه کن."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "یک برگ داریم؛ نمادی را انتخاب کن که مقدار یک را نشان می‌دهد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ نماد ۱ مقدار یک را نشان می‌دهد.",
+        "incorrectTextFa": "برگ را دوباره ببین و تعداد آن را با رقم‌ها مقایسه کن.",
+        "explanationFa": "کودک مقدار یک را به نماد عددی ۱ پیوند می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section07_one_leaf_to_numeral",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "یک برگ کوچک سبز"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۷ (صفحات چاپی ۴۳ تا ۴۹) شناخت نمادهای ۱ و ۲ و تطبیق انگشت/چوب‌خط/مجموعه با نماد را ثبت می‌کند. مثال‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-1-2-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "FingerModel",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001",
+        "MA-G1-TOOL-001"
+      ],
+      "objective": "مدل دو انگشت باز را به نماد عددی درست پیوند بده.",
+      "instruction": {
+        "textFa": "دو انگشت باز کدام عدد را نشان می‌دهند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 2,
+          "assetId": "token.default",
+          "layoutVariant": "finger-model",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            1,
+            2,
+            3
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "فقط انگشتان باز را بشمار."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "دو انگشت باز، مقدار دو را نشان می‌دهند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو انگشت باز با نماد ۲ نشان داده می‌شوند.",
+        "incorrectTextFa": "انگشتان باز را یکی‌یکی بشمار و دوباره رقم را انتخاب کن.",
+        "explanationFa": "مدل انگشتان یک بازنمایی دیداری از مقدار دو است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section07_two_fingers_to_numeral",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "نشانگر ساده برای نمایش واحد"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۷ (صفحات چاپی ۴۳ تا ۴۹) شناخت نمادهای ۱ و ۲ و تطبیق انگشت/چوب‌خط/مجموعه با نماد را ثبت می‌کند. مثال‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-1-2-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "FiveFrame",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "objective": "مقدار یک را در قاب پنج‌خانه‌ای ببین و نماد درست را انتخاب کن.",
+      "instruction": {
+        "textFa": "یک خانه پر است؛ کدام عدد با این مقدار جور است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 1,
+          "assetId": "bead.teal",
+          "layoutVariant": "five-frame",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            0,
+            1,
+            2
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 1,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "فقط خانهٔ پر را بشمار."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "یک خانه پر است؛ رقم ۱ را پیدا کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ یک خانهٔ پر، مقدار یک را نشان می‌دهد.",
+        "incorrectTextFa": "خانه‌های پر را بشمار و رقم هم‌اندازهٔ مقدار را انتخاب کن.",
+        "explanationFa": "کودک بازنمایی قاب پنج‌خانه‌ای را با نماد عددی یک پیوند می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section07_one_in_five_frame",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد فیروزه‌ای"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۷ (صفحات چاپی ۴۳ تا ۴۹) شناخت نمادهای ۱ و ۲ و تطبیق انگشت/چوب‌خط/مجموعه با نماد را ثبت می‌کند. مثال‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-1-2-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "FiveFrame",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "objective": "مقدار دو را در قاب پنج‌خانه‌ای تشخیص بده و نماد درست را انتخاب کن.",
+      "instruction": {
+        "textFa": "دو خانه پر است؛ کدام عدد این مقدار را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 2,
+          "assetId": "leaf.token",
+          "layoutVariant": "five-frame",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            1,
+            2,
+            3
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "خانه‌های پر را از راست به چپ بشمار."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "دو خانه پر هستند؛ نماد ۲ را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو خانهٔ پر با نماد ۲ نشان داده می‌شوند.",
+        "incorrectTextFa": "خانه‌های پر را دوباره بشمار و رقم متناظر را انتخاب کن.",
+        "explanationFa": "این تمرین مقدار دو را در قاب پنج‌خانه‌ای با نماد عددی پیوند می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section07_two_in_five_frame_guided",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ کوچک سبز"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۷ (صفحات چاپی ۴۳ تا ۴۹) شناخت نمادهای ۱ و ۲ و تطبیق انگشت/چوب‌خط/مجموعه با نماد را ثبت می‌کند. مثال‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-1-2-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "DataGridBoard",
+        "TallyBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001",
+        "MA-G1-TOOL-001"
+      ],
+      "objective": "مقدار دو را از روی چوب‌خط در یک جدول ساده تشخیص بده.",
+      "instruction": {
+        "textFa": "چوب‌خط ردیف پرنده‌ها چه تعدادی را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "leaves",
+              "labelFa": "برگ‌ها",
+              "count": 1
+            },
+            {
+              "categoryId": "birds",
+              "labelFa": "پرنده‌ها",
+              "count": 2
+            }
+          ],
+          "questionFa": "چوب‌خط ردیف پرنده‌ها چه تعدادی را نشان می‌دهد؟",
+          "targetCategoryId": "birds",
+          "answerOptions": [
+            1,
+            2,
+            3
+          ],
+          "visualMode": "tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "ردیف پرنده‌ها را پیدا کن."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "دو نشانه در چوب‌خط دیده می‌شود؛ رقم ۲ را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چوب‌خط دو پرنده را نشان می‌دهد.",
+        "incorrectTextFa": "نشانه‌های ردیف پرنده‌ها را یکی‌یکی بشمار.",
+        "explanationFa": "کودک از ابزار چوب‌خط برای بازنمایی مقدار دو استفاده می‌کند و آن را با عدد متناظر انتخاب می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section07_tally_two_birds_transfer",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۷ (صفحات چاپی ۴۳ تا ۴۹) شناخت نمادهای ۱ و ۲ و تطبیق انگشت/چوب‌خط/مجموعه با نماد را ثبت می‌کند. مثال‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    }
+  ]
+}
