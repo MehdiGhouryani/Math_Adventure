@@ -2,6 +2,24 @@
 
 تاریخ ممیزی: 2026-12-01
 
+## اولین برش محتوایی دنیای ۲ — بخش ۶ — 2026-12-01
+
+- Lesson Design Spec، Stage Map هفت‌مرحله‌ای و پنج Activity Candidate برای `g1-world2-combine-remove-001` ایجاد شدند.
+- Activityها با Rendererهای موجود `combine_groups`, `story_choice`, `count_objects/finger-model`, `remove_objects` طراحی شده‌اند؛ هیچ کد Runtime/Room schema جدیدی ایجاد نشده است.
+- `scripts/validate_world2_section06_vertical_slice.py` از `jsonschema==4.25.1` استفاده می‌کند و در Contracts Workflow اجرا خواهد شد. **نتیجهٔ CI روی HEAD جدید هنوز در دسترس/تأیید نشده است.**
+- بررسی ساختاری فایل‌های ذخیره‌شده نشان می‌دهد ۷ Stage و ۵ Candidate وجود دارند؛ شناسه‌ها یکتا هستند، هر Activity دقیقاً یک‌بار به Stage درست وصل شده، Skill IDها در Skill Graph موجودند و پاسخ‌های عددی با Prompt هم‌خوان‌اند. این بررسی دستی/ساختاری جای اجرای JSON Schema validator و CI را نمی‌گیرد.
+- Release v0.37 و Pilot Pack فعال دست‌نخورده‌اند؛ هیچ Candidate وارد Runtime نشده است.
+- منبع موجود در این گام فقط Source Coverage Register بخش ۶ است؛ PDF صفحه‌به‌صفحه و راهنمای معلم بررسی نشده‌اند. محتوای مثال‌ها به‌عنوان تألیف اصیل اپ ثبت شده است.
+
+### اختلاف‌های ردیابی نیازمند بازبینی
+- `PRO-002`: Section 6 در Curriculum Map/Source Register آمده ولی در `relatedSections` Skill Graph نیست.
+- `GEO-004`: Section 9 در Curriculum Map آمده ولی در Skill Graph نیست.
+- `CNT-001`: Section 7 در Curriculum Map آمده ولی در Skill Graph نیست.
+- `MEA-002`: Sections 8 و 10 در Curriculum Map آمده‌اند ولی در Skill Graph نیستند.
+- گراف به‌صورت خودکار تغییر داده نشد؛ این موارد باید با منبع و نظر متخصص آموزش حل شوند.
+
+---
+
 ## تصمیم معماری و برنامهٔ محتوای World 2 — 2026-12-01
 
 - ADR-019 ثبت شد: یک Pack تجمیعی برای کل پایهٔ اول؛ Pack هدف `g1-grade-1-pack` و Release پیشنهادی `grade1-0.38.0-draft-001`.
