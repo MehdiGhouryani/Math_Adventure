@@ -7,6 +7,7 @@
 - ADR-019 ثبت شد: یک Pack تجمیعی برای کل پایهٔ اول؛ Pack هدف `g1-grade-1-pack` و Release پیشنهادی `grade1-0.38.0-draft-001`.
 - برنامهٔ World 2 شامل بخش‌های ۶ تا ۱۰، ۱۹ Skill ID و سناریوی اولیهٔ ۹ درس نوشته شد؛ ۹ درس هنوز پیشنهاد طراحی‌اند و باید با صفحات کتاب/راهنمای معلم و آموزگار تأیید شوند.
 - فهرست canonical هر ۴۱ Activity موجود World 1 برای کنترل prefix Release جدید ثبت شد.
+- `scripts/test_world1_release_prefix.py` با ۴۱ شناسهٔ canonical به Contracts Workflow متصل شد؛ این validator ترتیب فعلی را در برابر تغییرهای ناخواسته کنترل می‌کند. نتیجهٔ اجرای CI روی HEAD جدید هنوز تأیید نشده است.
 - هیچ Activity/درس World 2 به Pack یا Runtime فعلی افزوده نشده؛ فایل فعال هنوز `pilot_pack_01.sample.json` با Release v0.37 است.
 - Session/Attemptهای Release قدیمی حذف یا خودکار منتقل نمی‌شوند؛ Room v5 بدون تغییر می‌ماند.
 - این اسناد طراحی‌اند؛ CI/Android build یا QA جدیدی را اثبات نمی‌کنند.
