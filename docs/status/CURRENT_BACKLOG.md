@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-0. **گیت CI روی HEAD جاری هنوز باز است:** کد فعلی `d004908d87b9da0f5b4427131e93bc78786fddaa` شامل G2، پولیش بصری World 1 و آماده‌سازی نمایش بخش‌های World 2 است. اجرای نهایی Contracts، Android build و Emulator روی همین HEAD باید تأیید شود؛ PASS اجراهای SHAهای قبلی جایگزین این گیت نیست.
+0. **گیت CI روی HEAD جاری هنوز باز است:** main اکنون شامل G2، پولیش بصری World 1، سه برش محتوایی Draft برای World 2، validatorهای اختصاصی آن‌ها و اصلاح سؤال `symbol_match` است. اجرای نهایی Contracts، Android build و Emulator روی آخرین SHA باید تأیید شود؛ PASS اجراهای SHAهای قبلی جایگزین این گیت نیست.
 1. **گیت گام ۳ دنیای ۱ بسته شد:** Run #102 روی SHA `6c7e7fcc` با Android/Contracts PASS و Emulator `46/46` تأیید شد. Sprint یکپارچه UI/UX گام ۱ روی HEAD `6ae717c` مستقیماً روی main پیاده‌سازی شده است. Contracts Run #110 PASS است؛ Android Run #110 هنگام آخرین ثبت در حال اجرا بود؛ تا تکمیل Lint/Build/Emulator ادعای CI سبز برای HEAD جدید نکنید. Tag انتشار همچنان نیازمند signing/policy review است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
