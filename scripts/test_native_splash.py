@@ -56,7 +56,17 @@ base_items = {item.attrib["name"]: (item.text or "").strip() for item in base.fi
 for name in ("android:windowBackground", "android:statusBarColor", "android:navigationBarColor"):
     assert base_items.get(name) == "@color/launcher_background", f"Base window color mismatch: {name}"
 assert base_items.get("android:windowLightStatusBar") == "true"
-assert base_items.get("android:windowLightNavigationBar") == "true"
+assert "android:windowLightNavigationBar" not in base_items, "API 27 navigation-bar item must not leak into minSdk 26 resources"
+
+api_27_themes = ET.fromstring(read("android/app/src/main/res/values-v27/themes.xml"))
+api_27_styles = {style.attrib["name"]: style for style in api_27_themes.findall("style")}
+api_27_base = api_27_styles.get("Theme.MathAdventure")
+assert api_27_base is not None, "API 27 base theme overlay is missing"
+api_27_items = {item.attrib["name"]: (item.text or "").strip() for item in api_27_base.findall("item")}
+assert api_27_items.get("android:windowLightNavigationBar") == "true"
+
+default_config = gradle.split("defaultConfig {", 1)[1].split("}", 1)[0]
+assert "minSdk = 26" in default_config, "Native splash change must preserve the existing minimum SDK"
 
 icon_path = ROOT / "android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png"
 assert icon_path.is_file(), "Splash icon must reuse the existing launcher foreground asset"
