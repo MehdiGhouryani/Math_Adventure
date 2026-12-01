@@ -8,6 +8,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.NumberTraceTemplates
+import com.mathadventure.app.core.learning.NumberTraceStroke
+import com.mathadventure.app.core.learning.NumberTraceDraftCodec
 import com.mathadventure.app.core.learning.EvaluationResult
 import com.mathadventure.app.core.learning.FeedbackKind
 import com.mathadventure.app.core.learning.ExpectedAnswer
@@ -123,6 +126,76 @@ class PilotProgressPersistenceTest {
         assertEquals("reviewed", repository.getLessonStageMilestone(session.sessionId, "lesson-1", "learning_evidence"))
         assertEquals(0, repository.getAttemptCount(session.sessionId))
         assertTrue(runCatching { repository.recordLessonStageMilestone(session.sessionId, "lesson-1", "hands_on", "reviewed") }.isFailure)
+    }
+
+    @Test
+    fun numberTraceDraftAndAttemptSurviveDatabaseReopen() = runBlocking {
+        val activityIds = listOf("number-trace-1", "next-activity")
+        val task = sampleNumberTraceTask("number-trace-1", 1)
+        val strokes = listOf(NumberTraceStroke(NumberTraceTemplates.pointsFor(1)))
+        val encodedDraft = NumberTraceDraftCodec.encode(strokes)
+
+        val firstDb = openDatabase()
+        database = firstDb
+        val firstRepository = PilotProgressRepository(firstDb)
+        val session = firstRepository.startOrResume("pilot-test", "release-number-trace", "1.0", activityIds)
+        firstRepository.saveInteractionDraft(
+            sessionId = session.sessionId,
+            activityIds = activityIds,
+            activityId = task.activityId,
+            draftType = PilotProgressRepository.DRAFT_TYPE_NUMBER_TRACE,
+            compactState = encodedDraft,
+        )
+        assertEquals(
+            encodedDraft,
+            firstRepository.observeInteractionDraft(
+                session.sessionId,
+                task.activityId,
+                PilotProgressRepository.DRAFT_TYPE_NUMBER_TRACE,
+            ).first(),
+        )
+        assertEquals(0, firstRepository.getAttemptCount(session.sessionId))
+        firstDb.close()
+
+        val secondDb = openDatabase()
+        database = secondDb
+        val secondRepository = PilotProgressRepository(secondDb)
+        assertEquals(
+            encodedDraft,
+            secondRepository.observeInteractionDraft(
+                session.sessionId,
+                task.activityId,
+                PilotProgressRepository.DRAFT_TYPE_NUMBER_TRACE,
+            ).first(),
+        )
+        assertEquals(0, secondRepository.getAttemptCount(session.sessionId))
+
+        secondRepository.recordAttempt(
+            session.sessionId,
+            task,
+            activityIds,
+            ActivityResponse.NumberTrace(strokes),
+            EvaluationResult.CORRECT,
+            0,
+        )
+        assertEquals(
+            null,
+            secondRepository.observeInteractionDraft(
+                session.sessionId,
+                task.activityId,
+                PilotProgressRepository.DRAFT_TYPE_NUMBER_TRACE,
+            ).first(),
+        )
+        secondDb.close()
+
+        val thirdDb = openDatabase()
+        database = thirdDb
+        val reopenedRepository = PilotProgressRepository(thirdDb)
+        val restoredAttempt = reopenedRepository.getLatestAttempt(session.sessionId, task.activityId)
+        assertNotNull(restoredAttempt)
+        assertEquals(ActivityResponse.NumberTrace(strokes), restoredAttempt?.response)
+        assertEquals(EvaluationResult.CORRECT, restoredAttempt?.result)
+        assertTrue(reopenedRepository.getCompletedActivityIds(session.sessionId).contains(task.activityId))
     }
 
     @Test
@@ -776,6 +849,19 @@ class PilotProgressPersistenceTest {
             .allowMainThreadQueries()
             .addMigrations(*MathAdventureDatabase.ALL_MIGRATIONS)
             .build()
+
+    private fun sampleNumberTraceTask(activityId: String, number: Int) = ActivityTask(
+        activityId = activityId,
+        lessonTitleFa = "ردگیری رقم",
+        skillIds = listOf("MA-G1-NUM-001"),
+        instructionFa = "رقم را روی مسیر دنبال کن",
+        prompt = ActivityPrompt.TraceNumber(number),
+        expectedAnswer = ExpectedAnswer.NumberTrace(number),
+        hintsFa = listOf("از نقطهٔ سبز شروع کن"),
+        correctFeedbackFa = "درست است",
+        incorrectFeedbackFa = "دوباره روی مسیر حرکت کن",
+        explanationFa = null,
+    )
 
     private fun sampleTask(activityId: String) = ActivityTask(
         activityId = activityId,
