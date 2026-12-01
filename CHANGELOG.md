@@ -1,3 +1,14 @@
+## دومین برش محتوایی دنیای ۲ — بخش ۶: الگوی تکراری — 2026-12-01
+
+- درس Draft `g1-world2-repeat-pattern-001` با ۷ Stage و ۵ Activity Candidate برای واحدهای دیداری دو و سه‌عضوی ساخته شد.
+- Skill هدف فقط `MA-G1-PAT-001` است؛ این Skill در Section 6 هم در Curriculum Map و هم در Skill Graph ثبت شده است.
+- از Renderer فعلی `continue_pattern` و کامپوننت‌های PatternStrip/PatternChoiceBoard/RepeatUnitHighlighter استفاده می‌شود؛ Renderer جدید و asset جدید ساخته نشد.
+- Spec، Stage Map و Activity Candidate در مسیر `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-repeat-pattern-001/` ثبت شدند.
+- `scripts/validate_world2_section06_pattern_vertical_slice.py` به Contracts Workflow وصل شد؛ چرخهٔ sequence/repeatingUnit و پاسخ صحیح را بررسی می‌کند.
+- اعتبارسنج عمومی Stage Map از `glob` سطح اول به `rglob` تغییر یافت تا فایل‌های تو‌در‌تو نیز بررسی شوند.
+- محتوای مثال‌ها اصیل اپ و در سطح کلی صفحات ۳۶ تا ۴۲ Trace شده است؛ صفحه‌به‌صفحه و راهنمای معلم هنوز بررسی نشده‌اند.
+- Pack/Release فعال v0.37 تغییر نکرد؛ Activityهای جدید Runtime نشده‌اند و CI روی HEAD جدید هنوز تأیید نشده است.
+
 ## اولین برش محتوایی دنیای ۲ — بخش ۶ — 2026-12-01
 
 - درس Draft `g1-world2-combine-remove-001` برای «ترکیب گروه‌ها و برداشتن/باقی‌مانده» ساخته شد؛ هفت Stage canonical و پنج Activity Candidate دارد.
