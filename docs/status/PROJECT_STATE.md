@@ -2,6 +2,15 @@
 
 آخرین به‌روزرسانی: 2026-12-01
 
+### اولین برش محتوایی دنیای ۲ — بخش ۷ — 2026-12-01
+
+- درس Draft `g1-world2-number-symbols-1-2-001` با ۷ Stage و پنج Activity Candidate ساخته شد؛ مهارت‌ها `MA-G1-NUM-001` و `MA-G1-TOOL-001` هستند.
+- پنج Candidate از CountTotal در حالت symbol_match و DataGrid tally استفاده می‌کنند؛ هیچ Renderer/Asset جدیدی اضافه نشده است.
+- باگ سؤال ثابت «پنج» در `ActivityPromptRenderer` اصلاح شد تا مقدار واقعی ۱/۲ با رقم فارسی نمایش داده شود؛ دو Compose test برای ۱ و ۲ افزوده شد.
+- `scripts/validate_world2_section07_numeral_vertical_slice.py` به Contracts Workflow متصل شد.
+- این برش انتخاب نماد را پوشش می‌دهد؛ نوشتن دست‌خطی رقم و الگو/مسیر عددی بخش ۷ هنوز خارج از دامنه‌اند.
+- PDF صفحه‌به‌صفحه و راهنمای تدریس بررسی نشده‌اند؛ Candidateها همچنان Draft و خارج از Runtime v0.37 هستند.
+
 ### دومین برش محتوایی دنیای ۲ — الگوی تکراری — 2026-12-01
 
 - درس Draft `g1-world2-repeat-pattern-001` با هفت Stage و پنج Activity Candidate ساخته شد؛ تنها Skill هدف `MA-G1-PAT-001` است.
