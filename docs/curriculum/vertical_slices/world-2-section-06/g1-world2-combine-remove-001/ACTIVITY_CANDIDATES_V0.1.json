@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-combine-remove-001",
+  "noteFa": "این آرایه، Candidateهای تألیفی برای بررسی است و بخشی از Pilot Pack فعال نیست. هر Activity با contracts/activity.schema.json هم‌راستا نوشته شده اما تا اجرای validator و بازبینی آموزگار approved_for_runtime نیست.",
+  "activities": [
+    {
+      "activityId": "g1-world2-combine-remove-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه عینی را جابه‌جا و ترکیب کن و تعداد کل را بیاب؛ هر مجموعه حداکثر پنج شیء دارد.",
+      "instruction": {
+        "textFa": "دو برگ و یک برگ دیگر را به سینی مشترک ببر؛ همه چند برگ شدند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 1,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "دو گروه را جداگانه ببین."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "همهٔ برگ‌های دو گروه را در سینی مشترک قرار بده و دوباره بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو برگ و یک برگ دیگر، سه برگ می‌شود.",
+        "incorrectTextFa": "هنوز برگی در یکی از گروه‌ها مانده؟ همه را در سینی مشترک جمع کن.",
+        "explanationFa": "کودک دو مجموعه را با جابه‌جایی عینی ترکیب می‌کند و تعداد کل را می‌یابد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_two_plus_one_leaves",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ کوچک سبز"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "هم‌راستاسازی در سطح بخش ۶ و صفحات چاپی ۳۶ تا ۴۲ بر اساس MA-02 Source Coverage Register v0.4؛ مثال و متن فعالیت، محتوای اصیل پیشنهادی اپ است و ادعای بازتولید تمرین صفحهٔ مشخص کتاب نیست. تطبیق صفحه‌به‌صفحه و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-remove-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001"
+      ],
+      "objective": "از یک داستان تصویری، پیوستن یک عضو به گروه را از برداشتن عضو تشخیص بده.",
+      "instruction": {
+        "textFa": "یک پرندهٔ دیگر به دو پرنده پیوست؛ کدام تصویر با داستان جور است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "در اردوگاه، دو پرنده کنار چادر بودند و یک پرندهٔ دیگر به آن‌ها پیوست.",
+          "questionFa": "کدام مدل، تغییر داستان را نشان می‌دهد؟",
+          "options": [
+            {
+              "optionId": "combine",
+              "labelFa": "یک گروه به گروه دیگر پیوست",
+              "visualType": "combine"
+            },
+            {
+              "optionId": "remove",
+              "labelFa": "یک عضو از گروه برداشته شد",
+              "visualType": "remove"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "combine",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "به واژهٔ «پیوست» در داستان توجه کن."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "تعداد بیشتر می‌شود؛ چیزی از گروه برداشته نشده است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ یک پرنده به گروه اضافه شد.",
+        "incorrectTextFa": "پرندهٔ تازه آمد یا یکی از پرنده‌ها رفت؟",
+        "explanationFa": "این فعالیت تشخیص تغییر در داستان را می‌سنجد؛ محاسبهٔ نمادین هدف این گام نیست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_birds_joining_at_camp",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "هم‌راستاسازی در سطح بخش ۶ و صفحات چاپی ۳۶ تا ۴۲ بر اساس MA-02 Source Coverage Register v0.4؛ مثال و متن فعالیت، محتوای اصیل پیشنهادی اپ است و ادعای بازتولید تمرین صفحهٔ مشخص کتاب نیست. تطبیق صفحه‌به‌صفحه و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-remove-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "FiveFrame",
+        "QuantitySymbolMatcher",
+        "PersianNumberText"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "تعداد کلِ مجموعهٔ ترکیب‌شده را بیان یا انتخاب کن.",
+      "instruction": {
+        "textFa": "همهٔ برگ‌های سینی مشترک چندتا هستند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 3,
+          "assetId": "leaf.token",
+          "layoutVariant": "five-frame",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "questionMode": "count_total"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "برگ‌های سینی مشترک را یکی‌یکی بشمار."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "عدد آخر، تعداد کل برگ‌ها را نشان می‌دهد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ سه برگ در سینی مشترک قرار دارند.",
+        "incorrectTextFa": "همهٔ برگ‌ها را یک بار بشمار و تعداد کل را انتخاب کن.",
+        "explanationFa": "پس از تجربهٔ ترکیب عینی، کودک نتیجه را به زبان تعداد کل پیوند می‌دهد؛ در این درس نماد جمع آموزش داده نمی‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_three_leaf_combined_total",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ کوچک سبز"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "هم‌راستاسازی در سطح بخش ۶ و صفحات چاپی ۳۶ تا ۴۲ بر اساس MA-02 Source Coverage Register v0.4؛ مثال و متن فعالیت، محتوای اصیل پیشنهادی اپ است و ادعای بازتولید تمرین صفحهٔ مشخص کتاب نیست. تطبیق صفحه‌به‌صفحه و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-remove-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "در یک چیدمان تازه، دو گروه را با هم ترکیب کن و تعداد کل را بیاب.",
+      "instruction": {
+        "textFa": "یک مهره و سه مهرهٔ دیگر را در سینی مشترک بگذار؛ چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 1,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "اول مهره‌های هر گروه را جداگانه ببین."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "هر چهار مهره باید در سینی مشترک باشند؛ سپس تعداد کل را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ یک مهره و سه مهرهٔ دیگر، چهار مهره می‌شود.",
+        "incorrectTextFa": "یک مهره هنوز بیرون سینی مشترک مانده است؟ دوباره گروه‌ها را بررسی کن.",
+        "explanationFa": "تمرین با آرایش و شیء تازه، ترکیب دو گروه را با کمک درخواستی تمرین می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_one_plus_three_beads_guided",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد فیروزه‌ای"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "هم‌راستاسازی در سطح بخش ۶ و صفحات چاپی ۳۶ تا ۴۲ بر اساس MA-02 Source Coverage Register v0.4؛ مثال و متن فعالیت، محتوای اصیل پیشنهادی اپ است و ادعای بازتولید تمرین صفحهٔ مشخص کتاب نیست. تطبیق صفحه‌به‌صفحه و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-remove-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "در زمینه‌ای تازه، از یک مجموعه شیء بردار و تعداد باقی‌مانده را پیدا کن؛ مجموعه حداکثر پنج شیء دارد.",
+      "instruction": {
+        "textFa": "پنج برگ در سینی بود؛ دو برگ را کنار گذاشتیم. چند برگ باقی ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 5,
+          "removedCount": 2,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "دو برگ را از سینی جدا کن."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "برگ‌هایی را که در سینی مانده‌اند، بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ سه برگ باقی مانده است.",
+        "incorrectTextFa": "برگ‌های کنارگذاشته‌شده را از برگ‌های باقی‌مانده جدا کن و دوباره بشمار.",
+        "explanationFa": "کودک مفهوم برداشتن و باقی‌مانده را در شیء و چیدمانی تازه به کار می‌برد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_five_leaves_remove_two_transfer",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ کوچک سبز"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "هم‌راستاسازی در سطح بخش ۶ و صفحات چاپی ۳۶ تا ۴۲ بر اساس MA-02 Source Coverage Register v0.4؛ مثال و متن فعالیت، محتوای اصیل پیشنهادی اپ است و ادعای بازتولید تمرین صفحهٔ مشخص کتاب نیست. تطبیق صفحه‌به‌صفحه و راهنمای تدریس هنوز انجام نشده است."
+      }
+    }
+  ]
+}
