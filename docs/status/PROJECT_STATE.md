@@ -2,6 +2,16 @@
 
 آخرین به‌روزرسانی: 2026-12-01
 
+### دومین برش محتوایی دنیای ۲ — الگوی تکراری — 2026-12-01
+
+- درس Draft `g1-world2-repeat-pattern-001` با هفت Stage و پنج Activity Candidate ساخته شد؛ تنها Skill هدف `MA-G1-PAT-001` است.
+- Rendererهای فعلی `continue_pattern` و اجزای PatternStrip/PatternChoiceBoard/RepeatUnitHighlighter استفاده شده‌اند؛ Renderer یا asset جدید لازم نیست.
+- Spec، Stage Map و Candidateها در مسیر `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-repeat-pattern-001/` ثبت شدند.
+- validator اختصاصی `scripts/validate_world2_section06_pattern_vertical_slice.py` به Contracts Workflow وصل شد؛ sequence/repeatingUnit و answer key را کنترل می‌کند.
+- `validate_lesson_stage_maps.py` برای کشف Stage Mapهای تو‌در‌تو recursive شد.
+- مثال‌ها در سطح Source Coverage بخش ۶ / صفحات ۳۶ تا ۴۲ Trace شده‌اند؛ بازبینی صفحه‌به‌صفحه و آموزگار باقی است.
+- Release فعال v0.37 و Room v5 بدون تغییرند؛ Candidateها Runtime نشده‌اند و اجرای CI روی HEAD جدید هنوز تأیید نشده است.
+
 ### اولین برش محتوایی دنیای ۲ — بخش ۶ — 2026-12-01
 
 - درس Draft `g1-world2-combine-remove-001` با ۷ Stage و ۵ Activity Candidate نوشته شد؛ مهارت‌ها: `MA-G1-ADD-001`, `MA-G1-SUB-001`, `MA-G1-PRO-001`.
