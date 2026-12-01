@@ -751,9 +751,11 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription("درس باغ نخست").assertExists().assertHeightIsAtLeast(70.dp)
+        composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ دوم")
             .assertExists()
             .assert(hasClickAction())
+            .assertIsEnabled()
             .assertHeightIsAtLeast(70.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals("spiral-two", opened) }
