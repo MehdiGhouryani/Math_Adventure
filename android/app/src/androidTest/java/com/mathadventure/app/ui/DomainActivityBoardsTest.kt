@@ -456,6 +456,69 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ برگ شمرده شده").assertExists()
     }
 
+
+    @Test
+    fun symbolMatchPromptUsesOneObjectQuantity() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.CountTotal(
+                            objectCount = 1,
+                            objectAssetId = "bead.teal",
+                            answerOptions = listOf(0, 1, 2),
+                            layoutVariant = "finger-model",
+                            questionMode = "symbol_match",
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = {},
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("کدام عدد نشان می‌دهد که ۱ مهره داریم؟").assertExists()
+    }
+
+    @Test
+    fun symbolMatchPromptUsesTwoObjectQuantity() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.CountTotal(
+                            objectCount = 2,
+                            objectAssetId = "bead.teal",
+                            answerOptions = listOf(1, 2, 3),
+                            layoutVariant = "finger-model",
+                            questionMode = "symbol_match",
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = {},
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("کدام عدد نشان می‌دهد که ۲ مهره داریم؟").assertExists()
+    }
+
     @Test
     fun fiveFrameFillsImmediatelyWithReduceMotionAndKeepsNumberChoiceTappable() {
         var submitted: Int? = null
