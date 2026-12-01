@@ -942,7 +942,7 @@ class DomainActivityBoardsTest {
         val lesson = LessonContent(
             lessonId = "g1-world2-combine-001",
             titleFa = "اردوگاه گروه‌های عددی",
-            descriptionFa = "تمرین ترکیب گروه‌ها",
+            objectiveFa = "تمرین ترکیب گروه‌ها",
             skillIds = listOf("MA-G1-ADD-001"),
             relatedSections = listOf(6),
             activityIds = listOf("world2-activity-a1", "world2-activity-a2"),
