@@ -189,9 +189,12 @@ def main() -> None:
         fail("the legacy hard-coded numeral-five prompt has regressed")
 
     lesson_markdown = LESSON_PATH.read_text(encoding="utf-8")
-    if "نوشتن دست‌خطی رقم" not in lesson_markdown or "معادل نوشتن" not in lesson_markdown:
+    if (
+        "شاهدی برای توانایی نوشتن دست‌خطی رقم ۱ و ۲ نیست" not in lesson_markdown
+        or "تکمیل بخش «تمرین نوشتن»" not in lesson_markdown
+    ):
         fail("lesson spec must explicitly distinguish numeral selection from handwriting")
-    if "PDF صفحه‌به‌صفحه" not in lesson_markdown:
+    if "PDF در این گام به‌صورت صفحه‌به‌صفحه" not in lesson_markdown:
         fail("lesson spec must preserve its source review limitation")
 
     if runtime_pack.get("contentReleaseId") != "world-1-0.37.0-draft-001":
