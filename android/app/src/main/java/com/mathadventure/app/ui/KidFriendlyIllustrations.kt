@@ -8,6 +8,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -187,6 +188,132 @@ internal fun CountingObjectToken(
     }
 }
 
+
+/** Stable, cross-device vector cues for visual-first activity prompts. */
+internal enum class PromptCueKind {
+    TOUCH,
+    COUNT,
+    GROUPS,
+    PATTERN,
+    COMPARE,
+    GRID,
+    SHAPE,
+    CHOICE,
+    PATH,
+    ADD,
+    REMOVE,
+}
+
+@Composable
+internal fun PromptCueGlyph(kind: PromptCueKind, modifier: Modifier = Modifier.size(28.dp)) {
+    Canvas(modifier = modifier) {
+        val d = size.minDimension
+        val primary = AdventurePalette.tealDark
+        val accent = AdventurePalette.orange
+        val secondary = Color(0xFF4E9F89)
+        val pale = Color(0xFFFFD18B)
+        val stroke = d * 0.065f
+
+        when (kind) {
+            PromptCueKind.TOUCH -> {
+                drawRoundRect(
+                    color = primary,
+                    topLeft = Offset(d * 0.30f, d * 0.47f),
+                    size = Size(d * 0.46f, d * 0.38f),
+                    cornerRadius = CornerRadius(d * 0.13f),
+                )
+                drawRoundRect(
+                    color = primary,
+                    topLeft = Offset(d * 0.39f, d * 0.15f),
+                    size = Size(d * 0.16f, d * 0.53f),
+                    cornerRadius = CornerRadius(d * 0.08f),
+                )
+                drawCircle(accent, d * 0.09f, Offset(d * 0.77f, d * 0.26f), style = Stroke(stroke))
+                drawCircle(accent, d * 0.17f, Offset(d * 0.77f, d * 0.26f), style = Stroke(stroke))
+            }
+            PromptCueKind.COUNT -> {
+                drawRoundRect(primary, Offset(d * 0.15f, d * 0.18f), Size(d * 0.70f, d * 0.64f), CornerRadius(d * 0.12f), style = Stroke(stroke))
+                listOf(
+                    Offset(d * 0.36f, d * 0.39f),
+                    Offset(d * 0.64f, d * 0.39f),
+                    Offset(d * 0.36f, d * 0.62f),
+                    Offset(d * 0.64f, d * 0.62f),
+                ).forEachIndexed { index, point ->
+                    drawCircle(if (index % 2 == 0) secondary else accent, d * 0.075f, point)
+                }
+            }
+            PromptCueKind.GROUPS -> {
+                drawRoundRect(secondary, Offset(d * 0.08f, d * 0.24f), Size(d * 0.37f, d * 0.52f), CornerRadius(d * 0.10f), style = Stroke(stroke))
+                drawRoundRect(primary, Offset(d * 0.55f, d * 0.24f), Size(d * 0.37f, d * 0.52f), CornerRadius(d * 0.10f), style = Stroke(stroke))
+                listOf(Offset(d * 0.20f, d * 0.42f), Offset(d * 0.33f, d * 0.58f)).forEach { drawCircle(secondary, d * 0.065f, it) }
+                listOf(Offset(d * 0.67f, d * 0.42f), Offset(d * 0.80f, d * 0.58f)).forEach { drawCircle(accent, d * 0.065f, it) }
+            }
+            PromptCueKind.PATTERN -> {
+                drawRoundRect(secondary, Offset(d * 0.08f, d * 0.29f), Size(d * 0.24f, d * 0.42f), CornerRadius(d * 0.06f))
+                drawCircle(accent, d * 0.12f, Offset(d * 0.50f, d * 0.50f))
+                val diamond = Path().apply {
+                    moveTo(d * 0.80f, d * 0.27f)
+                    lineTo(d * 0.94f, d * 0.50f)
+                    lineTo(d * 0.80f, d * 0.73f)
+                    lineTo(d * 0.66f, d * 0.50f)
+                    close()
+                }
+                drawPath(diamond, primary)
+                drawLine(primary.copy(alpha = 0.5f), Offset(d * 0.08f, d * 0.84f), Offset(d * 0.92f, d * 0.84f), strokeWidth = stroke)
+            }
+            PromptCueKind.COMPARE -> {
+                drawRoundRect(secondary, Offset(d * 0.15f, d * 0.45f), Size(d * 0.24f, d * 0.38f), CornerRadius(d * 0.06f))
+                drawRoundRect(accent, Offset(d * 0.61f, d * 0.25f), Size(d * 0.24f, d * 0.58f), CornerRadius(d * 0.06f))
+                drawLine(primary, Offset(d * 0.08f, d * 0.86f), Offset(d * 0.92f, d * 0.86f), strokeWidth = stroke)
+            }
+            PromptCueKind.GRID -> {
+                for (row in 0..1) for (column in 0..1) {
+                    drawRoundRect(
+                        if ((row + column) % 2 == 0) secondary else pale,
+                        Offset(d * (0.17f + column * 0.36f), d * (0.17f + row * 0.36f)),
+                        Size(d * 0.29f, d * 0.29f),
+                        CornerRadius(d * 0.055f),
+                    )
+                }
+                drawRoundRect(primary, Offset(d * 0.12f, d * 0.12f), Size(d * 0.76f, d * 0.76f), CornerRadius(d * 0.08f), style = Stroke(stroke))
+            }
+            PromptCueKind.SHAPE -> {
+                drawCircle(secondary, d * 0.13f, Offset(d * 0.23f, d * 0.55f))
+                val triangle = Path().apply {
+                    moveTo(d * 0.49f, d * 0.72f)
+                    lineTo(d * 0.68f, d * 0.31f)
+                    lineTo(d * 0.88f, d * 0.72f)
+                    close()
+                }
+                drawPath(triangle, accent)
+                drawRoundRect(primary, Offset(d * 0.13f, d * 0.13f), Size(d * 0.74f, d * 0.74f), CornerRadius(d * 0.08f), style = Stroke(stroke))
+            }
+            PromptCueKind.CHOICE -> {
+                drawRoundRect(primary, Offset(d * 0.12f, d * 0.17f), Size(d * 0.76f, d * 0.66f), CornerRadius(d * 0.10f), style = Stroke(stroke))
+                val check = Path().apply {
+                    moveTo(d * 0.28f, d * 0.51f)
+                    lineTo(d * 0.43f, d * 0.66f)
+                    lineTo(d * 0.73f, d * 0.34f)
+                }
+                drawPath(check, secondary, style = Stroke(width = d * 0.10f, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            }
+            PromptCueKind.PATH -> {
+                drawLine(secondary, Offset(d * 0.18f, d * 0.70f), Offset(d * 0.48f, d * 0.32f), strokeWidth = stroke * 1.4f)
+                drawLine(secondary, Offset(d * 0.48f, d * 0.32f), Offset(d * 0.82f, d * 0.65f), strokeWidth = stroke * 1.4f)
+                listOf(Offset(d * 0.18f, d * 0.70f), Offset(d * 0.48f, d * 0.32f), Offset(d * 0.82f, d * 0.65f)).forEachIndexed { index, point ->
+                    drawCircle(if (index == 1) accent else primary, d * 0.11f, point)
+                }
+            }
+            PromptCueKind.ADD -> {
+                drawLine(secondary, Offset(d * 0.50f, d * 0.13f), Offset(d * 0.50f, d * 0.87f), strokeWidth = d * 0.13f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(secondary, Offset(d * 0.13f, d * 0.50f), Offset(d * 0.87f, d * 0.50f), strokeWidth = d * 0.13f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            }
+            PromptCueKind.REMOVE -> {
+                drawLine(accent, Offset(d * 0.14f, d * 0.50f), Offset(d * 0.86f, d * 0.50f), strokeWidth = d * 0.14f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            }
+        }
+    }
+}
 
 /** Original, text-free scene art used to introduce the first experiences visually. */
 @Composable
