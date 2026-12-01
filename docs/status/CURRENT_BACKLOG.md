@@ -38,6 +38,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 - **پولیش بصری دنیای ۱:** ۱۱ Cue برداری جایگزین Emojiهای Visual-first شدند؛ تست Compose و contract check اضافه شدند و گزارش پذیرش v0.37 به‌روز شد. CI/QA روی HEAD جدید باز است.
 - **آماده‌سازی مسیر دنیای ۲:** شرط World 1-only در نمایش درس‌ها حذف شد؛ تست Compose بخش ۶ و validator ایستای Curriculum افزوده شدند. مرحلهٔ بعد تصمیم Content Pack و تولید محتوای دنیای ۲ است؛ این تغییر هنوز Activity جدیدی تولید نکرده است.
+- **معماری و برنامهٔ تولید دنیای ۲:** ADR-019 یک Pack تجمیعی پایهٔ اول را برای Release بعدی تعیین کرد؛ برنامهٔ تولید ۹ درس پیشنهادی و فهرست دقیق prefix ۴۱ Activity فعلی World 1 ثبت شدند. Runtime هنوز Pack v0.37 را اجرا می‌کند؛ گام بعد authoring صفحه‌به‌صفحهٔ بخش ۶ و سپس ساخت vertical slice اول است.
 
 - **گام ۱:** روی main پیاده‌سازی و Run #93 کامل PASS شد؛ شامل Navigation validation، اصلاح metadata انتقال برگ، Motion/Reduce Motion و کامپوننت‌های مشترک.
 - **گام ۲:** ارتقای تولیدی a1-a5 انجام شد؛ سینی شمارش و شماره فارسی برای Tap-to-Count، بوم باغچه و برگ‌های قابل بررسی، خوشه Subitizing، Five Frame با Reduce Motion و Mascot. Run #97 روی 610b20b تمام گیت‌ها را PASS کرد و Emulator 42/42 ثبت شد.
