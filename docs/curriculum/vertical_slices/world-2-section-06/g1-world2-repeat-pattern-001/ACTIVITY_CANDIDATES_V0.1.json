@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-repeat-pattern-001",
+  "noteFa": "Candidateهای تألیفی برای بررسی هستند و به Pilot Pack فعال متصل نشده‌اند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-repeat-pattern-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "الگوی تکراری دوتایی قلب و برگ را دنبال کن و شکل بعدی را انتخاب کن.",
+      "instruction": {
+        "textFa": "بعد از قلب، برگ، قلب، برگ و قلب چه شکلی می‌آید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "heart",
+            "leaf",
+            "heart",
+            "leaf",
+            "heart"
+          ],
+          "repeatingUnit": [
+            "heart",
+            "leaf"
+          ],
+          "answerOptions": [
+            "leaf",
+            "star",
+            "heart"
+          ],
+          "questionFa": "کدام شکل بعد از این می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a1-h1",
+          "level": 1,
+          "textFa": "به دو شکل نخست نگاه کن؛ همان ترتیب دوباره تکرار می‌شود."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a1-h2",
+          "level": 2,
+          "textFa": "قلب و برگ یک واحد تکراری می‌سازند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ بعد از قلب، برگ می‌آید.",
+        "incorrectTextFa": "به ترتیب قلب و برگ برگرد؛ واحد تکراری دوباره تکرار می‌شود.",
+        "explanationFa": "واحد تکرار «قلب، برگ» است و پس از قلب نوبت برگ می‌رسد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_heart_leaf_two_part_pattern",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) فعالیت الگوی تکراری را در سطح کلی ثبت می‌کند. ترتیب‌های دقیق، شکل‌های نمونه، متن‌ها و پاسخ‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد تکراری سه‌شکلی را در یک ردیف دیداری دنبال کن.",
+      "instruction": {
+        "textFa": "برگ، ستاره، ستاره؛ برگ، ستاره، ستاره؛ بعدی کدام است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star",
+            "star",
+            "leaf",
+            "star",
+            "star"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star",
+            "star"
+          ],
+          "answerOptions": [
+            "leaf",
+            "star",
+            "heart"
+          ],
+          "questionFa": "کدام شکل الگو را درست ادامه می‌دهد؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a2-h1",
+          "level": 1,
+          "textFa": "سه شکل نخست را یک‌جا ببین."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a2-h2",
+          "level": 2,
+          "textFa": "برگ، ستاره، ستاره دوباره تکرار می‌شود."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ واحد سه‌شکلی را درست ادامه دادی.",
+        "incorrectTextFa": "سه شکل نخست را دوباره بخوان و همان ترتیب را ادامه بده.",
+        "explanationFa": "واحد تکرار سه عضو دارد: یک برگ و دو ستاره."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_leaf_star_star_triplet",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) فعالیت الگوی تکراری را در سطح کلی ثبت می‌کند. ترتیب‌های دقیق، شکل‌های نمونه، متن‌ها و پاسخ‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد تکرار دیداری را با توصیف کلامی درست پیوند بده.",
+      "instruction": {
+        "textFa": "کدام جمله ترتیب تکرار شکل‌ها را درست می‌گوید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "star",
+            "heart",
+            "leaf",
+            "star",
+            "heart",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "star",
+            "heart",
+            "leaf"
+          ],
+          "answerOptions": [
+            "unit_star_heart_leaf",
+            "unit_star_leaf_heart",
+            "unit_heart_star_leaf"
+          ],
+          "questionFa": "کدام جمله واحد تکرار را درست توصیف می‌کند؟",
+          "answerLabels": {
+            "unit_star_heart_leaf": "یک ستاره، سپس یک قلب، سپس یک برگ",
+            "unit_star_leaf_heart": "یک ستاره، سپس یک برگ، سپس یک قلب",
+            "unit_heart_star_leaf": "یک قلب، سپس یک ستاره، سپس یک برگ"
+          }
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "unit_star_heart_leaf",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a3-h1",
+          "level": 1,
+          "textFa": "سه شکل نخست را به همان ترتیب بخوان."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a3-h2",
+          "level": 2,
+          "textFa": "ترتیب درست ستاره، قلب و برگ است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست گفتی؛ توصیف تو با ترتیب شکل‌ها هماهنگ است.",
+        "incorrectTextFa": "به ترتیب سه شکل نخست نگاه کن و نام آن‌ها را به همان ترتیب بگو.",
+        "explanationFa": "توصیف کلامی باید هم تعداد و هم ترتیب اعضای واحد تکرار را حفظ کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_describe_star_heart_leaf_unit",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) فعالیت الگوی تکراری را در سطح کلی ثبت می‌کند. ترتیب‌های دقیق، شکل‌های نمونه، متن‌ها و پاسخ‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "با راهنمایی تدریجی، الگوی تکراری سه‌عضوی را کامل کن.",
+      "instruction": {
+        "textFa": "الگوی برگ، قلب، قلب را دنبال کن و شکل بعدی را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "heart",
+            "heart",
+            "leaf",
+            "heart"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "heart",
+            "heart"
+          ],
+          "answerOptions": [
+            "leaf",
+            "star",
+            "heart"
+          ],
+          "questionFa": "کدام شکل جای بعدی را کامل می‌کند؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "heart",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a4-h1",
+          "level": 1,
+          "textFa": "سه شکل نخست را یک واحد در نظر بگیر."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a4-h2",
+          "level": 2,
+          "textFa": "پس از برگ و قلب، قلب دوم می‌آید؛ سپس واحد از نو شروع می‌شود."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ ترتیب واحد تکراری را حفظ کردی.",
+        "incorrectTextFa": "واحد سه‌شکلی را از ابتدا دنبال کن و جای بعدی را پیدا کن.",
+        "explanationFa": "راهنمایی به‌صورت درخواستی ارائه می‌شود؛ کودک با بازخوانی واحد تکرار پاسخ را اصلاح می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_leaf_heart_heart_guided",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) فعالیت الگوی تکراری را در سطح کلی ثبت می‌کند. ترتیب‌های دقیق، شکل‌های نمونه، متن‌ها و پاسخ‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "الگوی دوتایی را در ترتیب و چیدمان تازه به کار ببر.",
+      "instruction": {
+        "textFa": "این بار قلب و ستاره تکرار می‌شوند؛ شکل بعدی را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "heart",
+            "star",
+            "heart",
+            "star",
+            "heart",
+            "star",
+            "heart"
+          ],
+          "repeatingUnit": [
+            "heart",
+            "star"
+          ],
+          "answerOptions": [
+            "leaf",
+            "star",
+            "heart"
+          ],
+          "questionFa": "کدام شکل بعد از آخرین قلب می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a5-h1",
+          "level": 1,
+          "textFa": "به دو شکل اول این الگو برگرد."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-001-a5-h2",
+          "level": 2,
+          "textFa": "بعد از قلب، ستاره می‌آید."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ الگو را در ترتیب تازه ادامه دادی.",
+        "incorrectTextFa": "دو شکل نخست را به خاطر بیاور و همان ترتیب را تکرار کن.",
+        "explanationFa": "انتقال با تغییر ترتیب و زمینهٔ شکل‌ها انجام می‌شود، اما مهارت هدف ثابت است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_section06_heart_star_transfer",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register برای بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) فعالیت الگوی تکراری را در سطح کلی ثبت می‌کند. ترتیب‌های دقیق، شکل‌های نمونه، متن‌ها و پاسخ‌های این Candidateها محتوای اصیل پیشنهادی اپ‌اند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند؛ PDF صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند."
+      }
+    }
+  ]
+}
