@@ -1,3 +1,13 @@
+## Sprint پایداری راه‌اندازی و Navigation Motion — 2026-12-01
+
+- راه‌اندازی Pilot از جریان مشاهدهٔ Session جدا شد؛ `retryInitialLoad()` بارگذاری Pack و normalize کردن Session را دوباره اجرا می‌کند، observer قبلی را لغو می‌کند و observer تازه می‌سازد. Retryهای هم‌زمان نادیده گرفته می‌شوند و `CancellationException` بلعیده نمی‌شود.
+- `PlayfulLoadingState`، `PlayfulEmptyState` و `PlayfulErrorState` به‌عنوان اجزای مشترک ساخته شدند و در Home، صفحهٔ بارگذاری/خطای Pilot و کتابخانهٔ مرور به‌کار رفتند. مسکات از سیاست موجود `LocalReduceMotion` پیروی می‌کند.
+- Home و Pilot امکان Retry واقعی دارند؛ نمایش Empty از خطای بارگذاری تفکیک شد.
+- Navigation Compose با جهت‌های منطقی `Start/End` برای ورود/خروج عادی و بازگشت تنظیم شد؛ در Reduce Motion هر چهار transition به `EnterTransition.None/ExitTransition.None` تغییر می‌کنند.
+- تست‌های جدید: بازیابی Pilot بعد از خطای موقت loader؛ سه تست Compose برای Error/Retry، Empty و Loading؛ و contract check جهت RTL و سیاست Reduce Motion در `scripts/test_navigation_motion.py`.
+- پیاده‌سازی‌ها مستقیماً روی `main` ثبت شدند؛ Room v5، schema/migrationها و `ActivityAnswerEvaluator` تغییر نکردند.
+- **وضعیت CI:** Android job روی SHA پایهٔ `b9ade45` شامل JUnit/Lint/Debug/Release Build موفق بود، اما Emulator در آخرین بررسی هنوز در حال اجرا بود. این اجرا پیش از تغییرات این Sprint است؛ CI نهایی روی HEAD `3ebb950` هنوز تأیید نشده و PASS کلی ادعا نمی‌شود.
+
 ## Sprint بصری — گام ۱ یکپارچه UI/UX صفحات — 2026-11-30
 
 - `Tactile3DButton` در `ui/components/PlayfulLearningComponents.kt`: CTA کودک‌محور با لبهٔ پایینی تیره، حداقل ارتفاع 56dp، semantics فارسی و اثر فشرده‌شدن Spring؛ offset لمس در `LocalReduceMotion` صفر می‌ماند.
