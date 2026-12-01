@@ -27,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -85,7 +86,7 @@ internal fun CategorySortingBoard(
         return
     }
 
-    val sortCategories = rememberSaveable(categories) { categories.map { com.mathadventure.app.core.learning.SortCategory(it.first, it.second) } }
+    val sortCategories = remember(categories) { categories.map { com.mathadventure.app.core.learning.SortCategory(it.first, it.second) } }
     val draftKey = items.joinToString("|") { it.itemId } + categories.joinToString("|") { it.first }
     var encoded by rememberSaveable(draftKey, initialDraft) { mutableStateOf(initialDraft.orEmpty()) }
     val state = DataSortingEngine.restoreDraft(items, sortCategories, encoded)
