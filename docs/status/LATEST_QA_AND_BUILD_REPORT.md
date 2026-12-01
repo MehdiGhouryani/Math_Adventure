@@ -2,6 +2,20 @@
 
 تاریخ ممیزی: 2026-12-01
 
+## اولین برش محتوایی دنیای ۲ — بخش ۷: نمادهای ۱ و ۲ — 2026-12-01
+
+- Lesson Design Spec، Stage Map و پنج Activity Candidate برای `g1-world2-number-symbols-1-2-001` ایجاد شدند.
+- Skillهای این درس `NUM-001` و `TOOL-001` هستند؛ عضویت هر دو در Section 7 و Skill Graph تأیید شد. `CNT-001` به‌علت اختلاف Section membership وارد این درس نشده است.
+- اصلاح Renderer: متن `symbol_match` دیگر عدد ۵ را ثابت نشان نمی‌دهد و تعداد واقعی Prompt را با رقم فارسی نمایش می‌دهد.
+- دو Compose test برای سؤال‌های مقدار ۱ و ۲ در `DomainActivityBoardsTest.kt` اضافه شدند.
+- `scripts/validate_world2_section07_numeral_vertical_slice.py` به Contracts Workflow متصل شد؛ Schema، Trace و منطق پاسخ بررسی می‌شوند.
+- بررسی ساختاری دستی: ۷ Stage و پنج Candidate؛ اتصال دقیق Stageها، Skillها، Source Trace و پاسخ‌ها سازگار است. این بررسی جای اجرای Schema/CI را نمی‌گیرد.
+- Candidateها فقط انتخاب نماد را پوشش می‌دهند؛ نوشتن آزاد رقم و مسیر عددی در بخش ۷ هنوز پوشش داده نشده‌اند.
+- Release فعال v0.37 و Room v5 دست‌نخورده‌اند؛ Candidateها Runtime نشده‌اند.
+- **CI روی HEAD جدید هنوز تأیید نشده است.**
+
+---
+
 ## دومین برش محتوایی دنیای ۲ — الگوی تکراری — 2026-12-01
 
 - Lesson Design Spec، Stage Map و پنج Activity Candidate برای `g1-world2-repeat-pattern-001` ایجاد شدند.
