@@ -1,3 +1,13 @@
+## اولین برش محتوایی دنیای ۲ — بخش ۶ — 2026-12-01
+
+- درس Draft `g1-world2-combine-remove-001` برای «ترکیب گروه‌ها و برداشتن/باقی‌مانده» ساخته شد؛ هفت Stage canonical و پنج Activity Candidate دارد.
+- Candidateها از Rendererهای فعلی `combine_groups`، `story_choice`، `count_objects/finger-model` و `remove_objects` استفاده می‌کنند؛ هیچ Renderer یا Room schema جدیدی در این گام اضافه نشد.
+- فایل‌های Lesson Design Spec، Stage Map و Activity Candidate در `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-combine-remove-001/` قرار گرفتند.
+- فقط محورهای Source Coverage Register بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) مبنا هستند؛ مثال‌های عددی و متن‌ها اصیل اپ‌اند و به تمرین صفحهٔ خاص نسبت داده نشده‌اند. PDF به‌صورت صفحه‌به‌صفحه و راهنمای تدریس هنوز بررسی نشده‌اند.
+- اختلاف Section membership چهار Skill ID بین Curriculum Map و Skill Graph ثبت شد؛ `PRO-002` تا رفع اختلاف به درس متصل نشد.
+- `scripts/validate_world2_section06_vertical_slice.py` به Contracts Workflow افزوده شد؛ CI روی HEAD جدید هنوز تأیید نشده است.
+- Pilot Pack فعال، Release v0.37، ۴۱ Activity دنیای ۱ و Room v5 بدون تغییر باقی مانده‌اند؛ Candidateها Runtime نشده‌اند.
+
 ## گیت سازگاری prefix دنیای ۱ — 2026-12-01
 
 - `scripts/test_world1_release_prefix.py` اضافه شد تا ترتیب canonical هر ۴۱ Activity دنیای ۱، هفت Lesson، ۴۹ Stage position و یکتایی تمام Activity IDها را کنترل کند.
