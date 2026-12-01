@@ -24,6 +24,8 @@ jobs:
         run: python scripts/validate_contracts.py
       - name: Validate all 49 authored World 1 stage experiences
         run: python scripts/validate_world1_stage_content.py
+      - name: Validate the authored World 2 Section 6 draft vertical slice
+        run: python scripts/validate_world2_section06_vertical_slice.py
       - name: Validate lesson-stage authoring maps against the active schema
         run: python scripts/validate_lesson_stage_maps.py
       - name: Validate runtime activity order against the seven-stage map
