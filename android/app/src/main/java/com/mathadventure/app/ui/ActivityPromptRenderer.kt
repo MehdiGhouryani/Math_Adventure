@@ -73,7 +73,7 @@ internal fun ActivityPromptRenderer(
                 val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
                     "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
                 } else "هر $objectNameFa را فقط یک‌بار لمس کن"
-                if (visualFirst) PromptVisualCue("👆", "هرکدام را لمس کن", instructionText)
+                if (visualFirst) PromptVisualCue(PromptCueKind.TOUCH, "هرکدام را لمس کن", instructionText)
                 else Text(instructionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 Text(
                     "${currentTappedIds.size.toPersianDigits()} / ${prompt.objectIds.size.toPersianDigits()}",
@@ -146,7 +146,7 @@ internal fun ActivityPromptRenderer(
                     "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
                 } else "هر $objectNameFa را فقط یک‌بار لمس کن"
                 val quantityInstruction = "از میان اشیا، دقیقاً ${prompt.targetCount.toPersianDigits()} تا را انتخاب کن."
-                if (visualFirst) PromptVisualCue("🧺", "به این تعداد بردار", quantityInstruction)
+                if (visualFirst) PromptVisualCue(PromptCueKind.GROUPS, "به این تعداد بردار", quantityInstruction)
                 else Text(quantityInstruction, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 Text(
                     "${currentTappedIds.size.toPersianDigits()} / ${prompt.targetCount.toPersianDigits()}",
@@ -213,7 +213,7 @@ internal fun ActivityPromptRenderer(
                 } else {
                     "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
                 }
-                if (visualFirst) PromptVisualCue("👀", "چندتاست؟", questionText)
+                if (visualFirst) PromptVisualCue(PromptCueKind.COUNT, "چندتاست؟", questionText)
                 else Text(questionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 if (prompt.objectCount == 0) {
                     if (visualFirst) {
@@ -248,7 +248,7 @@ internal fun ActivityPromptRenderer(
                 NumberOptions(prompt.answerOptions, !isCurrentCorrect && isInputEnabled, onSubmitNumber)
             }
             is ActivityPrompt.ContinuePattern -> {
-                if (visualFirst) PromptVisualCue("🔁", "بعدش چی می‌آید؟", prompt.questionFa)
+                if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, "بعدش چی می‌آید؟", prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 PatternStrip(prompt.sequence, prompt.repeatingUnit)
                 PatternChoiceBoard(
@@ -260,7 +260,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.CompareSets -> {
-                if (visualFirst) PromptVisualCue("⚖️", "کدام بیشتره؟", "با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟")
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کدام بیشتره؟", "با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟")
                 else Text("با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 PairingBoard(
                     leftLabel = prompt.leftLabelFa,
@@ -275,7 +275,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.DataGrid -> {
-                if (visualFirst) PromptVisualCue("🧺", "بشمار و بچین", prompt.questionFa)
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "بشمار و بچین", prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 DataGridBoard(
                     categories = prompt.categories,
@@ -294,7 +294,7 @@ internal fun ActivityPromptRenderer(
                     "corners" -> "این شکل چند گوشه دارد؟"
                     else -> "نام این شکل چیست؟"
                 }
-                if (visualFirst) PromptVisualCue("🔷", "چه شکلیه؟", question)
+                if (visualFirst) PromptVisualCue(PromptCueKind.SHAPE, "چه شکلیه؟", question)
                 else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 ShapeQuestionBoard(
                     shapeId = prompt.shapeId,
@@ -307,7 +307,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.StoryChoice -> {
-                if (visualFirst) PromptVisualCue("🧩", "کدام را برمی‌داری؟", "${prompt.storyFa} ${prompt.questionFa}")
+                if (visualFirst) PromptVisualCue(PromptCueKind.CHOICE, "کدام را برمی‌داری؟", "${prompt.storyFa} ${prompt.questionFa}")
                 StoryChoiceBoard(
                     storyFa = prompt.storyFa,
                     questionFa = prompt.questionFa,
@@ -318,7 +318,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.CategorySort -> {
-                if (visualFirst) PromptVisualCue("🧺", "هرکدام کجا می‌رود؟", prompt.questionFa)
+                if (visualFirst) PromptVisualCue(PromptCueKind.GROUPS, "هرکدام کجا می‌رود؟", prompt.questionFa)
                 CategorySortingBoard(
                     itemAssetId = prompt.itemAssetId,
                     itemLabelFa = prompt.itemLabelFa,
@@ -334,7 +334,7 @@ internal fun ActivityPromptRenderer(
             }
             is ActivityPrompt.NumberNeighbor -> {
                 val relationText = if (prompt.relation == NumberRelation.BEFORE) "یکی قبل از" else "یکی بعد از"
-                if (visualFirst) PromptVisualCue("👣", "${relationText} ${prompt.shownNumber.toPersianDigits()}؟", "کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟")
+                if (visualFirst) PromptVisualCue(PromptCueKind.PATH, "${relationText} ${prompt.shownNumber.toPersianDigits()}؟", "کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟")
                 else Text("کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 NumberPathBoard(
                     shownNumber = prompt.shownNumber,
@@ -345,7 +345,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.CombineGroups -> {
-                if (visualFirst) PromptVisualCue("➕", "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
+                if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
                 else Text("دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 CombineGroupsBoard(
                     firstCount = prompt.firstCount,
@@ -359,7 +359,7 @@ internal fun ActivityPromptRenderer(
             }
             is ActivityPrompt.RemoveObjects -> {
                 val removeQuestion = "${ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)} چندتا می‌ماند؟"
-                if (visualFirst) PromptVisualCue("➖", "چندتا ماند؟", removeQuestion)
+                if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "چندتا ماند؟", removeQuestion)
                 else Text(
                     removeQuestion,
                     modifier = Modifier.clearAndSetSemantics { contentDescription = removeQuestion },
@@ -384,7 +384,7 @@ internal fun ActivityPromptRenderer(
 
 
 @Composable
-private fun PromptVisualCue(symbol: String, shortLabel: String, fullDescription: String) {
+internal fun PromptVisualCue(kind: PromptCueKind, shortLabel: String, fullDescription: String) {
     Row(
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = fullDescription },
         horizontalArrangement = Arrangement.Center,
@@ -392,7 +392,7 @@ private fun PromptVisualCue(symbol: String, shortLabel: String, fullDescription:
     ) {
         Surface(color = AdventurePalette.softOrange, shape = CircleShape) {
             Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                Text(symbol, fontSize = 25.sp)
+                PromptCueGlyph(kind, Modifier.size(28.dp))
             }
         }
         Text(
