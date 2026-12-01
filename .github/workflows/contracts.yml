@@ -42,3 +42,5 @@ jobs:
         run: python scripts/test_visual_assets.py
       - name: Validate native counting preview against the relocated stage map
         run: python scripts/validate_native_counting_preview.py
+      - name: Validate native splash screen and startup theme wiring
+        run: python scripts/test_native_splash.py
