@@ -111,6 +111,7 @@ internal fun MathAdventureNavigation() {
         composable(AppRoute.HOME) {
             HomeScreen(
                 state = uiState,
+                onRetryLoad = viewModel::retryInitialLoad,
                 onStartOrResume = {
                     scope.launch {
                         val session = viewModel.startOrResume()
@@ -220,6 +221,7 @@ internal fun MathAdventureNavigation() {
                     loading = uiState.isLoading,
                     error = uiState.errorMessage,
                     onBack = { navController.popBackStack() },
+                    onRetry = viewModel::retryInitialLoad,
                 )
             } else if (!uiState.isReviewMode && session?.status == PilotProgressRepository.STATUS_COMPLETED) {
                 val lastLessonForCompletion = uiState.pack?.lessons?.lastOrNull()
