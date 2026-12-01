@@ -42,6 +42,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 - **گیت prefix محتوایی:** `scripts/test_world1_release_prefix.py` به Contracts Workflow اضافه شد؛ نتیجهٔ CI روی HEAD جدید هنوز باید دریافت شود.
 - **برش اول بخش ۶ دنیای ۲:** Lesson Draft هفت‌مرحله‌ای و پنج Activity Candidate آماده شدند؛ validator `validate_world2_section06_vertical_slice.py` به CI افزوده شد. بازبینی آموزگار، تطبیق صفحه‌ای منبع و نتیجهٔ CI باز هستند؛ Runtime Pack هنوز v0.37 است.
 - **تطبیق Skill Graph:** چهار اختلاف Section membership برای PRO-002، GEO-004، CNT-001 و MEA-002 ثبت شد؛ اصلاح فقط پس از تطبیق منبع و تأیید آموزشی انجام شود.
+- **تطبیق Section 6 با منبع:** اندازه‌گیری در Source Coverage آمده اما Skill MEA به Section 6 متصل نیست؛ ساخت/تکمیل شکل نیز باید با هدف GEO-004 (تقارن) تطبیق داده شود. پیش از درس دوم و تغییر Skill Graph، PDF/راهنمای معلم و نظر آموزگار لازم است.
 
 - **گام ۱:** روی main پیاده‌سازی و Run #93 کامل PASS شد؛ شامل Navigation validation، اصلاح metadata انتقال برگ، Motion/Reduce Motion و کامپوننت‌های مشترک.
 - **گام ۲:** ارتقای تولیدی a1-a5 انجام شد؛ سینی شمارش و شماره فارسی برای Tap-to-Count، بوم باغچه و برگ‌های قابل بررسی، خوشه Subitizing، Five Frame با Reduce Motion و Mascot. Run #97 روی 610b20b تمام گیت‌ها را PASS کرد و Emulator 42/42 ثبت شد.
