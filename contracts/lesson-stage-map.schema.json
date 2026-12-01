@@ -78,7 +78,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^MA-G1-[A-Z]{3}-[0-9]{3}$"
+        "pattern": "^MA-G1-[A-Z]+-[0-9]{3}$"
       }
     },
     "objectiveFa": {
