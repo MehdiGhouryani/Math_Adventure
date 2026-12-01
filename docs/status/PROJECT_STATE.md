@@ -23,7 +23,7 @@
 - محدودیت سخت‌کدشدهٔ `sectionNumber in 1..5` از `CurriculumSectionRow` حذف شد؛ نمایش درس‌های دارای Activity اکنون برای هر بخش بر اساس داده انجام می‌شود.
 - مسیر پیشرفت با عنوان و پیام‌های عمومی از وابستگی متنی به «باغچه» خارج شد تا برای جهان‌های بعدی قابل استفاده باشد.
 - تست Compose برای نمایش و بازکردن یک درس نمونه در بخش ۶ و قرارداد ایستا در `validate_grade1_curriculum_map.py` اضافه شدند.
-- **دنیای ۲ هنوز محتوا/Activity اجرایی ندارد.** پیش از افزودن آن باید تصمیم Content Pack (یک Pack چندجهانی یا loader چندبسته‌ای) گرفته شود؛ `PilotContentRepository` هنوز یک asset ثابت را بارگذاری می‌کند.
+- **دنیای ۲ هنوز محتوا/Activity اجرایی ندارد.** ADR-019 تصمیم Pack تجمیعی پایهٔ اول را برای Release بعدی ثبت کرده است؛ `PilotContentRepository` فعلاً همچنان asset v0.37 را بارگذاری می‌کند. برنامهٔ تولید و مبنای prefix نسخهٔ ۰٫۳۷ در `docs/curriculum/production/WORLD_2_EXECUTION_PLAN_V0.1_FA.md` و `CONTENT_RELEASE_MIGRATION_V0.38_FA.md` ثبت شده‌اند.
 - CI روی HEAD جدید و اجرای Android هنوز تأیید نشده است.
 
 ### G2 — Retry، وضعیت‌های مشترک و Navigation Motion — 2026-12-01
