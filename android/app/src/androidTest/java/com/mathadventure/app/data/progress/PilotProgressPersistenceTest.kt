@@ -14,8 +14,10 @@ import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.data.content.PilotContentRepository
 import com.mathadventure.app.data.local.MathAdventureDatabase
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -41,6 +43,46 @@ class PilotProgressPersistenceTest {
     fun tearDown() {
         database?.close()
         context.deleteDatabase(TEST_DATABASE_NAME)
+    }
+
+    @Test
+    fun pilotContentInitializationCanRecoverAfterTransientLoadFailure() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val contentRepository = PilotContentRepository(context)
+        var loadAttempts = 0
+        val viewModel = PilotSessionViewModel(
+            contentRepository = contentRepository,
+            progressRepository = PilotProgressRepository(db),
+            contentPackLoader = {
+                loadAttempts += 1
+                if (loadAttempts == 1) {
+                    throw IllegalStateException("temporary content read failure")
+                }
+                withContext(Dispatchers.IO) { contentRepository.loadPack() }
+            },
+        )
+        val store = ViewModelStore()
+        store.put("pilot-session-retry-test", viewModel)
+
+        try {
+            val failedState = withTimeout(10_000) {
+                viewModel.uiState.first { !it.isLoading }
+            }
+            assertEquals("temporary content read failure", failedState.errorMessage)
+            assertEquals(null, failedState.pack)
+
+            viewModel.retryInitialLoad()
+
+            val recoveredState = withTimeout(20_000) {
+                viewModel.uiState.first { !it.isLoading && it.pack != null }
+            }
+            assertEquals(null, recoveredState.errorMessage)
+            assertTrue(recoveredState.activities.isNotEmpty())
+            assertEquals(2, loadAttempts)
+        } finally {
+            store.clear()
+        }
     }
 
     @Test
