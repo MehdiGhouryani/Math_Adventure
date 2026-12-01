@@ -4,7 +4,7 @@
 
 ### G2 — Retry، وضعیت‌های مشترک و Navigation Motion — 2026-12-01
 
-- HEAD فعلی کد روی `main`: `3ebb950a4a8187b96025b3a568778b57bd8414f0`.
+- SHA پایهٔ تغییرات G2: `3ebb950a4a8187b96025b3a568778b57bd8414f0`؛ پس از آن پولیش بصری دنیای ۱ روی `main` انجام شد.
 - `PilotSessionViewModel.retryInitialLoad()` بارگذاری محتوا و normalize کردن Session را دوباره انجام می‌دهد؛ با Mutex از Retry هم‌زمان جلوگیری می‌شود و observer قبلی قبل از شروع observer جدید لغو و join می‌شود.
 - `PlayfulLoadingState`، `PlayfulEmptyState` و `PlayfulErrorState` در Home، صفحهٔ خطای Pilot و Review Library متصل شدند. دکمهٔ Retry فقط جایی ظاهر می‌شود که عملیات واقعی Retry در اختیار صفحه است.
 - Navigation Compose 2.10.2 در مسیر forward از `SlideDirection.Start` و در pop از `SlideDirection.End` استفاده می‌کند؛ `LocalReduceMotion` هر چهار transition را به حالت بدون انیمیشن می‌برد.
