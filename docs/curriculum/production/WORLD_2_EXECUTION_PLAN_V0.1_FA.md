@@ -145,3 +145,54 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 - بازبینی آموزشی تفاوت «نوشتن رقم» با «انتخاب نماد»؛ این دو شاهد یکسان نیستند.
 - بازبینی دامنهٔ مهارت‌های جمع/تفریق؛ هدف فعلی Skill Graph برای این دو تا ۵ است.
 - سیاست انتقال پیشرفت Release قدیمی؛ فعلاً طبق ADR-011 انتقال خودکار انجام نمی‌شود و دادهٔ قبلی فقط آرشیو می‌شود.
+
+## ۱۰. وضعیت تولید اولین برش از بخش ۶
+
+**درس:** `g1-world2-combine-remove-001` — «گروه‌ها را با هم بگذار و باقی‌مانده را پیدا کن»  
+**وضعیت:** Draft authoring؛ هنوز Runtime نیست.
+
+| خروجی | وضعیت |
+|---|---|
+| Lesson Design Spec | نوشته شد |
+| Stage Map | هفت مرحلهٔ canonical؛ schema-aligned draft |
+| Activity Candidate | پنج Activity پیشنهادی برای مراحل ۲ تا ۶ |
+| Skill IDs | ADD-001، SUB-001، PRO-001 |
+| Rendererهای موردنیاز | `combine_groups`، `story_choice`، `count_objects/finger-model`، `remove_objects`؛ همگی در Registry فعلی وجود دارند |
+| Assetهای جدید | لازم نیست؛ برگ، مهره، مدل انگشت و پنج‌خانهٔ موجود بازاستفاده می‌شوند |
+| Runtime Pack | دست‌نخورده؛ Release فعال همچنان `world-1-0.37.0-draft-001` است |
+
+**مسیر فایل‌ها:**
+- `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-combine-remove-001/LESSON_DESIGN_SPEC_V0.1_FA.md`
+- `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-combine-remove-001/STAGE_MAP_V0.1.json`
+- `docs/curriculum/vertical_slices/world-2-section-06/g1-world2-combine-remove-001/ACTIVITY_CANDIDATES_V0.1.json`
+
+نمونه‌های عددی ۲+۱، ۱+۳ و ۵−۲، متن داستان و Promptها محتوای اصیل پیشنهادی اپ‌اند؛ Source Trace فقط به بازهٔ کلی بخش ۶ (صفحات چاپی ۳۶ تا ۴۲) متصل شده و هیچ‌کدام به تمرین خاص یک صفحه نسبت داده نشده‌اند. راهنمای تدریس و بازبینی صفحه‌به‌صفحه هنوز دریافت/انجام نشده است.
+
+### ناسازگاری‌های Curriculum Map و Skill Graph که باید پیش از Authoring درس‌های وابسته رفع شوند
+
+مقایسهٔ `grade1_curriculum_map.v1.json` با `grade1_skill_graph.v1.sample.json` چهار اختلاف Section membership را نشان می‌دهد:
+
+| Skill ID | بخش‌های ثبت‌شده در Curriculum Map | `relatedSections` فعلی Skill Graph | اختلاف |
+|---|---:|---:|---|
+| `MA-G1-PRO-002` | ۶ | ۱۳ تا ۲۵ | بخش ۶ در Graph نیست |
+| `MA-G1-GEO-004` | ۶، ۹، ۱۰ | ۶، ۱۰، ۱۱، ۱۲، ۱۳، ۱۴، ۱۵، ۱۹، ۲۰، ۲۴، ۲۵ | بخش ۹ در Graph نیست |
+| `MA-G1-CNT-001` | ۷ | ۱ تا ۵ | بخش ۷ در Graph نیست |
+| `MA-G1-MEA-002` | ۸، ۱۰ | ۱۷، ۲۰، ۲۱ | بخش‌های ۸ و ۱۰ در Graph نیستند |
+
+این اختلاف‌ها خودکار اصلاح نمی‌شوند. درس اول بخش ۶ از `PRO-002` استفاده نمی‌کند؛ چون هدف فعلی آن درس با Skill Graph برای بخش ۶ سازگار نیست. اصلاح گراف باید با تأیید مالک محتوای آموزشی انجام شود و نباید صرفاً برای پاس‌شدن validator انجام گیرد.
+
+### گیت اعتبارسنجی برش اول
+
+- `scripts/validate_world2_section06_vertical_slice.py` به Contracts Workflow اضافه شد.
+- این validator Stage Map را با `lesson-stage-map.schema.json`، Candidateها را با `activity.schema.json` بررسی می‌کند؛ اتصال دقیق Activity/Stage/Skill، پاسخ عددی، یکتایی شناسه‌ها و عدم ورود به Pack فعال را نیز کنترل می‌کند.
+- CI روی HEAD جدید هنوز اجرا/تأیید نشده است؛ تا دریافت نتیجه، این گیت صرفاً به مخزن افزوده شده است.
+
+### کارهای باز این برش
+
+1. تطبیق دقیق صفحات ۳۶ تا ۴۲ با PDF کتاب و دریافت راهنمای تدریس.
+2. بازبینی آموزگار برای هدف، داستان، اعداد نمونه، واژگان، Hint و Feedback.
+3. اجرای validator جدید در CI و اصلاح هر خطای schema/contract.
+4. Compose/Instrumentation tests برای Combine/Remove/Finger Model و حالت‌های undo/reset/draft/RTL/Reduce Motion.
+5. طراحی و Authoring درس دوم بخش ۶ برای پوشش جداگانهٔ الگوی تکراری، تقارن/شکل و انتخاب مدل؛ بدون افزودن آن اهداف به درس فعلی.
+6. بازبینی اختلاف PRO-002 و سایر Section membershipها پیش از استفاده از آن‌ها.
+
