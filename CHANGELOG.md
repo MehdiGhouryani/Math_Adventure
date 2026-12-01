@@ -1,3 +1,9 @@
+## گیت سازگاری prefix دنیای ۱ — 2026-12-01
+
+- `scripts/test_world1_release_prefix.py` اضافه شد تا ترتیب canonical هر ۴۱ Activity دنیای ۱، هفت Lesson، ۴۹ Stage position و یکتایی تمام Activity IDها را کنترل کند.
+- این گیت در `.github/workflows/contracts.yml` اجرا می‌شود؛ در Release تجمیعی آینده، تمام Activityهای World 2 باید بعد از prefix فعلی World 1 قرار گیرند.
+- این تغییر فقط قرارداد و CI را آماده می‌کند؛ محتوای Pack یا Release فعلی تغییر نکرده است. اجرای CI روی HEAD جدید هنوز باید تأیید شود.
+
 ## معماری و برنامهٔ تولید دنیای ۲ — 2026-12-01
 
 - ADR-019: یک Pack تجمیعی برای کل پایهٔ اول انتخاب شد؛ هدف Pack `g1-grade-1-pack` و Release پیشنهادی `grade1-0.38.0-draft-001` است.
