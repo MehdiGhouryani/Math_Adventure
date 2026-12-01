@@ -7,7 +7,7 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 
 ## P0 — گیت نهایی Release Candidate و پایداری
 
-0. **گیت CI برای G2 هنوز باز است:** HEAD کد `3ebb950a4a8187b96025b3a568778b57bd8414f0` شامل Retry واقعی، وضعیت‌های مشترک UI و Navigation Motion است. تست‌های JVM/Instrumentation/Compose به مخزن اضافه شده‌اند، اما اجرای نهایی Contracts، Android build و Emulator روی همین HEAD باید تأیید شود؛ PASS اجراهای SHAهای قبلی جایگزین این گیت نیست.
+0. **گیت CI روی HEAD جاری هنوز باز است:** کد فعلی `d004908d87b9da0f5b4427131e93bc78786fddaa` شامل G2، پولیش بصری World 1 و آماده‌سازی نمایش بخش‌های World 2 است. اجرای نهایی Contracts، Android build و Emulator روی همین HEAD باید تأیید شود؛ PASS اجراهای SHAهای قبلی جایگزین این گیت نیست.
 1. **گیت گام ۳ دنیای ۱ بسته شد:** Run #102 روی SHA `6c7e7fcc` با Android/Contracts PASS و Emulator `46/46` تأیید شد. Sprint یکپارچه UI/UX گام ۱ روی HEAD `6ae717c` مستقیماً روی main پیاده‌سازی شده است. Contracts Run #110 PASS است؛ Android Run #110 هنگام آخرین ثبت در حال اجرا بود؛ تا تکمیل Lint/Build/Emulator ادعای CI سبز برای HEAD جدید نکنید. Tag انتشار همچنان نیازمند signing/policy review است.
 2. تکمیل extraction از `PilotSessionViewModel` (~۷۷۹ خط باقی‌مانده) به UseCase/Coordinator با حفظ API عمومی و رفتار فعلی.
 3. تفکیک بیشتر `PilotProgressRepository` (~۶۹۶ خط باقی‌مانده) به عملیات Session، Review، Statistics و orchestration؛ `database.withTransaction` باید حفظ شود.
@@ -35,6 +35,9 @@ Baseline Room snapshot: `2666648da61f070e8ac22eaa908040187e99e67f`
 16. چرخهٔ `MA-G1-CNT-006 ↔ MA-G1-NUM-008` فقط با تصمیم مستند متخصص آموزش اصلاح شود.
 
 ## P1 — ادامهٔ محصول پس از عبور گیت فاز ۴ و Sprint بصری گام‌های ۱ و ۲
+
+- **پولیش بصری دنیای ۱:** ۱۱ Cue برداری جایگزین Emojiهای Visual-first شدند؛ تست Compose و contract check اضافه شدند و گزارش پذیرش v0.37 به‌روز شد. CI/QA روی HEAD جدید باز است.
+- **آماده‌سازی مسیر دنیای ۲:** شرط World 1-only در نمایش درس‌ها حذف شد؛ تست Compose بخش ۶ و validator ایستای Curriculum افزوده شدند. مرحلهٔ بعد تصمیم Content Pack و تولید محتوای دنیای ۲ است؛ این تغییر هنوز Activity جدیدی تولید نکرده است.
 
 - **گام ۱:** روی main پیاده‌سازی و Run #93 کامل PASS شد؛ شامل Navigation validation، اصلاح metadata انتقال برگ، Motion/Reduce Motion و کامپوننت‌های مشترک.
 - **گام ۲:** ارتقای تولیدی a1-a5 انجام شد؛ سینی شمارش و شماره فارسی برای Tap-to-Count، بوم باغچه و برگ‌های قابل بررسی، خوشه Subitizing، Five Frame با Reduce Motion و Mascot. Run #97 روی 610b20b تمام گیت‌ها را PASS کرد و Emulator 42/42 ثبت شد.
