@@ -1,6 +1,17 @@
 # وضعیت رسمی پروژه — Math Adventure v0.37.0
 
-آخرین به‌روزرسانی: 2026-11-30
+آخرین به‌روزرسانی: 2026-12-01
+
+### G2 — Retry، وضعیت‌های مشترک و Navigation Motion — 2026-12-01
+
+- HEAD فعلی کد روی `main`: `3ebb950a4a8187b96025b3a568778b57bd8414f0`.
+- `PilotSessionViewModel.retryInitialLoad()` بارگذاری محتوا و normalize کردن Session را دوباره انجام می‌دهد؛ با Mutex از Retry هم‌زمان جلوگیری می‌شود و observer قبلی قبل از شروع observer جدید لغو و join می‌شود.
+- `PlayfulLoadingState`، `PlayfulEmptyState` و `PlayfulErrorState` در Home، صفحهٔ خطای Pilot و Review Library متصل شدند. دکمهٔ Retry فقط جایی ظاهر می‌شود که عملیات واقعی Retry در اختیار صفحه است.
+- Navigation Compose 2.10.2 در مسیر forward از `SlideDirection.Start` و در pop از `SlideDirection.End` استفاده می‌کند؛ `LocalReduceMotion` هر چهار transition را به حالت بدون انیمیشن می‌برد.
+- تست‌های اضافه‌شده: `pilotContentInitializationCanRecoverAfterTransientLoadFailure`، سه تست Compose برای حالت‌های loading/empty/error و `scripts/test_navigation_motion.py` برای حفظ قرارداد RTL/Reduce Motion.
+- این تغییرات مستقیماً روی `main` هستند؛ شاخه یا PR جدیدی ایجاد نشد. Room v5 و قراردادهای پاسخ/ارزیابی تغییری نکرده‌اند.
+- **CI روی HEAD جدید هنوز تأیید نشده است.** آخرین اجرای قابل مشاهده روی SHA پایهٔ `b9ade45`، Android build job موفق داشت؛ job شبیه‌ساز در آخرین بررسی `in_progress` بود. این وضعیت، نتیجهٔ کد جدید G2 را اثبات نمی‌کند.
+
 
 ### گیت قطعی پیش از Sprint UI/UX — Run #102
 - Android workflow: [Run #102 / 46478689875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/46478689875) روی `6c7e7fcc61a1d85228dcd63f394de87b0b44607b` — **PASS**.
