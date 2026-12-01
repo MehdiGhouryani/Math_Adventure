@@ -29,7 +29,7 @@ sections = {
     "enterTransition": source.split("enterTransition = {", 1)[1].split("exitTransition = {", 1)[0],
     "exitTransition": source.split("exitTransition = {", 1)[1].split("popEnterTransition = {", 1)[0],
     "popEnterTransition": source.split("popEnterTransition = {", 1)[1].split("popExitTransition = {", 1)[0],
-    "popExitTransition": source.split("popExitTransition = {", 1)[1].split("\\n    ) {\\n        composable", 1)[0],
+    "popExitTransition": source.split("popExitTransition = {", 1)[1].split("\n    ) {\n        composable", 1)[0],
 }
 
 for name, section in sections.items():
