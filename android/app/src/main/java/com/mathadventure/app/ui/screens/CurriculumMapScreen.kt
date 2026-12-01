@@ -250,8 +250,10 @@ internal fun CurriculumSectionRow(
     completedActivityIds: Set<String>,
     onOpenLesson: (String) -> Unit,
 ) {
-    val availableLessons = remember(section.sectionNumber, lessons) {
-        if (section.sectionNumber in 1..5) lessons.filter { it.activityIds.isNotEmpty() } else emptyList()
+    // The curriculum map may contain executable lessons in any of the five worlds.
+    // The caller already supplies lessons traced to this section; do not hard-code World 1.
+    val availableLessons = remember(lessons) {
+        lessons.filter { it.activityIds.isNotEmpty() }
     }
     val totalActivityCount = remember(availableLessons) { availableLessons.sumOf { it.activityIds.size } }
     val completedCount = remember(availableLessons, completedActivityIds) {
@@ -316,7 +318,7 @@ internal fun AdventureLessonPath(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
-            "مسیر مارپیچ باغچه",
+            "مسیر ماجراجویی",
             color = AdventurePalette.tealDark,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
@@ -397,7 +399,7 @@ internal fun AdventureLessonPath(
                                 )
                                 Text(
                                     when {
-                                        complete -> "این بخش از باغچه شکوفا شد"
+                                        complete -> "این بخش را با موفقیت تمام کردی"
                                         active -> "گام بعدی ماجراجویی تو"
                                         else -> "پس از شکوفایی بخش‌های قبلی آشکار می‌شود"
                                     },
