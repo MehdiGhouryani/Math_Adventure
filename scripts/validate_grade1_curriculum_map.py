@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAP_PATH = ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json"
 GRAPH_PATH = ROOT / "android/app/src/main/assets/grade1_skill_graph.v1.sample.json"
 PILOT_PATH = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
+CURRICULUM_UI_PATH = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/screens/CurriculumMapScreen.kt"
 
 
 def load(path: Path):
@@ -64,6 +65,14 @@ def main() -> None:
         number = section["sectionNumber"]
         assert set(section["pilotActivityIds"]) == traced_section_to_activities.get(number, set()), number
         assert set(section["pilotSkillIds"]) == traced_section_to_skills.get(number, set()), number
+
+    # Future-world sections must not be hidden by a World 1-only section-number guard.
+    curriculum_ui = CURRICULUM_UI_PATH.read_text(encoding="utf-8")
+    section_row_start = curriculum_ui.index("internal fun CurriculumSectionRow(")
+    section_row_end = curriculum_ui.index("internal fun AdventureLessonPath(", section_row_start)
+    section_row = curriculum_ui[section_row_start:section_row_end]
+    assert "section.sectionNumber in 1..5" not in section_row, "World 2+ sections are still hard-coded out of the lesson path"
+    assert "lessons.filter { it.activityIds.isNotEmpty() }" in section_row, "Section lesson visibility must be data-driven"
 
     summary = curriculum["coverageSummary"]
     assert summary["sectionCount"] == 25
