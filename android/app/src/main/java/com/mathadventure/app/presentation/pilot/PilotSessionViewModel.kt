@@ -28,7 +28,10 @@ import com.mathadventure.app.data.local.PilotSessionEntity
 import com.mathadventure.app.data.progress.CountSequenceDraftState
 import com.mathadventure.app.data.progress.ReviewDraftState
 import com.mathadventure.app.data.progress.PilotProgressRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -72,6 +75,9 @@ private data class SessionObservation(
 class PilotSessionViewModel(
     private val contentRepository: PilotContentRepository,
     private val progressRepository: PilotProgressRepository,
+    private val contentPackLoader: suspend () -> PilotContentPack = {
+        withContext(Dispatchers.IO) { contentRepository.loadPack() }
+    },
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(PilotAppUiState())
     val uiState: StateFlow<PilotAppUiState> = _uiState.asStateFlow()
@@ -80,30 +86,65 @@ class PilotSessionViewModel(
     private val interactionDraftMutex = Mutex()
     private val hintMutex = Mutex()
     private val advanceMutex = Mutex()
+    private val initializationMutex = Mutex()
+    private var sessionObservationJob: Job? = null
 
     init {
+        retryInitialLoad()
+    }
+
+    /**
+     * Reloads the local content pack and starts a fresh Room observation.
+     * Concurrent taps are ignored while the same initialization attempt is running.
+     */
+    fun retryInitialLoad() {
         viewModelScope.launch {
-            runCatching {
-                withContext(Dispatchers.IO) { contentRepository.loadPack() }
-            }.onSuccess { pack ->
-                val normalizedSession = withContext(Dispatchers.IO) {
-                    progressRepository.normalizeLatestSession(
-                        packId = pack.packId,
-                        contentReleaseId = pack.contentReleaseId,
-                        contentSchemaVersion = pack.schemaVersion,
-                        activityIds = pack.activities.map { it.activityId },
-                    )
+            if (!initializationMutex.tryLock()) return@launch
+            try {
+                sessionObservationJob?.cancelAndJoin()
+                _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+                try {
+                    val pack = contentPackLoader()
+                    val normalizedSession = withContext(Dispatchers.IO) {
+                        progressRepository.normalizeLatestSession(
+                            packId = pack.packId,
+                            contentReleaseId = pack.contentReleaseId,
+                            contentSchemaVersion = pack.schemaVersion,
+                            activityIds = pack.activities.map { it.activityId },
+                        )
+                    }
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            activities = pack.activities,
+                            pack = pack,
+                            latestSession = normalizedSession,
+                            currentHint = normalizedSession?.lastHintTextFa,
+                            errorMessage = null,
+                        )
+                    }
+                    sessionObservationJob = viewModelScope.launch {
+                        observePackSession(pack)
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = error.message ?: "بارگذاری فعالیت‌ها با مشکل روبه‌رو شد.",
+                        )
+                    }
                 }
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        activities = pack.activities,
-                        pack = pack,
-                        latestSession = normalizedSession,
-                        currentHint = normalizedSession?.lastHintTextFa,
-                        errorMessage = null,
-                    )
-                }
+            } finally {
+                initializationMutex.unlock()
+            }
+        }
+    }
+
+    private suspend fun observePackSession(pack: PilotContentPack) {
+        try {
                 progressRepository.observeLatestSession(pack.packId, pack.contentReleaseId)
                     .flatMapLatest { session ->
                         if (session == null) {
@@ -185,13 +226,14 @@ class PilotSessionViewModel(
                             }
                         }
                     }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        errorMessage = error.message ?: "بارگذاری فعالیت‌ها با مشکل روبه‌رو شد.",
-                    )
-                }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    errorMessage = error.message ?: "همگام‌سازی وضعیت ماجراجویی با مشکل روبه‌رو شد.",
+                )
             }
         }
     }
