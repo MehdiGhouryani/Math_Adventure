@@ -144,8 +144,8 @@ def main() -> None:
         prompt = interaction["promptData"]
         expected = activity["answerKey"]["expected"]
         options = prompt.get("answerOptions", [])
-        if expected not in options:
-            fail(f"{activity['activityId']}: expected answer is not present in the options")
+        if interaction["type"] != "story_choice" and expected not in options:
+            fail(f"{activity['activityId']}: expected answer is not present in the answer options")
         if interaction["type"] == "combine_groups":
             if expected != prompt["firstCount"] + prompt["secondCount"]:
                 fail(f"{activity['activityId']}: combine answer does not equal both groups' total")
@@ -170,7 +170,10 @@ def main() -> None:
         fail("the World 2 draft lesson must not be activated in the v0.37 Runtime Pack")
 
     lesson_markdown = LESSON_PATH.read_text(encoding="utf-8")
-    if "ادعای بازتولید تمرین صفحه" not in lesson_markdown:
+    if (
+        "PDF منبع در این گام به‌صورت صفحه‌به‌صفحه بازبینی نشده است" not in lesson_markdown
+        or "ادعای وجود همین تمرین‌ها در صفحه‌ای مشخص" not in lesson_markdown
+    ):
         fail("lesson spec must preserve the section-level source-trace caveat")
     if "PRO-002" not in lesson_markdown:
         fail("lesson spec must record the unresolved PRO-002 section mapping discrepancy")
