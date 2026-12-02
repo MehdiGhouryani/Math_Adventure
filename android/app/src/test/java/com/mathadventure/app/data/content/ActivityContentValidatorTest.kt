@@ -105,6 +105,56 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun sortLengthsAcceptsExactShortestToLongestAnswer() {
+        val prompt = ActivityPrompt.SortLengths(
+            items = listOf(
+                ActivityPrompt.LengthSortItem("long", "چوب بلند", 4),
+                ActivityPrompt.LengthSortItem("short", "چوب کوتاه", 1),
+                ActivityPrompt.LengthSortItem("middle", "چوب میانه", 2),
+            ),
+            questionFa = "چوب‌ها را از کوتاه‌ترین به بلندترین مرتب کن؟",
+        )
+        val errors = validate(
+            prompt,
+            ExpectedAnswer.OrderedIds(listOf("short", "middle", "long")),
+            responseMode = "tap_sequence",
+        )
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun sortLengthsRejectsWrongOrderAndEqualLengthAmbiguity() {
+        val prompt = ActivityPrompt.SortLengths(
+            items = listOf(
+                ActivityPrompt.LengthSortItem("long", "چوب بلند", 4),
+                ActivityPrompt.LengthSortItem("short", "چوب کوتاه", 1),
+                ActivityPrompt.LengthSortItem("middle", "چوب میانه", 2),
+            ),
+            questionFa = "چوب‌ها را از کوتاه‌ترین به بلندترین مرتب کن؟",
+        )
+        val wrongOrder = validate(
+            prompt,
+            ExpectedAnswer.OrderedIds(listOf("long", "middle", "short")),
+            responseMode = "tap_sequence",
+        )
+        assertTrue(wrongOrder.any { it.contains("کوتاه‌ترین به بلندترین") })
+
+        val ambiguous = prompt.copy(
+            items = listOf(
+                ActivityPrompt.LengthSortItem("a", "چوب اول", 2),
+                ActivityPrompt.LengthSortItem("b", "چوب دوم", 2),
+                ActivityPrompt.LengthSortItem("c", "چوب سوم", 1),
+            ),
+        )
+        val ambiguousErrors = validate(
+            ambiguous,
+            ExpectedAnswer.OrderedIds(listOf("c", "a", "b")),
+            responseMode = "tap_sequence",
+        )
+        assertTrue(ambiguousErrors.any { it.contains("همگی متمایز") })
+    }
+
+    @Test
     fun compareLengthsAcceptsCorrectLongerChoice() {
         val prompt = ActivityPrompt.CompareLengths(
             leftLengthUnits = 2,
@@ -188,6 +238,7 @@ class ActivityContentValidatorTest {
         expected: ExpectedAnswer,
         lessonActivityIds: List<String> = listOf("activity-1"),
         activitySections: List<Int> = listOf(1),
+        responseMode: String = "tap_select",
     ): List<String> {
         val graph = SkillGraph(
             graphId = "test-graph",
@@ -197,7 +248,6 @@ class ActivityContentValidatorTest {
             skills = listOf(SkillDefinition("skill-1", "CNT", "شمارش", "هدف", emptyList(), listOf(1))),
             sectionSkillMap = listOf(SectionSkillMap(1, listOf("skill-1"))),
         )
-        val responseMode = "tap_select"
         val task = ActivityTask(
             activityId = "activity-1",
             lessonTitleFa = "درس آزمایشی",
