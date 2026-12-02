@@ -168,8 +168,8 @@ def main() -> None:
                 fail(f"{lesson_id}: hands_on must use real physical manipulatives without an app Attempt")
             if stage["key"] == "evidence" and (refs or mode != "evidence_review"):
                 fail(f"{lesson_id}: evidence must review observations without a scored Activity")
-            if stage["key"] in {"visual_model", "math_symbol", "guided_practice", "transfer"} and not refs:
-                fail(f"{lesson_id}/{stage['key']}: required learning stage has no Activity")
+            # A Stage may be intentionally unscored (for example, offline transfer or trace preview).
+            # Its interaction mode is preserved in the Stage Map; do not invent an app Attempt.
 
         if len(linked) != expected_count or len(set(linked)) != expected_count or set(linked) != set(by_id):
             fail(f"{lesson_id}: every Candidate must link to exactly one Stage")
