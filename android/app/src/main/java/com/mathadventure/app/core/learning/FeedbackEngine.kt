@@ -10,6 +10,7 @@ enum class FeedbackKind {
     COUNT_TOTAL_REVIEW,
     PATTERN_REVIEW,
     SET_COMPARISON_REVIEW,
+    LENGTH_COMPARISON_REVIEW,
     NUMBER_DIRECTION_REVIEW,
     COMBINE_GROUPS_REVIEW,
     REMAINING_OBJECTS_REVIEW,
@@ -129,6 +130,24 @@ object FeedbackEngine {
                 FeedbackPresentation(
                     FeedbackKind.SET_COMPARISON_REVIEW,
                     "دو گروه را با هم مقایسه کنیم",
+                    authoredIncorrectFeedback,
+                    "روش پیشنهادی",
+                    strategy,
+                    true,
+                )
+            }
+
+            is ActivityPrompt.CompareLengths -> {
+                val selected = (response as? ActivityResponse.ExactChoice)?.value
+                val equal = prompt.leftLengthUnits == prompt.rightLengthUnits
+                val strategy = when {
+                    equal -> "دو نوار را از خط شروع مشترک نگاه کن؛ اگر انتهای آن‌ها کنار هم می‌رسد، هم‌اندازه‌اند."
+                    selected == "equal" -> "این بار انتهای دو نوار در یک نقطه نیست؛ نواری که جلوتر می‌رسد بلندتر است."
+                    else -> "هر دو نوار از یک نقطه شروع می‌شوند؛ انتهای آن‌ها را مقایسه کن. هرکدام جلوتر برسد بلندتر است."
+                }
+                FeedbackPresentation(
+                    FeedbackKind.LENGTH_COMPARISON_REVIEW,
+                    "طول دو نوار را مقایسه کنیم",
                     authoredIncorrectFeedback,
                     "روش پیشنهادی",
                     strategy,
