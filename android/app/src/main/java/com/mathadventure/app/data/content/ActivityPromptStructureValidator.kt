@@ -64,6 +64,16 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.visualMode != "equal_unit_bars") errors += "روش نمایش طول در $activityId پشتیبانی نمی‌شود."
                     if (prompt.answerOptions.size != 3 || prompt.answerOptions.toSet().size != 3 || prompt.answerOptions.toSet() != setOf("left_longer", "right_longer", "equal")) errors += "گزینه‌های مقایسه طول $activityId باید سه حالت بلندتر بودن نوار اول/دوم و هم‌اندازه بودن را داشته باشند."
                 }
+                is ActivityPrompt.SortLengths -> {
+                    val ids = prompt.items.map { it.itemId }
+                    val lengths = prompt.items.map { it.lengthUnits }
+                    if (prompt.items.size !in 3..4) errors += "مرتب‌سازی طول در $activityId باید ۳ یا ۴ شیء داشته باشد."
+                    if (ids.any(String::isBlank) || ids.distinct().size != ids.size) errors += "شناسه‌های اشیای مرتب‌سازی طول در $activityId باید غیرخالی و یکتا باشند."
+                    if (prompt.items.any { it.labelFa.isBlank() }) errors += "برچسب هر شیء در مرتب‌سازی طول $activityId باید روشن و غیرخالی باشد."
+                    if (lengths.any { it !in 1..5 } || lengths.distinct().size != lengths.size) errors += "طول‌های مرتب‌سازی $activityId باید ۱ تا ۵ واحد و همگی متمایز باشند."
+                    if (lengths.size >= 3 && lengths == lengths.sorted()) errors += "اشیای $activityId از ابتدا مرتب‌اند و فعالیت، مرتب‌سازی را واقعاً نمی‌سنجد."
+                    if (prompt.questionFa.isBlank()) errors += "دستور مرتب‌سازی طول $activityId خالی است."
+                }
                 is ActivityPrompt.NumberNeighbor -> {
                     if (prompt.shownNumber !in 1..20) errors += "عدد مبنا در $activityId خارج از محدوده Pilot یعنی ۱ تا ۲۰ است."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های عددی $activityId نامعتبرند."

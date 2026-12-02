@@ -86,7 +86,8 @@
             "story_choice",
             "category_sort",
             "trace_number",
-            "compare_lengths"
+            "compare_lengths",
+            "sort_lengths"
           ]
         },
         "promptData": {

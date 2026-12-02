@@ -53,6 +53,12 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "پاسخ مورد انتظار فعالیت $activityId در گزینه‌های مقایسه طول وجود ندارد."
                     }
                 }
+                is ActivityPrompt.SortLengths -> {
+                    val correctOrder = prompt.items.sortedBy { it.lengthUnits }.map { it.itemId }
+                    if (expected !is ExpectedAnswer.OrderedIds || expected.values != correctOrder) {
+                        errors += "پاسخ مرتب‌سازی $activityId باید شناسه اشیا را از کوتاه‌ترین به بلندترین مرتب کند."
+                    }
+                }
                 is ActivityPrompt.NumberNeighbor -> {
                     val correct = if (prompt.relation == NumberRelation.BEFORE) prompt.shownNumber - 1 else prompt.shownNumber + 1
                     if (correct !in 0..20) errors += "پاسخ همسایه عدد در فعالیت $activityId خارج از محدوده ۰ تا ۲۰ است."
