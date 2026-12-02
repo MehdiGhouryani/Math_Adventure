@@ -196,6 +196,44 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun numberOptionsExpandInsteadOfClippingAtLargeFontScaleOnSmallScreen() {
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 2f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 1,
+                                objectAssetId = "bead.teal",
+                                answerOptions = listOf(0, 1, 2),
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = {},
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = false,
+                        )
+                    }
+                }
+            }
+        }
+
+        listOf("۰", "۱", "۲").forEach { option ->
+            val optionHeight = composeRule.onNodeWithText(option).fetchSemanticsNode().boundsInRoot.height
+            assertTrue("number option $option must grow for 200% font scale; was $optionHeight px", optionHeight > 60f)
+        }
+    }
+
+    @Test
     fun tallyControlsExposePersianTalkBackLabelsAtLargeFontScaleAnd360Dp() {
         composeRule.setContent {
             val currentDensity = LocalDensity.current

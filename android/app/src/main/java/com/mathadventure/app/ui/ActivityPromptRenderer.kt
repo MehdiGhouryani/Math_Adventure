@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -638,7 +639,7 @@ private fun NumberOptions(values: List<Int>, enabled: Boolean, onSelect: (Int) -
                 OutlinedButton(
                     onClick = { onSelect(value) },
                     enabled = enabled,
-                    modifier = Modifier.weight(1f).height(60.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 60.dp),
                     shape = RoundedCornerShape(17.dp),
                 ) { Text(value.toPersianDigits(), fontSize = 25.sp, fontWeight = FontWeight.Bold) }
             }
@@ -653,7 +654,7 @@ private fun NumberOptions(values: List<Int>, enabled: Boolean, onSelect: (Int) -
                 OutlinedButton(
                     onClick = { onSelect(value) },
                     enabled = enabled,
-                    modifier = Modifier.widthIn(min = 76.dp).height(60.dp),
+                    modifier = Modifier.widthIn(min = 76.dp).heightIn(min = 60.dp),
                     shape = RoundedCornerShape(17.dp),
                 ) { Text(value.toPersianDigits(), fontSize = 24.sp, fontWeight = FontWeight.Bold) }
             }
