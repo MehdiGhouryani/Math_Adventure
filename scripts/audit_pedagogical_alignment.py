@@ -144,6 +144,23 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                 add("ACTIVITY_STAGE_REFERENCE_COUNT", "error", lesson_id, activity_id,
                     f"Expected exactly one Stage Map reference; found {count}.", trace=True)
 
+        evidence_stage = next(
+            (stage for stage in lesson.get("stageMap", []) if stage.get("stageId") == "learning_evidence"),
+            None,
+        )
+        if evidence_stage is not None:
+            evidence_skills = set(evidence_stage.get("skillIds", []))
+            if evidence_skills != lesson_skill_ids:
+                add(
+                    "EVIDENCE_STAGE_SKILL_METADATA_MISMATCH",
+                    "review",
+                    lesson_id,
+                    "learning_evidence",
+                    f"Evidence Stage lists {len(evidence_skills)} skill(s), while the lesson declares "
+                    f"{len(lesson_skill_ids)}. Confirm metadata stays aligned; current Android summary "
+                    "renders evidence from lesson.skillIds, not this Stage field.",
+                )
+
         domains = {
             domain for skill in lesson_skill_ids
             if (domain := skill_domain(skill)) and domain not in NON_CONTENT_DOMAINS

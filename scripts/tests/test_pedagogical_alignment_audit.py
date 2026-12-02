@@ -70,6 +70,32 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertEqual(issues[0]["severity"], "high_review")
 
 
+    def test_flags_evidence_stage_skill_metadata_mismatch(self):
+        pack = {
+            "lessons": [{
+                "lessonId": "lesson-evidence",
+                "skillIds": ["MA-G1-CNT-001", "MA-G1-GEO-001"],
+                "activities": [{
+                    "activityId": "a1", "stageId": "hands_on",
+                    "skillIds": ["MA-G1-CNT-001"],
+                    "interaction": {"type": "count_objects"},
+                    "objective": {"textFa": "بشمار."},
+                }],
+                "stageMap": [
+                    {"stageId": "hands_on", "activityIds": ["a1"],
+                     "skillIds": ["MA-G1-CNT-001"]},
+                    {"stageId": "learning_evidence", "activityIds": [],
+                     "skillIds": ["MA-G1-CNT-001"]},
+                ],
+            }],
+        }
+        result = audit_pack(pack)
+        mismatch = [i for i in result["issues"]
+                    if i["code"] == "EVIDENCE_STAGE_SKILL_METADATA_MISMATCH"]
+        self.assertEqual(len(mismatch), 1)
+        self.assertEqual(mismatch[0]["severity"], "review")
+        self.assertEqual(result["traceErrorCount"], 0)
+
     def test_clean_single_skill_transfer_has_no_alignment_flags(self):
         pack = {
             "lessons": [{
