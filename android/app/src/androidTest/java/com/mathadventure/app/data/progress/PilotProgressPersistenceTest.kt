@@ -395,6 +395,47 @@ class PilotProgressPersistenceTest {
     }
 
     @Test
+    fun sortLengthsDraftAndIncorrectAttemptRestoreAfterDatabaseReopen() = runBlocking {
+        val firstDb = openDatabase()
+        database = firstDb
+        val firstRepository = PilotProgressRepository(firstDb)
+        val activityIds = listOf("sort-lengths-1", "next-activity")
+        val session = firstRepository.startOrResume("pilot-test", "release-001", "1.0", activityIds)
+        val task = sampleSortLengthsTask("sort-lengths-1")
+        val validIds = listOf("long", "short", "middle")
+        val wrongOrder = listOf("long", "middle", "short")
+
+        firstRepository.saveCountSequenceDraft(
+            sessionId = session.sessionId,
+            activityIds = activityIds,
+            activityId = task.activityId,
+            selectedObjectIds = wrongOrder,
+            validObjectIds = validIds,
+        )
+        firstRepository.recordAttempt(
+            session.sessionId,
+            task,
+            activityIds,
+            ActivityResponse.OrderedIds(wrongOrder),
+            EvaluationResult.INCORRECT,
+            0,
+        )
+        firstDb.close()
+
+        val secondDb = openDatabase()
+        database = secondDb
+        val secondRepository = PilotProgressRepository(secondDb)
+        val restored = secondRepository.observeCountSequenceDraft(
+            session.sessionId,
+            task.activityId,
+            validIds,
+        ).first()
+        assertEquals(wrongOrder, restored.selectedObjectIds)
+        assertEquals(EvaluationResult.INCORRECT, restored.lastEvaluationResult)
+        assertEquals(1, secondRepository.getAttemptCount(session.sessionId))
+    }
+
+    @Test
     fun incorrectCountSequenceAttemptKeepsDraftForReviewUntilReset() = runBlocking {
         val db = openDatabase(); database = db
         val repository = PilotProgressRepository(db)
@@ -887,6 +928,27 @@ class PilotProgressPersistenceTest {
         correctFeedbackFa = "هر دو گروه برابرند",
         incorrectFeedbackFa = "جفت‌ها را دوباره بررسی کن",
         explanationFa = null,
+    )
+
+    private fun sampleSortLengthsTask(activityId: String) = ActivityTask(
+        activityId = activityId,
+        lessonTitleFa = "مرتب‌سازی طول",
+        skillIds = listOf("MA-G1-MEA-001"),
+        responseMode = "tap_sequence",
+        instructionFa = "چوب‌ها را از کوتاه‌ترین به بلندترین مرتب کن",
+        prompt = ActivityPrompt.SortLengths(
+            items = listOf(
+                ActivityPrompt.LengthSortItem("long", "چوب بلند", 4),
+                ActivityPrompt.LengthSortItem("short", "چوب کوتاه", 1),
+                ActivityPrompt.LengthSortItem("middle", "چوب میانه", 2),
+            ),
+            questionFa = "چوب‌ها را از کوتاه‌ترین به بلندترین مرتب کن؟",
+        ),
+        expectedAnswer = ExpectedAnswer.OrderedIds(listOf("short", "middle", "long")),
+        hintsFa = listOf("خانه‌های هم‌اندازه را از یک سمت شروع و مقایسه کن"),
+        correctFeedbackFa = "همه را از کوتاه‌ترین تا بلندترین مرتب کردی",
+        incorrectFeedbackFa = "ترتیب را دوباره بررسی کن",
+        explanationFa = "هر خانه یک واحد هم‌اندازه را نشان می‌دهد.",
     )
 
     private fun sampleCountSequenceTask(activityId: String, objectIds: List<String>) = ActivityTask(
