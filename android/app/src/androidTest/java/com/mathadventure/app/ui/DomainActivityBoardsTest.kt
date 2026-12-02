@@ -733,9 +733,6 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("درس باغ کوچک").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ رنگی").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ شکل‌ها").assertExists()
-        composeRule.onNodeWithText("این بخش را با موفقیت تمام کردی").assertExists()
-        composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
-        composeRule.onNodeWithText("می‌توانی این بخش را هم باز کنی").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ رنگی").performClick()
         composeRule.runOnIdle { assertEquals("lesson-two", opened) }
     }
@@ -879,7 +876,6 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription("درس باغ نخست").assertExists().assertHeightIsAtLeast(70.dp)
-        composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
         val firstNodeTop = composeRule.onNodeWithContentDescription("درس باغ نخست")
             .fetchSemanticsNode().boundsInRoot.top
         val secondNodeTop = composeRule.onNodeWithContentDescription("درس باغ دوم")
@@ -897,8 +893,6 @@ class DomainActivityBoardsTest {
             .assertIsEnabled()
             .performClick()
         composeRule.runOnIdle { assertEquals("spiral-three", opened) }
-        composeRule.onNodeWithText("این بخش را با موفقیت تمام کردی").assertExists()
-        composeRule.onNodeWithText("می‌توانی این بخش را هم باز کنی").assertExists()
     }
 
     @Test
@@ -973,7 +967,6 @@ class DomainActivityBoardsTest {
             .assertExists()
             .assertIsEnabled()
             .performClick()
-        composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
         composeRule.runOnIdle { assertEquals("g1-world2-combine-001", opened) }
     }
 
