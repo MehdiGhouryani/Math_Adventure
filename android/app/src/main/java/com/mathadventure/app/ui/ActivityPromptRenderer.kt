@@ -325,6 +325,24 @@ internal fun ActivityPromptRenderer(
                     onSelect = onSubmitChoice,
                 )
             }
+            is ActivityPrompt.SortLengths -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کوتاه به بلند", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                SortLengthsBoard(
+                    prompt = prompt,
+                    selectedIds = currentTappedIds,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onTapObject,
+                    onUndo = onUndoCount,
+                    onReset = onResetCount,
+                )
+            }
             is ActivityPrompt.DataGrid -> {
                 if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "بشمار و بچین", prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
