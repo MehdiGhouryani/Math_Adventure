@@ -15,8 +15,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 
 private val AdventureCream = Color(0xFFFFF8EE)
 private val AdventureSurface = Color(0xFFFFFEFB)
-private val AdventureTeal = Color(0xFF168F8B)
-private val AdventureTealDark = Color(0xFF145B57)
+private val AdventureTeal = Color(0xFF13756F)
+private val AdventureTealDark = Color(0xFF124F4B)
 private val AdventureInk = Color(0xFF263B3A)
 private val AdventureOrange = Color(0xFFF4A747)
 private val AdventureSoftGreen = Color(0xFFE6F4E8)
@@ -25,7 +25,7 @@ private val AdventureSoftBlue = Color(0xFFEAF4FC)
 private val AdventureSoftOrange = Color(0xFFFFF0D8)
 private val AdventureSoftLavender = Color(0xFFF1EDFC)
 private val AdventureBorder = Color(0xFFE9E2D6)
-private val AdventureMuted = Color(0xFF687875)
+private val AdventureMuted = Color(0xFF5F6C69)
 
 private val AdventureColors = lightColorScheme(
     primary = AdventureTeal,
