@@ -177,8 +177,9 @@ async function init(){
   try{
     db=await openDb();
     const tx=db.transaction(["state","audio"],"readonly");
-    const state=await req(tx.objectStore("state").get("active"));
-    const items=await req(tx.objectStore("audio").getAll());
+    const stateRequest=tx.objectStore("state").get("active");
+    const audioRequest=tx.objectStore("audio").getAll();
+    const [state,items]=await Promise.all([req(stateRequest),req(audioRequest)]);
     if(state){pack=state.pack;manifest=state.manifest;selected=state.selected||null;blobs=new Map(items.map(x=>[x.id,x.blob]));}
     render();notice(state?"فضای کاری قبلی بازیابی شد.":"یک Pilot Pack را بارگذاری کن.","success");
   }catch(err){notice("ذخیره‌سازی محلی در دسترس نیست: "+err.message,"error");}
