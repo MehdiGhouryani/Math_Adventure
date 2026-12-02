@@ -331,6 +331,9 @@ def stage_bundle(bundle: ValidatedBundle, staging_root: Path) -> Path:
     try:
         temporary.mkdir()
         (temporary / "content-pack.json").write_bytes(bundle.files["content-pack.json"])
+        # Mirror the same canonical Pack filename used by the Android content repository.
+        # The staging directory is still separate from Runtime assets and is never auto-published.
+        (temporary / "pilot_pack_01.sample.json").write_bytes(bundle.files["content-pack.json"])
         (temporary / "audio-manifest.v1.json").write_bytes(bundle.files["audio-manifest.json"])
         (temporary / "bundle-report.json").write_bytes(bundle.files["bundle-report.json"])
         audio_dir = temporary / "audio"
