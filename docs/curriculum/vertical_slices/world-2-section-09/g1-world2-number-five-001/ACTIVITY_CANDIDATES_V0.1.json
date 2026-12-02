@@ -390,9 +390,9 @@
           "questionFa": "چوب‌خط ردیف نشان‌های پنج‌تایی چه تعدادی را نشان می‌دهد؟",
           "targetCategoryId": "five",
           "answerOptions": [
+            3,
             4,
-            5,
-            6
+            5
           ],
           "visualMode": "grid"
         },
