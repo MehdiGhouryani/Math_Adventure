@@ -36,7 +36,7 @@
     {
       "step": 1,
       "key": "story",
-      "titleFa": "۱. داستان",
+      "titleFa": "۱. داستان و زمینه‌سازی اولیه",
       "status": "draft",
       "objectiveFa": "کودک با موقعیتی روبه‌رو شود که هیچ شیئی باقی نمانده است.",
       "experienceFa": "سبدی که مهره‌هایش برداشته شده‌اند نشان داده می‌شود.",
@@ -50,7 +50,7 @@
       "interaction": {
         "mode": "story_acknowledgement"
       },
-      "hookTitleFa": "۱. داستان",
+      "hookTitleFa": "شروع داستان و زمینه‌سازی",
       "narrativeFa": "سبدی که مهره‌هایش برداشته شده‌اند نشان داده می‌شود.",
       "childPromptFa": "زمینه‌سازی بدون Attempt سنجشی.",
       "hintFa": "به گروه یا بازنمایی هدف توجه کن.",

@@ -35,7 +35,7 @@
     {
       "step": 1,
       "key": "story",
-      "titleFa": "۱. داستان",
+      "titleFa": "۱. داستان و زمینه‌سازی اولیه",
       "status": "draft",
       "objectiveFa": "کودک می‌بیند گروه پنج‌تایی می‌تواند واحدهای بیشتری بگیرد.",
       "experienceFa": "راهنما پنج نشان را کنار یک یا دو نشان دیگر قرار می‌دهد.",
@@ -49,7 +49,7 @@
       "interaction": {
         "mode": "story_acknowledgement"
       },
-      "hookTitleFa": "۱. داستان",
+      "hookTitleFa": "شروع داستان و زمینه‌سازی",
       "narrativeFa": "راهنما پنج نشان را کنار یک یا دو نشان دیگر قرار می‌دهد.",
       "childPromptFa": "زمینه‌سازی بدون Attempt سنجشی.",
       "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
@@ -262,7 +262,7 @@
     {
       "step": 7,
       "key": "evidence",
-      "titleFa": "۷. شواهد",
+      "titleFa": "۷. مرور شواهد یادگیری",
       "status": "draft",
       "objectiveFa": "شواهد ۶=۵+۱ و ۷=۵+۲ را مرور کن.",
       "experienceFa": "شواهد ساخت عینی، انتخاب نماد و Hintها مرور می‌شوند.",
@@ -279,7 +279,7 @@
       "interaction": {
         "mode": "evidence_review"
       },
-      "hookTitleFa": "۷. شواهد",
+      "hookTitleFa": "مرور شواهد یادگیری",
       "narrativeFa": "شواهد ساخت عینی، انتخاب نماد و Hintها مرور می‌شوند.",
       "childPromptFa": "مرور پاسخ‌ها و Hintها، بدون Mastery خودکار.",
       "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",

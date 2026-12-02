@@ -35,7 +35,7 @@
     {
       "step": 1,
       "key": "story",
-      "titleFa": "۱. داستان",
+      "titleFa": "۱. داستان و زمینه‌سازی اولیه",
       "status": "draft",
       "objectiveFa": "کودک در موقعیت اردوگاه با دو دستهٔ شش و هفت‌تایی روبه‌رو شود.",
       "experienceFa": "دو گروه وسیله آماده شده‌اند و راهنما می‌پرسد کدام گروه عضو بیشتری دارد.",
@@ -49,7 +49,7 @@
       "interaction": {
         "mode": "story_acknowledgement"
       },
-      "hookTitleFa": "۱. داستان",
+      "hookTitleFa": "شروع داستان و زمینه‌سازی",
       "narrativeFa": "دو گروه وسیله آماده شده‌اند و راهنما می‌پرسد کدام گروه عضو بیشتری دارد.",
       "childPromptFa": "زمینه‌سازی بدون Attempt سنجشی.",
       "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
@@ -264,7 +264,7 @@
     {
       "step": 7,
       "key": "evidence",
-      "titleFa": "۷. شواهد",
+      "titleFa": "۷. مرور شواهد یادگیری",
       "status": "draft",
       "objectiveFa": "شواهد تشخیص دستهٔ بیشتر را مرور کن.",
       "experienceFa": "پاسخ‌ها و راهبرد جفت‌کردن مرور می‌شوند؛ Mastery خودکار وجود ندارد.",
@@ -281,7 +281,7 @@
       "interaction": {
         "mode": "evidence_review"
       },
-      "hookTitleFa": "۷. شواهد",
+      "hookTitleFa": "مرور شواهد یادگیری",
       "narrativeFa": "پاسخ‌ها و راهبرد جفت‌کردن مرور می‌شوند؛ Mastery خودکار وجود ندارد.",
       "childPromptFa": "مرور پاسخ‌ها و Hintها، بدون Mastery خودکار.",
       "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
