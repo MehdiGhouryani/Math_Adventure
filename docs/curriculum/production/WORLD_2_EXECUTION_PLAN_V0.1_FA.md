@@ -142,11 +142,11 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 
 ## ۹. موارد باز
 
-- تأیید نهایی تقسیم ۹ درس با کتاب و راهنمای معلم.
+- تأیید نهایی تقسیم ۱۲ برش مستقل با کتاب و راهنمای معلم.
 - مشخص‌شدن تعداد واقعی Activity برای هر درس.
-- تصمیم دربارهٔ نیاز به Rendererهای جدید برای Number Symbol، Measurement و Symmetry.
+- Number Symbol، Compare Lengths دوتایی و Trace Number اکنون Renderer دارند؛ مرتب‌سازی چندتایی طول، MEA-002 و GEO-004 همچنان به Board/evaluator مستقل نیاز دارند.
 - بازبینی آموزشی تفاوت «نوشتن رقم» با «انتخاب نماد»؛ این دو شاهد یکسان نیستند.
-- شکاف فنی نوشتن رقم ۱ و ۲: Renderer فعلی انتخاب نماد را پوشش می‌دهد اما نوشتن/ترسیم رقم ندارد؛ طراحی Number Writing باید vertical slice مستقلی باشد.
+- ردگیری هدایت‌شدهٔ رقم ۱ و ۲ پیاده‌سازی شده، اما ورودی مستقل با TalkBack/Switch Access و سنجش دست‌خط آزاد هنوز وجود ندارد؛ این محدودیت مانع Runtime است.
 - بازبینی دامنهٔ مهارت‌های جمع/تفریق؛ هدف فعلی Skill Graph برای این دو تا ۵ است.
 - سیاست انتقال پیشرفت Release قدیمی؛ فعلاً طبق ADR-011 انتقال خودکار انجام نمی‌شود و دادهٔ قبلی فقط آرشیو می‌شود.
 
@@ -288,10 +288,26 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 1. تطبیق صفحه‌به‌صفحه با PDF/راهنمای تدریس و بازبینی آموزگار.
 2. بازبینی کیفیت گزینه‌های عددی و مدل‌های انگشت/قاب/چوب‌خط.
 3. اجرای validator اختصاصی، validator عمومی Stage Map و Contracts CI.
-4. طراحی مستقل Number Writing / Tracing برای رقم‌های ۱ و ۲ با قرارداد پاسخ و Compose Drawing Board.
+4. تکمیل دسترس‌پذیری ورودی ردگیری رقم برای TalkBack/Switch Access؛ تا آن زمان فقط Draft و خارج از Runtime بماند.
 5. طراحی مستقل الگو و مسیر عددی بخش ۷؛ بدون افزودن آن اهداف به Lesson فعلی.
 
 
+
+## ۱۳. برش مستقل ردگیری هدایت‌شدهٔ رقم‌های ۱ و ۲
+
+**درس:** `g1-world2-number-trace-1-2-001` — بخش ۷ / صفحات چاپی ۴۳ تا ۴۹  
+**وضعیت:** Draft؛ جدا از درس تشخیص نماد و خارج از Runtime.
+
+- دو Activity از نوع `trace_number` برای مسیر نقطه‌چین رقم‌های ۱ و ۲.
+- Typed prompt، evaluator، Compose board، draft persistence و validator اختصاصی موجودند؛ Room همچنان v5 است و Migration جدید لازم نیست.
+- StageMap هفت‌مرحله‌ای است؛ تجربهٔ فیزیکی کارت رقم Attempt دیجیتال ندارد.
+- این قابلیت فقط **ردگیری هدایت‌شده** است؛ OCR یا تشخیص دست‌خط آزاد نیست و شاهد نوشتن مستقل محسوب نمی‌شود.
+- محدودیت باز: بوم به لمس پیوسته نیاز دارد؛ جایگزین قابل استفاده با TalkBack/Switch Access هنوز طراحی/آزموده نشده است. تا رفع این مانع، Runtime فعال نمی‌شود.
+
+مسیر فایل‌ها:
+- `docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-trace-1-2-001/ACTIVITY_CANDIDATES_V0.1.json`
+- `docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-trace-1-2-001/STAGE_MAP_V0.1.json`
+- `scripts/validate_number_trace_vertical_slice.py`
 
 ## ۱۴. تکمیل بخش‌های ۸ تا ۱۰ — Draft authoring
 
