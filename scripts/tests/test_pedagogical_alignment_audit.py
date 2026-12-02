@@ -57,6 +57,19 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertEqual(result["traceErrorCount"], 1)
         self.assertIn("STAGE_SKILL_TRACE_MISMATCH", {i["code"] for i in result["issues"]})
 
+    def test_flags_prerequisite_cycle_without_rewriting_graph(self):
+        from audit_pedagogical_alignment import audit_skill_graph
+
+        graph = {"skills": [
+            {"skillId": "MA-G1-CNT-006", "prerequisiteSkillIds": ["MA-G1-NUM-008"]},
+            {"skillId": "MA-G1-NUM-008", "prerequisiteSkillIds": ["MA-G1-CNT-006"]},
+        ]}
+        issues = audit_skill_graph(graph)
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0]["code"], "SKILL_PREREQUISITE_CYCLE")
+        self.assertEqual(issues[0]["severity"], "high_review")
+
+
     def test_clean_single_skill_transfer_has_no_alignment_flags(self):
         pack = {
             "lessons": [{

@@ -172,20 +172,73 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def audit_skill_graph(graph: dict[str, Any]) -> list[dict[str, str]]:
+    """Return non-blocking review flags for prerequisite cycles in a draft skill graph."""
+    skills = graph.get("skills", [])
+    by_id = {str(skill.get("skillId", "")): skill for skill in skills}
+    state: dict[str, int] = {}
+    stack: list[str] = []
+    seen_cycles: set[tuple[str, ...]] = set()
+    issues: list[dict[str, str]] = []
+
+    def visit(skill_id: str) -> None:
+        current = state.get(skill_id, 0)
+        if current == 2:
+            return
+        if current == 1:
+            start = stack.index(skill_id) if skill_id in stack else 0
+            cycle_path = stack[start:] + [skill_id]
+            fingerprint = tuple(sorted(set(cycle_path[:-1])))
+            if fingerprint not in seen_cycles:
+                seen_cycles.add(fingerprint)
+                issues.append({
+                    "code": "SKILL_PREREQUISITE_CYCLE",
+                    "severity": "high_review",
+                    "lessonId": "<skill-graph>",
+                    "location": " -> ".join(cycle_path),
+                    "detail": (
+                        "Prerequisite cycle makes the affected target plan unusable. "
+                        "Do not auto-delete source relationships; resolve with a curriculum specialist."
+                    ),
+                })
+            return
+
+        state[skill_id] = 1
+        stack.append(skill_id)
+        for prerequisite in by_id.get(skill_id, {}).get("prerequisiteSkillIds", []):
+            if prerequisite in by_id:
+                visit(prerequisite)
+        stack.pop()
+        state[skill_id] = 2
+
+    for skill_id in sorted(by_id):
+        visit(skill_id)
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Pilot Pack JSON path")
+    parser.add_argument("--skill-graph", type=Path,
+                        default=ROOT / "android/app/src/main/assets/grade1_skill_graph.v1.sample.json",
+                        help="Skill Graph JSON path")
     parser.add_argument("--strict-trace", action="store_true",
                         help="Exit non-zero for broken activity/skill/Stage references")
     args = parser.parse_args()
 
     try:
         pack = json.loads(args.pack.read_text(encoding="utf-8"))
+        graph = json.loads(args.skill_graph.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"ERROR: cannot load Pilot Pack: {exc}")
+        print(f"ERROR: cannot load Pilot Pack or Skill Graph: {exc}")
         return 2
 
     result = audit_pack(pack)
+    graph_issues = audit_skill_graph(graph)
+    result["issues"].extend(graph_issues)
+    result["issueCount"] += len(graph_issues)
+    result["severityCounts"]["high_review"] = result["severityCounts"].get("high_review", 0) + len(graph_issues)
+    result["skillGraphCycleCount"] = len(graph_issues)
     print(
         "World 1 pedagogical alignment diagnostic | "
         f"release={result['contentReleaseId']} | lessons={result['lessonCount']} | "
@@ -194,6 +247,7 @@ def main() -> int:
     print(
         f"Findings: {result['issueCount']} | "
         f"trace errors={result['traceErrorCount']} | "
+        f"graph cycles={result['skillGraphCycleCount']} | "
         f"review={result['severityCounts'].get('review', 0)} | "
         f"high-review={result['severityCounts'].get('high_review', 0)}"
     )
