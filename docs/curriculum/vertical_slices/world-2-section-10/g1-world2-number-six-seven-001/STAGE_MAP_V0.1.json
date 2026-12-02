@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-six-seven-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      10
+    ],
+    "printedPages": [
+      64,
+      70
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "Source Trace فقط به پوشش کلی بخش ۱۰ متصل است؛ مثال‌ها تألیفی‌اند و به تمرین صفحهٔ مشخص نسبت داده نمی‌شوند."
+  },
+  "skillIds": [
+    "MA-G1-NUM-005",
+    "MA-G1-TOOL-001"
+  ],
+  "objectiveFa": "کودک عددهای ۶ و ۷ را با گروه پنج‌تایی و یک/دو واحد اضافه می‌سازد و نماد عددی متناظر را انتخاب می‌کند.",
+  "constraints": {
+    "maxSetSize": 7,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان",
+      "status": "draft",
+      "objectiveFa": "کودک می‌بیند گروه پنج‌تایی می‌تواند واحدهای بیشتری بگیرد.",
+      "experienceFa": "راهنما پنج نشان را کنار یک یا دو نشان دیگر قرار می‌دهد.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "۱. داستان",
+      "narrativeFa": "راهنما پنج نشان را کنار یک یا دو نشان دیگر قرار می‌دهد.",
+      "childPromptFa": "زمینه‌سازی بدون Attempt سنجشی.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "راهنما پنج نشان را کنار یک یا دو نشان دیگر قرار می‌دهد.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی",
+      "status": "draft",
+      "objectiveFa": "یک گروه پنج‌تایی را با یک واحد اضافه ترکیب کن و شش بساز.",
+      "experienceFa": "پنج مهره به‌صورت گروه اصلی و یک مهره جدا نمایش داده می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-six-seven-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "firstCount": 5,
+        "secondCount": 1,
+        "total": 6
+      },
+      "hookTitleFa": "۲. تجربهٔ عینی",
+      "narrativeFa": "پنج مهره به‌صورت گروه اصلی و یک مهره جدا نمایش داده می‌شود.",
+      "childPromptFa": "تجربه با اشیای قابل جابه‌جایی و مشاهدهٔ رابطه.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "پنج مهره به‌صورت گروه اصلی و یک مهره جدا نمایش داده می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "مقدار هفت را با پنج و دو واحد اضافه بازنمایی کن.",
+      "experienceFa": "گروه پنج‌تایی و دو برگ اضافه به‌صورت جدا از هم دیده می‌شوند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-six-seven-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۳. بازنمایی دیداری",
+      "narrativeFa": "گروه پنج‌تایی و دو برگ اضافه به‌صورت جدا از هم دیده می‌شوند.",
+      "childPromptFa": "دیدن مدل و پاسخ مستقل.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "گروه پنج‌تایی و دو برگ اضافه به‌صورت جدا از هم دیده می‌شوند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "ساختار پنج‌تایی و یک واحد اضافه را به نماد ۶ پیوند بده.",
+      "experienceFa": "نمایش ۵+۱ همراه گزینه‌های عددی ارائه می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-six-seven-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۴. زبان و نماد",
+      "narrativeFa": "نمایش ۵+۱ همراه گزینه‌های عددی ارائه می‌شود.",
+      "childPromptFa": "پیوند واژه، مقدار و نماد.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "نمایش ۵+۱ همراه گزینه‌های عددی ارائه می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "ساختار پنج‌تایی و دو واحد اضافه را به نماد ۷ پیوند بده.",
+      "experienceFa": "کودک عدد متناظر نمایش ۵+۲ را انتخاب می‌کند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-six-seven-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۵. تمرین هدایت‌شده",
+      "narrativeFa": "کودک عدد متناظر نمایش ۵+۲ را انتخاب می‌کند.",
+      "childPromptFa": "تمرین با Hint و بازخورد اصلاحی.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "کودک عدد متناظر نمایش ۵+۲ را انتخاب می‌کند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "ساختار ۵+۱ را در زمینهٔ جعبهٔ اردو به کار ببر.",
+      "experienceFa": "پنج نشانگر در جعبه است و یک نشانگر دیگر اضافه می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-six-seven-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۶. انتقال نزدیک",
+      "narrativeFa": "پنج نشانگر در جعبه است و یک نشانگر دیگر اضافه می‌شود.",
+      "childPromptFa": "به‌کارگیری همان راهبرد در زمینهٔ تازه.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "پنج نشانگر در جعبه است و یک نشانگر دیگر اضافه می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد",
+      "status": "draft",
+      "objectiveFa": "شواهد ۶=۵+۱ و ۷=۵+۲ را مرور کن.",
+      "experienceFa": "شواهد ساخت عینی، انتخاب نماد و Hintها مرور می‌شوند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "۷. شواهد",
+      "narrativeFa": "شواهد ساخت عینی، انتخاب نماد و Hintها مرور می‌شوند.",
+      "childPromptFa": "مرور پاسخ‌ها و Hintها، بدون Mastery خودکار.",
+      "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "گروه‌ها را جدا کن و دوباره تعداد کل را بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اضافه را فراموش کند یا به جای تعداد به جایگاه گروه توجه کند.",
+      "pedagogyNoteFa": "تعدادها و مهارت هدف در این مرحله محدود و آشکار می‌مانند.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل بدون فشار زمانی، با برچسب فارسی و فرصت تلاش دوباره.",
+      "audioScriptFa": "شواهد ساخت عینی، انتخاب نماد و Hintها مرور می‌شوند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ، رعایت Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

@@ -100,7 +100,8 @@
         "maxSetSize": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 5
+          "maximum": 7,
+          "description": "حداکثر اندازهٔ مجموعه در طرح درس؛ بخش ۱۰ برای نمایش مجموعه‌های شش و هفت به سقف هفت نیاز دارد."
         },
         "tapOrderMatters": {
           "const": false

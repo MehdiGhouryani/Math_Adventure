@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-six-seven-001",
+  "noteFa": "حداکثر اندازهٔ هر مجموعه در این برش ۷ است؛ گروه پایه در ۵+۱ و ۵+۲ همچنان پنج عضو دارد و واحدهای اضافه جداگانه نمایش داده می‌شوند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-number-six-seven-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "FingerModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "instruction": {
+        "textFa": "پنج مهره را با یک مهرهٔ دیگر ترکیب کن؛ روی هم چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 1,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-six-seven-001-a1-h1",
+          "level": 1,
+          "textFa": "یک گروه 5‌تایی و یک گروه 1‌تایی داری."
+        },
+        {
+          "hintId": "g1-world2-number-six-seven-001-a1-h2",
+          "level": 2,
+          "textFa": "هر دو گروه را کنار هم بگذار و همه را یک‌بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 5 و 1 با هم 6 می‌شود.",
+        "incorrectTextFa": "واحد اضافه را جا نینداز؛ هر دو گروه را در تعداد کل وارد کن.",
+        "explanationFa": "ترکیب 5 و 1 مقدار 6 را می‌سازد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-six-seven-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-six-seven-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "FingerModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "instruction": {
+        "textFa": "پنج برگ را با دو برگ دیگر ترکیب کن؛ روی هم چند برگ می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 2,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            6,
+            7,
+            8
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 7,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-six-seven-001-a2-h1",
+          "level": 1,
+          "textFa": "یک گروه 5‌تایی و یک گروه 2‌تایی داری."
+        },
+        {
+          "hintId": "g1-world2-number-six-seven-001-a2-h2",
+          "level": 2,
+          "textFa": "هر دو گروه را کنار هم بگذار و همه را یک‌بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 5 و 2 با هم 7 می‌شود.",
+        "incorrectTextFa": "واحد اضافه را جا نینداز؛ هر دو گروه را در تعداد کل وارد کن.",
+        "explanationFa": "ترکیب 5 و 2 مقدار 7 را می‌سازد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-six-seven-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-six-seven-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005"
+      ],
+      "objective": "نمایش پنج‌تایی و 1 واحد اضافه را به نماد عدد 6 پیوند بده.",
+      "instruction": {
+        "textFa": "کدام عدد مقدار پنج مهره و یک مهرهٔ اضافه را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 6,
+          "assetId": "bead.teal",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-six-seven-001-a3-h1",
+          "level": 1,
+          "textFa": "یک گروه پنج‌تایی و 1 واحد اضافه را جدا ببین."
+        },
+        {
+          "hintId": "g1-world2-number-six-seven-001-a3-h2",
+          "level": 2,
+          "textFa": "پنج‌تایی را با 1 واحد اضافه ترکیب کن و عدد کل را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ ۵+1 برابر 6 است.",
+        "incorrectTextFa": "مقدار پنج را با واحدهای اضافه ترکیب کن؛ فقط پنج را انتخاب نکن.",
+        "explanationFa": "ساختار ۵+1 مقدار 6 را نمایش می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-six-seven-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-six-seven-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005"
+      ],
+      "objective": "نمایش پنج‌تایی و 2 واحد اضافه را به نماد عدد 7 پیوند بده.",
+      "instruction": {
+        "textFa": "کدام عدد مقدار پنج برگ و دو برگ اضافه را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 7,
+          "assetId": "leaf.token",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            6,
+            7,
+            8
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 7,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-six-seven-001-a4-h1",
+          "level": 1,
+          "textFa": "یک گروه پنج‌تایی و 2 واحد اضافه را جدا ببین."
+        },
+        {
+          "hintId": "g1-world2-number-six-seven-001-a4-h2",
+          "level": 2,
+          "textFa": "پنج‌تایی را با 2 واحد اضافه ترکیب کن و عدد کل را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ ۵+2 برابر 7 است.",
+        "incorrectTextFa": "مقدار پنج را با واحدهای اضافه ترکیب کن؛ فقط پنج را انتخاب نکن.",
+        "explanationFa": "ساختار ۵+2 مقدار 7 را نمایش می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-six-seven-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-six-seven-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "FingerModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-005",
+        "MA-G1-TOOL-001"
+      ],
+      "objective": [
+        "context",
+        "object_representation"
+      ],
+      "instruction": {
+        "textFa": "در جعبهٔ اردو پنج نشانگر است و یک نشانگر دیگر هم می‌گذاریم؛ حالا چند نشانگر داریم؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 1,
+          "assetId": "token.default",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-six-seven-001-a5-h1",
+          "level": 1,
+          "textFa": "یک گروه 5‌تایی و یک گروه 1‌تایی داری."
+        },
+        {
+          "hintId": "g1-world2-number-six-seven-001-a5-h2",
+          "level": 2,
+          "textFa": "هر دو گروه را کنار هم بگذار و همه را یک‌بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 5 و 1 با هم 6 می‌شود.",
+        "incorrectTextFa": "واحد اضافه را جا نینداز؛ هر دو گروه را در تعداد کل وارد کن.",
+        "explanationFa": "ترکیب 5 و 1 مقدار 6 را می‌سازد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-six-seven-001-a5",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    }
+  ]
+}

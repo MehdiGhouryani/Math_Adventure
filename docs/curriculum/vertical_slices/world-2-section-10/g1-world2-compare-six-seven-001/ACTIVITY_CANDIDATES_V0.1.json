@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-compare-six-seven-001",
+  "noteFa": "این برش فقط دستهٔ بیشتر را در مجموعه‌های ۶ و ۷ تشخیص می‌دهد؛ نمادهای مقایسه، اندازه‌گیری و تقارن موضوع برش‌های مستقل هستند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-compare-six-seven-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "instruction": {
+        "textFa": "کدام دسته بیشتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 6,
+          "rightCount": 7,
+          "assetId": "bead.teal",
+          "leftLabelFa": "دستهٔ برگ‌ها",
+          "rightLabelFa": "دستهٔ مهره‌ها",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a1-h1",
+          "level": 1,
+          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+        },
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a1-h2",
+          "level": 2,
+          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
+        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
+        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-compare-six-seven-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی برای جفت‌کردن"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-compare-six-seven-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "instruction": {
+        "textFa": "کدام دسته بیشتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 7,
+          "rightCount": 6,
+          "assetId": "bead.teal",
+          "leftLabelFa": "دستهٔ مهره‌ها",
+          "rightLabelFa": "دستهٔ برگ‌ها",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "left_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a2-h1",
+          "level": 1,
+          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+        },
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a2-h2",
+          "level": 2,
+          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
+        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
+        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-compare-six-seven-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی برای جفت‌کردن"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-compare-six-seven-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "instruction": {
+        "textFa": "کدام دسته بیشتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 6,
+          "rightCount": 7,
+          "assetId": "bead.teal",
+          "leftLabelFa": "گروه نشان‌های آبی",
+          "rightLabelFa": "گروه نشان‌های سبز",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a3-h1",
+          "level": 1,
+          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+        },
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a3-h2",
+          "level": 2,
+          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
+        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
+        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-compare-six-seven-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی برای جفت‌کردن"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-compare-six-seven-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "instruction": {
+        "textFa": "کدام دسته بیشتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 7,
+          "rightCount": 6,
+          "assetId": "bead.teal",
+          "leftLabelFa": "گروه برگ‌ها",
+          "rightLabelFa": "گروه ستاره‌ها",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "left_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a4-h1",
+          "level": 1,
+          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+        },
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a4-h2",
+          "level": 2,
+          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
+        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
+        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-compare-six-seven-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی برای جفت‌کردن"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-compare-six-seven-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "instruction": {
+        "textFa": "کدام دسته بیشتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 6,
+          "rightCount": 7,
+          "assetId": "bead.teal",
+          "leftLabelFa": "گروه وسایل سبد",
+          "rightLabelFa": "گروه وسایل جعبه",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a5-h1",
+          "level": 1,
+          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+        },
+        {
+          "hintId": "g1-world2-compare-six-seven-001-a5-h2",
+          "level": 2,
+          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
+        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
+        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-compare-six-seven-001-a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "group_labels"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهره شمارشی برای جفت‌کردن"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          64,
+          70
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و مثال تألیفی اپ‌اند. Source Coverage بخش ۱۰ فقط پوشش کلی صفحات ۶۴ تا ۷۰ را ثبت می‌کند و هیچ Activity به تمرین صفحهٔ خاصی از کتاب نسبت داده نمی‌شود؛ راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    }
+  ]
+}
