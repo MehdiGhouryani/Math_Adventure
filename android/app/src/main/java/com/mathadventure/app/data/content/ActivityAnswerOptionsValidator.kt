@@ -147,18 +147,23 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "همه پاسخ‌های پذیرفته‌شده فعالیت $activityId باید در گزینه‌های الگو باشند."
                     }
                     val unit = prompt.repeatingUnit
-                    if (unit.isEmpty() || unit.size !in 1..4 || prompt.sequence.isEmpty()) {
-                        errors += "واحد تکرار و دنبالهٔ الگوی $activityId باید تعریف شده باشند."
-                    } else {
-                        val sequenceMatchesUnit = prompt.sequence.indices.all { index ->
-                            prompt.sequence[index] == unit[index % unit.size]
-                        }
-                        if (!sequenceMatchesUnit) {
-                            errors += "دنبالهٔ الگوی $activityId با واحد تکرار اعلام‌شده سازگار نیست."
-                        } else if (prompt.answerLabels.isEmpty()) {
-                            val nextExpected = unit[prompt.sequence.size % unit.size]
-                            if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(nextExpected)) {
-                                errors += "پاسخ ادامه الگوی $activityId با واحد تکرار سازگار نیست."
+                    // Older authored prompts may not declare a repeating unit. Preserve
+                    // compatibility for those records; enforce whole-sequence consistency
+                    // whenever the author explicitly supplies the unit.
+                    if (unit.isNotEmpty()) {
+                        if (unit.size !in 1..4 || prompt.sequence.isEmpty()) {
+                            errors += "واحد تکرار و دنبالهٔ الگوی $activityId باید معتبر باشند."
+                        } else {
+                            val sequenceMatchesUnit = prompt.sequence.indices.all { index ->
+                                prompt.sequence[index] == unit[index % unit.size]
+                            }
+                            if (!sequenceMatchesUnit) {
+                                errors += "دنبالهٔ الگوی $activityId با واحد تکرار اعلام‌شده سازگار نیست."
+                            } else if (prompt.answerLabels.isEmpty()) {
+                                val nextExpected = unit[prompt.sequence.size % unit.size]
+                                if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(nextExpected)) {
+                                    errors += "پاسخ ادامه الگو $activityId با واحد تکرار سازگار نیست."
+                                }
                             }
                         }
                     }
