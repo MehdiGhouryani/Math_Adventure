@@ -207,6 +207,7 @@ data class ActivityTask(
     val stageId: String = "guided_practice",
     val componentIds: List<String> = emptyList(),
     val sourceTracePages: List<Int> = emptyList(),
+    val audioAssetId: String? = null,
 )
 
 /**

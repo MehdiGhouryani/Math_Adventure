@@ -184,7 +184,13 @@ internal fun StageStoryCard(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 if (includeAudio && stage.audioScriptFa.isNotBlank()) {
-                    AudioInstruction(stage.audioScriptFa, isPaused = isPaused, compact = true)
+                    AudioInstruction(
+                        instructionFa = stage.audioScriptFa,
+                        audioAssetId = stage.audioAssetId,
+                        assetRole = "stage_narration",
+                        isPaused = isPaused,
+                        compact = true,
+                    )
                 }
                 TextButton(
                     onClick = { expanded = !expanded },
@@ -259,24 +265,49 @@ internal fun MascotGuide(
 }
 
 @Composable
-internal fun AudioInstruction(instructionFa: String, isPaused: Boolean = false, compact: Boolean = false) {
+internal fun AudioInstruction(
+    instructionFa: String,
+    audioAssetId: String? = null,
+    assetRole: String = "activity_instruction",
+    isPaused: Boolean = false,
+    compact: Boolean = false,
+) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val bundledPlayer = remember(context) { BundledAudioPlayer(context.assets) }
+    val bundledAudioAvailable = remember(audioAssetId, assetRole, instructionFa, bundledPlayer) {
+        bundledPlayer.canPlay(audioAssetId, assetRole, instructionFa)
+    }
     var engine by remember { mutableStateOf<TextToSpeech?>(null) }
     var isReady by remember { mutableStateOf(false) }
     var isEnabled by rememberSaveable { mutableStateOf(true) }
     var availabilityMessage by remember { mutableStateOf("") }
 
+    val speakFallback = {
+        val tts = engine
+        if (!isPaused && isEnabled && isReady && tts != null && instructionFa.isNotBlank()) {
+            tts.speak(instructionFa, TextToSpeech.QUEUE_FLUSH, null, "math-adventure-instruction")
+        }
+    }
+    val playInstruction = {
+        if (!isPaused && isEnabled && instructionFa.isNotBlank()) {
+            val started = bundledPlayer.play(audioAssetId, assetRole, instructionFa, speakFallback)
+            if (!started) speakFallback()
+        }
+    }
+
+    DisposableEffect(bundledPlayer) {
+        onDispose { bundledPlayer.release() }
+    }
     DisposableEffect(context) {
         var created: TextToSpeech? = null
         created = TextToSpeech(context) { status ->
             val tts = created
             if (status == TextToSpeech.SUCCESS && tts != null) {
                 val languageStatus = tts.setLanguage(Locale("fa", "IR"))
-                val languageReady = languageStatus != TextToSpeech.LANG_MISSING_DATA &&
+                isReady = languageStatus != TextToSpeech.LANG_MISSING_DATA &&
                     languageStatus != TextToSpeech.LANG_NOT_SUPPORTED
-                isReady = languageReady
-                availabilityMessage = if (languageReady) "" else "صدای فارسی در این دستگاه در دسترس نیست؛ متن دستور نمایش داده می‌شود."
+                availabilityMessage = if (isReady) "" else "صدای فارسی در این دستگاه در دسترس نیست؛ متن دستور نمایش داده می‌شود."
             } else {
                 isReady = false
                 availabilityMessage = "موتور گفتار در دسترس نیست؛ متن دستور نمایش داده می‌شود."
@@ -290,14 +321,18 @@ internal fun AudioInstruction(instructionFa: String, isPaused: Boolean = false, 
             isReady = false
         }
     }
-
     LaunchedEffect(isPaused) {
-        if (isPaused) engine?.stop()
+        if (isPaused) {
+            engine?.stop()
+            bundledPlayer.stop()
+        }
     }
-
-    DisposableEffect(lifecycleOwner, engine) {
+    DisposableEffect(lifecycleOwner, engine, bundledPlayer) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) engine?.stop()
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                engine?.stop()
+                bundledPlayer.stop()
+            }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -310,43 +345,39 @@ internal fun AudioInstruction(instructionFa: String, isPaused: Boolean = false, 
     ) {
         if (compact) {
             TextButton(
-                onClick = {
-                    val tts = engine
-                    if (!isPaused && isEnabled && isReady && tts != null) {
-                        tts.speak(instructionFa, TextToSpeech.QUEUE_FLUSH, null, "math-adventure-instruction")
-                    }
-                },
-                enabled = !isPaused && isEnabled && isReady && instructionFa.isNotBlank(),
+                onClick = { playInstruction() },
+                enabled = !isPaused && isEnabled && instructionFa.isNotBlank() && (bundledAudioAvailable || isReady),
                 modifier = Modifier.size(48.dp).semantics { contentDescription = "پخش دستور صوتی" },
             ) { Text("🔊", fontSize = 22.sp) }
             TextButton(
                 onClick = {
                     isEnabled = !isEnabled
-                    if (!isEnabled) engine?.stop()
+                    if (!isEnabled) {
+                        engine?.stop()
+                        bundledPlayer.stop()
+                    }
                 },
                 modifier = Modifier.size(48.dp).semantics { contentDescription = if (isEnabled) "خاموش کردن صدا" else "روشن کردن صدا" },
             ) { Text(if (isEnabled) "🔇" else "🔈", fontSize = 21.sp) }
         } else {
             ReplayAudioButton(
-                onReplay = {
-                    val tts = engine
-                    if (!isPaused && isEnabled && isReady && tts != null) {
-                        tts.speak(instructionFa, TextToSpeech.QUEUE_FLUSH, null, "math-adventure-instruction")
-                    }
-                },
-                enabled = !isPaused && isEnabled && isReady && instructionFa.isNotBlank(),
+                onReplay = { playInstruction() },
+                enabled = !isPaused && isEnabled && instructionFa.isNotBlank() && (bundledAudioAvailable || isReady),
                 modifier = Modifier.weight(1f),
             )
             TextButton(
                 onClick = {
                     isEnabled = !isEnabled
-                    if (!isEnabled) engine?.stop()
+                    if (!isEnabled) {
+                        engine?.stop()
+                        bundledPlayer.stop()
+                    }
                 },
                 modifier = Modifier.height(48.dp),
             ) { Text(if (isEnabled) "خاموش‌کردن صدا" else "روشن‌کردن صدا") }
         }
     }
-    if (!compact && !isReady && availabilityMessage.isNotBlank()) {
+    if (!compact && !isReady && !bundledAudioAvailable && availabilityMessage.isNotBlank()) {
         Text(availabilityMessage, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
     }
 }

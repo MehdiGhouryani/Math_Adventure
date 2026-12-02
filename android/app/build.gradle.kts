@@ -21,6 +21,10 @@ android {
         compose = true
     }
 
+    androidResources {
+        noCompress += listOf("mp3", "ogg", "wav")
+    }
+
     buildTypes {
         getByName("debug") { isMinifyEnabled = false }
         getByName("release") {

@@ -242,7 +242,13 @@ internal fun PilotActivityScreen(
                                 color = AdventurePalette.ink,
                             )
                         }
-                        AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)
+                        AudioInstruction(
+                            instructionFa = task.instructionFa,
+                            audioAssetId = task.audioAssetId,
+                            assetRole = "activity_instruction",
+                            isPaused = isPaused,
+                            compact = true,
+                        )
                     }
                     PauseResumeControls(isPaused = isPaused, onToggle = {
                         isPaused = !isPaused

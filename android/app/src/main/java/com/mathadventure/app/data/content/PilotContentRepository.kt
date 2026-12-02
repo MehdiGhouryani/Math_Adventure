@@ -79,6 +79,7 @@ class PilotContentRepository(
                     evidencePlanFa = stage.optString("evidencePlanFa"),
                     interactionPlanFa = stage.optString("interactionPlanFa"),
                     audioScriptFa = stage.optString("audioScriptFa"),
+                    audioAssetId = stage.optString("audioAssetId").takeIf { it.isNotBlank() && it != "null" },
                     accessibilityFa = stage.optString("accessibilityFa"),
                     contentReadiness = stage.optString("contentReadiness", "content_draft_requires_review"),
                     educationalReviewStatus = stage.optString("educationalReviewStatus", "draft_requires_educator_review"),
@@ -379,6 +380,7 @@ class PilotContentRepository(
             stageId = activity.optString("stageId", "guided_practice"),
             componentIds = activity.optJSONArray("componentIds")?.toStringList().orEmpty(),
             sourceTracePages = sourceTrace?.optJSONArray("printedPages")?.intList().orEmpty(),
+            audioAssetId = instruction.optString("audioAssetId").takeIf { it.isNotBlank() && it != "null" },
         )
     }
 

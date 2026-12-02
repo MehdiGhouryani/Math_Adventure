@@ -44,6 +44,7 @@ data class LessonStageContent(
     val accessibilityFa: String = "",
     val contentReadiness: String = "content_draft_requires_review",
     val educationalReviewStatus: String = "draft_requires_educator_review",
+    val audioAssetId: String? = null,
 )
 
 data class PilotContentPack(
