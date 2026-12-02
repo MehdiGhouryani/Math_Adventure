@@ -48,8 +48,13 @@ if 'showPromptText = !visualFirst' not in render:
     errors.append('long board prompt text is not hidden in visual-first mode')
 if 'if (!isVisualFirstStage)' not in pilot or 'Text(\n                                task.instructionFa' not in pilot:
     errors.append('full activity instruction must be hidden in default visual-first layout')
-if 'AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)' not in pilot:
-    errors.append('full task instruction is no longer available through compact audio')
+if 'audioAssetId = task.audioAssetId' not in pilot or 'assetRole = "activity_instruction"' not in pilot:
+    errors.append('activity audio asset reference is not wired through the content model')
+if 'audioAssetId = stage.audioAssetId' not in comp or 'assetRole = "stage_narration"' not in comp:
+    errors.append('stage narration audio asset reference is not wired through the content model')
+player=(ui/'BundledAudioPlayer.kt').read_text(encoding='utf-8')
+for token in ('BundledAudioPlayer(context.assets)', 'onPlaybackError = speakFallback', 'setOf("approved", "published")'):
+    if token not in comp + player: errors.append(f'approved bundled audio playback/fallback wiring missing: {token}')
 if 'contentDescription = "پخش دستور صوتی"' not in comp:
     errors.append('icon-only audio lacks accessible name')
 if 'AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)' not in pilot:
