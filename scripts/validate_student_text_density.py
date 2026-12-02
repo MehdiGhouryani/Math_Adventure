@@ -46,6 +46,8 @@ if 'PromptVisualCue(symbol: String' in render or any(symbol in render for symbol
     errors.append('emoji-based activity prompt cues remain in the renderer')
 if 'showPromptText = !visualFirst' not in render:
     errors.append('long board prompt text is not hidden in visual-first mode')
+if 'if (!isVisualFirstStage)' not in pilot or 'Text(\n                                task.instructionFa' not in pilot:
+    errors.append('full activity instruction must be hidden in default visual-first layout')
 if 'AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)' not in pilot:
     errors.append('full task instruction is no longer available through compact audio')
 if 'contentDescription = "پخش دستور صوتی"' not in comp:
