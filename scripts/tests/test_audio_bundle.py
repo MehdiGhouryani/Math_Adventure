@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+import sys
 import zipfile
 from pathlib import Path
 
@@ -12,11 +13,12 @@ SCRIPT = ROOT / "validate_audio_bundle.py"
 SCHEMA_PATH = ROOT.parent / "contracts" / "audio-asset-manifest.schema.json"
 spec = importlib.util.spec_from_file_location("audio_bundle_importer", SCRIPT)
 module = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = module
 spec.loader.exec_module(module)
 
 
 def valid_fixture():
-    audio = b"ID3" + bytes([4, 0, 0, 0, 0, 0, 0, 0])
+    audio = b"ID3" + bytes(500)
     digest = hashlib.sha256(audio).hexdigest()
     pack = {
         "contentReleaseId": "test-release-draft-01",
