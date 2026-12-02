@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,10 +39,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -79,6 +85,47 @@ import com.mathadventure.app.ui.components.PlayfulErrorState
 import com.mathadventure.app.ui.components.PlayfulLoadingState
 import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
+
+
+@Composable
+private fun MapNavigationGlyph() {
+    Canvas(Modifier.size(22.dp).clearAndSetSemantics { }) {
+        val strokeWidth = 2.dp.toPx()
+        val outline = Path().apply {
+            moveTo(size.width * 0.12f, size.height * 0.22f)
+            lineTo(size.width * 0.36f, size.height * 0.12f)
+            lineTo(size.width * 0.65f, size.height * 0.25f)
+            lineTo(size.width * 0.88f, size.height * 0.14f)
+            lineTo(size.width * 0.88f, size.height * 0.78f)
+            lineTo(size.width * 0.65f, size.height * 0.9f)
+            lineTo(size.width * 0.36f, size.height * 0.78f)
+            lineTo(size.width * 0.12f, size.height * 0.88f)
+            close()
+        }
+        drawPath(outline, AdventurePalette.tealDark, style = Stroke(strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        drawLine(AdventurePalette.tealDark, androidx.compose.ui.geometry.Offset(size.width * 0.36f, size.height * 0.12f), androidx.compose.ui.geometry.Offset(size.width * 0.36f, size.height * 0.78f), strokeWidth)
+        drawLine(AdventurePalette.tealDark, androidx.compose.ui.geometry.Offset(size.width * 0.65f, size.height * 0.25f), androidx.compose.ui.geometry.Offset(size.width * 0.65f, size.height * 0.9f), strokeWidth)
+    }
+}
+
+@Composable
+private fun ReviewNavigationGlyph() {
+    Canvas(Modifier.size(22.dp).clearAndSetSemantics { }) {
+        val strokeWidth = 2.dp.toPx()
+        val centerX = size.width / 2f
+        val page = Path().apply {
+            moveTo(centerX, size.height * 0.24f)
+            cubicTo(size.width * 0.34f, size.height * 0.12f, size.width * 0.17f, size.height * 0.16f, size.width * 0.1f, size.height * 0.24f)
+            lineTo(size.width * 0.1f, size.height * 0.78f)
+            cubicTo(size.width * 0.3f, size.height * 0.7f, size.width * 0.42f, size.height * 0.75f, centerX, size.height * 0.88f)
+            cubicTo(size.width * 0.58f, size.height * 0.75f, size.width * 0.7f, size.height * 0.7f, size.width * 0.9f, size.height * 0.78f)
+            lineTo(size.width * 0.9f, size.height * 0.24f)
+            cubicTo(size.width * 0.83f, size.height * 0.16f, size.width * 0.66f, size.height * 0.12f, centerX, size.height * 0.24f)
+        }
+        drawPath(page, AdventurePalette.tealDark, style = Stroke(strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        drawLine(AdventurePalette.tealDark, androidx.compose.ui.geometry.Offset(centerX, size.height * 0.24f), androidx.compose.ui.geometry.Offset(centerX, size.height * 0.88f), strokeWidth)
+    }
+}
 
 @Composable
 internal fun HomeScreen(
@@ -221,14 +268,24 @@ internal fun HomeScreen(
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
-                ) { Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge) }
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        MapNavigationGlyph()
+                        Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge)
+                    }
+                }
                 OutlinedButton(
                     onClick = onOpenReview,
                     enabled = canStart,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),
-                ) { Text("مرور تمرین‌ها", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink) }
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        ReviewNavigationGlyph()
+                        Text("مرور تمرین‌ها", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
+                    }
+                }
             }
             TextButton(
                 onClick = onOpenVerticalSlice,
