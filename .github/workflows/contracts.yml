@@ -52,6 +52,8 @@ jobs:
         run: python scripts/validate_grade1_curriculum_map.py
       - name: Audit World 1 pedagogical alignment and enforce trace integrity
         run: python scripts/audit_pedagogical_alignment.py --strict-trace
+      - name: Audit activity skill traces against the source-section register
+        run: python scripts/audit_curriculum_source_trace.py
       - name: Test Android environment doctor
         run: python scripts/test_android_doctor.py
       - name: Validate Android foundation wiring (static)
