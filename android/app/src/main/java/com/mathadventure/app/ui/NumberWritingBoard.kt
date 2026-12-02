@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -94,10 +95,10 @@ internal fun NumberWritingBoard(
                 .border(1.dp, AdventurePalette.border, RoundedCornerShape(22.dp))
                 .semantics {
                     contentDescription = "بوم نوشتن رقم $persianNumber"
-                    stateDescription = if (hasTrace) {
-                        "${strokes.size.toTracePersianDigits()} بخش از مسیر ثبت شده است."
-                    } else {
-                        "هنوز مسیری رسم نشده است."
+                    stateDescription = buildString {
+                        append(if (hasTrace) "${strokes.size.toTracePersianDigits()} بخش از مسیر ثبت شده است. " else "هنوز مسیری رسم نشده است. ")
+                        append("برای ثبت مسیر، انگشت را از نقطهٔ شروع تا پایان بکش. این تمرین ردگیری هدایت‌شده است، نه سنجش دست‌خط آزاد.")
+                        append(" این بوم در نسخهٔ فعلی به لمس پیوسته نیاز دارد؛ روش جایگزین، کارت فیزیکی رقم با همراهی آموزگار است.")
                     }
                 }
                 .pointerInput(number, canDraw) {
@@ -202,7 +203,7 @@ internal fun NumberWritingBoard(
                     onDraftChanged(NumberTraceDraftCodec.encode(updated))
                 },
                 enabled = enabled && strokes.isNotEmpty(),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) { Text("بازگردانی") }
             OutlinedButton(
                 onClick = {
@@ -211,13 +212,13 @@ internal fun NumberWritingBoard(
                     onDraftChanged("")
                 },
                 enabled = enabled && (strokes.isNotEmpty() || activePoints.isNotEmpty()),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) { Text("پاک‌کردن") }
         }
         Button(
             onClick = { onSubmit(strokes) },
             enabled = enabled && strokes.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) { Text("بررسی مسیر", fontSize = 16.sp) }
     }
 }

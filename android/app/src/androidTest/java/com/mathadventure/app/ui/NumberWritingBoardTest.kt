@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.core.learning.NumberTraceDraftCodec
 import com.mathadventure.app.core.learning.NumberTraceStroke
@@ -68,6 +70,26 @@ class NumberWritingBoardTest {
             assertEquals(NumberTraceTemplates.pointsFor(1).first().y, submitted!!.first().points.first().y, 0.04f)
             assertEquals(NumberTraceTemplates.pointsFor(1).last().y, submitted!!.first().points.last().y, 0.04f)
         }
+    }
+
+    @Test
+    fun traceActionsMeetMinimumTouchTarget() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    NumberWritingBoard(
+                        number = 1,
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = {},
+                        onSubmit = {},
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithText("بازگردانی").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("پاک‌کردن").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("بررسی مسیر").assertHeightIsAtLeast(48.dp)
     }
 
     @Test
