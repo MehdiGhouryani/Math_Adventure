@@ -69,8 +69,8 @@ for folder,lesson_id,section,pages,skills,max_set in LESSONS:
         linked_skills={sid for aid in refs for sid in byid[aid].get("skillIds",[])}
         if refs and linked_skills!=set(s.get("skillIds",[])):
             fail(f"{lesson_id}: Stage {s['key']} skills do not match linked Activity evidence")
-        if s["key"]=="hands_on" and not refs and s.get("interaction",{}).get("mode")!="offline_manipulative":
-            fail(f"{lesson_id}: hands_on stage without Activity must be explicitly physical")
+        if s["key"]=="hands_on" and (refs or s.get("interaction",{}).get("mode")!="offline_manipulative"):
+            fail(f"{lesson_id}: hands_on must be physical and must not contain a digital Attempt")
     if len(linked)!=5 or len(set(linked))!=5 or set(linked)!=set(byid):
         fail(f"{lesson_id}: each Candidate Activity must be linked exactly once")
     for a in acts:

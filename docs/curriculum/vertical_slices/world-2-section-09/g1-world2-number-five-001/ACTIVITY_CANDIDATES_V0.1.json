@@ -8,7 +8,7 @@
     {
       "activityId": "g1-world2-number-five-001-a1",
       "version": 1,
-      "stageId": "hands_on",
+      "stageId": "visual_representation",
       "componentIds": [
         "CombineGroupsBoard",
         "ObjectGroupModel",
@@ -394,7 +394,7 @@
             4,
             5
           ],
-          "visualMode": "grid"
+          "visualMode": "tally"
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"

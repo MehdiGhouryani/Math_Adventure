@@ -8,7 +8,7 @@
     {
       "activityId": "g1-world2-zero-001-a1",
       "version": 1,
-      "stageId": "hands_on",
+      "stageId": "visual_representation",
       "componentIds": [
         "RemoveObjectsBoard",
         "ObjectGroupModel",

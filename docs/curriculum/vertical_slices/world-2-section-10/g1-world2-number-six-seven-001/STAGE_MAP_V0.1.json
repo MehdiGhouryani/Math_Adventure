@@ -67,30 +67,21 @@
     {
       "step": 2,
       "key": "hands_on",
-      "titleFa": "۲. تجربهٔ عینی",
+      "titleFa": "۲. تجربهٔ فیزیکی با اشیای واقعی",
       "status": "draft",
-      "objectiveFa": "یک گروه پنج‌تایی را با یک واحد اضافه ترکیب کن و شش بساز.",
-      "experienceFa": "پنج مهره به‌صورت گروه اصلی و یک مهره جدا نمایش داده می‌شود.",
+      "objectiveFa": "پنج مهرهٔ واقعی را با یک یا دو مهرهٔ دیگر ترکیب کن و شش یا هفت بساز.",
+      "experienceFa": "این مرحله با اشیای واقعی، بیرون از اپ و بدون Attempt یا امتیازدهی انجام می‌شود.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
       ],
       "audioRequired": false,
-      "activityIds": [
-        "g1-world2-number-six-seven-001-a1"
-      ],
-      "skillIds": [
-        "MA-G1-NUM-005",
-        "MA-G1-TOOL-001"
-      ],
+      "activityIds": [],
+      "skillIds": [],
       "interaction": {
-        "type": "combine_groups",
-        "firstCount": 5,
-        "secondCount": 1,
-        "total": 6
+        "mode": "offline_manipulative"
       },
-      "hookTitleFa": "۲. تجربهٔ عینی",
+      "hookTitleFa": "با اشیای واقعی دست‌ورزی کن",
       "narrativeFa": "پنج مهره به‌صورت گروه اصلی و یک مهره جدا نمایش داده می‌شود.",
       "childPromptFa": "تجربه با اشیای قابل جابه‌جایی و مشاهدهٔ رابطه.",
       "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
@@ -119,6 +110,7 @@
       ],
       "audioRequired": false,
       "activityIds": [
+        "g1-world2-number-six-seven-001-a1",
         "g1-world2-number-six-seven-001-a2"
       ],
       "skillIds": [

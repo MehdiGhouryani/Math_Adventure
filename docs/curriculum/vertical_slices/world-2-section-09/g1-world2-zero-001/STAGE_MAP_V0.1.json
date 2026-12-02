@@ -68,31 +68,21 @@
     {
       "step": 2,
       "key": "hands_on",
-      "titleFa": "۲. تجربهٔ عینی",
+      "titleFa": "۲. تجربهٔ فیزیکی با اشیای واقعی",
       "status": "draft",
-      "objectiveFa": "آخرین شیء را از مجموعه بردار و خالی‌شدن آن را مشاهده کن.",
-      "experienceFa": "یک مهره در سینی است؛ کودک همان مهره را به بیرون منتقل می‌کند.",
+      "objectiveFa": "آخرین شیء را از مجموعهٔ واقعی بردار و خالی‌شدن آن را مشاهده کن.",
+      "experienceFa": "این مرحله با اشیای واقعی، بیرون از اپ و بدون Attempt یا امتیازدهی انجام می‌شود.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
       ],
       "audioRequired": false,
-      "activityIds": [
-        "g1-world2-zero-001-a1"
-      ],
-      "skillIds": [
-        "MA-G1-NUM-004",
-        "MA-G1-CNT-002",
-        "MA-G1-SUB-001"
-      ],
+      "activityIds": [],
+      "skillIds": [],
       "interaction": {
-        "type": "remove_objects",
-        "totalCount": 1,
-        "removedCount": 1,
-        "expectedRemaining": 0
+        "mode": "offline_manipulative"
       },
-      "hookTitleFa": "۲. تجربهٔ عینی",
+      "hookTitleFa": "با اشیای واقعی دست‌ورزی کن",
       "narrativeFa": "یک مهره در سینی است؛ کودک همان مهره را به بیرون منتقل می‌کند.",
       "childPromptFa": "تجربهٔ عینی با اشیای قابل جابه‌جایی و فرصت مشاهده.",
       "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
@@ -121,14 +111,16 @@
       ],
       "audioRequired": false,
       "activityIds": [
+        "g1-world2-zero-001-a1",
         "g1-world2-zero-001-a2"
       ],
       "skillIds": [
+        "MA-G1-CNT-002",
         "MA-G1-NUM-004",
-        "MA-G1-CNT-002"
+        "MA-G1-SUB-001"
       ],
       "interaction": {
-        "type": "count_objects",
+        "type": "remove_objects",
         "responseMode": "tap_select"
       },
       "hookTitleFa": "۳. بازنمایی دیداری",

@@ -67,30 +67,21 @@
     {
       "step": 2,
       "key": "hands_on",
-      "titleFa": "۲. تجربهٔ عینی",
+      "titleFa": "۲. تجربهٔ فیزیکی با اشیای واقعی",
       "status": "draft",
-      "objectiveFa": "با جفت‌کردن مهره‌ها دو مجموعه را مقایسه کن و عضو اضافه را پیدا کن.",
-      "experienceFa": "شش مهره در یک گروه و هفت مهره در گروه دیگر است؛ هر عضو با یکی از گروه مقابل جفت می‌شود.",
+      "objectiveFa": "دو مجموعهٔ واقعی را با جفت‌کردن یک‌به‌یک مقایسه کن و عضو جفت‌نشده را پیدا کن.",
+      "experienceFa": "این مرحله با اشیای واقعی، بیرون از اپ و بدون Attempt یا امتیازدهی انجام می‌شود.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
       ],
       "audioRequired": false,
-      "activityIds": [
-        "g1-world2-compare-six-seven-001-a1"
-      ],
-      "skillIds": [
-        "MA-G1-CMP-001",
-        "MA-G1-CNT-005"
-      ],
+      "activityIds": [],
+      "skillIds": [],
       "interaction": {
-        "type": "compare_sets",
-        "leftCount": 6,
-        "rightCount": 7,
-        "interactionKind": "match_one_to_one"
+        "mode": "offline_manipulative"
       },
-      "hookTitleFa": "۲. تجربهٔ عینی",
+      "hookTitleFa": "با اشیای واقعی دست‌ورزی کن",
       "narrativeFa": "شش مهره در یک گروه و هفت مهره در گروه دیگر است؛ هر عضو با یکی از گروه مقابل جفت می‌شود.",
       "childPromptFa": "تجربه با اشیای قابل جابه‌جایی و مشاهدهٔ رابطه.",
       "hintFa": "به گروه اصلی و واحدهای اضافه نگاه کن.",
@@ -119,6 +110,7 @@
       ],
       "audioRequired": false,
       "activityIds": [
+        "g1-world2-compare-six-seven-001-a1",
         "g1-world2-compare-six-seven-001-a2"
       ],
       "skillIds": [

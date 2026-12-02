@@ -68,31 +68,21 @@
     {
       "step": 2,
       "key": "hands_on",
-      "titleFa": "۲. تجربهٔ عینی",
+      "titleFa": "۲. تجربهٔ فیزیکی با اشیای واقعی",
       "status": "draft",
-      "objectiveFa": "دو گروه واقعی را ترکیب کن و یک مجموعهٔ پنج‌تایی بساز.",
-      "experienceFa": "کودک دو برگ و سه برگ را در سینی مشترک قرار می‌دهد.",
+      "objectiveFa": "دو گروه واقعی را با اشیای شمارشی ترکیب کن و یک مجموعهٔ پنج‌تایی بساز.",
+      "experienceFa": "این مرحله با اشیای واقعی، بیرون از اپ و بدون Attempt یا امتیازدهی انجام می‌شود.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
       ],
       "audioRequired": false,
-      "activityIds": [
-        "g1-world2-number-five-001-a1"
-      ],
-      "skillIds": [
-        "MA-G1-NUM-003",
-        "MA-G1-CNT-002",
-        "MA-G1-ADD-001"
-      ],
+      "activityIds": [],
+      "skillIds": [],
       "interaction": {
-        "type": "combine_groups",
-        "firstCount": 2,
-        "secondCount": 3,
-        "total": 5
+        "mode": "offline_manipulative"
       },
-      "hookTitleFa": "۲. تجربهٔ عینی",
+      "hookTitleFa": "با اشیای واقعی دست‌ورزی کن",
       "narrativeFa": "کودک دو برگ و سه برگ را در سینی مشترک قرار می‌دهد.",
       "childPromptFa": "تجربهٔ عینی با اشیای قابل جابه‌جایی و فرصت مشاهده.",
       "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
@@ -121,12 +111,13 @@
       ],
       "audioRequired": false,
       "activityIds": [
+        "g1-world2-number-five-001-a1",
         "g1-world2-number-five-001-a2"
       ],
       "skillIds": [
-        "MA-G1-NUM-003",
+        "MA-G1-ADD-001",
         "MA-G1-CNT-002",
-        "MA-G1-ADD-001"
+        "MA-G1-NUM-003"
       ],
       "interaction": {
         "type": "combine_groups",
@@ -247,7 +238,8 @@
       ],
       "interaction": {
         "type": "data_grid",
-        "responseMode": "tap_select"
+        "responseMode": "tap_select",
+        "visualMode": "tally"
       },
       "hookTitleFa": "۶. انتقال نزدیک",
       "narrativeFa": "نمایش از قاب/انگشت به چوب‌خط تغییر می‌کند؛ مقدار ثابت است.",
