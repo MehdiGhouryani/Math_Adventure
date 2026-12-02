@@ -4,8 +4,8 @@
 
 | Component | Role in v0.36 | Status |
 |---|---|---|
-| `StageSceneIllustration` | انتخاب و نمایش تصویر صحنه بر اساس Lesson ID | Implemented; assets bundled |
-| `EarlyStageScene` | نمایش تصویر در Hands-on و Visual Representation | Implemented; no Runtime verification |
+| `StageSceneIllustration` | انتخاب و نمایش تصویر صحنه بر اساس Lesson ID | World 1 scene assets + shared World 2 camp identity; mapping covered by Instrumentation test |
+| `EarlyStageScene` | نمایش Scene در Hands-on و Visual Representation | Reuses shared lesson-scene mapping; concept-specific objects remain in Compose Boards |
 | `StageStoryCard` | تصویر بزرگ، دعوت کوتاه، صوت و داستان بازشونده | Implemented |
 | `LessonStageProgress` | مسیر هفت‌مرحله‌ای با نشانگرهای کم‌ارتفاع | Implemented; stage statuses retained in semantics |
 | `AudioInstruction(compact=true)` | پخش فایل صوتی تأییدشدهٔ بسته با fallback به TTS فارسی؛ کنترل ۴۸dp و نام دسترس‌پذیر | Runtime wired; bundled asset install and device playback require release verification |
