@@ -85,7 +85,8 @@
             "shape_question",
             "story_choice",
             "category_sort",
-            "trace_number"
+            "trace_number",
+            "compare_lengths"
           ]
         },
         "promptData": {
@@ -661,6 +662,78 @@
                   },
                   "templateVersion": {
                     "const": "fa-grade1-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "compare_lengths"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "leftLengthUnits",
+                  "rightLengthUnits",
+                  "leftLabelFa",
+                  "rightLabelFa",
+                  "questionFa",
+                  "answerOptions",
+                  "visualMode"
+                ],
+                "properties": {
+                  "leftLengthUnits": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "rightLengthUnits": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "leftLabelFa": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "rightLabelFa": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  },
+                  "answerOptions": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "left_longer",
+                        "right_longer",
+                        "equal"
+                      ]
+                    }
+                  },
+                  "visualMode": {
+                    "const": "equal_unit_bars"
                   }
                 }
               }

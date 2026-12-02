@@ -166,6 +166,7 @@ object ActivityContentValidator {
         is ActivityPrompt.MakeQuantity -> "make_quantity"
         is ActivityPrompt.ContinuePattern -> "continue_pattern"
         is ActivityPrompt.CompareSets -> prompt.interactionKind
+        is ActivityPrompt.CompareLengths -> "compare_lengths"
         is ActivityPrompt.NumberNeighbor -> "number_neighbor"
         is ActivityPrompt.CombineGroups -> "combine_groups"
         is ActivityPrompt.RemoveObjects -> "remove_objects"

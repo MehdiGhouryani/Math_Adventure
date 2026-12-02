@@ -49,6 +49,17 @@ sealed interface ActivityPrompt {
         val interactionKind: String = "compare_sets",
     ) : ActivityPrompt
 
+    /** Pairwise length comparison using equal-sized visual units and a shared start edge. */
+    data class CompareLengths(
+        val leftLengthUnits: Int,
+        val rightLengthUnits: Int,
+        val leftLabelFa: String,
+        val rightLabelFa: String,
+        val questionFa: String,
+        val answerOptions: List<String>,
+        val visualMode: String = "equal_unit_bars",
+    ) : ActivityPrompt
+
     data class NumberNeighbor(
         val shownNumber: Int,
         val relation: NumberRelation,

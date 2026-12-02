@@ -40,6 +40,19 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "همه پاسخ‌های پذیرفته‌شده فعالیت $activityId باید در گزینه‌ها باشند."
                     }
                 }
+                is ActivityPrompt.CompareLengths -> {
+                    val correct = when {
+                        prompt.leftLengthUnits > prompt.rightLengthUnits -> "left_longer"
+                        prompt.rightLengthUnits > prompt.leftLengthUnits -> "right_longer"
+                        else -> "equal"
+                    }
+                    if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(correct)) {
+                        errors += "پاسخ مقایسه طول در فعالیت $activityId با واحدهای دیداری سازگار نیست."
+                    }
+                    if (expected is ExpectedAnswer.ExactChoice && !prompt.answerOptions.containsAll(expected.acceptedValues)) {
+                        errors += "پاسخ مورد انتظار فعالیت $activityId در گزینه‌های مقایسه طول وجود ندارد."
+                    }
+                }
                 is ActivityPrompt.NumberNeighbor -> {
                     val correct = if (prompt.relation == NumberRelation.BEFORE) prompt.shownNumber - 1 else prompt.shownNumber + 1
                     if (correct !in 0..20) errors += "پاسخ همسایه عدد در فعالیت $activityId خارج از محدوده ۰ تا ۲۰ است."

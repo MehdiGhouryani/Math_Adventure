@@ -57,6 +57,13 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.answerOptions.size !in 2..3 || prompt.answerOptions.toSet().size != prompt.answerOptions.size) errors += "گزینه‌های مقایسه $activityId باید ۲ یا ۳ مورد یکتا باشند."
                     if (!prompt.answerOptions.all { it in setOf("left_more", "right_more", "equal") }) errors += "گزینه مقایسه ناشناخته در $activityId."
                 }
+                is ActivityPrompt.CompareLengths -> {
+                    if (prompt.leftLengthUnits !in 1..5 || prompt.rightLengthUnits !in 1..5) errors += "طول‌های $activityId باید بین ۱ تا ۵ واحد باشند."
+                    if (prompt.leftLabelFa.isBlank() || prompt.rightLabelFa.isBlank()) errors += "برچسب دو نوار در $activityId نباید خالی باشد."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش مقایسه طول $activityId خالی است."
+                    if (prompt.visualMode != "equal_unit_bars") errors += "روش نمایش طول در $activityId پشتیبانی نمی‌شود."
+                    if (prompt.answerOptions.size != 3 || prompt.answerOptions.toSet().size != 3 || prompt.answerOptions.toSet() != setOf("left_longer", "right_longer", "equal")) errors += "گزینه‌های مقایسه طول $activityId باید سه حالت بلندتر بودن نوار اول/دوم و هم‌اندازه بودن را داشته باشند."
+                }
                 is ActivityPrompt.NumberNeighbor -> {
                     if (prompt.shownNumber !in 1..20) errors += "عدد مبنا در $activityId خارج از محدوده Pilot یعنی ۱ تا ۲۰ است."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های عددی $activityId نامعتبرند."

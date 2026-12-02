@@ -105,6 +105,34 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun compareLengthsAcceptsCorrectLongerChoice() {
+        val prompt = ActivityPrompt.CompareLengths(
+            leftLengthUnits = 2,
+            rightLengthUnits = 4,
+            leftLabelFa = "نوار آبی",
+            rightLabelFa = "نوار سبز",
+            questionFa = "کدام نوار بلندتر است؟",
+            answerOptions = listOf("left_longer", "right_longer", "equal"),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("right_longer")))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun compareLengthsAcceptsEqualLengthAndRejectsWrongComparison() {
+        val equal = ActivityPrompt.CompareLengths(3, 3, "نوار اول", "نوار دوم", "کدام نوار بلندتر است؟", listOf("left_longer", "right_longer", "equal"))
+        assertTrue(validate(equal, ExpectedAnswer.ExactChoice(setOf("equal"))).isEmpty())
+        val wrong = ActivityPrompt.CompareLengths(2, 4, "نوار اول", "نوار دوم", "کدام نوار بلندتر است؟", listOf("left_longer", "right_longer", "equal"))
+        assertTrue(validate(wrong, ExpectedAnswer.ExactChoice(setOf("left_longer"))).any { it.contains("واحدهای دیداری سازگار نیست") })
+    }
+
+    @Test
+    fun compareLengthsRejectsOutOfRangeUnits() {
+        val prompt = ActivityPrompt.CompareLengths(0, 6, "نوار اول", "نوار دوم", "کدام نوار بلندتر است؟", listOf("left_longer", "right_longer", "equal"))
+        assertFalse(validate(prompt, ExpectedAnswer.ExactChoice(setOf("right_longer"))).isEmpty())
+    }
+
+    @Test
     fun compareSetsAcceptsEqualityAnswerWhenVisibleCountsAreEqual() {
         val prompt = ActivityPrompt.CompareSets(
             leftCount = 3,

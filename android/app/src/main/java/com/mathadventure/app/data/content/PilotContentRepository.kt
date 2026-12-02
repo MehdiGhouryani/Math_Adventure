@@ -221,6 +221,15 @@ class PilotContentRepository(
                 answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
                 interactionKind = rendererId,
             )
+            "compare_lengths" -> ActivityPrompt.CompareLengths(
+                leftLengthUnits = promptData.getInt("leftLengthUnits"),
+                rightLengthUnits = promptData.getInt("rightLengthUnits"),
+                leftLabelFa = promptData.getString("leftLabelFa"),
+                rightLabelFa = promptData.getString("rightLabelFa"),
+                questionFa = promptData.getString("questionFa"),
+                answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
+                visualMode = promptData.optString("visualMode", "equal_unit_bars"),
+            )
             "number_neighbor" -> ActivityPrompt.NumberNeighbor(
                 shownNumber = promptData.getInt("shownNumber"),
                 relation = when (promptData.getString("relation")) {
