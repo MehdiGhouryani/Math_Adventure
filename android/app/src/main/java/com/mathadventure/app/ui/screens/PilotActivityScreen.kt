@@ -69,6 +69,7 @@ import com.mathadventure.app.data.content.CurriculumWorld
 import com.mathadventure.app.data.content.CurriculumSection
 import com.mathadventure.app.data.content.LessonTrailItem
 import com.mathadventure.app.data.content.LessonTrailStatus
+import com.mathadventure.app.data.content.LearningEngagementBuilder
 import com.mathadventure.app.data.content.LessonContent
 import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
@@ -110,15 +111,20 @@ internal fun PilotActivityScreen(
             "g1-counting-001-a4", "g1-counting-001-a5",
         )
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
-    val mascotMood = when {
-        state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> MascotMood.CELEBRATE
-        state.isCurrentCorrect -> MascotMood.SUCCESS
-        state.currentHint != null -> MascotMood.HINT
-        state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT -> MascotMood.SURPRISE
-        state.currentFeedback != null -> MascotMood.HINT
-        state.currentTappedIds.isNotEmpty() || state.adaptiveSupportTip != null -> MascotMood.POINT
-        else -> MascotMood.IDLE
-    }
+    val mascotMood = PilotMascotReactionPolicy.forActivity(
+        isCorrect = state.isCurrentCorrect,
+        isCelebrationMoment = !state.isReviewMode &&
+            task.activityId in state.completedActivityIds &&
+            (
+                state.completedActivityIds.size == LearningEngagementBuilder.FIRST_MISSION_TARGET ||
+                    (lessonActivities.isNotEmpty() && lessonActivities.all { it.activityId in state.completedActivityIds })
+            ),
+        hasVisibleHint = state.currentHint != null,
+        isIncorrect = state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT,
+        hasFeedback = state.currentFeedback != null,
+        hasTappedObjects = state.currentTappedIds.isNotEmpty(),
+        hasAdaptiveSupport = state.adaptiveSupportTip != null,
+    )
     val mascotResource = when (mascotMood) {
         MascotMood.SUCCESS -> R.drawable.mascot_success
         MascotMood.HINT -> R.drawable.mascot_hint
@@ -130,7 +136,9 @@ internal fun PilotActivityScreen(
     val mascotDescription = when {
         state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "راهنمای قطب‌نما جشن می‌گیرد؛ پنج برگ شمرده شده‌اند"
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
-        state.currentHint != null || state.currentFeedback != null -> "راهنمای قطب‌نما برای فکرکردن بیشتر کمک می‌کند"
+        state.currentHint != null || state.currentFeedback != null ||
+            state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
+            "راهنمای قطب‌نما با آرامش یک راه دیگر برای فکرکردن پیشنهاد می‌کند"
         state.currentTappedIds.isNotEmpty() -> "راهنمای قطب‌نما همراه شمارش است؛ ${state.currentTappedIds.size.toPersianDigits()} شیء لمس شده"
         else -> "راهنمای قطب‌نما کنار کودک است"
     }

@@ -51,6 +51,10 @@ import com.mathadventure.app.core.learning.SortCategory
 import com.mathadventure.app.core.learning.SortItem
 import com.mathadventure.app.core.learning.StoryChoiceOption
 import com.mathadventure.app.data.content.LessonContent
+import com.mathadventure.app.data.content.LearningEngagementBuilder
+import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.LessonTrailItem
+import com.mathadventure.app.data.content.LessonTrailStatus
 import com.mathadventure.app.data.content.LessonStageContent
 import com.mathadventure.app.data.content.CurriculumSection
 import org.junit.Assert.assertEquals
@@ -1129,6 +1133,63 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر نگاه کن").assertExists()
         composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertExists()
+    }
+
+    @Test
+    fun learningEngagementCardShowsStarsMissionAndCollectedLessonBadgesInRtl() {
+        val summary = LearningEngagementBuilder.build(
+            LearningTrailSummary(
+                lessons = listOf(
+                    LessonTrailItem(
+                        lessonId = "lesson-counting",
+                        titleFa = "باغ شمارش",
+                        objectiveFa = "شمارش",
+                        status = LessonTrailStatus.COMPLETED,
+                        completedActivityCount = 3,
+                        totalActivityCount = 3,
+                        skillsWithEvidence = 1,
+                        totalSkillCount = 1,
+                    ),
+                    LessonTrailItem(
+                        lessonId = "lesson-pattern",
+                        titleFa = "باغ الگو",
+                        objectiveFa = "الگو",
+                        status = LessonTrailStatus.IN_PROGRESS,
+                        completedActivityCount = 1,
+                        totalActivityCount = 3,
+                        skillsWithEvidence = 1,
+                        totalSkillCount = 1,
+                    ),
+                ),
+                completedLessonCount = 1,
+                totalLessonCount = 2,
+                completedActivityCount = 4,
+                totalActivityCount = 6,
+            ),
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalDensity provides Density(1f, 1.5f),
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        LearningEngagementCard(summary)
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("پاداش‌های مسیر").assertExists()
+        composeRule.onNodeWithText("۴ از ۶").assertExists()
+        composeRule.onNodeWithText("سه قدم نخست").assertExists()
+        composeRule.onNodeWithText("سه فعالیت متفاوت را کامل کردی؛ آفرین!").assertExists()
+        composeRule.onNodeWithText("مجموعهٔ نشان‌ها").assertExists()
+        composeRule.onNodeWithText("باغ شمارش").assertExists()
+        composeRule.onNodeWithContentDescription(
+            "ستاره‌ها: ۴ از ۶؛ مأموریت سه قدم نخست: ۳ از ۳؛ نشان‌های جمع‌آوری‌شده: ۱ از ۲",
+        ).assertExists()
     }
 
     @Test

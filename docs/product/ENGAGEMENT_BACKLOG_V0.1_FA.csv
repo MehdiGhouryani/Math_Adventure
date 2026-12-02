@@ -1,0 +1,11 @@
+task_id,priority,status,task_fa,files,acceptance_fa
+ENG-001,P0,accepted,ممیزی موجودی ۱۷ پیشنهاد و حذف هم‌پوشانی,HomeScreen.kt;LearningProgressComponents.kt;PilotProgressRepository.kt;FeedbackEngine.kt;PlayfulLearningComponents.kt,وضعیت موجود/ناقص/جدید و تصمیم هر ۱۷ مورد ثبت شود
+ENG-002,P1,implemented_unverified,تصمیم و قرارداد پاداش محلی,ADR-021;PilotSessionDao.kt;CompletedActivityEntity.kt,ستاره از Completion یکتا در Pack و Release مشتق شود؛ Room v5 بماند
+ENG-003,P1,implemented_unverified,مدل مشتق‌شدهٔ ستاره مأموریت و نشان,LearningEngagementBuilder.kt;LearningEngagementBuilderTest.kt,سه Activity یکتا مأموریت را کامل کند؛ نشان فقط پس از تکمیل همه Activityهای درس باز شود
+ENG-004,P1,implemented_unverified,نمایش Engagement در Home,LearningProgressComponents.kt;HomeScreen.kt;DomainActivityBoardsTest.kt,RTL و 360dp و semantics فارسی تست شوند؛ سکه و قفل درس نمایش داده نشود
+ENG-005,P1,implemented_unverified,اتصال واکنش ماسکات به پیشرفت و پاسخ,PilotActivityScreen.kt;PlayfulLearningComponents.kt;HomeScreen.kt,پاسخ درست/اشتباه/راهنما/ماموریت کامل واکنش مناسب داشته باشد؛ Reduced Motion رعایت شود
+ENG-006,P1,planned,بازخورد دوستانه و گذارهای بدون تنبیه,FeedbackEngine.kt;LessonExperienceComponents.kt;PilotActivityScreen.kt,خطا فقط راهبرد بعدی بدهد؛ Retry آزاد؛ هیچ ستاره یا Completion کم نشود
+ENG-007,P2,planned,ادغام نشان‌ها در نقشهٔ پیشرفت,LearningTrailBuilder.kt;LearningProgressComponents.kt,نشان‌ها از Completion واقعی مشتق شوند؛ تمام درس‌ها باز بمانند
+ENG-008,P2,review_required,صداهای تعاملی و تنوع تعاملات,BundledAudioPlayer.kt;Audio Manifest;ActivityPromptRenderer.kt;Activity renderers,فقط Asset تأییدشده و Interaction متناسب با هدف آموزشی اضافه شود
+ENG-009,P3,deferred,سکه کیف پول فروشگاه و شخصی‌سازی,ADR جدید لازم است,تا تعریف مالکیت اقتصاد سیاست کودک و نیاز واقعی ساخته نشود
+ENG-010,P3,deferred,چالش روزانه streak و گزارش والد,ADR جدید لازم است,نیازمند تصمیم تقویم محلی پروفایل و حریم خصوصی؛ نسخه نخست بی‌زمان و Local-First بماند

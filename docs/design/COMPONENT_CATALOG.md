@@ -12,6 +12,8 @@
 | `PromptVisualCue` | دستور یک‌خطی با نشانهٔ دیداری، full description in semantics | Implemented for visual-first prompts |
 | `FeedbackPanel(compactStudent=true)` | بازخورد کوتاه و Strategy بازشونده | Implemented |
 | `MascotGuide` | بازخورد مختصر پس از پاسخ/اصلاح، نه دستور تکراری قبل از فعالیت | Implemented |
+| `LearningEngagementCard` | نمایش ستاره‌های تکمیل یکتا، مأموریت سه فعالیت و نشان‌های پایان درس؛ مشتق از Completionهای محلی در Pack/Release جاری | Implemented; ADR-021; no wallet or Room migration |
+| `PilotMascotReactionPolicy` | اتصال حالت ماسکات به موفقیت/راهنمایی/پیشرفت؛ پاسخ اشتباه از حالت Hint دوستانه استفاده می‌کند، نه Surprise تنبیهی | Implemented; existing six poses and Reduce Motion reused |
 
 ## Activity renderers
 

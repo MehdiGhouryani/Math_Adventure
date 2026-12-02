@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -64,6 +66,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.LearningEngagementSummary
 import com.mathadventure.app.data.content.Grade1CurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
 import com.mathadventure.app.data.content.CurriculumWorld
@@ -155,6 +158,170 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
                     style = MaterialTheme.typography.labelSmall,
                     color = AdventurePalette.tealDark,
                 )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun LearningEngagementCard(summary: LearningEngagementSummary) {
+    if (summary.possibleStars == 0) return
+    Card(
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion().semantics {
+            contentDescription = buildString {
+                append("ستاره‌ها: ")
+                append(summary.earnedStars.toPersianDigits())
+                append(" از ")
+                append(summary.possibleStars.toPersianDigits())
+                append("؛ مأموریت سه قدم نخست: ")
+                append(summary.firstMission.completedActivities.toPersianDigits())
+                append(" از ")
+                append(summary.firstMission.targetActivities.toPersianDigits())
+                append("؛ نشان‌های جمع‌آوری‌شده: ")
+                append(summary.collectedBadges.size.toPersianDigits())
+                append(" از ")
+                append(summary.totalBadges.toPersianDigits())
+            }
+        },
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+        shape = RoundedCornerShape(20.dp),
+        border = BorderStroke(1.dp, AdventurePalette.border),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(11.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "پاداش‌های مسیر",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = AdventurePalette.tealDark,
+                    )
+                    Text(
+                        "پیشرفتت را با تلاش خودت جمع می‌کنی.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AdventurePalette.muted,
+                    )
+                }
+                Surface(
+                    color = AdventurePalette.softOrange,
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text("★", color = AdventurePalette.orange, style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            "${summary.earnedStars.toPersianDigits()} از ${summary.possibleStars.toPersianDigits()}",
+                            color = AdventurePalette.tealDark,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        summary.firstMission.titleFa,
+                        color = AdventurePalette.tealDark,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        "${summary.firstMission.completedActivities.toPersianDigits()} از ${summary.firstMission.targetActivities.toPersianDigits()}",
+                        color = AdventurePalette.muted,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
+                Text(
+                    if (summary.firstMission.isCompleted) {
+                        "سه فعالیت متفاوت را کامل کردی؛ آفرین!"
+                    } else {
+                        summary.firstMission.descriptionFa
+                    },
+                    color = AdventurePalette.ink,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                LinearProgressIndicator(
+                    progress = {
+                        summary.firstMission.completedActivities.toFloat() /
+                            summary.firstMission.targetActivities.toFloat()
+                    },
+                    modifier = Modifier.fillMaxWidth().height(7.dp),
+                    color = if (summary.firstMission.isCompleted) AdventurePalette.teal else AdventurePalette.orange,
+                    trackColor = AdventurePalette.softOrange,
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        "مجموعهٔ نشان‌ها",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = AdventurePalette.tealDark,
+                    )
+                    Text(
+                        "${summary.collectedBadges.size.toPersianDigits()} از ${summary.totalBadges.toPersianDigits()}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AdventurePalette.muted,
+                    )
+                }
+                if (summary.collectedBadges.isEmpty()) {
+                    Text(
+                        "با پایان همهٔ فعالیت‌های یک درس، نشان آن به مجموعه‌ات اضافه می‌شود.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.muted,
+                    )
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        summary.collectedBadges.forEach { badge ->
+                            Surface(
+                                modifier = Modifier.widthIn(min = 108.dp, max = 148.dp),
+                                color = AdventurePalette.softGreen,
+                                shape = RoundedCornerShape(13.dp),
+                                border = BorderStroke(1.dp, AdventurePalette.border),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Text("✦", color = AdventurePalette.orange, style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        badge.titleFa,
+                                        modifier = Modifier.weight(1f, fill = false),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = AdventurePalette.tealDark,
+                                        maxLines = 2,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

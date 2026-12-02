@@ -72,6 +72,7 @@ import com.mathadventure.app.data.content.CurriculumWorld
 import com.mathadventure.app.data.content.CurriculumSection
 import com.mathadventure.app.data.content.LessonTrailItem
 import com.mathadventure.app.data.content.LessonTrailStatus
+import com.mathadventure.app.data.content.LearningEngagementBuilder
 import com.mathadventure.app.data.content.LessonContent
 import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
@@ -144,6 +145,18 @@ internal fun HomeScreen(
         state.completedActivityIds,
         state.skillEvidence,
     ) { state.learningTrail }
+    val engagementSummary = remember(learningTrail) {
+        LearningEngagementBuilder.build(learningTrail)
+    }
+    val homeMascotMood = PilotMascotReactionPolicy.forHome(
+        earnedStars = engagementSummary.earnedStars,
+        firstMissionCompleted = engagementSummary.firstMission.isCompleted,
+    )
+    val homeMascotDescription = when (homeMascotMood) {
+        MascotMood.CELEBRATE -> "راهنمای قطب‌نما برای تکمیل مأموریت سه قدم نخست جشن می‌گیرد"
+        MascotMood.SUCCESS -> "راهنمای قطب‌نما از پیشرفت فعالیت‌های تو خوشحال است"
+        else -> "راهنمای قطب‌نما برای شروع ماجراجویی آماده است"
+    }
     val active = remember(state.latestSession?.status) { state.latestSession?.status == PilotProgressRepository.STATUS_ACTIVE }
     val canStart = remember(state.isLoading, state.errorMessage, state.activities) {
         !state.isLoading && state.errorMessage == null && state.activities.isNotEmpty()
@@ -193,8 +206,8 @@ internal fun HomeScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         AnimatedMascotView(
-                            mood = MascotMood.IDLE,
-                            descriptionFa = "راهنمای قطب‌نما کنار باغ شمارش آمادهٔ بازی است",
+                            mood = homeMascotMood,
+                            descriptionFa = homeMascotDescription,
                             modifier = Modifier.size(88.dp),
                         )
                         Column(
@@ -295,6 +308,7 @@ internal fun HomeScreen(
             }
 
             if (learningTrail.lessons.isNotEmpty()) {
+                LearningEngagementCard(engagementSummary)
                 LearningTrailCard(learningTrail, compact = true)
             }
             Text(

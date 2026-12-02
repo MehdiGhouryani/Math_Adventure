@@ -108,6 +108,49 @@ class PilotProgressPersistenceTest {
     }
 
     @Test
+    fun completedActivityRewardSourceIsUniqueAcrossSessionsWithinOneRelease() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val activityIds = listOf("activity-1")
+        val firstSession = repository.startNewSession(
+            packId = "pilot-test",
+            contentReleaseId = "reward-release",
+            contentSchemaVersion = "1.0",
+        )
+        repository.recordAttempt(
+            firstSession.sessionId,
+            sampleTask("activity-1"),
+            activityIds,
+            ActivityResponse.NumericValue(1),
+            EvaluationResult.CORRECT,
+            hintsUsed = 2,
+        )
+
+        val secondSession = repository.startNewSession(
+            packId = "pilot-test",
+            contentReleaseId = "reward-release",
+            contentSchemaVersion = "1.0",
+        )
+        repository.recordAttempt(
+            secondSession.sessionId,
+            sampleTask("activity-1"),
+            activityIds,
+            ActivityResponse.NumericValue(1),
+            EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+
+        assertEquals(
+            listOf("activity-1"),
+            db.pilotSessionDao().getCompletedActivityIdsForPack("pilot-test", "reward-release"),
+        )
+        assertTrue(
+            db.pilotSessionDao().getCompletedActivityIdsForPack("pilot-test", "next-release").isEmpty(),
+        )
+    }
+
+    @Test
     fun lessonStoryAndEvidenceMilestonesSurviveDatabaseReopenWithoutCreatingAttempts() = runBlocking {
         val firstDb = openDatabase()
         database = firstDb

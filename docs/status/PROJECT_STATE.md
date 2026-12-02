@@ -219,3 +219,12 @@ AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، KSP 2.3.14، JDK 17، SDK Platform 37
 - مسیر `CountingBoard` در Preview نیز همین ساختار را بازاستفاده می‌کند؛ تست واحد ۶/۷ و تست UI برای یک/دو واحد اضافه اضافه شده‌اند.
 - این تغییر فقط فنی و Draft-only است؛ Source Trace صفحه‌به‌صفحه، بازبینی آموزگار و آزمون کودک/مربی هنوز پیش از Runtime الزامی‌اند.
 - Release فعال World 1 `world-1-0.37.0-draft-001` و ۴۱ Activity آن تغییر نکرده‌اند.
+
+
+### نقشهٔ رسمی ارتقای تجربهٔ کودک — 2026-12-03
+
+- پیشنهاد ۱۷ موردی مالک محصول ممیزی شد؛ تصمیم‌ها و معیارهای پذیرش در `docs/product/MATH_ADVENTURE_ENGAGEMENT_ROADMAP_V0.1_FA.md` ثبت شده‌اند.
+- ADR-021 پذیرفته شد: یک ستاره برای هر Activity یکتای تکمیل‌شده در Pack/Release، یک مأموریت بی‌زمان سه Activity، و یک نشان برای هر Lesson تکمیل‌شده.
+- پاداش‌ها از Completionهای موجود Room و `LearningTrailSummary` مشتق می‌شوند؛ Room v5 و Local-First حفظ می‌شوند. Coins/Store، Daily Challenge، Profile/Personalization و Parent Report در نسخهٔ نخست Deferred هستند.
+- اولین پیاده‌سازی: `LearningEngagementBuilder`، کارت Engagement صفحهٔ Home، سیاست واکنش ماسکات و تست‌های Unit/Compose/Room برای یکتایی پاداش بین Sessionها به سورس افزوده شدند؛ اجرای CI روی SHA نهایی باید تأیید شود.
+- ماسکات شش pose و Feedback Engine/Review Mode/Learning Trail موجودند؛ چرخهٔ بعدی آن‌ها را بهبود می‌دهد، نه اینکه از صفر بازنویسی کند.
