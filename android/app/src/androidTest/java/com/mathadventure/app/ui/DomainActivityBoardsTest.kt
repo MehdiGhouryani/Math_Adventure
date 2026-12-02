@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -32,6 +33,7 @@ import com.mathadventure.app.ui.components.Tactile3DButton
 import com.mathadventure.app.ui.components.PlayfulEmptyState
 import com.mathadventure.app.ui.components.PlayfulErrorState
 import com.mathadventure.app.ui.components.PlayfulLoadingState
+import com.mathadventure.app.ui.components.WorldStageProgressBar
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -50,6 +52,7 @@ import com.mathadventure.app.core.learning.SortCategory
 import com.mathadventure.app.core.learning.SortItem
 import com.mathadventure.app.core.learning.StoryChoiceOption
 import com.mathadventure.app.data.content.LessonContent
+import com.mathadventure.app.data.content.LessonStageContent
 import com.mathadventure.app.data.content.CurriculumSection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -193,6 +196,62 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("هیچ شیء شمارشی در این گروه نیست.").assertExists()
         // The only visible zero is the answer option; the visual board must not print it.
         composeRule.onAllNodesWithText("۰").assertCountEquals(1)
+    }
+
+    @Test
+    fun unscoredStagesAreNotMarkedAsDigitallyCompletedWhenProgressMovesForward() {
+        val stages = listOf(
+            LessonStageContent(
+                stageId = "story_context",
+                titleFa = "داستان و موقعیت",
+                objectiveFa = "آشنایی با موقعیت",
+                experienceFa = "داستان کوتاه",
+                componentIds = emptyList(),
+                interactionMode = "story_acknowledgement",
+                completionMode = "lesson_entry",
+            ),
+            LessonStageContent(
+                stageId = "hands_on",
+                titleFa = "تجربهٔ دست‌ورزی",
+                objectiveFa = "ساخت گروه با اشیای واقعی",
+                experienceFa = "کار با مهره‌ها",
+                componentIds = emptyList(),
+                interactionMode = "offline_manipulative",
+                completionMode = "unscored_guidance",
+            ),
+            LessonStageContent(
+                stageId = "visual_representation",
+                titleFa = "بازنمایی دیداری",
+                objectiveFa = "دیدن مدل",
+                experienceFa = "مدل دیداری",
+                componentIds = emptyList(),
+                interactionMode = "visual_prompt",
+                completionMode = "unscored_guidance",
+            ),
+        )
+
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        WorldStageProgressBar(
+                            stages = stages,
+                            activities = emptyList(),
+                            completedActivityIds = emptySet(),
+                            currentStageId = "visual_representation",
+                            isReview = false,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("گام ۱: داستان و موقعیت")
+            .assert(hasStateDescription("زمینه‌سازی انجام شد؛ بدون امتیاز"))
+        composeRule.onNodeWithContentDescription("گام ۲: تجربهٔ دست‌ورزی")
+            .assert(hasStateDescription("دست‌ورزی انجام شد؛ بدون ثبت دیجیتال"))
+        composeRule.onNodeWithContentDescription("گام ۳: بازنمایی دیداری")
+            .assert(hasStateDescription("گام فعلی"))
     }
 
     @Test

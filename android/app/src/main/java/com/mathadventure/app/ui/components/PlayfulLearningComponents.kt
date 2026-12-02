@@ -392,8 +392,13 @@ internal fun WorldStageProgressBar(
             "lesson_entry" -> append("؛ زمینه‌سازی درس؛ بدون امتیاز")
             "evidence_summary" -> append("؛ مرور شواهد یادگیری؛ بدون ارزیابی مستقل")
             else -> when {
-                currentActivities.isEmpty() -> append("؛ فعالیت مستقل هنوز ندارد")
-                currentActivities.all { it.activityId in completedActivityIds } -> append("؛ همه فعالیت‌ها تمام شد")
+                currentStage.interactionMode == "offline_manipulative" ->
+                    append("؛ دست‌ورزی با ابزار واقعی؛ بدون Attempt دیجیتال")
+                currentStage.completionMode == "unscored_guidance" ->
+                    append("؛ راهنمایی بدون ارزیابی مستقل")
+                currentActivities.isEmpty() -> append("؛ فعالیت اجرایی هنوز ندارد")
+                currentActivities.all { it.activityId in completedActivityIds } ->
+                    append("؛ همه فعالیت‌های این گام تکمیل شد")
             }
         }
     }
@@ -413,8 +418,18 @@ internal fun WorldStageProgressBar(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             stages.forEachIndexed { index, stage ->
                 val stageActivities = activities.filter { it.stageId == stage.stageId }
-                val complete = index < currentIndex || (stageActivities.isNotEmpty() && stageActivities.all { it.activityId in completedActivityIds })
+                val hasActivities = stageActivities.isNotEmpty()
+                val complete = hasActivities && stageActivities.all { it.activityId in completedActivityIds }
                 val current = index == currentIndex
+                val passedWithoutAssessment = !hasActivities && index < currentIndex
+                val unscoredState = when (stage.completionMode) {
+                    "lesson_entry" -> "زمینه‌سازی انجام شد؛ بدون امتیاز"
+                    "evidence_summary" -> "مرور شواهد؛ بدون ارزیابی مستقل"
+                    else -> when (stage.interactionMode) {
+                        "offline_manipulative" -> "دست‌ورزی انجام شد؛ بدون ثبت دیجیتال"
+                        else -> "پشت سر گذاشته‌شده؛ بدون فعالیت امتیازدار"
+                    }
+                }
                 val nodeScale by animateFloatAsState(
                     targetValue = if (current && !reduceMotion) 1.10f else 1f,
                     animationSpec = mathAdventureMotionSpec(reduceMotion),
@@ -424,6 +439,7 @@ internal fun WorldStageProgressBar(
                     targetValue = when {
                         complete -> AdventurePalette.teal
                         current -> AdventurePalette.orange
+                        passedWithoutAssessment -> AdventurePalette.softBlue
                         else -> AdventurePalette.border
                     },
                     animationSpec = mathAdventureMotionSpec(reduceMotion),
@@ -433,20 +449,48 @@ internal fun WorldStageProgressBar(
                     modifier = Modifier.size(30.dp).graphicsLayer { scaleX = nodeScale; scaleY = nodeScale }
                         .semantics {
                             contentDescription = "گام ${(index + 1).toPersianDigits()}: ${stage.titleFa}"
-                            stateDescription = when { complete -> "تکمیل‌شده"; current -> "گام فعلی"; else -> "باقی‌مانده" }
+                            stateDescription = when {
+                                complete -> "فعالیت‌های این گام تکمیل‌شده"
+                                current && stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
+                                    "گام فعلی؛ مرور شواهد بدون ارزیابی مستقل"
+                                current && stage.interactionMode == "offline_manipulative" ->
+                                    "گام فعلی؛ دست‌ورزی با ابزار واقعی"
+                                current && stage.completionMode == "lesson_entry" ->
+                                    "گام فعلی؛ زمینه‌سازی بدون امتیاز"
+                                current -> "گام فعلی"
+                                passedWithoutAssessment -> unscoredState
+                                stageActivities.isEmpty() && stage.completionMode == "lesson_entry" ->
+                                    "زمینه‌سازی؛ بدون امتیاز"
+                                stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
+                                    "مرور شواهد؛ بدون ارزیابی مستقل"
+                                stageActivities.isEmpty() && stage.interactionMode == "offline_manipulative" ->
+                                    "دست‌ورزی؛ بدون ثبت دیجیتال"
+                                stageActivities.isEmpty() -> "فعالیت مستقل هنوز ندارد"
+                                else -> "باقی‌مانده"
+                            }
                         },
                     color = nodeColor,
                     shape = CircleShape,
                     border = if (current) androidx.compose.foundation.BorderStroke(2.dp, AdventurePalette.tealDark) else null,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text(if (complete) "✓" else (index + 1).toPersianDigits(), color = if (complete || current) Color.White else AdventurePalette.tealDark, style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            if (complete) "✓" else (index + 1).toPersianDigits(),
+                            color = if (complete || current) Color.White else AdventurePalette.tealDark,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
                     }
                 }
                 if (index < stages.lastIndex) {
                     Box(
                         Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(50))
-                            .background(if (complete) AdventurePalette.teal else AdventurePalette.border),
+                            .background(
+                                when {
+                                    complete -> AdventurePalette.teal
+                                    passedWithoutAssessment -> AdventurePalette.softBlue
+                                    else -> AdventurePalette.border
+                                },
+                            ),
                     )
                 }
             }
