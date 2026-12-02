@@ -972,3 +972,26 @@ class DomainActivityBoardsTest {
     }
 
 }
+
+    @Test
+    fun laterLessonCanBeOpenedBeforeEarlierLessonIsCompleted() {
+        var openedLessonId: String? = null
+        val lessons = listOf(
+            LessonContent("lesson-1", "شمارش", "شمارش اشیا", listOf("count"), listOf(1), listOf("a1")),
+            LessonContent("lesson-2", "الگو", "ادامه الگو", listOf("pattern"), listOf(2), listOf("b1")),
+        )
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    AdventureLessonPath(
+                        lessons = lessons,
+                        completedActivityIds = emptySet(),
+                        onOpenLesson = { openedLessonId = it },
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("درس الگو").performClick()
+        composeRule.runOnIdle { assertEquals("lesson-2", openedLessonId) }
+    }
+}

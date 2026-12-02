@@ -46,6 +46,24 @@ import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.components.TactileMathToken
 
+/**
+ * Keeps the child-facing question aligned with the visible set counts.
+ * Equal sets must never be introduced with a "which is more?" question.
+ */
+internal data class CompareSetsPromptCopy(
+    val titleFa: String,
+    val instructionFa: String,
+)
+
+internal fun compareSetsPromptCopy(leftCount: Int, rightCount: Int): CompareSetsPromptCopy {
+    require(leftCount >= 0 && rightCount >= 0) { "Set counts cannot be negative" }
+    val title = if (leftCount == rightCount) "آیا دو گروه برابرند؟" else "کدام گروه بیشتر است؟"
+    return CompareSetsPromptCopy(
+        titleFa = title,
+        instructionFa = "اشیا را یکی‌یکی جفت کن و ببین آیا عضوی بدون جفت می‌ماند.",
+    )
+}
+
 /** Renders only whitelisted, already-validated prompt models; it contains no answer evaluation. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -271,8 +289,15 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.CompareSets -> {
-                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کدام بیشتره؟", "با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟")
-                else Text("با جفت‌کردن اشیا بررسی کن: آیا دو گروه برابرند یا یکی بیشتر است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                val copy = compareSetsPromptCopy(prompt.leftCount, prompt.rightCount)
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, copy.titleFa, copy.instructionFa)
+                else Text(
+                    "${copy.titleFa} ${copy.instructionFa}",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
                 PairingBoard(
                     leftLabel = prompt.leftLabelFa,
                     leftCount = prompt.leftCount,

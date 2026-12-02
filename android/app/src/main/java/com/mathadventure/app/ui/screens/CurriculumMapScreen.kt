@@ -360,7 +360,9 @@ internal fun AdventureLessonPath(
                         val complete = lesson.activityIds.isNotEmpty() &&
                             lesson.activityIds.all { it in completedActivityIds }
                         val active = index == firstIncomplete && !complete
-                        val locked = index > firstIncomplete
+                        // LearningTrailBuilder explicitly defines lesson availability as non-blocking.
+                        // Progress changes the visual state, not whether a learner may explore a lesson.
+                        val available = true
                         val count = remember(lesson.activityIds, completedActivityIds) {
                             lesson.activityIds.count { it in completedActivityIds }
                         }
@@ -401,7 +403,7 @@ internal fun AdventureLessonPath(
                                     when {
                                         complete -> "این بخش را با موفقیت تمام کردی"
                                         active -> "گام بعدی ماجراجویی تو"
-                                        else -> "پس از شکوفایی بخش‌های قبلی آشکار می‌شود"
+                                        else -> "می‌توانی این بخش را هم باز کنی"
                                     },
                                     color = AdventurePalette.muted,
                                     style = MaterialTheme.typography.labelSmall,
@@ -435,7 +437,7 @@ internal fun AdventureLessonPath(
                                             scaleY = nodeScale
                                         }
                                         .clickable(
-                                            enabled = !locked,
+                                            enabled = available,
                                             role = Role.Button,
                                             interactionSource = nodeInteractionSource,
                                             indication = null,
@@ -445,7 +447,7 @@ internal fun AdventureLessonPath(
                                             stateDescription = when {
                                                 complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
                                                 active -> "مسیر فعال؛ آمادهٔ ادامه"
-                                                else -> "قفل است؛ در انتظار شکوفایی درس قبلی"
+                                                else -> "در مسیر یادگیری؛ آمادهٔ کاوش"
                                             }
                                         },
                                     contentAlignment = Alignment.Center,
@@ -480,7 +482,7 @@ internal fun AdventureLessonPath(
                                                 when {
                                                     complete -> "🌼"
                                                     active -> "🌱"
-                                                    else -> "🔒"
+                                                    else -> "🌿"
                                                 },
                                                 style = MaterialTheme.typography.titleLarge,
                                             )
