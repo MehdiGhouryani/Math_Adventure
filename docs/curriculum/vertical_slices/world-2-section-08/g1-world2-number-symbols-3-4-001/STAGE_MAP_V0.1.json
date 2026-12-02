@@ -150,7 +150,10 @@
       "activityIds": [
         "g1-world2-number-symbols-3-4-001-a3"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
       "interaction": {
         "type": "count_objects",
         "responseMode": "tap_select"

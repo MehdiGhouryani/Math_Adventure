@@ -40,6 +40,8 @@ jobs:
         run: python scripts/validate_world2_section07_numeral_vertical_slice.py
       - name: Validate the guided Number Writing tracing draft slice
         run: python scripts/validate_number_trace_vertical_slice.py
+      - name: Validate World 2 Sections 8-10 draft vertical slices
+        run: python scripts/validate_world2_sections08_10_vertical_slices.py
       - name: Validate lesson-stage authoring maps against the active schema
         run: python scripts/validate_lesson_stage_maps.py
       - name: Validate runtime activity order against the seven-stage map

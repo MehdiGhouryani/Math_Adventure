@@ -148,7 +148,9 @@
       "activityIds": [
         "g1-world2-data-grid-001-a3"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
       "interaction": {
         "type": "data_grid",
         "responseMode": "tap_select"

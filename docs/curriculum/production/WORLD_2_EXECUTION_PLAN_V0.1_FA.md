@@ -288,3 +288,27 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 4. طراحی مستقل Number Writing / Tracing برای رقم‌های ۱ و ۲ با قرارداد پاسخ و Compose Drawing Board.
 5. طراحی مستقل الگو و مسیر عددی بخش ۷؛ بدون افزودن آن اهداف به Lesson فعلی.
 
+
+
+## ۱۴. تکمیل پیشنهادی بخش‌های ۸ تا ۱۰ — Draft authoring
+
+شش برش مستقل بر پایهٔ MA-02 Source Coverage v0.4 و Skill Graph تدوین شده‌اند. همه Candidateها تألیفی، Draft و خارج از Runtime v0.37 هستند.
+
+| بخش | Lesson ID | تمرکز و Skillها | Activity |
+|---:|---|---|---:|
+| ۸ | `g1-world2-number-symbols-3-4-001` | پیوند ۳ و ۴ با نماد؛ NUM-002/CNT-002 | ۵ |
+| ۸ | `g1-world2-data-grid-001` | تفسیر ردیف جدول و چوب‌خط؛ DAT-002 | ۵ |
+| ۹ | `g1-world2-number-five-001` | ساخت پنج با ترکیب و بازنمایی؛ NUM-003/CNT-002/ADD-001 | ۵ |
+| ۹ | `g1-world2-zero-001` | مجموعهٔ خالی و صفر؛ NUM-004/CNT-002/SUB-001 | ۵ |
+| ۱۰ | `g1-world2-number-six-seven-001` | ساخت ۶=۵+۱ و ۷=۵+۲؛ NUM-005/TOOL-001 | ۵ |
+| ۱۰ | `g1-world2-compare-six-seven-001` | دستهٔ بیشتر در مقایسهٔ ۶/۷؛ CMP-001/CNT-005 | ۵ |
+
+### محدودیت و شکاف
+- درس‌های ۳ تا ۷ انتخاب نماد یا بازنمایی مقدار را می‌سنجند؛ نوشتن آزاد رقم را ادعا نمی‌کنند.
+- برش جدول، تفسیر سطر و مقدار را می‌سنجد، نه تکمیل هر نوع خانهٔ خالی.
+- صفر یعنی نبودن عضو در مجموعه، نه دادهٔ نامعلوم یا گمشده.
+- سقف `maxSetSize` در Stage Map Schema از ۵ به ۷ گسترش یافته؛ مقدار نقشه‌های قدیمی و محدودیت گروه‌های پایه در ۵+۱/۵+۲ تغییر نکرده است.
+- MEA-001/MEA-002 و GEO-004 به علت نبود Board/evaluator مناسب در `docs/curriculum/production/WORLD_2_RENDERER_GAPS_V0.1_FA.md` ثبت و به تعویق افتاده‌اند. اختلاف عضویت MEA-002 در Curriculum Map/Skill Graph دست‌نخورده است.
+- validator `scripts/validate_world2_sections08_10_vertical_slices.py` به Contracts CI متصل شده و پاسخ‌ها، Skill/Stage links، منبع و عدم فعال‌سازی Runtime را بررسی می‌کند.
+
+**جمع محتوا:** شش درس و ۳۰ Activity Candidate؛ هیچ‌یک به Pilot Pack یا Release فعال اضافه نشده‌اند.

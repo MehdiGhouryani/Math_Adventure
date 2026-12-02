@@ -32,8 +32,8 @@
           "assetId": "bead.teal",
           "answerOptions": [
             0,
-            0,
-            1
+            1,
+            2
           ]
         },
         "responseMode": "tap_select",
@@ -119,8 +119,8 @@
           "questionMode": "symbol_match",
           "answerOptions": [
             0,
-            0,
-            1
+            1,
+            2
           ]
         },
         "responseMode": "tap_select",
@@ -215,8 +215,8 @@
           "targetCategoryId": "empty",
           "answerOptions": [
             0,
-            0,
-            1
+            1,
+            2
           ],
           "visualMode": "grid"
         },
@@ -295,8 +295,8 @@
           "assetId": "leaf.token",
           "answerOptions": [
             0,
-            0,
-            1
+            1,
+            2
           ]
         },
         "responseMode": "tap_select",
@@ -382,8 +382,8 @@
           "questionMode": "symbol_match",
           "answerOptions": [
             0,
-            0,
-            1
+            1,
+            2
           ]
         },
         "responseMode": "tap_select",
