@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-five-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      9
+    ],
+    "printedPages": [
+      57,
+      63
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "Source Trace فقط به پوشش کلی بخش ۹ متصل است؛ نمونه‌ها تألیفی‌اند و به تمرین صفحهٔ خاصی منسوب نیستند."
+  },
+  "skillIds": [
+    "MA-G1-NUM-003",
+    "MA-G1-CNT-002",
+    "MA-G1-ADD-001"
+  ],
+  "objectiveFa": "کودک مقدار پنج را با ترکیب دو گروه کوچک می‌سازد، ساختار پنج‌تایی را در قاب و انگشت می‌شناسد و نماد ۵ را در بازنمایی چوب‌خط انتخاب می‌کند.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان",
+      "status": "draft",
+      "objectiveFa": "کودک با مقدار پنج در موقعیت اردوگاه آشنا شود.",
+      "experienceFa": "پنج نشان در اردوگاه دیده می‌شود و چند راه برای بازنمایی آن معرفی می‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "۱. داستان",
+      "narrativeFa": "پنج نشان در اردوگاه دیده می‌شود و چند راه برای بازنمایی آن معرفی می‌شود.",
+      "childPromptFa": "زمینه‌سازی بدون Attempt سنجشی.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "پنج نشان در اردوگاه دیده می‌شود و چند راه برای بازنمایی آن معرفی می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی",
+      "status": "draft",
+      "objectiveFa": "دو گروه واقعی را ترکیب کن و یک مجموعهٔ پنج‌تایی بساز.",
+      "experienceFa": "کودک دو برگ و سه برگ را در سینی مشترک قرار می‌دهد.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-five-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002",
+        "MA-G1-ADD-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "firstCount": 2,
+        "secondCount": 3,
+        "total": 5
+      },
+      "hookTitleFa": "۲. تجربهٔ عینی",
+      "narrativeFa": "کودک دو برگ و سه برگ را در سینی مشترک قرار می‌دهد.",
+      "childPromptFa": "تجربهٔ عینی با اشیای قابل جابه‌جایی و فرصت مشاهده.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "کودک دو برگ و سه برگ را در سینی مشترک قرار می‌دهد.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "ترکیب چهار و یک را به‌عنوان راه دیگری برای ساخت پنج ببین.",
+      "experienceFa": "چهار مهره و یک مهره در دو گروه مشخص نمایش داده می‌شوند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-five-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002",
+        "MA-G1-ADD-001"
+      ],
+      "interaction": {
+        "type": "combine_groups",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۳. بازنمایی دیداری",
+      "narrativeFa": "چهار مهره و یک مهره در دو گروه مشخص نمایش داده می‌شوند.",
+      "childPromptFa": "دیدن مدل و پاسخ مستقل.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "چهار مهره و یک مهره در دو گروه مشخص نمایش داده می‌شوند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "قاب پنج‌خانه‌ای کامل را به نماد عدد پنج پیوند بده.",
+      "experienceFa": "پنج خانهٔ قاب پر است و کودک رقم متناظر را انتخاب می‌کند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-five-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۴. زبان و نماد",
+      "narrativeFa": "پنج خانهٔ قاب پر است و کودک رقم متناظر را انتخاب می‌کند.",
+      "childPromptFa": "پیوند واژه، مقدار و نمایش.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "پنج خانهٔ قاب پر است و کودک رقم متناظر را انتخاب می‌کند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "پنج انگشت باز را به نماد پنج پیوند بده.",
+      "experienceFa": "کودک تعداد انگشتان باز را با رقم مقایسه می‌کند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-five-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۵. تمرین هدایت‌شده",
+      "narrativeFa": "کودک تعداد انگشتان باز را با رقم مقایسه می‌کند.",
+      "childPromptFa": "تمرین با Hint و بازخورد اصلاحی.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "کودک تعداد انگشتان باز را با رقم مقایسه می‌کند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "مقدار پنج را از روی چوب‌خط در زمینه‌ای تازه بخوان.",
+      "experienceFa": "نمایش از قاب/انگشت به چوب‌خط تغییر می‌کند؛ مقدار ثابت است.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-five-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "data_grid",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۶. انتقال نزدیک",
+      "narrativeFa": "نمایش از قاب/انگشت به چوب‌خط تغییر می‌کند؛ مقدار ثابت است.",
+      "childPromptFa": "همان راهبرد در زمینه یا نمایش تازه.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "نمایش از قاب/انگشت به چوب‌خط تغییر می‌کند؛ مقدار ثابت است.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد ساخت و نمایش مقدار پنج را مرور کن.",
+      "experienceFa": "پاسخ ترکیب، انتخاب نماد و Hintها مرور می‌شوند؛ Mastery خودکار ساخته نمی‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002",
+        "MA-G1-ADD-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "۷. شواهد یادگیری",
+      "narrativeFa": "پاسخ ترکیب، انتخاب نماد و Hintها مرور می‌شوند؛ Mastery خودکار ساخته نمی‌شود.",
+      "childPromptFa": "مرور Attempt و Hint بدون Mastery خودکار.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "پاسخ ترکیب، انتخاب نماد و Hintها مرور می‌شوند؛ Mastery خودکار ساخته نمی‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

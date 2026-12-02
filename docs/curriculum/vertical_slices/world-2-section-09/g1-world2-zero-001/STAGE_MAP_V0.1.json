@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-zero-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      9
+    ],
+    "printedPages": [
+      57,
+      63
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "Source Trace فقط به پوشش کلی بخش ۹ متصل است؛ نمونه‌ها تألیفی‌اند و به تمرین صفحهٔ خاصی منسوب نیستند."
+  },
+  "skillIds": [
+    "MA-G1-NUM-004",
+    "MA-G1-CNT-002",
+    "MA-G1-SUB-001"
+  ],
+  "objectiveFa": "کودک صفر را به‌عنوان تعداد اعضای مجموعهٔ خالی می‌شناسد، آن را از یک متمایز می‌کند و در بازنمایی عینی، جدول و موقعیت داستانی تشخیص می‌دهد.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان",
+      "status": "draft",
+      "objectiveFa": "کودک با موقعیتی روبه‌رو شود که هیچ شیئی باقی نمانده است.",
+      "experienceFa": "سبدی که مهره‌هایش برداشته شده‌اند نشان داده می‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "۱. داستان",
+      "narrativeFa": "سبدی که مهره‌هایش برداشته شده‌اند نشان داده می‌شود.",
+      "childPromptFa": "زمینه‌سازی بدون Attempt سنجشی.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "سبدی که مهره‌هایش برداشته شده‌اند نشان داده می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی",
+      "status": "draft",
+      "objectiveFa": "آخرین شیء را از مجموعه بردار و خالی‌شدن آن را مشاهده کن.",
+      "experienceFa": "یک مهره در سینی است؛ کودک همان مهره را به بیرون منتقل می‌کند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-zero-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002",
+        "MA-G1-SUB-001"
+      ],
+      "interaction": {
+        "type": "remove_objects",
+        "totalCount": 1,
+        "removedCount": 1,
+        "expectedRemaining": 0
+      },
+      "hookTitleFa": "۲. تجربهٔ عینی",
+      "narrativeFa": "یک مهره در سینی است؛ کودک همان مهره را به بیرون منتقل می‌کند.",
+      "childPromptFa": "تجربهٔ عینی با اشیای قابل جابه‌جایی و فرصت مشاهده.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "یک مهره در سینی است؛ کودک همان مهره را به بیرون منتقل می‌کند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "مجموعهٔ خالی را در تصویر ببین و آن را به نماد صفر پیوند بده.",
+      "experienceFa": "در حالت count=0، Renderer فعلی متن صریح نبودن شیء را نمایش می‌دهد؛ سلول‌های قاب خالی جداگانه نمایش داده نمی‌شوند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-zero-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۳. بازنمایی دیداری",
+      "narrativeFa": "در حالت count=0، Renderer فعلی متن صریح نبودن شیء را نمایش می‌دهد؛ سلول‌های قاب خالی جداگانه نمایش داده نمی‌شوند.",
+      "childPromptFa": "دیدن مدل و پاسخ مستقل.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "در حالت count=0، Renderer فعلی متن صریح نبودن شیء را نمایش می‌دهد؛ سلول‌های قاب خالی جداگانه نمایش داده نمی‌شوند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "صفر را در یک جدول به مفهوم نبودن عضو پیوند بده.",
+      "experienceFa": "جدول ردیف سبد خالی و ردیف سبد یک‌مهره‌ای را نشان می‌دهد.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-zero-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "data_grid",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۴. زبان و نماد",
+      "narrativeFa": "جدول ردیف سبد خالی و ردیف سبد یک‌مهره‌ای را نشان می‌دهد.",
+      "childPromptFa": "پیوند واژه، مقدار و نمایش.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "جدول ردیف سبد خالی و ردیف سبد یک‌مهره‌ای را نشان می‌دهد.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "پس از برداشتن هر دو عضو، مقدار باقی‌مانده را پیدا کن.",
+      "experienceFa": "دو برگ در سینی است؛ هر دو برداشته می‌شوند و وضعیت خالی بررسی می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-zero-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002",
+        "MA-G1-SUB-001"
+      ],
+      "interaction": {
+        "type": "remove_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۵. تمرین هدایت‌شده",
+      "narrativeFa": "دو برگ در سینی است؛ هر دو برداشته می‌شوند و وضعیت خالی بررسی می‌شود.",
+      "childPromptFa": "تمرین با Hint و بازخورد اصلاحی.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "دو برگ در سینی است؛ هر دو برداشته می‌شوند و وضعیت خالی بررسی می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "در موقعیتی تازه تشخیص بده که نبودن برگ یعنی مقدار صفر.",
+      "experienceFa": "به‌جای سینی، گلدانی بدون برگ دیده می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-zero-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۶. انتقال نزدیک",
+      "narrativeFa": "به‌جای سینی، گلدانی بدون برگ دیده می‌شود.",
+      "childPromptFa": "همان راهبرد در زمینه یا نمایش تازه.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "به‌جای سینی، گلدانی بدون برگ دیده می‌شود.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد شناخت مجموعهٔ خالی و نماد صفر را مرور کن.",
+      "experienceFa": "پاسخ‌های مجموعهٔ خالی، جدول و باقی‌مانده پس از برداشتن همهٔ اعضا مرور می‌شوند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002",
+        "MA-G1-SUB-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "۷. شواهد یادگیری",
+      "narrativeFa": "پاسخ‌های مجموعهٔ خالی، جدول و باقی‌مانده پس از برداشتن همهٔ اعضا مرور می‌شوند.",
+      "childPromptFa": "مرور Attempt و Hint بدون Mastery خودکار.",
+      "hintFa": "به گروه یا بازنمایی هدف توجه کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌کار بردی.",
+      "gentleCorrectionFa": "یک‌بار دیگر دادهٔ همان گروه را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است بخشی از گروه جا بماند یا از گروه دیگری شمرده شود.",
+      "pedagogyNoteFa": "مهارت و دامنهٔ عددی در این مرحله محدود نگه داشته می‌شود.",
+      "evidencePlanFa": "درستی پاسخ و Hint استفاده‌شده ثبت می‌شوند؛ به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "تعامل قابل‌دسترس، بدون فشار زمانی و با فرصت تلاش دوباره.",
+      "audioScriptFa": "پاسخ‌های مجموعهٔ خالی، جدول و باقی‌مانده پس از برداشتن همهٔ اعضا مرور می‌شوند.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

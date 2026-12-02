@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-zero-001",
+  "noteFa": "پنج Activity پیشنهادی و تألیفی برای بخش ۹؛ صفر به معنی هیچ عضو در مجموعه است، نه پاسخ نامعلوم یا دادهٔ گمشده. Renderer فعلی count=0 متن خالی‌بودن را نشان می‌دهد؛ قاب پنج‌خانه‌ای خالی سلول‌به‌سلول نمایش داده نمی‌شود.",
+  "activities": [
+    {
+      "activityId": "g1-world2-zero-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002",
+        "MA-G1-SUB-001"
+      ],
+      "objective": "با برداشتن آخرین عضو یک مجموعه، خالی‌شدن آن را مشاهده کن.",
+      "instruction": {
+        "textFa": "یک مهره در سینی است؛ اگر همان یک مهره را برداریم، چند مهره می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 1,
+          "removedCount": 1,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            0,
+            0,
+            1
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 0,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-zero-001-a1-h1",
+          "level": 1,
+          "textFa": "تعداد آغازین را ببین؛ بعد از برداشتن، مجموعهٔ باقی‌مانده را بررسی کن."
+        },
+        {
+          "hintId": "g1-world2-zero-001-a1-h2",
+          "level": 2,
+          "textFa": "همهٔ اعضای خواسته‌شده را بردار و ببین چه چیزی در سینی مانده است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پس از برداشتن همهٔ اعضا، مقدار باقی‌مانده صفر است.",
+        "incorrectTextFa": "تعداد آغازین و تعداد برداشته‌شده را با هم اشتباه نگیر؛ سینی نهایی را بررسی کن.",
+        "explanationFa": "صفر می‌تواند نتیجهٔ برداشتن همهٔ اعضای یک مجموعه باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-zero-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-zero-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "نبودن عضو در مجموعه را به نماد صفر پیوند بده.",
+      "instruction": {
+        "textFa": "وقتی هیچ مهره‌ای در سینی نیست، کدام عدد مقدار آن را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 0,
+          "assetId": "bead.teal",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            0,
+            0,
+            1
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 0,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-zero-001-a2-h1",
+          "level": 1,
+          "textFa": "به سینی نگاه کن؛ هیچ مهره‌ای در آن نیست."
+        },
+        {
+          "hintId": "g1-world2-zero-001-a2-h2",
+          "level": 2,
+          "textFa": "وقتی چیزی در مجموعه نیست، عدد صفر را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ مجموعه خالی است و مقدار آن صفر است.",
+        "incorrectTextFa": "دوباره سینی را نگاه کن؛ آیا حتی یک مهره در آن مانده؟",
+        "explanationFa": "صفر تعداد اعضای موجود در مجموعهٔ خالی را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-zero-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-zero-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "DataGrid",
+        "RowColumnIndicator"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "مقدار صفر را در یک جدول به مفهوم نبودن عضو پیوند بده.",
+      "instruction": {
+        "textFa": "در ردیف سبد خالی چند مهره ثبت شده است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "empty",
+              "labelFa": "سبد خالی",
+              "count": 0
+            },
+            {
+              "categoryId": "one",
+              "labelFa": "سبد یک‌مهره‌ای",
+              "count": 1
+            }
+          ],
+          "questionFa": "در ردیف سبد خالی چند مهره ثبت شده است؟",
+          "targetCategoryId": "empty",
+          "answerOptions": [
+            0,
+            0,
+            1
+          ],
+          "visualMode": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 0,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-zero-001-a3-h1",
+          "level": 1,
+          "textFa": "ردیف سبد خالی را پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-zero-001-a3-h2",
+          "level": 2,
+          "textFa": "در این ردیف هیچ عضوی ثبت نشده است؛ مقدار را با عدد صفر نشان بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ سبد خالی مقدار صفر دارد.",
+        "incorrectTextFa": "ردیف سبد خالی را با ردیف یک‌مهره‌ای اشتباه نگیر.",
+        "explanationFa": "صفر نشان می‌دهد در دستهٔ هدف هیچ عضوی ثبت نشده است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-zero-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-zero-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002",
+        "MA-G1-SUB-001"
+      ],
+      "objective": "تشخیص بده وقتی همهٔ اعضا برداشته شوند، مقدار باقی‌مانده صفر است.",
+      "instruction": {
+        "textFa": "دو برگ در سینی است؛ اگر هر دو برگ را برداریم، چند برگ می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 2,
+          "removedCount": 2,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            0,
+            0,
+            1
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 0,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-zero-001-a4-h1",
+          "level": 1,
+          "textFa": "تعداد آغازین را ببین؛ بعد از برداشتن، مجموعهٔ باقی‌مانده را بررسی کن."
+        },
+        {
+          "hintId": "g1-world2-zero-001-a4-h2",
+          "level": 2,
+          "textFa": "همهٔ اعضای خواسته‌شده را بردار و ببین چه چیزی در سینی مانده است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پس از برداشتن همهٔ اعضا، مقدار باقی‌مانده صفر است.",
+        "incorrectTextFa": "تعداد آغازین و تعداد برداشته‌شده را با هم اشتباه نگیر؛ سینی نهایی را بررسی کن.",
+        "explanationFa": "صفر می‌تواند نتیجهٔ برداشتن همهٔ اعضای یک مجموعه باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-zero-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-zero-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-004",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "مفهوم صفر را در زمینه‌ای تازه و بدون شیء شمارشی تشخیص بده.",
+      "instruction": {
+        "textFa": "در گلدان خالی چند برگ دیده می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 0,
+          "assetId": "leaf.token",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            0,
+            0,
+            1
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 0,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-zero-001-a5-h1",
+          "level": 1,
+          "textFa": "به گلدان نگاه کن؛ برگی در آن دیده نمی‌شود."
+        },
+        {
+          "hintId": "g1-world2-zero-001-a5-h2",
+          "level": 2,
+          "textFa": "نبودن برگ را با نماد صفر نشان بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ گلدان خالی صفر برگ دارد.",
+        "incorrectTextFa": "گلدان را دوباره بررسی کن؛ برگی در آن نیست.",
+        "explanationFa": "انتقال نزدیک با تغییر زمینه از سینی به گلدان خالی انجام می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-zero-001-a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "object_context",
+          "visual_scene"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-five-001",
+  "noteFa": "پنج Activity پیشنهادی و تألیفی برای بخش ۹؛ این برش ساخت مقدار و انتخاب نماد پنج را پوشش می‌دهد؛ نوشتن مستقل یا ردگیری رقم ۵ هدف مستقلی است و ادعا نمی‌شود.",
+  "activities": [
+    {
+      "activityId": "g1-world2-number-five-001-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "FingerModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002",
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه کوچک را ترکیب کن و تعداد کل را پیدا کن.",
+      "instruction": {
+        "textFa": "دو برگ را با سه برگ دیگر ترکیب کن؛ روی هم چند برگ می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 3,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-five-001-a1-h1",
+          "level": 1,
+          "textFa": "گروه اول 2 عضو و گروه دوم 3 عضو دارد."
+        },
+        {
+          "hintId": "g1-world2-number-five-001-a1-h2",
+          "level": 2,
+          "textFa": "هر دو گروه را کنار هم بگذار و همه را فقط یک‌بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 2 و 3 با هم 5 می‌شود.",
+        "incorrectTextFa": "هر دو گروه را در شمارش کل وارد کن؛ یکی را جا نینداز.",
+        "explanationFa": "ترکیب دو مجموعه، تعداد کل اعضای هر دو گروه را می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-five-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-five-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "FingerModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002",
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه کوچک را ترکیب کن و تعداد کل را پیدا کن.",
+      "instruction": {
+        "textFa": "چهار مهره را با یک مهرهٔ دیگر ترکیب کن؛ روی هم چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 4,
+          "secondCount": 1,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-five-001-a2-h1",
+          "level": 1,
+          "textFa": "گروه اول 4 عضو و گروه دوم 1 عضو دارد."
+        },
+        {
+          "hintId": "g1-world2-number-five-001-a2-h2",
+          "level": 2,
+          "textFa": "هر دو گروه را کنار هم بگذار و همه را فقط یک‌بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 4 و 1 با هم 5 می‌شود.",
+        "incorrectTextFa": "هر دو گروه را در شمارش کل وارد کن؛ یکی را جا نینداز.",
+        "explanationFa": "ترکیب دو مجموعه، تعداد کل اعضای هر دو گروه را می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-five-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-five-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "قاب پنج‌خانه‌ای کامل را به نماد عدد ۵ پیوند بده.",
+      "instruction": {
+        "textFa": "کدام عدد مقدار پنج خانهٔ پر را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 5,
+          "assetId": "bead.teal",
+          "layoutVariant": "five-frame",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-five-001-a3-h1",
+          "level": 1,
+          "textFa": "پنج خانهٔ قاب پر است."
+        },
+        {
+          "hintId": "g1-world2-number-five-001-a3-h2",
+          "level": 2,
+          "textFa": "همهٔ پنج خانه را بشمار و رقم هم‌اندازهٔ مقدار را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پنج خانهٔ پر با عدد ۵ نشان داده می‌شود.",
+        "incorrectTextFa": "خانه‌ها را یکی‌یکی بشمار و تعداد کل را انتخاب کن.",
+        "explanationFa": "قاب پنج‌خانه‌ای کامل بازنمایی روشن مقدار پنج است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-five-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-five-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CountingBoard",
+        "CountableToken",
+        "TouchTraceOverlay"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "بازنمایی انگشتی پنج را با نماد عددی پیوند بده.",
+      "instruction": {
+        "textFa": "پنج انگشت باز کدام عدد را نشان می‌دهند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 5,
+          "assetId": "bead.teal",
+          "layoutVariant": "finger-model",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-five-001-a4-h1",
+          "level": 1,
+          "textFa": "همهٔ انگشتان باز را ببین."
+        },
+        {
+          "hintId": "g1-world2-number-five-001-a4-h2",
+          "level": 2,
+          "textFa": "پنج انگشت باز است؛ رقم متناظر را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پنج انگشت باز با عدد ۵ نشان داده می‌شوند.",
+        "incorrectTextFa": "انگشتان باز را یک‌بار دیگر بشمار.",
+        "explanationFa": "بازنمایی انگشتی مقدار پنج را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-five-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-five-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "DataGrid",
+        "RowColumnIndicator"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "مقدار پنج را در بازنمایی چوب‌خط و زمینه‌ای تازه بخوان.",
+      "instruction": {
+        "textFa": "چوب‌خط ردیف نشان‌های پنج‌تایی چه تعدادی را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "five",
+              "labelFa": "نشان‌های پنج‌تایی",
+              "count": 5
+            },
+            {
+              "categoryId": "four",
+              "labelFa": "نشان‌های چهارتایی",
+              "count": 4
+            }
+          ],
+          "questionFa": "چوب‌خط ردیف نشان‌های پنج‌تایی چه تعدادی را نشان می‌دهد؟",
+          "targetCategoryId": "five",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-five-001-a5-h1",
+          "level": 1,
+          "textFa": "ردیف نشان‌های پنج‌تایی را پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-number-five-001-a5-h2",
+          "level": 2,
+          "textFa": "نشانه‌های همان ردیف را بشمار و عدد متناظر را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چوب‌خط پنج نشانه را نشان می‌دهد.",
+        "incorrectTextFa": "فقط نشانه‌های ردیف پنج‌تایی را بشمار.",
+        "explanationFa": "انتقال نزدیک با تغییر بازنمایی از قاب/انگشت به چوب‌خط انجام می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-five-001-a5",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          57,
+          63
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند. Source Coverage بخش ۹ فقط پوشش کلی صفحات ۵۷ تا ۶۳ را ثبت می‌کند؛ هیچ Activity به تمرین صفحهٔ مشخص کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز انجام نشده است."
+      }
+    }
+  ]
+}
