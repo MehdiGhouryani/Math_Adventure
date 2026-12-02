@@ -83,6 +83,34 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun compareSetsAcceptsEqualityAnswerWhenVisibleCountsAreEqual() {
+        val prompt = ActivityPrompt.CompareSets(
+            leftCount = 3,
+            rightCount = 3,
+            objectAssetId = "bead.teal",
+            leftLabelFa = "گروه سبز",
+            rightLabelFa = "گروه آبی",
+            answerOptions = listOf("left_more", "right_more", "equal"),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("equal")))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun compareSetsRejectsAnswerThatDisagreesWithVisibleCounts() {
+        val prompt = ActivityPrompt.CompareSets(
+            leftCount = 3,
+            rightCount = 3,
+            objectAssetId = "bead.teal",
+            leftLabelFa = "گروه سبز",
+            rightLabelFa = "گروه آبی",
+            answerOptions = listOf("left_more", "right_more", "equal"),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("left_more")))
+        assertTrue(errors.any { it.contains("با تعداد دو گروه سازگار نیست") })
+    }
+
+    @Test
     fun storyChoiceSupportsEqualityAndInequalitySymbols() {
         val prompt = ActivityPrompt.StoryChoice(
             storyFa = "دو دسته سه‌تایی گل داریم.",
