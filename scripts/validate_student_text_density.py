@@ -46,6 +46,8 @@ if 'PromptVisualCue(symbol: String' in render or any(symbol in render for symbol
     errors.append('emoji-based activity prompt cues remain in the renderer')
 if 'showPromptText = !visualFirst' not in render:
     errors.append('long board prompt text is not hidden in visual-first mode')
+if 'کدام عدد تعداد این گروه را نشان می‌دهد؟' not in render:
+    errors.append('symbol-match prompts must ask for the group quantity without stating the expected count')
 if 'if (!isVisualFirstStage)' not in pilot or 'Text(\n                                task.instructionFa' not in pilot:
     errors.append('full activity instruction must be hidden in default visual-first layout')
 if 'audioAssetId = task.audioAssetId' not in pilot or 'assetRole = "activity_instruction"' not in pilot:
