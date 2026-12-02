@@ -16,7 +16,6 @@ import shutil
 import stat
 import sys
 import zipfile
-from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -47,14 +46,22 @@ class BundleValidationError(ValueError):
     pass
 
 
-@dataclass(frozen=True)
 class ValidatedBundle:
-    pack: dict[str, Any]
-    manifest: dict[str, Any]
-    report: dict[str, Any]
-    files: dict[str, bytes]
-    pack_id: str
-    release_id: str
+    def __init__(
+        self,
+        pack: dict[str, Any],
+        manifest: dict[str, Any],
+        report: dict[str, Any],
+        files: dict[str, bytes],
+        pack_id: str,
+        release_id: str,
+    ) -> None:
+        self.pack = pack
+        self.manifest = manifest
+        self.report = report
+        self.files = files
+        self.pack_id = pack_id
+        self.release_id = release_id
 
     @property
     def asset_count(self) -> int:
