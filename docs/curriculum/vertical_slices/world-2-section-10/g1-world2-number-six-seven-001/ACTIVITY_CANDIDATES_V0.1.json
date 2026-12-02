@@ -412,7 +412,12 @@
         "captureHintUse": true,
         "captureResponseMode": true,
         "contextVariant": "g1-world2-number-six-seven-001-a5",
-        "masteryPolicyVersion": null
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
       },
       "assets": [
         {
