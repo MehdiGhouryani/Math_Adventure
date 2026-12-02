@@ -184,9 +184,10 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "CountingBoard",
-        "CountableToken",
-        "TouchTraceOverlay"
+        "FivePlusBoard",
+        "FiveFrameBoard",
+        "TactileMathToken",
+        "CountableToken"
       ],
       "skillIds": [
         "MA-G1-NUM-005"
@@ -201,7 +202,7 @@
         "promptData": {
           "objectCount": 6,
           "assetId": "bead.teal",
-          "layoutVariant": "grid",
+          "layoutVariant": "five-plus",
           "questionMode": "symbol_match",
           "answerOptions": [
             5,
@@ -270,9 +271,10 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "CountingBoard",
-        "CountableToken",
-        "TouchTraceOverlay"
+        "FivePlusBoard",
+        "FiveFrameBoard",
+        "TactileMathToken",
+        "CountableToken"
       ],
       "skillIds": [
         "MA-G1-NUM-005"
@@ -287,7 +289,7 @@
         "promptData": {
           "objectCount": 7,
           "assetId": "leaf.token",
-          "layoutVariant": "grid",
+          "layoutVariant": "five-plus",
           "questionMode": "symbol_match",
           "answerOptions": [
             6,

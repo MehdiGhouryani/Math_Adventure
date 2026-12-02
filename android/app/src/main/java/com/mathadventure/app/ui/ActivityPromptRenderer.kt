@@ -252,6 +252,7 @@ internal fun ActivityPromptRenderer(
                     "new-layout" -> GardenCountTotalBoard(prompt.objectCount, prompt.objectAssetId)
                     "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)
                     "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId)
+                    "five-plus" -> FivePlusBoard(prompt.objectCount, prompt.objectAssetId)
                     "finger-model" -> FingerModelBoard(prompt.objectCount)
                     else -> {
                         val rowCount = (prompt.objectCount + 2) / 3

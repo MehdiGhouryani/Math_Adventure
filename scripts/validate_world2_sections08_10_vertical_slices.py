@@ -57,6 +57,13 @@ for folder,lesson_id,section,pages,skills,max_set in LESSONS:
             fail(f"{lesson_id}: {sid} does not map to Section {section} in Skill Graph")
     acts=candidate.get("activities",[])
     if len(acts)!=5: fail(f"{lesson_id}: expected five Activity Candidates")
+    if lesson_id=="g1-world2-number-six-seven-001":
+        by_activity={activity.get("activityId"):activity for activity in acts}
+        for suffix,total in (("a3",6),("a4",7)):
+            activity=by_activity.get(f"{lesson_id}-{suffix}")
+            prompt=activity.get("interaction",{}).get("promptData",{}) if activity else {}
+            if prompt.get("layoutVariant")!="five-plus" or prompt.get("objectCount")!=total:
+                fail(f"{lesson_id}-{suffix}: expected the five-plus board for total {total}")
     byid={a.get("activityId"):a for a in acts}
     if len(byid)!=len(acts): fail(f"{lesson_id}: duplicate Activity IDs")
     if set(byid)&runtime_ids: fail(f"{lesson_id}: Draft Activity leaked into Runtime")
@@ -103,6 +110,11 @@ for folder,lesson_id,section,pages,skills,max_set in LESSONS:
             if interaction.get("responseMode")!="tap_select" or p.get("questionMode")!="symbol_match" or expected!=p.get("objectCount"):
                 fail(f"{aid}: CountTotal answer must match objectCount")
             if p.get("objectCount")==0 and options!=[0,1,2]: fail(f"{aid}: zero distractors must be 0, 1 and 2")
+            if p.get("layoutVariant")=="five-plus":
+                if p.get("objectCount") not in {6,7}:
+                    fail(f"{aid}: five-plus layout supports six or seven only")
+                if "FivePlusBoard" not in a.get("componentIds",[]):
+                    fail(f"{aid}: five-plus visual layout must declare FivePlusBoard")
         elif kind=="data_grid":
             target=next((x for x in p.get("categories",[]) if x.get("categoryId")==p.get("targetCategoryId")),None)
             if target is None or expected!=target["count"] or p.get("visualMode") not in {"grid","tally"}:

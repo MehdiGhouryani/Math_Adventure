@@ -199,6 +199,7 @@
                           "new-layout",
                           "subitizing-dots",
                           "five-frame",
+                          "five-plus",
                           "finger-model"
                         ]
                       },
@@ -236,6 +237,25 @@
                           "properties": {
                             "objectCount": {
                               "const": 5
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "layoutVariant": {
+                              "const": "five-plus"
+                            }
+                          },
+                          "required": [
+                            "layoutVariant"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "objectCount": {
+                              "enum": [6, 7]
                             }
                           }
                         }

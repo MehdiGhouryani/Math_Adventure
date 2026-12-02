@@ -156,6 +156,74 @@ internal fun FiveFrameBoard(count: Int, assetId: String) {
     }
 }
 
+
+/**
+ * Keeps a five-item base group visible while showing one or two extra items separately.
+ * The total is deliberately not printed: the learner must combine both visual parts.
+ */
+@Composable
+internal fun FivePlusBoard(totalCount: Int, assetId: String) {
+    require(totalCount in 6..7) { "Five-plus board supports totals six and seven only" }
+    val extraCount = totalCount - 5
+    val objectNameFa = if (assetId == "leaf.token") "برگ" else "مهره"
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(20.dp),
+        shadowElevation = 1.dp,
+        border = androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant,
+        ),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "گروه پایه",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = AdventurePalette.tealDark,
+            )
+            FiveFrameBoard(count = 5, assetId = assetId)
+            Text(
+                text = if (extraCount == 1) "یک واحد اضافه" else "دو واحد اضافه",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = AdventurePalette.tealDark,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                repeat(extraCount) { index ->
+                    val extraDescription = if (extraCount == 1) {
+                        "یک " + objectNameFa + " اضافه در کنار گروه پنج‌تایی"
+                    } else {
+                        (if (index == 0) "واحد اضافهٔ اول" else "واحد اضافهٔ دوم") +
+                            "؛ " + objectNameFa + " در کنار گروه پنج‌تایی"
+                    }
+                    TactileMathToken(
+                        assetId = assetId,
+                        objectNameFa = objectNameFa,
+                        contentDescriptionFa = extraDescription,
+                        modifier = Modifier.size(60.dp),
+                        minimumTouchTarget = 56.dp,
+                        glyphSize = 40.dp,
+                        selected = true,
+                        enabled = false,
+                        selectedStateFa = "واحد اضافه؛ جدا از گروه پایه",
+                        unselectedStateFa = "واحد اضافه؛ جدا از گروه پایه",
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 internal fun SubitizingDotsBoard(count: Int, assetId: String) {
     val safeCount = count.coerceIn(0, 9)

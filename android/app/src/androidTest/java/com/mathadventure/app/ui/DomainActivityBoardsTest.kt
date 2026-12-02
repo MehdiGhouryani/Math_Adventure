@@ -738,6 +738,106 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun fivePlusBoardShowsFiveBaseAndOneExtraWithoutPrintingTheTotalForSix() {
+        var submitted: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalDensity provides Density(1f, 1.5f),
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 6,
+                                objectAssetId = "bead.teal",
+                                answerOptions = listOf(5, 6, 7),
+                                layoutVariant = "five-plus",
+                                questionMode = "symbol_match",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = { submitted = it },
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("گروه پایه").assertExists()
+        composeRule.onNodeWithContentDescription("قاب پنج‌خانه‌ای؛ ۵ از پنج خانه پر", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("یک واحد اضافه").assertExists()
+        composeRule.onNodeWithContentDescription(
+            "یک مهره اضافه در کنار گروه پنج‌تایی",
+            useUnmergedTree = true,
+        ).assertExists()
+        // The board shows five plus one, but never prints the total before the child chooses it.
+        composeRule.onAllNodesWithText("۶").assertCountEquals(1)
+        composeRule.onNode(hasText("۶") and hasClickAction()).performClick()
+        composeRule.runOnIdle { assertEquals(6, submitted) }
+    }
+
+    @Test
+    fun fivePlusBoardShowsFiveBaseAndTwoSeparateExtrasWithoutPrintingSeven() {
+        var submitted: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalDensity provides Density(1f, 1.5f),
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 7,
+                                objectAssetId = "leaf.token",
+                                answerOptions = listOf(6, 7, 8),
+                                layoutVariant = "five-plus",
+                                questionMode = "symbol_match",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = { submitted = it },
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("گروه پایه").assertExists()
+        composeRule.onNodeWithContentDescription("قاب پنج‌خانه‌ای؛ ۵ از پنج خانه پر", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("دو واحد اضافه").assertExists()
+        composeRule.onNodeWithContentDescription(
+            "واحد اضافهٔ اول؛ برگ در کنار گروه پنج‌تایی",
+            useUnmergedTree = true,
+        ).assertExists()
+        composeRule.onNodeWithContentDescription(
+            "واحد اضافهٔ دوم؛ برگ در کنار گروه پنج‌تایی",
+            useUnmergedTree = true,
+        ).assertExists()
+        // The answer numeral is visible only once, as a selectable response option.
+        composeRule.onAllNodesWithText("۷").assertCountEquals(1)
+        composeRule.onNode(hasText("۷") and hasClickAction()).performClick()
+        composeRule.runOnIdle { assertEquals(7, submitted) }
+    }
+
+    @Test
     fun subitizingClusterUsesLargePersianNumberChoicesOnProductionPromptPath() {
         var submitted: Int? = null
         composeRule.setContent {
