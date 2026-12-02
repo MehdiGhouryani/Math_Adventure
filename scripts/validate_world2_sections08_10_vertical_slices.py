@@ -25,10 +25,11 @@ LESSONS=[
 ("docs/curriculum/vertical_slices/world-2-section-09/g1-world2-zero-001","g1-world2-zero-001",9,[57,63],{"MA-G1-NUM-004","MA-G1-CNT-002","MA-G1-SUB-001"},5),
 ("docs/curriculum/vertical_slices/world-2-section-10/g1-world2-number-six-seven-001","g1-world2-number-six-seven-001",10,[64,70],{"MA-G1-NUM-005","MA-G1-TOOL-001"},7),
 ("docs/curriculum/vertical_slices/world-2-section-10/g1-world2-compare-six-seven-001","g1-world2-compare-six-seven-001",10,[64,70],{"MA-G1-CMP-001","MA-G1-CNT-005"},7),
+("docs/curriculum/vertical_slices/world-2-section-08/g1-world2-length-compare-001","g1-world2-length-compare-001",8,[50,56],{"MA-G1-MEA-001"},5),
 ]
 KEYS=["story","hands_on","visual_model","math_symbol","guided_practice","transfer","evidence"]
 STAGE_IDS={"story":"story_context","hands_on":"hands_on","visual_model":"visual_representation","math_symbol":"language_symbol","guided_practice":"guided_practice","transfer":"learning_transfer","evidence":"learning_evidence"}
-SUPPORTED={"count_objects","data_grid","combine_groups","remove_objects","compare_sets"}
+SUPPORTED={"count_objects","data_grid","combine_groups","remove_objects","compare_sets","compare_lengths"}
 seen=set()
 for folder,lesson_id,section,pages,skills,max_set in LESSONS:
     path=ROOT/folder
@@ -117,6 +118,12 @@ for folder,lesson_id,section,pages,skills,max_set in LESSONS:
             left,right=p.get("leftCount",-1),p.get("rightCount",-1)
             relation="left_more" if left>right else "right_more" if right>left else "equal"
             if expected!=relation or max(left,right)>max_set: fail(f"{aid}: CompareSets relation or set size invalid")
+        elif kind=="compare_lengths":
+            left,right=p.get("leftLengthUnits",-1),p.get("rightLengthUnits",-1)
+            relation="left_longer" if left>right else "right_longer" if right>left else "equal"
+            if expected!=relation or min(left,right)<1 or max(left,right)>5: fail(f"{aid}: CompareLengths relation or unit bounds invalid")
+            if p.get("visualMode")!="equal_unit_bars": fail(f"{aid}: CompareLengths must use equal-sized aligned units")
+            if set(options)!={"left_longer","right_longer","equal"}: fail(f"{aid}: CompareLengths options must include both directions and equality")
         if a["stageId"]=="learning_transfer":
             if ev.get("transferType")!="near" or not ev.get("transferDimensions"):
                 fail(f"{aid}: near-transfer metadata required")

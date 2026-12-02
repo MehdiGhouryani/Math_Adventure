@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-length-compare-001",
+  "noteFa": "پنج Activity برای مقایسهٔ دوتایی طول با واحدهای هم‌اندازه؛ مرتب‌سازی سه یا چند شیء خارج از دامنهٔ این برش است.",
+  "activities": [
+    {
+      "activityId": "g1-world2-length-compare-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CompareLengthsBoard",
+        "LengthUnitBar",
+        "AnswerChoiceButtons"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-001"
+      ],
+      "objective": "دو نوار را که از یک نقطه شروع شده‌اند و با واحدهای هم‌اندازه ساخته شده‌اند، از نظر طول مقایسه کن.",
+      "instruction": {
+        "textFa": "کدام نوار بلندتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_lengths",
+        "promptData": {
+          "leftLengthUnits": 2,
+          "rightLengthUnits": 4,
+          "leftLabelFa": "نوار آبی",
+          "rightLabelFa": "نوار سبز",
+          "questionFa": "کدام نوار بلندتر است؟",
+          "answerOptions": [
+            "left_longer",
+            "right_longer",
+            "equal"
+          ],
+          "visualMode": "equal_unit_bars"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_longer",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-length-compare-001-a1-h1",
+          "level": 1,
+          "textFa": "به نقطهٔ شروع دو نوار نگاه کن؛ هر دو از یک جا شروع شده‌اند."
+        },
+        {
+          "hintId": "g1-world2-length-compare-001-a1-h2",
+          "level": 2,
+          "textFa": "انتهای دو نوار را مقایسه کن؛ نواری که جلوتر می‌رود بلندتر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چون دو نوار از یک جا شروع شده‌اند، انتهای نوار بلندتر جلوتر می‌رسد.",
+        "incorrectTextFa": "از نقطهٔ شروع مشترک نگاه کن و انتهای دو نوار را مقایسه کن.",
+        "explanationFa": "وقتی واحدها هم‌اندازه و شروع مشترک باشد، جای انتهای نوارها طول را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-length-compare-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "پرسش‌ها و مدل‌های طول محتوای تألیفی اپ‌اند. Source Coverage بخش ۸ فقط پوشش کلی صفحات چاپی ۵۰ تا ۵۶ را ثبت می‌کند؛ هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-length-compare-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CompareLengthsBoard",
+        "LengthUnitBar",
+        "AnswerChoiceButtons"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-001"
+      ],
+      "objective": "دو نوار را که از یک نقطه شروع شده‌اند و با واحدهای هم‌اندازه ساخته شده‌اند، از نظر طول مقایسه کن.",
+      "instruction": {
+        "textFa": "کدام نوار بلندتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_lengths",
+        "promptData": {
+          "leftLengthUnits": 5,
+          "rightLengthUnits": 3,
+          "leftLabelFa": "نوار برگ‌ها",
+          "rightLabelFa": "نوار مهره‌ها",
+          "questionFa": "کدام نوار بلندتر است؟",
+          "answerOptions": [
+            "left_longer",
+            "right_longer",
+            "equal"
+          ],
+          "visualMode": "equal_unit_bars"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "left_longer",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-length-compare-001-a2-h1",
+          "level": 1,
+          "textFa": "به نقطهٔ شروع دو نوار نگاه کن؛ هر دو از یک جا شروع شده‌اند."
+        },
+        {
+          "hintId": "g1-world2-length-compare-001-a2-h2",
+          "level": 2,
+          "textFa": "انتهای دو نوار را مقایسه کن؛ نواری که جلوتر می‌رود بلندتر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چون دو نوار از یک جا شروع شده‌اند، انتهای نوار بلندتر جلوتر می‌رسد.",
+        "incorrectTextFa": "از نقطهٔ شروع مشترک نگاه کن و انتهای دو نوار را مقایسه کن.",
+        "explanationFa": "وقتی واحدها هم‌اندازه و شروع مشترک باشد، جای انتهای نوارها طول را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-length-compare-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "پرسش‌ها و مدل‌های طول محتوای تألیفی اپ‌اند. Source Coverage بخش ۸ فقط پوشش کلی صفحات چاپی ۵۰ تا ۵۶ را ثبت می‌کند؛ هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-length-compare-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "CompareLengthsBoard",
+        "LengthUnitBar",
+        "AnswerChoiceButtons"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-001"
+      ],
+      "objective": "دو نوار را که از یک نقطه شروع شده‌اند و با واحدهای هم‌اندازه ساخته شده‌اند، از نظر طول مقایسه کن.",
+      "instruction": {
+        "textFa": "آیا دو نوار هم‌اندازه‌اند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_lengths",
+        "promptData": {
+          "leftLengthUnits": 3,
+          "rightLengthUnits": 3,
+          "leftLabelFa": "نوار اول",
+          "rightLabelFa": "نوار دوم",
+          "questionFa": "آیا دو نوار هم‌اندازه‌اند؟",
+          "answerOptions": [
+            "left_longer",
+            "right_longer",
+            "equal"
+          ],
+          "visualMode": "equal_unit_bars"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-length-compare-001-a3-h1",
+          "level": 1,
+          "textFa": "به نقطهٔ شروع دو نوار نگاه کن؛ هر دو از یک جا شروع شده‌اند."
+        },
+        {
+          "hintId": "g1-world2-length-compare-001-a3-h2",
+          "level": 2,
+          "textFa": "انتهای دو نوار را مقایسه کن؛ نواری که جلوتر می‌رود بلندتر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چون دو نوار از یک جا شروع شده‌اند، انتهای نوار بلندتر جلوتر می‌رسد.",
+        "incorrectTextFa": "از نقطهٔ شروع مشترک نگاه کن و انتهای دو نوار را مقایسه کن.",
+        "explanationFa": "وقتی واحدها هم‌اندازه و شروع مشترک باشد، جای انتهای نوارها طول را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-length-compare-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "پرسش‌ها و مدل‌های طول محتوای تألیفی اپ‌اند. Source Coverage بخش ۸ فقط پوشش کلی صفحات چاپی ۵۰ تا ۵۶ را ثبت می‌کند؛ هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-length-compare-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CompareLengthsBoard",
+        "LengthUnitBar",
+        "AnswerChoiceButtons"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-001"
+      ],
+      "objective": "دو نوار را که از یک نقطه شروع شده‌اند و با واحدهای هم‌اندازه ساخته شده‌اند، از نظر طول مقایسه کن.",
+      "instruction": {
+        "textFa": "کدام نوار بلندتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_lengths",
+        "promptData": {
+          "leftLengthUnits": 1,
+          "rightLengthUnits": 4,
+          "leftLabelFa": "نوار کوتاه",
+          "rightLabelFa": "نوار بلند",
+          "questionFa": "کدام نوار بلندتر است؟",
+          "answerOptions": [
+            "left_longer",
+            "right_longer",
+            "equal"
+          ],
+          "visualMode": "equal_unit_bars"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_longer",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-length-compare-001-a4-h1",
+          "level": 1,
+          "textFa": "به نقطهٔ شروع دو نوار نگاه کن؛ هر دو از یک جا شروع شده‌اند."
+        },
+        {
+          "hintId": "g1-world2-length-compare-001-a4-h2",
+          "level": 2,
+          "textFa": "انتهای دو نوار را مقایسه کن؛ نواری که جلوتر می‌رود بلندتر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چون دو نوار از یک جا شروع شده‌اند، انتهای نوار بلندتر جلوتر می‌رسد.",
+        "incorrectTextFa": "از نقطهٔ شروع مشترک نگاه کن و انتهای دو نوار را مقایسه کن.",
+        "explanationFa": "وقتی واحدها هم‌اندازه و شروع مشترک باشد، جای انتهای نوارها طول را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-length-compare-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "پرسش‌ها و مدل‌های طول محتوای تألیفی اپ‌اند. Source Coverage بخش ۸ فقط پوشش کلی صفحات چاپی ۵۰ تا ۵۶ را ثبت می‌کند؛ هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-length-compare-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "CompareLengthsBoard",
+        "LengthUnitBar",
+        "AnswerChoiceButtons"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-001"
+      ],
+      "objective": "دو نوار را که از یک نقطه شروع شده‌اند و با واحدهای هم‌اندازه ساخته شده‌اند، از نظر طول مقایسه کن.",
+      "instruction": {
+        "textFa": "کدام نوار بلندتر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_lengths",
+        "promptData": {
+          "leftLengthUnits": 4,
+          "rightLengthUnits": 2,
+          "leftLabelFa": "نوار نشان‌های اردو",
+          "rightLabelFa": "نوار وسایل سبد",
+          "questionFa": "کدام نوار بلندتر است؟",
+          "answerOptions": [
+            "left_longer",
+            "right_longer",
+            "equal"
+          ],
+          "visualMode": "equal_unit_bars"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "left_longer",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-length-compare-001-a5-h1",
+          "level": 1,
+          "textFa": "به نقطهٔ شروع دو نوار نگاه کن؛ هر دو از یک جا شروع شده‌اند."
+        },
+        {
+          "hintId": "g1-world2-length-compare-001-a5-h2",
+          "level": 2,
+          "textFa": "انتهای دو نوار را مقایسه کن؛ نواری که جلوتر می‌رود بلندتر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چون دو نوار از یک جا شروع شده‌اند، انتهای نوار بلندتر جلوتر می‌رسد.",
+        "incorrectTextFa": "از نقطهٔ شروع مشترک نگاه کن و انتهای دو نوار را مقایسه کن.",
+        "explanationFa": "وقتی واحدها هم‌اندازه و شروع مشترک باشد، جای انتهای نوارها طول را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-length-compare-001-a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "labels"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "پرسش‌ها و مدل‌های طول محتوای تألیفی اپ‌اند. Source Coverage بخش ۸ فقط پوشش کلی صفحات چاپی ۵۰ تا ۵۶ را ثبت می‌کند؛ هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود. راهنمای معلم و تطبیق صفحه‌به‌صفحه هنوز لازم است."
+      }
+    }
+  ]
+}
