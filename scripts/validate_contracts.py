@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Validate Math Adventure repository contracts, pilot content and backlog links."""
 from pathlib import Path
-import csv, json, re, sys
+import csv, hashlib, json, re, sys
 from jsonschema import Draft202012Validator, FormatChecker
 from docx import Document
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
 SCHEMA = json.loads((CONTRACTS / "activity.schema.json").read_text(encoding="utf-8"))
+AUDIO_SCHEMA_PATH = CONTRACTS / "audio-asset-manifest.schema.json"
+AUDIO_EXAMPLE_PATH = CONTRACTS / "examples" / "audio-asset-manifest.example.json"
+AUDIO_RUNTIME_PATH = ROOT / "android" / "app" / "src" / "main" / "assets" / "audio" / "audio-manifest.v1.json"
+AUDIO_SCHEMA = json.loads(AUDIO_SCHEMA_PATH.read_text(encoding="utf-8")) if AUDIO_SCHEMA_PATH.is_file() else {}
+AUDIO_EXAMPLE = json.loads(AUDIO_EXAMPLE_PATH.read_text(encoding="utf-8")) if AUDIO_EXAMPLE_PATH.is_file() else {}
 SAMPLE_PATH = ROOT / "android" / "app" / "src" / "main" / "assets" / "pilot_pack_01.sample.json"
 SAMPLE = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
 MA02 = ROOT / "docs" / "product" / "MA-02-Grade1-Curriculum-Blueprint-FA-v0.4.docx"
@@ -21,6 +26,15 @@ EXPECTED_PILOT_SKILLS = {
 
 errors=[]
 validator=Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+if not AUDIO_SCHEMA_PATH.is_file():
+    errors.append("Audio Asset Manifest schema is missing")
+else:
+    audio_schema_validator = Draft202012Validator(AUDIO_SCHEMA, format_checker=FormatChecker())
+    if not AUDIO_EXAMPLE_PATH.is_file():
+        errors.append("Audio Asset Manifest example is missing")
+    else:
+        for err in audio_schema_validator.iter_errors(AUDIO_EXAMPLE):
+            errors.append(f"Audio manifest example: {err.message}")
 all_activities=[]
 activity_ids=[]
 activity_types=set()
@@ -128,6 +142,73 @@ for activity in all_activities:
             errors.append(f"{activity.get('activityId')} answerLabels keys must exactly match answerOptions")
         if any(not isinstance(label, str) or not label.strip() for label in labels.values()):
             errors.append(f"{activity.get('activityId')} contains an empty/non-text answer label")
+
+# Audio manifest integrity: references, targets, pack identity and local file hashes.
+audio_references = {}
+for lesson in SAMPLE.get("lessons", []):
+    for stage in lesson.get("stageMap", []):
+        asset_id = stage.get("audioAssetId")
+        if asset_id:
+            audio_references[asset_id] = {
+                "type": "stage",
+                "lessonId": lesson.get("lessonId"),
+                "stageId": stage.get("stageId"),
+            }
+    for activity in lesson.get("activities", []):
+        asset_id = (activity.get("instruction") or {}).get("audioAssetId")
+        if asset_id:
+            audio_references[asset_id] = {
+                "type": "activity",
+                "lessonId": lesson.get("lessonId"),
+                "activityId": activity.get("activityId"),
+            }
+
+if AUDIO_RUNTIME_PATH.is_file():
+    try:
+        audio_manifest = json.loads(AUDIO_RUNTIME_PATH.read_text(encoding="utf-8"))
+        audio_schema_validator = Draft202012Validator(AUDIO_SCHEMA, format_checker=FormatChecker())
+        for err in audio_schema_validator.iter_errors(audio_manifest):
+            errors.append(f"Runtime audio manifest: {err.message}")
+        if audio_manifest.get("packId") != SAMPLE.get("pack", {}).get("packId"):
+            errors.append("Audio manifest packId does not match the canonical Pilot Pack")
+        if audio_manifest.get("contentReleaseId") != SAMPLE.get("contentReleaseId"):
+            errors.append("Audio manifest contentReleaseId does not match the canonical Pilot Pack")
+        assets = audio_manifest.get("assets", [])
+        asset_ids = [asset.get("assetId") for asset in assets]
+        if len(asset_ids) != len(set(asset_ids)):
+            errors.append("Audio manifest contains duplicate assetId values")
+        assets_by_id = {asset.get("assetId"): asset for asset in assets}
+        for asset_id, reference in audio_references.items():
+            asset = assets_by_id.get(asset_id)
+            if asset is None:
+                errors.append(f"Pilot Pack references missing audio asset: {asset_id}")
+                continue
+            if asset.get("target") != reference:
+                errors.append(f"Audio asset {asset_id} target does not match the Pilot Pack reference")
+        for asset in assets:
+            asset_id = asset.get("assetId")
+            if asset_id not in audio_references:
+                errors.append(f"Orphan audio asset is not referenced by the Pilot Pack: {asset_id}")
+            relative_path = asset.get("filePath", "")
+            candidate = (AUDIO_RUNTIME_PATH.parent.parent / relative_path).resolve()
+            audio_root = AUDIO_RUNTIME_PATH.parent.resolve()
+            if audio_root not in candidate.parents:
+                errors.append(f"Audio asset path escapes the audio directory: {asset_id}")
+                continue
+            if not candidate.is_file():
+                errors.append(f"Audio asset file is missing: {relative_path}")
+                continue
+            payload = candidate.read_bytes()
+            if len(payload) != asset.get("sizeBytes"):
+                errors.append(f"Audio asset size mismatch: {asset_id}")
+            if hashlib.sha256(payload).hexdigest() != asset.get("sha256"):
+                errors.append(f"Audio asset SHA-256 mismatch: {asset_id}")
+            if SAMPLE.get("pack", {}).get("status") in {"released", "published"} and asset.get("reviewStatus") not in {"approved", "published"}:
+                errors.append(f"Released Pilot Pack contains unapproved audio asset: {asset_id}")
+    except Exception as exc:
+        errors.append(f"Runtime Audio Asset Manifest cannot be loaded/validated: {exc}")
+elif audio_references:
+    errors.append("Pilot Pack references audioAssetId values but the runtime audio manifest is missing")
 
 compare = by_activity_id.get("g1-compare-sets-001-a1", {})
 if compare:
