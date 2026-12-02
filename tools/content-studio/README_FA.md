@@ -27,3 +27,19 @@ py -m http.server 4173 -d tools/content-studio
 ## محدودیت فعلی
 
 این نسخه بستهٔ تألیف Draft می‌سازد. Importer امن به Android assets و پخش صوت اختصاصی در Android Runtime هنوز پیاده‌سازی نشده‌اند. تا پایان آن دو مرحله، ZIP را مستقیماً Release نکن.
+
+## اعتبارسنجی بستهٔ خروجی قبل از تحویل
+
+از ریشهٔ مخزن، بستهٔ ZIP را ابتدا فقط اعتبارسنجی کن:
+
+```powershell
+py scripts/validate_audio_bundle.py .\path\to\audio-draft.zip
+```
+
+برای ساخت یک نسخهٔ staging جهت بازبینی (بدون تغییر Android Runtime):
+
+```powershell
+py scripts/validate_audio_bundle.py .\path\to\audio-draft.zip --stage
+```
+
+خروجی در `android/app/src/main/assets` کپی نمی‌شود؛ در `build/audio-import-staging/<contentReleaseId>/` قرار می‌گیرد. تغییر Runtime و انتشار نیازمند مرحلهٔ Import/Review مستقل است.
