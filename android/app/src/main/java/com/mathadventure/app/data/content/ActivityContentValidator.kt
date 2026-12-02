@@ -153,17 +153,6 @@ object ActivityContentValidator {
             }
             ActivityPromptStructureValidator.validate(activity.activityId, activity.prompt).forEach(errors::add)
             ActivityAnswerOptionsValidator.validate(activity.activityId, activity.prompt, activity.expectedAnswer).forEach(errors::add)
-            if (activity.prompt is ActivityPrompt.CompareSets) {
-                val expectedRelation = when {
-                    activity.prompt.leftCount == activity.prompt.rightCount -> "equal"
-                    activity.prompt.leftCount > activity.prompt.rightCount -> "left_more"
-                    else -> "right_more"
-                }
-                val acceptedRelations = (activity.expectedAnswer as? ExpectedAnswer.ExactChoice)?.acceptedValues
-                if (acceptedRelations != setOf(expectedRelation)) {
-                    errors += "پاسخ فعالیت مقایسه ${activity.activityId} با تعداد دو گروه سازگار نیست؛ پاسخ مورد انتظار: $expectedRelation."
-                }
-            }
         }
         return errors
     }

@@ -145,10 +145,13 @@ for activity in all_activities:
 
 # Audio manifest integrity: references, targets, pack identity and local file hashes.
 audio_references = {}
+duplicate_audio_references = set()
 for lesson in SAMPLE.get("lessons", []):
     for stage in lesson.get("stageMap", []):
         asset_id = stage.get("audioAssetId")
         if asset_id:
+            if asset_id in audio_references:
+                duplicate_audio_references.add(asset_id)
             audio_references[asset_id] = {
                 "type": "stage",
                 "lessonId": lesson.get("lessonId"),
@@ -157,6 +160,8 @@ for lesson in SAMPLE.get("lessons", []):
     for activity in lesson.get("activities", []):
         asset_id = (activity.get("instruction") or {}).get("audioAssetId")
         if asset_id:
+            if asset_id in audio_references:
+                duplicate_audio_references.add(asset_id)
             audio_references[asset_id] = {
                 "type": "activity",
                 "lessonId": lesson.get("lessonId"),
@@ -178,6 +183,8 @@ if AUDIO_RUNTIME_PATH.is_file():
         if len(asset_ids) != len(set(asset_ids)):
             errors.append("Audio manifest contains duplicate assetId values")
         assets_by_id = {asset.get("assetId"): asset for asset in assets}
+        if duplicate_audio_references:
+            errors.append(f"Audio asset IDs must be unique per content target: {sorted(duplicate_audio_references)}")
         for asset_id, reference in audio_references.items():
             asset = assets_by_id.get(asset_id)
             if asset is None:
@@ -185,6 +192,9 @@ if AUDIO_RUNTIME_PATH.is_file():
                 continue
             if asset.get("target") != reference:
                 errors.append(f"Audio asset {asset_id} target does not match the Pilot Pack reference")
+            expected_role = "stage_narration" if reference["type"] == "stage" else "activity_instruction"
+            if asset.get("role") != expected_role:
+                errors.append(f"Audio asset {asset_id} role does not match its Stage/Activity target")
         for asset in assets:
             asset_id = asset.get("assetId")
             if asset_id not in audio_references:
