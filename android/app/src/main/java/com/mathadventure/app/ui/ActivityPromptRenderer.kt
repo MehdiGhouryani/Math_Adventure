@@ -238,11 +238,7 @@ internal fun ActivityPromptRenderer(
             is ActivityPrompt.CountTotal -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
                 val questionText = if (prompt.questionMode == "symbol_match") {
-                    if (prompt.objectCount == 0) {
-                        "کدام عدد نشان می‌دهد که در این گروه هیچ شیء شمارشی وجود ندارد؟"
-                    } else {
-                        "کدام عدد نشان می‌دهد که ${prompt.objectCount.toPersianDigits()} ${objectNameFa} داریم؟"
-                    }
+                    "کدام عدد تعداد این گروه را نشان می‌دهد؟"
                 } else {
                     "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
                 }

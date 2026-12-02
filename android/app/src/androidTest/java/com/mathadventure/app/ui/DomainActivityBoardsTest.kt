@@ -119,6 +119,37 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun positiveSymbolMatchPromptDoesNotRepeatTheExpectedCountInItsQuestion() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.CountTotal(
+                            objectCount = 3,
+                            objectAssetId = "bead.teal",
+                            answerOptions = listOf(2, 3, 4),
+                            questionMode = "symbol_match",
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = {},
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("کدام عدد تعداد این گروه را نشان می‌دهد؟").assertExists()
+        composeRule.onAllNodesWithText("کدام عدد نشان می‌دهد که ۳ مهره داریم؟").assertCountEquals(0)
+    }
+
+    @Test
     fun zeroCountSymbolPromptShowsAnEmptySetWithoutRevealingTheNumeral() {
         composeRule.setContent {
             val currentDensity = LocalDensity.current
