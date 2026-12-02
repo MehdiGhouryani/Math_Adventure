@@ -74,6 +74,39 @@ def main() -> None:
     assert "section.sectionNumber in 1..5" not in section_row, "World 2+ sections are still hard-coded out of the lesson path"
     assert "lessons.filter { it.activityIds.isNotEmpty() }" in section_row, "Section lesson visibility must be data-driven"
 
+    # Student-facing map must not expose curriculum-authoring metadata or repeated explanations.
+    world_card_start = curriculum_ui.index("internal fun WorldRoadmapCard(")
+    section_row_start = curriculum_ui.index("internal fun CurriculumSectionRow(")
+    path_start = curriculum_ui.index("internal fun AdventureLessonPath(")
+    world_card = curriculum_ui[world_card_start:section_row_start]
+    lesson_path = curriculum_ui[path_start:]
+    for internal_copy in (
+        "curriculum.skillCount",
+        "curriculum.pilotLessonCount",
+        "curriculum.pilotActivityCount",
+        "یادداشت منبع:",
+        "نیازمند بازبینی آموزگار",
+        "وجود یک بخش در نقشه به معنی آماده‌بودن درس",
+    ):
+        assert internal_copy not in curriculum_ui, f"Authoring metadata leaked into child map: {internal_copy}"
+    for internal_copy in (
+        "world.descriptionFa",
+        "world.statusLabelFa",
+        "section.printedPageStart",
+        "section.printedPageEnd",
+        "section.skillIds.size",
+        "محتوای پیش‌نویس",
+    ):
+        assert internal_copy not in world_card + section_row, f"Non-child metadata leaked into map rows: {internal_copy}"
+    for repeated_copy in (
+        "گام بعدی ماجراجویی تو",
+        "می‌توانی این بخش را هم باز کنی",
+        "این بخش را با موفقیت تمام کردی",
+    ):
+        assert repeated_copy not in lesson_path, f"Repeated lesson helper copy returned: {repeated_copy}"
+    assert "enabled = true" in lesson_path, "Lesson exploration must remain non-blocking"
+    assert "stateDescription" in lesson_path, "Map node status must remain accessible to TalkBack"
+
     summary = curriculum["coverageSummary"]
     assert summary["sectionCount"] == 25
     assert summary["skillCount"] == 52
