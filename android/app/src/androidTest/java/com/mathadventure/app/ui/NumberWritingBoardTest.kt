@@ -51,10 +51,17 @@ class NumberWritingBoardTest {
         canvas.performTouchInput {
             val centerX = width / 2f
             down(Offset(centerX, height * 0.18f))
-            moveTo(Offset(centerX, height * 0.82f))
+            advanceEventTime(100)
+            moveTo(Offset(centerX, height * 0.34f), delayMillis = 100)
+            moveTo(Offset(centerX, height * 0.50f), delayMillis = 100)
+            moveTo(Offset(centerX, height * 0.66f), delayMillis = 100)
+            moveTo(Offset(centerX, height * 0.82f), delayMillis = 100)
             up()
         }
-        composeRule.runOnIdle { assertTrue(latestDraft.orEmpty().startsWith("nt1|")) }
+        composeRule.runOnIdle {
+            assertTrue("RTL trace gesture must persist a versioned draft: $latestDraft", latestDraft.orEmpty().startsWith("nt1|"))
+            assertEquals(1, NumberTraceDraftCodec.decode(latestDraft).size)
+        }
         composeRule.onNodeWithText("بررسی مسیر").performClick()
         composeRule.runOnIdle {
             assertEquals(1, submitted?.size ?: 0)
