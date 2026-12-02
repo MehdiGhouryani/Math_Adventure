@@ -971,7 +971,6 @@ class DomainActivityBoardsTest {
         composeRule.runOnIdle { assertEquals("g1-world2-combine-001", opened) }
     }
 
-}
 
     @Test
     fun laterLessonCanBeOpenedBeforeEarlierLessonIsCompleted() {
