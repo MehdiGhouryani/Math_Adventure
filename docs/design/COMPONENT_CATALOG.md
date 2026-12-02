@@ -8,7 +8,7 @@
 | `EarlyStageScene` | نمایش تصویر در Hands-on و Visual Representation | Implemented; no Runtime verification |
 | `StageStoryCard` | تصویر بزرگ، دعوت کوتاه، صوت و داستان بازشونده | Implemented |
 | `LessonStageProgress` | مسیر هفت‌مرحله‌ای با نشانگرهای کم‌ارتفاع | Implemented; stage statuses retained in semantics |
-| `AudioInstruction(compact=true)` | دکمه‌های آیکونی صدا با هدف ۴۸dp و نام دسترس‌پذیر | Implemented; TTS device support unverified |
+| `AudioInstruction(compact=true)` | پخش فایل صوتی تأییدشدهٔ بسته با fallback به TTS فارسی؛ کنترل ۴۸dp و نام دسترس‌پذیر | Runtime wired; bundled asset install and device playback require release verification |
 | `PromptVisualCue` | دستور یک‌خطی با نشانهٔ دیداری، full description in semantics | Implemented for visual-first prompts |
 | `FeedbackPanel(compactStudent=true)` | بازخورد کوتاه و Strategy بازشونده | Implemented |
 | `MascotGuide` | بازخورد مختصر پس از پاسخ/اصلاح، نه دستور تکراری قبل از فعالیت | Implemented |
