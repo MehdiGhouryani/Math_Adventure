@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-trace-1-2-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      7
+    ],
+    "printedPages": [
+      43,
+      49
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "تمرین مسیر تألیفی/تطبیقی و در سطح پوشش کلی بخش ۷ است؛ به صفحه یا تمرین خاصی از کتاب نسبت داده نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-NUM-001"
+  ],
+  "objectiveFa": "کودک مسیر دیداری رقم‌های ۱ و ۲ را با دنبال‌کردن مسیر نقطه‌چین تمرین می‌کند؛ این فعالیت شاهد دست‌خط آزاد نیست.",
+  "constraints": {
+    "maxSetSize": 2,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک می‌فهمد که در اردوگاه باید مقدارهای یک و دو را با نماد درست نشان دهد.",
+      "experienceFa": "راهنمای اردوگاه یک یا دو شیء را نشان می‌دهد و از کودک می‌خواهد عدد متناظر را پیدا کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement",
+        "primaryActionFa": "شروع مأموریت"
+      },
+      "hookTitleFa": "عددهای یک و دو را در اردوگاه پیدا کن",
+      "narrativeFa": "در اردوگاه گاهی یک برگ و گاهی دو نشان می‌بینیم. باید عددی را پیدا کنیم که مقدار را درست نشان بدهد.",
+      "childPromptFa": "آماده‌ای مقدار یک و دو را با عدد نشان بدهی؟",
+      "hintFa": "به تعداد شکل‌ها نگاه کن؛ بعد عدد مناسب را انتخاب می‌کنیم.",
+      "successFeedbackFa": "عالیه؛ شروع کنیم!",
+      "gentleCorrectionFa": "اول مقدار را ببینیم و بعد دنبال نماد بگردیم.",
+      "misconceptionFa": "شروع درس و انتخاب CTA، شاهد تشخیص یا نوشتن رقم نیست.",
+      "pedagogyNoteFa": "زمینه‌سازی؛ نمادها پیش از مشاهدهٔ مقدار به‌عنوان پاسخ معرفی نشوند.",
+      "evidencePlanFa": "فقط ورود به درس ثبت می‌شود.",
+      "interactionPlanFa": "مشاهدهٔ صحنه و شروع مأموریت.",
+      "audioScriptFa": "امروز مقدارهای یک و دو را می‌بینیم و عدد درست را برای هرکدام پیدا می‌کنیم.",
+      "accessibilityFa": "متن فارسی کوتاه، RTL، صوت اختیاری و CTA حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی و مسیر لمسی",
+      "status": "draft",
+      "objectiveFa": "مسیر برجسته یا چاپی رقم را با انگشت و کارت فیزیکی دنبال کن.",
+      "experienceFa": "تجربهٔ فیزیکی بیرون از اپ با کارت‌های برجسته/چاپی رقم و اشیای قابل‌شمارش؛ هیچ Attempt یا امتیاز دیجیتال در این مرحله ثبت نمی‌شود.",
+      "components": [
+        "PhysicalTactileNumeralCards",
+        "EducatorPrompt"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "مسیر رقم را با انگشت دنبال کن",
+      "narrativeFa": "در این صفحه فقط یک برگ دیده می‌شود. عددی را پیدا کن که همین مقدار را نشان می‌دهد.",
+      "childPromptFa": "کدام عدد نشان می‌دهد که یک برگ داریم؟",
+      "hintFa": "به تعداد برگ نگاه کن؛ فقط یکی است.",
+      "successFeedbackFa": "درست است؛ عدد ۱ مقدار یک را نشان می‌دهد.",
+      "gentleCorrectionFa": "برگ را دوباره ببین و تعداد آن را با رقم‌ها مقایسه کن.",
+      "misconceptionFa": "ممکن است کودک شکل رقم را بدون توجه به مقدار حدس بزند.",
+      "pedagogyNoteFa": "مقدار عینی را به نماد پیوند بده؛ هنوز نوشتن آزاد رقم سنجیده نمی‌شود.",
+      "evidencePlanFa": "Attempt انتخاب نماد برای NUM-001 ثبت می‌شود.",
+      "interactionPlanFa": "نمایش یک برگ و انتخاب عدد با Tap.",
+      "audioScriptFa": "یک برگ داریم. کدام عدد مقدار یک را نشان می‌دهد؟",
+      "accessibilityFa": "برچسب فارسی گزینه‌ها، رقم فارسی و هدف لمس حداقل ۴۸dp.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "مدل دو انگشت باز را به نماد عددی ۲ پیوند بده.",
+      "experienceFa": "دو انگشت باز نمایش داده می‌شود و کودک رقم متناظر را انتخاب می‌کند.",
+      "components": [
+        "FingerModel",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "type": "count_objects",
+        "objectCount": 2,
+        "layoutVariant": "finger-model",
+        "questionMode": "symbol_match",
+        "answerOptions": [
+          1,
+          2,
+          3
+        ]
+      },
+      "hookTitleFa": "دو انگشت باز چه عددی را نشان می‌دهند؟",
+      "narrativeFa": "راهنمای اردوگاه دو انگشت را باز می‌کند؛ با نگاه به انگشتان، مقدار را به عدد وصل کن.",
+      "childPromptFa": "دو انگشت باز کدام عدد را نشان می‌دهند؟",
+      "hintFa": "فقط انگشتان باز را بشمار.",
+      "successFeedbackFa": "آفرین؛ دو انگشت باز با عدد ۲ نشان داده می‌شوند.",
+      "gentleCorrectionFa": "انگشتان باز را یکی‌یکی بشمار و دوباره رقم را انتخاب کن.",
+      "misconceptionFa": "ممکن است کودک انگشتان بسته را هم بشمارد.",
+      "pedagogyNoteFa": "مدل انگشتان یکی از نمایش‌های منبع است؛ هدف پیوند مقدار و نماد است.",
+      "evidencePlanFa": "Attempt برای NUM-001 و استفاده از مدل انگشت برای TOOL-001 ثبت می‌شود.",
+      "interactionPlanFa": "نمایش Finger Model و انتخاب رقم با Tap.",
+      "audioScriptFa": "دو انگشت باز هستند. کدام عدد همین مقدار را نشان می‌دهد؟",
+      "accessibilityFa": "نام انگشتان برای TalkBack، رقم فارسی، RTL و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "مقدار یک را در قاب پنج‌خانه‌ای با نماد ۱ پیوند بده.",
+      "experienceFa": "یک خانه از قاب پنج‌خانه‌ای پر است و کودک رقم درست را انتخاب می‌کند.",
+      "components": [
+        "FiveFrame",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "type": "count_objects",
+        "objectCount": 1,
+        "layoutVariant": "five-frame",
+        "questionMode": "symbol_match",
+        "answerOptions": [
+          0,
+          1,
+          2
+        ]
+      },
+      "hookTitleFa": "یک خانهٔ پر را به عدد وصل کن",
+      "narrativeFa": "در قاب پنج‌خانه‌ای فقط یک خانه پر شده است؛ عدد متناظر را پیدا کن.",
+      "childPromptFa": "کدام عدد نشان می‌دهد که یک مهره داریم؟",
+      "hintFa": "فقط خانهٔ پر را بشمار.",
+      "successFeedbackFa": "درست است؛ یک خانهٔ پر با عدد ۱ نشان داده می‌شود.",
+      "gentleCorrectionFa": "خانه‌های پر را بشمار و رقم هم‌اندازهٔ مقدار را انتخاب کن.",
+      "misconceptionFa": "کودک ممکن است تعداد کل خانه‌ها را به‌جای خانه‌های پر انتخاب کند.",
+      "pedagogyNoteFa": "تفاوت تعداد خانه‌های موجود و خانه‌های پر واضح بماند.",
+      "evidencePlanFa": "Attempt انتخاب نماد با قاب پنج‌خانه‌ای برای NUM-001 ثبت می‌شود.",
+      "interactionPlanFa": "نمایش Five Frame و انتخاب رقم.",
+      "audioScriptFa": "یک خانه پر است. کدام عدد مقدار یک را نشان می‌دهد؟",
+      "accessibilityFa": "توصیف قاب پر/خالی برای TalkBack؛ معنا فقط با رنگ منتقل نشود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "مقدار دو را در قاب پنج‌خانه‌ای تشخیص بده و رقم متناظر را انتخاب کن.",
+      "experienceFa": "دو خانهٔ قاب پر است؛ کودک عدد درست را با راهنمایی درخواستی انتخاب می‌کند.",
+      "components": [
+        "GuidedPracticeShell",
+        "FiveFrame",
+        "CountTotalBoard",
+        "NumberOptions",
+        "HintPanel",
+        "FeedbackPanel",
+        "NumberWritingBoard",
+        "NumberTraceCanvas",
+        "TraceUndo",
+        "TraceReset",
+        "TraceSubmit"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-number-trace-1-2-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "objectCount": 2,
+        "layoutVariant": "five-frame",
+        "questionMode": "symbol_match",
+        "answerOptions": [
+          1,
+          2,
+          3
+        ]
+      },
+      "hookTitleFa": "این بار دو خانه پر است",
+      "narrativeFa": "دو خانه از قاب پر شده‌اند. عدد متناظر را پیدا کن.",
+      "childPromptFa": "کدام عدد این مقدار را نشان می‌دهد؟",
+      "hintFa": "خانه‌های پر را از راست به چپ بشمار.",
+      "successFeedbackFa": "درست است؛ دو خانهٔ پر با عدد ۲ نشان داده می‌شوند.",
+      "gentleCorrectionFa": "خانه‌های پر را دوباره بشمار و رقم متناظر را انتخاب کن.",
+      "misconceptionFa": "ممکن است کودک دو خانهٔ پر را با تعداد کل پنج خانه اشتباه بگیرد.",
+      "pedagogyNoteFa": "راهنمایی درخواستی است؛ پاسخ نادرست فرصت بازنگری است.",
+      "evidencePlanFa": "درستی پاسخ و Hint use ثبت می‌شود.",
+      "interactionPlanFa": "نمایش دو خانهٔ پر و انتخاب عدد.",
+      "audioScriptFa": "دو خانه پر شده‌اند. کدام عدد همین مقدار را نشان می‌دهد؟",
+      "accessibilityFa": "گزینه‌ها با Tap؛ رقم فارسی؛ RTL و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال یادگیری",
+      "status": "draft",
+      "objectiveFa": "از چوب‌خط، مقدار دو را تشخیص بده و عدد متناظر را انتخاب کن.",
+      "experienceFa": "در جدول دو ردیف دیده می‌شود؛ ردیف پرنده‌ها دو نشانهٔ چوب‌خط دارد و کودک مقدار آن را انتخاب می‌کند.",
+      "components": [
+        "TransferScene",
+        "DataGridBoard",
+        "TallyBoard",
+        "NumberOptions",
+        "NumberWritingBoard",
+        "NumberTraceCanvas",
+        "TraceUndo",
+        "TraceReset",
+        "TraceSubmit"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-number-trace-1-2-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "interaction": {
+        "type": "data_grid",
+        "visualMode": "tally",
+        "targetCategoryId": "birds",
+        "answerOptions": [
+          1,
+          2,
+          3
+        ]
+      },
+      "hookTitleFa": "چوب‌خط ردیف پرنده‌ها را بخوان",
+      "narrativeFa": "در جدول، ردیف پرنده‌ها دو نشانه دارد. تعداد را تشخیص بده و رقم متناظر را انتخاب کن.",
+      "childPromptFa": "چوب‌خط ردیف پرنده‌ها چه تعدادی را نشان می‌دهد؟",
+      "hintFa": "نشانه‌های ردیف پرنده‌ها را یکی‌یکی بشمار.",
+      "successFeedbackFa": "درست است؛ دو نشانه، مقدار دو را نشان می‌دهند.",
+      "gentleCorrectionFa": "ردیف پرنده‌ها را پیدا کن و فقط نشانه‌های همان ردیف را بشمار.",
+      "misconceptionFa": "ممکن است کودک نشانه‌های ردیف دیگر را هم با هم جمع کند.",
+      "pedagogyNoteFa": "چوب‌خط یک نمایش کمکی است؛ کودک باید ردیف هدف را جداگانه بخواند.",
+      "evidencePlanFa": "Attempt انتقال با ابزار چوب‌خط برای NUM-001 و TOOL-001 ثبت می‌شود.",
+      "interactionPlanFa": "جدول دو ردیفی و انتخاب مقدار از گزینه‌ها.",
+      "audioScriptFa": "ردیف پرنده‌ها دو نشانه دارد. این چوب‌خط چه تعدادی را نشان می‌دهد؟",
+      "accessibilityFa": "برچسب ردیف و تعداد برای TalkBack، عدم اتکا به رنگ و Tap.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد پیوند مقدارهای یک و دو با نماد عددی را مرور کن.",
+      "experienceFa": "Attemptهای انتخاب نماد در نمایش برگ، انگشت، قاب پنج‌خانه‌ای و چوب‌خط مرور می‌شوند؛ این خلاصه به‌تنهایی اعلام تسلط نیست.",
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult",
+        "NextStepAction"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "evidence_review",
+        "masteryPromotion": false
+      },
+      "hookTitleFa": "عددهای یک و دو را با هم مرور کنیم",
+      "narrativeFa": "امروز مقدارها را با برگ، انگشت، قاب پنج‌خانه‌ای و چوب‌خط دیدی و عدد متناظر را پیدا کردی.",
+      "childPromptFa": "کدام نمایش به تو کمک کرد مقدار را بشناسی؟",
+      "hintFa": "اگر تشخیص یک نمایش هنوز دشوار است، می‌توانیم دوباره تمرین کنیم.",
+      "successFeedbackFa": "تلاشت ثبت شد؛ حالا می‌توانیم سراغ تمرین بعدی برویم.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم مقدار را دوباره می‌بینیم.",
+      "misconceptionFa": "انتخاب رقم در این درس شاهد نوشتن آزاد رقم نیست.",
+      "pedagogyNoteFa": "شواهد انتخاب نماد و استفاده از ابزار جداگانه نگهداری شوند؛ Mastery خودکار نساز.",
+      "evidencePlanFa": "مرور Attemptهای همین درس برای NUM-001/TOOL-001؛ هیچ Attempt مصنوعی تولید نشود.",
+      "interactionPlanFa": "خلاصهٔ پاسخ‌ها و راهنمایی‌ها بدون قضاوت قطعی.",
+      "audioScriptFa": "با هم ببینیم چطور مقدار یک و دو را با نمادها نشان دادی.",
+      "accessibilityFa": "متن فارسی و RTL، semantics وضعیت شواهد، عدم اتکا به رنگ.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

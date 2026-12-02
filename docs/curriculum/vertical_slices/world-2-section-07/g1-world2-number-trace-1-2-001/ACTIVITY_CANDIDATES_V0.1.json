@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-trace-1-2-001",
+  "noteFa": "دو Activity برای ردگیری هدایت‌شدهٔ مسیر رقم‌های ۱ و ۲؛ این تعامل تمرین مسیر است، نه دست‌خط آزاد یا OCR.",
+  "activities": [
+    {
+      "activityId": "g1-world2-number-trace-1-2-001-a1",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "NumberWritingBoard",
+        "NumberTraceCanvas",
+        "TraceUndo",
+        "TraceReset",
+        "TraceSubmit"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "objective": "مسیر نقطه‌چین رقم 1 را با دنبال‌کردن راهنمای دیداری کامل کن.",
+      "instruction": {
+        "textFa": "مسیر نقطه‌چین عدد 1 را از آغاز تا پایان دنبال کن؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "trace_number",
+        "promptData": {
+          "number": 1,
+          "templateVersion": "fa-grade1-v1"
+        },
+        "responseMode": "draw_trace",
+        "fallbackResponseMode": "draw_trace"
+      },
+      "answerKey": {
+        "evaluationType": "number_trace",
+        "expected": 1,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "نقطهٔ سبز، جای شروع حرکت است."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "آرام روی مسیر کم‌رنگ حرکت کن و به نقطهٔ نارنجی برس."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ مسیر هدایت‌شدهٔ رقم ۱ را دنبال کردی.",
+        "incorrectTextFa": "مسیر را دوباره ببین؛ آرام از ابتدا تا انتها حرکت کن.",
+        "explanationFa": "این برش فقط تطبیق مسیر ترسیمی با یک الگوی هدایت‌شدهٔ تألیفی را می‌سنجد؛ نوشتن آزاد، کیفیت دست‌خط یا تسلط عددی را نتیجه‌گیری نمی‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-trace-1-2-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "فعالیت ردگیری مسیر در اپ، محتوای تألیفی/تطبیقی است و به تمرین صفحهٔ خاص کتاب نسبت داده نمی‌شود؛ این قابلیت OCR یا تشخیص دست‌خط آزاد نیست. PDF در این گام به‌صورت صفحه‌به‌صفحه تطبیق نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-trace-1-2-001-a2",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "NumberWritingBoard",
+        "NumberTraceCanvas",
+        "TraceUndo",
+        "TraceReset",
+        "TraceSubmit"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-001"
+      ],
+      "objective": "مسیر نقطه‌چین رقم 2 را با دنبال‌کردن راهنمای دیداری کامل کن.",
+      "instruction": {
+        "textFa": "مسیر نقطه‌چین عدد 2 را از آغاز تا پایان دنبال کن؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "trace_number",
+        "promptData": {
+          "number": 2,
+          "templateVersion": "fa-grade1-v1"
+        },
+        "responseMode": "draw_trace",
+        "fallbackResponseMode": "draw_trace"
+      },
+      "answerKey": {
+        "evaluationType": "number_trace",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "h1",
+          "level": 1,
+          "textFa": "نقطهٔ سبز، جای شروع حرکت است."
+        },
+        {
+          "hintId": "h2",
+          "level": 2,
+          "textFa": "آرام روی مسیر کم‌رنگ حرکت کن و به نقطهٔ نارنجی برس."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ مسیر هدایت‌شدهٔ رقم ۲ را دنبال کردی.",
+        "incorrectTextFa": "مسیر را دوباره ببین؛ آرام از ابتدا تا انتها حرکت کن.",
+        "explanationFa": "این برش فقط تطبیق مسیر ترسیمی با یک الگوی هدایت‌شدهٔ تألیفی را می‌سنجد؛ نوشتن آزاد، کیفیت دست‌خط یا تسلط عددی را نتیجه‌گیری نمی‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-number-trace-1-2-001-a2",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "numeral",
+          "path_orientation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          43,
+          49
+        ],
+        "sourceType": "original_product_content",
+        "note": "فعالیت ردگیری مسیر در اپ، محتوای تألیفی/تطبیقی است و به تمرین صفحهٔ خاص کتاب نسبت داده نمی‌شود؛ این قابلیت OCR یا تشخیص دست‌خط آزاد نیست. PDF در این گام به‌صورت صفحه‌به‌صفحه تطبیق نشده است."
+      }
+    }
+  ]
+}

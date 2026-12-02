@@ -8,7 +8,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-SLICE = ROOT / "docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-symbols-1-2-001"
+SLICE = ROOT / "docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-trace-1-2-001"
 CANDIDATES = SLICE / "ACTIVITY_CANDIDATES_V0.1.json"
 STAGES = SLICE / "STAGE_MAP_V0.1.json"
 LESSON = SLICE / "LESSON_DESIGN_SPEC_V0.1_FA.md"
@@ -75,8 +75,8 @@ def main() -> None:
         fail("exactly two guided trace candidates are required")
 
     expected_candidates = {
-        "g1-world2-number-symbols-1-2-001-a6": (1, "guided_practice"),
-        "g1-world2-number-symbols-1-2-001-a7": (2, "learning_transfer"),
+        "g1-world2-number-trace-1-2-001-a1": (1, "guided_practice"),
+        "g1-world2-number-trace-1-2-001-a2": (2, "learning_transfer"),
     }
     stage_map = {
         RUNTIME_STAGE_KEYS[stage["key"]]: stage
