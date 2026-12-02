@@ -315,6 +315,39 @@ internal fun PromptCueGlyph(kind: PromptCueKind, modifier: Modifier = Modifier.s
     }
 }
 
+
+/** Reusable scene mapping avoids duplicating a bitmap for every World 2 stage. */
+internal data class LessonSceneArtwork(
+    val resourceId: Int,
+    val descriptionFa: String,
+)
+
+internal fun lessonSceneArtwork(lessonId: String): LessonSceneArtwork = when (lessonId) {
+    "g1-counting-001" -> LessonSceneArtwork(R.drawable.stage_scene_counting, "قطب‌نما در باغچه کنار مهره‌ها و برگ‌ها")
+    "g1-pattern-001" -> LessonSceneArtwork(R.drawable.stage_scene_pattern, "پرنده کنار ردیف تکرارشوندهٔ برگ و ستاره")
+    "g1-compare-sets-001" -> LessonSceneArtwork(R.drawable.stage_scene_compare, "خرگوش و دو سبد سیب با تعداد متفاوت")
+    "g1-number-neighbor-001" -> LessonSceneArtwork(R.drawable.stage_scene_number_path, "قورباغه روی مسیر سنگ‌چین شماره‌ها")
+    "g1-number-build-001" -> LessonSceneArtwork(R.drawable.stage_scene_five_frame, "سنجاب و قاب پنج‌خانه با دانه‌ها")
+    "g1-shapes-data-001" -> LessonSceneArtwork(R.drawable.stage_scene_shapes_data, "جغد کنار صفحه‌ای از شکل‌های رنگی")
+    "g1-combine-remove-001" -> LessonSceneArtwork(R.drawable.stage_scene_combine_remove, "روباه و پرنده‌های آبی در باغ")
+    "g1-world2-combine-001",
+    "g1-world2-remove-001",
+    "g1-world2-repeat-pattern-001",
+    "g1-world2-number-symbols-1-2-001",
+    "g1-world2-number-trace-1-2-001",
+    "g1-world2-number-symbols-3-4-001",
+    "g1-world2-data-grid-001",
+    "g1-world2-length-compare-001",
+    "g1-world2-number-five-001",
+    "g1-world2-zero-001",
+    "g1-world2-number-six-seven-001",
+    "g1-world2-compare-six-seven-001" -> LessonSceneArtwork(
+        R.drawable.world_number_camp,
+        "صحنهٔ اردوگاه ماجراجویی دنیای دوم",
+    )
+    else -> LessonSceneArtwork(R.drawable.stage_scene_celebration, "قطب‌نمای شاد در باغچه")
+}
+
 /** Original, text-free scene art used to introduce the first experiences visually. */
 @Composable
 internal fun StageSceneIllustration(
@@ -322,28 +355,10 @@ internal fun StageSceneIllustration(
     modifier: Modifier = Modifier,
     description: String? = null,
 ) {
-    val resource = when (lessonId) {
-        "g1-counting-001" -> R.drawable.stage_scene_counting
-        "g1-pattern-001" -> R.drawable.stage_scene_pattern
-        "g1-compare-sets-001" -> R.drawable.stage_scene_compare
-        "g1-number-neighbor-001" -> R.drawable.stage_scene_number_path
-        "g1-number-build-001" -> R.drawable.stage_scene_five_frame
-        "g1-shapes-data-001" -> R.drawable.stage_scene_shapes_data
-        "g1-combine-remove-001" -> R.drawable.stage_scene_combine_remove
-        else -> R.drawable.stage_scene_celebration
-    }
-    val alt = description ?: when (lessonId) {
-        "g1-counting-001" -> "قطب‌نما در باغچه کنار مهره‌ها و برگ‌ها"
-        "g1-pattern-001" -> "پرنده کنار ردیف تکرارشوندهٔ برگ و ستاره"
-        "g1-compare-sets-001" -> "خرگوش و دو سبد سیب با تعداد متفاوت"
-        "g1-number-neighbor-001" -> "قورباغه روی مسیر سنگ‌چین شماره‌ها"
-        "g1-number-build-001" -> "سنجاب و قاب پنج‌خانه با دانه‌ها"
-        "g1-shapes-data-001" -> "جغد کنار صفحه‌ای از شکل‌های رنگی"
-        "g1-combine-remove-001" -> "روباه و پرنده‌های آبی در باغ"
-        else -> "قطب‌نمای شاد در باغچه"
-    }
+    val artwork = lessonSceneArtwork(lessonId)
+    val alt = description ?: artwork.descriptionFa
     Image(
-        painter = painterResource(resource),
+        painter = painterResource(artwork.resourceId),
         contentDescription = alt,
         contentScale = ContentScale.Crop,
         modifier = modifier.clip(RoundedCornerShape(24.dp)),
