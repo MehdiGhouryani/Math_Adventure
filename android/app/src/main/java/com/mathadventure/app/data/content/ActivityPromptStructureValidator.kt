@@ -27,6 +27,7 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.layoutVariant !in ActivityPromptVisualContract.countTotalLayouts) errors += "چیدمان ${prompt.layoutVariant} برای شمارش تعداد کل $activityId پشتیبانی نمی‌شود."
                     if (prompt.layoutVariant == "new-layout" && prompt.objectCount != 5) errors += "چیدمان new-layout فعلاً فقط برای مجموعه پنج‌تایی پشتیبانی می‌شود."
                     if (prompt.layoutVariant == "five-frame" && prompt.objectCount !in 0..5) errors += "قاب پنج‌خانه‌ای فقط برای ۰ تا ۵ شیء پشتیبانی می‌شود."
+                    if (prompt.layoutVariant == "five-plus" && prompt.objectCount !in 6..7) errors += "چیدمان five-plus فقط برای ۶ یا ۷ شیء پشتیبانی می‌شود."
                     if (prompt.questionMode !in setOf("count_total", "symbol_match")) errors += "شیوه پرسش ${prompt.questionMode} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) {
                         errors += "گزینه‌های عددی $activityId باید ۲ تا ۶ عدد یکتای بین ۰ تا ۲۰ باشند."

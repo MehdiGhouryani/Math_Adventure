@@ -59,8 +59,17 @@ internal fun CountingBoard(
     onTapObject: ((String) -> Unit)?,
     objectNameFa: String,
 ) {
-    require(objectIds.size <= 5 && objectIds.distinct().size == objectIds.size) {
-        "CountingBoard requires at most five unique object IDs."
+    require(objectIds.distinct().size == objectIds.size) {
+        "CountingBoard requires unique object IDs."
+    }
+    require(
+        if (layoutVariant == "five-plus") {
+            mode == CountingBoardMode.COUNT_TOTAL && objectIds.size in 6..7
+        } else {
+            objectIds.size <= 5
+        },
+    ) {
+        "CountingBoard requires at most five objects, except five-plus totals of six or seven."
     }
     require(objectAssetId in ActivityPromptVisualContract.objectAssetIds) {
         "Unsupported counting object asset: $objectAssetId"
@@ -71,6 +80,10 @@ internal fun CountingBoard(
     }
     require(layoutVariant in supportedLayouts) {
         "Unsupported $mode counting board layout: $layoutVariant"
+    }
+    if (layoutVariant == "five-plus") {
+        FivePlusBoard(totalCount = objectIds.size, assetId = objectAssetId)
+        return
     }
     val displayIndices = if (layoutVariant == "scattered-not-overlapping") {
         listOf(2, 0, 3, 1, 4).filter { it < objectIds.size }

@@ -54,6 +54,31 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun fivePlusCountTotalAcceptsSixAndSevenAndRejectsOtherTotals() {
+        val six = ActivityPrompt.CountTotal(
+            objectCount = 6,
+            objectAssetId = "bead.teal",
+            answerOptions = listOf(5, 6, 7),
+            layoutVariant = "five-plus",
+            questionMode = "symbol_match",
+        )
+        val seven = ActivityPrompt.CountTotal(
+            objectCount = 7,
+            objectAssetId = "leaf.token",
+            answerOptions = listOf(6, 7, 8),
+            layoutVariant = "five-plus",
+            questionMode = "symbol_match",
+        )
+        assertTrue(validate(six, ExpectedAnswer.NumericValue(setOf(6))).isEmpty())
+        assertTrue(validate(seven, ExpectedAnswer.NumericValue(setOf(7))).isEmpty())
+
+        val five = six.copy(objectCount = 5, answerOptions = listOf(4, 5, 6))
+        val eight = seven.copy(objectCount = 8, answerOptions = listOf(7, 8, 9))
+        assertTrue(validate(five, ExpectedAnswer.NumericValue(setOf(5))).any { it.contains("five-plus") })
+        assertTrue(validate(eight, ExpectedAnswer.NumericValue(setOf(8))).any { it.contains("five-plus") })
+    }
+
+    @Test
     fun languagePatternMayUseStableLabelIdsForTheRepeatingUnitDescription() {
         val prompt = ActivityPrompt.ContinuePattern(
             sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),

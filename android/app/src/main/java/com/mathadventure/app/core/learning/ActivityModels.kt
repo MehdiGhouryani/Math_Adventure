@@ -181,7 +181,7 @@ data class NumberTraceStroke(val points: List<NumberTracePoint>)
 object ActivityPromptVisualContract {
     val objectAssetIds: Set<String> = setOf("bead.teal", "leaf.token", "token.default", "grid.point")
     val countSequenceLayouts: Set<String> = setOf("grid", "scattered-not-overlapping", "shape-grid-square")
-    val countTotalLayouts: Set<String> = setOf("grid", "new-layout", "subitizing-dots", "five-frame", "finger-model")
+    val countTotalLayouts: Set<String> = setOf("grid", "new-layout", "subitizing-dots", "five-frame", "five-plus", "finger-model")
 }
 
 enum class NumberRelation { BEFORE, AFTER }
