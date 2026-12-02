@@ -16,6 +16,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -50,6 +52,7 @@ import com.mathadventure.app.core.learning.StoryChoiceOption
 import com.mathadventure.app.data.content.LessonContent
 import com.mathadventure.app.data.content.CurriculumSection
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -924,6 +927,43 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر نگاه کن").assertExists()
         composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertExists()
+    }
+
+    @Test
+    fun longBottomFeedbackScrollsIndependentlyAtSmallWidthAndLargeFontScale() {
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        Column {
+                            PilotBottomFeedbackPanel(
+                                hintFa = "برای پاسخ، از اولین شیء شروع کن و هرکدام را فقط یک‌بار بشمار. اگر گروه‌ها نزدیک‌اند، آن‌ها را جدا نگه دار و دوباره تعداد را بررسی کن.",
+                                feedbackTitleFa = "یک‌بار دیگر با دقت نگاه کن",
+                                feedbackMessageFa = "پاسخ هنوز درست نیست. تعداد هر گروه را جداگانه پیدا کن و سپس مقدارها را با هم مقایسه کن. عجله لازم نیست.",
+                                feedbackStrategyFa = "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن.",
+                                isCorrect = false,
+                            )
+                            Tactile3DButton(labelFa = "راهنمایی بعدی", onClick = {})
+                        }
+                    }
+                }
+            }
+        }
+
+        val panel = composeRule.onNodeWithContentDescription("پنل بازخورد پایین")
+        panel.assertExists()
+        val panelHeight = panel.fetchSemanticsNode().boundsInRoot.height
+        assertTrue("feedback panel must stay within its 132dp viewport at density 1", panelHeight <= 132f)
+        composeRule.onNode(hasScrollAction()).assertExists()
+        composeRule.onNodeWithText("راهنمایی بعدی").assertExists()
+        composeRule.onNodeWithText("یک‌بار دیگر با دقت نگاه کن").assertExists()
+        composeRule.onNodeWithText(
+            "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن."
+        ).assertExists()
     }
 
     @Test

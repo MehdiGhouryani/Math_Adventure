@@ -368,7 +368,10 @@ internal fun PilotBottomFeedbackPanel(
         border = BorderStroke(1.dp, AdventurePalette.border),
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+            modifier = Modifier.fillMaxWidth()
+                .heightIn(max = 132.dp)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (hasHint) {
