@@ -34,14 +34,13 @@
     {
       "step": 1,
       "key": "story",
-      "titleFa": "۱. داستان و موقعیت",
+      "titleFa": "۱. آشنایی با شکل رقم",
       "status": "draft",
-      "objectiveFa": "کودک می‌فهمد که در اردوگاه باید مقدارهای یک و دو را با نماد درست نشان دهد.",
-      "experienceFa": "راهنمای اردوگاه یک یا دو شیء را نشان می‌دهد و از کودک می‌خواهد عدد متناظر را پیدا کند.",
+      "objectiveFa": "شکل کلی رقم و نام آن را در موقعیت داستانی بشناس.",
+      "experienceFa": "راهنمای اردوگاه رقم را معرفی می‌کند؛ کودک فقط با هدف یادگیری مسیر آشنا می‌شود.",
       "components": [
         "StageSceneIllustration",
         "MascotGuide",
-        "AudioInstruction",
         "PrimaryAction"
       ],
       "audioRequired": true,
@@ -69,10 +68,10 @@
     {
       "step": 2,
       "key": "hands_on",
-      "titleFa": "۲. تجربهٔ عینی و مسیر لمسی",
+      "titleFa": "۲. تجربهٔ فیزیکی و لمسی",
       "status": "draft",
       "objectiveFa": "مسیر برجسته یا چاپی رقم را با انگشت و کارت فیزیکی دنبال کن.",
-      "experienceFa": "تجربهٔ فیزیکی بیرون از اپ با کارت‌های برجسته/چاپی رقم و اشیای قابل‌شمارش؛ هیچ Attempt یا امتیاز دیجیتال در این مرحله ثبت نمی‌شود.",
+      "experienceFa": "کودک مسیر رقم را روی کارت واقعی دنبال می‌کند؛ این مرحله بیرون از اپ است و Attempt دیجیتال ندارد.",
       "components": [
         "PhysicalTactileNumeralCards",
         "EducatorPrompt"
@@ -101,29 +100,19 @@
     {
       "step": 3,
       "key": "visual_model",
-      "titleFa": "۳. بازنمایی دیداری",
+      "titleFa": "۳. مشاهدهٔ مسیر دیداری",
       "status": "draft",
-      "objectiveFa": "مدل دو انگشت باز را به نماد عددی ۲ پیوند بده.",
-      "experienceFa": "دو انگشت باز نمایش داده می‌شود و کودک رقم متناظر را انتخاب می‌کند.",
+      "objectiveFa": "نقطهٔ آغاز، جهت حرکت و پایان مسیر رقم را در الگوی دیداری تشخیص بده.",
+      "experienceFa": "مسیر نقطه‌چین رقم در اپ به‌صورت الگوی ثابت و بدون ثبت پاسخ نمایش داده می‌شود.",
       "components": [
-        "FingerModel",
-        "CountTotalBoard",
-        "QuantitySymbolMatcher",
-        "NumberOptions"
+        "NumberPathPreview",
+        "StartEndMarkers"
       ],
       "audioRequired": true,
       "activityIds": [],
       "skillIds": [],
       "interaction": {
-        "type": "count_objects",
-        "objectCount": 2,
-        "layoutVariant": "finger-model",
-        "questionMode": "symbol_match",
-        "answerOptions": [
-          1,
-          2,
-          3
-        ]
+        "mode": "trace_path_preview"
       },
       "hookTitleFa": "دو انگشت باز چه عددی را نشان می‌دهند؟",
       "narrativeFa": "راهنمای اردوگاه دو انگشت را باز می‌کند؛ با نگاه به انگشتان، مقدار را به عدد وصل کن.",
@@ -143,29 +132,19 @@
     {
       "step": 4,
       "key": "math_symbol",
-      "titleFa": "۴. زبان و نماد",
+      "titleFa": "۴. پیوند رقم و نام آن",
       "status": "draft",
-      "objectiveFa": "مقدار یک را در قاب پنج‌خانه‌ای با نماد ۱ پیوند بده.",
-      "experienceFa": "یک خانه از قاب پنج‌خانه‌ای پر است و کودک رقم درست را انتخاب می‌کند.",
+      "objectiveFa": "رقم نمایش‌داده‌شده را با نام گفتاری آن پیوند بده.",
+      "experienceFa": "آموزگار یا راهنمای صوتی نام رقم را بیان می‌کند؛ در این مرحله سنجش جداگانه‌ای ثبت نمی‌شود.",
       "components": [
-        "FiveFrame",
-        "CountTotalBoard",
-        "QuantitySymbolMatcher",
-        "NumberOptions"
+        "NumeralLabel",
+        "AudioInstruction"
       ],
       "audioRequired": true,
       "activityIds": [],
       "skillIds": [],
       "interaction": {
-        "type": "count_objects",
-        "objectCount": 1,
-        "layoutVariant": "five-frame",
-        "questionMode": "symbol_match",
-        "answerOptions": [
-          0,
-          1,
-          2
-        ]
+        "mode": "numeral_identity_prompt"
       },
       "hookTitleFa": "یک خانهٔ پر را به عدد وصل کن",
       "narrativeFa": "در قاب پنج‌خانه‌ای فقط یک خانه پر شده است؛ عدد متناظر را پیدا کن.",
@@ -185,22 +164,13 @@
     {
       "step": 5,
       "key": "guided_practice",
-      "titleFa": "۵. تمرین هدایت‌شده",
+      "titleFa": "۵. ردگیری هدایت‌شدهٔ رقم ۱",
       "status": "draft",
-      "objectiveFa": "مقدار دو را در قاب پنج‌خانه‌ای تشخیص بده و رقم متناظر را انتخاب کن.",
-      "experienceFa": "دو خانهٔ قاب پر است؛ کودک عدد درست را با راهنمایی درخواستی انتخاب می‌کند.",
+      "objectiveFa": "مسیر نقطه‌چین رقم ۱ را با راهنمای دیداری دنبال کن.",
+      "experienceFa": "Activity ردگیری رقم ۱ با مسیر الگو و ارزیابی محدود به همان مسیر.",
       "components": [
-        "GuidedPracticeShell",
-        "FiveFrame",
-        "CountTotalBoard",
-        "NumberOptions",
-        "HintPanel",
-        "FeedbackPanel",
         "NumberWritingBoard",
-        "NumberTraceCanvas",
-        "TraceUndo",
-        "TraceReset",
-        "TraceSubmit"
+        "TraceFeedback"
       ],
       "audioRequired": true,
       "activityIds": [
@@ -210,15 +180,8 @@
         "MA-G1-NUM-001"
       ],
       "interaction": {
-        "type": "count_objects",
-        "objectCount": 2,
-        "layoutVariant": "five-frame",
-        "questionMode": "symbol_match",
-        "answerOptions": [
-          1,
-          2,
-          3
-        ]
+        "type": "trace_number",
+        "responseMode": "draw_trace"
       },
       "hookTitleFa": "این بار دو خانه پر است",
       "narrativeFa": "دو خانه از قاب پر شده‌اند. عدد متناظر را پیدا کن.",
@@ -238,20 +201,13 @@
     {
       "step": 6,
       "key": "transfer",
-      "titleFa": "۶. انتقال یادگیری",
+      "titleFa": "۶. انتقال نزدیک به رقم ۲",
       "status": "draft",
-      "objectiveFa": "از چوب‌خط، مقدار دو را تشخیص بده و عدد متناظر را انتخاب کن.",
-      "experienceFa": "در جدول دو ردیف دیده می‌شود؛ ردیف پرنده‌ها دو نشانهٔ چوب‌خط دارد و کودک مقدار آن را انتخاب می‌کند.",
+      "objectiveFa": "همان راهبرد دنبال‌کردن مسیر را در رقم ۲ تمرین کن.",
+      "experienceFa": "Activity دوم مسیر رقم ۲ را با الگوی جداگانه می‌سنجد؛ این انتقال نزدیک است و شاهد نوشتن آزاد نیست.",
       "components": [
-        "TransferScene",
-        "DataGridBoard",
-        "TallyBoard",
-        "NumberOptions",
         "NumberWritingBoard",
-        "NumberTraceCanvas",
-        "TraceUndo",
-        "TraceReset",
-        "TraceSubmit"
+        "TraceFeedback"
       ],
       "audioRequired": true,
       "activityIds": [
@@ -261,14 +217,8 @@
         "MA-G1-NUM-001"
       ],
       "interaction": {
-        "type": "data_grid",
-        "visualMode": "tally",
-        "targetCategoryId": "birds",
-        "answerOptions": [
-          1,
-          2,
-          3
-        ]
+        "type": "trace_number",
+        "responseMode": "draw_trace"
       },
       "hookTitleFa": "چوب‌خط ردیف پرنده‌ها را بخوان",
       "narrativeFa": "در جدول، ردیف پرنده‌ها دو نشانه دارد. تعداد را تشخیص بده و رقم متناظر را انتخاب کن.",
@@ -288,15 +238,13 @@
     {
       "step": 7,
       "key": "evidence",
-      "titleFa": "۷. شواهد یادگیری",
+      "titleFa": "۷. مرور شواهد یادگیری",
       "status": "draft",
-      "objectiveFa": "شواهد پیوند مقدارهای یک و دو با نماد عددی را مرور کن.",
-      "experienceFa": "Attemptهای انتخاب نماد در نمایش برگ، انگشت، قاب پنج‌خانه‌ای و چوب‌خط مرور می‌شوند؛ این خلاصه به‌تنهایی اعلام تسلط نیست.",
+      "objectiveFa": "شواهد محدود به دنبال‌کردن مسیر هدایت‌شده را مرور کن.",
+      "experienceFa": "درستی مسیر و استفاده از راهنما ثبت می‌شود؛ از آن Mastery نوشتن مستقل استنتاج نمی‌شود.",
       "components": [
-        "EvidenceCapture",
-        "SkillEvidenceCard",
-        "StageResult",
-        "NextStepAction"
+        "EvidenceSummary",
+        "EducatorReview"
       ],
       "audioRequired": false,
       "activityIds": [],
