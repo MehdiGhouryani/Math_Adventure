@@ -18,7 +18,6 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasStateDescription
-import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -246,12 +245,18 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("گام ۱: داستان و موقعیت")
-            .assert(hasStateDescription("زمینه‌سازی انجام شد؛ بدون امتیاز"))
-        composeRule.onNodeWithContentDescription("گام ۲: تجربهٔ دست‌ورزی")
-            .assert(hasStateDescription("دست‌ورزی انجام شد؛ بدون ثبت دیجیتال"))
-        composeRule.onNodeWithContentDescription("گام ۳: بازنمایی دیداری")
-            .assert(hasStateDescription("گام فعلی"))
+        composeRule.onNode(
+            hasContentDescription("گام ۱: داستان و موقعیت") and hasStateDescription("زمینه‌سازی انجام شد؛ بدون امتیاز"),
+            useUnmergedTree = true,
+        ).assertExists()
+        composeRule.onNode(
+            hasContentDescription("گام ۲: تجربهٔ دست‌ورزی") and hasStateDescription("دست‌ورزی انجام شد؛ بدون ثبت دیجیتال"),
+            useUnmergedTree = true,
+        ).assertExists()
+        composeRule.onNode(
+            hasContentDescription("گام ۳: بازنمایی دیداری") and hasStateDescription("گام فعلی"),
+            useUnmergedTree = true,
+        ).assertExists()
     }
 
     @Test

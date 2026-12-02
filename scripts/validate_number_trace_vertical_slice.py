@@ -30,6 +30,10 @@ def main():
  for aid,(n,stage_id) in expected.items():
   a=byid[aid]; i=a["interaction"]; p=i["promptData"]; ans=a["answerKey"]
   if a.get("stageId")!=stage_id or i.get("type")!="trace_number" or i.get("responseMode")!="draw_trace": fail(aid+": incorrect trace interaction/stage")
+  expected_persian_digit = "۱" if n == 1 else "۲"
+  instruction = a.get("instruction", {}).get("textFa", "")
+  if f"عدد {expected_persian_digit}" not in instruction or not instruction.endswith("."):
+   fail(aid+": learner-facing tracing instruction must use the correct Persian digit and full stop")
   if p.get("number")!=n or p.get("templateVersion")!="fa-grade1-v1": fail(aid+": incorrect numeral/template")
   if ans.get("evaluationType")!="number_trace" or ans.get("expected")!=n: fail(aid+": incorrect answer contract")
   if a.get("skillIds")!=["MA-G1-NUM-001"]: fail(aid+": unexpected Skill attribution")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -50,6 +51,7 @@ QUALITY_FIELDS = [
     "gentleCorrectionFa", "misconceptionFa", "pedagogyNoteFa",
     "evidencePlanFa", "interactionPlanFa", "audioScriptFa",
 ]
+STAGE_SPECIFIC_FIELDS = ["objectiveFa", "experienceFa", *QUALITY_FIELDS]
 GENERIC_COPY = [
     "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن",
     "به گروه یا بازنمایی هدف توجه کن",
@@ -132,14 +134,55 @@ def main() -> None:
         if set(by_id) & runtime_ids:
             fail(f"{lesson_id}: Draft Activity leaked into active Runtime")
 
+        # Protect the authored Activity -> Stage contract for slices whose stages
+        # were recently reconciled against their actual Candidate interactions.
+        expected_stage_activities = {
+            "g1-world2-combine-001": {
+                "visual_model": {"g1-world2-combine-001-a1", "g1-world2-combine-001-a2"},
+                "math_symbol": {"g1-world2-combine-001-a3"},
+                "guided_practice": {"g1-world2-combine-001-a4"},
+            },
+            "g1-world2-remove-001": {
+                "visual_model": {"g1-world2-remove-001-a1"},
+                "math_symbol": {"g1-world2-remove-001-a2"},
+                "guided_practice": {"g1-world2-remove-001-a3"},
+                "transfer": {"g1-world2-remove-001-a4"},
+            },
+            "g1-world2-repeat-pattern-001": {
+                "visual_model": {"g1-world2-repeat-pattern-001-a1", "g1-world2-repeat-pattern-001-a2"},
+                "math_symbol": {"g1-world2-repeat-pattern-001-a3"},
+                "guided_practice": {"g1-world2-repeat-pattern-001-a4"},
+                "transfer": {"g1-world2-repeat-pattern-001-a5"},
+            },
+            "g1-world2-number-symbols-1-2-001": {
+                "visual_model": {"g1-world2-number-symbols-1-2-001-a1", "g1-world2-number-symbols-1-2-001-a2"},
+                "math_symbol": {"g1-world2-number-symbols-1-2-001-a3"},
+                "guided_practice": {"g1-world2-number-symbols-1-2-001-a4"},
+                "transfer": {"g1-world2-number-symbols-1-2-001-a5"},
+            },
+            "g1-world2-number-trace-1-2-001": {
+                "guided_practice": {"g1-world2-number-trace-1-2-001-a1"},
+                "transfer": {"g1-world2-number-trace-1-2-001-a2"},
+            },
+        }
+        for stage_key, expected_ids in expected_stage_activities.get(lesson_id, {}).items():
+            actual_ids = {
+                activity_id
+                for stage in stages if stage.get("key") == stage_key
+                for activity_id in stage.get("activityIds", [])
+            }
+            if actual_ids != expected_ids:
+                fail(f"{lesson_id}/{stage_key}: Stage Activity mapping differs from its authored Candidate contract")
+
+
         # Each learning field must describe the stage, not repeat a generic template.
-        for field in QUALITY_FIELDS:
+        for field in STAGE_SPECIFIC_FIELDS:
             values = [str(stage.get(field, "")).strip() for stage in stages]
             if any(len(value) < 12 for value in values):
                 fail(f"{lesson_id}: missing/short stage-specific field {field}")
             if len(set(values)) != 7:
                 fail(f"{lesson_id}: {field} must be authored specifically for each of seven stages")
-            if any(template in value for template in GENERIC_COPY for value in values):
+            if field in QUALITY_FIELDS and any(template in value for template in GENERIC_COPY for value in values):
                 fail(f"{lesson_id}: generic placeholder copy remains in {field}")
 
         linked: list[str] = []
@@ -168,11 +211,77 @@ def main() -> None:
                 fail(f"{lesson_id}: hands_on must use real physical manipulatives without an app Attempt")
             if stage["key"] == "evidence" and (refs or mode != "evidence_review"):
                 fail(f"{lesson_id}: evidence must review observations without a scored Activity")
+            if mode == "offline_manipulative":
+                if refs:
+                    fail(f"{lesson_id}/{stage['key']}: offline manipulative work cannot link to a digital Activity")
+                interaction_copy = str(stage.get("interactionPlanFa", ""))
+                forbidden_digital = ("Tap", "Drag", "Tap-to-", "PatternStrip", "PatternChoiceBoard")
+                for token in forbidden_digital:
+                    if token in interaction_copy and not any(
+                        negation in interaction_copy
+                        for negation in (
+                            "جایگزین این مرحله نیست",
+                            "جایگزین نمی‌شود",
+                            "در این مرحله ... نیست",
+                            "ورودی دیجیتال ندارد",
+                            "استفاده نمی‌شود",
+                            "در نظر گرفته نشده",
+                            "به کار نمی‌رود",
+                            "استفاده نمی‌کند",
+                            "ثبت نمی‌کند",
+                        )
+                    ):
+                        fail(f"{lesson_id}/{stage['key']}: offline interaction still prescribes digital input ({token})")
+                evidence_copy = str(stage.get("evidencePlanFa", ""))
+                if re.search(r"Attempt[^.؛]*ثبت می‌شود", evidence_copy) and not any(
+                    negation in evidence_copy
+                    for negation in ("بدون Attempt", "Attempt دیجیتال نداریم", "Attempt دیجیتال نیست", "Attempt یا امتیاز ندارد")
+                ):
+                    fail(f"{lesson_id}/{stage['key']}: offline manipulative work claims a digital Attempt")
+
             # A Stage may be intentionally unscored (for example, offline transfer or trace preview).
             # Its interaction mode is preserved in the Stage Map; do not invent an app Attempt.
 
         if len(linked) != expected_count or len(set(linked)) != expected_count or set(linked) != set(by_id):
             fail(f"{lesson_id}: every Candidate must link to exactly one Stage")
+
+        evidence_stage = next(stage for stage in stages if stage["key"] == "evidence")
+        cited_activity_numbers = {
+            int(number)
+            for number in re.findall(r"\bA(\d+)\b", str(evidence_stage.get("evidencePlanFa", "")))
+        }
+        authored_activity_numbers = {
+            int(match.group(1))
+            for activity_id in by_id
+            if (match := re.search(r"-a(\d+)$", activity_id))
+        }
+        if not cited_activity_numbers.issubset(authored_activity_numbers):
+            fail(f"{lesson_id}: evidence review cites a Candidate Activity that does not exist")
+
+        lesson_evidence_copy = str(evidence_stage.get("evidencePlanFa", ""))
+        if lesson_id == "g1-world2-combine-001":
+            if any(token in lesson_evidence_copy for token in ("SUB-001", "A5")):
+                fail("g1-world2-combine-001/evidence: composition lesson cites an un-authored removal Activity")
+            transfer_stage = next(stage for stage in stages if stage["key"] == "transfer")
+            transfer_copy = " ".join(str(transfer_stage.get(field, "")) for field in QUALITY_FIELDS)
+            if any(token in transfer_copy for token in ("باقی‌مانده", "برداشته‌شده", "کم می‌شود")):
+                fail("g1-world2-combine-001/transfer: composition transfer still describes removal")
+        if lesson_id == "g1-world2-remove-001":
+            if "MA-G1-SUB-001" not in lesson_evidence_copy or any(
+                token in lesson_evidence_copy for token in ("MA-G1-ADD-001", "MA-G1-PRO-001")
+            ):
+                fail("g1-world2-remove-001/evidence: removal evidence must stay scoped to SUB-001 only")
+        if lesson_id == "g1-world2-number-trace-1-2-001":
+            trace_instructions = " ".join(activity.get("instruction", {}).get("textFa", "") for activity in candidates)
+            if "عدد ۱" not in trace_instructions or "عدد ۲" not in trace_instructions:
+                fail("g1-world2-number-trace-1-2-001: the two guided trace prompts must name Persian numerals ۱ and ۲")
+            trace_copy = " ".join(
+                str(stage.get(field, ""))
+                for stage in stages
+                for field in QUALITY_FIELDS
+            )
+            if not any(token in trace_copy for token in ("دست‌خط آزاد", "نوشتن آزاد")) or "OCR" not in trace_copy:
+                fail("g1-world2-number-trace-1-2-001: the guided-tracing limitation must explicitly exclude freehand handwriting and OCR")
 
         for activity in candidates:
             check_schema(ACTIVITY_VALIDATOR, activity, activity["activityId"])

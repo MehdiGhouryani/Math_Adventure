@@ -311,8 +311,18 @@ lesson_ui = read("android/app/src/main/java/com/mathadventure/app/ui/LessonExper
 playful_ui = read("android/app/src/main/java/com/mathadventure/app/ui/components/PlayfulLearningComponents.kt")
 if "fun LessonStageProgress" not in lesson_ui or "WorldStageProgressBar(" not in lesson_ui:
     raise SystemExit("FAIL: production Pilot is not connected to the shared world-stage progress component")
-if any(token not in playful_ui for token in ("فعالیت مستقل هنوز ندارد", "زمینه‌سازی درس", "همه فعالیت‌ها تمام شد", "مرور شواهد یادگیری")):
-    raise SystemExit("FAIL: shared stage progress semantics must distinguish story, evidence, completed and unimplemented stages")
+if any(token not in playful_ui for token in (
+    "فعالیت اجرایی هنوز ندارد",
+    "زمینه‌سازی درس",
+    "همه فعالیت‌های این گام تکمیل شد",
+    "مرور شواهد یادگیری",
+    "دست‌ورزی انجام شد؛ بدون ثبت دیجیتال",
+    "پشت سر گذاشته‌شده؛ بدون فعالیت امتیازدار",
+    "passedWithoutAssessment",
+)):
+    raise SystemExit("FAIL: shared stage progress must distinguish scored completion from unscored story, physical and evidence stages")
+if "val complete = hasActivities && stageActivities.all" not in playful_ui:
+    raise SystemExit("FAIL: unscored stages must not be marked as digitally completed")
 if "LessonStageProgress(" not in ui_source:
     raise SystemExit("FAIL: per-stage runtime status is not connected to the activity screen")
 ui_digit_declarations = sum(
