@@ -114,28 +114,28 @@ internal fun CurriculumMapScreen(
             TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text("نقشهٔ ماجراجویی", style = MaterialTheme.typography.headlineSmall, color = AdventurePalette.tealDark)
-                Text("پنج جهان را یکی‌یکی کشف کن؛ هر جهان پنج بخش دارد.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.muted)
+                Text("یک بخش را انتخاب کن و ماجراجویی را شروع کن.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.muted)
             }
-            Card(
+            val totalActivities = lessons.sumOf { it.activityIds.size }
+            val completedActivities = lessons.sumOf { lesson -> lesson.activityIds.count { it in completedActivityIds } }
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
+                color = AdventurePalette.surface,
+                shape = RoundedCornerShape(16.dp),
                 border = BorderStroke(1.dp, AdventurePalette.border),
-                colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
             ) {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MiniStat(curriculum.worlds.size.toPersianDigits(), "جهان", Modifier.weight(1f))
-                        MiniStat(curriculum.sectionCount.toPersianDigits(), "بخش", Modifier.weight(1f))
-                        MiniStat(curriculum.skillCount.toPersianDigits(), "مهارت", Modifier.weight(1f))
-                    }
-                    Surface(color = AdventurePalette.softOrange, shape = RoundedCornerShape(16.dp)) {
-                        Text(
-                            "این نقشه پیش‌نویس آموزشی است. در نسخهٔ جاری ${curriculum.pilotLessonCount.toPersianDigits()} درس و ${curriculum.pilotActivityCount.toPersianDigits()} فعالیت برای بخش‌های ۱ تا ۵ جهان اول ثبت شده‌اند؛ جهان‌های دیگر هنوز در حال توسعه‌اند.",
-                            modifier = Modifier.padding(12.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AdventurePalette.ink,
-                        )
-                    }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("پیشرفت ماجراجویی", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
+                    Text(
+                        "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} فعالیت",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AdventurePalette.tealDark,
+                    )
                 }
             }
             orderedWorlds.forEach { world ->
@@ -149,21 +149,7 @@ internal fun CurriculumMapScreen(
                     )
                 }
             }
-            Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(18.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
-                Text(
-                    "یادداشت منبع: این نقشه از MA-02 v0.4 و کتاب ریاضی اول کد ۱۰۵، چاپ شانزدهم ۱۴۰۵ استخراج شده است. عنوان بخش‌ها کاری/تحلیلی است؛ تأیید نهایی ترتیب، پوشش سال تحصیلی، پیش‌نیازها و محتوا به بررسی راهنمای تدریس و آموزگار نیاز دارد.",
-                    modifier = Modifier.padding(14.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = AdventurePalette.muted,
-                )
-            }
-            Text(
-                "وجود یک بخش در نقشه به معنی آماده‌بودن درس یا تأیید آموزشی آن نیست.",
-                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                style = MaterialTheme.typography.labelSmall,
-                textAlign = TextAlign.Center,
-                color = AdventurePalette.tealDark,
-            )
+            Spacer(Modifier.height(8.dp))
         }
     }
 }
@@ -215,15 +201,13 @@ internal fun WorldRoadmapCard(
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("جهان ${world.order.toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = accent)
                     Text(world.titleFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
-                    Text("بخش‌های ${world.sectionStart.toPersianDigits()} تا ${world.sectionEnd.toPersianDigits()}", style = MaterialTheme.typography.bodySmall, color = AdventurePalette.muted)
-                    Text(if (expanded) "بخش‌ها را پنهان کن" else "برای دیدن بخش‌ها لمس کن", style = MaterialTheme.typography.labelSmall, color = accent)
+                    Text("${sections.size.toPersianDigits()} بخش", style = MaterialTheme.typography.bodySmall, color = AdventurePalette.muted)
                 }
                 Surface(color = accent.copy(alpha = 0.12f), shape = CircleShape) {
                     Text(if (expanded) "−" else "+", modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp), color = accent, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 }
             }
             if (expanded) {
-                Text(world.descriptionFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
                 sections.forEach { section ->
                     key(section.sectionNumber) {
                         val sectionLessons = remember(lessons, section.sectionNumber) {
@@ -237,7 +221,6 @@ internal fun WorldRoadmapCard(
                         )
                     }
                 }
-                Text(world.statusLabelFa, style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
             }
         }
     }
@@ -259,17 +242,11 @@ internal fun CurriculumSectionRow(
     val completedCount = remember(availableLessons, completedActivityIds) {
         availableLessons.sumOf { lesson -> lesson.activityIds.count { it in completedActivityIds } }
     }
-    val statusText = when {
-        availableLessons.isEmpty() -> "در حال توسعه"
-        completedCount == totalActivityCount && completedCount > 0 -> "همهٔ فعالیت‌های ثبت‌شده تکمیل شده‌اند"
-        completedCount > 0 -> "${completedCount.toPersianDigits()} از ${totalActivityCount.toPersianDigits()} فعالیت تکمیل شده"
-        else -> "محتوای پیش‌نویس · نیازمند بازبینی آموزگار"
-    }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = if (availableLessons.isNotEmpty()) AdventurePalette.softOrange else AdventurePalette.cream,
+        color = AdventurePalette.surface,
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, if (availableLessons.isNotEmpty()) AdventurePalette.orange.copy(alpha = 0.28f) else AdventurePalette.border),
+        border = BorderStroke(1.dp, AdventurePalette.border),
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
@@ -277,13 +254,20 @@ internal fun CurriculumSectionRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
+                Surface(color = AdventurePalette.softOrange, shape = RoundedCornerShape(12.dp)) {
                     Text(section.sectionNumber.toPersianDigits(), modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(section.workingTitleFa, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AdventurePalette.ink)
-                    Text("صفحه ${section.printedPageStart.toPersianDigits()} تا ${section.printedPageEnd.toPersianDigits()} · ${section.skillIds.size.toPersianDigits()} مهارت", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
-                    Text(statusText, style = MaterialTheme.typography.labelSmall, color = if (availableLessons.isNotEmpty()) Color(0xFF8A5A18) else AdventurePalette.muted)
+                    Text(
+                        when {
+                            availableLessons.isEmpty() -> "به‌زودی"
+                            totalActivityCount > 0 -> "${completedCount.toPersianDigits()} از ${totalActivityCount.toPersianDigits()} فعالیت"
+                            else -> "برای کاوش انتخاب کن"
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AdventurePalette.muted,
+                    )
                 }
             }
             AdventureLessonPath(
@@ -310,7 +294,7 @@ internal fun AdventureLessonPath(
     }
     val reduceMotion = LocalReduceMotion.current
     val layoutDirection = LocalLayoutDirection.current
-    val rowHeight = 118.dp
+    val rowHeight = 100.dp
 
     Column(
         Modifier.fillMaxWidth().animateContentSizeForMotion(),
@@ -362,7 +346,6 @@ internal fun AdventureLessonPath(
                         val active = index == firstIncomplete && !complete
                         // LearningTrailBuilder explicitly defines lesson availability as non-blocking.
                         // Progress changes the visual state, not whether a learner may explore a lesson.
-                        val available = true
                         val count = remember(lesson.activityIds, completedActivityIds) {
                             lesson.activityIds.count { it in completedActivityIds }
                         }
@@ -388,7 +371,7 @@ internal fun AdventureLessonPath(
                         ) {
                             Column(
                                 modifier = Modifier.align(labelAlignment)
-                                    .widthIn(max = 154.dp)
+                                    .widthIn(max = 172.dp)
                                     .padding(horizontal = 7.dp),
                                 verticalArrangement = Arrangement.spacedBy(3.dp),
                             ) {
@@ -398,15 +381,6 @@ internal fun AdventureLessonPath(
                                     fontWeight = FontWeight.Bold,
                                     style = MaterialTheme.typography.bodyMedium,
                                     maxLines = 2,
-                                )
-                                Text(
-                                    when {
-                                        complete -> "این بخش را با موفقیت تمام کردی"
-                                        active -> "گام بعدی ماجراجویی تو"
-                                        else -> "می‌توانی این بخش را هم باز کنی"
-                                    },
-                                    color = AdventurePalette.muted,
-                                    style = MaterialTheme.typography.labelSmall,
                                 )
                                 Text(
                                     count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " فعالیت",
@@ -437,7 +411,7 @@ internal fun AdventureLessonPath(
                                             scaleY = nodeScale
                                         }
                                         .clickable(
-                                            enabled = available,
+                                            enabled = true,
                                             role = Role.Button,
                                             interactionSource = nodeInteractionSource,
                                             indication = null,
