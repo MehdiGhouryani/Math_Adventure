@@ -232,11 +232,16 @@ internal fun PilotActivityScreen(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
-                        Text(
-                            task.instructionFa,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = AdventurePalette.ink,
-                        )
+                        // Visual-first activities already show a short, child-facing cue in their
+                        // renderer. Keep the full instruction available through audio/TalkBack,
+                        // but do not print a second paragraph above the activity canvas.
+                        if (!isVisualFirstStage) {
+                            Text(
+                                task.instructionFa,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AdventurePalette.ink,
+                            )
+                        }
                         AudioInstruction(task.instructionFa, isPaused = isPaused, compact = true)
                     }
                     PauseResumeControls(isPaused = isPaused, onToggle = {
