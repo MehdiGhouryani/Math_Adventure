@@ -252,6 +252,13 @@
               "reviewed_with_changes",
               "approved_by_educator"
             ]
+          },
+          "audioAssetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^aud\\.[a-z0-9][a-z0-9._-]{2,90}$"
           }
         },
         "additionalProperties": true

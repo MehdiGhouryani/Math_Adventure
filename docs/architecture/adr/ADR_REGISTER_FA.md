@@ -25,6 +25,7 @@
 | ADR-018 | شواهد چند تلاش در سطح فعالیت تجمیع شود؛ snapshot راهنمایی برای هر فعالیت دوباره شمرده نشود | فعال | تعداد تلاش/پاسخ صحیح جمع می‌شود؛ راهنمایی برای هر activity برابر بیشترین snapshot ثبت‌شده همان فعالیت است. |
 
 | ADR-019 | یک Content Pack تجمیعی برای کل پایهٔ اول؛ World 2 در Release مستقل بعدی و پس از prefix ثابت ۴۱ Activity فعلی World 1 | پذیرفته‌شده برای ادامهٔ توسعهٔ Draft؛ اجرای Runtime هنوز باز است | معماری فعلی یک PilotContentPack/یک فهرست canonical Session را مدیریت می‌کند؛ Packهای مستقل نیازمند بازطراحی resume و مرور هستند. Release جدید immutable می‌ماند و انتقال پیشرفت خودکار ندارد. |
+| ADR-020 | ابزار محلی Web برای مدیریت Asset صوتی؛ بدون CMS/Backend/حساب و با خروجی بستهٔ نسخه‌دار | پذیرفته‌شده برای مرحلهٔ تألیف محلی؛ Runtime playback و انتشار هنوز باز است | ابزار روی localhost و IndexedDB کار می‌کند؛ فایل صوتی را به Stage/Activity وصل می‌کند و ZIP قابل اعتبارسنجی خروجی می‌دهد. اپ کودک همچنان آفلاین و بدون دریافت شبکه‌ای صوت باقی می‌ماند. چندادمینی/هاست عمومی خارج از تصمیم است. |
 
 ## محدوده فعال MVP
 
@@ -38,3 +39,4 @@
 ## موارد خارج از مسیر فعال
 
 Backend، PostgreSQL، CMS، حساب والد، OTP/JWT، Child Profile، Outbox، WorkManager و Remote Sync. هیچ‌کدام حذف تاریخی نشده‌اند؛ در `Git history (the deferred implementation is outside the active tree)` هستند. فعال‌سازی مجدد نیازمند تصمیم محصول و ADR جدید است.
+
