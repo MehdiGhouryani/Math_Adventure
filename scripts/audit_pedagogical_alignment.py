@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Diagnostic alignment audit for the Grade 1 World 1 pilot pack.
+
+This is a review aid, not an automatic pedagogical approval. It reports
+cross-domain lessons and mixed transfer stages while enforcing only trace
+integrity when --strict-trace is requested.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
+SKILL_RE = re.compile(r"^MA-G1-([A-Z]+)-\d{3}$")
+NON_CONTENT_DOMAINS = {"TOOL"}
+
+
+def skill_domain(skill_id: str) -> str | None:
+    match = SKILL_RE.fullmatch(skill_id)
+    return match.group(1) if match else None
+
+
+def activity_objective(activity: dict[str, Any]) -> str:
+    objective = activity.get("objective")
+    if isinstance(objective, dict):
+        return str(objective.get("textFa") or objective.get("descriptionFa") or "")
+    if isinstance(objective, str):
+        return objective
+    return str(activity.get("objectiveFa") or "")
+
+
+def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
+    issues: list[dict[str, str]] = []
+    lessons = pack.get("lessons", [])
+    total_stages = sum(len(lesson.get("stageMap", [])) for lesson in lessons)
+    total_activities = sum(len(lesson.get("activities", [])) for lesson in lessons)
+    global_activity_ids: set[str] = set()
+    trace_errors = 0
+
+    def add(code: str, severity: str, lesson_id: str, location: str, detail: str, trace: bool = False) -> None:
+        nonlocal trace_errors
+        issues.append({
+            "code": code,
+            "severity": severity,
+            "lessonId": lesson_id,
+            "location": location,
+            "detail": detail,
+        })
+        if trace:
+            trace_errors += 1
+
+    for lesson in lessons:
+        lesson_id = str(lesson.get("lessonId", "<missing-lesson-id>"))
+        lesson_skill_ids = set(lesson.get("skillIds", []))
+        activities = lesson.get("activities", [])
+        by_id: dict[str, dict[str, Any]] = {}
+
+        for activity in activities:
+            activity_id = str(activity.get("activityId", "<missing-activity-id>"))
+            if activity_id in by_id or activity_id in global_activity_ids:
+                add("DUPLICATE_ACTIVITY_ID", "error", lesson_id, activity_id,
+                    "Activity ID must be globally unique.", trace=True)
+            by_id[activity_id] = activity
+            global_activity_ids.add(activity_id)
+
+            unknown = set(activity.get("skillIds", [])) - lesson_skill_ids
+            if unknown:
+                add("ACTIVITY_SKILL_NOT_DECLARED_BY_LESSON", "error", lesson_id, activity_id,
+                    "Undeclared skill(s): " + ", ".join(sorted(unknown)), trace=True)
+
+        stage_refs: Counter[str] = Counter()
+        for stage in lesson.get("stageMap", []):
+            stage_id = str(stage.get("stageId", "<missing-stage-id>"))
+            ids = list(stage.get("activityIds", []))
+            stage_activities: list[dict[str, Any]] = []
+
+            for activity_id in ids:
+                stage_refs[activity_id] += 1
+                activity = by_id.get(activity_id)
+                if activity is None:
+                    add("STAGE_REFERENCES_UNKNOWN_ACTIVITY", "error", lesson_id, stage_id,
+                        f"Unknown activity ID: {activity_id}", trace=True)
+                    continue
+                stage_activities.append(activity)
+
+                declared = set(stage.get("skillIds", []))
+                activity_skills = set(activity.get("skillIds", []))
+                missing = activity_skills - declared
+                if missing:
+                    add("STAGE_SKILL_TRACE_MISMATCH", "error", lesson_id, f"{stage_id}/{activity_id}",
+                        "Stage omits activity skill(s): " + ", ".join(sorted(missing)), trace=True)
+
+                activity_stage = activity.get("stageId")
+                if activity_stage and activity_stage != stage_id:
+                    add("ACTIVITY_STAGE_ID_MISMATCH", "error", lesson_id, activity_id,
+                        f"Activity says {activity_stage}, but Stage Map places it in {stage_id}.", trace=True)
+
+            if not stage_activities:
+                continue
+
+            interaction_types = {
+                str((a.get("interaction") or {}).get("type", "unknown"))
+                for a in stage_activities
+            }
+            objectives = {activity_objective(a).strip() for a in stage_activities}
+            objectives.discard("")
+            activity_skills = {
+                skill for activity in stage_activities for skill in activity.get("skillIds", [])
+            }
+            academic_domains = {
+                domain for skill in activity_skills
+                if (domain := skill_domain(skill)) and domain not in NON_CONTENT_DOMAINS
+            }
+
+            if stage_id == "learning_transfer" and (len(interaction_types) > 1 or len(academic_domains) > 1):
+                add(
+                    "TRANSFER_STAGE_MIXES_UNRELATED_TASK_FAMILIES",
+                    "high_review",
+                    lesson_id,
+                    stage_id,
+                    f"{len(stage_activities)} activities; interaction types={','.join(sorted(interaction_types))}; "
+                    f"content domains={','.join(sorted(academic_domains))}. Confirm every task transfers "
+                    "the lesson's declared target skill rather than introducing a separate skill.",
+                )
+            elif len(objectives) > 1:
+                add(
+                    "STAGE_HAS_MULTIPLE_ACTIVITY_OBJECTIVES",
+                    "review",
+                    lesson_id,
+                    stage_id,
+                    f"{len(objectives)} distinct activity objectives across "
+                    f"{len(interaction_types)} interaction type(s). Confirm the Stage objective explains "
+                    "the shared instructional purpose.",
+                )
+
+        for activity_id in by_id:
+            count = stage_refs[activity_id]
+            if count != 1:
+                add("ACTIVITY_STAGE_REFERENCE_COUNT", "error", lesson_id, activity_id,
+                    f"Expected exactly one Stage Map reference; found {count}.", trace=True)
+
+        domains = {
+            domain for skill in lesson_skill_ids
+            if (domain := skill_domain(skill)) and domain not in NON_CONTENT_DOMAINS
+        }
+        if len(lesson_skill_ids) >= 6 or len(domains) >= 3:
+            add(
+                "LESSON_SKILL_SPREAD_REQUIRES_REVIEW",
+                "high_review",
+                lesson_id,
+                "lesson",
+                f"{len(lesson_skill_ids)} skill IDs across {len(domains)} mathematical domains "
+                f"({', '.join(sorted(domains))}). Confirm one clear primary objective and an explicit "
+                "instructional relationship for every secondary skill.",
+            )
+
+    counts = Counter(issue["severity"] for issue in issues)
+    return {
+        "contentReleaseId": pack.get("contentReleaseId", ""),
+        "lessonCount": len(lessons),
+        "stageCount": total_stages,
+        "activityCount": total_activities,
+        "issueCount": len(issues),
+        "traceErrorCount": trace_errors,
+        "severityCounts": dict(counts),
+        "issues": issues,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Pilot Pack JSON path")
+    parser.add_argument("--strict-trace", action="store_true",
+                        help="Exit non-zero for broken activity/skill/Stage references")
+    args = parser.parse_args()
+
+    try:
+        pack = json.loads(args.pack.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot load Pilot Pack: {exc}")
+        return 2
+
+    result = audit_pack(pack)
+    print(
+        "World 1 pedagogical alignment diagnostic | "
+        f"release={result['contentReleaseId']} | lessons={result['lessonCount']} | "
+        f"stages={result['stageCount']} | activities={result['activityCount']}"
+    )
+    print(
+        f"Findings: {result['issueCount']} | "
+        f"trace errors={result['traceErrorCount']} | "
+        f"review={result['severityCounts'].get('review', 0)} | "
+        f"high-review={result['severityCounts'].get('high_review', 0)}"
+    )
+    for issue in result["issues"]:
+        print(
+            f"[{issue['severity'].upper()}] {issue['code']} | "
+            f"{issue['lessonId']} | {issue['location']} | {issue['detail']}"
+        )
+    print("NOTE: Findings are diagnostic flags; they do not automatically prove an educational defect.")
+    return 1 if args.strict_trace and result["traceErrorCount"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
