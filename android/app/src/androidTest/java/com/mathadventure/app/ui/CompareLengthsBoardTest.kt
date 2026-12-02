@@ -7,6 +7,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -41,8 +42,8 @@ class CompareLengthsBoardTest {
                 }
             }
         }
-        composeRule.onNodeWithContentDescription("نوار آبی، 2 واحد هم‌اندازه").assertExists()
-        composeRule.onNodeWithContentDescription("نوار سبز، 4 واحد هم‌اندازه").assertExists()
+        composeRule.onNodeWithContentDescription("نوار آبی، ۲ واحد هم‌اندازه").assertExists()
+        composeRule.onNodeWithContentDescription("نوار سبز، ۴ واحد هم‌اندازه").assertExists()
         composeRule.onNodeWithText("نوار دوم بلندتر است").performClick()
         composeRule.runOnIdle { assertEquals("right_longer", selected) }
     }

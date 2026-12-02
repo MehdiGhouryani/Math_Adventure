@@ -89,7 +89,7 @@ private fun LengthUnitBar(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
-            contentDescription = "$label، $units واحد هم‌اندازه"
+            contentDescription = "$label، ${units.toPersianDigits()} واحد هم‌اندازه"
         },
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
