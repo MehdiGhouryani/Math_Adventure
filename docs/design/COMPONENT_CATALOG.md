@@ -17,6 +17,7 @@
 
 - `ActivityPromptRenderer.visualFirst` برای `hands_on`, `hands_on_experience`, `visual_representation` فعال است.
 - انواع Count, Pattern, Compare, DataGrid, Shape, StoryChoice, CategorySort, NumberNeighbor, Combine و Remove cue کوتاه دارند.
+- `FivePlusBoard` قاب پنج‌خانه‌ای گروه پایه را کنار یک/دو واحد اضافه نگه می‌دارد؛ برای `CountTotal.layoutVariant=five-plus` و فقط مقدارهای ۶ و ۷ استفاده می‌شود. عدد کل روی برد نشان داده نمی‌شود و باید از گزینه‌های پاسخ انتخاب شود.
 - برای `DataGridBoard`, `StoryChoiceBoard` و `CategorySortingBoard` متن‌های تکراری در visual-first حالت پنهان می‌شوند؛ محتوای data/answer IDs تغییر نکرد.
 - `CountSequence` همچنان انتخاب order-independent، order marker، Undo و Reset را دارد.
 
