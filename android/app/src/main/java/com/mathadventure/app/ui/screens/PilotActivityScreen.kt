@@ -134,7 +134,11 @@ internal fun PilotActivityScreen(
         MascotMood.IDLE -> R.drawable.mascot_idle
     }
     val mascotDescription = when {
-        state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "راهنمای قطب‌نما جشن می‌گیرد؛ پنج برگ شمرده شده‌اند"
+        state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE &&
+            state.completedActivityIds.size == LearningEngagementBuilder.FIRST_MISSION_TARGET ->
+            "آفرین! راهنمای قطب‌نما برای تکمیل مأموریت سه فعالیت جشن می‌گیرد"
+        state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE ->
+            "آفرین! همهٔ فعالیت‌های این درس را کامل کردی"
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
         state.currentHint != null || state.currentFeedback != null ||
             state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
