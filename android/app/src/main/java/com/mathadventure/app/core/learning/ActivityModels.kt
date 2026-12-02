@@ -60,6 +60,18 @@ sealed interface ActivityPrompt {
         val visualMode: String = "equal_unit_bars",
     ) : ActivityPrompt
 
+    /** Orders three or four unequal lengths from shortest to longest by an accessible tap sequence. */
+    data class SortLengths(
+        val items: List<LengthSortItem>,
+        val questionFa: String,
+    ) : ActivityPrompt
+
+    data class LengthSortItem(
+        val itemId: String,
+        val labelFa: String,
+        val lengthUnits: Int,
+    )
+
     data class NumberNeighbor(
         val shownNumber: Int,
         val relation: NumberRelation,
@@ -126,6 +138,13 @@ fun ActivityPrompt.countSelectionObjectIds(): List<String>? = when (this) {
 fun ActivityPrompt.countSelectionLimit(): Int? = when (this) {
     is ActivityPrompt.CountSequence -> objectIds.size
     is ActivityPrompt.MakeQuantity -> targetCount
+    else -> null
+}
+
+/** IDs accepted by ordered tap interactions; response order is the learner's evidence sequence. */
+fun ActivityPrompt.tapSequenceObjectIds(): List<String>? = when (this) {
+    is ActivityPrompt.CountSequence -> objectIds
+    is ActivityPrompt.SortLengths -> items.map { it.itemId }
     else -> null
 }
 

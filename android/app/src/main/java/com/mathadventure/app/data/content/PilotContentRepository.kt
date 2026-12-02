@@ -230,6 +230,19 @@ class PilotContentRepository(
                 answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
                 visualMode = promptData.optString("visualMode", "equal_unit_bars"),
             )
+            "sort_lengths" -> ActivityPrompt.SortLengths(
+                items = promptData.getJSONArray("items").let { items ->
+                    (0 until items.length()).map { index ->
+                        val item = items.getJSONObject(index)
+                        ActivityPrompt.LengthSortItem(
+                            itemId = item.getString("itemId"),
+                            labelFa = item.getString("labelFa"),
+                            lengthUnits = item.getInt("lengthUnits"),
+                        )
+                    }
+                },
+                questionFa = promptData.getString("questionFa"),
+            )
             "number_neighbor" -> ActivityPrompt.NumberNeighbor(
                 shownNumber = promptData.getInt("shownNumber"),
                 relation = when (promptData.getString("relation")) {

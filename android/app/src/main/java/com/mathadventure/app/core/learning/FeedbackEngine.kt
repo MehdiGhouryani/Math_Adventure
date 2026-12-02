@@ -11,6 +11,7 @@ enum class FeedbackKind {
     PATTERN_REVIEW,
     SET_COMPARISON_REVIEW,
     LENGTH_COMPARISON_REVIEW,
+    LENGTH_SORT_REVIEW,
     NUMBER_DIRECTION_REVIEW,
     COMBINE_GROUPS_REVIEW,
     REMAINING_OBJECTS_REVIEW,
@@ -148,6 +149,18 @@ object FeedbackEngine {
                 FeedbackPresentation(
                     FeedbackKind.LENGTH_COMPARISON_REVIEW,
                     "طول دو نوار را مقایسه کنیم",
+                    authoredIncorrectFeedback,
+                    "روش پیشنهادی",
+                    strategy,
+                    true,
+                )
+            }
+
+            is ActivityPrompt.SortLengths -> {
+                val strategy = "هر میله را از یک سمت شروع کن؛ اول کوتاه‌ترین را پیدا کن، بعد از میان باقی‌مانده‌ها کوتاه‌ترین را انتخاب کن. خانه‌های هم‌اندازه کمک می‌کنند طول‌ها را منصفانه مقایسه کنی."
+                FeedbackPresentation(
+                    FeedbackKind.LENGTH_SORT_REVIEW,
+                    "ترتیب طول‌ها را دوباره بررسی کنیم",
                     authoredIncorrectFeedback,
                     "روش پیشنهادی",
                     strategy,
