@@ -83,6 +83,28 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun continuePatternRejectsSequenceThatBreaksItsRepeatingUnit() {
+        val prompt = ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "star", "star", "leaf"),
+            answerOptions = listOf("leaf", "star", "heart"),
+            repeatingUnit = listOf("leaf", "star"),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("leaf")))
+        assertTrue(errors.any { it.contains("دنبالهٔ الگو") })
+    }
+
+    @Test
+    fun continuePatternChecksNextAnswerAfterValidSequence() {
+        val prompt = ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "star", "leaf"),
+            answerOptions = listOf("leaf", "star", "heart"),
+            repeatingUnit = listOf("leaf", "star"),
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("leaf")))
+        assertTrue(errors.any { it.contains("پاسخ ادامه الگو") })
+    }
+
+    @Test
     fun compareSetsAcceptsEqualityAnswerWhenVisibleCountsAreEqual() {
         val prompt = ActivityPrompt.CompareSets(
             leftCount = 3,

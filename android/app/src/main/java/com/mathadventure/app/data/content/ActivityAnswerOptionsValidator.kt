@@ -146,6 +146,22 @@ internal object ActivityAnswerOptionsValidator {
                     } else if (!prompt.answerOptions.containsAll(expected.acceptedValues)) {
                         errors += "همه پاسخ‌های پذیرفته‌شده فعالیت $activityId باید در گزینه‌های الگو باشند."
                     }
+                    val unit = prompt.repeatingUnit
+                    if (unit.isEmpty() || unit.size !in 1..4 || prompt.sequence.isEmpty()) {
+                        errors += "واحد تکرار و دنبالهٔ الگوی $activityId باید تعریف شده باشند."
+                    } else {
+                        val sequenceMatchesUnit = prompt.sequence.indices.all { index ->
+                            prompt.sequence[index] == unit[index % unit.size]
+                        }
+                        if (!sequenceMatchesUnit) {
+                            errors += "دنبالهٔ الگوی $activityId با واحد تکرار اعلام‌شده سازگار نیست."
+                        } else if (prompt.answerLabels.isEmpty()) {
+                            val nextExpected = unit[prompt.sequence.size % unit.size]
+                            if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(nextExpected)) {
+                                errors += "پاسخ ادامه الگوی $activityId با واحد تکرار سازگار نیست."
+                            }
+                        }
+                    }
                     if (prompt.answerLabels.isNotEmpty()) {
                         if (prompt.answerLabels.keys.any { it !in prompt.answerOptions } ||
                             prompt.answerLabels.values.any(String::isBlank)
@@ -154,13 +170,6 @@ internal object ActivityAnswerOptionsValidator {
                         }
                         if (expected !is ExpectedAnswer.ExactChoice || !prompt.answerLabels.keys.containsAll(expected.acceptedValues)) {
                             errors += "پاسخ توصیفی الگوی $activityId باید شناسهٔ یک گزینهٔ دارای برچسب باشد."
-                        }
-                    } else if (prompt.repeatingUnit.isNotEmpty() && prompt.repeatingUnit.size in 1..4 &&
-                        prompt.sequence.take(prompt.repeatingUnit.size) == prompt.repeatingUnit
-                    ) {
-                        val nextExpected = prompt.repeatingUnit[prompt.sequence.size % prompt.repeatingUnit.size]
-                        if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(nextExpected)) {
-                            errors += "پاسخ ادامه الگوی $activityId با واحد تکرار سازگار نیست."
                         }
                     }
                 }
