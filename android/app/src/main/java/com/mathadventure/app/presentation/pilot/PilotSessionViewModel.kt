@@ -9,6 +9,7 @@ import com.mathadventure.app.core.learning.AdaptiveLearningEngine
 import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.tapSequenceObjectIds
 import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.core.learning.DataSortingEngine
 import com.mathadventure.app.core.learning.ActivityTask
@@ -162,14 +163,15 @@ class PilotSessionViewModel(
                                 }
                             } else {
                                 val attemptFlow = progressRepository.observeLatestAttempt(session.sessionId, activeTask.activityId)
-                                if (activeTask.prompt is com.mathadventure.app.core.learning.ActivityPrompt.CountSequence) {
+                                val tapSequenceIds = activeTask.prompt.tapSequenceObjectIds()
+                                if (tapSequenceIds != null) {
                                     combine(
                                         evidenceFlow,
                                         completedFlow,
                                         progressRepository.observeCountSequenceDraft(
                                             session.sessionId,
                                             activeTask.activityId,
-                                            activeTask.prompt.objectIds,
+                                            tapSequenceIds,
                                         ),
                                         attemptFlow,
                                     ) { evidence, completed, draft, attempt ->
@@ -261,12 +263,13 @@ class PilotSessionViewModel(
         val restoredFeedback = if (activeTask != null && restoredAttempt != null) {
             FeedbackEngine.create(activeTask, restoredAttempt)
         } else null
-        val restoredDraft = if (activeTask?.prompt is com.mathadventure.app.core.learning.ActivityPrompt.CountSequence) {
+        val restoredTapSequenceIds = activeTask?.prompt?.tapSequenceObjectIds()
+        val restoredDraft = if (restoredTapSequenceIds != null) {
             withContext(Dispatchers.IO) {
                 progressRepository.getCountSequenceDraft(
                     session.sessionId,
                     activeTask.activityId,
-                    (activeTask.prompt as com.mathadventure.app.core.learning.ActivityPrompt.CountSequence).objectIds,
+                    restoredTapSequenceIds,
                 )
             }
         } else CountSequenceDraftState()
@@ -388,8 +391,7 @@ class PilotSessionViewModel(
                 val task = current.currentActivity ?: return@withLock
                 val session = current.latestSession
                 val pack = current.pack
-                val objectIds = (task.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CountSequence)
-                    ?.objectIds ?: return@withLock
+                val objectIds = task.prompt.tapSequenceObjectIds() ?: return@withLock
                 if (current.isCurrentCorrect || objectId !in objectIds || objectId in current.currentTappedIds) return@withLock
                 if (current.isReviewMode && pack == null) return@withLock
                 if (!current.isReviewMode && session == null) return@withLock
@@ -654,8 +656,7 @@ class PilotSessionViewModel(
                 val current = _uiState.value
                 if (current.isCurrentCorrect) return@withLock
                 val task = current.currentActivity ?: return@withLock
-                val validIds = (task.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CountSequence)
-                    ?.objectIds ?: return@withLock
+                val validIds = task.prompt.tapSequenceObjectIds() ?: return@withLock
                 if (current.currentTappedIds.isEmpty()) return@withLock
                 val nextTaps = current.currentTappedIds.dropLast(1)
                 _uiState.update {
@@ -708,7 +709,7 @@ class PilotSessionViewModel(
                 val current = _uiState.value
                 if (current.isCurrentCorrect) return@withLock
                 val task = current.currentActivity ?: return@withLock
-                if (task.prompt !is com.mathadventure.app.core.learning.ActivityPrompt.CountSequence) return@withLock
+                if (task.prompt.tapSequenceObjectIds() == null) return@withLock
                 _uiState.update {
                     it.copy(
                         currentTappedIds = emptyList(),
