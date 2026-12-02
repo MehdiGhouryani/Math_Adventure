@@ -1,4 +1,4 @@
-# Component Catalog — v0.36.0
+# Component Catalog — v0.37.0
 
 ## Student-facing components
 
@@ -27,6 +27,10 @@
 `stage_scene_counting`, `stage_scene_pattern`, `stage_scene_compare`, `stage_scene_number_path`, `stage_scene_five_frame`, `stage_scene_shapes_data`, `stage_scene_combine_remove`, `stage_scene_celebration`.
 
 نگاشت کامل و وضعیت Draft در `STAGE_SCENE_ASSET_REGISTER_V0.36_FA.csv` ثبت شده است.
+
+## Release baseline
+
+این کاتالوگ وضعیت UI/Compose پس از حفظ سازگاری Runtime با World 1 v0.37.0 و در کنار قابلیت‌های Draft دنیای ۲ را ثبت می‌کند. ثبت یک Renderer در این سند به معنی فعال‌شدن Candidate در Pilot Pack نیست.
 
 ## Backward compatibility
 
