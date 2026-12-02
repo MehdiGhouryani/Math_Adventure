@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-combine-001",
+  "noteFa": "چهار Activity برای ترکیب گروه و تشخیص پیوستن عضو؛ مثال‌ها تألیفی و Source Trace در سطح بخش ۶ است.",
+  "activities": [
+    {
+      "activityId": "g1-world2-combine-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه کوچک را در یک مجموعه ترکیب کن و تعداد کل را پیدا کن؛ هر گروه و کل حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "دو برگ و یک برگ دیگر را کنار هم بگذار؛ روی هم چند برگ می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 1,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-combine-001-a1-h1",
+          "level": 1,
+          "textFa": "گروه اول 2 عضو و گروه دوم 1 عضو دارد."
+        },
+        {
+          "hintId": "g1-world2-combine-001-a1-h2",
+          "level": 2,
+          "textFa": "دو گروه را کنار هم بگذار و همه را فقط یک بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 2 و 1 با هم 3 می‌شود.",
+        "incorrectTextFa": "هر دو گروه را در شمارش کل وارد کن؛ هیچ عضوی را جا نینداز.",
+        "explanationFa": "ترکیب دو مجموعه، تعداد کل اعضای هر دو گروه را می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-combine-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001"
+      ],
+      "objective": "در داستان تصویری، پیوستن عضو تازه به گروه را از برداشتن عضو تشخیص بده.",
+      "instruction": {
+        "textFa": "یک پرندهٔ دیگر به دو پرنده پیوست؛ کدام تصویر با داستان جور است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "در اردوگاه، دو پرنده کنار چادر بودند و یک پرندهٔ دیگر به آن‌ها پیوست.",
+          "questionFa": "کدام مدل، تغییر داستان را نشان می‌دهد؟",
+          "options": [
+            {
+              "optionId": "combine",
+              "labelFa": "یک گروه به گروه دیگر پیوست",
+              "visualType": "combine"
+            },
+            {
+              "optionId": "remove",
+              "labelFa": "یک عضو از گروه برداشته شد",
+              "visualType": "remove"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "combine",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-combine-001-a2-h1",
+          "level": 1,
+          "textFa": "به واژهٔ «پیوست» در داستان توجه کن."
+        },
+        {
+          "hintId": "g1-world2-combine-001-a2-h2",
+          "level": 2,
+          "textFa": "تعداد بیشتر می‌شود؛ چیزی از گروه برداشته نشده است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ یک پرنده به گروه اضافه شد.",
+        "incorrectTextFa": "پرندهٔ تازه آمد یا یکی از پرنده‌ها رفت؟",
+        "explanationFa": "این فعالیت تشخیص تغییر در داستان را می‌سنجد؛ محاسبهٔ نمادین هدف این گام نیست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-combine-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه کوچک را در یک مجموعه ترکیب کن و تعداد کل را پیدا کن؛ هر گروه و کل حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "یک مهره را با دو مهرهٔ دیگر ترکیب کن؛ روی هم چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 1,
+          "secondCount": 2,
+          "assetId": "token.default",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-combine-001-a3-h1",
+          "level": 1,
+          "textFa": "گروه اول 1 عضو و گروه دوم 2 عضو دارد."
+        },
+        {
+          "hintId": "g1-world2-combine-001-a3-h2",
+          "level": 2,
+          "textFa": "دو گروه را کنار هم بگذار و همه را فقط یک بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 1 و 2 با هم 3 می‌شود.",
+        "incorrectTextFa": "هر دو گروه را در شمارش کل وارد کن؛ هیچ عضوی را جا نینداز.",
+        "explanationFa": "ترکیب دو مجموعه، تعداد کل اعضای هر دو گروه را می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-combine-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-combine-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CombineGroupsBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه کوچک را در یک مجموعه ترکیب کن و تعداد کل را پیدا کن؛ هر گروه و کل حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "یک مهره را با سه مهرهٔ دیگر در سینی مشترک بگذار؛ چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 1,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-combine-001-a4-h1",
+          "level": 1,
+          "textFa": "گروه اول 1 عضو و گروه دوم 3 عضو دارد."
+        },
+        {
+          "hintId": "g1-world2-combine-001-a4-h2",
+          "level": 2,
+          "textFa": "دو گروه را کنار هم بگذار و همه را فقط یک بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 1 و 3 با هم 4 می‌شود.",
+        "incorrectTextFa": "هر دو گروه را در شمارش کل وارد کن؛ هیچ عضوی را جا نینداز.",
+        "explanationFa": "ترکیب دو مجموعه، تعداد کل اعضای هر دو گروه را می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-combine-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    }
+  ]
+}

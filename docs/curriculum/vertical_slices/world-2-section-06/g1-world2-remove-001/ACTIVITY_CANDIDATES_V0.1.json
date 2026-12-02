@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-remove-001",
+  "noteFa": "چهار Activity برای تفریق آغازین با برداشتن زیرمجموعه؛ صفر نشان‌دهندهٔ مجموعهٔ خالی است.",
+  "activities": [
+    {
+      "activityId": "g1-world2-remove-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از مجموعهٔ آغازین تعدادی عضو بردار و تعداد باقی‌مانده را پیدا کن؛ مجموعه حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "پنج برگ در سینی است؛ اگر دو برگ را برداریم، چند برگ می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 5,
+          "removedCount": 2,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-remove-001-a1-h1",
+          "level": 1,
+          "textFa": "در آغاز 5 عضو در مجموعه است."
+        },
+        {
+          "hintId": "g1-world2-remove-001-a1-h2",
+          "level": 2,
+          "textFa": "پس از برداشتن 2 عضو، اعضای باقی‌مانده را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 5 منهای 2 برابر 3 است.",
+        "incorrectTextFa": "تعداد آغازین، تعداد برداشته‌شده و تعداد باقی‌مانده را از هم جدا کن.",
+        "explanationFa": "تفریق در این مدل با برداشتن زیرمجموعه و شمارش اعضای باقی‌مانده نمایش داده می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-remove-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-remove-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از مجموعهٔ آغازین تعدادی عضو بردار و تعداد باقی‌مانده را پیدا کن؛ مجموعه حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "چهار مهره در سینی است؛ اگر یک مهره را برداریم، چند مهره می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 4,
+          "removedCount": 1,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-remove-001-a2-h1",
+          "level": 1,
+          "textFa": "در آغاز 4 عضو در مجموعه است."
+        },
+        {
+          "hintId": "g1-world2-remove-001-a2-h2",
+          "level": 2,
+          "textFa": "پس از برداشتن 1 عضو، اعضای باقی‌مانده را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 4 منهای 1 برابر 3 است.",
+        "incorrectTextFa": "تعداد آغازین، تعداد برداشته‌شده و تعداد باقی‌مانده را از هم جدا کن.",
+        "explanationFa": "تفریق در این مدل با برداشتن زیرمجموعه و شمارش اعضای باقی‌مانده نمایش داده می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-remove-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-remove-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از مجموعهٔ آغازین تعدادی عضو بردار و تعداد باقی‌مانده را پیدا کن؛ مجموعه حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "سه نشانگر در سینی است؛ اگر دو نشانگر را برداریم، چند نشانگر می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 3,
+          "removedCount": 2,
+          "assetId": "token.default",
+          "answerOptions": [
+            0,
+            1,
+            2
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 1,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-remove-001-a3-h1",
+          "level": 1,
+          "textFa": "در آغاز 3 عضو در مجموعه است."
+        },
+        {
+          "hintId": "g1-world2-remove-001-a3-h2",
+          "level": 2,
+          "textFa": "پس از برداشتن 2 عضو، اعضای باقی‌مانده را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 3 منهای 2 برابر 1 است.",
+        "incorrectTextFa": "تعداد آغازین، تعداد برداشته‌شده و تعداد باقی‌مانده را از هم جدا کن.",
+        "explanationFa": "تفریق در این مدل با برداشتن زیرمجموعه و شمارش اعضای باقی‌مانده نمایش داده می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-remove-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    },
+    {
+      "activityId": "g1-world2-remove-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از مجموعهٔ آغازین تعدادی عضو بردار و تعداد باقی‌مانده را پیدا کن؛ مجموعه حداکثر پنج عضو دارد.",
+      "instruction": {
+        "textFa": "دو برگ روی سینی است؛ اگر هر دو برگ را برداریم، چند برگ باقی می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 2,
+          "removedCount": 2,
+          "assetId": "leaf.token",
+          "answerOptions": [
+            0,
+            1,
+            2
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 0,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-remove-001-a4-h1",
+          "level": 1,
+          "textFa": "در آغاز 2 عضو در مجموعه است."
+        },
+        {
+          "hintId": "g1-world2-remove-001-a4-h2",
+          "level": 2,
+          "textFa": "پس از برداشتن 2 عضو، اعضای باقی‌مانده را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ 2 منهای 2 برابر 0 است.",
+        "incorrectTextFa": "تعداد آغازین، تعداد برداشته‌شده و تعداد باقی‌مانده را از هم جدا کن.",
+        "explanationFa": "تفریق در این مدل با برداشتن زیرمجموعه و شمارش اعضای باقی‌مانده نمایش داده می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world2-remove-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "set_size"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء شمارشی آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          36,
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "Source Coverage Register نسخهٔ MA-02 v0.4 فقط پوشش کلی بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ را ثبت می‌کند. متن‌ها و مثال‌ها محتوای تألیفی اپ‌اند و هیچ Activity به صفحه یا تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز لازم است."
+      }
+    }
+  ]
+}

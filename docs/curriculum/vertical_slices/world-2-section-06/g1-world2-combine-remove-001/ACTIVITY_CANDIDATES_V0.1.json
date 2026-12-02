@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0-draft",
   "documentType": "lesson_activity_candidate_set",
-  "status": "design_draft_not_for_production",
+  "status": "superseded",
   "lessonId": "g1-world2-combine-remove-001",
-  "noteFa": "این آرایه، Candidateهای تألیفی برای بررسی است و بخشی از Pilot Pack فعال نیست. هر Activity با contracts/activity.schema.json هم‌راستا نوشته شده اما تا اجرای validator و بازبینی آموزگار approved_for_runtime نیست.",
+  "noteFa": "این آرایه، Candidateهای تألیفی برای بررسی است و بخشی از Pilot Pack فعال نیست. هر Activity با contracts/activity.schema.json هم‌راستا نوشته شده اما تا اجرای validator و بازبینی آموزگار approved_for_runtime نیست. SUPERSEDED: این طرح مختلط فقط برای تاریخچهٔ بازبینی نگهداری می‌شود؛ مسیر جاری جمع و تفریق به دو درس مستقل g1-world2-combine-001 و g1-world2-remove-001 منتقل شده است.",
   "activities": [
     {
       "activityId": "g1-world2-combine-remove-001-a1",

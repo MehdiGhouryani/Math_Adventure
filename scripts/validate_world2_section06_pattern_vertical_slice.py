@@ -126,6 +126,12 @@ def main() -> None:
         if stage["key"] not in ("story", "evidence") and linked_skills != set(stage.get("skillIds", [])):
             fail(f"{stage['key']} Stage skill IDs do not match its linked Activities")
 
+    hands_on = next(stage for stage in stages if stage["key"] == "hands_on")
+    if hands_on.get("activityIds") != [] or hands_on.get("interaction", {}).get("mode") != "offline_manipulative":
+        fail("hands_on must be physical and must not contain a digital Attempt")
+    first_activity = next((activity for activity in activities if activity["activityId"].endswith("-a1")), None)
+    if first_activity is None or first_activity.get("stageId") != "visual_representation":
+        fail("digital tap-to-select pattern Activity a1 must be in visual_model, not hands_on")
     if set(linked_ids) != set(ids) or len(linked_ids) != len(ids):
         fail("every candidate Activity must be linked exactly once in the seven-stage map")
     if any(activity.get("skillIds") != [EXPECTED_SKILL] for activity in activities):

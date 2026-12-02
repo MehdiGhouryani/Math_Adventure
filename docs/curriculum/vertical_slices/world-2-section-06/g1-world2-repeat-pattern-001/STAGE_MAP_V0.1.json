@@ -69,42 +69,22 @@
     {
       "step": 2,
       "key": "hands_on",
-      "titleFa": "۲. تجربهٔ عینی",
+      "titleFa": "۲. تجربهٔ عینی با کارت‌های واقعی",
       "status": "draft",
-      "objectiveFa": "واحد تکرار دوتایی قلب و برگ را دنبال کن و عضو بعدی را انتخاب کن.",
-      "experienceFa": "توالی قلب، برگ، قلب، برگ، قلب نمایش داده می‌شود؛ کودک شکل بعدی را با Tap انتخاب می‌کند.",
+      "objectiveFa": "با کارت‌های واقعی قلب و برگ، واحد تکرار دوتایی را روی میز بساز و ادامه بده.",
+      "experienceFa": "کودک کارت‌های واقعی را یکی‌درمیان می‌چیند و عضو بعدی الگو را پیدا می‌کند؛ این تجربه خارج از Attempt دیجیتال است.",
       "components": [
+        "PhysicalPatternCards",
         "PatternStrip",
-        "PatternChoiceBoard",
-        "RepeatUnitHighlighter"
+        "EducatorPrompt"
       ],
       "audioRequired": true,
-      "activityIds": [
-        "g1-world2-repeat-pattern-001-a1"
-      ],
-      "skillIds": [
-        "MA-G1-PAT-001"
-      ],
+      "activityIds": [],
+      "skillIds": [],
       "interaction": {
-        "type": "continue_pattern",
-        "sequence": [
-          "heart",
-          "leaf",
-          "heart",
-          "leaf",
-          "heart"
-        ],
-        "repeatingUnit": [
-          "heart",
-          "leaf"
-        ],
-        "answerOptions": [
-          "leaf",
-          "star",
-          "heart"
-        ]
+        "mode": "offline_manipulative"
       },
-      "hookTitleFa": "قلب و برگ را یکی‌درمیان دنبال کن",
+      "hookTitleFa": "با کارت‌های واقعی الگو بساز",
       "narrativeFa": "قلب و برگ در مسیر اردوگاه یکی‌درمیان چیده شده‌اند. این ترتیب دوباره تکرار می‌شود.",
       "childPromptFa": "بعد از آخرین قلب، کدام شکل می‌آید؟",
       "hintFa": "دو شکل نخست را با هم در نظر بگیر.",
@@ -122,10 +102,10 @@
     {
       "step": 3,
       "key": "visual_model",
-      "titleFa": "۳. بازنمایی دیداری",
+      "titleFa": "۳. بازنمایی دیداری الگو",
       "status": "draft",
-      "objectiveFa": "واحد سه‌عضوی برگ، ستاره، ستاره را در ردیف دیداری دنبال کن.",
-      "experienceFa": "دو بار واحد برگ، ستاره، ستاره نمایش داده می‌شود و کودک عضو بعدی را انتخاب می‌کند.",
+      "objectiveFa": "واحدهای تکرار دوتایی و سه‌تایی را در دو توالی دیداری تشخیص بده و ادامه بده.",
+      "experienceFa": "دو Activity دیجیتال انتخاب عضو بعدی را در الگوهای دوتایی و سه‌تایی می‌سنجند.",
       "components": [
         "PatternStrip",
         "PatternChoiceBoard",
@@ -133,6 +113,7 @@
       ],
       "audioRequired": true,
       "activityIds": [
+        "g1-world2-repeat-pattern-001-a1",
         "g1-world2-repeat-pattern-001-a2"
       ],
       "skillIds": [
@@ -140,24 +121,7 @@
       ],
       "interaction": {
         "type": "continue_pattern",
-        "sequence": [
-          "leaf",
-          "star",
-          "star",
-          "leaf",
-          "star",
-          "star"
-        ],
-        "repeatingUnit": [
-          "leaf",
-          "star",
-          "star"
-        ],
-        "answerOptions": [
-          "leaf",
-          "star",
-          "heart"
-        ]
+        "responseMode": "tap_select"
       },
       "hookTitleFa": "این بار سه شکل با هم تکرار می‌شوند",
       "narrativeFa": "یک برگ و دو ستاره کنار هم قرار می‌گیرند؛ سپس همان سه شکل دوباره می‌آیند.",
