@@ -310,6 +310,21 @@ internal fun ActivityPromptRenderer(
                     onComplete = onSubmitChoice,
                 )
             }
+            is ActivityPrompt.CompareLengths -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کدام بلندتر است؟", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                CompareLengthsBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitChoice,
+                )
+            }
             is ActivityPrompt.DataGrid -> {
                 if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "بشمار و بچین", prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
