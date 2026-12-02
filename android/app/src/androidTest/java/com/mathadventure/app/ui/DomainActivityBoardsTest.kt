@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -713,7 +714,7 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun curriculumAdventurePathShowsBloomingActiveAndLockedNodesWithReduceMotion() {
+    fun curriculumAdventurePathShowsProgressAndKeepsUpcomingLessonsAvailableWithReduceMotion() {
         var opened: String? = null
         val lessons = listOf(
             LessonContent("lesson-one", "باغ کوچک", "شمارش", listOf("s1"), listOf(1), listOf("a1")),
@@ -734,7 +735,7 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("درس باغ شکل‌ها").assertExists()
         composeRule.onNodeWithText("این بخش را با موفقیت تمام کردی").assertExists()
         composeRule.onNodeWithText("گام بعدی ماجراجویی تو").assertExists()
-        composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
+        composeRule.onNodeWithText("می‌توانی این بخش را هم باز کنی").assertExists()
         composeRule.onNodeWithContentDescription("درس باغ رنگی").performClick()
         composeRule.runOnIdle { assertEquals("lesson-two", opened) }
     }
@@ -855,7 +856,7 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun windingGardenPathKeepsCircularNodesAccessibleInRtlWithReduceMotion() {
+    fun windingGardenPathKeepsUpcomingCircularNodesAccessibleInRtlWithReduceMotion() {
         var opened: String? = null
         val lessons = listOf(
             LessonContent("spiral-one", "باغ نخست", "شمارش", listOf("s1"), listOf(1), listOf("p1")),
@@ -891,8 +892,13 @@ class DomainActivityBoardsTest {
             .assertHeightIsAtLeast(70.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals("spiral-two", opened) }
+        composeRule.onNodeWithContentDescription("درس باغ سوم")
+            .assertExists()
+            .assertIsEnabled()
+            .performClick()
+        composeRule.runOnIdle { assertEquals("spiral-three", opened) }
         composeRule.onNodeWithText("این بخش را با موفقیت تمام کردی").assertExists()
-        composeRule.onNodeWithText("پس از شکوفایی بخش‌های قبلی آشکار می‌شود").assertExists()
+        composeRule.onNodeWithText("می‌توانی این بخش را هم باز کنی").assertExists()
     }
 
     @Test
@@ -921,7 +927,7 @@ class DomainActivityBoardsTest {
         cues.forEach { (_, description) ->
             composeRule.onNodeWithContentDescription(description).assertExists()
         }
-        composeRule.onNodeWithText("نشانهٔ دیداری").assertExists()
+        composeRule.onAllNodesWithText("نشانهٔ دیداری").assertCountEquals(cues.size)
     }
 
     @Test
