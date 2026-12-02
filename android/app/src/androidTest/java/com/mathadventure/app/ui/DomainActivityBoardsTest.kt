@@ -119,6 +119,49 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun zeroCountSymbolPromptShowsAnEmptySetWithoutRevealingTheNumeral() {
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CountTotal(
+                                objectCount = 0,
+                                objectAssetId = "bead.teal",
+                                answerOptions = listOf(0, 1, 2),
+                                questionMode = "symbol_match",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = {},
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                            visualFirst = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription(
+            "گروه خالی؛ هیچ شیء شمارشی در آن باقی نمانده است"
+        ).assertExists()
+        composeRule.onNodeWithText("گروه خالی").assertExists()
+        composeRule.onNodeWithText("هیچ شیء شمارشی در این گروه نیست.").assertExists()
+        // The only visible zero is the answer option; the visual board must not print it.
+        composeRule.onAllNodesWithText("۰").assertCountEquals(1)
+    }
+
+    @Test
     fun tallyControlsExposePersianTalkBackLabelsAtLargeFontScaleAnd360Dp() {
         composeRule.setContent {
             val currentDensity = LocalDensity.current

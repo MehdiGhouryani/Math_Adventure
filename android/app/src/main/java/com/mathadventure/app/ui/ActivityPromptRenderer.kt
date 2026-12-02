@@ -238,22 +238,19 @@ internal fun ActivityPromptRenderer(
             is ActivityPrompt.CountTotal -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
                 val questionText = if (prompt.questionMode == "symbol_match") {
-                    "کدام عدد نشان می‌دهد که ${prompt.objectCount.toPersianDigits()} ${objectNameFa} داریم؟"
+                    if (prompt.objectCount == 0) {
+                        "کدام عدد نشان می‌دهد که در این گروه هیچ شیء شمارشی وجود ندارد؟"
+                    } else {
+                        "کدام عدد نشان می‌دهد که ${prompt.objectCount.toPersianDigits()} ${objectNameFa} داریم؟"
+                    }
                 } else {
                     "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
                 }
                 if (visualFirst) PromptVisualCue(PromptCueKind.COUNT, "چندتاست؟", questionText)
                 else Text(questionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 if (prompt.objectCount == 0) {
-                    if (visualFirst) {
-                        Text("۰", color = AdventurePalette.tealDark, fontSize = 42.sp, fontWeight = FontWeight.Bold)
-                    } else {
-                        Text(
-                            if (prompt.objectAssetId == "leaf.token") "هنوز برگی در این گروه نیست."
-                            else "هنوز مهره‌ای در این گروه نیست.",
-                            color = AdventurePalette.tealDark,
-                        )
-                    }
+                    // Show the empty collection itself, not the numeral the child is expected to choose.
+                    EmptySetBoard()
                 } else when (prompt.layoutVariant) {
                     "new-layout" -> GardenCountTotalBoard(prompt.objectCount, prompt.objectAssetId)
                     "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)

@@ -61,13 +61,39 @@ if 'AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)' not in pilot:
     errors.append('adaptive guidance is not compact for early stages')
 if 'EvidenceCapture(' in pilot:
     errors.append('technical evidence IDs are still visible in student activity screen')
-# One visual scene mapping per lesson, plus a fallback, backed by packaged assets.
-lesson_ids=re.findall(r'"(g1-[a-z0-9-]+)"\s*->\s*R\.drawable\.stage_scene_',illustrations)
-expected={'g1-counting-001','g1-pattern-001','g1-compare-sets-001','g1-number-neighbor-001','g1-number-build-001','g1-shapes-data-001','g1-combine-remove-001'}
-if set(lesson_ids)!=expected: errors.append(f'lesson illustration mapping mismatch: {sorted(set(lesson_ids))}')
+# Keep the explicit World 1 scene artwork stable and check the shared World 2 camp identity.
+lesson_ids=re.findall(r'"(g1-[a-z0-9-]+)"\s*->\s*LessonSceneArtwork\(R\.drawable\.stage_scene_',illustrations)
+expected_world1={'g1-counting-001','g1-pattern-001','g1-compare-sets-001','g1-number-neighbor-001','g1-number-build-001','g1-shapes-data-001','g1-combine-remove-001'}
+if set(lesson_ids)!=expected_world1: errors.append(f'World 1 illustration mapping mismatch: {sorted(set(lesson_ids))}')
+scene_start=illustrations.index('internal fun lessonSceneArtwork(')
+scene_end=illustrations.index('/** Original, text-free scene art', scene_start)
+scene_mapper=illustrations[scene_start:scene_end]
+expected_world2={
+    'g1-world2-combine-001','g1-world2-remove-001','g1-world2-repeat-pattern-001',
+    'g1-world2-number-symbols-1-2-001','g1-world2-number-trace-1-2-001',
+    'g1-world2-number-symbols-3-4-001','g1-world2-data-grid-001','g1-world2-length-compare-001',
+    'g1-world2-number-five-001','g1-world2-zero-001','g1-world2-number-six-seven-001',
+    'g1-world2-compare-six-seven-001',
+}
+mapped_world2={lesson_id for lesson_id in expected_world2 if f'"{lesson_id}"' in scene_mapper}
+if mapped_world2!=expected_world2 or 'R.drawable.world_number_camp' not in scene_mapper:
+    errors.append(f'World 2 camp illustration mapping mismatch: {sorted(expected_world2-mapped_world2)}')
+scene_test=ROOT/'android/app/src/androidTest/java/com/mathadventure/app/ui/LessonSceneArtworkTest.kt'
+if not scene_test.is_file() or 'everyWorldTwoDraftLessonUsesTheCampWorldArtwork' not in scene_test.read_text(encoding='utf-8'):
+    errors.append('World 2 lesson scene mapping Instrumentation test is missing')
 assets=ROOT/'android/app/src/main/res/drawable-nodpi'
 for name in ('counting','pattern','compare','number_path','five_frame','shapes_data','combine_remove','celebration'):
     if not (assets/f'stage_scene_{name}.webp').is_file(): errors.append(f'missing packaged scene asset: {name}')
+if not (assets/'world_number_camp.webp').is_file(): errors.append('missing packaged World 2 camp identity asset')
+# A zero-count prompt must show an empty collection, not the numeral the child is being asked to choose.
+empty_set=ui/'EmptySetBoard.kt'
+if not empty_set.is_file() or 'گروه خالی' not in empty_set.read_text(encoding='utf-8'):
+    errors.append('dedicated empty-set visual is missing')
+zero_start=render.index('if (prompt.objectCount == 0)')
+zero_end=render.index('NumberOptions(prompt.answerOptions', zero_start)
+zero_branch=render[zero_start:zero_end]
+if 'EmptySetBoard()' not in zero_branch or 'Text("۰"' in zero_branch:
+    errors.append('zero CountTotal must show an empty collection without printing the answer numeral')
 
 # Keep authored learner-facing sample copy concise and consistently Persian.
 sample_path=ROOT/'android/app/src/main/assets/pilot_pack_01.sample.json'
