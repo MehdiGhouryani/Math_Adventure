@@ -66,6 +66,7 @@ class NumberWritingBoardTest {
         composeRule.runOnIdle {
             assertEquals(1, submitted?.size ?: 0)
             assertEquals(NumberTraceTemplates.pointsFor(1).first().y, submitted!!.first().points.first().y, 0.04f)
+            assertEquals(NumberTraceTemplates.pointsFor(1).last().y, submitted!!.first().points.last().y, 0.04f)
         }
     }
 

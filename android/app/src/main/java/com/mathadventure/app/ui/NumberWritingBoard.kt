@@ -3,7 +3,9 @@ package com.mathadventure.app.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,35 +102,51 @@ internal fun NumberWritingBoard(
                 }
                 .pointerInput(number, canDraw) {
                     if (canDraw) {
-                        detectDragGestures(
-                            onDragStart = { position ->
-                                if (latestStrokes.size < NumberTraceTemplates.MAX_STROKES) {
-                                    activePoints = listOfNotNull(position.toNumberTracePoint(size))
-                                }
-                            },
-                            onDrag = { change, _ ->
-                                change.consume()
-                                val point = change.position.toNumberTracePoint(size)
-                                if (point != null && activePoints.size < NumberTraceTemplates.MAX_POINTS_PER_STROKE) {
-                                    val previous = activePoints.lastOrNull()
-                                    if (previous == null || traceDistance(previous, point) >= 0.003f) {
-                                        activePoints = activePoints + point
+                        awaitEachGesture {
+                            val firstDown = awaitFirstDown(requireUnconsumed = false)
+                            val initialPoint = firstDown.position.toNumberTracePoint(size)
+                            if (initialPoint != null &&
+                                latestStrokes.size < NumberTraceTemplates.MAX_STROKES
+                            ) {
+                                // detectDragGestures starts after touch slop; preserve the actual
+                                // down point so the learner's first contact with the green marker
+                                // is not silently discarded.
+                                activePoints = listOf(initialPoint)
+                                val dragStart = awaitTouchSlopOrCancellation(firstDown.id) { change, _ ->
+                                    change.consume()
+                                    appendNumberTracePoint(change.position, size) { point ->
+                                        activePoints = appendBoundedTracePoint(activePoints, point)
                                     }
                                 }
-                            },
-                            onDragEnd = {
-                                val completedStroke = activePoints
-                                activePoints = emptyList()
-                                if (completedStroke.size >= 2 &&
-                                    latestStrokes.size < NumberTraceTemplates.MAX_STROKES
-                                ) {
-                                    val updated = latestStrokes + NumberTraceStroke(completedStroke)
-                                    strokes = updated
-                                    latestOnDraftChanged(NumberTraceDraftCodec.encode(updated))
+                                if (dragStart == null) {
+                                    activePoints = emptyList()
+                                } else {
+                                    var endedNormally = false
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        val change = event.changes.firstOrNull { it.id == firstDown.id }
+                                            ?: break
+                                        appendNumberTracePoint(change.position, size) { point ->
+                                            activePoints = appendBoundedTracePoint(activePoints, point)
+                                        }
+                                        if (!change.pressed) {
+                                            endedNormally = true
+                                            break
+                                        }
+                                        change.consume()
+                                    }
+                                    val completedStroke = if (endedNormally) activePoints else emptyList()
+                                    activePoints = emptyList()
+                                    if (completedStroke.size >= 2 &&
+                                        latestStrokes.size < NumberTraceTemplates.MAX_STROKES
+                                    ) {
+                                        val updated = latestStrokes + NumberTraceStroke(completedStroke)
+                                        strokes = updated
+                                        latestOnDraftChanged(NumberTraceDraftCodec.encode(updated))
+                                    }
                                 }
-                            },
-                            onDragCancel = { activePoints = emptyList() },
-                        )
+                            }
+                        }
                     }
                 },
         ) {
@@ -224,3 +242,27 @@ private fun traceDistance(a: NumberTracePoint, b: NumberTracePoint): Float {
 private fun Int.toTracePersianDigits(): String = toString().map { digit ->
     if (digit in '0'..'9') ('۰'.code + (digit - '0')).toChar() else digit
 }.joinToString("")
+
+
+private fun appendNumberTracePoint(
+    position: Offset,
+    canvasSize: IntSize,
+    append: (NumberTracePoint) -> Unit,
+) {
+    val point = position.toNumberTracePoint(canvasSize) ?: return
+    append(point)
+}
+
+private fun appendBoundedTracePoint(
+    points: List<NumberTracePoint>,
+    point: NumberTracePoint,
+): List<NumberTracePoint> {
+    val previous = points.lastOrNull()
+    return if ((previous == null || traceDistance(previous, point) >= 0.003f) &&
+        points.size < NumberTraceTemplates.MAX_POINTS_PER_STROKE
+    ) {
+        points + point
+    } else {
+        points
+    }
+}
