@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-symbols-3-4-001",
+  "noteFa": "پنج Candidate تألیفی برای انتخاب نماد ۳ و ۴؛ نوشتن آزاد رقم در این درس سنجیده نمی‌شود.",
+  "activities": [
+    {
+      "activityId": "g1-world2-number-symbols-3-4-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "مقدار سه را در خوشهٔ دیداری تشخیص بده و به نماد درست پیوند بده.",
+      "instruction": {
+        "textFa": "کدام عدد مقدار سه مهره را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 3,
+          "assetId": "bead.teal",
+          "layoutVariant": "subitizing-dots",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a1-h1",
+          "level": 1,
+          "textFa": "به سه مهره در خوشه نگاه کن."
+        },
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a1-h2",
+          "level": 2,
+          "textFa": "سه مهره را یکی‌یکی بشمار و رقم هم‌اندازهٔ مقدار را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ سه مهره با عدد ۳ نشان داده می‌شود.",
+        "incorrectTextFa": "مهره‌ها را دوباره بشمار و تعداد را با رقم‌ها مقایسه کن.",
+        "explanationFa": "عدد آخر شمارش، تعداد کل مجموعه را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_numeral3_subitizing",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء آموزشی برای شمارش"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-3-4-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "مجموعهٔ چهارعضوی را بشمار و نماد متناظر را انتخاب کن.",
+      "instruction": {
+        "textFa": "کدام عدد مقدار چهار برگ را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 4,
+          "assetId": "leaf.token",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a2-h1",
+          "level": 1,
+          "textFa": "همهٔ برگ‌ها را یکی‌یکی ببین."
+        },
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a2-h2",
+          "level": 2,
+          "textFa": "چهار برگ را بشمار؛ تعداد کل را با رقم‌ها مقایسه کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چهار برگ با عدد ۴ نشان داده می‌شود.",
+        "incorrectTextFa": "برگی را جا نگذار و تعداد کل را دوباره بشمار.",
+        "explanationFa": "هر برگ یک واحد است و عدد آخر شمارش، تعداد کل را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_numeral4_collection",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء آموزشی برای شمارش"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-3-4-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "بازنمایی انگشتی مقدار سه را به نماد عددی پیوند بده.",
+      "instruction": {
+        "textFa": "سه انگشت باز کدام عدد را نشان می‌دهند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 3,
+          "assetId": "bead.teal",
+          "layoutVariant": "finger-model",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a3-h1",
+          "level": 1,
+          "textFa": "فقط انگشتان باز را بشمار."
+        },
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a3-h2",
+          "level": 2,
+          "textFa": "سه انگشت باز دیده می‌شود؛ رقم هم‌اندازهٔ این مقدار را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ سه انگشت باز با عدد ۳ نشان داده می‌شوند.",
+        "incorrectTextFa": "انگشتان باز را دوباره بشمار و انگشتان بسته را حساب نکن.",
+        "explanationFa": "مدل انگشتی یک بازنمایی مقدار است و باید با نماد متناظر پیوند بخورد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_numeral3_fingers",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء آموزشی برای شمارش"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-3-4-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "چهار خانهٔ پر قاب پنج‌خانه‌ای را بشمار و نماد متناظر را انتخاب کن.",
+      "instruction": {
+        "textFa": "کدام عدد مقدار چهار خانهٔ پر را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 4,
+          "assetId": "bead.teal",
+          "layoutVariant": "five-frame",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a4-h1",
+          "level": 1,
+          "textFa": "فقط خانه‌های پر را بشمار؛ خانهٔ خالی را حساب نکن."
+        },
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a4-h2",
+          "level": 2,
+          "textFa": "چهار خانه پر است؛ تعداد خانه‌های پر را با رقم‌ها مقایسه کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چهار خانهٔ پر با عدد ۴ نشان داده می‌شود.",
+        "incorrectTextFa": "خانه‌های پر را از خانهٔ خالی جدا کن و فقط خانه‌های پر را بشمار.",
+        "explanationFa": "قاب پنج‌خانه‌ای مقدار چهار را نشان می‌دهد؛ جهت نگاه معیار تعداد نیست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_numeral4_five_frame",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "شیء آموزشی برای شمارش"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-number-symbols-3-4-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "objective": "مقدار چهار را از بازنمایی چوب‌خط بخوان و نماد متناظر را انتخاب کن.",
+      "instruction": {
+        "textFa": "چوب‌خط ردیف برگ‌ها چه تعدادی را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "birds",
+              "labelFa": "پرنده‌ها",
+              "count": 2
+            },
+            {
+              "categoryId": "leaves",
+              "labelFa": "برگ‌ها",
+              "count": 4
+            }
+          ],
+          "questionFa": "چوب‌خط ردیف برگ‌ها چه تعدادی را نشان می‌دهد؟",
+          "targetCategoryId": "leaves",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a5-h1",
+          "level": 1,
+          "textFa": "ردیف برگ‌ها را پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-number-symbols-3-4-001-a5-h2",
+          "level": 2,
+          "textFa": "نشانه‌های همان ردیف را یکی‌یکی بشمار و با رقم‌ها مقایسه کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چوب‌خط ردیف برگ‌ها مقدار چهار را نشان می‌دهد.",
+        "incorrectTextFa": "فقط نشانه‌های ردیف برگ‌ها را بشمار؛ ردیف پرنده‌ها را وارد نکن.",
+        "explanationFa": "در انتقال نزدیک، بازنمایی از قاب و انگشت به چوب‌خط تغییر می‌کند و مقدار هدف ثابت می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_numeral4_tally_transfer",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "representation",
+          "counting_tool"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    }
+  ]
+}

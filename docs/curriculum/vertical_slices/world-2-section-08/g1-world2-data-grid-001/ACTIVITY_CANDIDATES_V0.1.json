@@ -1,0 +1,474 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-data-grid-001",
+  "noteFa": "پنج Candidate برای تفسیر جدول/چوب‌خط؛ تکمیل خانهٔ خالی به‌عنوان هدف مستقل ادعا نمی‌شود، چون Renderer فعلی DataGrid پاسخ عددی یک ردیف را می‌گیرد.",
+  "activities": [
+    {
+      "activityId": "g1-world2-data-grid-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
+      "objective": "مقدار یک ردیف جدول ساده را پیدا کن.",
+      "instruction": {
+        "textFa": "در ردیف برگ‌ها چند خانه رنگی است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "birds",
+              "labelFa": "پرنده‌ها",
+              "count": 2
+            },
+            {
+              "categoryId": "leaves",
+              "labelFa": "برگ‌ها",
+              "count": 3
+            }
+          ],
+          "questionFa": "در ردیف برگ‌ها چند خانه رنگی است؟",
+          "targetCategoryId": "leaves",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-data-grid-001-a1-h1",
+          "level": 1,
+          "textFa": "اول ردیف برگ‌ها را پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-data-grid-001-a1-h2",
+          "level": 2,
+          "textFa": "فقط خانه‌های همان ردیف را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ ردیف برگ‌ها سه خانهٔ رنگی دارد.",
+        "incorrectTextFa": "ردیف پرنده‌ها را وارد شمارش نکن؛ فقط برگ‌ها را ببین.",
+        "explanationFa": "هر خانهٔ رنگی یک مورد را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_datagrid_leaves",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-data-grid-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
+      "objective": "مقدار ردیف هدف را از ردیف‌های دیگر جدا کن.",
+      "instruction": {
+        "textFa": "در ردیف دفترها چند خانه رنگی است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "pencils",
+              "labelFa": "مدادها",
+              "count": 2
+            },
+            {
+              "categoryId": "erasers",
+              "labelFa": "پاک‌کن‌ها",
+              "count": 1
+            },
+            {
+              "categoryId": "books",
+              "labelFa": "دفترها",
+              "count": 4
+            }
+          ],
+          "questionFa": "در ردیف دفترها چند خانه رنگی است؟",
+          "targetCategoryId": "books",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-data-grid-001-a2-h1",
+          "level": 1,
+          "textFa": "برچسب ردیف دفترها را پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-data-grid-001-a2-h2",
+          "level": 2,
+          "textFa": "چهار خانه در همین ردیف دیده می‌شود؛ ردیف‌های دیگر را نشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ ردیف دفترها چهار خانه دارد.",
+        "incorrectTextFa": "به برچسب ردیف دفترها نگاه کن و خانه‌های همان ردیف را بشمار.",
+        "explanationFa": "تفسیر جدول نیازمند توجه هم‌زمان به نام ردیف و مقدار آن است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_datagrid_books",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-data-grid-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
+      "objective": "نام دسته را با مقدار عددی همان ردیف پیوند بده.",
+      "instruction": {
+        "textFa": "در ردیف پروانه‌ها چند خانه رنگی است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "flowers",
+              "labelFa": "گل‌ها",
+              "count": 1
+            },
+            {
+              "categoryId": "butterflies",
+              "labelFa": "پروانه‌ها",
+              "count": 3
+            },
+            {
+              "categoryId": "leaves",
+              "labelFa": "برگ‌ها",
+              "count": 2
+            }
+          ],
+          "questionFa": "در ردیف پروانه‌ها چند خانه رنگی است؟",
+          "targetCategoryId": "butterflies",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-data-grid-001-a3-h1",
+          "level": 1,
+          "textFa": "ردیف پروانه‌ها را از روی برچسب پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-data-grid-001-a3-h2",
+          "level": 2,
+          "textFa": "سه خانهٔ رنگی در همان ردیف را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ ردیف پروانه‌ها سه خانه دارد.",
+        "incorrectTextFa": "خانه‌های ردیف گل و برگ را وارد شمارش نکن.",
+        "explanationFa": "ردیف هدف باید جدا از سایر ردیف‌ها خوانده شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_datagrid_butterflies",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-data-grid-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
+      "objective": "ردیف هدف را در نمایش چوب‌خط پیدا کن و نشانه‌های همان ردیف را بشمار.",
+      "instruction": {
+        "textFa": "چوب‌خط ردیف مهره‌های آبی چه تعدادی را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "red",
+              "labelFa": "مهره‌های قرمز",
+              "count": 2
+            },
+            {
+              "categoryId": "blue",
+              "labelFa": "مهره‌های آبی",
+              "count": 4
+            }
+          ],
+          "questionFa": "چوب‌خط ردیف مهره‌های آبی چه تعدادی را نشان می‌دهد؟",
+          "targetCategoryId": "blue",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-data-grid-001-a4-h1",
+          "level": 1,
+          "textFa": "ردیف مهره‌های آبی را پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-data-grid-001-a4-h2",
+          "level": 2,
+          "textFa": "نشانه‌های همان ردیف را یکی‌یکی بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چوب‌خط ردیف آبی مقدار چهار را نشان می‌دهد.",
+        "incorrectTextFa": "ردیف قرمز را وارد شمارش نکن؛ فقط نشانه‌های آبی را بخوان.",
+        "explanationFa": "در چوب‌خط، مقدار دسته با نشانه‌های همان ردیف بازنمایی می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_datagrid_blue_tally",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-data-grid-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "CountTotal",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
+      "objective": "در جدول تصویری با زمینه‌ای تازه، ردیف و مقدار آن را درست تفسیر کن.",
+      "instruction": {
+        "textFa": "در جدول نشان‌های اردو، ردیف قلب‌ها چه تعدادی را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "stars",
+              "labelFa": "ستاره‌ها",
+              "count": 1
+            },
+            {
+              "categoryId": "hearts",
+              "labelFa": "قلب‌ها",
+              "count": 3
+            },
+            {
+              "categoryId": "leaves",
+              "labelFa": "برگ‌ها",
+              "count": 2
+            }
+          ],
+          "questionFa": "در جدول نشان‌های اردو، ردیف قلب‌ها چه تعدادی را نشان می‌دهد؟",
+          "targetCategoryId": "hearts",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-data-grid-001-a5-h1",
+          "level": 1,
+          "textFa": "در جدول، ردیف قلب‌ها را از روی نام پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-data-grid-001-a5-h2",
+          "level": 2,
+          "textFa": "فقط خانه‌های ردیف قلب‌ها را بشمار و با گزینه‌ها مقایسه کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ ردیف قلب‌ها سه مورد را نشان می‌دهد.",
+        "incorrectTextFa": "برچسب ردیف هدف را پیدا کن و فقط خانه‌های همان ردیف را بخوان.",
+        "explanationFa": "انتقال نزدیک با تغییر زمینهٔ جدول و حفظ راهبرد خواندن سطر انجام می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s08_datagrid_camp_transfer",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "table_labels"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          50,
+          56
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوا و سؤال‌ها تألیف اصیل اپ‌اند؛ Source Coverage بخش 8 فقط محور کلی صفحات 50 تا 56 را ثبت می‌کند و این فعالیت به تمرین صفحهٔ مشخصی از کتاب نسبت داده نمی‌شود. تطبیق صفحه‌به‌صفحه/راهنمای معلم هنوز انجام نشده است."
+      }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-number-symbols-3-4-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      8
+    ],
+    "printedPages": [
+      50,
+      56
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "محتوای تألیفی اپ در سطح Source Coverage بخش 8؛ تطبیق صفحه‌به‌صفحه و راهنمای معلم هنوز انجام نشده است."
+  },
+  "skillIds": [
+    "MA-G1-NUM-002",
+    "MA-G1-CNT-002"
+  ],
+  "objectiveFa": "کودک مقدارهای ۳ و ۴ را در مجموعه، خوشهٔ دیداری، انگشت، قاب پنج‌خانه‌ای و چوب‌خط می‌شناسد و نماد عددی متناظر را انتخاب می‌کند.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک با مقدارهای سه و چهار در محیط اردوگاه آشنا شود.",
+      "experienceFa": "سه برگ و چهار مهره در دو گروه جدا به او نشان داده می‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "۱. داستان و موقعیت",
+      "narrativeFa": "زمینه‌سازی و معرفی مسئله بدون پاسخ‌گویی سنجشی.",
+      "childPromptFa": "زمینه‌سازی و معرفی مسئله بدون پاسخ‌گویی سنجشی.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "زمینه‌سازی و معرفی مسئله بدون پاسخ‌گویی سنجشی.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی",
+      "status": "draft",
+      "objectiveFa": "با مهره یا برگ واقعی مجموعه‌های سه‌تایی و چهارتایی بساز و آن‌ها را کنار کارت رقم متناظر بگذار.",
+      "experienceFa": "کودک سه شیء و سپس چهار شیء را با دست می‌چیند و می‌شمارد؛ این تجربه خارج از Attempt دیجیتال است.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "۲. تجربهٔ عینی",
+      "narrativeFa": "تجربهٔ فیزیکی با شیء یا کارت؛ بدون Attempt دیجیتال.",
+      "childPromptFa": "تجربهٔ فیزیکی با شیء یا کارت؛ بدون Attempt دیجیتال.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "تجربهٔ فیزیکی با شیء یا کارت؛ بدون Attempt دیجیتال.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
+      "experienceFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-symbols-3-4-001-a1",
+        "g1-world2-number-symbols-3-4-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۳. بازنمایی دیداری",
+      "narrativeFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
+      "childPromptFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و مقدار",
+      "status": "draft",
+      "objectiveFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
+      "experienceFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-symbols-3-4-001-a3"
+      ],
+      "skillIds": [],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۴. زبان و مقدار",
+      "narrativeFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
+      "childPromptFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
+      "experienceFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-symbols-3-4-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "count_objects",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۵. تمرین هدایت‌شده",
+      "narrativeFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
+      "childPromptFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
+      "experienceFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world2-number-symbols-3-4-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-002",
+        "MA-G1-CNT-002"
+      ],
+      "interaction": {
+        "type": "data_grid",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "۶. انتقال نزدیک",
+      "narrativeFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
+      "childPromptFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "مرور Attemptها و Hintها؛ بدون Mastery خودکار.",
+      "experienceFa": "مرور Attemptها و Hintها؛ بدون Mastery خودکار.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "۷. شواهد یادگیری",
+      "narrativeFa": "مرور Attemptها و Hintها؛ بدون Mastery خودکار.",
+      "childPromptFa": "مرور Attemptها و Hintها؛ بدون Mastery خودکار.",
+      "hintFa": "به بازنمایی هدف نگاه کن و فقط همان بخش را بررسی کن.",
+      "successFeedbackFa": "درست است؛ راهبرد را به‌درستی به کار بردی.",
+      "gentleCorrectionFa": "یک بار دیگر اطلاعات همان بازنمایی را بررسی کن و دوباره پاسخ بده.",
+      "misconceptionFa": "ممکن است کودک اطلاعات بازنمایی مجاور را هم وارد پاسخ کند.",
+      "pedagogyNoteFa": "هدف این مرحله با هدف و Skill همین درس محدود می‌ماند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از Hint ثبت می‌شوند؛ این شواهد به‌تنهایی Mastery نیستند.",
+      "interactionPlanFa": "Tap روی گزینه‌ها؛ فرصت تلاش دوباره و بدون فشار زمانی.",
+      "audioScriptFa": "مرور Attemptها و Hintها؛ بدون Mastery خودکار.",
+      "accessibilityFa": "RTL، برچسب فارسی برای TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و Reduce Motion.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
