@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f2"><title>استودیو محتوای Math Adventure</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">MA</span><div><small>Math Adventure · Local Studio</small><h1>استودیو محتوای آموزشی</h1></div></div>
+  <span class="privacy">● محلی و بدون سرور</span>
+</header>
+<main>
+<section class="intro">
+  <div><h2>مدیریت صدای درس‌ها</h2><p>صوت فارسی را به دستور فعالیت یا روایت مرحله وصل کن، گوش بده و بستهٔ نسخه‌دار بگیر.</p></div>
+  <label class="button primary" for="pack-file">بارگذاری Pilot Pack JSON</label>
+  <input id="pack-file" type="file" accept=".json,application/json" hidden>
+</section>
+<div id="notice" class="notice" role="status" aria-live="polite">در حال آماده‌سازی…</div>
+<section class="stats">
+  <article><span>درس‌ها</span><b id="stat-lessons">۰</b></article>
+  <article><span>هدف‌های صوتی</span><b id="stat-targets">۰</b></article>
+  <article><span>صوت‌های متصل</span><b id="stat-linked">۰</b></article>
+  <article><span>نسخه‌های صوتی</span><b id="stat-assets">۰</b></article>
+</section>
+<section class="layout">
+  <aside class="panel">
+    <div class="panel-title"><div><small>Content Pack</small><h3>محتواها</h3></div><span id="target-count" class="count">۰</span></div>
+    <div class="pack"><b id="pack-name">بسته‌ای بارگذاری نشده</b><small>Release: <span id="release">—</span></small></div>
+    <div id="target-list" class="targets"><p class="muted">ابتدا Pilot Pack را بارگذاری کن.</p></div>
+  </aside>
+  <section class="panel editor">
+    <div id="empty-editor" class="empty"><div>♫</div><h3>یک مرحله یا فعالیت را انتخاب کن</h3><p>متن محتوا و تنظیمات صوت در این بخش نمایش داده می‌شوند.</p></div>
+    <div id="editor" hidden>
+      <div class="edit-head"><div><small>Selected content</small><h3 id="target-title">—</h3><p id="target-detail"></p></div><span class="locale">fa-IR</span></div>
+      <div class="script"><small>متن دقیق متناظر با صوت</small><p id="script"></p><em>برای جلوگیری از اختلاف، ویرایش متن آموزشی از این ابزار انجام نمی‌شود.</em></div>
+      <div class="upload">
+        <div class="upload-head"><div><b>فایل صوتی</b><small>MP3، OGG یا WAV · حداکثر ۱۰ MB · حداکثر ۳۰ ثانیه</small></div>
+          <label class="button secondary" for="audio-file">افزودن / جایگزینی صوت</label>
+          <input id="audio-file" type="file" accept=".mp3,.ogg,.wav,audio/mpeg,audio/ogg,audio/wav" hidden>
+        </div>
+        <b id="asset-state" class="asset-state">صوتی متصل نشده</b><small id="audio-meta" class="muted"></small>
+        <audio id="player" controls preload="none" aria-label="پیش‌نمایش فایل صوتی"></audio>
+      </div>
+      <div class="fields">
+        <label>شناسهٔ گوینده<input id="speaker" value="narrator-default" maxlength="40"></label>
+        <label>وضعیت بازبینی<select id="review"><option value="draft">Draft · پیش‌نویس</option><option value="reviewed">Reviewed · بازبینی‌شده</option><option value="approved">Approved · تأییدشده</option><option value="published">Published · منتشرشده</option><option value="retired">Retired · بازنشسته</option></select></label>
+      </div>
+      <div class="edit-actions"><button id="disconnect" class="button danger" type="button" disabled>قطع اتصال صوت</button><small id="save-state">ذخیرهٔ محلی فعال</small></div>
+    </div>
+  </section>
+</section>
+<section class="bottom">
+  <div><b>حریم خصوصی و مالکیت فایل</b><p>فایل‌ها فقط در IndexedDB همین مرورگر ذخیره می‌شوند و به سرور ارسال نمی‌شوند. از ZIP خروجی نسخهٔ پشتیبان نگه دار.</p></div>
+  <div class="actions"><button id="clear" class="button quiet" type="button">پاک‌کردن فضای کاری</button><button id="export" class="button primary" type="button" disabled>خروجی ZIP بستهٔ صوتی</button></div>
+</section>
+<p class="footnote">خروجی فعلی یک بستهٔ تألیف Draft است؛ هنوز مستقیماً به Runtime اپ Android منتشر نمی‌شود.</p>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
