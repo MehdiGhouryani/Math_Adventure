@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.RecordedActivityAttempt
 import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.tapSequenceObjectIds
 import com.mathadventure.app.core.learning.EvaluationResult
 import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.data.local.ActivityAttemptEntity
@@ -161,8 +162,7 @@ class PilotProgressRepository(
         task: ActivityTask,
     ): ReviewDraftState {
         val row = dao.getReviewDraft(packId, contentReleaseId, task.activityId) ?: return ReviewDraftState()
-        val validIds = (task.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CountSequence)
-            ?.objectIds.orEmpty()
+        val validIds = task.prompt.tapSequenceObjectIds().orEmpty()
         val selected = if (row.draftType == DRAFT_TYPE_COUNT_SEQUENCE_TAPS && validIds.isNotEmpty()) {
             runCatching { JSONArray(row.stateJson).toStringList() }.getOrDefault(emptyList())
                 .takeIf { values ->
@@ -197,13 +197,12 @@ class PilotProgressRepository(
         require(hintsUsed in 0..task.hintsFa.size) { "Review hint count is out of range" }
         require(lastHintTextFa == null || lastHintTextFa.isNotBlank())
         require(lastEvaluationResult == null || lastEvaluationResult == EvaluationResult.INCORRECT)
-        val validIds = (task.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CountSequence)
-            ?.objectIds.orEmpty()
+        val validIds = task.prompt.tapSequenceObjectIds().orEmpty()
         require(selectedObjectIds.size <= validIds.size) { "Review draft contains too many objects" }
         require(selectedObjectIds.all(String::isNotBlank) && selectedObjectIds.distinct().size == selectedObjectIds.size)
         require(validIds.toSet().containsAll(selectedObjectIds)) { "Review draft contains an unknown object ID" }
         val existing = dao.getReviewDraft(packId, contentReleaseId, task.activityId)
-        val countSequence = task.prompt is com.mathadventure.app.core.learning.ActivityPrompt.CountSequence
+        val countSequence = task.prompt.tapSequenceObjectIds() != null
         val existingInteraction = existing?.takeIf { it.draftType in INTERACTION_DRAFT_TYPES }
         val draftType = when {
             countSequence -> DRAFT_TYPE_COUNT_SEQUENCE_TAPS
@@ -285,14 +284,14 @@ class PilotProgressRepository(
         require(packId.isNotBlank() && contentReleaseId.isNotBlank())
         require(result == EvaluationResult.CORRECT || result == EvaluationResult.INCORRECT)
         require(hintsUsed in 0..task.hintsFa.size)
-        val countPrompt = task.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CountSequence
-        val orderedResponse = if (countPrompt != null) {
-            response as? ActivityResponse.OrderedIds ?: error("CountSequence requires an ordered object response")
+        val tapSequenceIds = task.prompt.tapSequenceObjectIds()
+        val orderedResponse = if (tapSequenceIds != null) {
+            response as? ActivityResponse.OrderedIds ?: error("Tap-sequence activity requires an ordered ID response")
         } else null
         orderedResponse?.let { ordered ->
-            check(ordered.values.size == countPrompt!!.objectIds.size)
+            check(ordered.values.size == tapSequenceIds!!.size)
             check(ordered.values.distinct().size == ordered.values.size &&
-                ordered.values.toSet() == countPrompt!!.objectIds.toSet())
+                ordered.values.toSet() == tapSequenceIds!!.toSet())
         }
         val responseJson = response.toJson().toString()
         require(responseJson.length <= MAX_DRAFT_JSON_LENGTH) { "Review response is too large" }
@@ -323,12 +322,12 @@ class PilotProgressRepository(
                     contentReleaseId = contentReleaseId,
                     activityId = task.activityId,
                     draftType = when {
-                        countPrompt != null -> DRAFT_TYPE_COUNT_SEQUENCE_TAPS
+                        tapSequenceIds != null -> DRAFT_TYPE_COUNT_SEQUENCE_TAPS
                         existingInteraction != null -> existingInteraction.draftType
                         else -> DRAFT_TYPE_REVIEW_STATE
                     },
                     stateJson = when {
-                        countPrompt != null -> JSONArray(selected).toString()
+                        tapSequenceIds != null -> JSONArray(selected).toString()
                         existingInteraction != null -> existingInteraction.stateJson
                         else -> JSONArray().toString()
                     },
@@ -510,18 +509,18 @@ class PilotProgressRepository(
         check(activityIds[session.activeActivityIndex] == task.activityId) {
             "Attempt activity does not match the active session activity"
         }
-        val countSequencePrompt = task.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CountSequence
-        val countSequenceResponse = if (countSequencePrompt != null) {
+        val tapSequenceIds = task.prompt.tapSequenceObjectIds()
+        val tapSequenceResponse = if (tapSequenceIds != null) {
             response as? ActivityResponse.OrderedIds
-                ?: error("CountSequence requires an ordered object response")
+                ?: error("Tap-sequence activity requires an ordered ID response")
         } else null
-        countSequenceResponse?.let { ordered ->
-            check(ordered.values.size == countSequencePrompt!!.objectIds.size) {
-                "CountSequence response must contain every prompt object exactly once"
+        tapSequenceResponse?.let { ordered ->
+            check(ordered.values.size == tapSequenceIds!!.size) {
+                "Tap-sequence response must contain every prompt item exactly once"
             }
             check(ordered.values.distinct().size == ordered.values.size &&
-                ordered.values.toSet() == countSequencePrompt!!.objectIds.toSet()
-            ) { "CountSequence response contains duplicate or unknown objects" }
+                ordered.values.toSet() == tapSequenceIds!!.toSet()
+            ) { "Tap-sequence response contains duplicate or unknown IDs" }
         }
 
         // A hint tap and answer submission may overlap on a fast device. Never write a lower count.
@@ -549,14 +548,14 @@ class PilotProgressRepository(
             if (inserted != -1L) correctCount += 1
             // A completed answer must not be restored as an unfinished interaction.
             dao.deleteActivityDraft(sessionId, task.activityId)
-        } else if (countSequencePrompt != null && countSequenceResponse != null) {
+        } else if (tapSequenceIds != null && tapSequenceResponse != null) {
             // Preserve the submitted incorrect selection and its feedback across process death.
             dao.upsertActivityDraft(
                 ActivityDraftEntity(
                     sessionId = sessionId,
                     activityId = task.activityId,
                     draftType = DRAFT_TYPE_COUNT_SEQUENCE_TAPS,
-                    stateJson = JSONArray(countSequenceResponse.values).toString(),
+                    stateJson = JSONArray(tapSequenceResponse.values).toString(),
                     lastEvaluationResult = EvaluationResult.INCORRECT.name,
                     updatedAtEpochMillis = timestamp,
                 ),
