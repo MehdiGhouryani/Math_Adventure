@@ -137,6 +137,11 @@ class AudioBundleImporterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             destination = module.stage_bundle(bundle, Path(temp))
             self.assertTrue((destination / "content-pack.json").is_file())
+            self.assertTrue((destination / "pilot_pack_01.sample.json").is_file())
+            self.assertEqual(
+                (destination / "content-pack.json").read_bytes(),
+                (destination / "pilot_pack_01.sample.json").read_bytes(),
+            )
             self.assertTrue((destination / "audio-manifest.v1.json").is_file())
             self.assertTrue((destination / "audio" / "aud.lesson.stage.story.v1.mp3").is_file())
             self.assertFalse((ROOT.parent / "android" / "app" / "src" / "main" / "assets" / "audio").exists())
