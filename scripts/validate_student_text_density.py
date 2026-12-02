@@ -53,7 +53,7 @@ if 'audioAssetId = task.audioAssetId' not in pilot or 'assetRole = "activity_ins
 if 'audioAssetId = stage.audioAssetId' not in comp or 'assetRole = "stage_narration"' not in comp:
     errors.append('stage narration audio asset reference is not wired through the content model')
 player=(ui/'BundledAudioPlayer.kt').read_text(encoding='utf-8')
-for token in ('BundledAudioPlayer(context.assets)', 'onPlaybackError = speakFallback', 'setOf("approved", "published")'):
+for token in ('BundledAudioPlayer(context.assets)', 'val speakFallback = {', 'bundledPlayer.play(', 'setOf("approved", "published")'):
     if token not in comp + player: errors.append(f'approved bundled audio playback/fallback wiring missing: {token}')
 if 'contentDescription = "پخش دستور صوتی"' not in comp:
     errors.append('icon-only audio lacks accessible name')
