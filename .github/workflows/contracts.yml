@@ -28,6 +28,8 @@ jobs:
         run: node --check app.js && node --test tests/*.test.js
       - name: Validate activity schema, Pilot Pack, Skill Graph and backlog
         run: python scripts/validate_contracts.py
+      - name: Validate local audio authoring ZIP bundle importer
+        run: python -m unittest discover -s scripts/tests -p 'test_*.py' -v
       - name: Validate all 49 authored World 1 stage experiences
         run: python scripts/validate_world1_stage_content.py
       - name: Validate the authored World 2 Section 6 draft vertical slice

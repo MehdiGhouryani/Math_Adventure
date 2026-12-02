@@ -57,8 +57,7 @@
           "role": {
             "enum": [
               "stage_narration",
-              "activity_instruction",
-              "activity_feedback"
+              "activity_instruction"
             ]
           },
           "speakerId": {
