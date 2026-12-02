@@ -426,7 +426,12 @@
         "captureHintUse": true,
         "captureResponseMode": true,
         "contextVariant": "g1-world2-number-five-001-a5",
-        "masteryPolicyVersion": null
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "representation",
+          "counting_tool"
+        ]
       },
       "assets": [],
       "sourceTrace": {
