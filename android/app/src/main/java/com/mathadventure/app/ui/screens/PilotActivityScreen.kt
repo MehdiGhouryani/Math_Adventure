@@ -381,9 +381,6 @@ internal fun PilotBottomFeedbackPanel(
             // Keep the container label concise; its visible text children remain
             // independently available to TalkBack and accessibility services.
             contentDescription = "پنل بازخورد پایین"
-            if (hasStrategy) {
-                stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
-            }
         },
         color = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.softBlue,
         shape = RoundedCornerShape(18.dp),
@@ -417,6 +414,7 @@ internal fun PilotBottomFeedbackPanel(
                         onClick = { strategyExpanded = !strategyExpanded },
                         modifier = Modifier.heightIn(min = 48.dp).semantics {
                             contentDescription = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی"
+                            stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
                         },
                     ) {
                         Text(if (strategyExpanded) "کمتر" else "دیدن روش")
