@@ -34,6 +34,12 @@ def main() -> None:
     pilot_pack = json.loads(PILOT_PACK.read_text(encoding="utf-8"))
 
     stages = stage_map.get("stages", [])
+    assert {"MA-G1-CNT-001", "MA-G1-CNT-002", "MA-G1-CNT-003"}.issubset(set(stage_map.get("skillIds", [])))
+    assert stages[4]["interaction"]["type"] == "visual_quantity_choice"
+    assert stages[4]["interaction"]["requiresObjectTouch"] is False
+    assert "objectIds" not in stages[4]["interaction"]
+    assert stages[5]["interaction"]["type"] == "tap_unique_set"
+    assert "expectedTotal" not in stages[5]["interaction"]
     assert len(stages) == 7, f"Expected 7 stage records, got {len(stages)}"
     stage_title_block = screen.split("val stageTitle = when (stageIndex)", 1)[1].split("val beadResult", 1)[0]
     for stage in stages:
