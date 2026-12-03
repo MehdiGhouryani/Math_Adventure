@@ -194,6 +194,19 @@ if "currentEvaluation = restoredAttempt?.result ?: restoredDraft.lastEvaluationR
     raise SystemExit("FAIL: evaluation state must restore from the attempt before draft fallback")
 if start_resume.count("currentFeedback =") != 1 or start_resume.count("currentEvaluation =") != 1:
     raise SystemExit("FAIL: restored feedback/evaluation must not be overwritten in the same state update")
+pilot_screen = read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt")
+strategy_panel_start = pilot_screen.index("internal fun PilotBottomFeedbackPanel(")
+strategy_panel_end = pilot_screen.index("internal fun String.toStageTitleFa()", strategy_panel_start)
+strategy_panel = pilot_screen[strategy_panel_start:strategy_panel_end]
+if any(token not in strategy_panel for token in (
+    ".toggleable(",
+    'contentDescription = "روش پیشنهادی"',
+    'stateDescription = if (strategyExpanded)',
+)):
+    raise SystemExit("FAIL: Pilot feedback strategy must expose one stateful accessible toggle action")
+if ".clickable(" in strategy_panel or "clearAndSetSemantics" in strategy_panel or "onClick(" in strategy_panel:
+    raise SystemExit("FAIL: Pilot feedback strategy must not layer a second semantics/click action over its toggle")
+
 feedback_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/FeedbackEngine.kt")
 for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_REVIEW", "FeedbackKind.PATTERN_REVIEW", "FeedbackKind.SET_COMPARISON_REVIEW", "FeedbackKind.NUMBER_DIRECTION_REVIEW", "FeedbackKind.COMBINE_GROUPS_REVIEW", "FeedbackKind.REMAINING_OBJECTS_REVIEW", "FeedbackKind.INCOMPLETE_RESPONSE", "FeedbackKind.INVALID_RESPONSE", "FeedbackKind.NUMBER_TRACE_REVIEW", "createInputGuidance", "authoredIncorrectFeedback", "retryAllowed"):
     if token not in feedback_engine:

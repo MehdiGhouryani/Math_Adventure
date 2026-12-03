@@ -3,7 +3,7 @@ package com.mathadventure.app.ui
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,9 +45,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -407,18 +404,15 @@ internal fun PilotBottomFeedbackPanel(
                 Row(
                     modifier = Modifier.fillMaxWidth()
                         .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button) { strategyExpanded = !strategyExpanded }
-                        .clearAndSetSemantics {
+                        .semantics(mergeDescendants = true) {
                             contentDescription = "روش پیشنهادی"
                             stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
-                            role = Role.Button
-                            onClick(
-                                label = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی",
-                            ) {
-                                strategyExpanded = !strategyExpanded
-                                true
-                            }
                         }
+                        .toggleable(
+                            value = strategyExpanded,
+                            role = Role.Button,
+                            onValueChange = { strategyExpanded = it },
+                        )
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
