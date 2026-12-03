@@ -3,7 +3,6 @@ package com.mathadventure.app.ui
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,7 +42,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
@@ -401,29 +399,26 @@ internal fun PilotBottomFeedbackPanel(
                 Text(feedbackMessageFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
             }
             if (hasStrategy) {
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .semantics(mergeDescendants = true) {
-                            contentDescription = "روش پیشنهادی"
-                            stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
-                        }
-                        .toggleable(
-                            value = strategyExpanded,
-                            role = Role.Button,
-                            onValueChange = { strategyExpanded = it },
-                        )
-                        .padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                TextButton(
+                    onClick = { strategyExpanded = !strategyExpanded },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
+                        contentDescription = "روش پیشنهادی"
+                        stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
+                    },
                 ) {
-                    Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        if (strategyExpanded) "کمتر" else "دیدن روش",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = AdventurePalette.tealDark,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            if (strategyExpanded) "کمتر" else "دیدن روش",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AdventurePalette.tealDark,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
                 if (strategyExpanded) {
                     Text(feedbackStrategyFa.orEmpty(), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)

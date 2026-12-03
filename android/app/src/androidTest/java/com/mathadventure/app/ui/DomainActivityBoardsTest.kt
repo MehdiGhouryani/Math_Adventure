@@ -1646,7 +1646,7 @@ class DomainActivityBoardsTest {
         val lessons = (1..7).map { number ->
             LessonTrailItem(
                 lessonId = "lesson_$number",
-                titleFa = "درس شماره $number",
+                titleFa = "درس شماره ${number.toPersianDigits()}",
                 objectiveFa = "هدف درس",
                 status = if (number == 2) LessonTrailStatus.CURRENT else LessonTrailStatus.UPCOMING,
                 completedActivityCount = 0,
@@ -1696,7 +1696,7 @@ class DomainActivityBoardsTest {
         val lessons = (1..7).map { number ->
             LessonTrailItem(
                 lessonId = "completed_lesson_$number",
-                titleFa = "درس کامل‌شده $number",
+                titleFa = "درس کامل‌شده ${number.toPersianDigits()}",
                 objectiveFa = "هدف درس",
                 status = LessonTrailStatus.COMPLETED,
                 completedActivityCount = 5,

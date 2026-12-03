@@ -278,3 +278,10 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - glyphهای نقشه/مرور به شکل Canvas هستند و دیگر مربع placeholder وجود ندارد.
 - گره‌های درس سه نشان گل/جوانه/برگ مستقل از رنگ و stateDescription فارسی دارند؛ تست Compose هر سه نشان را بررسی می‌کند.
 - وضعیت این سه مورد در Issue Register تا پایان اجرای Emulator «منتظر CI» باقی می‌ماند؛ تصاویر P05/P06 مرجع هنوز به‌روزرسانی نشده‌اند.
+
+## اصلاحات پس از Emulator روی 0eac921
+
+- تست Emulator تعداد ۹۰ تست را اجرا کرد؛ سه شکست شامل state toggle بازخورد و دو اختلاف رقم فارسی/لاتین در fixtureهای LearningTrail بود.
+- PilotBottomFeedbackPanel اکنون از TextButton استاندارد با stateDescription پویا استفاده می‌کند.
+- fixtureهای LearningTrail برای تطابق با متن رابط، از toPersianDigits() استفاده می‌کنند.
+- وضعیت موارد تا پاس‌شدن Emulator مجدد باز می‌ماند.
