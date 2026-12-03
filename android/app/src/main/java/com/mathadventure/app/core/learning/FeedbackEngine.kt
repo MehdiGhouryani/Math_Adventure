@@ -71,23 +71,29 @@ object FeedbackEngine {
         val authoredIncorrectFeedback = task.incorrectFeedbackFa.takeIf(String::isNotBlank)
             ?: "این بار پاسخ با فعالیت هماهنگ نبود؛ یک بار دیگر امتحان کن."
         return when (val prompt = task.prompt) {
-            is ActivityPrompt.CountSequence -> FeedbackPresentation(
-                FeedbackKind.COUNT_SEQUENCE_REVIEW,
-                "با هم یک بار دیگر می‌شماریم",
-                authoredIncorrectFeedback,
-                "روش پیشنهادی",
-                "هر مهره را فقط یک بار لمس کن. علامت هر مهره کمک می‌کند بدانی کدام را شمرده‌ای. اگر لازم است شمارش را از نو شروع کن.",
-                true,
-            )
+            is ActivityPrompt.CountSequence -> {
+                val objectName = feedbackObjectNameFa(prompt.objectAssetId)
+                FeedbackPresentation(
+                    FeedbackKind.COUNT_SEQUENCE_REVIEW,
+                    "با هم یک بار دیگر می‌شماریم",
+                    authoredIncorrectFeedback,
+                    "روش پیشنهادی",
+                    "هر $objectName را فقط یک بار لمس کن. علامت هر $objectName کمک می‌کند بدانی کدام را شمرده‌ای. اگر لازم است شمارش را از نو شروع کن.",
+                    true,
+                )
+            }
 
-            is ActivityPrompt.MakeQuantity -> FeedbackPresentation(
-                FeedbackKind.COUNT_SEQUENCE_REVIEW,
-                "به همان تعداد انتخاب کنیم",
-                authoredIncorrectFeedback,
-                "روش پیشنهادی",
-                "عدد خواسته‌شده را به خاطر بسپار؛ به همان تعداد شیء جداگانه لمس کن و تعداد انتخاب‌ها را بشمار.",
-                true,
-            )
+            is ActivityPrompt.MakeQuantity -> {
+                val objectName = feedbackObjectNameFa(prompt.objectAssetId)
+                FeedbackPresentation(
+                    FeedbackKind.COUNT_SEQUENCE_REVIEW,
+                    "به همان تعداد انتخاب کنیم",
+                    authoredIncorrectFeedback,
+                    "روش پیشنهادی",
+                    "عدد خواسته‌شده را به خاطر بسپار؛ به همان تعداد $objectName جداگانه لمس کن و تعداد انتخاب‌ها را بشمار.",
+                    true,
+                )
+            }
 
             is ActivityPrompt.CountTotal -> FeedbackPresentation(
                 FeedbackKind.COUNT_TOTAL_REVIEW,
@@ -117,6 +123,7 @@ object FeedbackEngine {
             )
 
             is ActivityPrompt.CompareSets -> {
+                val objectName = feedbackObjectNameFa(prompt.objectAssetId)
                 val choice = (response as? ActivityResponse.ExactChoice)?.value
                 val relation = when {
                     prompt.leftCount == prompt.rightCount -> "equal"
@@ -124,9 +131,9 @@ object FeedbackEngine {
                     else -> "right_more"
                 }
                 val strategy = when {
-                    relation == "equal" && choice != "equal" -> "هر مهره گروه اول را با یک مهره گروه دوم جفت کن؛ اگر چیزی اضافه نماند، تعداد دو گروه برابر است."
-                    relation != "equal" && choice == "equal" -> "مهره‌ها را یکی‌یکی جفت کن؛ در پایان یکی از گروه‌ها مهره اضافه خواهد داشت."
-                    else -> "یک مهره از گروه اول را با یک مهره از گروه دوم جفت کن و ببین کدام گروه مهره اضافه دارد."
+                    relation == "equal" && choice != "equal" -> "هر $objectName گروه اول را با یک $objectName گروه دوم جفت کن؛ اگر چیزی اضافه نماند، تعداد دو گروه برابر است."
+                    relation != "equal" && choice == "equal" -> "$objectName‌ها را یکی‌یکی جفت کن؛ در پایان یکی از گروه‌ها شیء اضافه خواهد داشت."
+                    else -> "یک $objectName از گروه اول را با یک $objectName از گروه دوم جفت کن و ببین کدام گروه شیء اضافه دارد."
                 }
                 FeedbackPresentation(
                     FeedbackKind.SET_COMPARISON_REVIEW,
@@ -188,23 +195,29 @@ object FeedbackEngine {
                 )
             }
 
-            is ActivityPrompt.CombineGroups -> FeedbackPresentation(
-                FeedbackKind.COMBINE_GROUPS_REVIEW,
-                "دو گروه را با هم جمع کنیم",
-                authoredIncorrectFeedback,
-                "روش پیشنهادی",
-                "گروه اول را بشمار؛ سپس از عدد بعدی ادامه بده و مهره‌های گروه دوم را هم بشمار.",
-                true,
-            )
+            is ActivityPrompt.CombineGroups -> {
+                val objectName = feedbackObjectNameFa(prompt.objectAssetId)
+                FeedbackPresentation(
+                    FeedbackKind.COMBINE_GROUPS_REVIEW,
+                    "دو گروه را با هم جمع کنیم",
+                    authoredIncorrectFeedback,
+                    "روش پیشنهادی",
+                    "گروه اول را بشمار؛ سپس از عدد بعدی ادامه بده و $objectName‌های گروه دوم را هم بشمار.",
+                    true,
+                )
+            }
 
-            is ActivityPrompt.RemoveObjects -> FeedbackPresentation(
-                FeedbackKind.REMAINING_OBJECTS_REVIEW,
-                "آنچه باقی مانده را بشماریم",
-                authoredIncorrectFeedback,
-                "روش پیشنهادی",
-                "همه مهره‌ها را در نظر بگیر؛ مهره‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار.",
-                true,
-            )
+            is ActivityPrompt.RemoveObjects -> {
+                val objectName = feedbackObjectNameFa(prompt.objectAssetId)
+                FeedbackPresentation(
+                    FeedbackKind.REMAINING_OBJECTS_REVIEW,
+                    "آنچه باقی مانده را بشماریم",
+                    authoredIncorrectFeedback,
+                    "روش پیشنهادی",
+                    "همهٔ $objectName‌ها را در نظر بگیر؛ $objectName‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار.",
+                    true,
+                )
+            }
 
             is ActivityPrompt.DataGrid -> FeedbackPresentation(
                 FeedbackKind.DATA_REVIEW,
@@ -247,4 +260,10 @@ object FeedbackEngine {
             )
         }
     }
+}
+
+private fun feedbackObjectNameFa(objectAssetId: String): String = when (objectAssetId) {
+    "leaf.token" -> "برگ"
+    "grid.point" -> "نقطه"
+    else -> "مهره"
 }
