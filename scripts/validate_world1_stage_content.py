@@ -29,6 +29,15 @@ def main():
   if len(stages)!=7: fail(f"{lesson['lessonId']}: expected seven stages")
   if [s['stageId'] for s in stages]!=EXPECTED: fail(f"{lesson['lessonId']}: stage order/keys mismatch")
   if len({s.get('childPromptFa','') for s in stages}) != 7: fail(f"{lesson['lessonId']}: child prompts must be stage-specific")
+  activity_by_id={a['activityId']:a for a in acts}
+  for st in stages:
+   linked=[activity_by_id[x] for x in st.get('activityIds',[]) if x in activity_by_id]
+   if st['stageId'] not in ('story_context','learning_evidence'):
+    actual_skills={skill for activity in linked for skill in activity.get('skillIds',[])}
+    if actual_skills!=set(st.get('skillIds',[])):
+     fail(f"{lesson['lessonId']}/{st['stageId']}: stage skill trace differs from linked activities")
+    if any(activity.get('stageId')!=st['stageId'] for activity in linked):
+     fail(f"{lesson['lessonId']}/{st['stageId']}: linked activity declares a different stage")
   for st in stages:
    stages_total+=1
    missing=[k for k in REQUIRED if not str(st.get(k,'')).strip()]
