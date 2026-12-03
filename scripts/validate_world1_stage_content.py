@@ -45,6 +45,38 @@ def main():
     fail('story stage must not imply scored math evidence')
    if st['stageId']=='learning_evidence' and 'Mastery' in st['evidencePlanFa']:
     fail('evidence stage must not invent mastery')
+ counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
+ counting_activities={x['activityId']:x for x in counting['activities']}
+ counting_stages={x['stageId']:x for x in counting['stageMap']}
+ # Every activity-backed stage in the reference counting lesson must describe
+ # the same interaction and use the same component family as its linked activity.
+ for stage_id in ('visual_representation','language_symbol','guided_practice','learning_transfer'):
+  stage=counting_stages[stage_id]
+  if len(stage.get('activityIds',[]))!=1: fail(f'counting {stage_id}: expected one linked activity')
+  activity=counting_activities[stage['activityIds'][0]]
+  if set(stage.get('componentIds',[]))!=set(activity.get('componentIds',[])):
+   fail(f'counting {stage_id}: stage components differ from linked activity')
+ visual=counting_stages['visual_representation']
+ if 'پنج برگ' not in visual['childPromptFa'] or 'برگ' not in visual['narrativeFa']:
+  fail('counting visual stage must describe the five-leaf activity')
+ if 'مهره' in visual['childPromptFa']:
+  fail('counting visual prompt refers to beads instead of leaves')
+ symbol=counting_stages['language_symbol']
+ if 'پنج برگ' not in symbol['childPromptFa'] or 'نماد' not in symbol['experienceFa']:
+  fail('counting symbol stage must link five leaves to the numeral')
+ guided=counting_stages['guided_practice']
+ guided_activity=counting_activities['g1-counting-001-a3']
+ guided_prompt=guided_activity['interaction']['promptData']
+ if guided_prompt.get('layoutVariant')!='subitizing-dots' or guided_activity['answerKey'].get('evaluationType')!='numeric_value' or guided_activity['answerKey'].get('expected')!=3:
+  fail('counting guided activity must remain a three-object visual quantity choice')
+ if 'بدون لمس تک‌تک' not in guided['childPromptFa'] or 'لمس مهره‌ها برای ثبت پاسخ لازم نیست' not in guided['interactionPlanFa']:
+  fail('counting guided stage must not require one-by-one touching')
+ transfer=counting_stages['learning_transfer']
+ transfer_activity=counting_activities['g1-counting-001-a5']
+ if transfer_activity['answerKey'].get('evaluationType')!='unique_selection' or len(transfer_activity['interaction']['promptData'].get('objects',[]))!=5:
+  fail('counting transfer must retain five uniquely selectable leaves')
+ if 'پنج برگ' not in transfer['experienceFa'] or 'فقط یک‌بار' not in transfer['childPromptFa']:
+  fail('counting transfer stage must describe one-to-one counting of five leaves')
  if stages_total!=49: fail(f'expected 49 stage content records, got {stages_total}')
  if len(activity_ids)!=41: fail(f'expected 41 executable activities, got {len(activity_ids)}')
  model=MODEL.read_text(encoding='utf-8'); repo=REPO.read_text(encoding='utf-8'); ui=UI.read_text(encoding='utf-8'); pilot_ui=PILOT_UI.read_text(encoding='utf-8'); comp=COMP.read_text(encoding='utf-8')
