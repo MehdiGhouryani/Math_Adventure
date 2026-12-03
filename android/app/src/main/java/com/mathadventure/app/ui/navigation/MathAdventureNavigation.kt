@@ -66,6 +66,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.LearningEngagementBuilder
 import com.mathadventure.app.data.content.Grade1CurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
 import com.mathadventure.app.data.content.CurriculumWorld
@@ -254,10 +255,14 @@ internal fun MathAdventureNavigation() {
             )
         }
         composable(AppRoute.CURRICULUM_MAP) {
+            val engagementSummary = remember(uiState.learningTrail) {
+                LearningEngagementBuilder.build(uiState.learningTrail)
+            }
             CurriculumMapScreen(
                 curriculum = curriculumMap,
                 lessons = uiState.pack?.lessons.orEmpty(),
                 completedActivityIds = uiState.completedActivityIds,
+                collectedBadgeLessonIds = engagementSummary.collectedBadges.map { it.lessonId }.toSet(),
                 onOpenLesson = { lessonId ->
                     introLessonId = lessonId
                     navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
