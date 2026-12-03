@@ -3,7 +3,6 @@ package com.mathadventure.app.presentation.pilot
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import com.mathadventure.app.core.learning.ActivityAnswerEvaluator
 import com.mathadventure.app.core.learning.AdaptiveLearningEngine
 import com.mathadventure.app.core.learning.AdaptiveSupportTip
@@ -22,7 +21,6 @@ import com.mathadventure.app.core.learning.FeedbackPresentation
 import com.mathadventure.app.core.learning.RecordedActivityAttempt
 import com.mathadventure.app.core.learning.LearningGraphAnalyzer
 import com.mathadventure.app.core.learning.SkillDefinition
-import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.data.content.PilotContentRepository
 import com.mathadventure.app.data.content.PilotContentPack
 import com.mathadventure.app.data.content.LearningTrailBuilder
@@ -39,9 +37,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
@@ -52,30 +47,6 @@ import kotlinx.coroutines.withContext
 
 
 
-private fun ActivityTask.interactionDraftType(): String? = when (val activityPrompt = prompt) {
-    is com.mathadventure.app.core.learning.ActivityPrompt.CompareSets -> PilotProgressRepository.DRAFT_TYPE_PAIRING
-    is com.mathadventure.app.core.learning.ActivityPrompt.DataGrid -> PilotProgressRepository.DRAFT_TYPE_DATA_GRID
-    is com.mathadventure.app.core.learning.ActivityPrompt.CombineGroups -> PilotProgressRepository.DRAFT_TYPE_COMBINE
-    is com.mathadventure.app.core.learning.ActivityPrompt.RemoveObjects -> PilotProgressRepository.DRAFT_TYPE_REMOVE
-    is com.mathadventure.app.core.learning.ActivityPrompt.ShapeQuestion ->
-        if (activityPrompt.questionMode == "sides" || activityPrompt.questionMode == "corners")
-            PilotProgressRepository.DRAFT_TYPE_SHAPE_FEATURES else null
-    is com.mathadventure.app.core.learning.ActivityPrompt.CategorySort ->
-        if (activityPrompt.items.isNotEmpty()) PilotProgressRepository.DRAFT_TYPE_CATEGORY_SORT else null
-    is ActivityPrompt.TraceNumber -> PilotProgressRepository.DRAFT_TYPE_NUMBER_TRACE
-    else -> null
-}
-
-private data class SessionObservation(
-    val session: PilotSessionEntity?,
-    val evidence: Map<String, SkillEvidenceRecord>,
-    val completedActivityIds: Set<String>,
-    val countSequenceDraft: CountSequenceDraftState,
-    val latestAttempt: RecordedActivityAttempt?,
-    val interactionDraftJson: String?,
-)
-
-@OptIn(ExperimentalCoroutinesApi::class)
 class PilotSessionViewModel(
     private val contentRepository: PilotContentRepository,
     private val progressRepository: PilotProgressRepository,
@@ -92,6 +63,7 @@ class PilotSessionViewModel(
     private val advanceMutex = Mutex()
     private val initializationMutex = Mutex()
     private var sessionObservationJob: Job? = null
+    private val sessionObserver = PilotSessionObserver(progressRepository)
 
     init {
         retryInitialLoad()
@@ -149,88 +121,49 @@ class PilotSessionViewModel(
 
     private suspend fun observePackSession(pack: PilotContentPack) {
         try {
-                progressRepository.observeLatestSession(pack.packId, pack.contentReleaseId)
-                    .flatMapLatest { session ->
-                        if (session == null) {
-                            flowOf(SessionObservation(null, emptyMap(), emptySet(), CountSequenceDraftState(), null, null))
+            sessionObserver.observe(pack)
+                .collect { observation ->
+                    _uiState.update { current ->
+                        val session = observation.session
+                        if (current.isReviewMode) {
+                            // Main-session observations must never overwrite an in-progress review.
+                            current.copy(
+                                latestSession = session,
+                                skillEvidence = observation.evidence,
+                                completedActivityIds = observation.completedActivityIds,
+                            )
                         } else {
-                            val evidenceFlow = progressRepository.observeSkillEvidenceForPack(pack.packId, pack.contentReleaseId)
-                            val completedFlow = progressRepository.observeCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId)
-                            val activeTask = pack.activities.getOrNull(session.activeActivityIndex)
-                            if (activeTask == null) {
-                                combine(evidenceFlow, completedFlow) { evidence, completed ->
-                                    SessionObservation(session, evidence, completed.toSet(), CountSequenceDraftState(), null, null)
-                                }
-                            } else {
-                                val attemptFlow = progressRepository.observeLatestAttempt(session.sessionId, activeTask.activityId)
-                                val tapSequenceIds = activeTask.prompt.tapSequenceObjectIds()
-                                if (tapSequenceIds != null) {
-                                    combine(
-                                        evidenceFlow,
-                                        completedFlow,
-                                        progressRepository.observeCountSequenceDraft(
-                                            session.sessionId,
-                                            activeTask.activityId,
-                                            tapSequenceIds,
-                                        ),
-                                        attemptFlow,
-                                    ) { evidence, completed, draft, attempt ->
-                                        SessionObservation(session, evidence, completed.toSet(), draft, attempt, null)
-                                    }
-                                } else {
-                                    val draftType = activeTask.interactionDraftType()
-                                    val interactionDraftFlow = draftType?.let { type ->
-                                        progressRepository.observeInteractionDraft(session.sessionId, activeTask.activityId, type)
-                                    } ?: flowOf(null)
-                                    combine(evidenceFlow, completedFlow, attemptFlow, interactionDraftFlow) { evidence, completed, attempt, draft ->
-                                        SessionObservation(session, evidence, completed.toSet(), CountSequenceDraftState(), attempt, draft)
-                                    }
-                                }
-                            }
+                            val isSameActivity = current.latestSession?.sessionId == session?.sessionId &&
+                                current.latestSession?.activeActivityIndex == session?.activeActivityIndex
+                            val observedTask = session?.activeActivityIndex?.let(current.activities::getOrNull)
+                            val attempt = observation.latestAttempt
+                            val restoredFeedback = if (observedTask != null && attempt != null) {
+                                FeedbackEngine.create(observedTask, attempt)
+                            } else null
+                            current.copy(
+                                latestSession = session,
+                                skillEvidence = observation.evidence,
+                                completedActivityIds = observation.completedActivityIds,
+                                currentTappedIds = observation.countSequenceDraft.selectedObjectIds,
+                                currentInteractionDraftJson = observation.interactionDraftJson,
+                                currentFeedback = restoredFeedback ?: if (isSameActivity) current.currentFeedback else null,
+                                currentHint = if (isSameActivity) current.currentHint else session?.lastHintTextFa,
+                                currentEvaluation = attempt?.result
+                                    ?: observation.countSequenceDraft.lastEvaluationResult
+                                    ?: if (isSameActivity) current.currentEvaluation else null,
+                                isCurrentCorrect = attempt?.result == EvaluationResult.CORRECT
+                                    || (attempt == null && isSameActivity && current.isCurrentCorrect),
+                                interactionStatus = when (attempt?.result) {
+                                    EvaluationResult.CORRECT -> ActivityInteractionStatus.COMPLETED
+                                    EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
+                                    else -> if (!observation.interactionDraftJson.isNullOrBlank() || observation.countSequenceDraft.selectedObjectIds.isNotEmpty())
+                                        ActivityInteractionStatus.IN_PROGRESS
+                                    else if (isSameActivity) current.interactionStatus else ActivityInteractionStatus.INITIAL
+                                },
+                            )
                         }
                     }
-                    .collect { observation ->
-                        _uiState.update { current ->
-                            val session = observation.session
-                            if (current.isReviewMode) {
-                                // Main-session observations must never overwrite an in-progress review.
-                                current.copy(
-                                    latestSession = session,
-                                    skillEvidence = observation.evidence,
-                                    completedActivityIds = observation.completedActivityIds,
-                                )
-                            } else {
-                                val isSameActivity = current.latestSession?.sessionId == session?.sessionId &&
-                                    current.latestSession?.activeActivityIndex == session?.activeActivityIndex
-                                val observedTask = session?.activeActivityIndex?.let(current.activities::getOrNull)
-                                val attempt = observation.latestAttempt
-                                val restoredFeedback = if (observedTask != null && attempt != null) {
-                                    FeedbackEngine.create(observedTask, attempt)
-                                } else null
-                                current.copy(
-                                    latestSession = session,
-                                    skillEvidence = observation.evidence,
-                                    completedActivityIds = observation.completedActivityIds,
-                                    currentTappedIds = observation.countSequenceDraft.selectedObjectIds,
-                                    currentInteractionDraftJson = observation.interactionDraftJson,
-                                    currentFeedback = restoredFeedback ?: if (isSameActivity) current.currentFeedback else null,
-                                    currentHint = if (isSameActivity) current.currentHint else session?.lastHintTextFa,
-                                    currentEvaluation = attempt?.result
-                                        ?: observation.countSequenceDraft.lastEvaluationResult
-                                        ?: if (isSameActivity) current.currentEvaluation else null,
-                                    isCurrentCorrect = attempt?.result == EvaluationResult.CORRECT
-                                        || (attempt == null && isSameActivity && current.isCurrentCorrect),
-                                    interactionStatus = when (attempt?.result) {
-                                        EvaluationResult.CORRECT -> ActivityInteractionStatus.COMPLETED
-                                        EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
-                                        else -> if (!observation.interactionDraftJson.isNullOrBlank() || observation.countSequenceDraft.selectedObjectIds.isNotEmpty())
-                                            ActivityInteractionStatus.IN_PROGRESS
-                                        else if (isSameActivity) current.interactionStatus else ActivityInteractionStatus.INITIAL
-                                    },
-                                )
-                            }
-                        }
-                    }
+                }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
