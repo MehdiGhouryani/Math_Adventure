@@ -85,8 +85,6 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun LessonIntroScreen(
     lesson: LessonContent?,
-    activities: List<ActivityTask> = emptyList(),
-    completedActivityIds: Set<String> = emptySet(),
     onStart: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -113,20 +111,6 @@ internal fun LessonIntroScreen(
                 TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
                 Spacer(Modifier.weight(1f))
                 Text("ماجراجویی ریاضی", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
-            }
-            AnimatedMascotView(
-                mood = MascotMood.IDLE,
-                descriptionFa = "راهنمای قطب‌نما برای شروع درس آماده است",
-                modifier = Modifier.size(78.dp),
-            )
-            lesson?.let { currentLesson ->
-                WorldStageProgressBar(
-                    stages = currentLesson.stageMap,
-                    activities = activities,
-                    completedActivityIds = completedActivityIds,
-                    currentStageId = storyStage?.stageId ?: currentLesson.stageMap.firstOrNull()?.stageId,
-                    isReview = false,
-                )
             }
             Text(
                 lesson?.titleFa ?: "بیا بازی کنیم!",
@@ -159,7 +143,6 @@ internal fun LessonCompleteScreen(
     stages: List<LessonStageContent> = emptyList(),
     activities: List<ActivityTask> = emptyList(),
     completedActivityIds: Set<String> = emptySet(),
-    evidenceLines: List<String>,
     evidenceNarrative: String,
     evidencePrompt: String,
     onContinue: () -> Unit,
@@ -193,18 +176,22 @@ internal fun LessonCompleteScreen(
                 }
             }
             Text("${activityCount.toPersianDigits()} فعالیت این درس را با پاسخ درست پشت سر گذاشتی.", style = MaterialTheme.typography.bodyLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-            if (evidenceLines.isNotEmpty()) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.border),
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, AdventurePalette.border),
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
-                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                        Text("شواهد ثبت‌شدهٔ مهارت‌ها", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
-                        evidenceLines.forEachIndexed { index, line -> key("evidence-$index") { Text(line, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink) } }
-                        Text("این گزارش خلاصهٔ تلاش و راهنمایی است و به‌تنهایی نشان‌دهندهٔ تسلط نیست.", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
-                    }
+                    Text("یادداشت ماجراجویی", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
+                    Text(
+                        "تلاش‌ها و راهنمایی‌هایت برای مرور بعدی نگه داشته می‌شوند.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.ink,
+                    )
                 }
             }
             Spacer(Modifier.height(20.dp))

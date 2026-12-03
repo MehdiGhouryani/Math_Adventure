@@ -1077,20 +1077,54 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun playfulEmptyStateExplainsWhyReviewLibraryHasNoActivities() {
+    fun reviewLibraryExplainsThatNoExercisesAreAvailableYet() {
         composeRule.setContent {
-            MaterialTheme {
-                Surface(Modifier.width(360.dp)) {
-                    PlayfulEmptyState(
-                        titleFa = "هنوز فعالیتی برای مرور آماده نیست.",
-                        messageFa = "بعد از انجام تمرین‌ها، بازی‌های تکمیل‌شده اینجا برای مرور قرار می‌گیرند.",
-                    )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        ReviewLibraryScreen(
+                            activities = emptyList(),
+                            onBack = {},
+                            onSelectActivity = {},
+                        )
+                    }
                 }
             }
         }
 
-        composeRule.onNodeWithText("هنوز فعالیتی برای مرور آماده نیست.").assertExists()
-        composeRule.onNodeWithText("بعد از انجام تمرین‌ها، بازی‌های تکمیل‌شده اینجا برای مرور قرار می‌گیرند.").assertExists()
+        composeRule.onNodeWithText("کدام بازی را انتخاب می‌کنی؟").assertExists()
+        composeRule.onNodeWithText("فعلاً بازی‌ای برای انتخاب نیست.").assertExists()
+        composeRule.onNodeWithText("وقتی تمرین‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.")
+            .assertExists()
+    }
+
+    @Test
+    fun lessonCompletionShowsChildFriendlyLearningNoteWithoutTechnicalSkillIds() {
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        LessonCompleteScreen(
+                            lessonTitle = "بشمار و تعداد کل را پیدا کن",
+                            activityCount = 5,
+                            evidenceNarrative = "امروز با مهره‌ها و برگ‌ها کار کردی.",
+                            evidencePrompt = "چطور مطمئن شدی هیچ برگی جا نمانده؟",
+                            onContinue = {},
+                            onHome = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("یادداشت ماجراجویی").assertExists()
+        composeRule.onNodeWithText("تلاش‌ها و راهنمایی‌هایت برای مرور بعدی نگه داشته می‌شوند.")
+            .assertExists()
+        composeRule.onNodeWithText("چطور مطمئن شدی هیچ برگی جا نمانده؟").assertExists()
+        composeRule.onAllNodesWithText("MA-G1-CNT-001").assertCountEquals(0)
     }
 
     @Test

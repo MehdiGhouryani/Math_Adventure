@@ -100,12 +100,12 @@ internal fun ReviewLibraryScreen(
                 ImageArtwork(R.drawable.mascot_point, "راهنمای قطب‌نما تمرین‌ها را نشان می‌دهد", Modifier.size(82.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        "کدام بازی را دوباره انجام می‌دهی؟",
+                        "کدام بازی را انتخاب می‌کنی؟",
                         style = MaterialTheme.typography.titleLarge,
                         color = AdventurePalette.tealDark,
                     )
                     Text(
-                        "هر تمرین جداگانه باز می‌شود و مسیر اصلی را جلو یا عقب نمی‌برد.",
+                        "می‌توانی هر تمرین را جداگانه بازی کنی؛ این کار مسیر اصلی را جلو یا عقب نمی‌برد.",
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
                     )
@@ -113,8 +113,8 @@ internal fun ReviewLibraryScreen(
             }
             if (lessonGroups.isEmpty()) {
                 PlayfulEmptyState(
-                    titleFa = "هنوز فعالیتی برای مرور آماده نیست.",
-                    messageFa = "بعد از انجام تمرین‌ها، بازی‌های تکمیل‌شده اینجا برای مرور قرار می‌گیرند.",
+                    titleFa = "فعلاً بازی‌ای برای انتخاب نیست.",
+                    messageFa = "وقتی تمرین‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.",
                 )
             } else {
                 lessonGroups.forEach { lessonActivities ->

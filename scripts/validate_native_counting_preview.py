@@ -81,22 +81,14 @@ def main() -> None:
     assert "6 -> transferComplete" in screen
     assert "tapOrderMatters" not in implementation  # order is intentionally not an acceptance rule
     assert "import androidx.room" not in implementation and "MathAdventureDatabase" not in implementation
-    assert "COUNTING_VERTICAL_SLICE" in app
-    assert "onOpenVerticalSlice" in app
-    assert "پیش‌نمایش هفت‌مرحله‌ای درس شمارش" in app
+    assert "internal fun CountingVerticalSliceScreen(" in screen
+    assert "COUNTING_VERTICAL_SLICE" in app  # Retained internal QA route.
+    assert "onOpenVerticalSlice" not in app  # No student-facing Home entry.
+    assert "پیش‌نمایش هفت‌مرحله‌ای درس شمارش" not in app
     assert "composable(AppRoute.COUNTING_VERTICAL_SLICE)" in navigation
     assert "CountingVerticalSliceScreen(onExit" in navigation
-
-    # Validate the actual Home callback target, not only route existence.
-    callback_start = navigation.index("onOpenVerticalSlice = {")
-    callback_end = navigation.index("\n                },", callback_start)
-    callback_body = navigation[callback_start:callback_end]
-    assert "navController.navigate(AppRoute.COUNTING_VERTICAL_SLICE)" in callback_body, (
-        "Home preview action must navigate directly to COUNTING_VERTICAL_SLICE"
-    )
-    assert "navController.navigate(AppRoute.LESSON_INTRO)" not in callback_body, (
-        "Home preview action must not redirect to the production lesson intro"
-    )
+    assert "onOpenVerticalSlice" not in navigation
+    assert "navController.navigate(AppRoute.COUNTING_VERTICAL_SLICE)" not in navigation
 
     # Transfer activity asset metadata must match promptData objects.
     counting_lesson = next(
@@ -118,7 +110,7 @@ def main() -> None:
 
     print("NATIVE COUNTING PREVIEW STATIC VALIDATION: PASS")
     print("- Seven stage titles mapped from STAGE_MAP")
-    print("- Home preview callback navigates directly to COUNTING_VERTICAL_SLICE")
+    print("- Internal preview route is retained for QA and is not exposed from the student Home")
     print("- Transfer asset manifest matches the leaf.token prompt objects")
     print("- CountingBoard, CountableToken, CountedTray, FiveFrame, FingerModel, numeral and evidence components present")
     print("- Domain evaluator used; no Room persistence in the draft preview")

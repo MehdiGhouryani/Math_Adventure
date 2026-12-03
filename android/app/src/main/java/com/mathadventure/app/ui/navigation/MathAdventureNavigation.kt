@@ -110,7 +110,6 @@ internal fun MathAdventureNavigation() {
     val curriculumMap = remember(application) { Grade1CurriculumMapRepository(application).load() }
     var completedLessonTitle by rememberSaveable { mutableStateOf("") }
     var completedLessonActivityCount by rememberSaveable { mutableStateOf(0) }
-    var completedEvidenceLines by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
     var completedEvidencePrompt by rememberSaveable { mutableStateOf("") }
     var introLessonId by rememberSaveable { mutableStateOf("") }
@@ -187,11 +186,6 @@ internal fun MathAdventureNavigation() {
                 onOpenCurriculum = {
                     navController.navigate(AppRoute.CURRICULUM_MAP) { launchSingleTop = true }
                 },
-                onOpenVerticalSlice = {
-                    navController.navigate(AppRoute.COUNTING_VERTICAL_SLICE) {
-                        launchSingleTop = true
-                    }
-                },
             )
         }
         composable(AppRoute.LESSON_INTRO) {
@@ -199,8 +193,6 @@ internal fun MathAdventureNavigation() {
                 ?: uiState.pack?.lessons?.firstOrNull()
             LessonIntroScreen(
                 lesson = lesson,
-                activities = uiState.activities.filter { it.lessonId == lesson?.lessonId },
-                completedActivityIds = uiState.completedActivityIds,
                 onStart = {
                     scope.launch {
                         viewModel.startNewSession(lesson?.lessonId)
@@ -230,7 +222,6 @@ internal fun MathAdventureNavigation() {
                 stages = completedLessonForScreen?.stageMap.orEmpty(),
                 activities = completedActivitiesForScreen,
                 completedActivityIds = uiState.completedActivityIds,
-                evidenceLines = completedEvidenceLines,
                 evidenceNarrative = completedEvidenceNarrative,
                 evidencePrompt = completedEvidencePrompt,
                 onContinue = {
@@ -346,11 +337,6 @@ internal fun MathAdventureNavigation() {
                                         val finishedLesson = uiState.pack?.lessons?.firstOrNull { it.lessonId == finishedTask.lessonId }
                                         completedEvidenceNarrative = finishedLesson?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty()
                                         completedEvidencePrompt = finishedLesson?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.childPromptFa.orEmpty()
-                                        completedEvidenceLines = finishedLesson?.skillIds.orEmpty().map { skillId ->
-                                            val evidence = uiState.skillEvidence[skillId]
-                                            if (evidence == null) "$skillId: هنوز شواهد ثبت‌شده‌ای در نمای جاری در دسترس نیست."
-                                            else "$skillId: ${evidence.attemptCount.toPersianDigits()} تلاش، ${evidence.correctAttemptCount.toPersianDigits()} پاسخ درست، ${evidence.hintsUsed.toPersianDigits()} راهنما"
-                                        }
                                         introLessonId = nextTask.lessonId
                                         navController.navigate(AppRoute.LESSON_COMPLETE) {
                                             popUpTo(AppRoute.PILOT) { inclusive = true }

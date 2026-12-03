@@ -28,7 +28,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -135,7 +134,6 @@ internal fun HomeScreen(
     onStartNew: () -> Unit,
     onOpenReview: () -> Unit,
     onOpenCurriculum: () -> Unit,
-    onOpenVerticalSlice: () -> Unit,
     onRetryLoad: () -> Unit,
 ) {
     val learningTrail = remember(
@@ -296,17 +294,10 @@ internal fun HomeScreen(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         ReviewNavigationGlyph()
-                        Text("مرور تمرین‌ها", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
+                        Text("انتخاب تمرین", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
                     }
                 }
             }
-            TextButton(
-                onClick = onOpenVerticalSlice,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text("پیش‌نمایش هفت‌مرحله‌ای درس شمارش · آزمایشی", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
-            }
-
             if (learningTrail.lessons.isNotEmpty()) {
                 LearningEngagementCard(engagementSummary)
                 LearningTrailCard(learningTrail, compact = true)

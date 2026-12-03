@@ -45,6 +45,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -106,11 +109,6 @@ internal fun PilotActivityScreen(
     val stage = lesson?.stageMap?.firstOrNull { it.stageId == task.stageId }
     val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
-    val isCoreCountingActivity = task.lessonId == "g1-counting-001" &&
-        task.activityId in setOf(
-            "g1-counting-001-a1", "g1-counting-001-a2", "g1-counting-001-a3",
-            "g1-counting-001-a4", "g1-counting-001-a5",
-        )
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
     val mascotMood = PilotMascotReactionPolicy.forActivity(
         isCorrect = state.isCurrentCorrect,
@@ -309,17 +307,19 @@ internal fun PilotActivityScreen(
                     // Activity-specific renderers already provide the learning stimulus.
                     // Do not repeat the full lesson story scene here: it can distract from,
                     // or contradict, the concrete quantities and objects in the current prompt.
-                    if (isCoreCountingActivity || state.isCurrentCorrect || state.currentFeedback != null || state.currentHint != null) {
+                    val shouldShowMascotGuide = state.isCurrentCorrect ||
+                        state.currentFeedback != null ||
+                        state.currentHint != null ||
+                        state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT
+                    if (shouldShowMascotGuide) {
                         MascotGuide(
                             messageFa = when {
-                                state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" -> "پنج برگ را شمردی؛ چه کشف قشنگی! 🌿"
+                                state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" ->
+                                    "پنج برگ را شمردی؛ چه کشف قشنگی! 🌿"
                                 state.isCurrentCorrect -> "آفرین! 🌟"
                                 state.currentHint != null -> "راهنما کنارته؛ با دقت نگاه کن."
-                                state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
-                                    stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
-                                state.currentTappedIds.isNotEmpty() -> "${state.currentTappedIds.size.toPersianDigits()} تا را شمردی؛ ادامه بده!"
-                                isCoreCountingActivity -> "با هم یکی‌یکی لمس می‌کنیم و می‌شماریم."
-                                else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() } ?: "یک‌بار دیگر نگاه کن!"
+                                else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() }
+                                    ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
                             },
                             descriptionFa = if (state.isCurrentCorrect) {
                                 "$mascotDescription. ${stage?.successFeedbackFa.orEmpty()}"
@@ -408,9 +408,16 @@ internal fun PilotBottomFeedbackPanel(
                     modifier = Modifier.fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .clickable(role = Role.Button) { strategyExpanded = !strategyExpanded }
-                        .semantics {
+                        .clearAndSetSemantics {
                             contentDescription = "روش پیشنهادی"
                             stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
+                            role = Role.Button
+                            onClick(
+                                label = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی",
+                            ) {
+                                strategyExpanded = !strategyExpanded
+                                true
+                            }
                         }
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
