@@ -131,9 +131,9 @@ object FeedbackEngine {
                     else -> "right_more"
                 }
                 val strategy = when {
-                    relation == "equal" && choice != "equal" -> "هر $objectName گروه اول را با یک $objectName گروه دوم جفت کن؛ اگر چیزی اضافه نماند، تعداد دو گروه برابر است."
-                    relation != "equal" && choice == "equal" -> "$objectName‌ها را یکی‌یکی جفت کن؛ در پایان یکی از گروه‌ها شیء اضافه خواهد داشت."
-                    else -> "یک $objectName از گروه اول را با یک $objectName از گروه دوم جفت کن و ببین کدام گروه شیء اضافه دارد."
+                    relation == "equal" && choice != "equal" -> "هر ${objectName} گروه اول را با یک ${objectName} گروه دوم جفت کن؛ اگر چیزی اضافه نماند، تعداد دو گروه برابر است."
+                    relation != "equal" && choice == "equal" -> "${objectName}‌ها را یکی‌یکی جفت کن؛ در پایان یکی از گروه‌ها شیء اضافه خواهد داشت."
+                    else -> "یک ${objectName} از گروه اول را با یک ${objectName} از گروه دوم جفت کن و ببین کدام گروه شیء اضافه دارد."
                 }
                 FeedbackPresentation(
                     FeedbackKind.SET_COMPARISON_REVIEW,
@@ -202,7 +202,7 @@ object FeedbackEngine {
                     "دو گروه را با هم جمع کنیم",
                     authoredIncorrectFeedback,
                     "روش پیشنهادی",
-                    "گروه اول را بشمار؛ سپس از عدد بعدی ادامه بده و $objectName‌های گروه دوم را هم بشمار.",
+                    "گروه اول را بشمار؛ سپس از عدد بعدی ادامه بده و ${objectName}‌های گروه دوم را هم بشمار.",
                     true,
                 )
             }
@@ -214,7 +214,7 @@ object FeedbackEngine {
                     "آنچه باقی مانده را بشماریم",
                     authoredIncorrectFeedback,
                     "روش پیشنهادی",
-                    "همهٔ $objectName‌ها را در نظر بگیر؛ $objectName‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار.",
+                    "همهٔ ${objectName}‌ها را در نظر بگیر؛ ${objectName}‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار.",
                     true,
                 )
             }
