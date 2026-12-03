@@ -127,11 +127,15 @@ private fun ReviewNavigationGlyph() {
     }
 }
 
+internal fun recommendedLessonId(trail: LearningTrailSummary): String? =
+    trail.lessons.firstOrNull { it.status != LessonTrailStatus.COMPLETED }?.lessonId
+        ?: trail.lessons.firstOrNull()?.lessonId
+
 @Composable
 internal fun HomeScreen(
     state: PilotAppUiState,
     onStartOrResume: () -> Unit,
-    onStartNew: () -> Unit,
+    onStartNew: (String?) -> Unit,
     onOpenReview: () -> Unit,
     onOpenCurriculum: () -> Unit,
     onRetryLoad: () -> Unit,
@@ -146,6 +150,10 @@ internal fun HomeScreen(
     val engagementSummary = remember(learningTrail) {
         LearningEngagementBuilder.build(learningTrail)
     }
+    val recommendedLessonId = recommendedLessonId(learningTrail)
+    val allLessonsCompleted = learningTrail.lessons.isNotEmpty() &&
+        learningTrail.completedLessonCount == learningTrail.totalLessonCount
+    val hasLearningProgress = learningTrail.completedActivityCount > 0
     val homeMascotMood = PilotMascotReactionPolicy.forHome(
         earnedStars = engagementSummary.earnedStars,
         firstMissionCompleted = engagementSummary.firstMission.isCompleted,
@@ -254,17 +262,25 @@ internal fun HomeScreen(
                         )
                         else -> {
                             Text(
-                                text = if (active) {
-                                    "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
-                                } else {
-                                    "چهار مهره منتظرند تا با هم بشماریم!"
+                                text = when {
+                                    active -> "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
+                                    allLessonsCompleted -> "همهٔ درس‌ها را پشت سر گذاشتی؛ دوست داری دوباره تمرین کنیم؟"
+                                    hasLearningProgress -> "درس بعدی آماده است؛ با هم ادامه بدهیم."
+                                    else -> "چهار مهره منتظرند تا با هم بشماریم!"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = AdventurePalette.muted,
                             )
                             Tactile3DButton(
-                                labelFa = if (active) "ادامهٔ ماجراجویی" else "شروع ماجراجویی",
-                                onClick = if (active) onStartOrResume else onStartNew,
+                                labelFa = when {
+                                    active -> "ادامهٔ ماجراجویی"
+                                    allLessonsCompleted -> "تمرین دوباره"
+                                    hasLearningProgress -> "ادامهٔ مسیر"
+                                    else -> "شروع ماجراجویی"
+                                },
+                                onClick = {
+                                    if (active) onStartOrResume() else onStartNew(recommendedLessonId)
+                                },
                                 enabled = canStart,
                                 modifier = Modifier.fillMaxWidth(),
                             )
