@@ -1411,4 +1411,32 @@ class DomainActivityBoardsTest {
     }
 
 
+
+    @Test
+    fun pilotBottomFeedbackRevealsStrategyOnlyWhenRequested() {
+        val strategy = "گروه اول را بشمار و سپس برگ‌های گروه دوم را هم بشمار."
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    PilotBottomFeedbackPanel(
+                        hintFa = "به اشیا یکی‌یکی نگاه کن.",
+                        feedbackTitleFa = "دو گروه را با هم جمع کنیم",
+                        feedbackMessageFa = "این بار تعداد هر دو گروه را دوباره بررسی کن.",
+                        feedbackStrategyFa = strategy,
+                        isCorrect = false,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی").assertExists()
+        composeRule.onAllNodesWithText(strategy).assertCountEquals(0)
+
+        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی").performClick()
+
+        composeRule.onNodeWithText(strategy).assertExists()
+        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی").assertExists()
+    }
+
+
 }
