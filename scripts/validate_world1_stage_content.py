@@ -36,6 +36,9 @@ def main():
     actual_skills={skill for activity in linked for skill in activity.get('skillIds',[])}
     if actual_skills!=set(st.get('skillIds',[])):
      fail(f"{lesson['lessonId']}/{st['stageId']}: stage skill trace differs from linked activities")
+    actual_components={component for activity in linked for component in activity.get('componentIds',[])}
+    if actual_components!=set(st.get('componentIds',[])):
+     fail(f"{lesson['lessonId']}/{st['stageId']}: stage components differ from linked activities")
     if any(activity.get('stageId')!=st['stageId'] for activity in linked):
      fail(f"{lesson['lessonId']}/{st['stageId']}: linked activity declares a different stage")
   for st in stages:
