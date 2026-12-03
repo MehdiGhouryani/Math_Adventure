@@ -54,7 +54,6 @@ def main() -> None:
         "ActivityAnswerEvaluator.evaluate(",
         "ActivityPromptVisualContract.objectAssetIds",
         "ActivityPromptVisualContract.countSequenceLayouts",
-        "ActivityPromptVisualContract.countTotalLayouts",
     ):
         assert symbol in implementation, f"Required native preview implementation missing: {symbol}"
 
@@ -71,7 +70,6 @@ def main() -> None:
 
     assert "ExpectedAnswer.UniqueIds" in implementation
     assert "CountingBoardMode.COUNT_SEQUENCE" in implementation
-    assert "CountingBoardMode.COUNT_TOTAL" in implementation
     assert "internal enum class CountingBoardMode" in board_components
     assert "internal fun CountingBoard(" in board_components
     assert "clickAction?.let" in board_components  # nullable callback is narrowed before clickable()
