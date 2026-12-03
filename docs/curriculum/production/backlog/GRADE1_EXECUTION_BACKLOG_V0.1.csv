@@ -1,4 +1,4 @@
-﻿task_id,phase,priority,title_fa,deliverable,dependency,status,gate,notes
+task_id,phase,priority,title_fa,deliverable,dependency,status,gate,notes
 G1-000,P0,P0,تثبیت خط مبنای Draft002,ثبت منابع و وضعیت واقعی,none,done,Gate0,بدون تغییر داده‌های Runtime
 G1-001,P1,P0,تدوین مشخصات آموزشی درس مرجع,LESSON_DESIGN_SPEC_V0.1_FA.md,G1-000,done,Gate1,Draft نیازمند تأیید آموزگار
 G1-002,P1,P0,تدوین نقشه هفت مرحله,STAGE_MAP_V0.1.json,G1-001,done,Gate1,فایل authoring است نه قرارداد Runtime
@@ -12,7 +12,7 @@ G1-009,P2,P0,تولید صوت فارسی درس مرجع,فایل‌های صو
 G1-010,P2,P0,پیاده‌سازی LessonStageScaffold در Compose,کامپوننت Runtime هفت مرحله,G1-006;G1-008,in_progress,Gate2,LessonStageScaffold در پیش‌نمایش Compose اضافه شده؛ هنوز Build/Runtime-verified نیست و صوت/تأیید آموزشی باقی است.
 G1-011,P2,P0,پیاده‌سازی FiveFrame و FingerModel,کامپوننت‌های برداری Compose,G1-010,in_progress,Gate2,FiveFrame و FingerModel در Compose Draft پیاده شده‌اند؛ QA واقعی Android لازم است.
 G1-012,P2,P0,اتصال شمارش و Evidence به Android,Domain/Renderer/Attempt mapping,G1-010,in_progress,Gate2,پیش‌نمایش از Domain evaluator استفاده می‌کند و Evidence موقت نشان می‌دهد؛ نگاشت Attempt پایدار/Room انجام نشده است.
-G1-013,P2,P0,Android Build و Runtime QA,Build + Emulator/device report,G1-010;G1-011;G1-012,blocked_environment,Gate2,نیازمند SDK Platform 37/Build Tools 37.0.0 و Wrapper JAR رسمی؛ راهنما BUILD_ENVIRONMENT_SETUP_V0.1_FA.md و checker android/scripts/check-build-environment.sh
+G1-013,P2,P0,Android Build و Runtime QA,Build + Emulator/device report,G1-010;G1-011;G1-012,in_progress,Gate2,Toolchain CI اکنون پین و قابل اجراست؛ Contracts/JUnit/Lint/Build و APK روی SHA مبنا موفق شده‌اند؛ Room/Compose/Accessibility Emulator هنوز Gate باز است. Toolchain فعال: AGP 9.3.3، Gradle 9.7.0، JDK 17+، SDK Platform 37 و Build Tools 36.0.0.
 G1-014,P3,P1,پایلوت کودک و اصلاح UX,گزارش مشاهده و اصلاحات,G1-008;G1-013,planned,Gate3,بدون فشار زمانی/امتیاز عمومی
 G1-015,P3,P1,تأیید نهایی Vertical Slice,گزارش Gate پذیرش,G1-009;G1-013;G1-014,planned,Gate3,پیش‌نیاز تکمیل انبوه جهان اول
 G1-016,P4,P1,تکمیل بخش ۱,تمام Skill IDs و Evidence بخش ۱,G1-015,planned,Gate4,شامل CNT-003 و TOOL-001
@@ -20,7 +20,7 @@ G1-017,P4,P1,تکمیل بخش ۲,فعالیت‌های تناظر/تشخیص س
 G1-018,P4,P1,تکمیل بخش ۳,فعالیت ادامه شمارش/ساخت مقدار/جدول,G1-017,planned,Gate4,شش Skill ID منبع
 G1-019,P4,P1,تکمیل بخش ۴,هندسه/چوب‌خط/داده/شابلون,G1-018,planned,Gate4,هفت Skill ID منبع
 G1-020,P4,P1,تکمیل بخش ۵,جمع/تفریق عینی و مسئله تصویری,G1-019,planned,Gate4,پنج Skill ID منبع
-G1-021,P5,P2,تکمیل بخش‌های ۶ تا ۱۰,بسته محتوایی جهان دوم,G1-020,planned,Gate5,پس از پذیرش جهان اول
+G1-021,P5,P2,تکمیل بخش‌های ۶ تا ۱۰,بسته محتوایی جهان دوم,G1-020,in_progress,Gate5,برای بخش‌های ۶ تا ۱۰ Candidate/Stage Map Draft ثبت شده است؛ هیچ‌کدام در Runtime نیستند. تکمیل این فاز منوط به صفحه‌خوانی منبع چاپ مشخص، آشتی Skill Map و تأیید آموزگار است.
 G1-022,P6,P2,تکمیل بخش‌های ۱۱ تا ۱۵,بسته محتوایی جهان سوم,G1-021,planned,Gate6,پس از پذیرش جهان دوم
 G1-023,P7,P3,تکمیل بخش‌های ۱۶ تا ۲۰,بسته محتوایی جهان چهارم,G1-022,planned,Gate7,ارزش مکانی و عملیات نیازمند تأیید تخصصی
 G1-024,P8,P3,تکمیل بخش‌های ۲۱ تا ۲۵,بسته محتوایی جهان پنجم,G1-023,planned,Gate8,زمان و مسئله چندمرحله‌ای نیازمند بررسی آموزشی ویژه

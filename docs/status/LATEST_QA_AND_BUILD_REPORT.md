@@ -1,12 +1,27 @@
 # گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 5
 
-تاریخ ممیزی: 2026-12-01
+تاریخ ممیزی: 2026-12-03
+
+## آخرین گیت CI روی کد مبنا — 2026-12-03
+
+**کد مبنا:** `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`  
+**شاخه:** `main`  
+**نسخه:** Android 0.37.0 / Content Release `world-1-0.37.0-draft-001` / Room v5
+
+- [Contracts / repository checks — Run 47108073332](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332): **PASS**.
+- [Android pilot build — Run 47108073254](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254): Job اصلی `android` **PASS**؛ JUnit، Lint، Compile/Assemble AndroidTest، Debug/Release APK، checksum و artifact upload موفق شدند.
+- Job مستقل `room-instrumentation` در آخرین بررسی هنوز **in_progress** بود؛ اجرای Room/Compose/Accessibility روی Emulator باید از همان Run پیگیری شود.
+- نتیجهٔ Emulator تا وقتی Job کامل نشده، **NOT VERIFIED** است. تعداد تست موفق یا PASS کامل برای این SHA ادعا نمی‌شود.
+- KSP Room schema registration تغییری در Snapshot ایجاد نکرد؛ Room v5 حفظ شده است.
+- این گزارش اجرای کد را از تأیید محتوای آموزشی جدا می‌کند: ۴۱ Activity و ۴۹ Stage فعلی هنوز Draft و نیازمند بازبینی آموزگارند.
+
+
 
 ## اولین برش محتوایی دنیای ۲ — بخش ۷: نمادهای ۱ و ۲ — 2026-12-01
 
 - Lesson Design Spec، Stage Map و پنج Activity Candidate برای `g1-world2-number-symbols-1-2-001` ایجاد شدند.
 - Skillهای این درس `NUM-001` و `TOOL-001` هستند؛ عضویت هر دو در Section 7 و Skill Graph تأیید شد. `CNT-001` به‌علت اختلاف Section membership وارد این درس نشده است.
-- اصلاح Renderer: متن `symbol_match` دیگر عدد ۵ را ثابت نشان نمی‌دهد و تعداد واقعی Prompt را با رقم فارسی نمایش می‌دهد.
+- قرارداد Renderer: متن سؤال `symbol_match` مقدار هدف را افشا نمی‌کند؛ تعداد از نمایش دیداری اشیا برداشت می‌شود و کودک نماد متناظر را انتخاب می‌کند.
 - دو Compose test برای سؤال‌های مقدار ۱ و ۲ در `DomainActivityBoardsTest.kt` اضافه شدند.
 - `scripts/validate_world2_section07_numeral_vertical_slice.py` به Contracts Workflow متصل شد؛ Schema، Trace و منطق پاسخ بررسی می‌شوند.
 - بررسی ساختاری دستی: ۷ Stage و پنج Candidate؛ اتصال دقیق Stageها، Skillها، Source Trace و پاسخ‌ها سازگار است. این بررسی جای اجرای Schema/CI را نمی‌گیرد.

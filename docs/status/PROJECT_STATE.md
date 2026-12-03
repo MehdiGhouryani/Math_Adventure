@@ -2,6 +2,16 @@
 
 آخرین به‌روزرسانی: 2026-12-03
 
+
+## نمای لحظه‌ای و گیت CI — 2026-12-03
+
+- آخرین SHA کدِ بررسی‌شده: `cdacb951ad9e8e63a2b3d781befb28ea07d1e085` روی `main`.
+- Contracts: [Run 47108073332](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332) — PASS.
+- Android: [Run 47108073254](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254) — Job اصلی Android شامل JUnit، Lint، Compile/Assemble و ساخت Debug/Release APK موفق شد.
+- در آخرین بررسی، `room-instrumentation` در حال اجرای تست‌های Room/Compose/Accessibility روی Emulator بود؛ تا ثبت پایان موفق آن، PASS کامل Android یا تأیید نهایی ENG-006/007 ادعا نمی‌شود.
+- Room v5 و Content Release فعال `world-1-0.37.0-draft-001` بدون تغییر مانده‌اند. برش‌های World 2 همچنان Draft و خارج از Runtime هستند.
+- مرجع اولویت‌ها [CURRENT_BACKLOG](CURRENT_BACKLOG.md)، مرجع فاز فنی [LOCAL_FIRST_ROADMAP](../architecture/implementation/LOCAL_FIRST_ROADMAP.md) و شواهد اجرا [LATEST_QA_AND_BUILD_REPORT](LATEST_QA_AND_BUILD_REPORT.md) است.
+
 ### تکمیل چرخهٔ Engagement — ENG-006 و ENG-007 — 2026-12-03
 
 - **ENG-006 — بازخورد کودک‌محور:** `FeedbackEngine` برای ۱۵ نوع Prompt پوشش تستی صریح دارد؛ راهبردهای Count/MakeQuantity/Compare/Combine/Remove نام فارسی شیء متناظر با Asset را به‌کار می‌برند. پاسخ اشتباه همچنان قابل Retry است و هیچ ستاره یا Completionی کم نمی‌شود.
@@ -16,7 +26,7 @@
 
 - درس Draft `g1-world2-number-symbols-1-2-001` با ۷ Stage و پنج Activity Candidate ساخته شد؛ مهارت‌ها `MA-G1-NUM-001` و `MA-G1-TOOL-001` هستند.
 - پنج Candidate از CountTotal در حالت symbol_match و DataGrid tally استفاده می‌کنند؛ هیچ Renderer/Asset جدیدی اضافه نشده است.
-- باگ سؤال ثابت «پنج» در `ActivityPromptRenderer` اصلاح شد تا مقدار واقعی ۱/۲ با رقم فارسی نمایش داده شود؛ دو Compose test برای ۱ و ۲ افزوده شد.
+- متن سؤال `symbol_match` مقدار هدف را افشا نمی‌کند؛ کودک از روی نمایش دیداری اشیا نماد درست را انتخاب می‌کند. دو Compose test برای مقدارهای ۱ و ۲، نمایش مدل دیداری را بررسی می‌کنند.
 - `scripts/validate_world2_section07_numeral_vertical_slice.py` به Contracts Workflow متصل شد.
 - این برش انتخاب نماد را پوشش می‌دهد؛ نوشتن دست‌خطی رقم و الگو/مسیر عددی بخش ۷ هنوز خارج از دامنه‌اند.
 - PDF صفحه‌به‌صفحه و راهنمای تدریس بررسی نشده‌اند؛ Candidateها همچنان Draft و خارج از Runtime v0.37 هستند.

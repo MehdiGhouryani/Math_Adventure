@@ -271,7 +271,7 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 | Activity Candidate | پنج Activity برای مراحل ۲ تا ۶ |
 | Skill IDs | `MA-G1-NUM-001` و `MA-G1-TOOL-001` |
 | Rendererها | `count_objects/symbol_match` و `data_grid/tally`؛ همه موجودند |
-| اصلاح وابستهٔ Runtime | سؤال `symbol_match` اکنون تعداد واقعی Prompt را با رقم فارسی نمایش می‌دهد؛ دو Compose test برای ۱ و ۲ افزوده شده‌اند |
+| اصلاح وابستهٔ Runtime | سؤال `symbol_match` مقدار هدف را در متن افشا نمی‌کند؛ کودک نماد را از روی مدل دیداری انتخاب می‌کند. دو Compose test نمایش مدل دیداری مقدارهای ۱ و ۲ را بررسی می‌کنند |
 | Assetهای جدید | لازم نیست؛ برگ، مهره، مدل انگشت، Five Frame و Tally موجودند |
 | Runtime Pack | دست‌نخورده؛ Release فعال همچنان `world-1-0.37.0-draft-001` است |
 

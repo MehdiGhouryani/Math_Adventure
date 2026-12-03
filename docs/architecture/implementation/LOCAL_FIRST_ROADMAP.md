@@ -1,40 +1,53 @@
-# نقشه راه فعال توسعه — Local-First MVP v0.21
+# نقشهٔ راه فنی فعال — Local-First MVP v0.37
+
+آخرین بازبینی: ۳ دسامبر ۲۰۲۶  
+کد مبنا: `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`  
+مرجع اولویت: [بک‌لاگ جاری](../../status/CURRENT_BACKLOG.md)  
+مرجع شواهد تست: [آخرین QA و Build](../../status/LATEST_QA_AND_BUILD_REPORT.md)
 
 ## اصل اولویت
-هر کاری که مستقیماً کیفیت تجربه یادگیری کودک، درستی موتور فعالیت، پوشش محتوای پایه اول، پایداری محلی و دسترس‌پذیری را بالا نبرد، در اولویت پایین‌تر است. Backend/Identity/CMS/Parent/Remote Sync فعلاً Deferred هستند.
 
-| مرحله | محدوده | خروجی قابل قبول | دروازه پذیرش |
+ترتیب اجرا بر پایهٔ پایداری Android، درستی موتور فعالیت، حفظ دادهٔ محلی، دسترس‌پذیری و پوشش محتوای قابل‌تأیید است. Backend، Identity، CMS، Parent، Remote Sync و اقتصاد درون‌برنامه‌ای خارج از دامنهٔ فعال MVP هستند.
+
+## فازهای فنی
+
+| فاز | محدوده | خروجی/وضعیت فعلی | Gate باقی‌مانده |
 |---|---|---|---|
-| M0 | Build Android و ثبات Room | APK Debug و schema Room تولیدشده | Gradle Sync، assembleDebug و connectedDebugAndroidTest سبز |
-| M1 | Learning Graph | تحلیل ۵۲ مهارت/۲۵ بخش و برنامه پیش‌نیاز | duplicate/missing/cycle report؛ مسیرهای مستقل قابل برنامه‌ریزی؛ چرخه منبعی آشکار |
-| M2 | Activity Engine | شش renderer و evaluator مستقل از UI | هر Renderer با correct/incorrect/invalid/hints تست واحد داشته باشد؛ اعتبارسنج معناشناختی prompt/answer قبل از نمایش اجرا شود |
-| M3 | Local Learning Evidence | گزارش شواهد هر skill | تلاش‌ها، پاسخ صحیح، activityها و hints بدون percentage/mastery |
-| M3.1 | Learner Learning Trail | نقشه ۵ درس و وضعیت هر درس | وضعیت از Completionهای Room؛ بدون قفل و بدون mastery |
-| M4 | Interaction Persistence | ذخیره draft ورودی‌های چندمرحله‌ای | force-stop در میانه CountSequence/تعامل چندلمسی به همان وضعیت برگردد |
-| M5 | Child UX | صفحات واقعی، RTL، صوت و دسترس‌پذیری | TalkBack، touch targets، 320/360/375/412dp و خطایابی UI |
-| M6 | Grade 1 Content Coverage | نگاشت و فعالیت‌های تألیفی برای کل محتوای تأییدشده | Source trace، بازبینی متخصص آموزش، content validation و pilot |
-| M7 | Supervised Pilot | آزمون محدود با رضایت سرپرست | مشکلات فهم دستور، خطای تعامل، دشواری و زمان انجام ثبت شوند؛ بدون ضبط شناسایی‌پذیر پیش‌فرض |
+| M0 | Build Android و ثبات Room | Toolchain پین شده؛ JUnit، Lint، Debug/Release APK و checksum روی کد مبنا موفق‌اند؛ Emulator در آخرین بررسی در حال اجرا بود | PASS کامل Room/Compose/Accessibility Instrumentation روی همان SHA |
+| M1 | Learning Graph | ۵۲ Skill و ۲۵ Section بارگذاری و اعتبارسنجی می‌شوند؛ چرخهٔ `CNT-006 ↔ NUM-008` عمداً آشکار و بدون rewrite خودکار باقی است | بازبینی و تصمیم متخصص آموزش |
+| M2 | Activity Engine | Prompt/Answer contracts، Renderer whitelist، evaluatorها و مسیرهای فعالیت موجودند؛ Pilot Pack شامل ۴۱ Activity و ۱۰ خانواده Renderer است | رگرسیون Compose/Emulator برای مسیرهای درست، غلط، نامعتبر، Hint، Retry، Reset و Advance |
+| M3 | Local Learning Evidence | Attempt، پاسخ صحیح و Hint به‌عنوان شواهد ثبت می‌شوند؛ Mastery/درصد خودکار تولید نمی‌شود | ممیزی صحت aggregation و حفظ سیاست ADR-007 |
+| M3.1 | Learner Learning Trail | وضعیت درس از Completionهای Room مشتق می‌شود؛ مسیر توصیفی است و درس‌ها را قفل نمی‌کند | QA روی دادهٔ واقعی و دستگاه |
+| M3.2 | Adaptive Learning Support | پیشنهاد اختیاری محدود بر پایهٔ شواهد چندفعالیتی وجود دارد؛ سختی خودکار و تشخیص قطعی فعال نیست | فقط با شواهد کافی، UX تأییدشده و تصمیم مستقل گسترش یابد |
+| M4 | Interaction Persistence | Room v5، Activity Draft و Review history/draft موجودند؛ Migration/SQLite checks در مخزن وجود دارند | Force-stop/process-death و restore واقعی روی دستگاه؛ حفظ تمام تاریخچه |
+| M5 | Child UX | صفحات Compose، RTL، کنترل‌های لمس، cueهای دیداری، TTS و Reduce Motion پیاده‌سازی شده‌اند | TalkBack focus، contrast، فونت بزرگ، جهت ریاضی، صوت و اندازه‌های واقعی دستگاه |
+| M6 | Grade 1 Content Coverage | World 1 دارای ۷ درس، ۴۱ Activity و ۴۹ Stage Draft است؛ ۱۸ از ۵۲ Skill در فهرست فعلی Activity Draft دارند | ممیزی محتوا، Source Trace صفحه‌ای و تأیید آموزگار برای هر فعالیت |
+| M7 | Supervised Pilot | هنوز شروع نشده است | قبولی Gate فنی/آموزشی، رضایت سرپرست و پروتکل مشاهده |
 
-## کار بعدی بلافاصله
-1. اجرای Build و Instrumentation در Android Studio/CI.
-2. رفع هر خطای کامپایل واقعی؛ از افزودن قابلیت جدید تا سبزشدن Build خودداری شود.
-3. اجرای چهار JUnit تست Content Validator و سپس تست UI/ViewModel برای هفت فعالیت فعلی در CI/Emulator.
-4. اضافه‌کردن ذخیره draft پاسخ‌های چندمرحله‌ای.
-5. توسعه rendererهای بعدی فقط بر اساس نیازهای کتاب و طراحی تأییدشده.
+## Gate جاری M0
 
-## کارهای متوقف‌شده
-- Parent account/OTP/JWT.
-- PostgreSQL و NestJS.
-- CMS وب و workflow انتشار مرکزی.
-- Outbox و WorkManager.
-- همگام‌سازی دستگاه‌ها و تحلیل ابری.
+روی کد مبنای `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`:
 
-این موارد حذف تاریخی نشده‌اند؛ برای مراجعه در `Git history (the deferred implementation is outside the active tree)` نگه داشته شده‌اند.
+- [Contracts / repository checks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332): PASS.
+- [Android pilot build](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254): Job اصلی Android شامل JUnit، Lint، Compile/Assemble تست‌ها و تولید APKهای Debug/Release موفق شد.
+- در آخرین بررسی، Job مستقل `room-instrumentation` هنوز در حال اجرای تست‌های Emulator بود؛ تا ثبت نتیجهٔ نهایی، M0 به‌عنوان Gate کامل علامت نمی‌خورد.
 
+## کارهای ممنوع تا عبور Gateها
 
-## افزوده v0.23 — Adaptive Support
-| مرحله | محدوده | خروجی قابل قبول | دروازه پذیرش |
-|---|---|---|---|
-| M3.2 | Adaptive Learning Support | یادآوری اختیاری بر پایه شواهد مستقل چندفعالیتی | یک خطا یا retryهای یک Activity کافی نباشد؛ پاسخ صحیح مستقل پیشنهاد را پنهان کند؛ گراف پیش‌نویس برای prerequisite استفاده نشود |
+- تغییر Room schema یا Migration بدون ضرورت، ADR، fixture واقعی و تست preservation ممنوع است.
+- جابه‌جایی index-based قدیمی به Activity ID پایدار بدون طراحی مهاجرت و حفظ Attempt/Completion/Evidence ممنوع است.
+- افزودن Backend، حساب، همگام‌سازی، CMS یا تحلیل ابری بدون تصمیم محصول/ADR ممنوع است.
+- تبدیل Completion/ستاره/نشان به ادعای Mastery یا درصد تسلط ممنوع است.
+- اضافه‌کردن World 2 به Runtime پیش از Source Trace و تأیید آموزگار ممنوع است.
 
-این قابلیت در Pilot فعلی معمولاً خاموش می‌ماند، چون برای بیشتر مهارت‌ها تنوع Activity مستقل وجود ندارد.
+## ترتیب اجرایی
+
+1. M0 را با نتیجهٔ نهایی Emulator ببند.
+2. QA دستگاهی M4/M5 را انجام بده و نتیجه را در Test Matrix ثبت کن.
+3. Refactorهای M2/M4 را کوچک و بدون تغییر API عمومی انجام بده؛ ابتدا ViewModel، سپس Repository.
+4. ممیزی و تأیید آموزشی M6 را پیش از گسترش Runtime کامل کن.
+5. پس از Gate 3 آموزشی، پایلوت کنترل‌شدهٔ M7 را برنامه‌ریزی کن.
+
+## وابستگی‌های Deferred
+
+Parent account/OTP/JWT، PostgreSQL/NestJS، CMS، Outbox/WorkManager، همگام‌سازی دستگاه‌ها، تحلیل ابری، Streak، Wallet/Store و Adaptive Difficulty خودکار در MVP فعال نیستند.

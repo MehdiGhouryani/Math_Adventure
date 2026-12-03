@@ -17,6 +17,15 @@ Math Adventure is a local-first, child-first Android learning experience. The MV
 
 See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status/CURRENT_BACKLOG.md), and [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md).
 
+### Project tracking and phase authority
+
+- `docs/status/CURRENT_BACKLOG.md` is the single prioritized queue for active work.
+- `docs/architecture/implementation/LOCAL_FIRST_ROADMAP.md` tracks technical gates M0–M7.
+- `docs/curriculum/production/GRADE1_EXECUTION_ROADMAP_V0.1_FA.md` tracks curriculum phases 0–8; its section/skill CSVs record authoring status.
+- `docs/status/PROJECT_STATE.md` records implemented product state; `LATEST_QA_AND_BUILD_REPORT.md` records evidence tied to exact commits and CI runs.
+- The architecture implementation CSV is a detailed legacy task catalog; use CURRENT_BACKLOG for current priority and status. Engagement tasks remain a subordinate feature backlog.
+
+
 ## Repository layout
 
 | Path | Purpose |
@@ -27,7 +36,9 @@ See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status
 | docs/design/ | MA-03/MA-04, student text guidance, design references and required visual source assets |
 | docs/architecture/ | MA-05, ADRs, active policies, build guidance and implementation planning |
 | docs/curriculum/ | World 1 content book, stage maps, traceability matrices and content production; Grade 2 reference is future-only |
-| docs/status/ | Three maintained project status documents |
+| docs/status/ | Current backlog, factual project state and latest QA/build evidence |
+| docs/quality/ | Product-quality remediation plan and quality gates |
+| docs/research/ | Learning-science evidence register and research decisions |
 | scripts/ | Repository contract, curriculum, Android static and asset validation tools |
 | .github/workflows/ | Android build and repository contract CI |
 

@@ -3,7 +3,7 @@
 - درس Draft `g1-world2-number-symbols-1-2-001` با ۷ Stage و ۵ Activity Candidate برای پیوند مقدارهای ۱ و ۲ با نماد عددی ساخته شد.
 - Skillهای هدف: `MA-G1-NUM-001` و `MA-G1-TOOL-001`؛ هر دو در Curriculum Map و Skill Graph برای Section 7 قرار دارند. `CNT-001` به دلیل اختلاف Section membership وارد این درس نشد.
 - Candidateها از `count_objects/symbol_match` و `data_grid/tally` و کامپوننت‌های موجود استفاده می‌کنند؛ هیچ Renderer یا Asset جدیدی اضافه نشد.
-- باگ متن ثابت «پنج» در حالت `symbol_match` اصلاح شد؛ اکنون تعداد واقعی Prompt با رقم فارسی در سؤال نمایش داده می‌شود. دو Compose test برای مقدارهای ۱ و ۲ اضافه شدند.
+- در حالت `symbol_match` متن سؤال مقدار هدف را افشا نمی‌کند؛ کودک از روی مجموعهٔ دیداری، عدد متناظر را انتخاب می‌کند. دو Compose test برای مقدارهای ۱ و ۲، سازگاری نمایش مدل دیداری و گزینه‌ها را کنترل می‌کنند.
 - Spec، Stage Map و Candidateها در مسیر `docs/curriculum/vertical_slices/world-2-section-07/g1-world2-number-symbols-1-2-001/` قرار گرفتند.
 - Validator اختصاصی `scripts/validate_world2_section07_numeral_vertical_slice.py` به Contracts Workflow متصل شد.
 - این درس فقط انتخاب نماد را پوشش می‌دهد؛ نوشتن دست‌خطی رقم و الگو/مسیر عددی در بخش ۷ هنوز باز هستند.
