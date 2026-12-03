@@ -190,8 +190,8 @@
         "mascot_hint"
       ],
       "components": [
-        "GuidedPracticeShell",
-        "CountingBoard",
+        "SubitizingDots",
+        "AccessibleChoice",
         "HintPanel",
         "FeedbackPanel",
         "RetryAction"
@@ -199,11 +199,11 @@
       "hints": [
         {
           "level": 1,
-          "textFa": "از یک شیء شروع کن و بعدی‌ها را یکی‌یکی پیدا کن."
+          "textFa": "به چیدمان کلی سه مهره نگاه کن."
         },
         {
           "level": 2,
-          "textFa": "هر چیزی را که شمردی علامت بزن تا دوباره نشماری."
+          "textFa": "سه مهره را به‌صورت یک گروه ببین؛ لازم نیست آن‌ها را یکی‌یکی لمس کنی."
         }
       ],
       "audioRequired": true,
@@ -214,14 +214,9 @@
         "independence"
       ],
       "interaction": {
-        "type": "tap_unique_then_numeric_choice",
-        "objectIds": [
-          "g1",
-          "g2",
-          "g3"
-        ],
-        "tapOrderMatters": false,
-        "expectedTotal": 3
+        "type": "visual_quantity_choice",
+        "expectedTotal": 3,
+        "requiresObjectTouch": false
       },
       "responseMode": "tap_select",
       "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است.",
@@ -249,11 +244,10 @@
         "TransferScene",
         "VariantBoard",
         "CountableToken",
-        "TouchTraceOverlay",
-        "QuantitySymbolMatcher"
+        "TouchTraceOverlay"
       ],
       "interaction": {
-        "type": "tap_unique_then_numeric_choice",
+        "type": "tap_unique_set",
         "objectIds": [
           "l1",
           "l2",
@@ -262,14 +256,13 @@
           "l5"
         ],
         "tapOrderMatters": false,
-        "expectedTotal": 5
+        "completeWhen": "all_expected_ids_selected_once"
       },
       "audioRequired": true,
       "evidence": [
         "transferSuccess",
         "coverage",
         "uniqueness",
-        "correctness",
         "hintUse"
       ],
       "responseMode": "tap_select",
