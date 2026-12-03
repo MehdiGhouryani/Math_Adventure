@@ -470,7 +470,8 @@ internal fun AdventureLessonPath(
                                                 style = MaterialTheme.typography.titleLarge,
                                             )
                                         }
-                                    }                                    if (hasCollectedBadge) {
+                                    }
+                                    if (hasCollectedBadge) {
                                         Surface(
                                             modifier = Modifier.align(Alignment.TopEnd).size(28.dp),
                                             color = AdventurePalette.softOrange,
