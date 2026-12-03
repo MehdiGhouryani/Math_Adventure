@@ -193,8 +193,8 @@ feedback_engine = read("android/app/src/main/java/com/mathadventure/app/core/lea
 for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_REVIEW", "FeedbackKind.PATTERN_REVIEW", "FeedbackKind.SET_COMPARISON_REVIEW", "FeedbackKind.NUMBER_DIRECTION_REVIEW", "FeedbackKind.COMBINE_GROUPS_REVIEW", "FeedbackKind.REMAINING_OBJECTS_REVIEW", "FeedbackKind.INCOMPLETE_RESPONSE", "FeedbackKind.INVALID_RESPONSE", "FeedbackKind.NUMBER_TRACE_REVIEW", "createInputGuidance", "authoredIncorrectFeedback", "retryAllowed"):
     if token not in feedback_engine:
         raise SystemExit(f"FAIL: Feedback Engine missing {token}")
-if "FeedbackEngine.create" not in view_model or "observeLatestAttempt" not in view_model:
-    raise SystemExit("FAIL: ViewModel does not restore type-aware feedback from Room")
+if "FeedbackEngine.create" not in view_model or "observeLatestAttempt" not in session_observer:
+    raise SystemExit("FAIL: persisted attempts must be observed and restored as type-aware feedback")
 feedback_checks = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt")
 if "feedbackEngineLegacyChecks()" not in read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineLegacyRegressionTest.kt") or ":app:testDebugUnitTest" not in read("android/scripts/test-domain.sh"):
     raise SystemExit("FAIL: Feedback Engine checks are not in the domain test runner")
