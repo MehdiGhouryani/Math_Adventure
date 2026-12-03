@@ -10,7 +10,9 @@
 | `LessonStageProgress` | مسیر هفت‌مرحله‌ای با نشانگرهای کم‌ارتفاع | Implemented; stage statuses retained in semantics |
 | `AudioInstruction(compact=true)` | پخش فایل صوتی تأییدشدهٔ بسته با fallback به TTS فارسی؛ کنترل ۴۸dp و نام دسترس‌پذیر | Runtime wired; bundled asset install and device playback require release verification |
 | `PromptVisualCue` | دستور یک‌خطی با نشانهٔ دیداری، full description in semantics | Implemented for visual-first prompts |
-| `FeedbackPanel(compactStudent=true)` | بازخورد کوتاه و Strategy بازشونده | Implemented |
+| `FeedbackPanel(compactStudent=true)` | بازخورد کوتاه؛ متن و راهبرد کامل تا درخواست کودک در حالت فشرده پنهان می‌ماند؛ semantics با حالت باز/بسته همگام است | Implemented; progressive disclosure and TalkBack semantics tested |
+| `PilotBottomFeedbackPanel` | نمایش Hint و پیام بازخورد در پنل پایین؛ راهبرد طولانی پشت دکمهٔ ۴۸dp و قابل اسکرول با محدودیت ارتفاع ۱۳۲dp | Implemented; RTL/font-scale test and explicit reveal interaction added |
+| `AdventureLessonPath` | مسیر غیرقفل‌دار درس‌ها؛ نشان کوچک روی گرهٔ درس تکمیل‌شده از Summary پاداش محلی مشتق می‌شود و وضعیت نشان برای TalkBack اعلام می‌شود | Implemented; badge is completion-gated; upcoming lessons remain open |
 | `MascotGuide` | بازخورد مختصر پس از پاسخ/اصلاح، نه دستور تکراری قبل از فعالیت | Implemented |
 | `LearningEngagementCard` | نمایش ستاره‌های تکمیل یکتا، مأموریت سه فعالیت و نشان‌های پایان درس؛ مشتق از Completionهای محلی در Pack/Release جاری | Implemented; ADR-021; no wallet or Room migration |
 | `PilotMascotReactionPolicy` | اتصال حالت ماسکات به موفقیت/راهنمایی/پیشرفت؛ پاسخ اشتباه از حالت Hint دوستانه استفاده می‌کند، نه Surprise تنبیهی | Implemented; existing six poses and Reduce Motion reused |
