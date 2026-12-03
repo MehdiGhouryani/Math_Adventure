@@ -108,7 +108,7 @@ def main() -> None:
         "این بخش را با موفقیت تمام کردی",
     ):
         assert repeated_copy not in lesson_path, f"Repeated lesson helper copy returned: {repeated_copy}"
-    assert "enabled = true" in lesson_path, "Lesson exploration must remain non-blocking"
+    assert ".clickable(" in lesson_path and "enabled = false" not in lesson_path, "Lesson exploration must remain non-blocking and tappable"
     assert "stateDescription" in lesson_path, "Map node status must remain accessible to TalkBack"
 
     summary = curriculum["coverageSummary"]
