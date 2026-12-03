@@ -142,9 +142,11 @@ for token in ("LessonTrailStatus.COMPLETED", "LessonTrailStatus.CURRENT", "Lesso
     if token not in trail_builder:
         raise SystemExit(f"FAIL: learning trail builder missing {token}")
 trail_view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
-for token in ("observeCompletedActivityIds", "completedActivityIds", "LearningTrailBuilder.build"):
+for token in ("completedActivityIds", "LearningTrailBuilder.build"):
     if token not in trail_view_model:
-        raise SystemExit(f"FAIL: learning trail is not wired through ViewModel: {token}")
+        raise SystemExit(f"FAIL: learning trail is not consumed by ViewModel: {token}")
+if "observeCompletedActivityIdsForPack" not in session_observer:
+    raise SystemExit("FAIL: Learning Trail completion stream must be scoped by PilotSessionObserver")
 trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
 if "LearningTrailCard(learningTrail" not in trail_ui or "همه درس‌ها در دسترس‌اند" not in trail_ui:
     raise SystemExit("FAIL: learner-facing non-blocking lesson trail is not rendered")
