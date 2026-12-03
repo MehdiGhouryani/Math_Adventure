@@ -1318,11 +1318,16 @@ class DomainActivityBoardsTest {
         val secondNodeTop = composeRule.onNodeWithContentDescription("درس باغ دوم")
             .fetchSemanticsNode().boundsInRoot.top
         composeRule.runOnIdle { assertEquals(true, secondNodeTop > firstNodeTop) }
-        composeRule.onNodeWithContentDescription("درس باغ دوم")
+        val secondLessonRow = composeRule.onNodeWithContentDescription("درس باغ دوم")
+        val secondLessonBounds = secondLessonRow.fetchSemanticsNode().boundsInRoot
+        composeRule.runOnIdle {
+            assertTrue("The whole lesson row should be a generous tap target", secondLessonBounds.width >= 350f)
+        }
+        secondLessonRow
             .assertExists()
             .assert(hasClickAction())
             .assertIsEnabled()
-            .assertHeightIsAtLeast(70.dp)
+            .assertHeightIsAtLeast(90.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals("spiral-two", opened) }
         composeRule.onNodeWithContentDescription("درس باغ سوم")
