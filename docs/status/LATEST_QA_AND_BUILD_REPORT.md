@@ -285,3 +285,9 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - PilotBottomFeedbackPanel اکنون از TextButton استاندارد با stateDescription پویا استفاده می‌کند.
 - fixtureهای LearningTrail برای تطابق با متن رابط، از toPersianDigits() استفاده می‌کنند.
 - وضعیت موارد تا پاس‌شدن Emulator مجدد باز می‌ماند.
+
+## همگام‌سازی validator با کنترل راهبرد بازخورد
+
+- پس از جایگزینی toggleable با TextButton، Contracts یک الزام قدیمی و ناسازگار دربارهٔ حضور toggleable را گزارش کرد.
+- validator اکنون TextButton، callback یکتای تغییر وضعیت و semantics نام/وضعیت را الزام می‌کند و هم‌زمان هر مسیر کلیک یا semantics دوم را رد می‌کند.
+- این تغییر فقط قرارداد ایستا را با کنترل نهایی همگام می‌کند؛ تأیید رفتاری هنوز وابسته به Emulator است.

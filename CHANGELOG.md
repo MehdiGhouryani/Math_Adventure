@@ -1,3 +1,8 @@
+## همگام‌سازی قرارداد کنترل بازخورد با TextButton — 2026-12-04
+
+- validator Android Foundation اکنون TextButton و callback یکتای تغییر وضعیت را بررسی می‌کند؛ الزام toggleable قدیمی حذف شد.
+- منع مسیر کلیک/semantics دوم و الزام نام/وضعیت فارسی حفظ شد.
+
 ## اصلاح پس از Emulator — دکمهٔ راهبرد و fixtureهای رقم فارسی — 2026-12-04
 
 - کنترل «روش پیشنهادی» از toggleable سفارشی به TextButton استاندارد با نام و stateDescription پویا تغییر کرد؛ مسیر کلیک فقط یک بار تعریف می‌شود.
