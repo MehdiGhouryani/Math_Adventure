@@ -1232,7 +1232,6 @@ class DomainActivityBoardsTest {
         panel.assertExists()
         val panelHeight = panel.fetchSemanticsNode().boundsInRoot.height
         assertTrue("feedback panel must stay within its 132dp viewport at density 1", panelHeight <= 132f)
-        panel.assert(hasStateDescription("روش پیشنهادی بسته است"))
         composeRule.onAllNodesWithText(
             "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن."
         ).assertCountEquals(0)
@@ -1240,9 +1239,12 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("راهنمایی بعدی").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر با دقت نگاه کن").assertExists()
         composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی")
-            .performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
-        panel.assert(hasStateDescription("روش پیشنهادی باز است"))
-        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی").assertExists()
+            .assert(hasStateDescription("روش پیشنهادی بسته است"))
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی")
+            .assert(hasStateDescription("روش پیشنهادی باز است"))
         composeRule.onNodeWithText(
             "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن."
         ).performScrollTo().assertExists()

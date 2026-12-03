@@ -405,20 +405,24 @@ internal fun PilotBottomFeedbackPanel(
             }
             if (hasStrategy) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { strategyExpanded = !strategyExpanded }
+                        .semantics {
+                            contentDescription = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی"
+                            stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
+                        }
+                        .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
-                    TextButton(
-                        onClick = { strategyExpanded = !strategyExpanded },
-                        modifier = Modifier.heightIn(min = 48.dp).semantics {
-                            contentDescription = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی"
-                            stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
-                        },
-                    ) {
-                        Text(if (strategyExpanded) "کمتر" else "دیدن روش")
-                    }
+                    Text(
+                        if (strategyExpanded) "کمتر" else "دیدن روش",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = AdventurePalette.tealDark,
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
                 if (strategyExpanded) {
                     Text(feedbackStrategyFa.orEmpty(), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
