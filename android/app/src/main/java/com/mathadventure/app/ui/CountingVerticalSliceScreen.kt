@@ -9,7 +9,6 @@ import androidx.compose.runtime.setValue
 
 private const val COUNTING_STAGE_COUNT = 7
 internal val countingBeadIds = listOf("bead-01", "bead-02", "bead-03", "bead-04")
-internal val guidedBeadIds = listOf("guided-01", "guided-02", "guided-03")
 internal val transferLeafIds = listOf("leaf-01", "leaf-02", "leaf-03", "leaf-04", "leaf-05")
 
 /**
