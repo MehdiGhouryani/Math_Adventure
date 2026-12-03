@@ -127,7 +127,7 @@ private fun ReviewNavigationGlyph() {
     }
 }
 
-internal fun recommendedLessonId(trail: LearningTrailSummary): String? =
+internal fun recommendedLessonIdForTrail(trail: LearningTrailSummary): String? =
     trail.lessons.firstOrNull { it.status != LessonTrailStatus.COMPLETED }?.lessonId
         ?: trail.lessons.firstOrNull()?.lessonId
 
@@ -150,7 +150,7 @@ internal fun HomeScreen(
     val engagementSummary = remember(learningTrail) {
         LearningEngagementBuilder.build(learningTrail)
     }
-    val recommendedLessonId = recommendedLessonId(learningTrail)
+    val nextLessonId = recommendedLessonIdForTrail(learningTrail)
     val allLessonsCompleted = learningTrail.lessons.isNotEmpty() &&
         learningTrail.completedLessonCount == learningTrail.totalLessonCount
     val hasLearningProgress = learningTrail.completedActivityCount > 0
@@ -279,7 +279,7 @@ internal fun HomeScreen(
                                     else -> "شروع ماجراجویی"
                                 },
                                 onClick = {
-                                    if (active) onStartOrResume() else onStartNew(recommendedLessonId)
+                                    if (active) onStartOrResume() else onStartNew(nextLessonId)
                                 },
                                 enabled = canStart,
                                 modifier = Modifier.fillMaxWidth(),
