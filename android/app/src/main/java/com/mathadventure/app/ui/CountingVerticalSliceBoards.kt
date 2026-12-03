@@ -233,7 +233,11 @@ internal fun CountableToken(
 }
 
 @Composable
-internal fun FiveFrame(filledCount: Int, modifier: Modifier = Modifier) {
+internal fun FiveFrame(
+    filledCount: Int,
+    modifier: Modifier = Modifier,
+    assetId: String = "bead.teal",
+) {
     require(filledCount in 0..5)
     Row(
         modifier = modifier
@@ -250,7 +254,7 @@ internal fun FiveFrame(filledCount: Int, modifier: Modifier = Modifier) {
                 border = BorderStroke(2.dp, if (filled) AdventurePalette.teal else AdventurePalette.border),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    if (filled) BeadToken(Modifier.size(25.dp))
+                    if (filled) CountingObjectToken(assetId, Modifier.size(25.dp))
                 }
             }
         }
