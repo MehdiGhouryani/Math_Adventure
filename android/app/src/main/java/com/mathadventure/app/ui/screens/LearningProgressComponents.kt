@@ -137,10 +137,9 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
             LessonTrailStatus.CURRENT,
             LessonTrailStatus.IN_PROGRESS,
             LessonTrailStatus.UPCOMING,
-            LessonTrailStatus.COMPLETED,
         ).map { status -> trail.lessons.indexOfFirst { it.status == status } }
             .firstOrNull { it >= 0 }
-            ?: 0
+            ?: trail.lessons.lastIndex
     }
     Card(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),

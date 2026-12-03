@@ -1685,4 +1685,38 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("درس شماره ۷").assertCountEquals(0)
     }
 
+    @Test
+    fun compactLearningTrailHighlightsLatestCompletedLessonWhenAllLessonsAreComplete() {
+        val lessons = (1..7).map { number ->
+            LessonTrailItem(
+                lessonId = "completed_lesson_$number",
+                titleFa = "درس کامل‌شده $number",
+                objectiveFa = "هدف درس",
+                status = LessonTrailStatus.COMPLETED,
+                completedActivityCount = 5,
+                totalActivityCount = 5,
+                skillsWithEvidence = 1,
+                totalSkillCount = 1,
+            )
+        }
+        val trail = LearningTrailSummary(
+            lessons = lessons,
+            completedLessonCount = lessons.size,
+            totalLessonCount = lessons.size,
+            completedActivityCount = 35,
+            totalActivityCount = 35,
+        )
+
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    LearningTrailCard(trail = trail, compact = true)
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("درس کامل‌شده ۷").assertExists()
+        composeRule.onNodeWithText("درس کامل‌شده ۱").assertCountEquals(0)
+    }
+
 }
