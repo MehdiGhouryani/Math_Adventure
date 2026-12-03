@@ -923,9 +923,9 @@
           "objectiveFa": "کودک با لمس کارت مناسب، الگوی برگ و ستاره را فعالانه ادامه می‌دهد.",
           "experienceFa": "انتخاب کارت بعدی از میان سه گزینه؛ بدون زمان‌سنج.",
           "componentIds": [
-            "CountingBoard",
-            "CountableToken",
-            "PairingBoard"
+            "PatternChoiceBoard",
+            "PatternStrip",
+            "RepeatUnitHighlighter"
           ],
           "activityIds": [
             "g1-pattern-001-a2"
@@ -970,9 +970,9 @@
           "objectiveFa": "کودک واحد دیداری سه‌شکلی را در ردیف تکرارشده مشاهده و ادامه می‌دهد.",
           "experienceFa": "نمایش دو دور کامل از واحد برگ، برگ، ستاره و پیش‌بینی عضو بعدی.",
           "componentIds": [
-            "FiveFrame",
-            "DataGrid",
-            "ShapeFeatureHighlighter"
+            "PatternChoiceBoard",
+            "PatternStrip",
+            "RepeatUnitHighlighter"
           ],
           "activityIds": [
             "g1-pattern-001-a3"
@@ -1017,8 +1017,9 @@
           "objectiveFa": "کودک واحد دیداری را با جمله‌ای که تعداد و ترتیب شکل‌ها را بیان می‌کند تطبیق می‌دهد.",
           "experienceFa": "سه شکل نمایان و سه توصیف کلامی؛ انتخاب جملهٔ منطبق.",
           "componentIds": [
-            "QuantitySymbolMatcher",
-            "NumberPath"
+            "PatternChoiceBoard",
+            "PatternStrip",
+            "RepeatUnitHighlighter"
           ],
           "activityIds": [
             "g1-pattern-001-a4"
@@ -1063,9 +1064,9 @@
           "objectiveFa": "کودک با راهنمایی درخواستی، واحد تکرار سه‌شکلی را کامل می‌کند.",
           "experienceFa": "الگوی ستاره، برگ، قلب با دو سطح Hint اختیاری.",
           "componentIds": [
-            "HintPanel",
-            "FeedbackPanel",
-            "AccessibleChoice"
+            "PatternChoiceBoard",
+            "PatternStrip",
+            "RepeatUnitHighlighter"
           ],
           "activityIds": [
             "g1-pattern-001-a5"
@@ -1811,8 +1812,8 @@
           "objectiveFa": "کودک برابری دو مجموعهٔ هم‌اندازه را به نماد = پیوند می‌دهد.",
           "experienceFa": "داستان دو سبد سه‌تایی؛ انتخاب نشانهٔ رابطه.",
           "componentIds": [
-            "QuantitySymbolMatcher",
-            "NumberPath"
+            "AccessibleChoice",
+            "StoryProblemScene"
           ],
           "activityIds": [
             "g1-compare-sets-001-a2"
@@ -1857,9 +1858,9 @@
           "objectiveFa": "کودک با جفت‌سازی، یک عضو بدون جفت را در مجموعهٔ بزرگ‌تر پیدا می‌کند.",
           "experienceFa": "چهار گل در برابر سه گل؛ مقایسه با جفت‌سازی.",
           "componentIds": [
-            "HintPanel",
-            "FeedbackPanel",
-            "AccessibleChoice"
+            "EqualSetsBoard",
+            "PairingBoard",
+            "QuantityComparison"
           ],
           "activityIds": [
             "g1-compare-sets-001-a3"
@@ -1904,8 +1905,9 @@
           "objectiveFa": "کودک مقایسهٔ بیشتر/کمتر را با برچسب و شیء تازه در دو سبد انجام می‌دهد.",
           "experienceFa": "سبد سنجاب در برابر سبد پرنده؛ تعدادهای ۲ و ۴.",
           "componentIds": [
-            "StoryProblemScene",
-            "PrimaryAction"
+            "EqualSetsBoard",
+            "PairingBoard",
+            "QuantityComparison"
           ],
           "activityIds": [
             "g1-compare-sets-001-a4"
@@ -2505,9 +2507,8 @@
           "objectiveFa": "کودک با لمس مقصد روی مسیر، یک خانه به جلو حرکت می‌کند.",
           "experienceFa": "شروع از پنج و انتخاب عدد پس از آن.",
           "componentIds": [
-            "CountingBoard",
-            "CountableToken",
-            "PairingBoard"
+            "AccessibleChoice",
+            "NumberPath"
           ],
           "activityIds": [
             "g1-number-neighbor-001-a3"
@@ -2552,9 +2553,8 @@
           "objectiveFa": "کودک همسایهٔ پیشین را با خواندن جایگاه‌ها روی مسیر تشخیص می‌دهد.",
           "experienceFa": "مسیر عددی با نقطهٔ آغاز ۷؛ انتخاب یک خانه پیش‌تر.",
           "componentIds": [
-            "FiveFrame",
-            "DataGrid",
-            "ShapeFeatureHighlighter"
+            "AccessibleChoice",
+            "NumberPath"
           ],
           "activityIds": [
             "g1-number-neighbor-001-a4"
@@ -2646,9 +2646,8 @@
           "objectiveFa": "کودک با Hint اختیاری، یک گام پس از عدد آغاز را تعیین می‌کند.",
           "experienceFa": "شروع از چهار و حرکت یک خانه به جلو.",
           "componentIds": [
-            "HintPanel",
-            "FeedbackPanel",
-            "AccessibleChoice"
+            "AccessibleChoice",
+            "NumberPath"
           ],
           "activityIds": [
             "g1-number-neighbor-001-a5"
@@ -3443,8 +3442,9 @@
           "objectiveFa": "کودک مقدار پنج را با ترکیب ۱ و ۴ در داستان تازه می‌سازد.",
           "experienceFa": "یک دانهٔ آغازین و چهار دانهٔ پیوسته؛ انتخاب کل.",
           "componentIds": [
-            "StoryProblemScene",
-            "PrimaryAction"
+            "CombineGroupsBoard",
+            "NumberOptions",
+            "ObjectGroupModel"
           ],
           "activityIds": [
             "g1-number-build-001-a7"
@@ -5248,8 +5248,8 @@
           "objectiveFa": "کودک تغییرِ «پیوستن» را در داستان تشخیص می‌دهد و به نماد + پیوند می‌دهد.",
           "experienceFa": "داستان سه دانه و دو دانهٔ پیوسته؛ انتخاب نشانهٔ متناسب.",
           "componentIds": [
-            "QuantitySymbolMatcher",
-            "NumberPath"
+            "AccessibleChoice",
+            "StoryProblemScene"
           ],
           "activityIds": [
             "g1-combine-remove-001-a8"
