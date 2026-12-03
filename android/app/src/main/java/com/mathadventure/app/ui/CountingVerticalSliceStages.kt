@@ -193,7 +193,7 @@ internal fun VisualModelStageContent() {
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
-    FiveFrame(filledCount = 5)
+    FiveFrame(filledCount = 5, assetId = "leaf.token")
     Text("یک نمایش دیگر با انگشتان", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
     FingerModel(raisedFingers = 5)
     Text(
@@ -237,7 +237,22 @@ internal fun GuidedPracticeStageContent(
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
-    FiveFrame(filledCount = guidedBeadIds.size)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(3) { index ->
+            CountableToken(
+                objectOrdinal = index + 1,
+                assetId = "bead.teal",
+                objectNameFa = "مهره",
+                counted = false,
+                onTap = null,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
     NumberChoiceRow(values = listOf(2, 3, 4), selected = answer, enabled = answer != 3, onChoose = onChoose)
     when {
         answer == 3 -> FeedbackNotice("درست است؛ سه مهره را یک‌جا تشخیص دادی.", success = true)
