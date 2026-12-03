@@ -175,8 +175,9 @@ internal fun MathAdventureNavigation() {
                         }
                     }
                 },
-                onStartNew = {
-                    introLessonId = uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
+                onStartNew = { recommendedLessonId ->
+                    introLessonId = recommendedLessonId
+                        ?: uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
                     navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
                 },
                 onOpenReview = {
