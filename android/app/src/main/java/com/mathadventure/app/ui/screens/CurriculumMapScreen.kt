@@ -40,12 +40,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -94,7 +92,6 @@ import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
-import kotlinx.coroutines.launch
 
 @Composable
 internal fun CurriculumMapScreen(
@@ -545,7 +542,21 @@ internal fun AdventureLessonPath(
                         Box(
                             Modifier.fillMaxWidth()
                                 .height(rowHeight)
-                                .offset(y = rowHeight * index),
+                                .offset(y = rowHeight * index)
+                                .clickable(
+                                    role = Role.Button,
+                                    interactionSource = nodeInteractionSource,
+                                    indication = null,
+                                ) { onOpenLesson(lesson.lessonId) }
+                                .semantics(mergeDescendants = true) {
+                                    contentDescription = "درس " + lesson.titleFa
+                                    stateDescription = when {
+                                        complete && hasCollectedBadge -> "تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"
+                                        complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
+                                        active -> "مسیر فعال؛ آمادهٔ ادامه"
+                                        else -> "در مسیر یادگیری؛ آمادهٔ کاوش"
+                                    }
+                                },
                         ) {
                             Column(
                                 modifier = Modifier.align(labelAlignment)
@@ -588,21 +599,7 @@ internal fun AdventureLessonPath(
                                             scaleX = nodeScale
                                             scaleY = nodeScale
                                         }
-                                        .clickable(
-                                            enabled = true,
-                                            role = Role.Button,
-                                            interactionSource = nodeInteractionSource,
-                                            indication = null,
-                                        ) { onOpenLesson(lesson.lessonId) }
-                                        .semantics(mergeDescendants = true) {
-                                            contentDescription = "درس " + lesson.titleFa
-                                            stateDescription = when {
-                                                complete && hasCollectedBadge -> "تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"
-                                                complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
-                                                active -> "مسیر فعال؛ آمادهٔ ادامه"
-                                                else -> "در مسیر یادگیری؛ آمادهٔ کاوش"
-                                            }
-                                        },
+,
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     if (active) {
