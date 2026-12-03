@@ -2,6 +2,8 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.core.learning.FeedbackKind
 import com.mathadventure.app.core.learning.FeedbackPresentation
 import androidx.compose.runtime.setValue
@@ -61,6 +63,7 @@ import com.mathadventure.app.data.content.LessonStageContent
 import com.mathadventure.app.data.content.CurriculumSection
 import com.mathadventure.app.data.content.CurriculumWorld
 import com.mathadventure.app.data.content.Grade1CurriculumMap
+import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -1524,6 +1527,9 @@ class DomainActivityBoardsTest {
             .assertExists()
             .assert(hasStateDescription("تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"))
         composeRule.onNodeWithText("★", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("🌼", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("🌱", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("🌿", useUnmergedTree = true).assertExists()
 
         composeRule.onNodeWithContentDescription("درس قابل کاوش")
             .assertExists()
@@ -1717,6 +1723,58 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("درس کامل‌شده ۷").assertExists()
         composeRule.onAllNodesWithText("درس کامل‌شده ۱").assertCountEquals(0)
+    }
+
+    @Test
+    fun homeReplacesBlankReferenceTilesWithNamedAccessibleNavigationActions() {
+        var openedCurriculum = false
+        var openedReview = false
+        val activity = ActivityTask(
+            activityId = "home-activity",
+            lessonTitleFa = "باغ شمارش",
+            lessonId = "home-lesson",
+            skillIds = listOf("MA-G1-CNT-001"),
+            instructionFa = "تعداد را پیدا کن",
+            prompt = ActivityPrompt.CountTotal(1, "token.default", listOf(1)),
+            expectedAnswer = ExpectedAnswer.NumericValue(setOf(1)),
+            hintsFa = emptyList(),
+            correctFeedbackFa = "آفرین",
+            incorrectFeedbackFa = "دوباره تلاش کن",
+            explanationFa = null,
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        HomeScreen(
+                            state = PilotAppUiState(isLoading = false, activities = listOf(activity)),
+                            onStartOrResume = {},
+                            onStartNew = {},
+                            onOpenReview = { openedReview = true },
+                            onOpenCurriculum = { openedCurriculum = true },
+                            onRetryLoad = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("نقشه یادگیری")
+            .performScrollTo()
+            .assertIsEnabled()
+            .assert(hasClickAction())
+            .performClick()
+        composeRule.runOnIdle { assertTrue(openedCurriculum) }
+
+        composeRule.onNodeWithText("انتخاب تمرین")
+            .performScrollTo()
+            .assertIsEnabled()
+            .assert(hasClickAction())
+            .performClick()
+        composeRule.runOnIdle { assertTrue(openedReview) }
     }
 
 }
