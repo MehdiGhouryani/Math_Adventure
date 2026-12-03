@@ -598,8 +598,7 @@ internal fun AdventureLessonPath(
                                         .graphicsLayer {
                                             scaleX = nodeScale
                                             scaleY = nodeScale
-                                        }
-,
+                                        },
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     if (active) {
