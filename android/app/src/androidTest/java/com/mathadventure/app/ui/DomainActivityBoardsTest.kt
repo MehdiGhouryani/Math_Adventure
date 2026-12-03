@@ -1136,7 +1136,10 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر نگاه کن").assertExists()
+        composeRule.onAllNodesWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی").assertHeightIsAtLeast(48.dp).performClick()
         composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertExists()
+        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی").assertExists()
     }
 
     @Test
