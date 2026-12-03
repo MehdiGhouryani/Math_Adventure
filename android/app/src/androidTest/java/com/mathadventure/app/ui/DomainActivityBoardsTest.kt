@@ -642,7 +642,7 @@ class DomainActivityBoardsTest {
 
 
     @Test
-    fun symbolMatchPromptUsesOneObjectQuantity() {
+    fun symbolMatchPromptKeepsOneObjectQuantityInTheVisualModel() {
         composeRule.setContent {
             MaterialTheme {
                 Surface(Modifier.width(360.dp)) {
@@ -669,11 +669,12 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("کدام عدد نشان می‌دهد که ۱ مهره داریم؟").assertExists()
+        composeRule.onNodeWithText("کدام عدد تعداد این گروه را نشان می‌دهد؟").assertExists()
+        composeRule.onNodeWithContentDescription("مدل دو دست؛ ۱ انگشت بالا است").assertExists()
     }
 
     @Test
-    fun symbolMatchPromptUsesTwoObjectQuantity() {
+    fun symbolMatchPromptKeepsTwoObjectQuantityInTheVisualModel() {
         composeRule.setContent {
             MaterialTheme {
                 Surface(Modifier.width(360.dp)) {
@@ -700,7 +701,8 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("کدام عدد نشان می‌دهد که ۲ مهره داریم؟").assertExists()
+        composeRule.onNodeWithText("کدام عدد تعداد این گروه را نشان می‌دهد؟").assertExists()
+        composeRule.onNodeWithContentDescription("مدل دو دست؛ ۲ انگشت بالا است").assertExists()
     }
 
     @Test
