@@ -409,7 +409,7 @@ internal fun PilotBottomFeedbackPanel(
                         .heightIn(min = 48.dp)
                         .clickable(role = Role.Button) { strategyExpanded = !strategyExpanded }
                         .semantics {
-                            contentDescription = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی"
+                            contentDescription = "روش پیشنهادی"
                             stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
                         }
                         .padding(horizontal = 8.dp),

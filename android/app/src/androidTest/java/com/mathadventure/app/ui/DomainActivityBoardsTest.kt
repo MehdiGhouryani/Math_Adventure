@@ -1137,11 +1137,11 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر نگاه کن").assertExists()
         composeRule.onAllNodesWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertCountEquals(0)
-        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی")
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assertHeightIsAtLeast(48.dp)
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
             .performClick()
-        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی")
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی باز است"))
         composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").performScrollTo().assertExists()
     }
@@ -1238,12 +1238,12 @@ class DomainActivityBoardsTest {
         composeRule.onNode(hasScrollAction()).assertExists()
         composeRule.onNodeWithText("راهنمایی بعدی").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر با دقت نگاه کن").assertExists()
-        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی")
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
             .performScrollTo()
             .assertHeightIsAtLeast(48.dp)
             .performClick()
-        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی")
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی باز است"))
         composeRule.onNodeWithText(
             "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن."
@@ -1446,13 +1446,13 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی").assertExists()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی").assertExists()
         composeRule.onAllNodesWithText(strategy).assertCountEquals(0)
 
-        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی").performClick()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی").performClick()
 
         composeRule.onNodeWithText(strategy).assertExists()
-        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی").assertExists()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی").assertExists()
     }
 
 
