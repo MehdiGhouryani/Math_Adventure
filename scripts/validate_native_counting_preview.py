@@ -59,7 +59,6 @@ def main() -> None:
 
     for variable, expected_size in (
         ("countingBeadIds", 4),
-        ("guidedBeadIds", 3),
         ("transferLeafIds", 5),
     ):
         match = re.search(rf"(?:private|internal) val {variable} = listOf\(([^)]*)\)", screen)
@@ -83,11 +82,12 @@ def main() -> None:
     symbol_stage = stage_components.split("internal fun SymbolStageContent()", 1)[1].split("@Composable", 1)[0]
     guided_stage = stage_components.split("internal fun GuidedPracticeStageContent(", 1)[1].split("@Composable", 1)[0]
     transfer_stage = stage_components.split("internal fun TransferStageContent(", 1)[1].split("@Composable", 1)[0]
-    assert "پنج برگ تازه" in visual_stage and "FiveFrame(filledCount = 5)" in visual_stage
+    assert "پنج برگ تازه" in visual_stage and 'FiveFrame(filledCount = 5, assetId = "leaf.token")' in visual_stage
     assert "FingerModel(raisedFingers = 5)" in visual_stage
     assert "PersianNumeralCard(value = 5" in symbol_stage
     assert "لازم نیست مهره‌ها را لمس کنی" in guided_stage
-    assert "CountingBoard(" not in guided_stage and "onTap" not in guided_stage
+    assert "repeat(3) { index ->" in guided_stage and "onTap = null" in guided_stage
+    assert "CountingBoard(" not in guided_stage and "onTapObject" not in guided_stage
     assert "NumberChoiceRow" not in transfer_stage and "answer:" not in transfer_stage
     assert "CountingBoardMode.COUNT_SEQUENCE" in transfer_stage
     assert "guidedRecognitionResult" in screen and "transferNumberResult" not in screen
