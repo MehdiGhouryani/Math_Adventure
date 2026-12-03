@@ -2,6 +2,16 @@
 
 آخرین به‌روزرسانی: 2026-12-03
 
+### تکمیل چرخهٔ Engagement — ENG-006 و ENG-007 — 2026-12-03
+
+- **ENG-006 — بازخورد کودک‌محور:** `FeedbackEngine` برای ۱۵ نوع Prompt پوشش تستی صریح دارد؛ راهبردهای Count/MakeQuantity/Compare/Combine/Remove نام فارسی شیء متناظر با Asset را به‌کار می‌برند. پاسخ اشتباه همچنان قابل Retry است و هیچ ستاره یا Completionی کم نمی‌شود.
+- در `FeedbackPanel(compactStudent=true)` و پنل پایین Pilot، پیام اصلی/Hint قابل مشاهده است و راهبرد طولانی تا درخواست کودک بسته می‌ماند. دکمهٔ نمایش/بستن راهبرد حداقل ۴۸dp، semantics باز/بسته و اسکرول پنل با viewport حداکثر ۱۳۲dp حفظ شده‌اند.
+- تست‌های Compose برای باز/بسته شدن راهبرد و حالت ۳۶۰dp، RTL، Font Scale=1.5 و Reduce Motion اضافه/به‌روزرسانی شده‌اند.
+- **ENG-007 — نشان در نقشه:** `LearningEngagementBuilder` از `uiState.learningTrail` همان Pack/Release استفاده می‌کند. شناسهٔ نشان به `AdventureLessonPath` می‌رسد؛ فقط گرهٔ درسی که تمام Activityهایش تکمیل شده باشند نشان ستاره‌ای می‌گیرد و TalkBack این وضعیت را اعلام می‌کند.
+- گره‌های درس همچنان `clickable(enabled = true)` هستند؛ نشان یا ترتیب پیشرفت هیچ درسی را قفل نمی‌کند. تست Compose دریافت نشان و بازماندن درس‌های بعدی را بررسی می‌کند.
+- Room همچنان v5 است؛ هیچ جدول/ستون/Migration جدیدی اضافه نشده است. منطق Completion، ارزیابی پاسخ و Release محتوایی تغییر نکرده‌اند.
+- وضعیت backlog برای ENG-006 و ENG-007 به `implemented_unverified` تغییر کرده است؛ این وضعیت تا موفقیت کامل تست‌های Emulator روی آخرین SHA حفظ می‌شود.
+
 ### اولین برش محتوایی دنیای ۲ — بخش ۷ — 2026-12-01
 
 - درس Draft `g1-world2-number-symbols-1-2-001` با ۷ Stage و پنج Activity Candidate ساخته شد؛ مهارت‌ها `MA-G1-NUM-001` و `MA-G1-TOOL-001` هستند.
