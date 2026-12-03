@@ -366,14 +366,37 @@ internal fun PilotBottomFeedbackPanel(
     feedbackStrategyFa: String?,
     isCorrect: Boolean,
 ) {
+    var strategyExpanded by rememberSaveable(feedbackTitleFa, feedbackMessageFa, feedbackStrategyFa) {
+        mutableStateOf(false)
+    }
     val hasHint = !hintFa.isNullOrBlank()
     val hasFeedback = !feedbackTitleFa.isNullOrBlank() || !feedbackMessageFa.isNullOrBlank() ||
         !feedbackStrategyFa.isNullOrBlank()
+    val hasStrategy = !feedbackStrategyFa.isNullOrBlank()
     if (!hasHint && !hasFeedback) return
 
     Surface(
         modifier = Modifier.fillMaxWidth().semantics {
-            contentDescription = "پنل بازخورد پایین"
+            contentDescription = buildString {
+                append("پنل بازخورد پایین")
+                if (hasHint) {
+                    append(". یک راهنمایی: ")
+                    append(hintFa.orEmpty())
+                }
+                if (!feedbackTitleFa.isNullOrBlank()) append(". ").append(feedbackTitleFa)
+                if (!feedbackMessageFa.isNullOrBlank()) append(". ").append(feedbackMessageFa)
+                if (hasStrategy) {
+                    if (strategyExpanded) {
+                        append(". روش پیشنهادی: ")
+                        append(feedbackStrategyFa.orEmpty())
+                    } else {
+                        append(". برای دیدن روش پیشنهادی، دکمهٔ نمایش روش پیشنهادی را انتخاب کن")
+                    }
+                }
+            }
+            if (hasStrategy) {
+                stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
+            }
         },
         color = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.softBlue,
         shape = RoundedCornerShape(18.dp),
@@ -396,14 +419,29 @@ internal fun PilotBottomFeedbackPanel(
             if (!feedbackMessageFa.isNullOrBlank()) {
                 Text(feedbackMessageFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
             }
-            if (!feedbackStrategyFa.isNullOrBlank()) {
-                Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
-                Text(feedbackStrategyFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
+            if (hasStrategy) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+                    TextButton(
+                        onClick = { strategyExpanded = !strategyExpanded },
+                        modifier = Modifier.heightIn(min = 48.dp).semantics {
+                            contentDescription = if (strategyExpanded) "بستن روش پیشنهادی" else "نمایش روش پیشنهادی"
+                        },
+                    ) {
+                        Text(if (strategyExpanded) "کمتر" else "دیدن روش")
+                    }
+                }
+                if (strategyExpanded) {
+                    Text(feedbackStrategyFa.orEmpty(), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
+                }
             }
         }
     }
 }
-
 internal fun String.toStageTitleFa(): String = when (this) {
     "story_context" -> "داستان و موقعیت"
     "hands_on" -> "تجربهٔ دست‌ورزی"
