@@ -59,6 +59,8 @@ import com.mathadventure.app.data.content.LessonTrailItem
 import com.mathadventure.app.data.content.LessonTrailStatus
 import com.mathadventure.app.data.content.LessonStageContent
 import com.mathadventure.app.data.content.CurriculumSection
+import com.mathadventure.app.data.content.CurriculumWorld
+import com.mathadventure.app.data.content.Grade1CurriculumMap
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -1528,6 +1530,108 @@ class DomainActivityBoardsTest {
             .assertIsEnabled()
             .performClick()
         composeRule.runOnIdle { assertEquals("upcoming-lesson", openedLessonId) }
+    }
+
+
+
+    @Test
+    fun curriculumMapKeepsCurrentGardenProminentAndUpcomingWorldsCompactAndNonPlayable() {
+        var openedLessonId: String? = null
+        val worlds = listOf(
+            CurriculumWorld("world-1", 1, "باغ شمارش", 1, 5, "تمرین شمارش", "آماده‌سازی"),
+            CurriculumWorld("world-2", 2, "اردوگاه عددها", 6, 10, "عددها", "در صف تولید"),
+            CurriculumWorld("world-3", 3, "شهر نشانه‌ها", 11, 15, "نشانه‌ها", "در صف تولید"),
+            CurriculumWorld("world-4", 4, "جزیره ده‌تایی‌ها", 16, 20, "ده‌تایی‌ها", "در صف تولید"),
+            CurriculumWorld("world-5", 5, "سرزمین مسئله‌ها", 21, 25, "مسئله‌ها", "در صف تولید"),
+        )
+        val sections = listOf(
+            CurriculumSection(
+                sectionNumber = 1,
+                printedPageStart = 1,
+                printedPageEnd = 7,
+                workingTitleFa = "شمارش مجموعه‌های کوچک",
+                focusSummaryFa = "شمارش و مقدار",
+                worldId = "world-1",
+                skillIds = listOf("MA-G1-CNT-001"),
+                pilotActivityIds = listOf("count-a1"),
+                pilotSkillIds = listOf("MA-G1-CNT-001"),
+                statusLabelFa = "درس اجرایی",
+            ),
+            CurriculumSection(
+                sectionNumber = 6,
+                printedPageStart = 36,
+                printedPageEnd = 42,
+                workingTitleFa = "آمادگی جمع و تفریق با مدل عینی",
+                focusSummaryFa = "ترکیب و برداشتن",
+                worldId = "world-2",
+                skillIds = listOf("MA-G1-ADD-001"),
+                pilotActivityIds = emptyList(),
+                pilotSkillIds = emptyList(),
+                statusLabelFa = "در صف تولید",
+            ),
+        )
+        val curriculum = Grade1CurriculumMap(
+            sourceVersion = "MA-02 v0.4",
+            status = "draft_requires_educator_review",
+            importantNoteFa = "یادداشت منبع داخلی",
+            sectionCount = 25,
+            skillCount = 52,
+            pilotLessonCount = 1,
+            pilotActivityCount = 1,
+            skillsWithDraftActivities = 1,
+            skillsWithoutActivities = 51,
+            worlds = worlds,
+            sections = sections,
+        )
+        val lesson = LessonContent(
+            "garden-counting",
+            "باغ نخست",
+            "شمارش",
+            listOf("MA-G1-CNT-001"),
+            listOf(1),
+            listOf("count-a1"),
+        )
+
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        CurriculumMapScreen(
+                            curriculum = curriculum,
+                            lessons = listOf(lesson),
+                            completedActivityIds = emptySet(),
+                            onOpenLesson = { openedLessonId = it },
+                            onBack = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("نقشهٔ پایه اول").assertExists()
+        composeRule.onNodeWithText("پیشرفت باغ شمارش").assertExists()
+        composeRule.onNodeWithText("۱ درس").assertExists()
+        composeRule.onNodeWithText("۱ تمرین").assertExists()
+        composeRule.onNodeWithText("جهان‌های بعدی").assertExists()
+        listOf("اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها").forEach { title ->
+            composeRule.onNodeWithText(title).assertExists()
+        }
+        composeRule.onAllNodesWithText("در راه").assertCountEquals(4)
+        composeRule.onNode(
+            hasContentDescription("جهان ۲، اردوگاه عددها") and
+                hasStateDescription("در راه؛ هنوز برای بازی آماده نیست"),
+        ).assertExists()
+        composeRule.onAllNodesWithText("آمادگی جمع و تفریق با مدل عینی").assertCountEquals(0)
+
+        composeRule.onNodeWithContentDescription("درس باغ نخست")
+            .performScrollTo()
+            .assertIsEnabled()
+            .performClick()
+        composeRule.runOnIdle { assertEquals("garden-counting", openedLessonId) }
     }
 
 

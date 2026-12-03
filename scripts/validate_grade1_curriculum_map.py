@@ -71,6 +71,10 @@ def main() -> None:
     section_row_start = curriculum_ui.index("internal fun CurriculumSectionRow(")
     section_row_end = curriculum_ui.index("internal fun AdventureLessonPath(", section_row_start)
     section_row = curriculum_ui[section_row_start:section_row_end]
+    assert "currentWorld = orderedWorlds.firstOrNull { it.order == 1 }" in curriculum_ui, "World 1 must remain the primary learner destination"
+    assert "UpcomingWorldsPreviewCard(worlds = upcomingWorlds)" in curriculum_ui, "Future worlds must use the compact preview instead of full roadmap cards"
+    assert "جهان‌های بعدی" in curriculum_ui, "The upcoming-world preview needs a clear learner-facing title"
+    assert "در راه؛ هنوز برای بازی آماده نیست" in curriculum_ui, "Future worlds need a non-interactive, accessible state"
     assert "section.sectionNumber in 1..5" not in section_row, "World 2+ sections are still hard-coded out of the lesson path"
     assert "lessons.filter { it.activityIds.isNotEmpty() }" in section_row, "Section lesson visibility must be data-driven"
 

@@ -107,39 +107,80 @@ internal fun CurriculumMapScreen(
 ) {
     val orderedWorlds = remember(curriculum.worlds) { curriculum.worlds.sortedBy { it.order } }
     val sectionsByWorld = remember(curriculum.sections) { curriculum.sections.groupBy { it.worldId } }
+    val currentWorld = orderedWorlds.firstOrNull { it.order == 1 } ?: orderedWorlds.firstOrNull()
+    val upcomingWorlds = orderedWorlds.filterNot { it.worldId == currentWorld?.worldId }
+    val totalActivities = lessons.sumOf { it.activityIds.size }
+    val completedActivities = lessons.sumOf { lesson ->
+        lesson.activityIds.count { it in completedActivityIds }
+    }
+    val progress = if (totalActivities == 0) 0f
+        else (completedActivities.toFloat() / totalActivities.toFloat()).coerceIn(0f, 1f)
+
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(insets).padding(horizontal = 18.dp, vertical = 14.dp).verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize()
+                .padding(insets)
+                .padding(horizontal = 18.dp, vertical = 14.dp)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text("نقشهٔ ماجراجویی", style = MaterialTheme.typography.headlineSmall, color = AdventurePalette.tealDark)
-                Text("یک بخش را انتخاب کن و ماجراجویی را شروع کن.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.muted)
+            TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) {
+                Text("بازگشت به خانه")
             }
-            val totalActivities = lessons.sumOf { it.activityIds.size }
-            val completedActivities = lessons.sumOf { lesson -> lesson.activityIds.count { it in completedActivityIds } }
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    "نقشهٔ پایه اول",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = AdventurePalette.tealDark,
+                )
+                Text(
+                    "از باغ شمارش شروع کن؛ ماجراجویی‌های بعدی در راه‌اند.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AdventurePalette.muted,
+                )
+            }
+
             Surface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth()
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = "پیشرفت باغ شمارش"
+                        stateDescription =
+                            "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} تمرین کامل شده است"
+                    },
                 color = AdventurePalette.surface,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(1.dp, AdventurePalette.border),
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                Column(
+                    Modifier.fillMaxWidth().padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
-                    Text("پیشرفت ماجراجویی", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
-                    Text(
-                        "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} فعالیت",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = AdventurePalette.tealDark,
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "پیشرفت باغ شمارش",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AdventurePalette.tealDark,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} تمرین",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = AdventurePalette.ink,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }
-            orderedWorlds.forEach { world ->
+
+            currentWorld?.let { world ->
                 key(world.worldId) {
                     WorldRoadmapCard(
                         world = world,
@@ -151,7 +192,93 @@ internal fun CurriculumMapScreen(
                     )
                 }
             }
+
+            UpcomingWorldsPreviewCard(worlds = upcomingWorlds)
             Spacer(Modifier.height(8.dp))
+        }
+    }
+}
+
+/** Compact, non-interactive preview: future worlds are visible without looking like playable lessons. */
+@Composable
+internal fun UpcomingWorldsPreviewCard(worlds: List<CurriculumWorld>) {
+    if (worlds.isEmpty()) return
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, AdventurePalette.border),
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(13.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    "جهان‌های بعدی",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AdventurePalette.tealDark,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    "سفرهای تازه به‌مرور به نقشه اضافه می‌شوند.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = AdventurePalette.muted,
+                )
+            }
+            worlds.forEach { world ->
+                val art = when (world.order) {
+                    2 -> R.drawable.world_number_camp
+                    3 -> R.drawable.world_symbol_city
+                    4 -> R.drawable.world_tens_island
+                    else -> R.drawable.world_problem_land
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                        .heightIn(min = 60.dp)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = "جهان ${world.order.toPersianDigits()}، ${world.titleFa}"
+                            stateDescription = "در راه؛ هنوز برای بازی آماده نیست"
+                        },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    ImageArtwork(
+                        art,
+                        "تصویر ${world.titleFa}",
+                        Modifier.size(54.dp),
+                    )
+                    Column(
+                        Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            "جهان ${world.order.toPersianDigits()}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AdventurePalette.muted,
+                        )
+                        Text(
+                            world.titleFa,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AdventurePalette.ink,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    Surface(
+                        color = AdventurePalette.softBlue,
+                        shape = RoundedCornerShape(50),
+                    ) {
+                        Text(
+                            "در راه",
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AdventurePalette.tealDark,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -208,6 +335,29 @@ internal fun WorldRoadmapCard(
                 }
                 Surface(color = accent.copy(alpha = 0.12f), shape = CircleShape) {
                     Text(if (expanded) "−" else "+", modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp), color = accent, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+            if (lessons.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Surface(color = AdventurePalette.cream, shape = RoundedCornerShape(12.dp)) {
+                        Text(
+                            "${lessons.size.toPersianDigits()} درس",
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = AdventurePalette.tealDark,
+                        )
+                    }
+                    Surface(color = AdventurePalette.cream, shape = RoundedCornerShape(12.dp)) {
+                        Text(
+                            "${lessons.sumOf { it.activityIds.size }.toPersianDigits()} تمرین",
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = AdventurePalette.tealDark,
+                        )
+                    }
                 }
             }
             if (expanded) {
@@ -275,12 +425,32 @@ internal fun CurriculumSectionRow(
                     )
                 }
             }
-            AdventureLessonPath(
-                lessons = availableLessons,
-                completedActivityIds = completedActivityIds,
-                collectedBadgeLessonIds = collectedBadgeLessonIds,
-                onOpenLesson = onOpenLesson,
-            )
+            if (availableLessons.isEmpty()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth()
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = "بخش ${section.sectionNumber.toPersianDigits()}، ${section.workingTitleFa}"
+                            stateDescription = "در راه؛ هنوز بازی‌ای برای این بخش آماده نیست"
+                        },
+                    color = AdventurePalette.softBlue,
+                    shape = RoundedCornerShape(12.dp),
+                ) {
+                    Text(
+                        "بازی‌های این بخش هنوز آماده نیستند.",
+                        modifier = Modifier.fillMaxWidth().padding(11.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.tealDark,
+                        textAlign = TextAlign.Start,
+                    )
+                }
+            } else {
+                AdventureLessonPath(
+                    lessons = availableLessons,
+                    completedActivityIds = completedActivityIds,
+                    collectedBadgeLessonIds = collectedBadgeLessonIds,
+                    onOpenLesson = onOpenLesson,
+                )
+            }
         }
     }
 }
