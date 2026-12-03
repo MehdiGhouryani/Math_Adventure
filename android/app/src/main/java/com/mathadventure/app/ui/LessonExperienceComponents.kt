@@ -419,8 +419,20 @@ internal fun FeedbackPanel(
             .animateContentSizeForMotion()
             .gentleShake(trigger = shakeTrigger, enabled = !isCorrect)
             .semantics {
-            if (compactStudent) contentDescription = "${feedback.titleFa}. ${feedback.messageFa} ${feedback.strategyFa.orEmpty()}"
-        },
+                if (compactStudent) {
+                    contentDescription = when {
+                        isCorrect -> "${feedback.titleFa}. ${feedback.messageFa}"
+                        expanded -> listOf(
+                            feedback.titleFa,
+                            feedback.messageFa,
+                            feedback.strategyTitleFa.orEmpty(),
+                            feedback.strategyFa.orEmpty(),
+                        ).filter(String::isNotBlank).joinToString(". ")
+                        else -> "بازخورد تازه است؛ برای خواندن پیام و راهبرد، دکمهٔ نمایش راهنمای پاسخ را انتخاب کن."
+                    }
+                    stateDescription = if (expanded && !isCorrect) "راهنمای پاسخ باز است" else "راهنمای پاسخ بسته است"
+                }
+            },
         colors = CardDefaults.cardColors(containerColor = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.surface),
         shape = RoundedCornerShape(18.dp),
         border = BorderStroke(1.dp, if (isCorrect) AdventurePalette.teal.copy(alpha = 0.25f) else AdventurePalette.border),
