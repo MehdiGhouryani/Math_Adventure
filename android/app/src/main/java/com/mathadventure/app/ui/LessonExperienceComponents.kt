@@ -430,7 +430,9 @@ internal fun FeedbackPanel(
                         ).filter(String::isNotBlank).joinToString(". ")
                         else -> "بازخورد تازه است؛ برای خواندن پیام و راهبرد، دکمهٔ نمایش راهنمای پاسخ را انتخاب کن."
                     }
-                    stateDescription = if (expanded && !isCorrect) "راهنمای پاسخ باز است" else "راهنمای پاسخ بسته است"
+                    if (!isCorrect) {
+                        stateDescription = if (expanded) "راهنمای پاسخ باز است" else "راهنمای پاسخ بسته است"
+                    }
                 }
             },
         colors = CardDefaults.cardColors(containerColor = if (isCorrect) AdventurePalette.softGreen else AdventurePalette.surface),
