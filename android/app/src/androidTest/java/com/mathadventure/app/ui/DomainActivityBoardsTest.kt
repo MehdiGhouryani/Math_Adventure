@@ -1439,4 +1439,45 @@ class DomainActivityBoardsTest {
     }
 
 
+
+    @Test
+    fun curriculumPathShowsCollectedBadgeWithoutLockingUpcomingLessons() {
+        var openedLessonId: String? = null
+        val lessons = listOf(
+            LessonContent("badge-lesson", "نشان‌دار", "شمارش", listOf("s1"), listOf(1), listOf("a1", "a2")),
+            LessonContent("active-lesson", "درس بعدی", "الگو", listOf("s2"), listOf(1), listOf("a3")),
+            LessonContent("upcoming-lesson", "قابل کاوش", "شکل", listOf("s3"), listOf(1), listOf("a4")),
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        AdventureLessonPath(
+                            lessons = lessons,
+                            completedActivityIds = setOf("a1", "a2"),
+                            collectedBadgeLessonIds = setOf("badge-lesson"),
+                            onOpenLesson = { openedLessonId = it },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("درس نشان‌دار")
+            .assertExists()
+            .assert(hasStateDescription("تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"))
+        composeRule.onNodeWithText("★", useUnmergedTree = true).assertExists()
+
+        composeRule.onNodeWithContentDescription("درس قابل کاوش")
+            .assertExists()
+            .assertIsEnabled()
+            .performClick()
+        composeRule.runOnIdle { assertEquals("upcoming-lesson", openedLessonId) }
+    }
+
+
 }
