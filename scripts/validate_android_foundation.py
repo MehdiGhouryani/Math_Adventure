@@ -406,7 +406,7 @@ for action, minimum_major in node24_action_minimums.items():
         raise SystemExit(f"FAIL: {action} must use a Node 24-compatible major version (v{minimum_major} or newer)")
 if "recordReviewAttempt" not in view_model or "finishReview" not in view_model or "reviewActivityId" not in view_model:
     raise SystemExit("FAIL: ViewModel review mode is not fully wired")
-if "REVIEW_LIBRARY" not in ui_source or "ReviewLibraryScreen" not in ui_source or "کدام بازی را دوباره انجام می‌دهی؟" not in ui_source:
+if "REVIEW_LIBRARY" not in ui_source or "ReviewLibraryScreen" not in ui_source or "کدام بازی را انتخاب می‌کنی؟" not in ui_source:
     raise SystemExit("FAIL: child-facing review selection UI is missing")
 if "does not advance the main learning session" not in view_model:
     raise SystemExit("FAIL: review mode must be prevented from advancing the main session")
