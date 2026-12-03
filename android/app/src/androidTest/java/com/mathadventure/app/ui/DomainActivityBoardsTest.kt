@@ -1635,4 +1635,54 @@ class DomainActivityBoardsTest {
     }
 
 
+    @Test
+    fun compactLearningTrailStartsAsSummaryAndExpandsOnDemand() {
+        val lessons = (1..7).map { number ->
+            LessonTrailItem(
+                lessonId = "lesson_$number",
+                titleFa = "درس شماره $number",
+                objectiveFa = "هدف درس",
+                status = if (number == 2) LessonTrailStatus.CURRENT else LessonTrailStatus.UPCOMING,
+                completedActivityCount = 0,
+                totalActivityCount = 5,
+                skillsWithEvidence = 0,
+                totalSkillCount = 1,
+            )
+        }
+        val trail = LearningTrailSummary(
+            lessons = lessons,
+            completedLessonCount = 0,
+            totalLessonCount = lessons.size,
+            completedActivityCount = 0,
+            totalActivityCount = 35,
+        )
+
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        LearningTrailCard(trail = trail, compact = true)
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("مسیر یادگیری").assertExists()
+        composeRule.onNodeWithText("درس شماره ۲").assertExists()
+        composeRule.onNodeWithText("درس شماره ۷").assertCountEquals(0)
+        composeRule.onNode(
+            hasContentDescription("نمایش همه درس‌ها") and hasStateDescription("فهرست درس‌ها بسته است"),
+        ).assertExists().performClick()
+
+        composeRule.onNodeWithText("درس شماره ۷").assertExists()
+        composeRule.onNode(
+            hasContentDescription("بستن فهرست درس‌ها") and hasStateDescription("فهرست درس‌ها باز است"),
+        ).assertExists().performClick()
+        composeRule.onNodeWithText("درس شماره ۷").assertCountEquals(0)
+    }
+
 }

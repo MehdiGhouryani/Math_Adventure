@@ -50,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -128,8 +129,21 @@ internal fun AdaptiveSupportCard(tip: AdaptiveSupportTip, compactStudent: Boolea
 @Composable
 internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = false) {
     if (trail.lessons.isEmpty()) return
+    var expanded by rememberSaveable(trail.lessons.map { it.lessonId }, compact) {
+        mutableStateOf(!compact)
+    }
+    val highlightedLessonIndex = remember(trail.lessons) {
+        listOf(
+            LessonTrailStatus.CURRENT,
+            LessonTrailStatus.IN_PROGRESS,
+            LessonTrailStatus.UPCOMING,
+            LessonTrailStatus.COMPLETED,
+        ).map { status -> trail.lessons.indexOfFirst { it.status == status } }
+            .firstOrNull { it >= 0 }
+            ?: 0
+    }
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
         shape = RoundedCornerShape(20.dp),
         border = BorderStroke(1.dp, AdventurePalette.border),
@@ -138,21 +152,44 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
             modifier = Modifier.fillMaxWidth().padding(if (compact) 14.dp else 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = if (compact) "مسیر طی‌شده" else "نقشه مسیر یادگیری",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = AdventurePalette.tealDark,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = if (compact) "مسیر یادگیری" else "نقشه مسیر یادگیری",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                )
+                if (compact) {
+                    TextButton(
+                        onClick = { expanded = !expanded },
+                        modifier = Modifier.heightIn(min = 48.dp).semantics {
+                            contentDescription = if (expanded) "بستن فهرست درس‌ها" else "نمایش همه درس‌ها"
+                            stateDescription = if (expanded) "فهرست درس‌ها باز است" else "فهرست درس‌ها بسته است"
+                        },
+                    ) {
+                        Text(if (expanded) "بستن" else "همه درس‌ها")
+                    }
+                }
+            }
             Text(
                 text = "${trail.completedLessonCount.toPersianDigits()} از ${trail.totalLessonCount.toPersianDigits()} درس به پایان رسیده · ${trail.completedActivityCount.toPersianDigits()} از ${trail.totalActivityCount.toPersianDigits()} فعالیت تکمیل شده",
                 style = MaterialTheme.typography.bodySmall,
                 color = AdventurePalette.ink,
             )
-            trail.lessons.forEachIndexed { index, lesson ->
-                key(lesson.titleFa) { LessonTrailRow(index + 1, lesson) }
+            if (compact && !expanded) {
+                trail.lessons.getOrNull(highlightedLessonIndex)?.let { lesson ->
+                    LessonTrailRow(highlightedLessonIndex + 1, lesson)
+                }
+            } else {
+                trail.lessons.forEachIndexed { index, lesson ->
+                    key(lesson.titleFa) { LessonTrailRow(index + 1, lesson) }
+                }
             }
-            if (!compact) {
+            if (!compact || expanded) {
                 Text(
                     "همه درس‌ها در دسترس‌اند؛ این نقشه فقط نشان می‌دهد در کجای مسیر هستی.",
                     style = MaterialTheme.typography.labelSmall,
@@ -162,7 +199,6 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
         }
     }
 }
-
 @Composable
 internal fun LearningEngagementCard(summary: LearningEngagementSummary) {
     if (summary.possibleStars == 0) return

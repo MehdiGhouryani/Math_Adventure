@@ -150,6 +150,11 @@ if "observeCompletedActivityIdsForPack" not in session_observer:
 trail_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
 if "LearningTrailCard(learningTrail" not in trail_ui or "همه درس‌ها در دسترس‌اند" not in trail_ui:
     raise SystemExit("FAIL: learner-facing non-blocking lesson trail is not rendered")
+if "نمایش همه درس‌ها" not in trail_ui or "فهرست درس‌ها بسته است" not in trail_ui:
+    raise SystemExit("FAIL: compact learning trail must expose an accessible expand/collapse control")
+learning_trail_tests = read("android/app/src/androidTest/java/com/mathadventure/app/ui/DomainActivityBoardsTest.kt")
+if "compactLearningTrailStartsAsSummaryAndExpandsOnDemand" not in learning_trail_tests:
+    raise SystemExit("FAIL: compact learning trail expansion regression test is missing")
 if "CurriculumMapScreen" not in trail_ui or "AppRoute.CURRICULUM_MAP" not in trail_ui:
     raise SystemExit("FAIL: Grade 1 curriculum map is not reachable from the learner home")
 if "Grade1CurriculumMapRepository" not in trail_ui or "grade1_curriculum_map.v1.json" not in read("android/app/src/main/java/com/mathadventure/app/data/content/Grade1CurriculumMapRepository.kt"):
