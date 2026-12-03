@@ -1726,6 +1726,30 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun homeRecommendsTheFirstIncompleteLessonAndRestartsAfterTheTrailIsComplete() {
+        val trail = LearningTrailSummary(
+            lessons = listOf(
+                LessonTrailItem("lesson-1", "درس یک", "هدف یک", LessonTrailStatus.COMPLETED, 2, 2, 1, 1),
+                LessonTrailItem("lesson-2", "درس دو", "هدف دو", LessonTrailStatus.IN_PROGRESS, 1, 3, 0, 1),
+                LessonTrailItem("lesson-3", "درس سه", "هدف سه", LessonTrailStatus.UPCOMING, 0, 2, 0, 1),
+            ),
+            completedLessonCount = 1,
+            totalLessonCount = 3,
+            completedActivityCount = 3,
+            totalActivityCount = 7,
+        )
+
+        assertEquals("lesson-2", recommendedLessonId(trail))
+
+        val completedTrail = trail.copy(
+            lessons = trail.lessons.map { it.copy(status = LessonTrailStatus.COMPLETED, completedActivityCount = it.totalActivityCount) },
+            completedLessonCount = 3,
+            completedActivityCount = 7,
+        )
+        assertEquals("lesson-1", recommendedLessonId(completedTrail))
+    }
+
+    @Test
     fun homeReplacesBlankReferenceTilesWithNamedAccessibleNavigationActions() {
         var openedCurriculum = false
         var openedReview = false
