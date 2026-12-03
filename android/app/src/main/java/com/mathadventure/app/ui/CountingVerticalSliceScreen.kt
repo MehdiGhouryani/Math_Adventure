@@ -20,13 +20,10 @@ internal val transferLeafIds = listOf("leaf-01", "leaf-02", "leaf-03", "leaf-04"
 internal fun CountingVerticalSliceScreen(onExit: () -> Unit) {
     var stageIndex by rememberSaveable { mutableStateOf(1) }
     var countedBeads by rememberSaveable { mutableStateOf(emptyList<String>()) }
-    var guidedCounted by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var transferCounted by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var guidedAnswer by rememberSaveable { mutableStateOf(-1) }
-    var transferAnswer by rememberSaveable { mutableStateOf(-1) }
     var hintLevel by rememberSaveable { mutableStateOf(0) }
     var guidedWrongAttempts by rememberSaveable { mutableStateOf(0) }
-    var transferWrongAttempts by rememberSaveable { mutableStateOf(0) }
 
     val stageTitle = when (stageIndex) {
         1 -> "داستان و موقعیت"
@@ -38,12 +35,10 @@ internal fun CountingVerticalSliceScreen(onExit: () -> Unit) {
         else -> "شاهد یادگیری"
     }
     val beadResult = evaluateUniqueTouchSet(countingBeadIds, countedBeads)
-    val guidedTouchResult = evaluateUniqueTouchSet(guidedBeadIds, guidedCounted)
     val transferTouchResult = evaluateUniqueTouchSet(transferLeafIds, transferCounted)
-    val guidedNumberResult = evaluateSelectedTotal(expected = 3, selected = guidedAnswer)
-    val transferNumberResult = evaluateSelectedTotal(expected = 5, selected = transferAnswer)
-    val guidedComplete = guidedTouchResult == EvaluationResult.CORRECT && guidedNumberResult == EvaluationResult.CORRECT
-    val transferComplete = transferTouchResult == EvaluationResult.CORRECT && transferNumberResult == EvaluationResult.CORRECT
+    val guidedRecognitionResult = evaluateSelectedTotal(expected = 3, selected = guidedAnswer)
+    val guidedComplete = guidedRecognitionResult == EvaluationResult.CORRECT
+    val transferComplete = transferTouchResult == EvaluationResult.CORRECT
 
     val canContinue = when (stageIndex) {
         1, 3, 4, 7 -> true
@@ -74,10 +69,8 @@ internal fun CountingVerticalSliceScreen(onExit: () -> Unit) {
             3 -> VisualModelStageContent()
             4 -> SymbolStageContent()
             5 -> GuidedPracticeStageContent(
-                countedIds = guidedCounted,
                 answer = guidedAnswer,
                 hintLevel = hintLevel,
-                onTap = { id -> if (id !in guidedCounted) guidedCounted = guidedCounted + id },
                 onChoose = {
                     guidedAnswer = it
                     if (it != 3) guidedWrongAttempts += 1
@@ -86,23 +79,14 @@ internal fun CountingVerticalSliceScreen(onExit: () -> Unit) {
             )
             6 -> TransferStageContent(
                 countedIds = transferCounted,
-                answer = transferAnswer,
                 onTap = { id -> if (id !in transferCounted) transferCounted = transferCounted + id },
-                onChoose = {
-                    transferAnswer = it
-                    if (it != 5) transferWrongAttempts += 1
-                },
             )
             7 -> EvidenceStageContent(
-                countingTouchesComplete = beadResult == EvaluationResult.CORRECT && guidedTouchResult == EvaluationResult.CORRECT,
+                countingTouchesComplete = beadResult == EvaluationResult.CORRECT,
                 transferTouchesComplete = transferTouchResult == EvaluationResult.CORRECT,
-                guidedTotalComplete = guidedNumberResult == EvaluationResult.CORRECT,
-                transferTotalComplete = transferNumberResult == EvaluationResult.CORRECT,
-                countingContextsCompleted = listOf(beadResult, guidedTouchResult, transferTouchResult).count { it == EvaluationResult.CORRECT },
-                totalContextsCompleted = listOf(guidedNumberResult, transferNumberResult).count { it == EvaluationResult.CORRECT },
+                guidedRecognitionComplete = guidedRecognitionResult == EvaluationResult.CORRECT,
                 hintCount = hintLevel,
                 guidedWrongAttempts = guidedWrongAttempts,
-                transferWrongAttempts = transferWrongAttempts,
             )
         }
     }
