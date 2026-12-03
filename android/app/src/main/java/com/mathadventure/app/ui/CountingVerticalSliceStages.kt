@@ -189,15 +189,15 @@ internal fun HandsOnStageContent(countedIds: List<String>, onTap: (String) -> Un
 internal fun VisualModelStageContent() {
     Text("برای هر مهره، یک خانه", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
-        "همان چهار مهره را در یک قاب تصویری می‌بینیم. هر خانهٔ پر، یکی از مهره‌ها را نشان می‌دهد.",
+        "پنج برگ تازه را در قاب پنج‌خانه‌ای می‌بینیم. هر خانهٔ پر، یکی از برگ‌ها را نشان می‌دهد.",
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
-    FiveFrame(filledCount = 4)
+    FiveFrame(filledCount = 5)
     Text("یک نمایش دیگر با انگشتان", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
-    FingerModel(raisedFingers = 4)
+    FingerModel(raisedFingers = 5)
     Text(
-        "قاب پنج‌خانه‌ای و مدل انگشت، دو نمایش برای همان مقدار هستند.",
+        "قاب پنج‌خانه‌ای و مدل پنج انگشت، دو نمایش برای مقدار پنج هستند.",
         style = MaterialTheme.typography.bodySmall,
         textAlign = TextAlign.Center,
         color = AdventurePalette.muted,
@@ -208,14 +208,14 @@ internal fun VisualModelStageContent() {
 internal fun SymbolStageContent() {
     Text("عدد آخر چه چیزی را نشان می‌دهد؟", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
-        "وقتی همهٔ مهره‌ها را شمردیم، عددی که در پایان گفتیم تعداد همهٔ مهره‌ها را نشان می‌دهد.",
+        "وقتی پنج برگ را در قاب دیدیم، عددی که در پایان می‌گوییم تعداد همهٔ برگ‌ها را نشان می‌دهد.",
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
-    PersianNumeralCard(value = 4, quantityLabel = "چهار مهره در همه")
+    PersianNumeralCard(value = 5, quantityLabel = "پنج برگ در همه")
     Surface(color = AdventurePalette.softBlue, shape = RoundedCornerShape(16.dp)) {
         Text(
-            "عدد ۴ را می‌خوانیم: چهار. این عدد نام تعداد کل این مجموعه است.",
+            "عدد ۵ را می‌خوانیم: پنج. این عدد نام تعداد کل این مجموعه است.",
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = AdventurePalette.ink,
@@ -226,35 +226,22 @@ internal fun SymbolStageContent() {
 
 @Composable
 internal fun GuidedPracticeStageContent(
-    countedIds: List<String>,
     answer: Int,
     hintLevel: Int,
-    onTap: (String) -> Unit,
     onChoose: (Int) -> Unit,
     onRevealHint: () -> Unit,
 ) {
-    Text("این سه مهره چندتا هستند؟", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
-    Text("هر مهره را لمس کن؛ بعد تعداد کل را انتخاب کن.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink)
-    CountingBoard(
-        objectIds = guidedBeadIds,
-        objectAssetId = "bead.teal",
-        countedIds = countedIds,
-        layoutVariant = "new-layout",
-        mode = CountingBoardMode.COUNT_TOTAL,
-        onTapObject = onTap,
-        objectNameFa = "مهره",
+    Text("با یک نگاه، چند مهره می‌بینی؟", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
+    Text(
+        "به چیدمان سه‌تایی نگاه کن و تعداد را انتخاب کن؛ لازم نیست مهره‌ها را لمس کنی یا برای پاسخ عجله داشته باشی.",
+        style = MaterialTheme.typography.bodyMedium,
+        color = AdventurePalette.ink,
     )
-    Text("${countedIds.size.toPersianDigits()} شیء لمس شده", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
-    CountedTray(countedIds.size, "مهره", "bead.teal")
-    if (countedIds.size == guidedBeadIds.size) {
-        Text("حالا تعداد کل مهره‌ها را انتخاب کن.", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink)
-        NumberChoiceRow(values = listOf(2, 3, 4), selected = answer, enabled = answer != 3, onChoose = onChoose)
-        when {
-            answer == 3 -> FeedbackNotice("درست است؛ سه مهره را شمردی و تعداد کل را هم پیدا کردی.", success = true)
-            answer > 0 -> FeedbackNotice("یک‌بار دیگر مهره‌ها را بررسی کن. عددی را انتخاب کن که تعداد همه را نشان می‌دهد.", success = false)
-        }
-    } else {
-        Text("برای دیدن گزینه‌های تعداد، ابتدا هر سه مهره را لمس کن.", style = MaterialTheme.typography.bodySmall, color = AdventurePalette.muted)
+    FiveFrame(filledCount = guidedBeadIds.size)
+    NumberChoiceRow(values = listOf(2, 3, 4), selected = answer, enabled = answer != 3, onChoose = onChoose)
+    when {
+        answer == 3 -> FeedbackNotice("درست است؛ سه مهره را یک‌جا تشخیص دادی.", success = true)
+        answer > 0 -> FeedbackNotice("به چیدمان کلی نگاه کن؛ چند مهره کنار هم می‌بینی؟", success = false)
     }
     OutlinedButton(
         onClick = onRevealHint,
@@ -269,8 +256,8 @@ internal fun GuidedPracticeStageContent(
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text("راهنمای ${hintLevel.toPersianDigits()}", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
                 Text(
-                    if (hintLevel == 1) "از یک شیء شروع کن و بعدی‌ها را یکی‌یکی پیدا کن."
-                    else "هر چیزی را که شمردی علامت بزن تا دوباره نشماری.",
+                    if (hintLevel == 1) "به شکل کلی چیدمان نگاه کن."
+                    else "سه مهره یک گروه کوچک می‌سازند؛ لازم نیست آن‌ها را یکی‌یکی بشماری.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = AdventurePalette.ink,
                 )
@@ -282,13 +269,11 @@ internal fun GuidedPracticeStageContent(
 @Composable
 internal fun TransferStageContent(
     countedIds: List<String>,
-    answer: Int,
     onTap: (String) -> Unit,
-    onChoose: (Int) -> Unit,
 ) {
     Text("این بار برگ‌ها را بشمار.", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
-        "برگ‌ها شکل و جای تازه‌ای دارند؛ روش شمارش همان است. هر برگ را یک‌بار لمس کن و بعد تعداد کل را انتخاب کن.",
+        "برگ‌ها شکل و جای تازه‌ای دارند؛ روش شمارش همان است. هر برگ را فقط یک‌بار لمس کن؛ از هر برگی که دوست داری شروع کن.",
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
@@ -301,15 +286,10 @@ internal fun TransferStageContent(
         onTapObject = onTap,
         objectNameFa = "برگ",
     )
-    Text("${countedIds.size.toPersianDigits()} برگ لمس شده", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
+    Text("${countedIds.size.toPersianDigits()} از ${transferLeafIds.size.toPersianDigits()} برگ بررسی شده", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
     CountedTray(countedIds.size, "برگ", "leaf.token")
     if (countedIds.size == transferLeafIds.size) {
-        Text("همهٔ برگ‌ها را بررسی کردی. تعداد کل چندتاست؟", style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink)
-        NumberChoiceRow(values = listOf(4, 5, 6), selected = answer, enabled = answer != 5, onChoose = onChoose)
-        when {
-            answer == 5 -> FeedbackNotice("آفرین؛ همان روش را روی پنج برگ با چیدمان تازه به کار بردی.", success = true)
-            answer > 0 -> FeedbackNotice("برگ‌ها را دوباره بررسی کن؛ چیزی جا نمانده؟", success = false)
-        }
+        FeedbackNotice("همهٔ پنج برگ را دقیقاً یک‌بار شمردی؛ آفرین!", success = true)
     }
 }
 
@@ -317,13 +297,9 @@ internal fun TransferStageContent(
 internal fun EvidenceStageContent(
     countingTouchesComplete: Boolean,
     transferTouchesComplete: Boolean,
-    guidedTotalComplete: Boolean,
-    transferTotalComplete: Boolean,
-    countingContextsCompleted: Int,
-    totalContextsCompleted: Int,
+    guidedRecognitionComplete: Boolean,
     hintCount: Int,
     guidedWrongAttempts: Int,
-    transferWrongAttempts: Int,
 ) {
     Text("چه چیزهایی را در این پیش‌نمایش دیدیم؟", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
@@ -333,17 +309,17 @@ internal fun EvidenceStageContent(
     )
     EvidenceItem(
         title = "CNT-001 · شمردن هر شیء یک‌بار",
-        description = "${countingContextsCompleted.toPersianDigits()} از ۳ موقعیت کامل؛ عینی، تمرین هدایت‌شده و انتقال. این خلاصه نتیجهٔ کامل‌شدن پوشش و یکتایی را نشان می‌دهد.",
+        description = "دو موقعیت مستقل: چهار مهره در تجربهٔ عینی و پنج برگ در انتقال. هر دو باید کامل شوند.",
         complete = countingTouchesComplete && transferTouchesComplete,
     )
     EvidenceItem(
-        title = "CNT-002 · فهم تعداد کل",
-        description = "${totalContextsCompleted.toPersianDigits()} از ۲ موقعیت انتخاب تعداد کل کامل؛ تمرین سه‌مهره‌ای و انتقال به برگ‌ها.",
-        complete = guidedTotalComplete && transferTotalComplete,
+        title = "CNT-003 · تشخیص سریع مقدار کوچک",
+        description = "یک چیدمان سه‌مهره‌ای برای انتخاب مقدار از روی نگاه کلی؛ بدون الزام به لمس تک‌تک مهره‌ها.",
+        complete = guidedRecognitionComplete,
     )
     Surface(color = AdventurePalette.softBlue, shape = RoundedCornerShape(16.dp)) {
         Text(
-            "راهنماهای استفاده‌شده: ${hintCount.toPersianDigits()} · انتخاب‌های نادرست در تمرین: ${(guidedWrongAttempts + transferWrongAttempts).toPersianDigits()}",
+            "راهنماهای استفاده‌شده: ${hintCount.toPersianDigits()} · انتخاب‌های نادرست در تشخیص سریع: ${guidedWrongAttempts.toPersianDigits()}",
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             style = MaterialTheme.typography.bodySmall,
             color = AdventurePalette.ink,
@@ -351,7 +327,7 @@ internal fun EvidenceStageContent(
     }
     Surface(color = AdventurePalette.softOrange, shape = RoundedCornerShape(16.dp)) {
         Text(
-            "وضعیت تسلط تعیین نشده است. برای تصمیم آموزشی به بازبینی متخصص و شواهد بیشتر نیاز داریم.",
+            "نماد عدد ۵ در مرحلهٔ چهارم معرفی شد؛ این پیش‌نمایش برای آن مرحله پاسخ مستقلی ثبت نمی‌کند. وضعیت تسلط تعیین نشده است.",
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             style = MaterialTheme.typography.bodySmall,
             color = AdventurePalette.ink,
