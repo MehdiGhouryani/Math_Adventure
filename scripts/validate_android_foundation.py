@@ -172,15 +172,14 @@ if any(token in app for token in ("Outbox", "WorkManager", "JWT", "Backend")):
     raise SystemExit("FAIL: Application must initialize only local content and SQLite dependencies")
 
 view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
-for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "observeSkillEvidence", "observeCountSequenceDraft", "getCountSequenceDraft", "saveCountSequenceDraft", "tapMutex", "prerequisiteReviewSuggestionsForCurrentActivity"):
+for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "getCountSequenceDraft", "saveCountSequenceDraft", "tapMutex", "prerequisiteReviewSuggestionsForCurrentActivity"):
     if token not in view_model:
         raise SystemExit(f"FAIL: ViewModel missing {token}")
 if "Outbox" in view_model or "WorkManager" in view_model:
     raise SystemExit("FAIL: ViewModel must not depend on sync infrastructure")
-if "val countSequenceDraft: CountSequenceDraftState" not in view_model:
-    raise SystemExit("FAIL: SessionObservation must use the typed draft state")
-if "else CountSequenceDraftState()" not in view_model:
-    raise SystemExit("FAIL: non-CountSequence activities must map to an empty typed draft")
+for token in ("observeSkillEvidenceForPack", "observeCountSequenceDraft", "observeLatestAttempt", "val countSequenceDraft: CountSequenceDraftState", "completed.toSet(), CountSequenceDraftState(), attempt, draft"):
+    if token not in session_observer:
+        raise SystemExit(f"FAIL: PilotSessionObserver missing observation contract {token}")
 start_resume = view_model.split("suspend fun startOrResume()", 1)[1].split("suspend fun startNewSession(", 1)[0]
 if "currentFeedback = restoredFeedback" not in start_resume or "FeedbackEngine.create(activeTask, restoredAttempt)" not in start_resume:
     raise SystemExit("FAIL: structured feedback must be restored from the latest persisted attempt")
