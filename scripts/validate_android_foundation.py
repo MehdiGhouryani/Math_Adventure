@@ -124,8 +124,11 @@ if "outbox" in repository.lower():
 
 # Session/evidence streams must switch with the current session; a nested collect would leak the old session flow.
 view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
-if ".flatMapLatest { session ->" not in view_model or "observeSkillEvidenceForPack(pack.packId, pack.contentReleaseId)" not in view_model or "observeCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId)" not in view_model:
-    raise SystemExit("FAIL: pack-level progress/evidence streams must be scoped with flatMapLatest")
+session_observer = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionObserver.kt")
+if "sessionObserver.observe(pack)" not in view_model:
+    raise SystemExit("FAIL: ViewModel must delegate pack-session observation to PilotSessionObserver")
+if ".flatMapLatest { session ->" not in session_observer or "observeSkillEvidenceForPack(pack.packId, pack.contentReleaseId)" not in session_observer or "observeCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId)" not in session_observer:
+    raise SystemExit("FAIL: pack-level progress/evidence streams must be scoped in PilotSessionObserver with flatMapLatest")
 
 # Evidence stores per-attempt correctness but hint counts are snapshots per activity.
 evidence_source = read("android/app/src/main/java/com/mathadventure/app/core/learning/SkillEvidence.kt")
