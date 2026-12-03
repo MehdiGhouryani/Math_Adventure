@@ -1673,7 +1673,7 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("مسیر یادگیری").assertExists()
         composeRule.onNodeWithText("درس شماره ۲").assertExists()
-        composeRule.onNodeWithText("درس شماره ۷").assertCountEquals(0)
+        composeRule.onAllNodesWithText("درس شماره ۷").assertCountEquals(0)
         composeRule.onNode(
             hasContentDescription("نمایش همه درس‌ها") and hasStateDescription("فهرست درس‌ها بسته است"),
         ).assertExists().performClick()
@@ -1682,7 +1682,7 @@ class DomainActivityBoardsTest {
         composeRule.onNode(
             hasContentDescription("بستن فهرست درس‌ها") and hasStateDescription("فهرست درس‌ها باز است"),
         ).assertExists().performClick()
-        composeRule.onNodeWithText("درس شماره ۷").assertCountEquals(0)
+        composeRule.onAllNodesWithText("درس شماره ۷").assertCountEquals(0)
     }
 
     @Test
@@ -1716,7 +1716,7 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithText("درس کامل‌شده ۷").assertExists()
-        composeRule.onNodeWithText("درس کامل‌شده ۱").assertCountEquals(0)
+        composeRule.onAllNodesWithText("درس کامل‌شده ۱").assertCountEquals(0)
     }
 
 }
