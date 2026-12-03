@@ -187,7 +187,7 @@ internal fun HandsOnStageContent(countedIds: List<String>, onTap: (String) -> Un
 
 @Composable
 internal fun VisualModelStageContent() {
-    Text("برای هر مهره، یک خانه", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
+    Text("برای هر برگ، یک خانه", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
         "پنج برگ تازه را در قاب پنج‌خانه‌ای می‌بینیم. هر خانهٔ پر، یکی از برگ‌ها را نشان می‌دهد.",
         style = MaterialTheme.typography.bodyMedium,
