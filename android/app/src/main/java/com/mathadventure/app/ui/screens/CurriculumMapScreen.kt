@@ -101,6 +101,7 @@ internal fun CurriculumMapScreen(
     curriculum: Grade1CurriculumMap,
     lessons: List<LessonContent>,
     completedActivityIds: Set<String>,
+    collectedBadgeLessonIds: Set<String> = emptySet(),
     onOpenLesson: (String) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -145,6 +146,7 @@ internal fun CurriculumMapScreen(
                         sections = sectionsByWorld[world.worldId].orEmpty().sortedBy { it.sectionNumber },
                         lessons = lessons,
                         completedActivityIds = completedActivityIds,
+                        collectedBadgeLessonIds = collectedBadgeLessonIds,
                         onOpenLesson = onOpenLesson,
                     )
                 }
@@ -160,6 +162,7 @@ internal fun WorldRoadmapCard(
     sections: List<CurriculumSection>,
     lessons: List<LessonContent>,
     completedActivityIds: Set<String>,
+    collectedBadgeLessonIds: Set<String> = emptySet(),
     onOpenLesson: (String) -> Unit,
 ) {
     var expanded by rememberSaveable(world.worldId) { mutableStateOf(world.order == 1) }
@@ -217,6 +220,7 @@ internal fun WorldRoadmapCard(
                             section = section,
                             lessons = sectionLessons,
                             completedActivityIds = completedActivityIds,
+                            collectedBadgeLessonIds = collectedBadgeLessonIds,
                             onOpenLesson = onOpenLesson,
                         )
                     }
@@ -231,6 +235,7 @@ internal fun CurriculumSectionRow(
     section: CurriculumSection,
     lessons: List<LessonContent>,
     completedActivityIds: Set<String>,
+    collectedBadgeLessonIds: Set<String> = emptySet(),
     onOpenLesson: (String) -> Unit,
 ) {
     // The curriculum map may contain executable lessons in any of the five worlds.
@@ -273,6 +278,7 @@ internal fun CurriculumSectionRow(
             AdventureLessonPath(
                 lessons = availableLessons,
                 completedActivityIds = completedActivityIds,
+                collectedBadgeLessonIds = collectedBadgeLessonIds,
                 onOpenLesson = onOpenLesson,
             )
         }
@@ -284,6 +290,7 @@ internal fun CurriculumSectionRow(
 internal fun AdventureLessonPath(
     lessons: List<LessonContent>,
     completedActivityIds: Set<String>,
+    collectedBadgeLessonIds: Set<String> = emptySet(),
     onOpenLesson: (String) -> Unit,
 ) {
     val ordered = remember(lessons) { lessons.toList() }
@@ -343,6 +350,7 @@ internal fun AdventureLessonPath(
                     key(lesson.lessonId) {
                         val complete = lesson.activityIds.isNotEmpty() &&
                             lesson.activityIds.all { it in completedActivityIds }
+                        val hasCollectedBadge = complete && lesson.lessonId in collectedBadgeLessonIds
                         val active = index == firstIncomplete && !complete
                         // LearningTrailBuilder explicitly defines lesson availability as non-blocking.
                         // Progress changes the visual state, not whether a learner may explore a lesson.
@@ -419,6 +427,7 @@ internal fun AdventureLessonPath(
                                         .semantics(mergeDescendants = true) {
                                             contentDescription = "درس " + lesson.titleFa
                                             stateDescription = when {
+                                                complete && hasCollectedBadge -> "تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"
                                                 complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
                                                 active -> "مسیر فعال؛ آمادهٔ ادامه"
                                                 else -> "در مسیر یادگیری؛ آمادهٔ کاوش"
@@ -460,6 +469,22 @@ internal fun AdventureLessonPath(
                                                 },
                                                 style = MaterialTheme.typography.titleLarge,
                                             )
+                                        }
+                                    }                                    if (hasCollectedBadge) {
+                                        Surface(
+                                            modifier = Modifier.align(Alignment.TopEnd).size(28.dp),
+                                            color = AdventurePalette.softOrange,
+                                            shape = CircleShape,
+                                            border = BorderStroke(1.dp, AdventurePalette.orange),
+                                        ) {
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Text(
+                                                    "★",
+                                                    color = AdventurePalette.orange,
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                            }
                                         }
                                     }
                                 }
