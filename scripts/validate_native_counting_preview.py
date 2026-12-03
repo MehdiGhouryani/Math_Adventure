@@ -117,6 +117,17 @@ def main() -> None:
         activity for activity in counting_lesson["activities"]
         if activity["activityId"] == "g1-counting-001-a5"
     )
+    guided = next(
+        activity for activity in counting_lesson["activities"]
+        if activity["activityId"] == "g1-counting-001-a3"
+    )
+    assert guided["interaction"]["promptData"]["layoutVariant"] == "subitizing-dots"
+    assert guided["answerKey"]["evaluationType"] == "numeric_value"
+    assert guided["answerKey"]["expected"] == 3
+    assert transfer["answerKey"]["evaluationType"] == "unique_selection"
+    assert set(transfer["answerKey"]["expected"]) == {
+        item["id"] for item in transfer["interaction"]["promptData"]["objects"]
+    }
     prompt_asset_ids = {item["assetId"] for item in transfer["interaction"]["promptData"]["objects"]}
     manifest_asset_ids = {item["assetId"] for item in transfer["assets"]}
     assert prompt_asset_ids == {"leaf.token"}
