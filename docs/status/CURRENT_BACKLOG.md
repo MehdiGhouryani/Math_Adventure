@@ -1,7 +1,7 @@
 # بک‌لاگ جاری و نقشهٔ بستن فازها — Math Adventure v0.37
 
-آخرین ممیزی: ۳ دسامبر ۲۰۲۶  
-SHA آخرین کدِ مبنای این ممیزی: `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`  
+آخرین ممیزی: ۴ دسامبر ۲۰۲۶  
+SHA آخرین کدِ مبنای این ممیزی: `6d58165b26adbf5feb8e4a07ace336be50f75708`  
 شاخهٔ هدف: `main`
 
 این سند مرجع اولویت و ترتیب اجرای کارهای باز است. هدف، زیادکردن قابلیت‌ها نیست؛ هدف، بستن گیت‌ها، رفع بدهی فنیِ قابل‌اندازه‌گیری و تکمیل محتوای قابل‌تأیید است.
@@ -34,12 +34,19 @@ SHA آخرین کدِ مبنای این ممیزی: `cdacb951ad9e8e63a2b3d781bef
 | World 2 | بسته‌های Candidate برای بخش‌های ۶ تا ۱۰ وجود دارند؛ هیچ‌کدام وارد Runtime v0.37 نشده‌اند |
 | شاخه | فقط `main` |
 
-### وضعیت CI روی کد مبنا
+### وضعیت CI روی کد مبنا — ۴ دسامبر ۲۰۲۶
 
-- Contracts / repository checks: [Run 47108073332 — PASS](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332).
-- Android pilot build: [Run 47108073254](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254).
-- Job اصلی Android شامل JUnit، Lint، Compile/Assemble تست‌ها و ساخت Debug/Release APK با موفقیت تمام شده است.
-- در آخرین بررسی، Job مستقل `room-instrumentation` هنوز در حال اجرای مجموعهٔ Room/Compose/Accessibility روی Emulator بود؛ بنابراین PASS کامل Android workflow و تأیید نهایی ENG-006/007 هنوز ثبت نمی‌شود.
+- کد مبنا: `6d58165b26adbf5feb8e4a07ace336be50f75708` روی `main`.
+- [Contracts / repository checks — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803): **PASS**؛ اعتبارسنجی ۴۹ مرحله، ردیابی Skill/Activity/Component، متن کودک‌محور و تست‌های ایستای Android موفق شدند.
+- [Android pilot build — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894): JUnit **PASS**؛ Android Lint در آخرین بررسی **in_progress** و Assemble/Compile هنوز در صف اجرا بود.
+- تا پایان Lint، Compile/Assemble و تست‌های دستگاهی، PASS کامل Android یا تأیید نهایی UX/Accessibility اعلام نمی‌شود.
+
+### تغییرات آخرین برش
+
+- متن و راهنمای چهار مرحلهٔ درس شمارش با تعامل واقعی فعالیت هماهنگ شد؛ هدف Subitizing بدون لمس تک‌تک اشیا حفظ شد.
+- ۱۲ ناسازگاری `componentIds` در نقشهٔ مراحل با کامپوننت‌های فعالیت‌های متصل اصلاح شد؛ validator اکنون این تطابق را برای همهٔ ۳۵ مرحلهٔ فعالیت‌محور کنترل می‌کند.
+- CTA صفحهٔ خانه اکنون به اولین درس ناتمام می‌رود؛ جلسهٔ فعال Resume می‌شود و پس از تکمیل همهٔ درس‌ها تمرین دوباره پیشنهاد می‌شود.
+- ۷ درس، ۴۱ Activity، ۴۹ Stage، شناسه‌ها، Content Release و Room v5 بدون تغییر باقی ماندند.
 
 ## ۳. دو مسیر فازی که باید همگام بمانند
 
@@ -47,7 +54,7 @@ SHA آخرین کدِ مبنای این ممیزی: `cdacb951ad9e8e63a2b3d781bef
 
 | فاز | محدوده | وضعیت واقعی | Gate باقی‌مانده |
 |---|---|---|---|
-| M0 | Build، Toolchain و Room | Build/JUnit/Lint موفق؛ Emulator در انتظار نتیجه | موفقیت کامل Instrumentation روی همان SHA |
+| M0 | Build، Toolchain و Room | Contracts #406 و JUnit #406 موفق؛ Lint/Assemble در حال اجرا | پایان کامل Android CI و Instrumentation روی همان SHA |
 | M1 | Learning Graph | پیاده‌سازی شده؛ چرخهٔ منبعی حفظ شده | بازبینی متخصص و تصمیم مستند، بدون اصلاح خودکار |
 | M2 | Activity Engine و Rendererها | هستهٔ Domain/Renderer/Validator پیاده‌سازی شده | اجرای کامل تست‌های Compose/Room و رگرسیون روی Emulator |
 | M3 | Local Learning Evidence | شواهد تلاش و پاسخ از Mastery جدا شده | حفظ سیاست بدون درصد/تسلط خودکار |

@@ -1,21 +1,23 @@
 # گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 5
 
-تاریخ ممیزی: 2026-12-03
+تاریخ ممیزی: 2026-12-04
 
-## آخرین گیت CI روی کد مبنا — 2026-12-03
+## آخرین گیت CI روی کد مبنا — 2026-12-04
 
-**کد مبنا:** `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`  
+**کد مبنا:** `6d58165b26adbf5feb8e4a07ace336be50f75708`  
 **شاخه:** `main`  
 **نسخه:** Android 0.37.0 / Content Release `world-1-0.37.0-draft-001` / Room v5
 
-- [Contracts / repository checks — Run 47108073332](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332): **PASS**.
-- [Android pilot build — Run 47108073254](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254): Job اصلی `android` **PASS**؛ JUnit، Lint، Compile/Assemble AndroidTest، Debug/Release APK، checksum و artifact upload موفق شدند.
-- Job مستقل `room-instrumentation` در آخرین بررسی هنوز **in_progress** بود؛ اجرای Room/Compose/Accessibility روی Emulator باید از همان Run پیگیری شود.
-- نتیجهٔ Emulator تا وقتی Job کامل نشده، **NOT VERIFIED** است. تعداد تست موفق یا PASS کامل برای این SHA ادعا نمی‌شود.
-- KSP Room schema registration تغییری در Snapshot ایجاد نکرد؛ Room v5 حفظ شده است.
-- این گزارش اجرای کد را از تأیید محتوای آموزشی جدا می‌کند: ۴۱ Activity و ۴۹ Stage فعلی هنوز Draft و نیازمند بازبینی آموزگارند.
+- [Contracts / repository checks — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803): **PASS**.
+- [Android pilot build — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894): JUnit **PASS**؛ Lint در حال اجرا و Compile/Assemble هنوز تکمیل نشده بود.
+- اعتبارسنجی محتوای World 1، هر ۴۹ Stage، ردیابی مهارت و کامپوننت، تراکم متن کودک‌محور و گیت‌های ایستای Android در Contracts موفق شدند.
+- نتیجهٔ کامل Android، APKها، checksum و Instrumentation تا پایان Run #406 **NOT VERIFIED** هستند؛ نتیجهٔ تست در SHA قبلی جایگزین این SHA نمی‌شود.
+- در برش محتوایی جاری، متن چهار مرحلهٔ درس شمارش اصلاح شد و ۱۲ ناسازگاری کامپوننت بین Stage Map و فعالیت‌های متصل رفع شد.
+- در Home، شروع درس جدید به اولین درس ناتمام هدایت می‌شود؛ جلسهٔ فعال Resume و پس از تکمیل مسیر، تمرین دوباره پیشنهاد می‌شود.
+- ۷ درس، ۴۱ Activity، ۴۹ Stage، شناسه‌های پایدار، Content Release فعال و Room v5 حفظ شده‌اند.
+- تمام محتوای ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند بازبینی آموزگار است؛ PASS فنی به معنی تأیید آموزشی نیست.
 
-
+---
 
 ## اولین برش محتوایی دنیای ۲ — بخش ۷: نمادهای ۱ و ۲ — 2026-12-01
 

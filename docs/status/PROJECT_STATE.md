@@ -1,6 +1,16 @@
 # وضعیت رسمی پروژه — Math Adventure v0.37.0
 
-آخرین به‌روزرسانی: 2026-12-03
+آخرین به‌روزرسانی: 2026-12-04
+
+
+### اصلاحات محتوایی و مسیر یادگیری Home — 2026-12-04
+
+- در درس `g1-counting-001` متن تجربه، روایت، سؤال کودک، Hint و Feedback مراحل بازنمایی دیداری، نماد، تمرین هدایت‌شده و انتقال با فعالیت واقعی هماهنگ شد.
+- مرحلهٔ تشخیص سریع سه مهره اکنون بدون لمس تک‌تک اشیا پاسخ داده می‌شود؛ انتقال پنج برگ همچنان تناظر یک‌به‌یک را با لمس یکتای پنج برگ می‌سنجد.
+- ۱۲ مجموعهٔ ناهماهنگ `componentIds` در نقشهٔ Stageهای چهار درس با کامپوننت‌های واقعی فعالیت‌های متصل هم‌راستا شد. Validator تطابق Skill، Activity stageId و Component را برای تمام ۳۵ Stage فعالیت‌محور کنترل می‌کند.
+- CTA صفحهٔ Home از اولین درس ناتمام شروع می‌کند؛ جلسهٔ فعال ادامه می‌یابد و پس از تکمیل همهٔ درس‌ها گزینهٔ تمرین دوباره نمایش داده می‌شود. تست مسیر پیشنهاد درس اضافه شد.
+- تعداد درس/فعالیت/مرحله، شناسه‌ها، Content Release فعال و Room v5 حفظ شدند؛ هیچ محتوای Draft به Released ارتقا نیافت.
+- Contracts [Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803) روی SHA `6d58165b26adbf5feb8e4a07ace336be50f75708` PASS شد. در Android [Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894)، JUnit PASS و Lint/Assemble در حال اجرا بود؛ PASS کامل Build هنوز ثبت نشده است.
 
 
 ### Refactor ساختاری Progress — 2026-12-03
@@ -12,13 +22,13 @@
 - Contracts در اجرای اولیه به‌علت validator وابسته به محل ثابت قدیمی شکست خورد؛ validator در Commit اصلاح بعدی، محل واقعی قرارداد مشترک و اتصال facade را جداگانه کنترل می‌کند. تا عبور دوبارهٔ Contracts، این refactor تأییدشده محسوب نمی‌شود.
 
 
-## نمای لحظه‌ای و گیت CI — 2026-12-03
+## نمای لحظه‌ای و گیت CI — 2026-12-04
 
-- آخرین SHA کدِ بررسی‌شده: `cdacb951ad9e8e63a2b3d781befb28ea07d1e085` روی `main`.
-- Contracts: [Run 47108073332](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332) — PASS.
-- Android: [Run 47108073254](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254) — Job اصلی Android شامل JUnit، Lint، Compile/Assemble و ساخت Debug/Release APK موفق شد.
-- در آخرین بررسی، `room-instrumentation` در حال اجرای تست‌های Room/Compose/Accessibility روی Emulator بود؛ تا ثبت پایان موفق آن، PASS کامل Android یا تأیید نهایی ENG-006/007 ادعا نمی‌شود.
-- Room v5 و Content Release فعال `world-1-0.37.0-draft-001` بدون تغییر مانده‌اند. برش‌های World 2 همچنان Draft و خارج از Runtime هستند.
+- آخرین SHA کدِ بررسی‌شده: `6d58165b26adbf5feb8e4a07ace336be50f75708` روی `main`.
+- Contracts: [Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803) — PASS.
+- Android: [Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894) — JUnit PASS؛ Lint در حال اجرا و Compile/Assemble هنوز تکمیل نشده بود.
+- PASS کامل Android و نتیجهٔ Instrumentation تا پایان اجرای همان SHA اعلام نمی‌شود.
+- Room v5 و Content Release فعال `world-1-0.37.0-draft-001` بدون تغییر مانده‌اند. محتوای World 1 همچنان Draft و نیازمند بازبینی آموزگار است؛ برش‌های World 2 نیز خارج از Runtime هستند.
 - مرجع اولویت‌ها [CURRENT_BACKLOG](CURRENT_BACKLOG.md)، مرجع فاز فنی [LOCAL_FIRST_ROADMAP](../architecture/implementation/LOCAL_FIRST_ROADMAP.md) و شواهد اجرا [LATEST_QA_AND_BUILD_REPORT](LATEST_QA_AND_BUILD_REPORT.md) است.
 
 ### تکمیل چرخهٔ Engagement — ENG-006 و ENG-007 — 2026-12-03
