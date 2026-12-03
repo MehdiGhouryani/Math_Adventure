@@ -378,23 +378,9 @@ internal fun PilotBottomFeedbackPanel(
 
     Surface(
         modifier = Modifier.fillMaxWidth().semantics {
-            contentDescription = buildString {
-                append("پنل بازخورد پایین")
-                if (hasHint) {
-                    append(". یک راهنمایی: ")
-                    append(hintFa.orEmpty())
-                }
-                if (!feedbackTitleFa.isNullOrBlank()) append(". ").append(feedbackTitleFa)
-                if (!feedbackMessageFa.isNullOrBlank()) append(". ").append(feedbackMessageFa)
-                if (hasStrategy) {
-                    if (strategyExpanded) {
-                        append(". روش پیشنهادی: ")
-                        append(feedbackStrategyFa.orEmpty())
-                    } else {
-                        append(". برای دیدن روش پیشنهادی، دکمهٔ نمایش روش پیشنهادی را انتخاب کن")
-                    }
-                }
-            }
+            // Keep the container label concise; its visible text children remain
+            // independently available to TalkBack and accessibility services.
+            contentDescription = "پنل بازخورد پایین"
             if (hasStrategy) {
                 stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
             }
