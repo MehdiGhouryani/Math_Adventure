@@ -190,8 +190,8 @@
         "mascot_hint"
       ],
       "components": [
-        "SubitizingDots",
-        "AccessibleChoice",
+        "CountableToken",
+        "NumberChoiceRow",
         "HintPanel",
         "FeedbackPanel",
         "RetryAction"
