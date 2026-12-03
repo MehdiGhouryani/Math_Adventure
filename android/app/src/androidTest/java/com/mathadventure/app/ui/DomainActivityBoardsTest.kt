@@ -1739,14 +1739,14 @@ class DomainActivityBoardsTest {
             totalActivityCount = 7,
         )
 
-        assertEquals("lesson-2", recommendedLessonId(trail))
+        assertEquals("lesson-2", recommendedLessonIdForTrail(trail))
 
         val completedTrail = trail.copy(
             lessons = trail.lessons.map { it.copy(status = LessonTrailStatus.COMPLETED, completedActivityCount = it.totalActivityCount) },
             completedLessonCount = 3,
             completedActivityCount = 7,
         )
-        assertEquals("lesson-1", recommendedLessonId(completedTrail))
+        assertEquals("lesson-1", recommendedLessonIdForTrail(completedTrail))
     }
 
     @Test
