@@ -26,10 +26,9 @@
 
 - آخرین SHA کدِ بررسی‌شده: `87138da8c76fdfe77dedb94dd711a462f6c3044d` روی `main`.
 - Contracts: [Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593) — PASS.
-- Android: [Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) — JUnit PASS؛ Lint در آخرین بررسی در حال اجرا بود.
-- Android [Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895) روی کد UI، JUnit و Lint را با موفقیت گذراند؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
-- Build کامل Run #407 روی SHA قدیمی‌تر `d585b424` موفق بود؛ APK آن اجرا، تأیید Build برای HEAD فعلی محسوب نمی‌شود.
-- PASS کامل Android و نتیجهٔ Instrumentation روی SHA فعلی هنوز اعلام نمی‌شود.
+- Android: [Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895) روی SHA کد `bc179975` — JUnit، Lint، Compile/Assemble، Debug/Release APK، SHA-256، Artifact upload و Room schema registration همگی PASS شدند.
+- Android [Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) روی SHA مستندات `87138da8` — JUnit و Lint PASS؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- Instrumentation واقعی روی Emulator/دستگاه هنوز جداگانه تأیید نشده است؛ بنابراین PASS کامل M0/Accessibility اعلام نمی‌شود.
 - Room v5 و Content Release فعال `world-1-0.37.0-draft-001` بدون تغییر مانده‌اند. محتوای World 1 همچنان Draft و نیازمند بازبینی آموزگار است.
 - ممیزی Source Trace، ۱۶ هشدار در ۶ Activity را ثبت کرده است؛ دو رابطهٔ Skill Graph برای CNT-003/Section 1 و DAT-002/Section 2 اصلاح شدند. تصمیم دربارهٔ ۶ Activity باز به بررسی منبع/آموزگار موکول است.
 - نقشهٔ یادگیری اکنون کل ردیف درس را به‌عنوان محدودهٔ لمس ارائه می‌کند؛ قرارداد ایستا و تست Compose مربوط به این رفتار به‌روز شدند.

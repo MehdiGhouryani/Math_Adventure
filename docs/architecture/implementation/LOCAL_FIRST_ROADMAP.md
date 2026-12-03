@@ -13,7 +13,7 @@
 
 | فاز | محدوده | خروجی/وضعیت فعلی | Gate باقی‌مانده |
 |---|---|---|---|
-| M0 | Build Android و ثبات Room | Contracts #413 و JUnit #413 موفق؛ Lint #413 در حال اجرا؛ Compile/Assemble روی HEAD فعلی هنوز تأیید نشده | PASS کامل Android و Room/Compose/Accessibility Instrumentation روی همان SHA |
+| M0 | Build Android و ثبات Room | Contracts #413 و Android Run #412 (JUnit/Lint/Build/APK/Room schema) موفق؛ Run #413 JUnit/Lint موفق | PASS کامل Room/Compose/Accessibility Instrumentation روی همان SHA |
 | M1 | Learning Graph | ۵۲ Skill و ۲۵ Section بارگذاری و اعتبارسنجی می‌شوند؛ چرخهٔ `CNT-006 ↔ NUM-008` عمداً آشکار و بدون rewrite خودکار باقی است | بازبینی و تصمیم متخصص آموزش |
 | M2 | Activity Engine | Prompt/Answer contracts، Renderer whitelist، evaluatorها و مسیرهای فعالیت موجودند؛ Pilot Pack شامل ۴۱ Activity و ۱۰ خانواده Renderer است | رگرسیون Compose/Emulator برای مسیرهای درست، غلط، نامعتبر، Hint، Retry، Reset و Advance |
 | M3 | Local Learning Evidence | Attempt، پاسخ صحیح و Hint به‌عنوان شواهد ثبت می‌شوند؛ Mastery/درصد خودکار تولید نمی‌شود | ممیزی صحت aggregation و حفظ سیاست ADR-007 |
@@ -26,13 +26,10 @@
 
 ## Gate جاری M0
 
-روی کد مبنای `87138da8c76fdfe77dedb94dd711a462f6c3044d`:
-
 - [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): PASS.
-- [Android pilot build — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608): JUnit PASS؛ Lint در آخرین بررسی در حال اجرا بود؛ Compile/Assemble هنوز شروع نشده بود.
-- Android Run #412 روی SHA نزدیک قبلی، JUnit و Lint را گذراند؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
-- Android Run #407 روی SHA قدیمی‌تر، Debug/Release APK و checksum را تولید و Artifact را بارگذاری کرد؛ این نتیجه به‌جای Build روی HEAD فعلی ثبت نمی‌شود.
-- تا پایان Build جاری و Instrumentation روی همان SHA، M0 بسته نمی‌شود.
+- [Android pilot build — Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895) روی SHA کد `bc179975`: JUnit، Lint، Compile/Assemble، Debug/Release APK، SHA-256، Artifact upload و Room schema registration همگی PASS شدند.
+- [Android Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) روی SHA مستندات `87138da8`: JUnit و Lint PASS؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- اجرای Instrumentation واقعی روی Emulator/دستگاه هنوز شاهد مستقل ندارد؛ تا ثبت آن M0 به‌طور کامل بسته نمی‌شود.
 
 ## کارهای ممنوع تا عبور Gateها
 

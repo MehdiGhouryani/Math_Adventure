@@ -38,10 +38,9 @@ SHA آخرین کدِ مبنای این ممیزی: `87138da8c76fdfe77dedb94dd71
 
 - کد مبنا: `87138da8c76fdfe77dedb94dd711a462f6c3044d` روی `main`.
 - [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): **PASS**؛ اعتبارسنجی نقشهٔ پایه اول، ترتیب فعالیت‌ها، هفت Stage، آزمون‌های ایستا و گیت‌های مخزن موفق شدند.
-- [Android pilot build — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود؛ Compile/Assemble هنوز شروع نشده بود.
-- در [Android Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895)، JUnit و Lint موفق شدند؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
-- [Android Run #407](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47219593788) روی SHA قدیمی‌تر `d585b424`، Compile/Assemble، SHA-256 و بارگذاری APKها را با موفقیت انجام داد؛ این نتیجه جایگزین Build روی SHA فعلی نیست.
-- PASS کامل Android روی SHA فعلی و اجرای Instrumentation هنوز ثبت نشده است.
+- [Android pilot build — Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895) روی SHA کد `bc179975`: **PASS** در JUnit، Lint، Compile/Assemble، تولید Debug/Release APK، SHA-256، بارگذاری Artifact و ثبت Room schema.
+- [Android Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) روی SHA مستندات `87138da8`: JUnit و Lint **PASS**؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- اجرای Instrumentation واقعی روی Emulator/دستگاه هنوز شاهد جداگانه ندارد؛ بنابراین گیت کامل M0/Accessibility بسته اعلام نمی‌شود.
 
 ### تغییرات آخرین برش
 
@@ -57,7 +56,7 @@ SHA آخرین کدِ مبنای این ممیزی: `87138da8c76fdfe77dedb94dd71
 
 | فاز | محدوده | وضعیت واقعی | Gate باقی‌مانده |
 |---|---|---|---|
-| M0 | Build، Toolchain و Room | Contracts #413، JUnit #413 و Lint #412 موفق؛ Lint #413/Assemble جاری | پایان کامل Android CI و Instrumentation روی همان SHA |
+| M0 | Build، Toolchain و Room | Contracts #413 و Android Run #412 (JUnit/Lint/Build/APK/Room schema) موفق؛ Run #413 JUnit/Lint موفق | شاهد Instrumentation روی Emulator/دستگاه و تأیید کامل Accessibility |
 | M1 | Learning Graph | پیاده‌سازی شده؛ چرخهٔ منبعی حفظ شده | بازبینی متخصص و تصمیم مستند، بدون اصلاح خودکار |
 | M2 | Activity Engine و Rendererها | هستهٔ Domain/Renderer/Validator پیاده‌سازی شده | اجرای کامل تست‌های Compose/Room و رگرسیون روی Emulator |
 | M3 | Local Learning Evidence | شواهد تلاش و پاسخ از Mastery جدا شده | حفظ سیاست بدون درصد/تسلط خودکار |

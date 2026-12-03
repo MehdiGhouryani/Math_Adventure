@@ -4,15 +4,15 @@
 
 ## آخرین گیت CI روی کد مبنا — 2026-12-04
 
-**کد مبنا:** `87138da8c76fdfe77dedb94dd711a462f6c3044d`  
+**HEAD مستندات:** `8829a5a54883fbb1d71f19e21e347e9e78c4df0b`  
+**آخرین SHA کدِ آزموده‌شده:** `bc179975c32175e9066a3451a1bd81d721a7435b`  
 **شاخه:** `main`  
 **نسخه:** Android 0.37.0 / Content Release `world-1-0.37.0-draft-001` / Room v5
 
-- [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): **PASS**.
-- [Android pilot build — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود؛ Compile/Assemble هنوز شروع نشده بود.
-- [Android Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895): JUnit و Lint **PASS**؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
-- [Android Run #407](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47219593788) روی SHA قدیمی‌تر `d585b424`: Compile/Assemble، SHA-256 و بارگذاری APKها موفق شدند؛ این اجرا تأیید Build برای HEAD فعلی نیست.
-- گیت Contracts شامل اعتبارسنجی نقشهٔ پایه اول، ۴۹ Stage، ترتیب ۴۱ Activity، تراکم متن کودک‌محور و تست‌های ایستای Android با موفقیت گذشت.
+- [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): **PASS** روی SHA `87138da8`.
+- [Android pilot build — Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895): **PASS** در JUnit، Lint، Compile/Assemble، ساخت Debug/Release APK، تولید SHA-256، بارگذاری Artifact و ثبت Room schema روی SHA کد `bc179975`.
+- [Android Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) روی SHA مستندات `87138da8`: JUnit و Lint PASS؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- اجرای Instrumentation واقعی روی Emulator/دستگاه هنوز شاهد مستقل ندارد؛ گیت M0/Accessibility کامل بسته نشده است.
 - نقشهٔ یادگیری: کل ردیف درس tappable است؛ تست Compose هدف ۳۶۰dp، RTL و Reduce Motion را پوشش می‌دهد.
 - دو رابطهٔ Skill Graph برای `CNT-003`/بخش ۱ و `DAT-002`/بخش ۲ اصلاح شدند. ممیزی Source Trace همچنان ۱۶ هشدار در ۶ Activity دارد؛ جزئیات و تصمیم محافظه‌کارانه در `WORLD_1_ACTIVITY_AUDIT_V0.3.md` ثبت شده است.
 - ۷ درس، ۴۱ Activity، ۴۹ Stage، شناسه‌های پایدار، Content Release فعال و Room v5 حفظ شده‌اند.
