@@ -2,6 +2,8 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.FeedbackKind
+import com.mathadventure.app.core.learning.FeedbackPresentation
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -1371,4 +1373,42 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("درس الگو").performClick()
         composeRule.runOnIdle { assertEquals("lesson-2", openedLessonId) }
     }
+
+    @Test
+    fun compactFeedbackKeepsGuidanceCollapsedUntilRequested() {
+        val feedbackMessage = "این بار گروه را دوباره بررسی کن."
+        val strategy = "هر برگ را یکی‌یکی بشمار."
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    FeedbackPanel(
+                        feedback = FeedbackPresentation(
+                            kind = FeedbackKind.COUNT_TOTAL_REVIEW,
+                            titleFa = "دوباره تعداد کل را پیدا کنیم",
+                            messageFa = feedbackMessage,
+                            strategyTitleFa = "روش پیشنهادی",
+                            strategyFa = strategy,
+                            retryAllowed = true,
+                        ),
+                        isCorrect = false,
+                        compactStudent = true,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription(
+            "بازخورد تازه است؛ برای خواندن پیام و راهبرد، دکمهٔ نمایش راهنمای پاسخ را انتخاب کن."
+        ).assertExists()
+        composeRule.onAllNodesWithText(feedbackMessage).assertCountEquals(0)
+        composeRule.onAllNodesWithText(strategy).assertCountEquals(0)
+
+        composeRule.onNodeWithContentDescription("نمایش راهنمای پاسخ").performClick()
+
+        composeRule.onNodeWithText(feedbackMessage).assertExists()
+        composeRule.onNodeWithText("روش پیشنهادی").assertExists()
+        composeRule.onNodeWithText(strategy).assertExists()
+    }
+
+
 }
