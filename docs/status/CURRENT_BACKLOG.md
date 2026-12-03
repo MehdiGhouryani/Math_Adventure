@@ -83,7 +83,7 @@ SHA آخرین کدِ مبنای این ممیزی: `cdacb951ad9e8e63a2b3d781bef
 
 ### P1 — مرتب‌سازی معماری و تکمیل تجربهٔ موجود
 
-5. استخراج تدریجی مسئولیت‌های `PilotSessionViewModel.kt` (حدود ۷۷۹ خط در baseline) به Coordinator/UseCaseهای کوچک؛ API عمومی و رفتار Session حفظ شود.
+5. استخراج تدریجی مسئولیت‌های `PilotSessionViewModel.kt` (حدود ۸۳۱ خط فعلی) به Coordinator/UseCaseهای کوچک؛ API عمومی و رفتار Session حفظ شود.
 6. تفکیک `PilotProgressRepository.kt` (حدود ۶۹۶ خط در baseline) به عملیات Session، Review و Evidence؛ `database.withTransaction` و مرز IO حفظ شوند.
 7. ممیزی Compose Stability، کلیدهای Lazy list، derived state و recomposition؛ فقط با اندازه‌گیری و تست تغییر اعمال شود.
 8. تکمیل ENG-006/007 پس از نتیجهٔ Emulator: بازخورد کودک‌محور و نشان‌های نقشه، بدون جریمه، قفل درس یا ادعای Mastery.

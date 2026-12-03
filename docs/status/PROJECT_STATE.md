@@ -3,6 +3,15 @@
 آخرین به‌روزرسانی: 2026-12-03
 
 
+### Refactor ساختاری Progress — 2026-12-03
+
+- Commit `638c7f6b358bd65ede5bd9b8cdc40b719e6fdee8` منطق Review persistence را به `PilotReviewRepository` جدا کرد.
+- `PilotProgressRepository` به‌عنوان facade سازگار با مصرف‌کننده‌های فعلی حفظ شده؛ Session persistence در همان Repository باقی مانده و هنوز نیازمند تفکیک بعدی است.
+- قراردادهای type/size مربوط به interaction draft در `ProgressDraftContract` یکپارچه شده‌اند.
+- هیچ Entity، جدول، Migration یا نسخهٔ Room تغییر نکرده است.
+- Contracts در اجرای اولیه به‌علت validator وابسته به محل ثابت قدیمی شکست خورد؛ validator در Commit اصلاح بعدی، محل واقعی قرارداد مشترک و اتصال facade را جداگانه کنترل می‌کند. تا عبور دوبارهٔ Contracts، این refactor تأییدشده محسوب نمی‌شود.
+
+
 ## نمای لحظه‌ای و گیت CI — 2026-12-03
 
 - آخرین SHA کدِ بررسی‌شده: `cdacb951ad9e8e63a2b3d781befb28ea07d1e085` روی `main`.

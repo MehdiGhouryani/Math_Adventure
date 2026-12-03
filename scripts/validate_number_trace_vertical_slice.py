@@ -75,7 +75,8 @@ def main():
  "PilotContentRepository":("android/app/src/main/java/com/mathadventure/app/data/content/PilotContentRepository.kt",('"trace_number"','"number_trace"')),
  "PilotSessionViewModel":("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt",("submitNumberTrace","DRAFT_TYPE_NUMBER_TRACE")),
  "ProgressPersistenceMappers":("android/app/src/main/java/com/mathadventure/app/data/progress/ProgressPersistenceMappers.kt",('"number_trace"',"ActivityResponse.NumberTrace")),
- "PilotProgressRepository":("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt",('"number_trace_state"',"INTERACTION_DRAFT_TYPES")),
+ "ProgressDraftContract":("android/app/src/main/java/com/mathadventure/app/data/progress/ProgressDraftModels.kt",('NUMBER_TRACE = "number_trace_state"',"MAX_JSON_LENGTH = 4_096")),
+ "PilotProgressRepository":("android/app/src/main/java/com/mathadventure/app/data/progress/PilotProgressRepository.kt",("DRAFT_TYPE_NUMBER_TRACE = ProgressDraftContract.NUMBER_TRACE","INTERACTION_DRAFT_TYPES")),
  }
  for name,(path,tokens) in sources.items():
   content=(ROOT/path).read_text(encoding="utf-8")
