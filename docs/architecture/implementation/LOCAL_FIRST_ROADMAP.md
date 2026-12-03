@@ -1,7 +1,7 @@
 # نقشهٔ راه فنی فعال — Local-First MVP v0.37
 
-آخرین بازبینی: ۳ دسامبر ۲۰۲۶  
-کد مبنا: `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`  
+آخرین بازبینی: ۴ دسامبر ۲۰۲۶  
+کد مبنا: `87138da8c76fdfe77dedb94dd711a462f6c3044d`  
 مرجع اولویت: [بک‌لاگ جاری](../../status/CURRENT_BACKLOG.md)  
 مرجع شواهد تست: [آخرین QA و Build](../../status/LATEST_QA_AND_BUILD_REPORT.md)
 
@@ -13,7 +13,7 @@
 
 | فاز | محدوده | خروجی/وضعیت فعلی | Gate باقی‌مانده |
 |---|---|---|---|
-| M0 | Build Android و ثبات Room | Toolchain پین شده؛ JUnit، Lint، Debug/Release APK و checksum روی کد مبنا موفق‌اند؛ Emulator در آخرین بررسی در حال اجرا بود | PASS کامل Room/Compose/Accessibility Instrumentation روی همان SHA |
+| M0 | Build Android و ثبات Room | Contracts #413 و JUnit #413 موفق؛ Lint #413 در حال اجرا؛ Compile/Assemble روی HEAD فعلی هنوز تأیید نشده | PASS کامل Android و Room/Compose/Accessibility Instrumentation روی همان SHA |
 | M1 | Learning Graph | ۵۲ Skill و ۲۵ Section بارگذاری و اعتبارسنجی می‌شوند؛ چرخهٔ `CNT-006 ↔ NUM-008` عمداً آشکار و بدون rewrite خودکار باقی است | بازبینی و تصمیم متخصص آموزش |
 | M2 | Activity Engine | Prompt/Answer contracts، Renderer whitelist، evaluatorها و مسیرهای فعالیت موجودند؛ Pilot Pack شامل ۴۱ Activity و ۱۰ خانواده Renderer است | رگرسیون Compose/Emulator برای مسیرهای درست، غلط، نامعتبر، Hint، Retry، Reset و Advance |
 | M3 | Local Learning Evidence | Attempt، پاسخ صحیح و Hint به‌عنوان شواهد ثبت می‌شوند؛ Mastery/درصد خودکار تولید نمی‌شود | ممیزی صحت aggregation و حفظ سیاست ADR-007 |
@@ -26,11 +26,13 @@
 
 ## Gate جاری M0
 
-روی کد مبنای `cdacb951ad9e8e63a2b3d781befb28ea07d1e085`:
+روی کد مبنای `87138da8c76fdfe77dedb94dd711a462f6c3044d`:
 
-- [Contracts / repository checks](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073332): PASS.
-- [Android pilot build](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47108073254): Job اصلی Android شامل JUnit، Lint، Compile/Assemble تست‌ها و تولید APKهای Debug/Release موفق شد.
-- در آخرین بررسی، Job مستقل `room-instrumentation` هنوز در حال اجرای تست‌های Emulator بود؛ تا ثبت نتیجهٔ نهایی، M0 به‌عنوان Gate کامل علامت نمی‌خورد.
+- [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): PASS.
+- [Android pilot build — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608): JUnit PASS؛ Lint در آخرین بررسی در حال اجرا بود؛ Compile/Assemble هنوز شروع نشده بود.
+- Android Run #412 روی SHA نزدیک قبلی، JUnit و Lint را گذراند؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- Android Run #407 روی SHA قدیمی‌تر، Debug/Release APK و checksum را تولید و Artifact را بارگذاری کرد؛ این نتیجه به‌جای Build روی HEAD فعلی ثبت نمی‌شود.
+- تا پایان Build جاری و Instrumentation روی همان SHA، M0 بسته نمی‌شود.
 
 ## کارهای ممنوع تا عبور Gateها
 

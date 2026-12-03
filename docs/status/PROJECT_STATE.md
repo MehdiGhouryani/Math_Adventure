@@ -24,12 +24,15 @@
 
 ## نمای لحظه‌ای و گیت CI — 2026-12-04
 
-- آخرین SHA کدِ بررسی‌شده: `6d58165b26adbf5feb8e4a07ace336be50f75708` روی `main`.
-- Contracts: [Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803) — PASS.
-- Android: [Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894) — JUnit PASS؛ Lint در حال اجرا و Compile/Assemble هنوز تکمیل نشده بود.
-- PASS کامل Android و نتیجهٔ Instrumentation تا پایان اجرای همان SHA اعلام نمی‌شود.
-- Room v5 و Content Release فعال `world-1-0.37.0-draft-001` بدون تغییر مانده‌اند. محتوای World 1 همچنان Draft و نیازمند بازبینی آموزگار است؛ برش‌های World 2 نیز خارج از Runtime هستند.
-- مرجع اولویت‌ها [CURRENT_BACKLOG](CURRENT_BACKLOG.md)، مرجع فاز فنی [LOCAL_FIRST_ROADMAP](../architecture/implementation/LOCAL_FIRST_ROADMAP.md) و شواهد اجرا [LATEST_QA_AND_BUILD_REPORT](LATEST_QA_AND_BUILD_REPORT.md) است.
+- آخرین SHA کدِ بررسی‌شده: `87138da8c76fdfe77dedb94dd711a462f6c3044d` روی `main`.
+- Contracts: [Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593) — PASS.
+- Android: [Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) — JUnit PASS؛ Lint در آخرین بررسی در حال اجرا بود.
+- Android [Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895) روی کد UI، JUnit و Lint را با موفقیت گذراند؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- Build کامل Run #407 روی SHA قدیمی‌تر `d585b424` موفق بود؛ APK آن اجرا، تأیید Build برای HEAD فعلی محسوب نمی‌شود.
+- PASS کامل Android و نتیجهٔ Instrumentation روی SHA فعلی هنوز اعلام نمی‌شود.
+- Room v5 و Content Release فعال `world-1-0.37.0-draft-001` بدون تغییر مانده‌اند. محتوای World 1 همچنان Draft و نیازمند بازبینی آموزگار است.
+- ممیزی Source Trace، ۱۶ هشدار در ۶ Activity را ثبت کرده است؛ دو رابطهٔ Skill Graph برای CNT-003/Section 1 و DAT-002/Section 2 اصلاح شدند. تصمیم دربارهٔ ۶ Activity باز به بررسی منبع/آموزگار موکول است.
+- نقشهٔ یادگیری اکنون کل ردیف درس را به‌عنوان محدودهٔ لمس ارائه می‌کند؛ قرارداد ایستا و تست Compose مربوط به این رفتار به‌روز شدند.
 
 ### تکمیل چرخهٔ Engagement — ENG-006 و ENG-007 — 2026-12-03
 

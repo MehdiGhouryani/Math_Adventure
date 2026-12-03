@@ -4,18 +4,19 @@
 
 ## آخرین گیت CI روی کد مبنا — 2026-12-04
 
-**کد مبنا:** `6d58165b26adbf5feb8e4a07ace336be50f75708`  
+**کد مبنا:** `87138da8c76fdfe77dedb94dd711a462f6c3044d`  
 **شاخه:** `main`  
 **نسخه:** Android 0.37.0 / Content Release `world-1-0.37.0-draft-001` / Room v5
 
-- [Contracts / repository checks — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803): **PASS**.
-- [Android pilot build — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894): JUnit **PASS**؛ Lint در حال اجرا و Compile/Assemble هنوز تکمیل نشده بود.
-- اعتبارسنجی محتوای World 1، هر ۴۹ Stage، ردیابی مهارت و کامپوننت، تراکم متن کودک‌محور و گیت‌های ایستای Android در Contracts موفق شدند.
-- نتیجهٔ کامل Android، APKها، checksum و Instrumentation تا پایان Run #406 **NOT VERIFIED** هستند؛ نتیجهٔ تست در SHA قبلی جایگزین این SHA نمی‌شود.
-- در برش محتوایی جاری، متن چهار مرحلهٔ درس شمارش اصلاح شد و ۱۲ ناسازگاری کامپوننت بین Stage Map و فعالیت‌های متصل رفع شد.
-- در Home، شروع درس جدید به اولین درس ناتمام هدایت می‌شود؛ جلسهٔ فعال Resume و پس از تکمیل مسیر، تمرین دوباره پیشنهاد می‌شود.
+- [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): **PASS**.
+- [Android pilot build — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود؛ Compile/Assemble هنوز شروع نشده بود.
+- [Android Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895): JUnit و Lint **PASS**؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- [Android Run #407](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47219593788) روی SHA قدیمی‌تر `d585b424`: Compile/Assemble، SHA-256 و بارگذاری APKها موفق شدند؛ این اجرا تأیید Build برای HEAD فعلی نیست.
+- گیت Contracts شامل اعتبارسنجی نقشهٔ پایه اول، ۴۹ Stage، ترتیب ۴۱ Activity، تراکم متن کودک‌محور و تست‌های ایستای Android با موفقیت گذشت.
+- نقشهٔ یادگیری: کل ردیف درس tappable است؛ تست Compose هدف ۳۶۰dp، RTL و Reduce Motion را پوشش می‌دهد.
+- دو رابطهٔ Skill Graph برای `CNT-003`/بخش ۱ و `DAT-002`/بخش ۲ اصلاح شدند. ممیزی Source Trace همچنان ۱۶ هشدار در ۶ Activity دارد؛ جزئیات و تصمیم محافظه‌کارانه در `WORLD_1_ACTIVITY_AUDIT_V0.3.md` ثبت شده است.
 - ۷ درس، ۴۱ Activity، ۴۹ Stage، شناسه‌های پایدار، Content Release فعال و Room v5 حفظ شده‌اند.
-- تمام محتوای ۴۱ Activity و ۴۹ Stage همچنان Draft و نیازمند بازبینی آموزگار است؛ PASS فنی به معنی تأیید آموزشی نیست.
+- تمام محتوای ۴۱ Activity و ۴۹ Stage همچنان Draft است؛ PASS فنی به معنی تأیید آموزشی نیست.
 
 ---
 

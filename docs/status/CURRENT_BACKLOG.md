@@ -1,7 +1,7 @@
 # بک‌لاگ جاری و نقشهٔ بستن فازها — Math Adventure v0.37
 
 آخرین ممیزی: ۴ دسامبر ۲۰۲۶  
-SHA آخرین کدِ مبنای این ممیزی: `6d58165b26adbf5feb8e4a07ace336be50f75708`  
+SHA آخرین کدِ مبنای این ممیزی: `87138da8c76fdfe77dedb94dd711a462f6c3044d`  
 شاخهٔ هدف: `main`
 
 این سند مرجع اولویت و ترتیب اجرای کارهای باز است. هدف، زیادکردن قابلیت‌ها نیست؛ هدف، بستن گیت‌ها، رفع بدهی فنیِ قابل‌اندازه‌گیری و تکمیل محتوای قابل‌تأیید است.
@@ -36,17 +36,20 @@ SHA آخرین کدِ مبنای این ممیزی: `6d58165b26adbf5feb8e4a07ace
 
 ### وضعیت CI روی کد مبنا — ۴ دسامبر ۲۰۲۶
 
-- کد مبنا: `6d58165b26adbf5feb8e4a07ace336be50f75708` روی `main`.
-- [Contracts / repository checks — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885803): **PASS**؛ اعتبارسنجی ۴۹ مرحله، ردیابی Skill/Activity/Component، متن کودک‌محور و تست‌های ایستای Android موفق شدند.
-- [Android pilot build — Run #406](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47218885894): JUnit **PASS**؛ Android Lint در آخرین بررسی **in_progress** و Assemble/Compile هنوز در صف اجرا بود.
-- تا پایان Lint، Compile/Assemble و تست‌های دستگاهی، PASS کامل Android یا تأیید نهایی UX/Accessibility اعلام نمی‌شود.
+- کد مبنا: `87138da8c76fdfe77dedb94dd711a462f6c3044d` روی `main`.
+- [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): **PASS**؛ اعتبارسنجی نقشهٔ پایه اول، ترتیب فعالیت‌ها، هفت Stage، آزمون‌های ایستا و گیت‌های مخزن موفق شدند.
+- [Android pilot build — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود؛ Compile/Assemble هنوز شروع نشده بود.
+- در [Android Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895)، JUnit و Lint موفق شدند؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
+- [Android Run #407](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47219593788) روی SHA قدیمی‌تر `d585b424`، Compile/Assemble، SHA-256 و بارگذاری APKها را با موفقیت انجام داد؛ این نتیجه جایگزین Build روی SHA فعلی نیست.
+- PASS کامل Android روی SHA فعلی و اجرای Instrumentation هنوز ثبت نشده است.
 
 ### تغییرات آخرین برش
 
-- متن و راهنمای چهار مرحلهٔ درس شمارش با تعامل واقعی فعالیت هماهنگ شد؛ هدف Subitizing بدون لمس تک‌تک اشیا حفظ شد.
-- ۱۲ ناسازگاری `componentIds` در نقشهٔ مراحل با کامپوننت‌های فعالیت‌های متصل اصلاح شد؛ validator اکنون این تطابق را برای همهٔ ۳۵ مرحلهٔ فعالیت‌محور کنترل می‌کند.
-- CTA صفحهٔ خانه اکنون به اولین درس ناتمام می‌رود؛ جلسهٔ فعال Resume می‌شود و پس از تکمیل همهٔ درس‌ها تمرین دوباره پیشنهاد می‌شود.
-- ۷ درس، ۴۱ Activity، ۴۹ Stage، شناسه‌ها، Content Release و Room v5 بدون تغییر باقی ماندند.
+- کل ردیف هر درس در نقشهٔ یادگیری اکنون محدودهٔ لمس دارد؛ تست Compose عرض هدف لمس را در ۳۶۰dp و RTL بررسی می‌کند.
+- قرارداد ایستای نقشه با رفتار واقعی `clickable` هم‌راستا شد؛ فعال‌بودن مسیر غیرقفل‌دار حفظ شده است.
+- دو رابطهٔ معتبر Skill Graph برای `CNT-003` در بخش ۱ و `DAT-002` در بخش ۲ اصلاح شد.
+- ممیزی Source Trace پس از این اصلاح، ۱۶ هشدار در ۶ Activity را نشان می‌دهد؛ موارد حل‌نشده در گزارش ممیزی ثبت شده‌اند و بدون تأیید منبع/آموزگار بازنویسی نمی‌شوند.
+- ۷ درس، ۴۱ Activity، ۴۹ Stage، شناسه‌ها، Content Release و Room v5 حفظ شده‌اند.
 
 ## ۳. دو مسیر فازی که باید همگام بمانند
 
@@ -54,7 +57,7 @@ SHA آخرین کدِ مبنای این ممیزی: `6d58165b26adbf5feb8e4a07ace
 
 | فاز | محدوده | وضعیت واقعی | Gate باقی‌مانده |
 |---|---|---|---|
-| M0 | Build، Toolchain و Room | Contracts #406 و JUnit #406 موفق؛ Lint/Assemble در حال اجرا | پایان کامل Android CI و Instrumentation روی همان SHA |
+| M0 | Build، Toolchain و Room | Contracts #413، JUnit #413 و Lint #412 موفق؛ Lint #413/Assemble جاری | پایان کامل Android CI و Instrumentation روی همان SHA |
 | M1 | Learning Graph | پیاده‌سازی شده؛ چرخهٔ منبعی حفظ شده | بازبینی متخصص و تصمیم مستند، بدون اصلاح خودکار |
 | M2 | Activity Engine و Rendererها | هستهٔ Domain/Renderer/Validator پیاده‌سازی شده | اجرای کامل تست‌های Compose/Room و رگرسیون روی Emulator |
 | M3 | Local Learning Evidence | شواهد تلاش و پاسخ از Mastery جدا شده | حفظ سیاست بدون درصد/تسلط خودکار |
