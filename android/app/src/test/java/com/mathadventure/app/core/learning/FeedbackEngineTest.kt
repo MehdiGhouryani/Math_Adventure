@@ -73,7 +73,134 @@ fun feedbackEngineChecks() {
     val invalidFeedback = FeedbackEngine.createInputGuidance(total, EvaluationResult.INVALID)
     check(invalidFeedback.kind == FeedbackKind.INVALID_RESPONSE && invalidFeedback.retryAllowed)
 
-    println("FEEDBACK ENGINE: PASS (7 prompt strategies, transient input states, retry and success)")
+
+    fun assertReview(
+        prompt: ActivityPrompt,
+        response: ActivityResponse,
+        expectedAnswer: ExpectedAnswer,
+        expectedKind: FeedbackKind,
+        strategyFragment: String,
+    ) {
+        val presentation = FeedbackEngine.create(task(prompt, expectedAnswer), attempt(response))
+        check(presentation.kind == expectedKind) { "Unexpected feedback kind for $prompt: \${presentation.kind}" }
+        check(presentation.retryAllowed) { "Incorrect answers must remain retryable" }
+        check(presentation.messageFa == "متن عمومی قدیمی") { "Authored feedback must be preserved" }
+        check(presentation.strategyFa?.contains(strategyFragment) == true) { "Missing strategy fragment '$strategyFragment' for $prompt" }
+    }
+
+    assertReview(
+        ActivityPrompt.MakeQuantity(listOf("leaf-1", "leaf-2", "leaf-3"), 2, "leaf.token"),
+        ActivityResponse.OrderedIds(listOf("leaf-1")),
+        ExpectedAnswer.QuantitySelection(2),
+        FeedbackKind.COUNT_SEQUENCE_REVIEW,
+        "برگ جداگانه",
+    )
+    assertReview(
+        ActivityPrompt.TraceNumber(3),
+        ActivityResponse.NumberTrace(emptyList()),
+        ExpectedAnswer.NumberTrace(3),
+        FeedbackKind.NUMBER_TRACE_REVIEW,
+        "نقطهٔ سبز",
+    )
+    assertReview(
+        ActivityPrompt.CompareLengths(2, 4, "نوار اول", "نوار دوم", "کدام بلندتر است؟", listOf("left", "right", "equal")),
+        ActivityResponse.ExactChoice("equal"),
+        ExpectedAnswer.ExactChoice(setOf("right")),
+        FeedbackKind.LENGTH_COMPARISON_REVIEW,
+        "انتهای دو نوار",
+    )
+    assertReview(
+        ActivityPrompt.SortLengths(
+            listOf(
+                ActivityPrompt.LengthSortItem("short", "کوتاه", 1),
+                ActivityPrompt.LengthSortItem("medium", "متوسط", 2),
+                ActivityPrompt.LengthSortItem("long", "بلند", 3),
+            ),
+            "از کوتاه به بلند مرتب کن",
+        ),
+        ActivityResponse.OrderedIds(listOf("medium", "short", "long")),
+        ExpectedAnswer.OrderedIds(listOf("short", "medium", "long")),
+        FeedbackKind.LENGTH_SORT_REVIEW,
+        "اول کوتاه‌ترین",
+    )
+    assertReview(
+        ActivityPrompt.DataGrid(
+            categories = listOf(DataCategory("fruit", "میوه", 2)),
+            questionFa = "چند میوه داریم؟",
+            targetCategoryId = "fruit",
+            answerOptions = listOf(1, 2, 3),
+        ),
+        ActivityResponse.NumericValue(1),
+        ExpectedAnswer.NumericValue(setOf(2)),
+        FeedbackKind.DATA_REVIEW,
+        "نام دسته",
+    )
+    assertReview(
+        ActivityPrompt.ShapeQuestion("triangle", "corners", listOf("3", "4")),
+        ActivityResponse.ExactChoice("4"),
+        ExpectedAnswer.ExactChoice(setOf("3")),
+        FeedbackKind.SHAPE_REVIEW,
+        "نقطه‌هایی را پیدا کن",
+    )
+    assertReview(
+        ActivityPrompt.StoryChoice(
+            storyFa = "دو سیب به سبد اضافه شد",
+            questionFa = "چه اتفاقی افتاد؟",
+            options = listOf(
+                StoryChoiceOption("add", "اضافه شد", "addition"),
+                StoryChoiceOption("remove", "کم شد", "subtraction"),
+            ),
+        ),
+        ActivityResponse.ExactChoice("remove"),
+        ExpectedAnswer.ExactChoice(setOf("add")),
+        FeedbackKind.STORY_MODEL_REVIEW,
+        "چیزی به گروه اضافه می‌شود",
+    )
+    assertReview(
+        ActivityPrompt.CategorySort(
+            itemAssetId = "leaf.token",
+            itemLabelFa = "برگ",
+            questionFa = "برگ کجا قرار می‌گیرد؟",
+            categories = listOf(SortCategory("plants", "گیاهان"), SortCategory("animals", "جانوران")),
+            items = listOf(SortItem("leaf-1", "leaf.token", "برگ", "plants")),
+        ),
+        ActivityResponse.CategoryAssignments(mapOf("leaf-1" to "animals")),
+        ExpectedAnswer.CategoryAssignments(mapOf("leaf-1" to "plants")),
+        FeedbackKind.CATEGORY_SORT_REVIEW,
+        "ویژگی مهم شیء",
+    )
+
+    val leafComparison = FeedbackEngine.create(
+        task(
+            ActivityPrompt.CompareSets(2, 3, "leaf.token", "گروه اول", "گروه دوم", listOf("left_more", "right_more", "equal")),
+            ExpectedAnswer.ExactChoice(setOf("right_more")),
+        ),
+        attempt(ActivityResponse.ExactChoice("equal")),
+    )
+    check(leafComparison.strategyFa!!.contains("برگ‌ها را یکی‌یکی"))
+
+    val leafSequence = FeedbackEngine.create(
+        task(
+            ActivityPrompt.CountSequence(listOf("leaf-1", "leaf-2"), "leaf.token"),
+            ExpectedAnswer.UniqueIds(setOf("leaf-1", "leaf-2")),
+        ),
+        attempt(ActivityResponse.OrderedIds(listOf("leaf-2", "leaf-1"))),
+    )
+    check(leafSequence.strategyFa!!.contains("هر برگ را"))
+
+    val leafCombine = FeedbackEngine.create(
+        task(ActivityPrompt.CombineGroups(2, 1, "leaf.token", listOf(2, 3, 4)), ExpectedAnswer.NumericValue(setOf(3))),
+        attempt(ActivityResponse.NumericValue(2)),
+    )
+    check(leafCombine.strategyFa!!.contains("برگ‌های گروه دوم"))
+
+    val pointRemoval = FeedbackEngine.create(
+        task(ActivityPrompt.RemoveObjects(4, 1, "grid.point", listOf(2, 3, 4)), ExpectedAnswer.NumericValue(setOf(3))),
+        attempt(ActivityResponse.NumericValue(4)),
+    )
+    check(pointRemoval.strategyFa!!.contains("نقطه‌های برداشته‌شده"))
+
+    println("FEEDBACK ENGINE: PASS (15 prompt strategies, object-specific guidance, transient states and retry)")
 }
 
 class FeedbackEngineTest {
