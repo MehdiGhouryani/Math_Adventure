@@ -79,6 +79,20 @@ def main() -> None:
     assert "2 -> beadResult == EvaluationResult.CORRECT" in screen
     assert "5 -> guidedComplete" in screen
     assert "6 -> transferComplete" in screen
+
+    # The native preview must follow the canonical seven-stage learning map.
+    visual_stage = stage_components.split("internal fun VisualModelStageContent()", 1)[1].split("@Composable", 1)[0]
+    symbol_stage = stage_components.split("internal fun SymbolStageContent()", 1)[1].split("@Composable", 1)[0]
+    guided_stage = stage_components.split("internal fun GuidedPracticeStageContent(", 1)[1].split("@Composable", 1)[0]
+    transfer_stage = stage_components.split("internal fun TransferStageContent(", 1)[1].split("@Composable", 1)[0]
+    assert "پنج برگ تازه" in visual_stage and "FiveFrame(filledCount = 5)" in visual_stage
+    assert "FingerModel(raisedFingers = 5)" in visual_stage
+    assert "PersianNumeralCard(value = 5" in symbol_stage
+    assert "لازم نیست مهره‌ها را لمس کنی" in guided_stage
+    assert "CountingBoard(" not in guided_stage and "onTap" not in guided_stage
+    assert "NumberChoiceRow" not in transfer_stage and "answer:" not in transfer_stage
+    assert "CountingBoardMode.COUNT_SEQUENCE" in transfer_stage
+    assert "guidedRecognitionResult" in screen and "transferNumberResult" not in screen
     assert "tapOrderMatters" not in implementation  # order is intentionally not an acceptance rule
     assert "import androidx.room" not in implementation and "MathAdventureDatabase" not in implementation
     assert "internal fun CountingVerticalSliceScreen(" in screen
