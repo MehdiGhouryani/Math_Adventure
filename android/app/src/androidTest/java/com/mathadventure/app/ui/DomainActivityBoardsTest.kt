@@ -1134,11 +1134,12 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNode(hasContentDescription("پنل بازخورد پایین", substring = true)).assertExists()
+        composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر نگاه کن").assertExists()
         composeRule.onAllNodesWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertCountEquals(0)
         composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی").assertHeightIsAtLeast(48.dp).performClick()
-        composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertExists()
+        composeRule.onNodeWithContentDescription("پنل بازخورد پایین").assert(hasStateDescription("روش پیشنهادی باز است"))
+        composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").performScrollTo().assertExists()
         composeRule.onNodeWithContentDescription("بستن روش پیشنهادی").assertExists()
     }
 
@@ -1224,16 +1225,24 @@ class DomainActivityBoardsTest {
             }
         }
 
-        val panel = composeRule.onNode(hasContentDescription("پنل بازخورد پایین", substring = true))
+        val panel = composeRule.onNodeWithContentDescription("پنل بازخورد پایین")
         panel.assertExists()
         val panelHeight = panel.fetchSemanticsNode().boundsInRoot.height
         assertTrue("feedback panel must stay within its 132dp viewport at density 1", panelHeight <= 132f)
+        panel.assert(hasStateDescription("روش پیشنهادی بسته است"))
+        composeRule.onAllNodesWithText(
+            "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن."
+        ).assertCountEquals(0)
         composeRule.onNode(hasScrollAction()).assertExists()
         composeRule.onNodeWithText("راهنمایی بعدی").assertExists()
         composeRule.onNodeWithText("یک‌بار دیگر با دقت نگاه کن").assertExists()
+        composeRule.onNodeWithContentDescription("نمایش روش پیشنهادی")
+            .performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        panel.assert(hasStateDescription("روش پیشنهادی باز است"))
+        composeRule.onNodeWithContentDescription("بستن روش پیشنهادی").assertExists()
         composeRule.onNodeWithText(
             "اشیا را یکی‌یکی جابه‌جا کن، هرکدام را در یک جای مشخص بگذار و پس از پایان شمارش، تعداد را دوباره از ابتدا مرور کن."
-        ).assertExists()
+        ).performScrollTo().assertExists()
     }
 
     @Test
