@@ -67,6 +67,17 @@ def main():
   fail('compare visual stage must describe the linked DataGrid rows, not one-to-one pairing')
  if 'جفت' in compare_stage['childPromptFa'] or 'جفت' in compare_stage['narrativeFa']:
   fail('compare visual stage still describes pairing instead of reading the linked DataGrid')
+ compare_pairing_stage=next(x for x in compare_lesson['stageMap'] if x['stageId']=='hands_on')
+ pairing_activity=next(x for x in compare_lesson['activities'] if x['activityId']=='g1-compare-sets-001-a1')
+ pairing_prompt=pairing_activity['interaction']['promptData']
+ if pairing_activity.get('stageId')!='hands_on' or pairing_activity['interaction'].get('type')!='compare_sets' or pairing_prompt.get('leftCount')!=3 or pairing_prompt.get('rightCount')!=3 or pairing_activity['answerKey'].get('expected')!='equal':
+  fail('compare hands-on activity must remain the three-versus-three equality PairingBoard task')
+ if not all(token in pairing_activity['instruction']['textFa'] for token in ('گروه اول','گروه دوم','ثبت مقایسه')) or 'پاسخ مناسب را انتخاب کن' in pairing_activity['instruction']['textFa']:
+  fail('compare hands-on instruction must explain the real first-side/paired-second-side tap flow and submission')
+ if not all(token in compare_pairing_stage['experienceFa'] for token in ('گروه اول','گروه دوم','جفت')) or 'ثبت مقایسه' not in compare_pairing_stage['experienceFa']:
+  fail('compare hands-on stage must explain how to build and submit one-to-one pairs')
+ if 'تمرین مکمل' not in compare_lesson['objectiveFa'] or 'جدول ساده' not in compare_lesson['objectiveFa']:
+  fail('compare lesson objective must distinguish the primary comparison goal from the complementary data-table task')
  compare_stages={item['stageId']:item for item in compare_lesson['stageMap']}
  compare_activities={item['activityId']:item for item in compare_lesson['activities']}
  guided_compare=compare_activities['g1-compare-sets-001-a3']
