@@ -253,6 +253,12 @@ def main():
  number_build=next(x for x in lessons if x['lessonId']=='g1-number-build-001')
  number_build_stages={x['stageId']:x for x in number_build['stageMap']}
  number_build_activities={x['activityId']:x for x in number_build['activities']}
+ if 'هدف اصلی' not in number_build['objectiveFa'] or 'تمرین مکمل' not in number_build['objectiveFa'] or 'ساخت مثلث' not in number_build['objectiveFa'] or 'خواندن جدول' not in number_build['objectiveFa']:
+  fail('number-build lesson objective must distinguish the core number-five goal from complementary geometry/data practice')
+ if 'هدف اصلی' not in number_build_stages['hands_on']['objectiveFa'] or 'تمرین مکمل' not in number_build_stages['hands_on']['objectiveFa']:
+  fail('number-build hands-on stage must distinguish combining five from supplementary shape construction')
+ if 'هدف اصلی' not in number_build_stages['guided_practice']['objectiveFa'] or 'تمرین مکمل' not in number_build_stages['guided_practice']['objectiveFa']:
+  fail('number-build guided stage must distinguish finger quantity representation from complementary data reading')
  geometry_stage=number_build_stages['visual_representation']
  geometry_activity=number_build_activities['g1-number-build-001-a5']
  if geometry_activity['interaction']['promptData'].get('shapeId')!='triangle' or geometry_activity['answerKey'].get('expected')!='3':
