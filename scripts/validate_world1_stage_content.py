@@ -176,6 +176,14 @@ def main():
   fail('combine-remove transfer stage must distinguish subtraction transfer from independent pattern/geometry/data tasks')
  if 'a1 برای SUB-001' not in transfer_stage['evidencePlanFa'] or 'a4 برای PAT-001' not in transfer_stage['evidencePlanFa'] or 'a5 برای GEO-003' not in transfer_stage['evidencePlanFa'] or 'a7 برای DAT-001' not in transfer_stage['evidencePlanFa']:
   fail('combine-remove transfer evidence must keep the four activity skill traces independent')
+ pattern_review=next(x for x in combine_remove['activities'] if x['activityId']=='g1-combine-remove-001-a4')
+ pattern_review_data=pattern_review['interaction']['promptData']
+ if pattern_review_data.get('sequence')!=['leaf','leaf','star','leaf','leaf'] or pattern_review['answerKey'].get('expected')!='star':
+  fail('combine-remove pattern review must preserve the authored leaf-leaf-star sequence and next-item answer')
+ if 'چه شکلی پس از این ردیف می‌آید؟' not in pattern_review['instruction']['textFa']:
+  fail('combine-remove pattern review instruction must ask for the next shape, not the repeating unit')
+ if 'چهار کارت مستقل' not in transfer_stage['experienceFa'] or 'پاسخ، بازخورد و پیشرفت هر کارت جدا ثبت می‌شود' not in transfer_stage['interactionPlanFa']:
+  fail('combine-remove transfer stage must explain its four independent review cards')
  counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
  counting_activities={x['activityId']:x for x in counting['activities']}
  counting_stages={x['stageId']:x for x in counting['stageMap']}
