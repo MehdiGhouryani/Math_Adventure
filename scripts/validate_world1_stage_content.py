@@ -94,7 +94,7 @@ def main():
  if 'مثلث چند ضلع دارد؟' not in geometry_stage['childPromptFa'] or 'مثلث' not in geometry_stage['narrativeFa']:
   fail('number-build visual stage copy must describe the linked triangle side-count task')
  hands_on_stage=number_build_stages['hands_on']
- if 'نقطه‌های مشخص‌شده' not in hands_on_stage['childPromptFa'] or 'شکل' not in hands_on_stage['successFeedbackFa']:
+ if 'نقطه‌های شکل' not in hands_on_stage['childPromptFa'] or 'شکل' not in hands_on_stage['successFeedbackFa']:
   fail('number-build hands-on stage must acknowledge both combining groups and building a shape')
  guided_number_stage=number_build_stages['guided_practice']
  if 'ردیف دانه‌ها' not in guided_number_stage['childPromptFa'] or 'فقط ردیف' not in guided_number_stage['hintFa']:
