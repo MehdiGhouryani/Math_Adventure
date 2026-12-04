@@ -162,6 +162,18 @@ def main() -> None:
             second_hints = [str(a.get("hints", [{}, {}])[1].get("textFa", "")).strip() for a in candidates]
             if any(not value for value in second_hints) or len(set(second_hints)) != expected_count:
                 fail(f"{lesson_id}: second hints must respond to each distinct task")
+            first_hints = [str(a.get("hints", [{}, {}])[0].get("textFa", "")).strip() for a in candidates]
+            if any(not value for value in first_hints) or len(set(first_hints)) != expected_count:
+                fail(f"{lesson_id}: first hints must be specific to each task")
+            correct_feedback = [str(a.get("feedback", {}).get("correctTextFa", "")).strip() for a in candidates]
+            if any(not value for value in correct_feedback) or len(set(correct_feedback)) != expected_count:
+                fail(f"{lesson_id}: correct feedback must acknowledge each distinct task")
+
+        if lesson_id == "g1-world2-number-trace-1-2-001":
+            trace_explanations = [str(a.get("feedback", {}).get("explanationFa", "")).strip() for a in candidates]
+            trace_hints = [tuple(str(h.get("textFa", "")).strip() for h in a.get("hints", [])) for a in candidates]
+            if len(set(trace_explanations)) != expected_count or len(set(trace_hints)) != expected_count:
+                fail("number trace feedback and hints must name the numeral being traced")
 
         # Protect the authored Activity -> Stage contract for slices whose stages
         # were recently reconciled against their actual Candidate interactions.
