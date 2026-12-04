@@ -15,6 +15,7 @@ This folder contains the World 1 content book, authoring and production plans, s
 
 ## Next-release World 1 candidate slices
 
+- [Section 1 — pattern construction](vertical_slices/world-1-section-01/g1-pattern-build-001/README.md) — a draft `PAT-001` construction interaction with ordered slots, undo/reset and persisted draft; intentionally excluded from the active pack until a post-0.38 release and educator/source review.
 - [Section 5 — subtraction before transfer](vertical_slices/world-1-section-05/g1-combine-remove-sub-001/README.md) — three draft `SUB-001` activities (hands-on, guided practice, near transfer), with a schema-checked seven-stage Release proposal; intentionally excluded from the active pack until a post-0.38 release and educator/source review.
 
 ## Release status

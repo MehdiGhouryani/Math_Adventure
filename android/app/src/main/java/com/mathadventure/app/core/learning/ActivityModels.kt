@@ -37,6 +37,10 @@ sealed interface ActivityPrompt {
         val questionFa: String = "کدام شکل بعد از این می‌آید؟",
         /** Human-readable labels keyed by stable answer option IDs; empty keeps the visual glyph choices. */
         val answerLabels: Map<String, String> = emptyMap(),
+        /** Optional build mode: learner places a repeated unit into ordered slots instead of choosing one tile. */
+        val constructionLength: Int? = null,
+        /** Individual source tiles; duplicates are intentional and each index is independently movable. */
+        val constructionTiles: List<String> = emptyList(),
     ) : ActivityPrompt
 
     data class CompareSets(

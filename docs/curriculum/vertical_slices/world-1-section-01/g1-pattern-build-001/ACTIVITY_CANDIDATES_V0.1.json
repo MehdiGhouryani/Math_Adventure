@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-pattern-001",
+  "noteFa": "این Candidate یک تجربهٔ واقعی چیدن الگو را برای Release بعد از ۰٫۳۸ پیشنهاد می‌کند. به Pilot Pack فعال متصل نیست و Activity فعلی/تاریخچهٔ آن را تغییر نمی‌دهد.",
+  "activities": [
+    {
+      "activityId": "g1-pattern-build-foundation-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "PatternStrip",
+        "PatternConstructionBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد دیداری دوشکلی را با قطعه‌ها دو بار بسازد و ترتیب تکرار را حفظ کند.",
+      "instruction": {
+        "textFa": "واحد برگ و ستاره را ببین؛ چهار جایگاه را با همین ترتیب کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star"
+          ],
+          "constructionLength": 4,
+          "constructionTiles": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "heart"
+          ],
+          "answerOptions": [
+            "leaf|star|leaf|star",
+            "leaf|leaf|star|star",
+            "star|leaf|star|leaf"
+          ],
+          "questionFa": "قطعه‌ها را از روی واحد برگ و ستاره بچین."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf|star|leaf|star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-pattern-build-foundation-a1-h1",
+          "level": 1,
+          "textFa": "دو قطعهٔ نخست را با هم ببین؛ این یک واحد است."
+        },
+        {
+          "hintId": "g1-pattern-build-foundation-a1-h2",
+          "level": 2,
+          "textFa": "واحد را به همان ترتیب دوباره بچین: برگ، سپس ستاره."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ واحد برگ و ستاره را دو بار به ترتیب ساختی.",
+        "incorrectTextFa": "به واحد برگ و ستاره نگاه کن؛ ترتیب قطعه‌ها را از آغاز بررسی کن.",
+        "explanationFa": "کودک قطعه‌های مستقل را در جایگاه‌های مرتب می‌چیند؛ ترتیب ثبت‌شده، ساخت دو چرخه از واحد تکرار را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w1_pattern_two_shape_physical_like_construction",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          1
+        ],
+        "printedPages": [
+          3,
+          7
+        ],
+        "sourceType": "original_product_content",
+        "note": "تعامل و توالی این Candidate تألیف پیشنهادی Math Adventure است و به تمرین مشخصی از کتاب نسبت داده نمی‌شود؛ صفحات فقط هم‌راستاسازی کاری بر اساس MA-02 v0.4 هستند و PDF اصلی در این ممیزی مستقلاً بررسی نشده است."
+      }
+    }
+  ]
+}

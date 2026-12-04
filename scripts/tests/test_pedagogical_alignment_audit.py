@@ -434,5 +434,48 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertFalse(integration["migrateAttemptsOrDrafts"])
 
 
+
+    def test_world1_pattern_construction_candidate_is_schema_valid_and_release_isolated(self):
+        schema = json.loads(
+            (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")
+        )
+        candidate_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-01"
+            / "g1-pattern-build-001" / "ACTIVITY_CANDIDATES_V0.1.json"
+        )
+        candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+        pilot = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "pilot_pack_01.sample.json").read_text(encoding="utf-8")
+        )
+        active_ids = {
+            activity["activityId"]
+            for lesson in pilot["lessons"]
+            for activity in lesson["activities"]
+        }
+        self.assertEqual(candidate["status"], "design_draft_not_for_production")
+        self.assertEqual(candidate["lessonId"], "g1-pattern-001")
+        self.assertEqual(len(candidate["activities"]), 1)
+        activity = candidate["activities"][0]
+        self.assertEqual(activity["stageId"], "hands_on")
+        self.assertNotIn(activity["activityId"], active_ids)
+        errors = sorted(
+            Draft202012Validator(schema).iter_errors(activity),
+            key=lambda error: list(error.path),
+        )
+        self.assertEqual(errors, [], "Pattern construction candidate violates activity.schema.json")
+        prompt = activity["interaction"]["promptData"]
+        self.assertEqual(prompt["constructionLength"], 4)
+        self.assertEqual(prompt["repeatingUnit"], ["leaf", "star"])
+        expected = "|".join(prompt["repeatingUnit"][i % len(prompt["repeatingUnit"])] for i in range(prompt["constructionLength"]))
+        self.assertEqual(activity["answerKey"]["expected"], expected)
+        self.assertIn(expected, prompt["answerOptions"])
+        for value in set(expected.split("|")):
+            self.assertGreaterEqual(
+                prompt["constructionTiles"].count(value),
+                expected.split("|").count(value),
+            )
+        self.assertEqual(activity["skillIds"], ["MA-G1-PAT-001"])
+
 if __name__ == "__main__":
     unittest.main()

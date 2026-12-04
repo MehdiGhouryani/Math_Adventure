@@ -169,7 +169,22 @@ internal object ActivityAnswerOptionsValidator {
                     // Older authored prompts may not declare a repeating unit. Preserve
                     // compatibility for those records; enforce whole-sequence consistency
                     // whenever the author explicitly supplies the unit.
-                    if (unit.isNotEmpty()) {
+                    if (prompt.constructionLength != null) {
+                        val targetLength = prompt.constructionLength
+                        val expectedSequence = if (unit.isEmpty() || targetLength !in 2..8) {
+                            null
+                        } else {
+                            List(targetLength) { unit[it % unit.size] }.joinToString("|")
+                        }
+                        if (expectedSequence == null ||
+                            expected !is ExpectedAnswer.ExactChoice ||
+                            expected.acceptedValues != setOf(expectedSequence)
+                        ) {
+                            errors += "پاسخ ساخت الگو $activityId باید با تکرار کامل واحد اعلام‌شده برابر باشد."
+                        } else if (expectedSequence !in prompt.answerOptions) {
+                            errors += "توالی صحیح ساخته‌شده در گزینه‌های معتبر $activityId ثبت نشده است."
+                        }
+                    } else if (unit.isNotEmpty()) {
                         if (unit.size !in 1..4 || prompt.sequence.isEmpty()) {
                             errors += "واحد تکرار و دنبالهٔ الگوی $activityId باید معتبر باشند."
                         } else {

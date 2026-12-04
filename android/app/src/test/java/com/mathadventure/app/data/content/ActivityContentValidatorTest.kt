@@ -78,6 +78,35 @@ class ActivityContentValidatorTest {
         assertTrue(validate(eight, ExpectedAnswer.NumericValue(setOf(8))).any { it.contains("five-plus") })
     }
 
+
+    @Test
+    fun patternConstructionRequiresCompleteOrderedRepeatingUnit() {
+        val expectedSequence = "leaf|star|leaf|star"
+        val prompt = ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "star"),
+            answerOptions = listOf(
+                expectedSequence,
+                "leaf|leaf|star|star",
+                "star|leaf|star|leaf",
+            ),
+            repeatingUnit = listOf("leaf", "star"),
+            questionFa = "قطعه‌ها را از روی واحد برگ و ستاره بچین.",
+            constructionLength = 4,
+            constructionTiles = listOf("leaf", "star", "leaf", "star", "heart"),
+        )
+        val validErrors = validate(prompt, ExpectedAnswer.ExactChoice(setOf(expectedSequence)))
+        assertTrue(validErrors.toString(), validErrors.isEmpty())
+        assertFalse(
+            validate(prompt, ExpectedAnswer.ExactChoice(setOf("leaf|leaf|star|star"))).isEmpty(),
+        )
+        assertFalse(
+            validate(
+                prompt.copy(constructionTiles = listOf("leaf", "star", "heart")),
+                ExpectedAnswer.ExactChoice(setOf(expectedSequence)),
+            ).isEmpty(),
+        )
+    }
+
     @Test
     fun languagePatternMayUseStableLabelIdsForTheRepeatingUnitDescription() {
         val prompt = ActivityPrompt.ContinuePattern(

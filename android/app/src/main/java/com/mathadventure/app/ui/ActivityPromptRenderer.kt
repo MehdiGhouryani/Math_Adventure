@@ -275,13 +275,25 @@ internal fun ActivityPromptRenderer(
                 if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, "بعدش چی می‌آید؟", prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 PatternStrip(prompt.sequence, prompt.repeatingUnit)
-                PatternChoiceBoard(
-                    options = prompt.answerOptions,
-                    answerLabels = prompt.answerLabels,
-                    enabled = !isCurrentCorrect && isInputEnabled,
-                    onSelect = onSubmitChoice,
-                    selectionKey = prompt.questionFa,
-                )
+                if (prompt.constructionLength != null) {
+                    PatternConstructionBoard(
+                        tiles = prompt.constructionTiles,
+                        targetLength = prompt.constructionLength,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        initialDraft = interactionDraft,
+                        onDraftChanged = onInteractionDraftChanged,
+                        onComplete = onSubmitChoice,
+                        selectionKey = prompt.questionFa,
+                    )
+                } else {
+                    PatternChoiceBoard(
+                        options = prompt.answerOptions,
+                        answerLabels = prompt.answerLabels,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSelect = onSubmitChoice,
+                        selectionKey = prompt.questionFa,
+                    )
+                }
             }
             is ActivityPrompt.CompareSets -> {
                 val copy = compareSetsPromptCopy(prompt.leftCount, prompt.rightCount)

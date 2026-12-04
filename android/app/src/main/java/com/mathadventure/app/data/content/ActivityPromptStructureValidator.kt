@@ -43,6 +43,32 @@ internal object ActivityPromptStructureValidator {
                             errors += "واحد تکرار فعالیت $activityId با ابتدای الگو سازگار نیست."
                         }
                     }
+                    val constructionRequested = prompt.constructionLength != null || prompt.constructionTiles.isNotEmpty()
+                    if (constructionRequested) {
+                        val targetLength = prompt.constructionLength
+                        if (targetLength == null || targetLength !in 2..8) {
+                            errors += "طول الگوی قابل‌چیدن در $activityId باید بین ۲ تا ۸ قطعه باشد."
+                        }
+                        if (prompt.repeatingUnit.isEmpty()) {
+                            errors += "ساخت الگو در $activityId به واحد تکرار نیاز دارد."
+                        }
+                        if (prompt.constructionTiles.size !in 2..12 ||
+                            prompt.constructionTiles.any { it !in setOf("leaf", "star", "heart") }
+                        ) {
+                            errors += "مخزن قطعه‌های الگو در $activityId باید ۲ تا ۱۲ قطعهٔ تصویری معتبر داشته باشد."
+                        }
+                        if (targetLength != null && targetLength in 2..8 && prompt.repeatingUnit.isNotEmpty()) {
+                            if (prompt.constructionTiles.size < targetLength) {
+                                errors += "تعداد قطعه‌های در دسترس $activityId از جایگاه‌های الگو کمتر است."
+                            }
+                            val requiredCounts = List(targetLength) { prompt.repeatingUnit[it % prompt.repeatingUnit.size] }
+                                .groupingBy { it }.eachCount()
+                            val availableCounts = prompt.constructionTiles.groupingBy { it }.eachCount()
+                            if (requiredCounts.any { (value, count) -> (availableCounts[value] ?: 0) < count }) {
+                                errors += "قطعه‌های لازم برای ساخت واحد تکرار در $activityId به تعداد کافی موجود نیستند."
+                            }
+                        }
+                    }
                 }
                 is ActivityPrompt.MakeQuantity -> {
                     if (prompt.objectIds.size !in 2..20) errors += "ساخت تعداد $activityId باید ۲ تا ۲۰ شیء در دسترس داشته باشد."

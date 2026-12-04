@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -191,6 +192,176 @@ internal fun PatternChoiceBoard(
             }
         }
     }
+}
+
+
+@Composable
+internal fun PatternConstructionBoard(
+    tiles: List<String>,
+    targetLength: Int,
+    enabled: Boolean,
+    initialDraft: String?,
+    onDraftChanged: (String) -> Unit,
+    onComplete: (String) -> Unit,
+    selectionKey: String = "",
+) {
+    var encodedDraft by rememberSaveable(
+        selectionKey,
+        initialDraft,
+        targetLength,
+        tiles.joinToString("|"),
+    ) {
+        mutableStateOf(encodePatternConstructionDraft(initialDraft, tiles, targetLength))
+    }
+    val placedIndices = decodePatternConstructionDraft(encodedDraft, tiles, targetLength)
+    val placedSet = placedIndices.toSet()
+    val occurrenceNumbers = tiles.indices.map { index ->
+        tiles.take(index + 1).count { it == tiles[index] }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
+        verticalArrangement = Arrangement.spacedBy(9.dp),
+    ) {
+        Text(
+            "قطعه‌های الگو",
+            style = MaterialTheme.typography.labelMedium,
+            color = AdventurePalette.tealDark,
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
+            tiles.forEachIndexed { index, tile ->
+                val placed = index in placedSet
+                Surface(
+                    modifier = Modifier.size(58.dp).semantics {
+                        contentDescription = "قطعهٔ ${tile.toPatternNameFa()} شمارهٔ ${occurrenceNumbers[index].toPersianDigits()}"
+                        role = Role.Button
+                        stateDescription = if (placed) "در جایگاه قرار گرفته" else "آمادهٔ چیدن"
+                    }.clickable(
+                        enabled = enabled && !placed && placedIndices.size < targetLength,
+                        role = Role.Button,
+                    ) {
+                        val nextDraft = (placedIndices + index).joinToString(",")
+                        encodedDraft = nextDraft
+                        onDraftChanged(nextDraft)
+                    },
+                    color = if (placed) AdventurePalette.softGreen else AdventurePalette.surface,
+                    shape = RoundedCornerShape(13.dp),
+                    border = androidx.compose.foundation.BorderStroke(
+                        if (placed) 2.dp else 1.dp,
+                        if (placed) AdventurePalette.teal else AdventurePalette.border,
+                    ),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        PatternGlyph(tile, Modifier.size(27.dp))
+                        Text(
+                            tile.toPatternNameFa(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AdventurePalette.ink,
+                        )
+                    }
+                }
+            }
+        }
+
+        Text(
+            "جایگاه‌های الگو: ${placedIndices.size.toPersianDigits()} از ${targetLength.toPersianDigits()}",
+            style = MaterialTheme.typography.labelMedium,
+            color = AdventurePalette.tealDark,
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            repeat(targetLength) { slot ->
+                val tile = placedIndices.getOrNull(slot)?.let(tiles::get)
+                Surface(
+                    modifier = Modifier.size(60.dp).semantics {
+                        contentDescription = if (tile == null) {
+                            "جایگاه ${(slot + 1).toPersianDigits()}: خالی"
+                        } else {
+                            "جایگاه ${(slot + 1).toPersianDigits()}: ${tile.toPatternNameFa()}"
+                        }
+                        stateDescription = if (tile == null) "خالی" else "قطعه در جایگاه قرار دارد"
+                    },
+                    color = if (tile == null) AdventurePalette.softOrange.copy(alpha = 0.42f) else AdventurePalette.softGreen,
+                    shape = RoundedCornerShape(12.dp),
+                    border = androidx.compose.foundation.BorderStroke(
+                        if (tile == null) 1.dp else 2.dp,
+                        if (tile == null) AdventurePalette.orange else AdventurePalette.teal,
+                    ),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        if (tile == null) {
+                            Text((slot + 1).toPersianDigits(), color = AdventurePalette.muted, fontWeight = FontWeight.Bold)
+                        } else {
+                            PatternGlyph(tile, Modifier.size(31.dp))
+                        }
+                    }
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(
+                onClick = {
+                    val nextDraft = placedIndices.dropLast(1).joinToString(",")
+                    encodedDraft = nextDraft
+                    onDraftChanged(nextDraft)
+                },
+                enabled = enabled && placedIndices.isNotEmpty(),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    .semantics { contentDescription = "بازگرداندن آخرین قطعهٔ الگو" },
+            ) { Text("یک قطعه برگردان") }
+            OutlinedButton(
+                onClick = {
+                    encodedDraft = ""
+                    onDraftChanged("")
+                },
+                enabled = enabled && placedIndices.isNotEmpty(),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    .semantics { contentDescription = "شروع دوبارهٔ چیدن الگو" },
+            ) { Text("از نو") }
+        }
+        OutlinedButton(
+            onClick = { onComplete(placedIndices.joinToString("|") { tiles[it] }) },
+            enabled = enabled && placedIndices.size == targetLength,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text("ثبت الگو")
+        }
+    }
+}
+
+private fun encodePatternConstructionDraft(
+    value: String?,
+    tiles: List<String>,
+    targetLength: Int,
+): String = decodePatternConstructionDraft(value, tiles, targetLength).joinToString(",")
+
+private fun decodePatternConstructionDraft(
+    value: String?,
+    tiles: List<String>,
+    targetLength: Int,
+): List<Int> {
+    if (value.isNullOrBlank()) return emptyList()
+    val rawIndexes = value.split(",").map { it.toIntOrNull() ?: return emptyList() }
+    if (rawIndexes.size > targetLength ||
+        rawIndexes.distinct().size != rawIndexes.size ||
+        rawIndexes.any { it !in tiles.indices }
+    ) return emptyList()
+    return rawIndexes
 }
 
 private fun String.toPatternNameFa(): String = when (this) {

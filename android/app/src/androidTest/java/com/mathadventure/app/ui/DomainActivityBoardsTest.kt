@@ -75,6 +75,81 @@ class DomainActivityBoardsTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+
+    @Test
+    fun patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots() {
+        var answer: String? = null
+        var savedDraft: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    PatternConstructionBoard(
+                        tiles = listOf("leaf", "star", "leaf", "star", "heart"),
+                        targetLength = 4,
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = { savedDraft = it },
+                        onComplete = { answer = it },
+                        selectionKey = "pattern-construction-order",
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("قطعهٔ قلب شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("بازگرداندن آخرین قطعهٔ الگو").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۲").performClick()
+
+        composeRule.onNodeWithContentDescription("جایگاه ۱: برگ").assertExists()
+        composeRule.onNodeWithContentDescription("جایگاه ۲: ستاره").assertExists()
+        composeRule.onNodeWithContentDescription("جایگاه ۳: برگ").assertExists()
+        composeRule.onNodeWithContentDescription("جایگاه ۴: ستاره").assertExists()
+        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.runOnIdle {
+            assertEquals("leaf|star|leaf|star", answer)
+            assertTrue(!savedDraft.isNullOrBlank())
+        }
+    }
+
+    @Test
+    fun patternConstructionBoardRestoresItsOrderedDraftAfterRecomposition() {
+        var savedDraft: String? = null
+        var restoredDraft by mutableStateOf<String?>(null)
+        var answer: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    PatternConstructionBoard(
+                        tiles = listOf("leaf", "star", "leaf", "star", "heart"),
+                        targetLength = 4,
+                        enabled = true,
+                        initialDraft = restoredDraft,
+                        onDraftChanged = { savedDraft = it },
+                        onComplete = { answer = it },
+                        selectionKey = "pattern-construction-restore",
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
+        composeRule.runOnIdle {
+            assertTrue(!savedDraft.isNullOrBlank())
+            restoredDraft = savedDraft
+        }
+
+        composeRule.onNodeWithContentDescription("جایگاه ۱: برگ").assertExists()
+        composeRule.onNodeWithContentDescription("جایگاه ۲: ستاره").assertExists()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۲").performClick()
+        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.runOnIdle { assertEquals("leaf|star|leaf|star", answer) }
+    }
+
     @Test
     fun pairingBoardCreatesUniquePairsAndReturnsComparison() {
         var answer: String? = null
