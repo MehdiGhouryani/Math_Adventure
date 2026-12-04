@@ -3,7 +3,7 @@
   "documentType": "lesson_activity_candidate_set",
   "status": "design_draft_not_for_production",
   "lessonId": "g1-world2-compare-six-seven-001",
-  "noteFa": "این برش فقط دستهٔ بیشتر را در مجموعه‌های ۶ و ۷ تشخیص می‌دهد؛ نمادهای مقایسه، اندازه‌گیری و تقارن موضوع برش‌های مستقل هستند.",
+  "noteFa": "پنج Candidate یک توالی تدریجی دارند: تناظر یک‌به‌یک، کنترل سوگیری سمت، پیوند نام عددها، بررسی با شمارش و انتقال به داستان وسایل اردو. این برش فقط مفهوم «بیشتر» را در مجموعه‌های ۶ و ۷ می‌سنجد؛ نمادهای > و < موضوع این درس نیستند.",
   "activities": [
     {
       "activityId": "g1-world2-compare-six-seven-001-a1",
@@ -19,9 +19,9 @@
         "MA-G1-CMP-001",
         "MA-G1-CNT-005"
       ],
-      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "objective": "با مقایسهٔ یک‌به‌یک، دسته‌ای را پیدا کن که یک عضو اضافه دارد.",
       "instruction": {
-        "textFa": "کدام دسته بیشتر است؟",
+        "textFa": "به جفت‌های روبه‌رو نگاه کن؛ کدام دسته عضو جفت‌نشده دارد؟",
         "audioAssetId": null
       },
       "interaction": {
@@ -30,8 +30,8 @@
           "leftCount": 6,
           "rightCount": 7,
           "assetId": "bead.teal",
-          "leftLabelFa": "دستهٔ برگ‌ها",
-          "rightLabelFa": "دستهٔ مهره‌ها",
+          "leftLabelFa": "دستهٔ شش‌تایی برگ‌ها",
+          "rightLabelFa": "دستهٔ هفت‌تایی مهره‌ها",
           "answerOptions": [
             "left_more",
             "right_more",
@@ -50,18 +50,18 @@
         {
           "hintId": "g1-world2-compare-six-seven-001-a1-h1",
           "level": 1,
-          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+          "textFa": "هر برگ را با یک مهره روبه‌رویش جفت کن."
         },
         {
           "hintId": "g1-world2-compare-six-seven-001-a1-h2",
           "level": 2,
-          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+          "textFa": "در دستهٔ هفت‌تایی یک مهره بدون جفت می‌ماند."
         }
       ],
       "feedback": {
-        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
-        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
-        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+        "correctTextFa": "آفرین؛ یک مهره در دستهٔ هفت‌تایی اضافه می‌ماند.",
+        "incorrectTextFa": "جفت‌ها را از دو دسته روبه‌روی هم بررسی کن؛ یکی اضافه می‌ماند.",
+        "explanationFa": "وقتی شش عضو جفت می‌شوند، از دستهٔ هفت‌تایی یک عضو باقی می‌ماند."
       },
       "evidence": {
         "captureCorrectness": true,
@@ -108,9 +108,9 @@
         "MA-G1-CMP-001",
         "MA-G1-CNT-005"
       ],
-      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "objective": "با جابه‌جایی جای دسته‌ها، مقایسه را مستقل از سمت صفحه انجام بده.",
       "instruction": {
-        "textFa": "کدام دسته بیشتر است؟",
+        "textFa": "جای دسته‌ها عوض شده است؛ این بار کدام سمت مقدار بیشتری دارد؟",
         "audioAssetId": null
       },
       "interaction": {
@@ -119,8 +119,8 @@
           "leftCount": 7,
           "rightCount": 6,
           "assetId": "bead.teal",
-          "leftLabelFa": "دستهٔ مهره‌ها",
-          "rightLabelFa": "دستهٔ برگ‌ها",
+          "leftLabelFa": "دستهٔ هفت‌تایی مهره‌ها",
+          "rightLabelFa": "دستهٔ شش‌تایی برگ‌ها",
           "answerOptions": [
             "left_more",
             "right_more",
@@ -139,18 +139,18 @@
         {
           "hintId": "g1-world2-compare-six-seven-001-a2-h1",
           "level": 1,
-          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+          "textFa": "به تعداد اعضا توجه کن، نه به سمت راست یا چپ."
         },
         {
           "hintId": "g1-world2-compare-six-seven-001-a2-h2",
           "level": 2,
-          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+          "textFa": "هفت عضو از شش عضو بیشتر است؛ حالا سمت درست را انتخاب کن."
         }
       ],
       "feedback": {
-        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
-        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
-        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+        "correctTextFa": "درست است؛ این بار دستهٔ سمت چپ هفت عضو دارد.",
+        "incorrectTextFa": "سمت‌ها عوض شده‌اند؛ تعداد هر دسته را دوباره بررسی کن.",
+        "explanationFa": "مقدار دسته با تعداد اعضایش تعیین می‌شود، نه جای آن روی صفحه."
       },
       "evidence": {
         "captureCorrectness": true,
@@ -197,9 +197,9 @@
         "MA-G1-CMP-001",
         "MA-G1-CNT-005"
       ],
-      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "objective": "نام عددهای شش و هفت را به مقایسهٔ دو مجموعه پیوند بده.",
       "instruction": {
-        "textFa": "کدام دسته بیشتر است؟",
+        "textFa": "کدام تعداد بیشتر است: شش برگ یا هفت مهره؟",
         "audioAssetId": null
       },
       "interaction": {
@@ -208,8 +208,8 @@
           "leftCount": 6,
           "rightCount": 7,
           "assetId": "bead.teal",
-          "leftLabelFa": "گروه نشان‌های آبی",
-          "rightLabelFa": "گروه نشان‌های سبز",
+          "leftLabelFa": "شش برگ",
+          "rightLabelFa": "هفت مهره",
           "answerOptions": [
             "left_more",
             "right_more",
@@ -228,18 +228,18 @@
         {
           "hintId": "g1-world2-compare-six-seven-001-a3-h1",
           "level": 1,
-          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+          "textFa": "نام عدد هر دسته را با صدای بلند بخوان."
         },
         {
           "hintId": "g1-world2-compare-six-seven-001-a3-h2",
           "level": 2,
-          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+          "textFa": "شش را با هفت مقایسه کن؛ هفت یک واحد بیشتر است."
         }
       ],
       "feedback": {
-        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
-        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
-        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+        "correctTextFa": "درست گفتی؛ هفت از شش بیشتر است.",
+        "incorrectTextFa": "عددهای شش و هفت را بخوان و مقدارشان را مقایسه کن.",
+        "explanationFa": "پس از شش، هفت می‌آید؛ بنابراین هفت یک واحد بیشتر است."
       },
       "evidence": {
         "captureCorrectness": true,
@@ -286,9 +286,9 @@
         "MA-G1-CMP-001",
         "MA-G1-CNT-005"
       ],
-      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "objective": "در تمرین هدایت‌شده، با شمارش دو دسته پاسخ مقایسه را بررسی کن.",
       "instruction": {
-        "textFa": "کدام دسته بیشتر است؟",
+        "textFa": "اگر اعضای هر دو دسته را بشماری، کدام دسته بیشتر است؟",
         "audioAssetId": null
       },
       "interaction": {
@@ -297,8 +297,8 @@
           "leftCount": 7,
           "rightCount": 6,
           "assetId": "bead.teal",
-          "leftLabelFa": "گروه برگ‌ها",
-          "rightLabelFa": "گروه ستاره‌ها",
+          "leftLabelFa": "هفت برگ",
+          "rightLabelFa": "شش ستاره",
           "answerOptions": [
             "left_more",
             "right_more",
@@ -317,18 +317,18 @@
         {
           "hintId": "g1-world2-compare-six-seven-001-a4-h1",
           "level": 1,
-          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+          "textFa": "از هر دسته یک‌بار و با ترتیب منظم بشمار."
         },
         {
           "hintId": "g1-world2-compare-six-seven-001-a4-h2",
           "level": 2,
-          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+          "textFa": "تعدادها هفت و شش هستند؛ دستهٔ هفت‌تایی بیشتر است."
         }
       ],
       "feedback": {
-        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
-        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
-        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+        "correctTextFa": "آفرین؛ شمارش هم نشان داد هفت از شش بیشتر است.",
+        "incorrectTextFa": "هر دسته را جداگانه بشمار و سپس دو عدد را مقایسه کن.",
+        "explanationFa": "شمارش منظم راه دیگری برای بررسی نتیجهٔ مقایسه است."
       },
       "evidence": {
         "captureCorrectness": true,
@@ -375,9 +375,9 @@
         "MA-G1-CMP-001",
         "MA-G1-CNT-005"
       ],
-      "objective": "دو مجموعهٔ شش‌عضوی و هفت‌عضوی را مقایسه کن و دستهٔ دارای مقدار بیشتر را پیدا کن.",
+      "objective": "مقایسهٔ شش و هفت را در داستان تازهٔ وسایل اردو به کار ببر.",
       "instruction": {
-        "textFa": "کدام دسته بیشتر است؟",
+        "textFa": "سبد ۶ نشان و جعبه ۷ نشان دارد؛ کدام‌یک نشان بیشتری دارد؟",
         "audioAssetId": null
       },
       "interaction": {
@@ -386,8 +386,8 @@
           "leftCount": 6,
           "rightCount": 7,
           "assetId": "bead.teal",
-          "leftLabelFa": "گروه وسایل سبد",
-          "rightLabelFa": "گروه وسایل جعبه",
+          "leftLabelFa": "سبد اردو؛ ۶ نشان",
+          "rightLabelFa": "جعبهٔ اردو؛ ۷ نشان",
           "answerOptions": [
             "left_more",
             "right_more",
@@ -406,18 +406,18 @@
         {
           "hintId": "g1-world2-compare-six-seven-001-a5-h1",
           "level": 1,
-          "textFa": "از هر دسته یک مهره را با یک مهره از دستهٔ دیگر جفت کن."
+          "textFa": "تعداد نشان‌های سبد و جعبه را جداگانه ببین."
         },
         {
           "hintId": "g1-world2-compare-six-seven-001-a5-h2",
           "level": 2,
-          "textFa": "دسته‌ای که یک مهرهٔ جفت‌نشدهٔ بیشتر دارد، مقدار بیشتری دارد."
+          "textFa": "جعبه یک نشان بیشتر دارد؛ کدام گزینه آن را نشان می‌دهد؟"
         }
       ],
       "feedback": {
-        "correctTextFa": "درست است؛ دستهٔ هفت‌تایی بیشتر است.",
-        "incorrectTextFa": "دو دسته را جفت کن و ببین کدام گروه عضو اضافه دارد.",
-        "explanationFa": "۷ از ۶ بیشتر است؛ جفت‌کردن یا شمارش می‌تواند تفاوت را نشان دهد."
+        "correctTextFa": "درست است؛ جعبه با هفت نشان، یکی بیشتر دارد.",
+        "incorrectTextFa": "شش و هفت را مقایسه کن؛ جعبه هفت نشان دارد.",
+        "explanationFa": "در داستان تازه هم همان رابطه برقرار است: هفت از شش بیشتر است."
       },
       "evidence": {
         "captureCorrectness": true,
