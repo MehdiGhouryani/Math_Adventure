@@ -92,6 +92,14 @@ def main():
  pattern_stage=next(x for x in pattern_lesson['stageMap'] if x['stageId']=='learning_transfer')
  if 'ستاره و قلب' not in pattern_stage['experienceFa'] or 'نشانه‌های تازه' not in pattern_stage['objectiveFa']:
   fail('pattern transfer stage copy must describe the changed symbols in its linked activity')
+ generic_transfer='برای انتقال، شیء یا چیدمان را عوض کن اما هدف ریاضی را ثابت نگه دار.'
+ for lesson in lessons:
+  for stage in lesson['stageMap']:
+   if stage['transferCueFa']==generic_transfer:
+    fail(f"{lesson['lessonId']}/{stage['stageId']}: generic transfer placeholder must be replaced with stage-accurate guidance")
+ number_build_transfer=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['stageMap'] if x['stageId']=='learning_transfer')
+ if '۱ و ۴' not in number_build_transfer['transferCueFa'] or 'NUM-007' not in number_build_transfer['pedagogyNoteFa']:
+  fail('number-build transfer must describe the linked 1+4 composition task and its skill')
  number_neighbor=next(x for x in lessons if x['lessonId']=='g1-number-neighbor-001')
  neighbor_stages={x['stageId']:x for x in number_neighbor['stageMap']}
  neighbor_activities={x['activityId']:x for x in number_neighbor['activities']}
