@@ -61,7 +61,7 @@ def main():
  compare_stage=next(x for x in compare_lesson['stageMap'] if x['stageId']=='visual_representation')
  compare_activity=next(x for x in compare_lesson['activities'] if x['activityId']=='g1-data-grid-002-a1')
  grid=compare_activity['interaction']['promptData']
- if compare_activity.get('stageId')!='visual_representation' or grid.get('targetCategoryId')!='leaves' or grid.get('categories',[])[1].get('count')!=3:
+ if compare_activity.get('stageId')!='visual_representation' or grid.get('targetCategoryId')!='leaves' or next((item.get('count') for item in grid.get('categories',[]) if item.get('categoryId')=='leaves'),None)!=3:
   fail('compare visual activity must remain the three-leaf DataGrid task')
  if 'ردیف برگ‌ها' not in compare_stage['childPromptFa'] or 'سه خانه' not in compare_stage['narrativeFa'] or 'ردیف پرنده‌ها' not in compare_stage['misconceptionFa']:
   fail('compare visual stage must describe the linked DataGrid rows, not one-to-one pairing')
