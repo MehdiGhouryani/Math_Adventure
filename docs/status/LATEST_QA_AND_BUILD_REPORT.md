@@ -434,3 +434,22 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - Candidate `g1-pattern-build-foundation-a1` اکنون یک StageMap هفت‌مرحله‌ای برای Release پس از ۰٫۳۸ دارد. فعالیت a2 فعلی فقط در Releaseهای قدیمی باقی می‌ماند؛ Candidate با ID مستقل جایگزین آن می‌شود.
 - قاعدهٔ ترتیب در StageMap schema اکنون Boolean است؛ ترتیب ساخت در Candidate true ثبت شده است.
 - تست قراردادی Schema و اتصال Stage/Activity/Skill را بررسی می‌کند. Candidate و StageMap همچنان Draft و نیازمند تأیید منبع/آموزگارند.
+## وضعیت تجمیعی پس از StageMap الگو — ۴ دسامبر ۲۰۲۶
+
+**HEAD محتوا:** `c8501815a0fee72195b5cf7bb75d1e9111f8d488`.
+
+- Contracts/Repository checks Run #531: **PASS**.
+- Android Run #531: JUnit **PASS**؛ lint، compile تست‌ها، assemble Debug/Release، SHA-256 و Room KSP schema registration **PASS**.
+- Room/Compose/Accessibility instrumentation Run #531: هنگام ثبت گزارش هنوز در حال اجرا بود؛ نتیجهٔ تست روی Emulator تأیید نشده است.
+- Emulator TCG recovery در commit `19b5d89` تقویت شد؛ preflight اکنون Settings Provider و Binder serviceهای package/activity/mount را کنترل می‌کند و برای خرابی system service diagnostics و reboot recovery دارد. تا موفقیت AndroidJUnitRunner، این اصلاح زیرساختی نیز تأیید نهایی رفتاری ندارد.
+
+### وضعیت اصلاحات محتوایی
+
+- compare-sets: دستور PairingBoard و هدف اصلی مقایسه با تمرین مکمل DataGrid هماهنگ شدند.
+- number-build: هدف ساخت پنج از تمرین مکمل هندسه/داده تفکیک متنی شد.
+- shapes-data: تکمیل همهٔ ردیف‌های چوب‌خط قبل از دسته‌بندی مستقل صریح شد.
+- combine/remove: StageMap Draft انتقال را فقط به SUB-001 محدود می‌کند و PAT/GEO/DAT را در review deck اختیاری خارج از Stage قرار می‌دهد.
+- pattern: Candidate ساخت مرتب قطعه‌ها و StageMap هفت‌مرحله‌ای post-0.38 آماده است؛ Activity قدیمی a2 فقط در Releaseهای قبلی می‌ماند.
+- Story Choice: Candidate جابه‌جایی واقعی دو گروه و Compose test وجود دارد؛ خارج از Pack فعال است.
+
+ممیزی خودکار فعال World 1 همچنان ۱۲ یافته تشخیصی (۹ high-review، ۳ review)، صفر خطای Trace ساختاری و یک چرخهٔ Skill Graph نشان می‌دهد. Candidateهای خارج از Pack، هشدارهای Runtime فعال را به‌صورت صوری حذف نمی‌کنند. تأیید منبع و آموزگار نیز هنوز دریافت نشده است.

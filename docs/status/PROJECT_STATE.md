@@ -26,6 +26,22 @@
 - بررسی منبع ثالث نشان داد صفحهٔ دانلود ریاضی اولِ دانشچی سال ۱۴۰۵–۱۴۰۶ را ادعا می‌کند، اما PDF پیوندشده در شناسنامه چاپ شانزدهم ۱۳۹۵ دارد؛ فایل رد شد و Source Trace چاپ جاری همچنان تأییدنشده است.
 - [Contracts #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587) روی کد `ddf613ec` PASS؛ [Android #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624) در JUnit/Lint PASS و Assemble در حال اجراست. Emulator instrumentation هنوز نهایی نشده است.
 
+### تکمیل محتوایی و Candidateهای ساختاری — 2026-12-04
+
+- در `g1-compare-sets-001-a1`، متن Activity و Stage با گردش واقعی PairingBoard هماهنگ شد: انتخاب مهره از گروه اول، جفت متناظر از گروه دوم و ثبت مقایسه. هدف مقایسه از تمرین مکمل DataGrid/DAT-002 جداست.
+- در `g1-number-build-001`، هدف اصلی ساخت پنج و تمرین‌های مکمل هندسه/داده در objective و Stageهای چندفعالیتی روشن شدند؛ هیچ Activity یا Skill جابه‌جا نشد.
+- در `g1-shapes-data-001/guided_practice`، شرط تکمیل چوب‌خط همهٔ ردیف‌ها قبل از ثبت پاسخ صریح شد؛ دسته‌بندی سه شیء Activity مستقل بعدی و Evidence جدا دارد.
+- برای `g1-combine-remove-001`، StageMap پیشنهادی post-0.38 انتقال SUB-001 را به یک Activity محدود می‌کند؛ کارت‌های PAT/GEO/DAT در بستهٔ مرور مستقل و اختیاری خارج از هفت Stage ثبت شده‌اند.
+- برای `g1-pattern-001`، Candidate `g1-pattern-build-foundation-a1` و StageMap هفت‌مرحله‌ای post-0.38 اضافه شده‌اند؛ فعالیت قدیمی a2 فقط در Releaseهای قبلی محفوظ می‌ماند و Candidate با ID جدید جایگزین آن می‌شود.
+- Candidate دست‌ورزی Story Choice با جابه‌جایی واقعی مهره‌های دو گروه پیش از انتخاب مدل داستانی آماده است؛ همچنان خارج از Pack فعال می‌ماند.
+- در این برش، هیچ Candidate به Runtime فعال اضافه نشده؛ Release ID و ترتیب canonical ۴۱ Activity، Room v5 و تاریخچهٔ Sessionها حفظ شده‌اند. World 1 همچنان Draft و نیازمند آموزگار است.
+
+### CI روی commit `c850181`
+
+- Contracts/Repository checks #531: **PASS**.
+- Android JUnit، Lint، Compile tests، Debug/Release Assemble، SHA-256 و KSP Room schema registration: **PASS**.
+- Room/Compose/Accessibility instrumentation: در زمان آخرین ثبت هنوز در حال اجرا بود؛ هیچ نتیجهٔ Emulator به‌عنوان PASS گزارش نشده است.
+- Android Emulator TCG readiness/recovery در commit `19b5d89` تقویت شده است؛ job #530 و #531 جداگانه باید با نتیجهٔ تست instrumentation بسته شوند.
 ### ممیزی عمیق محتوای World 1 — 2026-12-04
 
 - کل بستهٔ پایه اول (۷ درس، ۴۱ فعالیت، ۴۹ Stage) در سطح هدف، Skill، Renderer، promptData، answerKey، Hint، Feedback، Transfer و Evidence بازبینی شد.
