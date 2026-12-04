@@ -1,3 +1,22 @@
+
+## پیگیری اجرای محتوای مقایسه‌ای World 2 — ۵ دسامبر ۲۰۲۶
+
+**آخرین تغییرات کاندیدای تألیف:** `ccb07f02113cf9b47a9ec5c67c07d8e01599a809` و کنترل رگرسیون کیفیت در `495f0e4c1b3808924da51eca712eb2861fd7fda0`.
+
+- در درس `g1-world2-compare-six-seven-001` پنج فعالیت از تکرار یک دستور/هدف یکسان خارج شدند: تناظر یک‌به‌یک، کنترل سوگیری جایگاه، پیوند نام عددها، بررسی با شمارش و انتقال به داستان وسایل اردو.
+- در درس `g1-world2-length-compare-001` پنج فعالیت به شواهد متمایزتر تقسیم شدند: مقایسهٔ انتهاها، جابه‌جایی جایگاه، تشخیص برابری، تمرین هدایت‌شده و انتقال زمینه‌ای.
+- Hint، Feedback و Explanation هر فعالیت با همان تعامل و پاسخ مورد انتظار هماهنگ شدند؛ داده‌های عددی و پاسخ‌های Renderer تغییر نکردند.
+- در `scripts/audit_world2_stage_quality.py` کنترل رگرسیون اضافه شد تا تکرار عین دستور، هدف و Hint در این دو درس یا ناهماهنگی متن سؤال Renderer با دستور کودک را رد کند.
+- این تغییرات فقط در Candidateهای Draft هستند؛ هیچ Activity به Runtime v0.37 منتقل نشده و شناسه‌ها، ترتیب ۴۱ Activity فعال، Progress، Release و Room v5 دست‌نخورده‌اند.
+
+**شواهد CI:**
+- [Contracts #47430539823 روی ccb07f0](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430539823): **PASS**؛ اعتبارسنجی World 2 Sections 8–10 و ممیزی ۱۲ درس در این اجرا موفق شد.
+- [Android #47430539996 روی ccb07f0](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430539996): در حال اجرا؛ Android Lint در آخرین بررسی در حال اجرا بود.
+- [Contracts #47430656036 روی 495f0e4](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430656036) و [Android #47430656057](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430656057): در حال اجرا؛ این دو اجرا کنترل جدید رگرسیون کیفیت را نیز شامل می‌شوند.
+- [Android #47426922400 روی 340d156](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47426922400): Build/JUnit/Lint/APK موفق؛ Room/Compose/Accessibility instrumentation هنوز در حال اجراست و نتیجهٔ نهایی ندارد.
+
+**گام بعدی:** پس از نتیجهٔ کنترل جدید، همین الگوی ممیزی تنوع هدف/تعامل/بازخورد برای سایر ۱۰ درس Draft اعمال شود؛ سپس بهبودهای قابل‌اثبات وارد نسخهٔ Draft تجمیعی شوند، نه Release فعال.
+
 # بک‌لاگ جاری و نقشهٔ بستن فازها — Math Adventure v0.37
 
 آخرین ممیزی: ۴ دسامبر ۲۰۲۶  

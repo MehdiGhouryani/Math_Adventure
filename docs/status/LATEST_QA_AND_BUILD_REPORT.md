@@ -1,3 +1,19 @@
+
+## اجرای تکمیلی تألیف و گیت کیفیت World 2 — 2026-12-05
+
+**HEAD کد/محتوا:** `495f0e4c1b3808924da51eca712eb2861fd7fda0`  
+**Content Release فعال:** `world-1-0.37.0-draft-001` / **Room:** v5
+
+- دو Candidate در درس مقایسهٔ مجموعه‌های ۶ و ۷ و مقایسهٔ طول بازنویسی شدند تا هدف، دستور کودک، راهنمایی و بازخورد هر Activity شاهد متمایزتری داشته باشد.
+- کنترل جدید `audit_world2_stage_quality.py` تکرار عین Objective، Instruction و Hint را برای این دو درس رد می‌کند و متن سؤال Renderer را با دستور کودک تطبیق می‌دهد.
+- [Contracts #47430539823](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430539823) روی `ccb07f0`: **PASS**؛ همهٔ مراحل Contracts از جمله اعتبارسنجی Sections 8–10 و ممیزی pedagogical specificity دوازده درس موفق شدند.
+- [Android #47430539996](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430539996) روی `ccb07f0`: در آخرین بررسی در حال اجرا بود؛ نتیجهٔ نهایی اعلام نشده است.
+- [Contracts #47430656036](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430656036) و [Android #47430656057](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47430656057) روی `495f0e4`: در حال اجرا؛ نتیجهٔ نهایی کنترل رگرسیون جدید هنوز ثبت نشده است.
+- [Android #47426922400](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47426922400) روی `340d156`: مراحل Build/JUnit/Lint/APK موفق‌اند؛ Emulator instrumentation هنوز در حال اجراست.
+
+این برش هیچ Candidate را وارد Runtime نکرده است. نتیجهٔ Contracts، سلامت ساختاری و گیت‌های ماشینی را نشان می‌دهد و جایگزین بررسی PDF صفحه‌به‌صفحه، راهنمای معلم، بازبینی آموزگار یا آزمون کودک نیست. تمام Candidateهای World 2 همچنان Draft هستند.
+
+---
 ## کنترل نسخهٔ منبع درسی — 2026-12-04
 
 **کد مبنا:** `0d546a3802e017f36aae7ca09873ddce6401f338`  
