@@ -672,7 +672,33 @@
                     },
                     "description": "Optional individual source tiles. Duplicate glyphs represent distinct movable pieces."
                   }
-                }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "required": [
+                        "constructionLength"
+                      ]
+                    },
+                    "then": {
+                      "required": [
+                        "constructionTiles"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "constructionTiles"
+                      ]
+                    },
+                    "then": {
+                      "required": [
+                        "constructionLength"
+                      ]
+                    }
+                  }
+                ]
               }
             }
           }

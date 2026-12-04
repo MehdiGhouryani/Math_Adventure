@@ -77,6 +77,49 @@ class DomainActivityBoardsTest {
 
 
     @Test
+
+    @Test
+    fun activityPromptRendererRoutesAuthoredPatternConstructionToOrderedBoard() {
+        var answer: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.ContinuePattern(
+                            sequence = listOf("leaf", "star"),
+                            answerOptions = listOf(
+                                "leaf|star|leaf|star",
+                                "leaf|leaf|star|star",
+                                "star|leaf|star|leaf",
+                            ),
+                            repeatingUnit = listOf("leaf", "star"),
+                            questionFa = "قطعه‌ها را از روی واحد برگ و ستاره بچین.",
+                            constructionLength = 4,
+                            constructionTiles = listOf("leaf", "star", "leaf", "star", "heart"),
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { answer = it },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۲").performClick()
+        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.runOnIdle { assertEquals("leaf|star|leaf|star", answer) }
+    }
+
     fun patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots() {
         var answer: String? = null
         var savedDraft: String? = null
