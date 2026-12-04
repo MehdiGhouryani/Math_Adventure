@@ -199,14 +199,14 @@ strategy_panel_start = pilot_screen.index("internal fun PilotBottomFeedbackPanel
 strategy_panel_end = pilot_screen.index("internal fun String.toStageTitleFa()", strategy_panel_start)
 strategy_panel = pilot_screen[strategy_panel_start:strategy_panel_end]
 if any(token not in strategy_panel for token in (
-    "TextButton(",
-    "onClick = { strategyExpanded = !strategyExpanded }",
+    ".clickable(role = Role.Button)",
+    "strategyExpanded = !strategyExpanded",
     'contentDescription = "روش پیشنهادی"',
     'stateDescription = if (strategyExpanded)',
 )):
     raise SystemExit("FAIL: Pilot feedback strategy must expose one stateful accessible button")
-if ".clickable(" in strategy_panel or ".toggleable(" in strategy_panel or "clearAndSetSemantics" in strategy_panel or "onClick(" in strategy_panel:
-    raise SystemExit("FAIL: Pilot feedback strategy must not layer a second semantics/click action over its button")
+if strategy_panel.count(".clickable(") != 1 or "TextButton(" in strategy_panel or ".toggleable(" in strategy_panel or "clearAndSetSemantics" in strategy_panel:
+    raise SystemExit("FAIL: Pilot feedback strategy must expose exactly one semantic click target")
 
 feedback_engine = read("android/app/src/main/java/com/mathadventure/app/core/learning/FeedbackEngine.kt")
 for token in ("FeedbackKind.COUNT_SEQUENCE_REVIEW", "FeedbackKind.COUNT_TOTAL_REVIEW", "FeedbackKind.PATTERN_REVIEW", "FeedbackKind.SET_COMPARISON_REVIEW", "FeedbackKind.NUMBER_DIRECTION_REVIEW", "FeedbackKind.COMBINE_GROUPS_REVIEW", "FeedbackKind.REMAINING_OBJECTS_REVIEW", "FeedbackKind.INCOMPLETE_RESPONSE", "FeedbackKind.INVALID_RESPONSE", "FeedbackKind.NUMBER_TRACE_REVIEW", "createInputGuidance", "authoredIncorrectFeedback", "retryAllowed"):
