@@ -1,3 +1,13 @@
+### ممیزی عمیق محتوای World 1 — 2026-12-04
+
+- کل بستهٔ پایه اول (۷ درس، ۴۱ فعالیت، ۴۹ Stage) در سطح هدف، Skill، Renderer، promptData، answerKey، Hint، Feedback، Transfer و Evidence بازبینی شد.
+- اصلاحات محتوایی انجام‌شده: هماهنگی شمارش با GardenCountTotalBoard، تطبیق دقیق BEFORE/AFTER در درس همسایهٔ عدد، اصلاح سؤال‌های شناسایی شکل و شمارش گوشه، شفاف‌سازی دو فعالیت داده، تغییر واقعی نمادهای فعالیت انتقال الگو و اصلاح سؤال انتقال ۱+۴ برای ساخت پنج.
+- متن عمومی Transfer از Stageهای غیرانتقالی حذف شد. دو Stage انتخاب‌محور (الگو و story_choice در ترکیب/برداشتن) به‌عنوان دست‌ورزی فیزیکی معرفی نمی‌شوند؛ شکاف طراحی آن‌ها باز است.
+- ممیز آموزشی ۱۰ یافته ثبت کرد: ۷ high_review، ۳ review، صفر خطای Trace ساختاری و یک چرخهٔ پیش‌نیاز `MA-G1-CNT-006 ↔ MA-G1-NUM-008`. سه درس دارای گسترهٔ مهارتی بالا: number-build، shapes-data و combine-remove.
+- PA-01 تا PA-07 در گزارش `docs/curriculum/reports/WORLD_1_CONTENT_AUDIT_V0.4_FA.md` ثبت شده‌اند. PA-01 تا PA-03 نیازمند تصمیم ساختاری‌اند؛ تغییر مالکیت Activity بدون طرح حفظ Progress/Resume مجاز نیست.
+- Contracts [Run #47261153212](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261153212) PASS روی کد `464e6f56`. Android Run #47261153121: JUnit PASS؛ Lint/Assemble در آخرین بررسی در حال اجرا. Contracts #47261233273 روی HEAD گزارش `e97c8df7` PASS؛ Android #47261233276 هنوز در حال اجراست.
+- Content Release فعال `world-1-0.37.0-draft-001`، Room v5، شناسه‌ها و سابقهٔ پیشرفت تغییر نکردند. تأیید آموزگار، تطبیق PDF/راهنمای معلم، آزمون کودک و Instrumentation هنوز انجام نشده‌اند؛ انتشار آموزشی مجاز نیست.
+
 # وضعیت رسمی پروژه — Math Adventure v0.37.0
 
 آخرین به‌روزرسانی: 2026-12-04
