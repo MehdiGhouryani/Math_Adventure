@@ -131,8 +131,16 @@ def main():
     unit=data.get('repeatingUnit',[])
     if not sequence or not unit or any(value!=unit[index%len(unit)] for index,value in enumerate(sequence)):
      fail(f'{aid}: pattern sequence does not follow its declared repeating unit')
-    derived=unit[len(sequence)%len(unit)]
-    if expected!=derived: fail(f'{aid}: pattern answer does not match the next item in its repeating unit')
+    answer_labels=data.get('answerLabels')
+    if answer_labels:
+     label=answer_labels.get(expected,'')
+     symbol_names={'leaf':'برگ','star':'ستاره','heart':'قلب'}
+     count_words={1:'یک',2:'دو',3:'سه',4:'چهار'}
+     if not label or any(f"{count_words.get(unit.count(symbol),unit.count(symbol))} {symbol_names.get(symbol,symbol)}" not in label for symbol in set(unit)):
+      fail(f'{aid}: selected pattern-unit label does not describe the declared repeating unit')
+    else:
+     derived=unit[len(sequence)%len(unit)]
+     if expected!=derived: fail(f'{aid}: pattern answer does not match the next item in its repeating unit')
    elif kind=='shape_question':
     shape=data.get('shapeId')
     mode=data.get('questionMode')
