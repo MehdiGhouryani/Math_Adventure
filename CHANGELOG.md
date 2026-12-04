@@ -373,3 +373,9 @@
 - تست دست‌ورزی Story Choice (`storyChoiceRequiresMovingBothGroupsBeforeChoosingTheStoryModel`) در همان اجرای Emulator موفق شد.
 - وضعیت `stateDescription` اکنون پیش از ساخت semantics modifier در Composition محاسبه می‌شود تا به‌روزرسانی semantics همراه state قابل مشاهده باشد؛ تست Emulator باز و بسته شدن و حذف محتوای بازشده را کنترل می‌کند.
 - این اصلاح تا اجرای موفق Emulator روی SHA جدید، تأیید نهایی محسوب نمی‌شود.
+## پیگیری دوم کنترل «روش پیشنهادی» پس از Emulator — 2026-12-04
+
+- اجرای Android روی `9ef4db0`: JUnit، Lint، کامپایل تست‌ها، ساخت APKهای Debug و minified Release، تولید SHA-256 و ثبت Room schema موفق شدند.
+- اجرای Emulator روی همان SHA، ۹۵ از ۹۶ تست را گذراند؛ تنها شکست همان تست پنل بازخورد بود. لاگ نشان داد پس از فعال‌سازی، هم `stateDescription` و هم متن دکمه همچنان بسته مانده‌اند؛ بنابراین مسئله صرفاً تأخیر در semantics نبود.
+- کنترل از `TextButton` به یک `Row` با یک `Modifier.clickable(role = Role.Button)` منتقل شد؛ نام و stateDescription در همان زیر‌درخت semantics قرار دارند و هیچ مسیر کلیک دوم تعریف نشده است.
+- تست اکنون لمس واقعی صفحه و کنش accessibility را جداگانه اجرا می‌کند و تغییر متن و وضعیت باز/بسته را هر دو می‌سنجد. نتیجهٔ نهایی فقط پس از Emulator روی SHA جدید مشخص می‌شود.

@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.core.learning.DataCategory
@@ -1380,13 +1381,18 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assertHeightIsAtLeast(48.dp)
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
-            .performClick()
+            .assert(hasClickAction())
+            .performTouchInput { click() }
+        composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی باز است"))
+        composeRule.onNodeWithText("کمتر").assertExists()
         composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").performScrollTo().assertExists()
         composeRule.onNodeWithContentDescription("روش پیشنهادی").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
+        composeRule.onNodeWithText("دیدن روش").assertExists()
         composeRule.onAllNodesWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertCountEquals(0)
     }
 

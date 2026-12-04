@@ -377,3 +377,17 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 
 - مقدار stateDescription اکنون در مرحلهٔ Composition محاسبه و به semantics modifier داده می‌شود؛ تست علاوه بر باز شدن، بسته شدن مجدد و پنهان شدن متن راهنما را نیز بررسی می‌کند.
 - تا PASS شدن workflow جدید Emulator، مورد دسترس‌پذیری بسته تلقی نمی‌شود.
+## اجرای کامل Android روی `9ef4db0` — 2026-12-04
+
+- Gradle JUnit: **PASS**.
+- Android lint: **PASS**.
+- Compile Android tests و ساخت APKهای Debug و minified Release: **PASS**؛ فایل‌های APK و SHA-256 تولید شدند.
+- ثبت KSP-generated Room schema snapshot: **PASS**.
+- Emulator instrumentation: **95/96 PASS**؛ تنها شکست `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion` بود. گزارش Semantics نشان داد پس از فعال‌سازی کنترل، وضعیت و متن دکمه همچنان حالت بسته را نشان می‌دهند.
+- Contracts/repository checks: **PASS**؛ همهٔ گیت‌های محتوایی و فنی workflow موفق شدند.
+
+## اصلاح بعدی پنل بازخورد — منتظر Emulator
+
+- کنترل راهنما اکنون یک Row بومی با یک مسیر `clickable(role = Role.Button)` است؛ نام و شرح وضعیت در درخت semantics همان کنترل نگهداری می‌شوند.
+- تست بازشدن با لمس واقعی و بسته‌شدن با کنش accessibility را جداگانه بررسی می‌کند و متن‌های «دیدن روش»/«کمتر» را نیز کنترل می‌کند.
+- تا موفقیت Emulator روی commit جدید، این مورد بسته تلقی نمی‌شود.
