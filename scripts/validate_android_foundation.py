@@ -200,6 +200,7 @@ strategy_panel_end = pilot_screen.index("internal fun String.toStageTitleFa()", 
 strategy_panel = pilot_screen[strategy_panel_start:strategy_panel_end]
 if any(token not in strategy_panel for token in (
     ".clickable(role = Role.Button)",
+    "var strategyExpanded by remember { mutableStateOf(false) }",
     "strategyExpanded = !strategyExpanded",
     'contentDescription = "روش پیشنهادی"',
     'stateDescription = if (strategyExpanded)',
