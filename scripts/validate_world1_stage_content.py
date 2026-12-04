@@ -84,6 +84,37 @@ def main():
   fail('compare transfer activity must remain the two-versus-four new-context comparison')
  if 'کدام سبد دانهٔ بیشتری دارد؟' not in compare_stages['learning_transfer']['childPromptFa'] or 'دو دانه' not in compare_stages['learning_transfer']['narrativeFa']:
   fail('compare transfer stage must describe the linked two-versus-four seed comparison')
+ number_neighbor=next(x for x in lessons if x['lessonId']=='g1-number-neighbor-001')
+ neighbor_stages={x['stageId']:x for x in number_neighbor['stageMap']}
+ neighbor_activities={x['activityId']:x for x in number_neighbor['activities']}
+ expected_relations={
+  'hands_on':('g1-number-neighbor-001-a3',5,'after','از پنج یک خانه جلو برو؛ کجا می‌رسی؟'),
+  'visual_representation':('g1-number-neighbor-001-a4',7,'before','یک عدد پیش از هفت کدام است؟'),
+  'language_symbol':('g1-number-neighbor-001-a1',4,'before','یک عدد پیش از چهار کدام است؟'),
+  'guided_practice':('g1-number-neighbor-001-a5',4,'after','از چهار یک خانه جلو برو؛ به کدام عدد می‌رسی؟'),
+  'learning_transfer':('g1-number-neighbor-001-a2',3,'after','با عدد شروع تازه، همسایه را پیدا می‌کنی؟')
+ }
+ for stage_id,(activity_id,shown,relation,prompt) in expected_relations.items():
+  activity=neighbor_activities[activity_id]
+  prompt_data=activity['interaction']['promptData']
+  if prompt_data.get('shownNumber')!=shown or prompt_data.get('relation')!=relation:
+   fail(f'number-neighbor {stage_id}: linked prompt relation changed unexpectedly')
+  if neighbor_stages[stage_id]['childPromptFa']!=prompt:
+   fail(f'number-neighbor {stage_id}: learner prompt must match the exact BEFORE/AFTER task')
+ shapes_data=next(x for x in lessons if x['lessonId']=='g1-shapes-data-001')
+ shapes_stages={x['stageId']:x for x in shapes_data['stageMap']}
+ shapes_activities={x['activityId']:x for x in shapes_data['activities']}
+ if shapes_activities['g1-shapes-data-001-a1']['interaction']['promptData'].get('questionMode')!='identify' or 'نام این شکل چیست؟' not in shapes_stages['visual_representation']['childPromptFa']:
+  fail('shapes-data visual stage must ask for shape identification, not feature counting')
+ if shapes_activities['g1-shapes-data-001-a2']['interaction']['promptData'].get('questionMode')!='corners' or 'چند گوشه' not in shapes_stages['language_symbol']['childPromptFa']:
+  fail('shapes-data language stage must ask for the linked corner-count task')
+ if 'چوب‌خط' not in shapes_stages['guided_practice']['childPromptFa'] or 'دسته‌بندی' not in shapes_stages['guided_practice']['childPromptFa'] or 'a4' not in shapes_stages['guided_practice']['evidencePlanFa'] or 'a6' not in shapes_stages['guided_practice']['evidencePlanFa']:
+  fail('shapes-data guided stage must explain both independent DAT-001 activities and their evidence')
+ counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
+ counting_visual=next(x for x in counting['stageMap'] if x['stageId']=='visual_representation')
+ counting_visual_activity=next(x for x in counting['activities'] if x['activityId']=='g1-counting-001-a2')
+ if counting_visual_activity['interaction']['promptData'].get('layoutVariant')!='five-frame' or 'قاب پنج‌خانه‌ای' not in counting_visual['narrativeFa']:
+  fail('counting visual stage must render the five-frame model described to the learner')
  number_build=next(x for x in lessons if x['lessonId']=='g1-number-build-001')
  number_build_stages={x['stageId']:x for x in number_build['stageMap']}
  number_build_activities={x['activityId']:x for x in number_build['activities']}
