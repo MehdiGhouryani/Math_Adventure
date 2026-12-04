@@ -73,8 +73,12 @@ def main():
  guided_prompt=guided_compare['interaction']['promptData']
  if guided_prompt.get('leftCount')!=4 or guided_prompt.get('rightCount')!=3 or guided_compare['answerKey'].get('expected')!='left_more':
   fail('compare guided activity must remain the four-versus-three one-to-one comparison')
- if 'گلِ بدون جفت' not in compare_stages['guided_practice']['childPromptFa'] or 'چهار گل' not in compare_stages['guided_practice']['narrativeFa']:
+ if 'برگِ بدون جفت' not in compare_stages['guided_practice']['childPromptFa'] or 'چهار برگ' not in compare_stages['guided_practice']['narrativeFa']:
   fail('compare guided stage must describe its four-versus-three pairing activity')
+ if guided_compare['interaction']['promptData'].get('assetId')!='leaf.token' or guided_compare.get('assets',[{}])[0].get('assetId')!='leaf.token':
+  fail('compare guided pairing visuals and declared activity asset must both use leaf tokens')
+ if 'برگ‌ها را جفت کن' not in guided_compare['instruction']['textFa'] or 'یک برگ بدون جفت' not in guided_compare['feedback']['correctTextFa']:
+  fail('compare guided activity instruction and feedback must match the rendered leaf tokens')
  symbol_compare=compare_activities['g1-compare-sets-001-a2']
  if 'کدام نشانه' not in compare_stages['language_symbol']['childPromptFa'] or symbol_compare['answerKey'].get('expected')!='equal':
   fail('compare language-symbol stage must ask for the equality sign')
