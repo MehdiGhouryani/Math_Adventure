@@ -6,6 +6,7 @@ This folder contains the World 1 content book, authoring and production plans, s
 
 - [Pedagogical alignment review V0.2](reports/WORLD_1_PEDAGOGICAL_ALIGNMENT_REVIEW_V0.2_FA.md) — lesson objectives, activity/skill alignment, stage coherence, cross-domain scope, and safe restructuring decisions.
 - [Source trace audit V0.2](reports/WORLD_1_SOURCE_TRACE_AUDIT_V0.2_FA.md) — current section-to-skill discrepancies across the Curriculum Map, MA-02 Source Register, and Skill Graph.
+- [Source identity review V0.1](reports/WORLD_1_SOURCE_IDENTITY_REVIEW_V0.1_FA.md) — distinguishes the 1405–1406 C105 main textbook from the experimental “Math Lovely” resource and rejects mislabelled 1391/1395 PDFs.
 - [Structural remediation plan V0.1](reports/WORLD_1_STRUCTURE_REMEDIATION_PLAN_V0.1_FA.md) — proposed lesson/activity restructuring and the Room/Release progress-safety constraints; no content movement is applied.
 - [Activity audit V0.3](reports/WORLD_1_ACTIVITY_AUDIT_V0.3.md) — activity-level content and runtime checks.
 - [Content audit V0.4](reports/WORLD_1_CONTENT_AUDIT_V0.4_FA.md) — overall content readiness and completion status.
