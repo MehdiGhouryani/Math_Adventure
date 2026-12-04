@@ -92,6 +92,59 @@ def main():
  pattern_stage=next(x for x in pattern_lesson['stageMap'] if x['stageId']=='learning_transfer')
  if 'ستاره و قلب' not in pattern_stage['experienceFa'] or 'نشانه‌های تازه' not in pattern_stage['objectiveFa']:
   fail('pattern transfer stage copy must describe the changed symbols in its linked activity')
+ # Derive every supported activity's expected answer from its prompt data.
+ for lesson in lessons:
+  for activity in lesson.get('activities',[]):
+   interaction=activity.get('interaction',{})
+   kind=interaction.get('type')
+   data=interaction.get('promptData',{})
+   expected=activity.get('answerKey',{}).get('expected')
+   aid=activity.get('activityId')
+   if kind=='compare_sets':
+    left,right=data.get('leftCount'),data.get('rightCount')
+    derived='left_more' if left>right else 'right_more' if right>left else 'equal'
+    if expected!=derived: fail(f'{aid}: compare_sets answer does not match the two group counts')
+   elif kind=='number_neighbor':
+    shown=data.get('shownNumber')
+    relation=data.get('relation')
+    derived=shown-1 if relation=='before' else shown+1 if relation=='after' else None
+    if derived is None or expected!=derived: fail(f'{aid}: number_neighbor answer does not match BEFORE/AFTER prompt data')
+   elif kind=='combine_groups':
+    if expected!=data.get('firstCount',0)+data.get('secondCount',0):
+     fail(f'{aid}: combine_groups answer does not equal the sum of both groups')
+   elif kind=='remove_objects':
+    if expected!=data.get('totalCount',0)-data.get('removedCount',0):
+     fail(f'{aid}: remove_objects answer does not equal the remaining quantity')
+   elif kind=='data_grid':
+    target=data.get('targetCategoryId')
+    count=next((item.get('count') for item in data.get('categories',[]) if item.get('categoryId')==target),None)
+    if count is None or expected!=count:
+     fail(f'{aid}: DataGrid answer does not match its target row')
+   elif kind=='continue_pattern':
+    sequence=data.get('sequence',[])
+    unit=data.get('repeatingUnit',[])
+    if not sequence or not unit or any(value!=unit[index%len(unit)] for index,value in enumerate(sequence)):
+     fail(f'{aid}: pattern sequence does not follow its declared repeating unit')
+    derived=unit[len(sequence)%len(unit)]
+    if expected!=derived: fail(f'{aid}: pattern answer does not match the next item in its repeating unit')
+   elif kind=='shape_question':
+    shape=data.get('shapeId')
+    mode=data.get('questionMode')
+    if shape=='triangle' and mode in ('sides','corners') and expected not in (3,'3'):
+     fail(f'{aid}: triangle side/corner answer must be three')
+   elif kind=='count_objects':
+    if 'objectCount' in data and expected!=data['objectCount']:
+     fail(f'{aid}: count_objects numeric answer does not match objectCount')
+    if 'objects' in data and expected!=[item.get('id') for item in data['objects']]:
+     fail(f'{aid}: count_objects selection answer does not match the authored object IDs')
+   elif kind=='story_choice':
+    option_ids={item.get('optionId') for item in data.get('options',[])}
+    if expected not in option_ids: fail(f'{aid}: story_choice answer is not one of its authored options')
+   elif kind=='category_sort':
+    categories={item.get('categoryId') for item in data.get('categories',[])}
+    derived={item.get('itemId'):item.get('categoryId') for item in data.get('items',[])}
+    if not derived or expected!=derived or any(value not in categories for value in derived.values()):
+     fail(f'{aid}: category_sort answer does not match the authored item categories')
  generic_transfer='برای انتقال، شیء یا چیدمان را عوض کن اما هدف ریاضی را ثابت نگه دار.'
  for lesson in lessons:
   for stage in lesson['stageMap']:
