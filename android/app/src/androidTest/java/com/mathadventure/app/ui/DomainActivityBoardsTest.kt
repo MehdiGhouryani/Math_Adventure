@@ -88,16 +88,16 @@ class DomainActivityBoardsTest {
                 Surface(Modifier.width(360.dp)) {
                     ActivityPromptRenderer(
                         prompt = ActivityPrompt.ContinuePattern(
-                            sequence = listOf("leaf", "star"),
+                            sequence = listOf("leaf", "heart", "heart", "leaf", "heart"),
                             answerOptions = listOf(
-                                "leaf|star|leaf|star",
-                                "leaf|leaf|star|star",
-                                "star|leaf|star|leaf",
+                                "leaf|heart|heart|leaf|heart|heart",
+                                "leaf|heart|leaf|heart|heart|heart",
+                                "heart|leaf|heart|leaf|heart|heart",
                             ),
-                            repeatingUnit = listOf("leaf", "star"),
-                            questionFa = "قطعه‌ها را از روی واحد برگ و ستاره بچین.",
-                            constructionLength = 4,
-                            constructionTiles = listOf("leaf", "star", "leaf", "star", "heart"),
+                            repeatingUnit = listOf("leaf", "heart", "heart"),
+                            questionFa = "واحد برگ، قلب، قلب را ببین؛ شش جایگاه را با همین ترتیب کامل کن.",
+                            constructionLength = 6,
+                            constructionTiles = listOf("leaf", "heart", "heart", "leaf", "heart", "heart", "star"),
                         ),
                         currentTappedIds = emptyList(),
                         isCurrentCorrect = false,
@@ -115,11 +115,13 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ قلب شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ قلب شمارهٔ ۲").performClick()
         composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۲").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ قلب شمارهٔ ۳").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ قلب شمارهٔ ۴").performClick()
         composeRule.onNodeWithText("ثبت الگو").performClick()
-        composeRule.runOnIdle { assertEquals("leaf|star|leaf|star", answer) }
+        composeRule.runOnIdle { assertEquals("leaf|heart|heart|leaf|heart|heart", answer) }
     }
 
     fun patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots() {
