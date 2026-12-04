@@ -283,6 +283,33 @@ def main() -> None:
             if not any(token in trace_copy for token in ("دست‌خط آزاد", "نوشتن آزاد")) or "OCR" not in trace_copy:
                 fail("g1-world2-number-trace-1-2-001: the guided-tracing limitation must explicitly exclude freehand handwriting and OCR")
 
+        # Comparison lessons must progress pedagogically; changing only the left/right
+        # placement is useful for bias control, but is not sufficient as the full lesson.
+        if lesson_id in {
+            "g1-world2-compare-six-seven-001",
+            "g1-world2-length-compare-001",
+        }:
+            instructions = [str(a.get("instruction", {}).get("textFa", "")).strip() for a in candidates]
+            objectives = [str(a.get("objective", "")).strip() for a in candidates]
+            hint_pairs = [
+                tuple(str(h.get("textFa", "")).strip() for h in a.get("hints", []))
+                for a in candidates
+            ]
+            if any(not value for value in instructions + objectives):
+                fail(f"{lesson_id}: every Candidate needs a child-facing instruction and objective")
+            if len(set(instructions)) != len(candidates):
+                fail(f"{lesson_id}: comparison Candidate instructions must show a deliberate progression, not repeated copy")
+            if len(set(objectives)) != len(candidates):
+                fail(f"{lesson_id}: comparison Candidate objectives must identify distinct learning evidence")
+            if len(set(hint_pairs)) != len(candidates):
+                fail(f"{lesson_id}: comparison Candidate hints must respond to distinct task demands")
+            for activity in candidates:
+                prompt_question = activity.get("interaction", {}).get("promptData", {}).get("questionFa")
+                instruction = activity.get("instruction", {}).get("textFa")
+                if prompt_question is not None and prompt_question != instruction:
+                    fail(f"{activity['activityId']}: child instruction differs from the Renderer question")
+            print(f"PASS: {lesson_id} — distinct objectives, instructions and hint progressions")
+
         for activity in candidates:
             check_schema(ACTIVITY_VALIDATOR, activity, activity["activityId"])
             if not set(activity.get("skillIds", [])).issubset(lesson_skills):
