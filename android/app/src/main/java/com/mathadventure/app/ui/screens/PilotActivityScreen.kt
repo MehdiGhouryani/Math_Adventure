@@ -364,7 +364,7 @@ internal fun PilotBottomFeedbackPanel(
     feedbackStrategyFa: String?,
     isCorrect: Boolean,
 ) {
-    var strategyExpanded by rememberSaveable { mutableStateOf(false) }
+    var strategyExpanded by remember { mutableStateOf(false) }
     val hasHint = !hintFa.isNullOrBlank()
     val hasFeedback = !feedbackTitleFa.isNullOrBlank() || !feedbackMessageFa.isNullOrBlank() ||
         !feedbackStrategyFa.isNullOrBlank()
