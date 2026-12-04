@@ -103,6 +103,20 @@ def main():
    fail(f"{lesson['lessonId']}: lesson skills must exactly match the skills evidenced by its activities")
   for activity in lesson.get('activities',[]):
    interaction=activity.get('interaction',{})
+   builtin_assets={'bead.teal','token.default'}
+   referenced_assets=set()
+   def collect_asset_ids(value):
+    if isinstance(value,dict):
+     for key,item in value.items():
+      if key in ('assetId','itemAssetId') and isinstance(item,str): referenced_assets.add(item)
+      else: collect_asset_ids(item)
+    elif isinstance(value,list):
+     for item in value: collect_asset_ids(item)
+   collect_asset_ids(interaction.get('promptData',{}))
+   declared_assets={item.get('assetId') for item in activity.get('assets',[])}
+   undeclared_assets=referenced_assets-builtin_assets-declared_assets
+   if undeclared_assets:
+    fail(f"{activity.get('activityId')}: prompt references assets absent from its activity manifest: {sorted(undeclared_assets)}")
    kind=interaction.get('type')
    data=interaction.get('promptData',{})
    expected=activity.get('answerKey',{}).get('expected')
