@@ -120,6 +120,89 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertEqual(mismatch[0]["severity"], "review")
         self.assertEqual(result["traceErrorCount"], 0)
 
+    def test_flags_lesson_skill_without_linked_activity_evidence(self):
+        pack = {
+            "lessons": [{
+                "lessonId": "lesson-orphan",
+                "skillIds": ["MA-G1-CNT-001", "MA-G1-CNT-002"],
+                "activities": [{
+                    "activityId": "a1", "stageId": "hands_on",
+                    "skillIds": ["MA-G1-CNT-001"],
+                    "interaction": {"type": "count_objects"},
+                    "objective": {"textFa": "هر مهره را یک‌بار بشمار."},
+                }],
+                "stageMap": [
+                    {"stageId": "hands_on", "activityIds": ["a1"],
+                     "skillIds": ["MA-G1-CNT-001"]},
+                    {"stageId": "learning_evidence", "activityIds": [],
+                     "skillIds": ["MA-G1-CNT-001", "MA-G1-CNT-002"]},
+                ],
+            }],
+        }
+        result = audit_pack(pack)
+        finding = next(
+            issue for issue in result["issues"]
+            if issue["code"] == "LESSON_SKILL_WITHOUT_ACTIVITY_EVIDENCE"
+        )
+        self.assertEqual(finding["severity"], "review")
+        self.assertIn("MA-G1-CNT-002", finding["detail"])
+        self.assertEqual(result["traceErrorCount"], 0)
+
+    def test_flags_stage_skill_not_measured_by_linked_activities(self):
+        pack = {
+            "lessons": [{
+                "lessonId": "lesson-stage-orphan",
+                "skillIds": ["MA-G1-CNT-001"],
+                "activities": [{
+                    "activityId": "a1", "stageId": "hands_on",
+                    "skillIds": ["MA-G1-CNT-001"],
+                    "interaction": {"type": "count_objects"},
+                    "objective": {"textFa": "هر مهره را یک‌بار بشمار."},
+                }],
+                "stageMap": [{
+                    "stageId": "hands_on", "activityIds": ["a1"],
+                    "skillIds": ["MA-G1-CNT-001", "MA-G1-CNT-002"],
+                }],
+            }],
+        }
+        result = audit_pack(pack)
+        finding = next(
+            issue for issue in result["issues"]
+            if issue["code"] == "STAGE_SKILL_NOT_EVIDENCED_BY_ACTIVITIES"
+        )
+        self.assertEqual(finding["severity"], "review")
+        self.assertIn("MA-G1-CNT-002", finding["detail"])
+        self.assertEqual(result["traceErrorCount"], 0)
+
+    def test_flags_two_domain_lesson_without_automatic_reclassification(self):
+        pack = {
+            "lessons": [{
+                "lessonId": "lesson-cross-domain",
+                "skillIds": ["MA-G1-CNT-001", "MA-G1-DAT-001"],
+                "activities": [
+                    {"activityId": "a1", "stageId": "guided_practice",
+                     "skillIds": ["MA-G1-CNT-001"],
+                     "interaction": {"type": "count_objects"},
+                     "objective": {"textFa": "مهره‌ها را بشمار."}},
+                    {"activityId": "a2", "stageId": "guided_practice",
+                     "skillIds": ["MA-G1-DAT-001"],
+                     "interaction": {"type": "data_grid"},
+                     "objective": {"textFa": "تعداد ردیف را بخوان."}},
+                ],
+                "stageMap": [{
+                    "stageId": "guided_practice", "activityIds": ["a1", "a2"],
+                    "skillIds": ["MA-G1-CNT-001", "MA-G1-DAT-001"],
+                }],
+            }],
+        }
+        result = audit_pack(pack)
+        finding = next(
+            issue for issue in result["issues"]
+            if issue["code"] == "LESSON_CROSS_DOMAIN_SKILLS_REQUIRE_REVIEW"
+        )
+        self.assertEqual(finding["severity"], "high_review")
+        self.assertEqual(result["traceErrorCount"], 0)
+
     def test_clean_single_skill_transfer_has_no_alignment_flags(self):
         pack = {
             "lessons": [{
