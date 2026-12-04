@@ -406,6 +406,7 @@ class DomainActivityBoardsTest {
     @Test
     fun removalBoardRestoresItsDraftAfterRecomposition() {
         var savedDraft: String? = null
+        var restoredDraft by mutableStateOf<String?>(null)
         composeRule.setContent {
             MaterialTheme {
                 Surface {
@@ -414,7 +415,7 @@ class DomainActivityBoardsTest {
                         removedCount = 2,
                         objectAssetId = "bead.teal",
                         enabled = true,
-                        initialDraft = null,
+                        initialDraft = restoredDraft,
                         onDraftChanged = { savedDraft = it },
                         onSubmitNumber = {},
                     )
@@ -424,25 +425,12 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performClick()
         composeRule.onNodeWithText("۱ از ۲ مهره برداشته شده · ۳ مهره مانده").assertExists()
-        composeRule.runOnIdle { assertTrue(!savedDraft.isNullOrBlank()) }
-
-        val persistedDraft = requireNotNull(savedDraft)
-        composeRule.setContent {
-            MaterialTheme {
-                Surface {
-                    RemoveObjectsBoard(
-                        totalCount = 4,
-                        removedCount = 2,
-                        objectAssetId = "bead.teal",
-                        enabled = true,
-                        initialDraft = persistedDraft,
-                        onDraftChanged = { savedDraft = it },
-                        onSubmitNumber = {},
-                    )
-                }
-            }
+        composeRule.runOnIdle {
+            assertTrue(!savedDraft.isNullOrBlank())
+            restoredDraft = savedDraft
         }
 
+        // Changing the save key forces the board to restore the persisted interaction draft.
         composeRule.onNodeWithText("۱ از ۲ مهره برداشته شده · ۳ مهره مانده").assertExists()
         composeRule.onNodeWithContentDescription("بازگرداندن مهرهٔ شماره ۱").performClick()
         composeRule.onNodeWithText("۰ از ۲ مهره برداشته شده · ۴ مهره مانده").assertExists()
