@@ -121,8 +121,10 @@ def main():
  counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
  counting_visual=next(x for x in counting['stageMap'] if x['stageId']=='visual_representation')
  counting_visual_activity=next(x for x in counting['activities'] if x['activityId']=='g1-counting-001-a2')
- if counting_visual_activity['interaction']['promptData'].get('layoutVariant')!='five-frame' or 'قاب پنج‌خانه‌ای' not in counting_visual['narrativeFa']:
-  fail('counting visual stage must render the five-frame model described to the learner')
+ if counting_visual_activity['interaction']['promptData'].get('layoutVariant')!='new-layout' or 'چیدمان باغی' not in counting_visual['pedagogyNoteFa'] or 'قاب پنج‌خانه‌ای' in counting_visual['narrativeFa']:
+  fail('counting visual stage must describe the GardenCountTotalBoard layout, not a five-frame')
+ if set(counting_visual_activity.get('componentIds',[]))!=set(counting_visual.get('componentIds',[])) or 'GardenCountTotalBoard' not in counting_visual.get('componentIds',[]):
+  fail('counting visual stage components must match the actual GardenCountTotalBoard renderer')
  number_build=next(x for x in lessons if x['lessonId']=='g1-number-build-001')
  number_build_stages={x['stageId']:x for x in number_build['stageMap']}
  number_build_activities={x['activityId']:x for x in number_build['activities']}
