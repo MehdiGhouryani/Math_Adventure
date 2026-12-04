@@ -469,6 +469,40 @@
                         }
                       }
                     }
+                  },
+                  "combineManipulation": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "firstCount",
+                      "secondCount",
+                      "assetId",
+                      "completionOptionId"
+                    ],
+                    "properties": {
+                      "firstCount": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      "secondCount": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      "assetId": {
+                        "enum": [
+                          "bead.teal",
+                          "leaf.token",
+                          "token.default"
+                        ]
+                      },
+                      "completionOptionId": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "description": "Optional concrete two-group model. completionOptionId must reference a story option with visualType=combine."
                   }
                 }
               }

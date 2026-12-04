@@ -264,6 +264,38 @@ class ActivityContentValidatorTest {
         assertTrue(errors.any { it.contains("با تعداد دو گروه سازگار نیست") })
     }
 
+
+    @Test
+    fun storyChoiceManipulationMustMatchAValidCombineOptionAndExpectedAnswer() {
+        val prompt = ActivityPrompt.StoryChoice(
+            storyFa = "دو پرنده روی شاخه بودند و یک پرندهٔ دیگر به آن‌ها پیوست.",
+            questionFa = "کدام مدل این پیوستن را نشان می‌دهد؟",
+            options = listOf(
+                com.mathadventure.app.core.learning.StoryChoiceOption("combine", "گروه تازه می‌پیوندد", "combine"),
+                com.mathadventure.app.core.learning.StoryChoiceOption("remove", "یک پرنده دور می‌شود", "remove"),
+            ),
+            combineManipulation = com.mathadventure.app.core.learning.StoryCombineManipulation(
+                firstCount = 2,
+                secondCount = 1,
+                objectAssetId = "bead.teal",
+                completionOptionId = "combine",
+            ),
+        )
+        val valid = validate(prompt, ExpectedAnswer.ExactChoice(setOf("combine")))
+        assertTrue(valid.toString(), valid.isEmpty())
+        assertFalse(validate(prompt, ExpectedAnswer.ExactChoice(setOf("remove"))).isEmpty())
+
+        val invalidCounts = prompt.copy(
+            combineManipulation = prompt.combineManipulation!!.copy(firstCount = 4, secondCount = 3),
+        )
+        assertFalse(validate(invalidCounts, ExpectedAnswer.ExactChoice(setOf("combine"))).isEmpty())
+
+        val miswiredOption = prompt.copy(
+            combineManipulation = prompt.combineManipulation!!.copy(completionOptionId = "remove"),
+        )
+        assertFalse(validate(miswiredOption, ExpectedAnswer.ExactChoice(setOf("remove"))).isEmpty())
+    }
+
     @Test
     fun storyChoiceSupportsEqualityAndInequalitySymbols() {
         val prompt = ActivityPrompt.StoryChoice(

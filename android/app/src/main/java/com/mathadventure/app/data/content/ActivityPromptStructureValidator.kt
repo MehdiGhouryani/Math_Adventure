@@ -136,6 +136,20 @@ internal object ActivityPromptStructureValidator {
                         it.optionId.isBlank() || it.labelFa.isBlank() ||
                             it.visualType !in setOf("combine", "remove", "compare", "equal", "not_equal", "greater_than", "less_than")
                     }) errors += "جزئیات گزینه‌های داستان $activityId نامعتبرند."
+                    prompt.combineManipulation?.let { model ->
+                        if (model.firstCount !in 1..5 || model.secondCount !in 1..5 ||
+                            model.firstCount + model.secondCount > 5
+                        ) {
+                            errors += "تعداد دو گروه دست‌ورزی داستان $activityId باید بین ۱ تا ۵ و جمعاً حداکثر ۵ مهره باشد."
+                        }
+                        if (model.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") {
+                            errors += "دارایی مهرهٔ دست‌ورزی داستان $activityId پشتیبانی نمی‌شود."
+                        }
+                        val completionOption = prompt.options.singleOrNull { it.optionId == model.completionOptionId }
+                        if (completionOption?.visualType != "combine") {
+                            errors += "گزینهٔ تکمیل دست‌ورزی داستان $activityId باید دقیقاً به مدل «ترکیب» متصل باشد."
+                        }
+                    }
                 }
                 is ActivityPrompt.CategorySort -> {
                     if (prompt.interactionKind !in setOf("category_sort", "shape_classify")) errors += "نوع تعامل دسته‌بندی $activityId پشتیبانی نمی‌شود."

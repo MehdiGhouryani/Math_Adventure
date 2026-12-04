@@ -391,6 +391,9 @@ internal fun ActivityPromptRenderer(
                     showPromptText = !visualFirst,
                     enabled = !isCurrentCorrect && isInputEnabled,
                     onSelect = onSubmitChoice,
+                    combineManipulation = prompt.combineManipulation,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
                 )
             }
             is ActivityPrompt.CategorySort -> {

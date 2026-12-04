@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-combine-remove-001",
+  "noteFa": "Candidate مکمل برای تشخیص تغییر داستانی با دست‌ورزی واقعی دو گروه؛ خارج از Pack فعال و پیشنهادشده برای Release پس از ۰٫۳۸.",
+  "activities": [
+    {
+      "activityId": "g1-combine-remove-story-manipulation-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "StoryChoiceBoard",
+        "CombineGroupsBoard",
+        "ObjectGroupModel"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001"
+      ],
+      "objective": "تغییرِ پیوستن را در داستان تشخیص بده و دو گروه را با مهره‌ها به یک گروه مشترک تبدیل کن.",
+      "instruction": {
+        "textFa": "دو گروه مهره را ببین؛ مهره‌های هر دو گروه را یکی‌یکی به سینی مشترک منتقل کن و سپس مدل داستان را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "دو پرنده روی شاخه بودند و یک پرندهٔ دیگر به آن‌ها پیوست.",
+          "questionFa": "کدام مدل این پیوستن را نشان می‌دهد؟",
+          "options": [
+            {
+              "optionId": "combine",
+              "labelFa": "گروه تازه به گروه اول می‌پیوندد",
+              "visualType": "combine"
+            },
+            {
+              "optionId": "remove",
+              "labelFa": "یک پرنده از گروه دور می‌شود",
+              "visualType": "remove"
+            }
+          ],
+          "combineManipulation": {
+            "firstCount": 2,
+            "secondCount": 1,
+            "assetId": "bead.teal",
+            "completionOptionId": "combine"
+          }
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "combine",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-story-manipulation-a1-h1",
+          "level": 1,
+          "textFa": "به واژهٔ «پیوست» در داستان توجه کن؛ گروه دوم باید به گروه اول برسد."
+        },
+        {
+          "hintId": "g1-combine-remove-story-manipulation-a1-h2",
+          "level": 2,
+          "textFa": "هر سه مهره را به سینی مشترک منتقل کن؛ سپس گزینهٔ پیوستن را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو گروه را به یک گروه مشترک تبدیل کردی و پیوستن را درست تشخیص دادی.",
+        "incorrectTextFa": "داستان را دوباره ببین؛ پرندهٔ تازه به گروه پیوست یا از آن دور شد؟",
+        "explanationFa": "کودک ابتدا با حرکت واقعی مهره‌ها دو گروه را در یک سینی ترکیب می‌کند و سپس مدل داستان را از میان گزینه‌ها انتخاب می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w1_story_join_two_groups_manipulative",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          29,
+          31
+        ],
+        "sourceType": "original_product_content",
+        "note": "داستان و تعامل دست‌ورزی، محتوای اصیل پیشنهادی محصول‌اند و به تمرین مشخصی از کتاب نسبت داده نمی‌شوند؛ صفحات فقط هم‌راستاسازی کاری بر اساس MA-02 v0.4 هستند و PDF اصلی در این ممیزی مستقلاً بررسی نشده است."
+      }
+    }
+  ]
+}

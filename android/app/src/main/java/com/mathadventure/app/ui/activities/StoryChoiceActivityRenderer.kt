@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mathadventure.app.core.learning.StoryChoiceOption
+import com.mathadventure.app.core.learning.StoryCombineManipulation
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
@@ -53,10 +54,22 @@ internal fun StoryChoiceBoard(
     enabled: Boolean,
     onSelect: (String) -> Unit,
     showPromptText: Boolean = true,
+    combineManipulation: StoryCombineManipulation? = null,
+    initialDraft: String? = null,
+    onDraftChanged: (String) -> Unit = {},
 ) {
     val reduceMotion = LocalReduceMotion.current
     var selectedOption by rememberSaveable(storyFa, questionFa, options.joinToString("|") { it.optionId }) {
         mutableStateOf("")
+    }
+    var manipulationComplete by rememberSaveable(
+        storyFa,
+        questionFa,
+        combineManipulation?.firstCount,
+        combineManipulation?.secondCount,
+        combineManipulation?.completionOptionId,
+    ) {
+        mutableStateOf(false)
     }
     Column(Modifier.fillMaxWidth().animateContentSizeForMotion(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (showPromptText) {
@@ -65,8 +78,31 @@ internal fun StoryChoiceBoard(
             }
             Text(questionFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
         }
-        options.forEach { option ->
-            val symbol = when (option.visualType) {
+        if (combineManipulation != null) {
+            Text(
+                if (manipulationComplete) {
+                    "دو گروه را ساختی و همهٔ مهره‌ها را به سینی مشترک بردی. حالا مدل داستان را انتخاب کن."
+                } else {
+                    "برای نشان‌دادن پیوستن، مهره‌های هر دو گروه را یکی‌یکی به سینی مشترک منتقل کن."
+                },
+                modifier = Modifier.fillMaxWidth(),
+                color = AdventurePalette.tealDark,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            CombineGroupsBoard(
+                firstCount = combineManipulation.firstCount,
+                secondCount = combineManipulation.secondCount,
+                objectAssetId = combineManipulation.objectAssetId,
+                enabled = enabled,
+                initialDraft = initialDraft,
+                onDraftChanged = onDraftChanged,
+                onSubmitNumber = { manipulationComplete = true },
+            )
+        }
+        if (combineManipulation == null || manipulationComplete) {
+            options.forEach { option ->
                 "combine" -> "+"
                 "remove" -> "−"
                 "equal" -> "="
@@ -135,6 +171,7 @@ internal fun StoryChoiceBoard(
                     if (selected) Text("✓", color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
                 }
             }
+        }
         }
     }
 }

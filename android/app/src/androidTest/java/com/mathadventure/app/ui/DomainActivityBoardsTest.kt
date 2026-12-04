@@ -77,8 +77,6 @@ class DomainActivityBoardsTest {
 
 
     @Test
-
-    @Test
     fun activityPromptRendererRoutesAuthoredPatternConstructionToOrderedBoard() {
         var answer: String? = null
         composeRule.setContent {
@@ -191,6 +189,58 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۲").performClick()
         composeRule.onNodeWithText("ثبت الگو").performClick()
         composeRule.runOnIdle { assertEquals("leaf|star|leaf|star", answer) }
+    }
+
+
+    @Test
+    fun storyChoiceRequiresMovingBothGroupsBeforeChoosingTheStoryModel() {
+        var answer: String? = null
+        var savedDraft: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.StoryChoice(
+                            storyFa = "دو پرنده روی شاخه بودند و یک پرندهٔ دیگر به آن‌ها پیوست.",
+                            questionFa = "کدام مدل این پیوستن را نشان می‌دهد؟",
+                            options = listOf(
+                                StoryChoiceOption("combine", "گروه تازه به گروه اول می‌پیوندد", "combine"),
+                                StoryChoiceOption("remove", "یک پرنده از گروه دور می‌شود", "remove"),
+                            ),
+                            combineManipulation = com.mathadventure.app.core.learning.StoryCombineManipulation(
+                                firstCount = 2,
+                                secondCount = 1,
+                                objectAssetId = "bead.teal",
+                                completionOptionId = "combine",
+                            ),
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { answer = it },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = { savedDraft = it },
+                        visualFirst = false,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("گروه اول، مهرهٔ شماره ۱").performClick()
+        composeRule.onAllNodesWithText("سینی مشترک")[0].performClick()
+        composeRule.onNodeWithContentDescription("گروه اول، مهرهٔ شماره ۲").performClick()
+        composeRule.onAllNodesWithText("سینی مشترک")[0].performClick()
+        composeRule.onNodeWithContentDescription("گروه دوم، مهرهٔ شماره ۱").performClick()
+        composeRule.onAllNodesWithText("سینی مشترک")[0].performClick()
+        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performClick()
+        composeRule.onNodeWithContentDescription("+، گروه تازه به گروه اول می‌پیوندد").performClick()
+        composeRule.runOnIdle {
+            assertEquals("combine", answer)
+            assertTrue(!savedDraft.isNullOrBlank())
+        }
     }
 
     @Test

@@ -388,6 +388,33 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             activity["activityId"]: activity
             for activity in candidate["activities"]
         })
+        story_candidate_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "STORY_MANIPULATION_CANDIDATE_V0.1.json"
+        )
+        story_candidate = json.loads(story_candidate_path.read_text(encoding="utf-8"))
+        self.assertEqual(story_candidate["status"], "design_draft_not_for_production")
+        self.assertEqual(story_candidate["lessonId"], candidate["lessonId"])
+        self.assertEqual(len(story_candidate["activities"]), 1)
+        story_activity = story_candidate["activities"][0]
+        self.assertEqual(story_activity["stageId"], "hands_on")
+        self.assertNotIn(story_activity["activityId"], active_ids)
+        story_errors = sorted(
+            validator.iter_errors(story_activity),
+            key=lambda error: list(error.path),
+        )
+        self.assertEqual(story_errors, [], "Story manipulation candidate violates activity.schema.json")
+        story_prompt = story_activity["interaction"]["promptData"]
+        self.assertEqual(story_prompt["combineManipulation"]["completionOptionId"], "combine")
+        self.assertEqual(story_activity["answerKey"]["expected"], "combine")
+        self.assertEqual(story_activity["skillIds"], ["MA-G1-PRO-001"])
+        self.assertEqual(story_prompt["combineManipulation"]["firstCount"], 2)
+        self.assertEqual(story_prompt["combineManipulation"]["secondCount"], 1)
+
+        activity_lookup.update({
+            activity["activityId"]: activity
+            for activity in story_candidate["activities"]
+        })
         runtime_stage_by_key = {
             stage["key"]: stage["runtimeStageId"]
             for stage in stage_map["stages"]
@@ -399,11 +426,12 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         ]
         self.assertEqual(len(proposed_activity_ids), len(set(proposed_activity_ids)))
 
+        all_candidate_ids = candidate_ids + [story_activity["activityId"]]
         candidate_references = [
             activity_id for activity_id in proposed_activity_ids
-            if activity_id in set(candidate_ids)
+            if activity_id in set(all_candidate_ids)
         ]
-        self.assertCountEqual(candidate_references, candidate_ids)
+        self.assertCountEqual(candidate_references, all_candidate_ids)
 
         for stage in stage_map["stages"]:
             linked_skills = set()

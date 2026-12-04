@@ -4,6 +4,7 @@ import android.content.Context
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.DataCategory
 import com.mathadventure.app.core.learning.StoryChoiceOption
+import com.mathadventure.app.core.learning.StoryCombineManipulation
 import com.mathadventure.app.core.learning.SortCategory
 import com.mathadventure.app.core.learning.SortItem
 import com.mathadventure.app.core.learning.ActivityRendererRegistry
@@ -299,6 +300,14 @@ class PilotContentRepository(
                             visualType = item.getString("visualType"),
                         )
                     }
+                },
+                combineManipulation = promptData.optJSONObject("combineManipulation")?.let { model ->
+                    StoryCombineManipulation(
+                        firstCount = model.getInt("firstCount"),
+                        secondCount = model.getInt("secondCount"),
+                        objectAssetId = model.getString("assetId"),
+                        completionOptionId = model.getString("completionOptionId"),
+                    )
                 },
             )
             "category_sort", "shape_classify" -> ActivityPrompt.CategorySort(

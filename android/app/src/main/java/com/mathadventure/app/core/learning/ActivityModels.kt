@@ -117,6 +117,8 @@ sealed interface ActivityPrompt {
         val storyFa: String,
         val questionFa: String,
         val options: List<StoryChoiceOption>,
+        /** Optional concrete model that must be built before the learner classifies the story change. */
+        val combineManipulation: StoryCombineManipulation? = null,
     ) : ActivityPrompt
 
     /** One-object classification interaction used to introduce sorting into simple data work. */
@@ -162,6 +164,14 @@ data class StoryChoiceOption(
     val optionId: String,
     val labelFa: String,
     val visualType: String,
+)
+
+/** A concrete two-group model for a story in which new objects join an existing group. */
+data class StoryCombineManipulation(
+    val firstCount: Int,
+    val secondCount: Int,
+    val objectAssetId: String,
+    val completionOptionId: String,
 )
 
 data class SortCategory(

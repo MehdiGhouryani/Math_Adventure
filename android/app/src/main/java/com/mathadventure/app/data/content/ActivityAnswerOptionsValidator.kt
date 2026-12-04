@@ -134,6 +134,13 @@ internal object ActivityAnswerOptionsValidator {
                     ) {
                         errors += "پاسخ روایت فعالیت $activityId باید یکی از گزینه‌های تعریف‌شده باشد."
                     }
+                    prompt.combineManipulation?.let { model ->
+                        if (expected !is ExpectedAnswer.ExactChoice ||
+                            expected.acceptedValues != setOf(model.completionOptionId)
+                        ) {
+                            errors += "پاسخ روایت فعالیت $activityId باید با گزینهٔ مدل دست‌ورزی‌شدهٔ ترکیب برابر باشد."
+                        }
+                    }
                 }
                 is ActivityPrompt.CategorySort -> {
                     if (prompt.interactionKind !in setOf("category_sort", "shape_classify")) {
