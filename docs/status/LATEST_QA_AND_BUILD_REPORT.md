@@ -2,6 +2,21 @@
 
 تاریخ ممیزی: 2026-12-04
 
+## پیگیری ممیزی معنایی World 1 — 2026-12-04
+
+**آخرین کد محتوایی آزموده‌شده:** `87c5f246295095c57db6435f6fda3ff406df682a`  
+**HEAD مستندات:** `88cf379bc4267cb5073cda2a41571490e8d04fc8`  
+**Content Release:** `world-1-0.37.0-draft-001` / **Room:** v5
+
+- [Contracts #47262604336](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604336): **PASS** روی کد 87c5؛ کنترل‌های semantic alignment، Stage Activity link، Renderer/promptData، محدودیت متن و Source Trace موفق شدند.
+- [Android #47262604684](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604684): JUnit، Lint، Compile/Assemble، Debug/Release APK، SHA-256، Artifact upload و Room schema registration **PASS**؛ Room/Compose/Accessibility instrumentation روی Emulator در حال اجراست.
+- [Contracts #47262836331](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262836331) روی HEAD مستندات 88cf: **PASS**.
+- [Android #47262836279](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262836279) روی HEAD مستندات: JUnit **PASS**؛ Lint و مراحل بعدی Build هنوز در حال اجرا هستند.
+- اصلاحات محتوایی در گزارش `WORLD_1_CONTENT_AUDIT_V0.4_FA.md` ثبت شده‌اند. PA-01 تا PA-07 و تأیید آموزگار باز هستند.
+- Instrumentation روی Emulator هنوز نتیجهٔ نهایی ندارد؛ هیچ تأیید آموزشی یا انتشار محتوایی اعلام نمی‌شود.
+
+---
+
 ## ممیزی محتوایی World 1 — 2026-12-04
 
 **آخرین تغییر کدِ بررسی‌شده:** `464e6f5648c72ea1ea263479753affec8f5a625f`  

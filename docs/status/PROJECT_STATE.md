@@ -2,6 +2,16 @@
 
 آخرین به‌روزرسانی: 2026-12-04
 
+### پیگیری ممیزی معنایی و حفاظت Progress — 2026-12-04
+
+- آخرین کد ممیزی‌شده: `87c5f246295095c57db6435f6fda3ff406df682a`؛ گزارش به‌روزشده: `WORLD_1_CONTENT_AUDIT_V0.4_FA.md`.
+- ناهماهنگی دستور Activity انتقال الگو با توالی ستاره/قلب، سؤال Stage بازنمایی چهار انگشت در combine/remove و سؤال نماد پیوستن دانه‌ها اصلاح شد. دو Activity مستقل چوب‌خط/دسته‌بندی در shapes-data در متن و Evidence Plan تفکیک شدند.
+- Hintها و اصلاح‌خطاهای بلند کوتاه شدند؛ Contracts روی کد 87c5 PASS است.
+- بررسی Progress نشان داد Stage Map ترتیب canonical فعالیت‌ها را می‌سازد و activeActivityIndex مکان‌نمای عددی در این ترتیب است. Attempts/Completed/Drafts با Activity ID ذخیره می‌شوند، اما Resume فقط با حفظ ID امن نمی‌شود؛ بازآرایی نیازمند Content Release جدید و مهاجرت cursor بر اساس Completed Activity IDs است.
+- هیچ Activity جابه‌جا یا حذف نشد؛ شناسه‌ها، ۷ درس، ۴۱ Activity، ۴۹ Stage، Content Release فعال و Room v5 حفظ شدند.
+- PA-01 تا PA-07، به‌ویژه مرزبندی number-build، compare-sets و combine-remove، همچنان نیازمند تصمیم آموزشی و طرح سازگاری Progress هستند.
+- [Contracts #47262604336](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604336) PASS؛ [Android #47262604684](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604684) در JUnit/Lint/Build/Artifact/Room schema PASS و Instrumentation روی Emulator در حال اجراست.
+
 ### ممیزی عمیق محتوای World 1 — 2026-12-04
 
 - کل بستهٔ پایه اول (۷ درس، ۴۱ فعالیت، ۴۹ Stage) در سطح هدف، Skill، Renderer، promptData، answerKey، Hint، Feedback، Transfer و Evidence بازبینی شد.

@@ -20,7 +20,7 @@
 
 ۱۰ یافتهٔ ممیزی ماشینی (۷ high_review، ۳ review) ثبت شده‌اند؛ صفر خطای Trace ساختاری در ممیز هم‌ترازی به معنی تأیید آموزشی نیست. محتوا Draft باقی می‌ماند.
 
-SHA آخرین کدِ مبنای این ممیزی: `87138da8c76fdfe77dedb94dd711a462f6c3044d`  
+SHA آخرین کدِ مبنای این ممیزی: `87c5f246295095c57db6435f6fda3ff406df682a`  
 شاخهٔ هدف: `main`
 
 این سند مرجع اولویت و ترتیب اجرای کارهای باز است. هدف، زیادکردن قابلیت‌ها نیست؛ هدف، بستن گیت‌ها، رفع بدهی فنیِ قابل‌اندازه‌گیری و تکمیل محتوای قابل‌تأیید است.
@@ -55,11 +55,12 @@ SHA آخرین کدِ مبنای این ممیزی: `87138da8c76fdfe77dedb94dd71
 
 ### وضعیت CI روی کد مبنا — ۴ دسامبر ۲۰۲۶
 
-- کد مبنا: `87138da8c76fdfe77dedb94dd711a462f6c3044d` روی `main`.
-- [Contracts / repository checks — Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410593): **PASS**؛ اعتبارسنجی نقشهٔ پایه اول، ترتیب فعالیت‌ها، هفت Stage، آزمون‌های ایستا و گیت‌های مخزن موفق شدند.
-- [Android pilot build — Run #412](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221039895) روی SHA کد `bc179975`: **PASS** در JUnit، Lint، Compile/Assemble، تولید Debug/Release APK، SHA-256، بارگذاری Artifact و ثبت Room schema.
-- [Android Run #413](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47221410608) روی SHA مستندات `87138da8`: JUnit و Lint **PASS**؛ Compile/Assemble در آخرین بررسی در حال اجرا بود.
-- اجرای Instrumentation واقعی روی Emulator/دستگاه هنوز شاهد جداگانه ندارد؛ بنابراین گیت کامل M0/Accessibility بسته اعلام نمی‌شود.
+- آخرین SHA کدِ ممیزی‌شده: `87c5f246295095c57db6435f6fda3ff406df682a` روی `main`.
+- [Contracts — Run #47262604336](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604336): **PASS**؛ Stage copy، Renderer/promptData، مهارت، ترتیب فعالیت‌ها، ممیزی pedagogical و محدودیت متن کودک موفق شدند.
+- [Android — Run #47262604684](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604684): JUnit، Lint، Assemble، SHA-256، Artifact upload و Room schema registration **PASS**؛ اجرای Room/Compose/Accessibility instrumentation روی Emulator در حال اجراست.
+- [Contracts — Run #47262836331](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262836331) روی HEAD مستندات `88cf379b`: **PASS**.
+- [Android — Run #47262836279](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262836279) روی HEAD مستندات: JUnit **PASS**؛ Lint/Build در حال اجراست.
+- PASS قراردادها به معنی تأیید آموزشی نیست؛ World 1 همچنان Draft است. اجرای Instrumentation روی Emulator هنوز Gate جداگانه دارد.
 
 ### تغییرات آخرین برش
 

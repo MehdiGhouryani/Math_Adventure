@@ -1,3 +1,12 @@
+## پیگیری ممیزی معنایی و حفاظت Progress — 2026-12-04
+
+- instruction فعالیت انتقال الگو با توالی واقعی ستاره/قلب هماهنگ شد؛ سؤال و Hint مرحلهٔ بازنمایی چهار انگشت و سؤال نمادِ پیوستن در combine/remove اصلاح شدند.
+- متن Stage تمرین داده در shapes-data اکنون هر دو فعالیت چوب‌خط و دسته‌بندی را توضیح می‌دهد و شواهدشان را جدا نگه می‌دارد.
+- چهار متن کودکِ بیش از حد طولانی کوتاه شدند؛ گیت Contracts محدودیت ۸۰ نویسه را دوباره PASS کرد.
+- گزارش ممیزی V0.4 گسترش یافت و PA-01 تا PA-07 و گیت مهاجرت Progress را ثبت می‌کند.
+- بررسی فنی نشان داد activeActivityIndex به ترتیب canonical حاصل از Stage Map وابسته است؛ هر جابه‌جایی Activity باید با Content Release جدید و مهاجرت cursor بر اساس Completed Activity IDs انجام شود. تا آن زمان هیچ Activity جابه‌جا نشده است.
+- Contracts #47262604336 روی کد 87c5 PASS؛ Android #47262604684 در JUnit/Lint/Build/Artifact/Room schema PASS و Emulator instrumentation در حال اجراست. همهٔ محتوا Draft باقی می‌ماند.
+
 ## ممیزی عمیق محتوای جهان اول و اصلاح انسجام Stageها — 2026-12-04
 
 - کل بستهٔ World 1 شامل ۷ درس، ۴۱ Activity و ۴۹ Stage از نظر هدف درس/Stage، Skill، دادهٔ Renderer، سؤال، پاسخ، Hint، Feedback، Transfer و Evidence بازبینی شد.
