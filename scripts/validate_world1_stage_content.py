@@ -183,7 +183,7 @@ def main():
    if stage['transferCueFa']==generic_transfer:
     fail(f"{lesson['lessonId']}/{stage['stageId']}: generic transfer placeholder must be replaced with stage-accurate guidance")
  number_build_transfer=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['stageMap'] if x['stageId']=='learning_transfer')
- if '۱ و ۴' not in number_build_transfer['transferCueFa'] or 'NUM-007' not in number_build_transfer['pedagogyNoteFa']:
+ if 'یک مهره و چهار مهره' not in number_build_transfer['transferCueFa'] or 'NUM-007' not in number_build_transfer['pedagogyNoteFa']:
   fail('number-build transfer must describe the linked 1+4 composition task and its skill')
  number_build_transfer_stage=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['stageMap'] if x['stageId']=='learning_transfer')
  if '۱ و ۴' not in number_build_transfer_stage['childPromptFa']:
