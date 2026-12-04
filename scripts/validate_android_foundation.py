@@ -396,6 +396,11 @@ for token in (
     "ro.build.version.sdk",
     "sys.boot_completed",
     "ANDROID_EMULATOR_API_LEVEL",
+    "wait_for_install_services",
+    "settings get global device_provisioned",
+    "service check mount",
+    "capture_emulator_diagnostics",
+    "recover_emulator",
     "app-debug.apk",
     "app-debug-androidTest.apk",
     "androidx.test.runner.AndroidJUnitRunner",
@@ -408,6 +413,9 @@ if r"\${" in emulator_test_script:
     raise SystemExit("FAIL: emulator instrumentation script contains escaped shell variable placeholders")
 __import__("subprocess").run(["bash", "-n", str(ROOT / "android/scripts/run-instrumentation-on-emulator.sh")], check=True)
 workflow = read(".github/workflows/android.yml")
+for token in ("cores: 2", "ram-size: 3072M", "heap-size: 768M"):
+    if token not in workflow:
+        raise SystemExit(f"FAIL: emulator hosted-runner resources must include {token}")
 if "script: bash android/scripts/run-instrumentation-on-emulator.sh" not in workflow:
     raise SystemExit("FAIL: emulator action must call the standalone preflight script without nested shell quoting")
 if "bootstrap-gradle-wrapper.sh" not in workflow:

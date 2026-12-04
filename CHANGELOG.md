@@ -409,3 +409,9 @@
 - `DataGridBoard` برای ثبت به برابری همهٔ ردیف‌ها با تعداد اشیای هر دسته نیاز دارد؛ دستور a4 اکنون این شرط را صریح می‌گوید و پاسخ نهایی همچنان تعداد پرنده‌هاست.
 - Stage guided_practice، Hint و Feedback ترتیب دو Activity مستقل را روشن می‌کنند: تکمیل چوب‌خط همهٔ ردیف‌ها، سپس دسته‌بندی برگ/پرنده/ابزار.
 - validator، payload چوب‌خط و سه قلم دسته‌بندی را کنترل می‌کند؛ Activity ID، Skill، پاسخ، ترتیب canonical و Room بدون تغییرند.
+## تقویت preflight و بازیابی Android Emulator روی TCG — 2026-12-04
+
+- اجرای Emulator روی `65ee73c` پس از سه تلاش نتوانست APK را نصب کند؛ لاگ‌های system image خطاهای `Broken pipe`، آماده نبودن Settings Provider و null بودن StorageManager را نشان دادند. Android build و APKها موفق بودند، اما instrumentation آغاز نشد.
+- اسکریپت اکنون پیش از نصب، علاوه بر Package Manager، پاسخ Settings Provider و Binder serviceهای Activity/Package/Mount را بررسی می‌کند.
+- در شکست نصب، وضعیت serviceها و خطاهای اخیر system_server ثبت می‌شوند؛ اگر سرویس‌ها ناپایدار باشند، خود Emulator reboot و readiness دوباره کنترل می‌شود.
+- منابع Emulator برای runnerهای TCG از یک هسته/۲GB به دو هسته/۳GB (heap ۷۶۸MB) افزایش یافت. assertion یا تعداد تست‌ها تغییر نکرد.

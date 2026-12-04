@@ -63,19 +63,74 @@ if [[ "$SDK_VERSION" != "$ANDROID_EMULATOR_API_LEVEL" || "$BOOT_COMPLETED" != "1
   exit 1
 fi
 
-wait_for_package_manager() {
-  local attempt
+capture_emulator_diagnostics() {
+  local label="$1" property value service service_output settings_value
+  echo "--- Emulator diagnostics: $label ---" | tee -a "$REPORT_FILE"
+  for property in ro.build.version.sdk sys.boot_completed init.svc.system_server; do
+    value="$(read_property "$property")"
+    echo "$property=$value" | tee -a "$REPORT_FILE"
+  done
+  for service in activity package mount; do
+    service_output="$(timeout 10s "$ADB" -s "$DEVICE" shell service check "$service" 2>/dev/null | tr -d '\r' || true)"
+    echo "service[$service]=$service_output" | tee -a "$REPORT_FILE"
+  done
+  settings_value="$(timeout 10s "$ADB" -s "$DEVICE" shell settings get global device_provisioned 2>/dev/null | tr -d '\r' || true)"
+  echo "settings.device_provisioned=$settings_value" | tee -a "$REPORT_FILE"
+  echo "Recent system_server/provider failures:" | tee -a "$REPORT_FILE"
+  timeout 15s "$ADB" -s "$DEVICE" logcat -d -t 250 -v brief 2>/dev/null |
+    grep -Ei 'FATAL EXCEPTION IN SYSTEM PROCESS|system_server.*(crash|died)|Cannot access system provider|StorageManager.*null|PackageManager.*(crash|died)' |
+    tail -n 40 | tee -a "$REPORT_FILE" || true
+  echo "--- End emulator diagnostics ---" | tee -a "$REPORT_FILE"
+}
+
+wait_for_install_services() {
+  local attempt package_line settings_value activity_service package_service mount_service
   for attempt in 1 2 3 4 5 6 7 8; do
-    if timeout 15s "$ADB" -s "$DEVICE" shell cmd package list packages >/dev/null 2>&1; then
-      echo "Android Package Manager is responsive (probe $attempt)." | tee -a "$REPORT_FILE"
+    package_line="$(timeout 10s "$ADB" -s "$DEVICE" shell cmd package list packages 2>/dev/null | sed -n '1p' | tr -d '\r' || true)"
+    settings_value="$(timeout 10s "$ADB" -s "$DEVICE" shell settings get global device_provisioned 2>/dev/null | tr -d '\r' || true)"
+    activity_service="$(timeout 10s "$ADB" -s "$DEVICE" shell service check activity 2>/dev/null | tr -d '\r' || true)"
+    package_service="$(timeout 10s "$ADB" -s "$DEVICE" shell service check package 2>/dev/null | tr -d '\r' || true)"
+    mount_service="$(timeout 10s "$ADB" -s "$DEVICE" shell service check mount 2>/dev/null | tr -d '\r' || true)"
+    if [[ "$package_line" == package:* && "$settings_value" =~ ^[0-9]+$ && \
+          "$activity_service" == *found* && "$package_service" == *found* && "$mount_service" == *found* ]]; then
+      echo "Android install services are ready (probe $attempt): PackageManager, Settings provider, ActivityManager and StorageManager." | tee -a "$REPORT_FILE"
       return 0
     fi
-    echo "Package Manager is not ready yet (probe $attempt/8)." | tee -a "$REPORT_FILE"
+    echo "Android install services not ready (probe $attempt/8): package=${package_line:+ready} settings=${settings_value:-unavailable} activity=${activity_service:-missing} package_service=${package_service:-missing} mount=${mount_service:-missing}." | tee -a "$REPORT_FILE"
     sleep 5
   done
+  capture_emulator_diagnostics "install services did not become ready"
   return 1
 }
 
+wait_for_emulator_ready() {
+  local attempt
+  for attempt in {1..36}; do
+    SDK_VERSION="$(read_property ro.build.version.sdk)"
+    BOOT_COMPLETED="$(read_property sys.boot_completed)"
+    printf 'Emulator recovery boot attempt %s/36: API=%s boot_completed=%s expected_api=%s\n' \
+      "$attempt" "$SDK_VERSION" "$BOOT_COMPLETED" "$ANDROID_EMULATOR_API_LEVEL" | tee -a "$REPORT_FILE"
+    if [[ "$SDK_VERSION" == "$ANDROID_EMULATOR_API_LEVEL" && "$BOOT_COMPLETED" == "1" ]] && wait_for_install_services; then
+      echo "Emulator recovered and system providers are ready." | tee -a "$REPORT_FILE"
+      return 0
+    fi
+    sleep 5
+  done
+  capture_emulator_diagnostics "emulator reboot recovery timed out"
+  return 1
+}
+
+recover_emulator() {
+  echo "Attempting a clean emulator reboot after install-service failure..." | tee -a "$REPORT_FILE"
+  timeout 20s "$ADB" -s "$DEVICE" reboot >/dev/null 2>&1 || true
+  "$ADB" kill-server >/dev/null 2>&1 || true
+  "$ADB" start-server >/dev/null 2>&1 || true
+  if ! timeout 180s "$ADB" -s "$DEVICE" wait-for-device; then
+    capture_emulator_diagnostics "ADB did not reconnect after emulator reboot"
+    return 1
+  fi
+  wait_for_emulator_ready
+}
 install_apk_with_retry() {
   local label="$1"
   shift
@@ -85,23 +140,29 @@ install_apk_with_retry() {
 
     if ! timeout 60s "$ADB" -s "$DEVICE" wait-for-device; then
       echo "ADB device wait failed before $label installation." | tee -a "$REPORT_FILE"
-    elif wait_for_package_manager; then
+    elif wait_for_install_services; then
       if timeout 180s "$ADB" -s "$DEVICE" install "$@" 2>&1 | tee -a "$REPORT_FILE"; then
         echo "$label APK installed successfully." | tee -a "$REPORT_FILE"
         return 0
       else
         install_status="${PIPESTATUS[0]}"
         echo "$label APK installation failed on attempt $attempt (exit $install_status)." | tee -a "$REPORT_FILE"
+        capture_emulator_diagnostics "$label install attempt $attempt failed"
       fi
     else
       echo "Package Manager did not become responsive before $label installation." | tee -a "$REPORT_FILE"
     fi
 
     if [[ "$attempt" -lt 3 ]]; then
-      echo "Reconnecting ADB before retrying $label installation..." | tee -a "$REPORT_FILE"
-      "$ADB" kill-server >/dev/null 2>&1 || true
-      "$ADB" start-server >/dev/null 2>&1 || true
-      sleep 5
+      echo "Checking system-provider health before retrying $label installation..." | tee -a "$REPORT_FILE"
+      if wait_for_install_services; then
+        echo "Reconnecting ADB while the emulator services remain healthy..." | tee -a "$REPORT_FILE"
+        "$ADB" kill-server >/dev/null 2>&1 || true
+        "$ADB" start-server >/dev/null 2>&1 || true
+        sleep 5
+      else
+        recover_emulator
+      fi
     fi
   done
 

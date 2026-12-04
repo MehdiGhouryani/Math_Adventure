@@ -419,3 +419,13 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 
 - دستور DataGrid/چوب‌خط اکنون شرط تکمیل همهٔ ردیف‌ها را که برای فعال شدن ثبت پاسخ لازم است توضیح می‌دهد؛ هدف پرسش همچنان تعداد ردیف پرنده‌ها باقی است.
 - دسته‌بندی سه شیء در Activity بعدی و شواهد آن جداست. validator این جدایی و دادهٔ واقعی Renderer را کنترل می‌کند.
+## گیت زیرساختی Emulator — اجرای `65ee73c`
+
+- Android build/lint/JUnit و تولید APK موفق بودند.
+- Emulator به‌علت ناپایداری system image در نصب APK متوقف شد: `Broken pipe (32)`، `Cannot access system provider: settings` و `StorageManager.getVolumes()` روی null. `AndroidJUnitRunner` اجرا نشد؛ این مورد شکست assertion اپ نیست.
+
+## اصلاح CI Emulator روی TCG
+
+- preflight اکنون Settings Provider و Binder serviceهای activity/package/mount را قبل از نصب APK می‌سنجد؛ در نصب ناموفق diagnostics و خطاهای system_server ثبت می‌شود.
+- در صورت ناپایداری سرویس‌ها، recovery با reboot خود Emulator انجام می‌شود؛ resource budget نیز به ۲ core/۳GB RAM/۷۶۸MB heap افزایش یافت.
+- تست‌ها و assertionها حذف یا تضعیف نشده‌اند؛ CI روی SHA جدید باید این رفتار بازیابی را تأیید کند.
