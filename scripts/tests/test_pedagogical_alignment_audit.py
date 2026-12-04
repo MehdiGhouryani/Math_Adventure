@@ -37,6 +37,30 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertIn("TRANSFER_STAGE_MIXES_UNRELATED_TASK_FAMILIES", codes)
         self.assertEqual(result["traceErrorCount"], 0)
 
+    def test_flags_hands_on_stage_that_only_offers_choices(self):
+        pack = {
+            "lessons": [{
+                "lessonId": "lesson-pattern",
+                "skillIds": ["MA-G1-PAT-001"],
+                "activities": [{
+                    "activityId": "a1", "stageId": "hands_on",
+                    "skillIds": ["MA-G1-PAT-001"],
+                    "interaction": {"type": "continue_pattern"},
+                    "objective": {"textFa": "الگو را ادامه بده."},
+                }],
+                "stageMap": [{
+                    "stageId": "hands_on", "activityIds": ["a1"],
+                    "skillIds": ["MA-G1-PAT-001"],
+                }],
+            }],
+        }
+        result = audit_pack(pack)
+        self.assertIn(
+            "HANDS_ON_STAGE_USES_SELECTION_ONLY",
+            {issue["code"] for issue in result["issues"]},
+        )
+        self.assertEqual(result["traceErrorCount"], 0)
+
     def test_detects_broken_stage_skill_trace(self):
         pack = {
             "lessons": [{
