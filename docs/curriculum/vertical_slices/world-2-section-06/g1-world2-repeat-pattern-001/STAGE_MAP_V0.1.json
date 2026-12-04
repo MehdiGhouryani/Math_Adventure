@@ -203,12 +203,12 @@
       "key": "guided_practice",
       "titleFa": "۵. تمرین هدایت‌شده",
       "status": "draft",
-      "objectiveFa": "با راهنمایی درخواستی، واحد تکرار برگ، قلب، قلب را دنبال کن.",
-      "experienceFa": "الگوی سه‌عضوی در ادامهٔ توالی نمایش داده می‌شود و کودک عضو بعدی را انتخاب می‌کند.",
+      "objectiveFa": "با راهنمایی درخواستی، واحد تکرار برگ، قلب، قلب را دو بار با قطعه‌ها بساز.",
+      "experienceFa": "سه قطعهٔ برگ، قلب، قلب را به‌عنوان یک واحد ببین؛ سپس شش جایگاه را با دو بار چیدن همان واحد کامل کن.",
       "components": [
         "GuidedPracticeShell",
         "PatternStrip",
-        "PatternChoiceBoard",
+        "PatternConstructionBoard",
         "RepeatUnitHighlighter",
         "HintPanel",
         "FeedbackPanel"
@@ -225,8 +225,6 @@
         "sequence": [
           "leaf",
           "heart",
-          "heart",
-          "leaf",
           "heart"
         ],
         "repeatingUnit": [
@@ -234,24 +232,34 @@
           "heart",
           "heart"
         ],
-        "answerOptions": [
+        "constructionLength": 6,
+        "constructionTiles": [
+          "leaf",
+          "heart",
           "heart",
           "leaf",
+          "heart",
+          "heart",
           "star"
+        ],
+        "answerOptions": [
+          "leaf|heart|heart|leaf|heart|heart",
+          "leaf|heart|leaf|heart|heart|heart",
+          "heart|leaf|heart|leaf|heart|heart"
         ]
       },
-      "hookTitleFa": "با راهنمایی، جای بعدی را پیدا کن",
-      "narrativeFa": "برگ، قلب، قلب؛ این سه شکل دوباره کنار هم می‌آیند. ردیف را دنبال کن.",
-      "childPromptFa": "بعد از برگ و قلب، قلب، کدام شکل بعدی است؟",
-      "hintFa": "سه شکل را از ابتدای واحد تکرار بخوان.",
-      "successFeedbackFa": "آفرین؛ ترتیب واحد را حفظ کردی.",
-      "gentleCorrectionFa": "به سه شکل اول برگرد و واحد را دوباره دنبال کن.",
-      "misconceptionFa": "کودک ممکن است واحد را دوشکلی ببیند و عضو سوم را جا بیندازد.",
-      "pedagogyNoteFa": "Hint درخواستی است و کودک فرصت بازنگری دارد؛ پاسخ اشتباه جریمه نمی‌شود.",
-      "evidencePlanFa": "صحت پاسخ، تلاش‌ها و Hint use در Attempt ثبت می‌شوند.",
-      "interactionPlanFa": "PatternStrip، گزینه‌های Tap و راهنمایی مرحله‌ای.",
-      "audioScriptFa": "برگ، قلب، قلب را دنبال کن. کدام شکل جای بعدی می‌آید؟",
-      "accessibilityFa": "گزینه‌ها با Tap انتخاب می‌شوند، RTL و Reduce Motion رعایت می‌شوند.",
+      "hookTitleFa": "واحد سه‌شکلی را دوباره بچین",
+      "narrativeFa": "برگ، قلب، قلب یک واحد سه‌شکلی است؛ راهنما از تو می‌خواهد همان ترتیب را بار دیگر بسازی.",
+      "childPromptFa": "واحد برگ، قلب، قلب را ببین؛ شش جایگاه را با همین ترتیب کامل کن.",
+      "hintFa": "سه شکل نخست یک واحد تکرار هستند؛ آن‌ها را با همان ترتیب در جایگاه‌ها بچین.",
+      "successFeedbackFa": "آفرین؛ هر دو چرخه را با ترتیب یکسان ساختی.",
+      "gentleCorrectionFa": "جایگاه‌ها را از اول نگاه کن؛ واحد همیشه برگ، قلب، قلب است.",
+      "misconceptionFa": "کودک ممکن است قطعه‌ها را بدون حفظ ترتیب بچیند یا واحد سه‌شکلی را به دو شکل کاهش دهد.",
+      "pedagogyNoteFa": "این گام از انتخاب یک گزینه به ساخت فعال توالی می‌رود؛ ترتیب قطعه‌ها و دو چرخهٔ کامل، شاهد یادگیری هستند.",
+      "evidencePlanFa": "توالی نهایی ثبت‌شده باید دقیقاً برگ، قلب، قلب، برگ، قلب، قلب باشد؛ انتخاب یک عضو منفرد کافی نیست.",
+      "interactionPlanFa": "PatternStrip واحد را نشان می‌دهد؛ PatternConstructionBoard شش جایگاه مرتب و هفت قطعهٔ قابل‌انتخاب را ارائه می‌کند.",
+      "audioScriptFa": "واحد برگ، قلب، قلب را ببین. همین ترتیب را دوباره بساز تا شش جایگاه پر شود.",
+      "accessibilityFa": "هر قطعه نام دیداری و شماره دارد؛ جایگاه‌ها به ترتیب RTL خوانده می‌شوند و با Tap قابل انتخاب‌اند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     },

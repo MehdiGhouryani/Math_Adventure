@@ -284,9 +284,9 @@
       "skillIds": [
         "MA-G1-PAT-001"
       ],
-      "objective": "با راهنمایی تدریجی، الگوی تکراری سه‌عضوی را کامل کن.",
+      "objective": "واحد تکراری سه‌شکلی را با قطعه‌ها دو بار بساز و ترتیب را حفظ کن.",
       "instruction": {
-        "textFa": "الگوی برگ، قلب، قلب را دنبال کن و شکل بعدی را انتخاب کن.",
+        "textFa": "واحد برگ، قلب، قلب را ببین؛ شش جایگاه را با همین ترتیب کامل کن.",
         "audioAssetId": null
       },
       "interaction": {
@@ -295,8 +295,6 @@
           "sequence": [
             "leaf",
             "heart",
-            "heart",
-            "leaf",
             "heart"
           ],
           "repeatingUnit": [
@@ -305,36 +303,46 @@
             "heart"
           ],
           "answerOptions": [
-            "leaf",
-            "star",
-            "heart"
+            "leaf|heart|heart|leaf|heart|heart",
+            "leaf|heart|leaf|heart|heart|heart",
+            "heart|leaf|heart|leaf|heart|heart"
           ],
-          "questionFa": "الگوی برگ، قلب، قلب را دنبال کن و شکل بعدی را انتخاب کن."
+          "questionFa": "واحد برگ، قلب، قلب را ببین؛ شش جایگاه را با همین ترتیب کامل کن.",
+          "constructionLength": 6,
+          "constructionTiles": [
+            "leaf",
+            "heart",
+            "heart",
+            "leaf",
+            "heart",
+            "heart",
+            "star"
+          ]
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"
       },
       "answerKey": {
         "evaluationType": "exact_choice",
-        "expected": "heart",
+        "expected": "leaf|heart|heart|leaf|heart|heart",
         "acceptedAlternatives": []
       },
       "hints": [
         {
           "hintId": "g1-world2-repeat-pattern-001-a4-h1",
           "level": 1,
-          "textFa": "سه شکل نخست را یک واحد در نظر بگیر."
+          "textFa": "سه شکل نخست یک واحد تکرار هستند؛ ترتیبشان را به خاطر بسپار."
         },
         {
           "hintId": "g1-world2-repeat-pattern-001-a4-h2",
           "level": 2,
-          "textFa": "پس از برگ و قلب، قلب دوم می‌آید؛ سپس واحد از نو شروع می‌شود."
+          "textFa": "واحد برگ، قلب، قلب را به همان ترتیب دوباره بچین تا شش جایگاه پر شود."
         }
       ],
       "feedback": {
-        "correctTextFa": "آفرین؛ ترتیب واحد تکراری را حفظ کردی.",
-        "incorrectTextFa": "واحد سه‌شکلی را از ابتدا دنبال کن و جای بعدی را پیدا کن.",
-        "explanationFa": "راهنمایی به‌صورت درخواستی ارائه می‌شود؛ کودک با بازخوانی واحد تکرار پاسخ را اصلاح می‌کند."
+        "correctTextFa": "آفرین؛ واحد سه‌شکلی را دو بار با ترتیب درست ساختی.",
+        "incorrectTextFa": "به ترتیب برگ، قلب، قلب نگاه کن؛ جایگاه‌ها را از ابتدا بررسی کن.",
+        "explanationFa": "چیدن شش قطعه در دو چرخهٔ یکسان، شاهد ساخت فعال واحد تکرار است؛ انتخاب عضو بعدی به‌تنهایی این مهارت را نشان نمی‌دهد."
       },
       "evidence": {
         "captureCorrectness": true,
