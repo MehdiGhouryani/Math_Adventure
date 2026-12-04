@@ -188,7 +188,7 @@ def main():
  number_build_transfer_stage=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['stageMap'] if x['stageId']=='learning_transfer')
  if '۱ و ۴' not in number_build_transfer_stage['childPromptFa']:
   fail('number-build transfer learner prompt must ask for the linked 1+4 composition task')
- number_build_transfer_activity=number_build_activities['g1-number-build-001-a7']
+ number_build_transfer_activity=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['activities'] if x['activityId']=='g1-number-build-001-a7')
  if number_build_transfer_activity['interaction']['promptData'].get('assetId')!='bead.teal' or [item.get('assetId') for item in number_build_transfer_activity.get('assets',[])]!=['bead.teal']:
   fail('number-build transfer must declare the same bead asset that its renderer displays')
  pattern=next(x for x in lessons if x['lessonId']=='g1-pattern-001')
