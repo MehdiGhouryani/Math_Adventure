@@ -100,6 +100,16 @@ def main():
  number_build_transfer=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['stageMap'] if x['stageId']=='learning_transfer')
  if '۱ و ۴' not in number_build_transfer['transferCueFa'] or 'NUM-007' not in number_build_transfer['pedagogyNoteFa']:
   fail('number-build transfer must describe the linked 1+4 composition task and its skill')
+ number_build_transfer_stage=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['stageMap'] if x['stageId']=='learning_transfer')
+ if '۱ و ۴' not in number_build_transfer_stage['childPromptFa']:
+  fail('number-build transfer learner prompt must ask for the linked 1+4 composition task')
+ pattern=next(x for x in lessons if x['lessonId']=='g1-pattern-001')
+ pattern_hands=next(x for x in pattern['stageMap'] if x['stageId']=='hands_on')
+ if 'دست‌ورزی فیزیکی را اجرا نمی‌کند' not in pattern_hands['pedagogyNoteFa'] or 'a2' not in pattern_hands['evidencePlanFa']:
+  fail('pattern hands-on stage must not claim physical manipulation from a tap-only pattern choice')
+ combine_hands=next(x for x in next(x for x in lessons if x['lessonId']=='g1-combine-remove-001')['stageMap'] if x['stageId']=='hands_on')
+ if 'دست‌ورزی واقعی نیست' not in combine_hands['pedagogyNoteFa'] or 'a3' not in combine_hands['evidencePlanFa']:
+  fail('combine-remove hands-on stage must disclose that its story-choice activity is not physical manipulation')
  number_neighbor=next(x for x in lessons if x['lessonId']=='g1-number-neighbor-001')
  neighbor_stages={x['stageId']:x for x in number_neighbor['stageMap']}
  neighbor_activities={x['activityId']:x for x in number_neighbor['activities']}
