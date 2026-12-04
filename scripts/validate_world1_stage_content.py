@@ -84,6 +84,14 @@ def main():
   fail('compare transfer activity must remain the two-versus-four new-context comparison')
  if 'کدام سبد دانهٔ بیشتری دارد؟' not in compare_stages['learning_transfer']['childPromptFa'] or 'دو دانه' not in compare_stages['learning_transfer']['narrativeFa']:
   fail('compare transfer stage must describe the linked two-versus-four seed comparison')
+ pattern_lesson=next(x for x in lessons if x['lessonId']=='g1-pattern-001')
+ pattern_transfer=next(x for x in pattern_lesson['activities'] if x['activityId']=='g1-pattern-001-a1')
+ pattern_prompt=pattern_transfer['interaction']['promptData']
+ if pattern_prompt.get('sequence')!=['star','heart','star','heart','star'] or pattern_prompt.get('repeatingUnit')!=['star','heart'] or pattern_transfer['answerKey'].get('expected')!='heart':
+  fail('pattern transfer must use the new star-heart unit and its correct next item')
+ pattern_stage=next(x for x in pattern_lesson['stageMap'] if x['stageId']=='learning_transfer')
+ if 'ستاره و قلب' not in pattern_stage['experienceFa'] or 'نشانه‌های تازه' not in pattern_stage['objectiveFa']:
+  fail('pattern transfer stage copy must describe the changed symbols in its linked activity')
  number_neighbor=next(x for x in lessons if x['lessonId']=='g1-number-neighbor-001')
  neighbor_stages={x['stageId']:x for x in number_neighbor['stageMap']}
  neighbor_activities={x['activityId']:x for x in number_neighbor['activities']}
