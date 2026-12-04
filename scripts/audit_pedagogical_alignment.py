@@ -54,6 +54,11 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
         if trace:
             trace_errors += 1
 
+    # StageMap order, not the raw activities array, defines the canonical learning path.
+    # Skills seen before a transfer activity are prior evidence; transfer must not be the
+    # first appearance of a skill in the active pack.
+    previously_seen_skills: set[str] = set()
+
     for lesson in lessons:
         lesson_id = str(lesson.get("lessonId", "<missing-lesson-id>"))
         lesson_skill_ids = set(lesson.get("skillIds", []))
@@ -131,6 +136,24 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                         + ", ".join(sorted(unsupported_stage_skills)),
                     )
 
+            if stage_id == "learning_transfer" and stage_activities:
+                transfer_skills = {
+                    skill for activity in stage_activities
+                    for skill in activity.get("skillIds", [])
+                }
+                unprepared_skills = transfer_skills - previously_seen_skills
+                if unprepared_skills:
+                    add(
+                        "TRANSFER_SKILL_NOT_INTRODUCED_BEFORE_TRANSFER",
+                        "high_review",
+                        lesson_id,
+                        stage_id,
+                        "Skill(s) first appear in the canonical learning path at the transfer stage: "
+                        + ", ".join(sorted(unprepared_skills))
+                        + ". Add explicit instruction/guided practice earlier, or classify the task "
+                        "as review/diagnostic rather than transfer.",
+                    )
+
             if not stage_activities:
                 continue
 
@@ -177,6 +200,11 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                     f"{len(interaction_types)} interaction type(s). Confirm the Stage objective explains "
                     "the shared instructional purpose.",
                 )
+
+            # Count this stage as prior evidence only after checking its own transfer tasks.
+            previously_seen_skills.update(
+                skill for activity in stage_activities for skill in activity.get("skillIds", [])
+            )
 
         for activity_id in by_id:
             count = stage_refs[activity_id]
