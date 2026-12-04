@@ -140,6 +140,23 @@ def main() -> None:
             fail(f"{lesson_id}: each Candidate needs a distinct, stage-specific learning objective")
         if len(set(authored_instructions)) != expected_count:
             fail(f"{lesson_id}: repeated child-facing instructions hide the progression between Activities")
+        if lesson_id in {
+            "g1-world2-combine-001",
+            "g1-world2-remove-001",
+            "g1-world2-number-five-001",
+            "g1-world2-zero-001",
+            "g1-world2-number-six-seven-001",
+        }:
+            for field, label in (
+                ("incorrectTextFa", "incorrect feedback"),
+                ("explanationFa", "explanation"),
+            ):
+                values = [str(a.get("feedback", {}).get(field, "")).strip() for a in candidates]
+                if any(not value for value in values) or len(set(values)) != expected_count:
+                    fail(f"{lesson_id}: every Candidate needs distinct, task-specific {label}")
+            second_hints = [str(a.get("hints", [{}, {}])[1].get("textFa", "")).strip() for a in candidates]
+            if any(not value for value in second_hints) or len(set(second_hints)) != expected_count:
+                fail(f"{lesson_id}: second hints must respond to each distinct task")
 
         # Protect the authored Activity -> Stage contract for slices whose stages
         # were recently reconciled against their actual Candidate interactions.
