@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-slice content and pedagogical quality gate for all thirteen World 2 draft lessons."""
+"""Cross-slice quality gate for twelve active World 2 Draft lessons plus superseded-artifact isolation."""
 from __future__ import annotations
 
 import json
@@ -25,7 +25,6 @@ PACK = json.loads(
 LESSONS = [
     ("world-2-section-06/g1-world2-combine-001", "g1-world2-combine-001", 6, [36, 42], 4),
     ("world-2-section-06/g1-world2-remove-001", "g1-world2-remove-001", 6, [36, 42], 4),
-    ("world-2-section-06/g1-world2-combine-remove-001", "g1-world2-combine-remove-001", 6, [36, 42], 5),
     ("world-2-section-06/g1-world2-repeat-pattern-001", "g1-world2-repeat-pattern-001", 6, [36, 42], 5),
     ("world-2-section-07/g1-world2-number-symbols-1-2-001", "g1-world2-number-symbols-1-2-001", 7, [43, 49], 5),
     ("world-2-section-07/g1-world2-number-trace-1-2-001", "g1-world2-number-trace-1-2-001", 7, [43, 49], 2),
@@ -177,13 +176,6 @@ def main() -> None:
                 "math_symbol": {"g1-world2-remove-001-a2"},
                 "guided_practice": {"g1-world2-remove-001-a3"},
                 "transfer": {"g1-world2-remove-001-a4"},
-            },
-            "g1-world2-combine-remove-001": {
-                "hands_on": {"g1-world2-combine-remove-001-a1"},
-                "visual_model": {"g1-world2-combine-remove-001-a2"},
-                "math_symbol": {"g1-world2-combine-remove-001-a3"},
-                "guided_practice": {"g1-world2-combine-remove-001-a4"},
-                "transfer": {"g1-world2-combine-remove-001-a5"},
             },
             "g1-world2-repeat-pattern-001": {
                 "visual_model": {"g1-world2-repeat-pattern-001-a1", "g1-world2-repeat-pattern-001-a2"},
@@ -352,11 +344,36 @@ def main() -> None:
         total_activities += len(candidates)
         print(f"PASS: {lesson_id} — 7 stages / {expected_count} Draft Activities")
 
+    # Keep the older integrated combine/remove slice visible in the audit inventory,
+    # but do not count it as active Draft: its Candidate file is explicitly superseded.
+    superseded_root = ROOT / "docs/curriculum/vertical_slices/world-2-section-06/g1-world2-combine-remove-001"
+    superseded_stage = load(superseded_root / "STAGE_MAP_V0.1.json")
+    superseded_candidates = load(superseded_root / "ACTIVITY_CANDIDATES_V0.1.json")
+    check_schema(STAGE_VALIDATOR, superseded_stage, "g1-world2-combine-remove-001 superseded Stage Map")
+    if superseded_stage.get("lessonId") != "g1-world2-combine-remove-001" or superseded_candidates.get("lessonId") != "g1-world2-combine-remove-001":
+        fail("superseded combine/remove artifact identity mismatch")
+    if superseded_stage.get("status") != "design_draft_not_for_production" or superseded_candidates.get("status") != "superseded":
+        fail("integrated combine/remove artifact must remain explicitly superseded and outside production")
+    if superseded_stage.get("source", {}).get("sectionNumbers") != [6] or superseded_stage.get("source", {}).get("printedPages") != [36, 42]:
+        fail("superseded combine/remove Source Trace mismatch")
+    superseded_activities = superseded_candidates.get("activities", [])
+    if len(superseded_activities) != 5:
+        fail("superseded combine/remove artifact inventory must retain its five historical Candidates")
+    superseded_ids = {activity.get("activityId") for activity in superseded_activities}
+    if superseded_ids & runtime_ids or superseded_ids & all_activity_ids:
+        fail("superseded combine/remove Activity IDs must not leak into Runtime or active Draft inventory")
+    for activity in superseded_activities:
+        check_schema(ACTIVITY_VALIDATOR, activity, activity.get("activityId", "superseded activity"))
+    linked_superseded = {activity_id for stage in superseded_stage.get("stages", []) for activity_id in stage.get("activityIds", [])}
+    if linked_superseded != superseded_ids:
+        fail("superseded combine/remove Stage Map must retain links to all five historical Candidates")
+    print("PASS: superseded integrated combine/remove slice — 5 historical Candidates schema-valid and isolated from active Draft/Runtime")
+
     if len(all_activity_ids) != total_activities:
         fail("duplicate Activity IDs across World 2 Draft lessons")
-    if len(LESSONS) != 13 or total_stages != 91 or total_activities != 60:
-        fail(f"expected 13 lessons / 91 stages / 60 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
-    print("PASS: World 2 quality — 13 lessons, 91 stages, 60 Draft Activities; no repeated pedagogical copy; active World 1 Runtime unchanged.")
+    if len(LESSONS) != 12 or total_stages != 84 or total_activities != 55:
+        fail(f"expected 12 active Draft lessons / 84 stages / 55 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
+    print("PASS: World 2 quality — 12 active Draft lessons, 84 stages, 55 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
 
 
 if __name__ == "__main__":
