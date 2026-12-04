@@ -355,6 +355,84 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             self.assertIn(expected, prompt["answerOptions"])
             self.assertEqual(activity["skillIds"], ["MA-G1-SUB-001"])
 
+        stage_schema = json.loads(
+            (ROOT / "contracts" / "lesson-stage-map.schema.json").read_text(encoding="utf-8")
+        )
+        stage_map_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "STAGE_MAP_PROPOSAL_V0.1.json"
+        )
+        stage_map = json.loads(stage_map_path.read_text(encoding="utf-8"))
+        stage_validator = Draft202012Validator(stage_schema)
+        stage_errors = sorted(
+            stage_validator.iter_errors(stage_map),
+            key=lambda error: list(error.path),
+        )
+        self.assertEqual(stage_errors, [], "Proposed seven-stage map violates lesson-stage-map.schema.json")
+        self.assertEqual(stage_map["status"], "design_draft_not_for_production")
+        self.assertEqual(stage_map["lessonId"], candidate["lessonId"])
+        self.assertEqual(
+            [stage["key"] for stage in stage_map["stages"]],
+            ["story", "hands_on", "visual_model", "math_symbol", "guided_practice", "transfer", "evidence"],
+        )
+
+        proposed_lesson = next(
+            lesson for lesson in pilot["lessons"]
+            if lesson["lessonId"] == candidate["lessonId"]
+        )
+        activity_lookup = {
+            activity["activityId"]: activity
+            for activity in proposed_lesson["activities"]
+        }
+        activity_lookup.update({
+            activity["activityId"]: activity
+            for activity in candidate["activities"]
+        })
+        runtime_stage_by_key = {
+            stage["key"]: stage["runtimeStageId"]
+            for stage in stage_map["stages"]
+        }
+        proposed_activity_ids = [
+            activity_id
+            for stage in stage_map["stages"]
+            for activity_id in stage.get("activityIds", [])
+        ]
+        self.assertEqual(len(proposed_activity_ids), len(set(proposed_activity_ids)))
+
+        candidate_references = [
+            activity_id for activity_id in proposed_activity_ids
+            if activity_id in set(candidate_ids)
+        ]
+        self.assertCountEqual(candidate_references, candidate_ids)
+
+        for stage in stage_map["stages"]:
+            linked_skills = set()
+            expected_runtime_stage = runtime_stage_by_key[stage["key"]]
+            for activity_id in stage.get("activityIds", []):
+                self.assertIn(activity_id, activity_lookup)
+                activity = activity_lookup[activity_id]
+                self.assertEqual(activity["stageId"], expected_runtime_stage)
+                linked_skills.update(activity["skillIds"])
+            if stage.get("activityIds"):
+                self.assertEqual(set(stage["skillIds"]), linked_skills)
+
+        represented_skills = {
+            skill_id
+            for stage in stage_map["stages"]
+            for activity_id in stage.get("activityIds", [])
+            for skill_id in activity_lookup[activity_id]["skillIds"]
+        }
+        self.assertEqual(represented_skills, set(stage_map["skillIds"]))
+        evidence_stage = next(stage for stage in stage_map["stages"] if stage["key"] == "evidence")
+        self.assertEqual(set(evidence_stage["skillIds"]), represented_skills)
+
+        integration = stage_map["releaseIntegration"]
+        replaced_activity_id = integration["nextReleaseReplacesActivityId"]
+        self.assertIn(replaced_activity_id, active_ids)
+        self.assertNotIn(replaced_activity_id, proposed_activity_ids)
+        self.assertTrue(integration["preserveEarlierReleases"])
+        self.assertFalse(integration["migrateAttemptsOrDrafts"])
+
 
 if __name__ == "__main__":
     unittest.main()

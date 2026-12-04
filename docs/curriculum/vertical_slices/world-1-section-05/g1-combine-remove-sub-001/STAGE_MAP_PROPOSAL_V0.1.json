@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-combine-remove-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      5
+    ],
+    "printedPages": [
+      29,
+      35
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "بازهٔ بخش ۵ و صفحات ۲۹ تا ۳۵ فقط بر اساس MA-02 Source Coverage Register v0.4 ثبت شده است. Candidateها محتوای تألیفی محصول‌اند و به تمرین مشخصی از کتاب نسبت داده نمی‌شوند. PDF اصلی C105 در این ممیزی مستقلاً دریافت و صفحه‌به‌صفحه بررسی نشده است."
+  },
+  "skillIds": [
+    "MA-G1-PRO-001",
+    "MA-G1-ADD-001",
+    "MA-G1-SUB-001",
+    "MA-G1-PAT-001",
+    "MA-G1-GEO-003",
+    "MA-G1-TOOL-002",
+    "MA-G1-TOOL-001",
+    "MA-G1-DAT-001"
+  ],
+  "objectiveFa": "کودک تغییر مجموعه را از داستان تشخیص می‌دهد، پیوستن دو گروه را با اشیا مدل می‌کند و با برداشتن از یک مجموعه تعداد باقی‌مانده را می‌یابد. الگو، هندسه و داده در کارت‌های مرور مستقل دیده می‌شوند و شاهد تسلط بر جمع یا تفریق محسوب نمی‌شوند.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "releaseIntegration": {
+    "target": "post-0.38-release-proposal",
+    "nextReleaseReplacesActivityId": "g1-remove-objects-001-a1",
+    "preserveEarlierReleases": true,
+    "migrateAttemptsOrDrafts": false,
+    "roomSchemaChange": false,
+    "noteFa": "این Stage Map فقط برای طراحی Release مستقل پس از قرارداد ۰٫۳۸ است. Activity قدیمی در Releaseهای قبلی و تاریخچهٔ آن حفظ می‌شود؛ Candidate انتقال با شناسهٔ جدید در Release بعدی جایگزین آن می‌شود. هیچ Session، Completion، Draft، Attempt، Review یا Stage Milestone قدیمی به Candidate جدید کپی یا بازتفسیر نمی‌شود."
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "runtimeStageId": "story_context",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک موقعیت تغییر مجموعه را در داستان باغ می‌شناسد؛ هنوز پاسخ ریاضی یا نماد عملیات از او خواسته نمی‌شود.",
+      "experienceFa": "راهنمای باغ چند پرنده را روی شاخه و چند مهره را در سبد نشان می‌دهد. در یک بخش چیزی به گروه می‌پیوندد و در بخش دیگر مهره‌ای برداشته می‌شود؛ کودک فقط موقعیت را دنبال می‌کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "در باغ چه تغییری رخ می‌دهد؟",
+      "narrativeFa": "گاهی پرنده‌ای به گروه می‌پیوندد و گاهی مهره‌ای از سبد برداشته می‌شود. در این درس هر دو تغییر را جداگانه دنبال می‌کنیم.",
+      "childPromptFa": "در داستان، چیزی به گروه اضافه می‌شود یا چیزی از آن برداشته می‌شود؟",
+      "hintFa": "به چیزی که وارد گروه می‌شود و چیزی که از گروه بیرون می‌رود جداگانه نگاه کن.",
+      "successFeedbackFa": "خوب دیدی؛ حالا می‌توانیم هر تغییر را با اشیا بررسی کنیم.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ داستان را دوباره ببین و جهت تغییر را دنبال کن.",
+      "misconceptionFa": "ممکن است کودک «پیوستن» و «برداشتن» را یک تغییر یکسان بداند یا فقط تعداد آغازین را به خاطر بسپارد.",
+      "pedagogyNoteFa": "این مرحله زمینه‌سازی است؛ پاسخ آن شاهد مستقل PRO-001، ADD-001 یا SUB-001 نیست و نماد تفریق در اینجا معرفی نمی‌شود.",
+      "evidencePlanFa": "فقط ورود به درس و مشاهدهٔ روایت ثبت می‌شود؛ Attempt سنجشی یا ادعای تسلط وجود ندارد.",
+      "interactionPlanFa": "کودک تصویر و روایت را می‌بیند یا می‌شنود و با دکمهٔ شروع وارد کارت‌های فعالیت می‌شود.",
+      "audioScriptFa": "در باغ گاهی چیزی به گروه می‌پیوندد و گاهی چیزی از آن برداشته می‌شود. بیا هر تغییر را جداگانه بررسی کنیم.",
+      "accessibilityFa": "متن فارسی کوتاه، ترتیب خواندن RTL، صوت اختیاری با متن جایگزین و CTA با هدف لمسی حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "runtimeStageId": "hands_on",
+      "titleFa": "۲. تجربهٔ دست‌ورزی",
+      "status": "draft",
+      "objectiveFa": "تغییرِ پیوستن را از داستان تشخیص بده و با لمس مهره‌ها برداشتن یک عضو از مجموعه را تجربه کن.",
+      "experienceFa": "ابتدا در کارت داستان، پیوستن یک پرنده به گروه را تشخیص بده. سپس در کارت مهره‌ها سه مهره را ببین، یک مهره را لمس کن تا به گروه برداشته‌شده منتقل شود و دو مهرهٔ باقی‌مانده را بشمار.",
+      "components": [
+        "StoryChoiceBoard",
+        "RemoveObjectsBoard",
+        "ObjectGroupModel"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-combine-remove-001-a3",
+        "g1-combine-remove-sub-foundation-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-SUB-001"
+      ],
+      "interaction": {
+        "mode": "sequenced_activities",
+        "activityModes": {
+          "g1-combine-remove-001-a3": "story_choice",
+          "g1-combine-remove-sub-foundation-a1": "object_manipulation"
+        }
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-combine-remove-001-a3",
+          "role": "story_change_identification",
+          "skillIds": [
+            "MA-G1-PRO-001"
+          ]
+        },
+        {
+          "activityId": "g1-combine-remove-sub-foundation-a1",
+          "role": "subtraction_concrete_introduction",
+          "skillIds": [
+            "MA-G1-SUB-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "با داستان و مهره‌ها تغییر را پیدا کن",
+      "narrativeFa": "یک پرنده به گروه می‌پیوندد؛ در کارت بعد، از سه مهره یکی را برمی‌داریم و فقط مهره‌های مانده را می‌شماریم.",
+      "childPromptFa": "در کارت داستان، پرنده به گروه پیوست؛ حالا از سه مهره یکی را بردار و باقی‌مانده را بشمار.",
+      "hintFa": "در کارت مهره‌ها، مهرهٔ برداشته‌شده را به بخش جدا منتقل کن؛ فقط مهره‌های داخل سینی را بشمار.",
+      "successFeedbackFa": "در کارت داستان، پیوستن را شناختی؛ در کارت مهره‌ها، دو مهرهٔ باقی‌مانده را پیدا کردی.",
+      "gentleCorrectionFa": "اگر مهرهٔ برداشته‌شده را هم شمردی، آن را از سینی اصلی جدا کن و دوباره بشمار.",
+      "misconceptionFa": "ممکن است کودک تعداد آغازین یا تعداد برداشته‌شده را به‌جای تعداد باقی‌مانده پاسخ دهد؛ پاسخ دو کارت باید مستقل بررسی شود.",
+      "pedagogyNoteFa": "Activity داستانی فقط شاهد تشخیص تغییر PRO-001 است. Candidate دست‌ورزی با RemoveObjectsBoard شاهد SUB-001 است؛ یک پاسخ به‌جای پاسخ دیگر یا به‌عنوان تسلط مشترک گزارش نمی‌شود.",
+      "evidencePlanFa": "برای a3 فقط درستی تشخیص پیوستن ثبت می‌شود؛ برای Candidate پایه فقط درستی شمارش باقی‌مانده، استفاده از راهنما و روش تعامل ثبت می‌شود.",
+      "interactionPlanFa": "دو کارت مستقل و پشت سر هم نمایش داده می‌شوند. در کارت دوم لمس مهره آن را واقعاً بین گروه باقی‌مانده و برداشته‌شده جابه‌جا می‌کند؛ Undo و بازگردانی در دسترس‌اند.",
+      "audioScriptFa": "اول تغییر داستان را پیدا کن. سپس سه مهره را ببین، یکی را بردار و مهره‌هایی را که مانده‌اند بشمار.",
+      "accessibilityFa": "نام دسترس‌پذیر مستقل برای هر مهره و عمل برداشتن/بازگرداندن، اعلام وضعیت، RTL، اهداف لمسی بزرگ و عدم اتکا به رنگ.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "runtimeStageId": "visual_representation",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "مقدار چهار را با چهار انگشت باز در دو دست بازنمایی کن.",
+      "experienceFa": "چهار انگشت باز در تصویر دیده می‌شود؛ کودک آن‌ها را می‌شمارد و مقدار متناظر را تشخیص می‌دهد.",
+      "components": [
+        "FingerModel",
+        "QuantitySymbolMatcher"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-combine-remove-001-a6"
+      ],
+      "skillIds": [
+        "MA-G1-TOOL-001"
+      ],
+      "interaction": {
+        "mode": "visual_model",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "با چشم‌ها و انگشتانت مقدار را پیدا کن",
+      "narrativeFa": "در تصویر چهار انگشت باز می‌بینی. هر انگشت یک واحد را نشان می‌دهد.",
+      "childPromptFa": "چهار انگشت باز چه مقداری را نشان می‌دهند؟",
+      "hintFa": "انگشتان باز را یکی‌یکی بشمار.",
+      "successFeedbackFa": "درست است؛ چهار انگشت، مقدار چهار را نشان می‌دهند.",
+      "gentleCorrectionFa": "انگشتان باز را یکی‌یکی بشمار و تعدادشان را پیدا کن.",
+      "misconceptionFa": "ممکن است کودک تعداد دست‌ها را به‌جای تعداد انگشتان باز بشمارد.",
+      "pedagogyNoteFa": "این Activity شاهد بازنمایی مقدار چهار با انگشتان و مهارت TOOL-001 است؛ به‌تنهایی شاهد جمع یا تفریق نیست.",
+      "evidencePlanFa": "پاسخ مربوط به مقدار چهار و استفاده از راهنما ثبت می‌شود؛ شواهد آن جدا از PRO-001، ADD-001 و SUB-001 می‌ماند.",
+      "interactionPlanFa": "مدل انگشتان با برچسب‌های دسترس‌پذیر نمایش داده می‌شود و کودک پاسخ را با لمس انتخاب می‌کند.",
+      "audioScriptFa": "انگشتان باز را بشمار. این تصویر چه مقداری را نشان می‌دهد؟",
+      "accessibilityFa": "توصیف متنی تعداد انگشتان برای TalkBack، پاسخ قابل انتخاب با Tap، کنتراست کافی و فونت فارسی خوانا.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "runtimeStageId": "language_symbol",
+      "titleFa": "۴. زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "تغییرِ پیوستن را در داستان تشخیص بده و نشانهٔ + را به آن پیوند بزن.",
+      "experienceFa": "سه دانه در یک گروه هستند و دو دانهٔ دیگر به آن‌ها می‌پیوندند؛ کودک نشانهٔ متناسب با پیوستن را انتخاب می‌کند.",
+      "components": [
+        "StoryChoiceBoard",
+        "ObjectGroupModel",
+        "MathSymbolChoice"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-combine-remove-001-a8"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001"
+      ],
+      "interaction": {
+        "mode": "symbol_link",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "برای پیوستن نشانهٔ درست را پیدا کن",
+      "narrativeFa": "سه دانه داریم و دو دانهٔ دیگر به آن‌ها می‌پیوندند. در این فعالیت فقط نشانهٔ مناسبِ این تغییر را پیدا می‌کنیم.",
+      "childPromptFa": "کدام نشانه با پیوستن دانه‌ها جور است؟",
+      "hintFa": "وقتی چیزی به گروه اضافه می‌شود، مقدار گروه بیشتر می‌شود.",
+      "successFeedbackFa": "درست است؛ پیوستن گروه تازه با نشانهٔ + نمایش داده می‌شود.",
+      "gentleCorrectionFa": "دانه‌های تازه به گروه می‌پیوندند؛ دوباره نشانه‌ها را نگاه کن.",
+      "misconceptionFa": "ممکن است کودک نشانهٔ تغییر مخالف را انتخاب کند یا تعداد دانه‌ها را به‌جای نوع تغییر پاسخ دهد.",
+      "pedagogyNoteFa": "این مرحله فقط پیوند داستان پیوستن با + را می‌سنجد؛ نماد منفی و عبارت تفریق در این برش آموزش داده نمی‌شود.",
+      "evidencePlanFa": "Attempt a8 شاهد تشخیص پیوستن و ارتباط آن با + برای PRO-001 است؛ آن را به‌عنوان شاهد SUB-001 گزارش نکن.",
+      "interactionPlanFa": "داستان سه دانه و دو دانهٔ پیوسته نشان داده می‌شود؛ کودک نشانه را با Tap انتخاب می‌کند.",
+      "audioScriptFa": "سه دانه داریم و دو دانه به آن‌ها می‌پیوندند. کدام نشانه برای این تغییر مناسب است؟",
+      "accessibilityFa": "خوانش نام نشانه‌ها، ترتیب RTL، هدف لمسی کافی و امکان پاسخ بدون Drag.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "runtimeStageId": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "در دو کارت مستقل، ابتدا دو گروه را ترکیب کن و سپس پس از برداشتن دو مهره از پنج مهره، باقی‌مانده را بشمار.",
+      "experienceFa": "در کارت اول دو گروه کوچک با هم ترکیب می‌شوند. در کارت دوم پنج مهره در سینی دیده می‌شود؛ دو مهره به بخش برداشته‌شده می‌روند و کودک سه مهرهٔ باقی‌مانده را می‌شمارد.",
+      "components": [
+        "CombineGroupsBoard",
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-combine-groups-001-a1",
+        "g1-combine-remove-sub-guided-a2"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001"
+      ],
+      "interaction": {
+        "mode": "sequenced_guided_practice",
+        "activityModes": {
+          "g1-combine-groups-001-a1": "combine_groups",
+          "g1-combine-remove-sub-guided-a2": "remove_objects"
+        }
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-combine-groups-001-a1",
+          "role": "guided_addition_practice",
+          "skillIds": [
+            "MA-G1-ADD-001"
+          ]
+        },
+        {
+          "activityId": "g1-combine-remove-sub-guided-a2",
+          "role": "guided_subtraction_practice",
+          "skillIds": [
+            "MA-G1-SUB-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "دو تمرین کوتاه؛ هر کدام با راهنمای خودش",
+      "narrativeFa": "اول دو گروه را کنار هم بگذار. سپس در کارت جداگانه از پنج مهره دو مهره را بردار و فقط باقی‌مانده را بشمار.",
+      "childPromptFa": "در کارت دوم، پس از برداشتن دو مهره از پنج مهره چند مهره می‌ماند؟",
+      "hintFa": "پنج، تعداد آغازین است؛ دو مهره را جدا کن و مهره‌های باقی‌مانده را بشمار.",
+      "successFeedbackFa": "آفرین؛ در هر کارت، نتیجهٔ همان تغییر را پیدا کردی.",
+      "gentleCorrectionFa": "اگر تعداد برداشته‌شده را گفتی، مهره‌ها را جدا کن و فقط گروه باقی‌مانده را بشمار.",
+      "misconceptionFa": "ممکن است کودک تعداد آغازین، تعداد اضافه‌شده یا تعداد برداشته‌شده را با مقدار نهایی اشتباه بگیرد.",
+      "pedagogyNoteFa": "دو Activity به‌صورت کارت‌های مستقل ارائه می‌شوند. پیشرفت ADD-001 و SUB-001 جدا ثبت می‌شود و پاسخ یکی، شاهد پاسخ دیگری نیست.",
+      "evidencePlanFa": "a1 فقط شاهد ADD-001 است؛ Candidate هدایت‌شده فقط شاهد SUB-001 و استفاده از راهنما در تفریق است. هیچ نمرهٔ تجمیعی یا Mastery خودکار از دو پاسخ ساخته نمی‌شود.",
+      "interactionPlanFa": "کارت اول از CombineGroupsBoard و کارت دوم از RemoveObjectsBoard استفاده می‌کند؛ راهنما درخواستی و بازخورد هر کارت مستقل است.",
+      "audioScriptFa": "دو تمرین داریم. در تمرین دوم، دو مهره را از پنج مهره بردار و مهره‌هایی را که مانده‌اند بشمار.",
+      "accessibilityFa": "عنوان و پیشرفت هر کارت جداگانه خوانده شود؛ برچسب اشیا، وضعیت انتخاب، Undo/Reset، RTL و هدف لمسی بزرگ پشتیبانی شوند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "runtimeStageId": "learning_transfer",
+      "titleFa": "۶. انتقال یادگیری و مرور مستقل",
+      "status": "draft",
+      "objectiveFa": "ابتدا برداشتن را در موقعیتی تازه به کار ببر؛ سپس سه کارت مستقل برای مرور الگو، شکل و داده انجام بده.",
+      "experienceFa": "کارت نخست چهار مهره را در چیدمانی تازه نشان می‌دهد؛ دو مهره برداشته می‌شوند و کودک دو مهرهٔ باقی‌مانده را پیدا می‌کند. پس از آن کارت‌های الگو، ساخت شکل و خواندن چوب‌خط جداگانه ارائه می‌شوند.",
+      "components": [
+        "RemoveObjectsBoard",
+        "PatternChoiceBoard",
+        "ShapeGridBuilder",
+        "TallyBoard",
+        "DataGrid"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-combine-remove-sub-transfer-a3",
+        "g1-combine-remove-001-a4",
+        "g1-combine-remove-001-a5",
+        "g1-combine-remove-001-a7"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001",
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-003",
+        "MA-G1-TOOL-002",
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "transfer_then_independent_review",
+        "orderedRoles": [
+          {
+            "activityId": "g1-combine-remove-sub-transfer-a3",
+            "role": "near_transfer",
+            "skillIds": [
+              "MA-G1-SUB-001"
+            ]
+          },
+          {
+            "activityId": "g1-combine-remove-001-a4",
+            "role": "pattern_review",
+            "skillIds": [
+              "MA-G1-PAT-001"
+            ]
+          },
+          {
+            "activityId": "g1-combine-remove-001-a5",
+            "role": "geometry_review",
+            "skillIds": [
+              "MA-G1-GEO-003",
+              "MA-G1-TOOL-002"
+            ]
+          },
+          {
+            "activityId": "g1-combine-remove-001-a7",
+            "role": "data_review",
+            "skillIds": [
+              "MA-G1-DAT-001"
+            ]
+          }
+        ]
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-combine-remove-sub-transfer-a3",
+          "role": "subtraction_near_transfer",
+          "skillIds": [
+            "MA-G1-SUB-001"
+          ]
+        },
+        {
+          "activityId": "g1-combine-remove-001-a4",
+          "role": "independent_pattern_review",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        },
+        {
+          "activityId": "g1-combine-remove-001-a5",
+          "role": "independent_geometry_review",
+          "skillIds": [
+            "MA-G1-GEO-003",
+            "MA-G1-TOOL-002"
+          ]
+        },
+        {
+          "activityId": "g1-combine-remove-001-a7",
+          "role": "independent_data_review",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "یک موقعیت تازه و سه کارت مرور",
+      "narrativeFa": "این بار چیدمان مهره‌ها تغییر کرده است. ابتدا باقی‌مانده را پیدا کن؛ بعد هر کارت مرور را جداگانه انجام بده.",
+      "childPromptFa": "پس از برداشتن دو مهره از چهار مهره، چند مهره باقی می‌ماند؟",
+      "hintFa": "دو مهره را از گروه جدا کن؛ فقط مهره‌هایی را که باقی مانده‌اند بشمار.",
+      "successFeedbackFa": "باقی‌مانده را در موقعیت تازه پیدا کردی؛ کارت‌های مرور هم جدا ثبت می‌شوند.",
+      "gentleCorrectionFa": "چهار تعداد آغازین و دو تعداد برداشته‌شده است؛ مهره‌های مانده را بشمار.",
+      "misconceptionFa": "در تفریق ممکن است کودک تعداد برداشته‌شده را پاسخ دهد؛ در کارت‌های مرور نیز هر مهارت خطای ویژهٔ خود را دارد.",
+      "pedagogyNoteFa": "فقط Candidate انتقال نزدیک شاهد انتقال SUB-001 است. سه Activity دیگر مرور مستقل PAT-001، GEO-003/TOOL-002 و DAT-001 هستند و نباید در گزارش تفریق یا جمع ادغام شوند.",
+      "evidencePlanFa": "Attempt تفریق با transferType=near و Skill SUB-001 جدا ثبت می‌شود. پاسخ‌های الگو، هندسه و داده به‌صورت شواهد مستقل هر Skill باقی می‌مانند.",
+      "interactionPlanFa": "چهار کارت به ترتیب نمایش داده می‌شوند؛ کارت اول از RemoveObjectsBoard و سه کارت بعدی از Rendererهای خودشان استفاده می‌کنند. عبور از کارت به کارت دیگر پاسخ‌ها را ادغام نمی‌کند.",
+      "audioScriptFa": "اول دو مهره را از چهار مهره بردار و باقی‌مانده را بشمار. بعد سه کارت مرور را جداگانه انجام بده.",
+      "accessibilityFa": "ترتیب کارت‌ها و Skill هر کارت برای صفحه‌خوان اعلام شود؛ هر سؤال مستقل، RTL، فونت بزرگ و کنترل Tap داشته باشد.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "runtimeStageId": "learning_evidence",
+      "titleFa": "۷. مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد ثبت‌شدهٔ هر مهارت را مرور کن و ببین در کدام فعالیت از راهنما استفاده کرده‌ای.",
+      "experienceFa": "پاسخ‌ها و راهنمایی‌های کارت‌های داستان، مهره، انگشت، ترکیب، الگو، شکل و جدول به تفکیک فعالیت دیده می‌شوند؛ این مرور به‌تنهایی آزمون تازه یا تأیید Mastery نیست.",
+      "components": [
+        "LearningEvidenceSummary",
+        "SkillEvidenceList",
+        "ActivityReviewCards"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-ADD-001",
+        "MA-G1-SUB-001",
+        "MA-G1-PAT-001",
+        "MA-G1-GEO-003",
+        "MA-G1-TOOL-002",
+        "MA-G1-TOOL-001",
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "به راه‌هایی که امتحان کردی نگاه کن",
+      "narrativeFa": "در این درس چند نوع کار انجام دادی. هر پاسخ فقط دربارهٔ همان فعالیت و همان مهارت اطلاعات می‌دهد.",
+      "childPromptFa": "کدام فعالیت را دوست داری دوباره مرور کنی؟",
+      "hintFa": "می‌توانی پاسخ‌ها و راهنماهای هر کارت را جداگانه ببینی.",
+      "successFeedbackFa": "تلاش‌هایت ثبت شده‌اند؛ هر بار می‌توانی راهبردت را بهتر کنی.",
+      "gentleCorrectionFa": "این مرور نمرهٔ تازه‌ای نمی‌دهد؛ فقط فعالیت‌ها را دوباره به تو نشان می‌دهد.",
+      "misconceptionFa": "نباید از یک پاسخ درست یا استفاده‌نکردن از Hint، تسلط پایدار یا تعمیم به همهٔ موقعیت‌ها نتیجه گرفته شود.",
+      "pedagogyNoteFa": "گزارش شواهد باید به تفکیک Activity ID و Skill ID باشد؛ تجمیع چند حوزهٔ مستقل در یک امتیاز کلی معتبر نیست.",
+      "evidencePlanFa": "Attempt، correctness، hintCount و responseMode همان فعالیت‌ها نمایش داده می‌شود؛ هیچ Attempt مصنوعی تولید نمی‌شود.",
+      "interactionPlanFa": "کودک کارت‌های پیشین را مرور می‌کند؛ امکان ورود مجدد به Activity فقط مطابق قرارداد Progress نسخهٔ جدید خواهد بود.",
+      "audioScriptFa": "بیا ببینیم در هر کارت چه کاری انجام دادی و از کدام راهنما کمک گرفتی.",
+      "accessibilityFa": "برچسب جدا برای هر مهارت و فعالیت، خوانش ترتیبی RTL، کنترل‌های بزرگ و پرهیز از رنگ به‌عنوان تنها نشانگر.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

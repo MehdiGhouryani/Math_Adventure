@@ -15,7 +15,7 @@ This folder contains the World 1 content book, authoring and production plans, s
 
 ## Next-release World 1 candidate slices
 
-- [Section 5 — subtraction before transfer](vertical_slices/world-1-section-05/g1-combine-remove-sub-001/README.md) — three draft `SUB-001` activities (hands-on, guided practice, near transfer), intentionally excluded from the active pack until a post-0.38 release and educator/source review.
+- [Section 5 — subtraction before transfer](vertical_slices/world-1-section-05/g1-combine-remove-sub-001/README.md) — three draft `SUB-001` activities (hands-on, guided practice, near transfer), with a schema-checked seven-stage Release proposal; intentionally excluded from the active pack until a post-0.38 release and educator/source review.
 
 ## Release status
 
