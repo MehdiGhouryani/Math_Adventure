@@ -1,3 +1,20 @@
+## اصلاح دامنهٔ ممیزی World 2 و رگرسیون بازخورد — 2026-12-05
+
+**HEAD جاری:** `963c9437daee75726d08d4260ff5f27f6ca4421b`  
+**Contracts:** [Run #47445207080](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47445207080) — **PASS**  
+**Android:** [Run #47445207086](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47445207086) — **در حال اجرا**؛ JUnit در آخرین بررسی فعال بود.
+
+- اصلاح شمارش: ۱۲ درس فعال Draft / ۵۵ Candidate / ۸۴ Stage؛ یک برش ۵ فعالیتی `g1-world2-combine-remove-001` به‌صورت superseded نگهداری شده است. این برش قبلاً به‌اشتباه به‌عنوان درس Draft فعال وارد شمارش شد و Contracts آن وضعیت را رد کرد؛ گیت اصلاح‌شده اکنون آن را جداگانه schema/source/link-check می‌کند و از آمار فعال کنار می‌گذارد.
+- پنج درس World 2، Hint دوم و بازخورد نادرست و Explanation مخصوص تکلیف دریافت کردند؛ کنترل کیفیت یکتایی هر سه فیلد را بررسی می‌کند.
+- سه بستهٔ Candidate دارای اختلاف متن دستور با سؤال Renderer اصلاح شدند. ممیز برای تمام ۱۲ درس فعال تطابق `instruction.textFa` با `promptData.questionFa` را هرجا سؤال Renderer وجود دارد کنترل می‌کند.
+- پنل راهبرد بازخورد با تغییر داده‌های بازخورد Activity جدید به‌صورت خودکار بسته می‌شود؛ تست Compose اختصاصی برای این رفتار افزوده شده است.
+- [Contracts #47444775215](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47444775215) روی `90bd15d`: **PASS**؛ کنترل هماهنگی Renderer/Instruction را گذراند.
+- [Contracts #47445207080](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47445207080) روی `963c943`: **PASS**؛ کنترل superseded isolation و شمارش اصلاح‌شده را گذراند.
+- [Android #47444162071](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47444162071) روی `70e2f78`: job اصلی Android **PASS**؛ Emulator instrumentation هنوز در حال اجراست.
+
+**حفظ قراردادها:** Release فعال `world-1-0.37.0-draft-001`، ۴۱ Activity canonical، Progress، شناسه‌ها و Room v5 تغییر نکرده‌اند. Candidateهای World 2 همچنان خارج از Runtime و نیازمند تأیید آموزشی هستند.
+
+---
 
 ## بازبینی دوم محتوای Candidateهای World 2 — 2026-12-05
 

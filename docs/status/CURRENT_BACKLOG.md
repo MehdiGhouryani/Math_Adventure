@@ -1,3 +1,18 @@
+## تکمیل ممیزی Candidateهای World 2 و اصلاح گیت دسترس‌پذیری — ۵ دسامبر ۲۰۲۶
+
+**HEAD جاری:** `963c9437daee75726d08d4260ff5f27f6ca4421b` روی `main`.
+
+- دامنهٔ ممیز روشن شد: ۱۲ درس فعال Draft شامل ۵۵ Candidate و ۸۴ Stage وجود دارد؛ یک برش قدیمی‌تر با شناسهٔ `g1-world2-combine-remove-001` نیز ۵ Candidate تاریخی دارد، اما وضعیت Candidate آن `superseded` است و نباید با Draftهای فعال جمع زده شود.
+- ممیز `scripts/audit_world2_stage_quality.py` اکنون برش superseded را جداگانه از نظر schema، Source Trace، اتصال پنج Activity به Stageها و عدم نشت ID به Runtime/فعال‌های Draft کنترل می‌کند. شمارش فعال همان ۱۲ درس/۵۵ فعالیت باقی مانده است.
+- پنج درس ترکیب، برداشتن، ساخت پنج، صفر و ساخت شش/هفت اکنون Hint دوم، بازخورد نادرست و توضیح متمایز و متناسب با تکلیف هر Activity دارند؛ کنترل رگرسیون این یکتایی را بررسی می‌کند.
+- دستور کودک و سؤال واقعی Renderer در Candidateهای ترکیب، ترکیب/برداشتن و الگو هم‌راستا شدند؛ کنترل عمومی این هم‌راستایی برای تمام ۱۲ درس فعال اجرا می‌شود.
+- کنترل «روش پیشنهادی» اکنون با تغییر محتوای بازخورد Activity جدید به حالت بسته برمی‌گردد؛ تست Compose برای این رفتار اضافه شده و تست لمس قبلی از helper استاندارد `click()` استفاده می‌کند.
+- [Contracts #47445207080](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47445207080) روی `963c943`: **PASS**؛ گیت جدید تفکیک Candidate superseded از ۱۲ درس فعال را گذراند.
+- [Android #47445207086](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47445207086) روی `963c943`: در حال اجرا؛ JUnit در آخرین بررسی در حال اجرا بود.
+- [Android #47444162071](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47444162071) روی `70e2f78`: Build موفق و Emulator instrumentation در حال اجراست؛ هنوز نتیجهٔ تست لمس را نداریم.
+
+**گیت‌های باز:** تکمیل Emulator برای آخرین HEAD؛ بررسی آموزگار و منبع رسمی چاپ جاری؛ بازبینی مستقل اینکه محتوای ترکیب/برداشتن و الگو از نظر بار شناختی و توالی آموزشی مناسب است. هیچ Candidate وارد Runtime نشده است.
+
 
 ## گسترش ممیزی تنوع اهداف در تمام Candidateهای World 2 — ۵ دسامبر ۲۰۲۶
 
