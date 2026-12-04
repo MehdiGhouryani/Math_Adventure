@@ -103,7 +103,8 @@ internal fun StoryChoiceBoard(
         }
         if (combineManipulation == null || manipulationComplete) {
             options.forEach { option ->
-                "combine" -> "+"
+                val symbol = when (option.visualType) {
+                    "combine" -> "+"
                 "remove" -> "−"
                 "equal" -> "="
                 "not_equal" -> "≠"
