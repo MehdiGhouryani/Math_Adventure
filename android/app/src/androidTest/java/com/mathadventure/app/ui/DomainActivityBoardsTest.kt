@@ -404,6 +404,51 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun removalBoardRestoresItsDraftAfterRecomposition() {
+        var savedDraft: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    RemoveObjectsBoard(
+                        totalCount = 4,
+                        removedCount = 2,
+                        objectAssetId = "bead.teal",
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = { savedDraft = it },
+                        onSubmitNumber = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performClick()
+        composeRule.onNodeWithText("۱ از ۲ مهره برداشته شده · ۳ مهره مانده").assertExists()
+        composeRule.runOnIdle { assertTrue(!savedDraft.isNullOrBlank()) }
+
+        val persistedDraft = requireNotNull(savedDraft)
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    RemoveObjectsBoard(
+                        totalCount = 4,
+                        removedCount = 2,
+                        objectAssetId = "bead.teal",
+                        enabled = true,
+                        initialDraft = persistedDraft,
+                        onDraftChanged = { savedDraft = it },
+                        onSubmitNumber = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("۱ از ۲ مهره برداشته شده · ۳ مهره مانده").assertExists()
+        composeRule.onNodeWithContentDescription("بازگرداندن مهرهٔ شماره ۱").performClick()
+        composeRule.onNodeWithText("۰ از ۲ مهره برداشته شده · ۴ مهره مانده").assertExists()
+    }
+
+    @Test
     fun geometryFeatureSelectionIsTapAccessibleAndOrderIndependent() {
         var answer: String? = null
         composeRule.setContent {
