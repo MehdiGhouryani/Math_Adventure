@@ -117,6 +117,15 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                 if (domain := skill_domain(skill)) and domain not in NON_CONTENT_DOMAINS
             }
 
+            if stage_id == "hands_on" and interaction_types.intersection({"story_choice", "continue_pattern"}):
+                add(
+                    "HANDS_ON_STAGE_USES_SELECTION_ONLY",
+                    "high_review",
+                    lesson_id,
+                    stage_id,
+                    f"interaction types={','.join(sorted(interaction_types))}. The linked renderer presents choices rather than moving, grouping, building, or arranging manipulatives; confirm a real manipulative experience exists before calling this hands-on.",
+                )
+
             if stage_id == "learning_transfer" and (len(interaction_types) > 1 or len(academic_domains) > 1):
                 add(
                     "TRANSFER_STAGE_MIXES_UNRELATED_TASK_FAMILIES",
