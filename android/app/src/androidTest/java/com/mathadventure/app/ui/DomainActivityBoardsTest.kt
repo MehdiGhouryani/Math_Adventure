@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
@@ -1383,8 +1384,7 @@ class DomainActivityBoardsTest {
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
             .assert(hasClickAction())
             .performTouchInput {
-                down(androidx.compose.ui.geometry.Offset(width / 2f, height / 2f))
-                up()
+                click()
             }
         composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
