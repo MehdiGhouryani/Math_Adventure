@@ -20,7 +20,7 @@
 
 ۱۰ یافتهٔ ممیزی ماشینی (۷ high_review، ۳ review) ثبت شده‌اند؛ صفر خطای Trace ساختاری در ممیز هم‌ترازی به معنی تأیید آموزشی نیست. محتوا Draft باقی می‌ماند.
 
-SHA آخرین کدِ مبنای این ممیزی: `87c5f246295095c57db6435f6fda3ff406df682a`  
+SHA آخرین کدِ مبنای این ممیزی: `d1a07edbea1dd394333804c4560082c00d58549e`  
 شاخهٔ هدف: `main`
 
 این سند مرجع اولویت و ترتیب اجرای کارهای باز است. هدف، زیادکردن قابلیت‌ها نیست؛ هدف، بستن گیت‌ها، رفع بدهی فنیِ قابل‌اندازه‌گیری و تکمیل محتوای قابل‌تأیید است.
@@ -55,12 +55,11 @@ SHA آخرین کدِ مبنای این ممیزی: `87c5f246295095c57db6435f6fd
 
 ### وضعیت CI روی کد مبنا — ۴ دسامبر ۲۰۲۶
 
-- آخرین SHA کدِ ممیزی‌شده: `87c5f246295095c57db6435f6fda3ff406df682a` روی `main`.
-- [Contracts — Run #47262604336](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604336): **PASS**؛ Stage copy، Renderer/promptData، مهارت، ترتیب فعالیت‌ها، ممیزی pedagogical و محدودیت متن کودک موفق شدند.
-- [Android — Run #47262604684](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262604684): JUnit، Lint، Assemble، SHA-256، Artifact upload و Room schema registration **PASS**؛ اجرای Room/Compose/Accessibility instrumentation روی Emulator در حال اجراست.
-- [Contracts — Run #47262836331](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262836331) روی HEAD مستندات `88cf379b`: **PASS**.
-- [Android — Run #47262836279](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47262836279) روی HEAD مستندات: JUnit **PASS**؛ Lint/Build در حال اجراست.
-- PASS قراردادها به معنی تأیید آموزشی نیست؛ World 1 همچنان Draft است. اجرای Instrumentation روی Emulator هنوز Gate جداگانه دارد.
+- آخرین SHA کدِ ممیزی‌شده: `d1a07edbea1dd394333804c4560082c00d58549e` روی `main`.
+- [Contracts — Run #47265568625](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568625): **PASS**؛ اعتبارسنجی عمومی Answer Key، عضویت پاسخ در گزینه‌ها، Skill Union و همهٔ گیت‌های قبلی موفق شدند.
+- [Android — Run #47265568586](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568586): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجراست؛ Assemble و Emulator instrumentation هنوز نهایی نشده‌اند.
+- [Android — Run #47265186519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265186519) روی کامیت UI `37239189`: JUnit و Lint **PASS**؛ Assemble در حال اجرا بود. این اجرا برای بازآزمایی کد Disclosure مفید است، اما Instrumentation هنوز نتیجهٔ نهایی ندارد.
+- PASS قراردادها به معنی تأیید آموزشی نیست؛ World 1 همچنان Draft است.
 
 ### تغییرات آخرین برش
 

@@ -1,3 +1,16 @@
+## ممیزی پاسخ‌های محاسبه‌پذیر و اصلاح انتقال الگو — 2026-12-04
+
+**کد مبنا:** `d1a07edbea1dd394333804c4560082c00d58549e`  
+**Content Release:** `world-1-0.37.0-draft-001` / **Room:** v5
+
+- [Contracts #47265568625](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568625): **PASS**؛ کنترل عمومی پاسخ‌های محاسبه‌پذیر برای انواع فعالیت، گزینه‌های پاسخ و Skill Union درس.
+- در `g1-combine-remove-001-a4`، سؤال «چه چیزی تکرار می‌شود؟» با Answer Key عضو بعدی هم‌خوان نبود؛ اکنون دستور می‌پرسد چه شکلی پس از ردیف می‌آید و Stage چهار کارت مستقل را تفکیک می‌کند.
+- فعالیت `g1-pattern-001-a4` یک سؤال توصیف واحد تکرار است، نه پیش‌بینی عضو بعدی؛ validator این دو الگوی پاسخ را جداگانه بررسی می‌کند.
+- [Android #47265568586](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568586): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجراست. [Android #47265186519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265186519) روی کد UI: JUnit/Lint **PASS**؛ Assemble در حال اجرا بود. Emulator instrumentation هنوز نتیجهٔ نهایی ندارد.
+- هیچ Activity جابه‌جا یا حذف نشده؛ شناسه‌ها، ۷ درس/۴۱ Activity/۴۹ Stage، Content Release و Room v5 حفظ شده‌اند. PA-01 تا PA-08 و تأیید آموزشی بازند.
+
+---
+
 # گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 5
 
 تاریخ ممیزی: 2026-12-04
