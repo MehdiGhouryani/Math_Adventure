@@ -67,6 +67,23 @@ def main():
   fail('compare visual stage must describe the linked DataGrid rows, not one-to-one pairing')
  if 'جفت' in compare_stage['childPromptFa'] or 'جفت' in compare_stage['narrativeFa']:
   fail('compare visual stage still describes pairing instead of reading the linked DataGrid')
+ compare_stages={item['stageId']:item for item in compare_lesson['stageMap']}
+ compare_activities={item['activityId']:item for item in compare_lesson['activities']}
+ guided_compare=compare_activities['g1-compare-sets-001-a3']
+ guided_prompt=guided_compare['interaction']['promptData']
+ if guided_prompt.get('leftCount')!=4 or guided_prompt.get('rightCount')!=3 or guided_compare['answerKey'].get('expected')!='left_more':
+  fail('compare guided activity must remain the four-versus-three one-to-one comparison')
+ if 'گلِ بدون جفت' not in compare_stages['guided_practice']['childPromptFa'] or 'چهار گل' not in compare_stages['guided_practice']['narrativeFa']:
+  fail('compare guided stage must describe its four-versus-three pairing activity')
+ symbol_compare=compare_activities['g1-compare-sets-001-a2']
+ if 'کدام نشانه' not in compare_stages['language_symbol']['childPromptFa'] or symbol_compare['answerKey'].get('expected')!='equal':
+  fail('compare language-symbol stage must ask for the equality sign')
+ transfer_compare=compare_activities['g1-compare-sets-001-a4']
+ transfer_prompt=transfer_compare['interaction']['promptData']
+ if transfer_prompt.get('leftCount')!=2 or transfer_prompt.get('rightCount')!=4 or transfer_compare['answerKey'].get('expected')!='right_more':
+  fail('compare transfer activity must remain the two-versus-four new-context comparison')
+ if 'کدام سبد دانهٔ بیشتری دارد؟' not in compare_stages['learning_transfer']['childPromptFa'] or 'دو دانه' not in compare_stages['learning_transfer']['narrativeFa']:
+  fail('compare transfer stage must describe the linked two-versus-four seed comparison')
  counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
  counting_activities={x['activityId']:x for x in counting['activities']}
  counting_stages={x['stageId']:x for x in counting['stageMap']}
