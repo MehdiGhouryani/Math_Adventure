@@ -140,6 +140,11 @@ def main() -> None:
             fail(f"{lesson_id}: each Candidate needs a distinct, stage-specific learning objective")
         if len(set(authored_instructions)) != expected_count:
             fail(f"{lesson_id}: repeated child-facing instructions hide the progression between Activities")
+        for activity in candidates:
+            prompt_question = activity.get("interaction", {}).get("promptData", {}).get("questionFa")
+            instruction = activity.get("instruction", {}).get("textFa")
+            if prompt_question is not None and prompt_question != instruction:
+                fail(f"{activity['activityId']}: child instruction differs from the Renderer question")
         if lesson_id in {
             "g1-world2-combine-001",
             "g1-world2-remove-001",
@@ -327,11 +332,6 @@ def main() -> None:
                 fail(f"{lesson_id}: comparison Candidate objectives must identify distinct learning evidence")
             if len(set(hint_pairs)) != len(candidates):
                 fail(f"{lesson_id}: comparison Candidate hints must respond to distinct task demands")
-            for activity in candidates:
-                prompt_question = activity.get("interaction", {}).get("promptData", {}).get("questionFa")
-                instruction = activity.get("instruction", {}).get("textFa")
-                if prompt_question is not None and prompt_question != instruction:
-                    fail(f"{activity['activityId']}: child instruction differs from the Renderer question")
             print(f"PASS: {lesson_id} — distinct objectives, instructions and hint progressions")
 
         for activity in candidates:

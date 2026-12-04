@@ -41,7 +41,7 @@
             "star",
             "heart"
           ],
-          "questionFa": "کدام شکل بعد از این می‌آید؟"
+          "questionFa": "بعد از قلب، برگ، قلب، برگ و قلب چه شکلی می‌آید؟"
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"
@@ -129,7 +129,7 @@
             "star",
             "heart"
           ],
-          "questionFa": "کدام شکل الگو را درست ادامه می‌دهد؟"
+          "questionFa": "برگ، ستاره، ستاره؛ برگ، ستاره، ستاره؛ بعدی کدام است؟"
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"
@@ -217,7 +217,7 @@
             "unit_star_leaf_heart",
             "unit_heart_star_leaf"
           ],
-          "questionFa": "کدام جمله واحد تکرار را درست توصیف می‌کند؟",
+          "questionFa": "کدام جمله ترتیب تکرار شکل‌ها را درست می‌گوید؟",
           "answerLabels": {
             "unit_star_heart_leaf": "یک ستاره، سپس یک قلب، سپس یک برگ",
             "unit_star_leaf_heart": "یک ستاره، سپس یک برگ، سپس یک قلب",
@@ -309,7 +309,7 @@
             "star",
             "heart"
           ],
-          "questionFa": "کدام شکل جای بعدی را کامل می‌کند؟"
+          "questionFa": "الگوی برگ، قلب، قلب را دنبال کن و شکل بعدی را انتخاب کن."
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"
@@ -397,7 +397,7 @@
             "star",
             "heart"
           ],
-          "questionFa": "کدام شکل بعد از آخرین قلب می‌آید؟"
+          "questionFa": "این بار قلب و ستاره تکرار می‌شوند؛ شکل بعدی را انتخاب کن."
         },
         "responseMode": "tap_select",
         "fallbackResponseMode": "tap_select"
