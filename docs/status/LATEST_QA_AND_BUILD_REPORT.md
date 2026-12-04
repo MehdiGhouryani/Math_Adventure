@@ -1,3 +1,19 @@
+## ممیزی محتوایی World 1 — 2026-12-04
+
+**آخرین تغییر کدِ بررسی‌شده:** `464e6f5648c72ea1ea263479753affec8f5a625f`  
+**آخرین HEAD مستندات در زمان ثبت:** `26f669be639e0fe2aee6d38c802c2daeb6abcef7`  
+**Content Release:** `world-1-0.37.0-draft-001` / **Room:** v5
+
+- [Contracts Run #47261153212](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261153212) روی کد `464e6f56`: **PASS**؛ اعتبارسنجی Pilot Pack، ۴۹ Stage، runtime activity order، ممیزی pedagogical alignment، Source Trace و کنترل‌های Android foundation موفق شدند.
+- ممیز آموزشی: ۱۰ یافته (۷ high_review، ۳ review)، صفر خطای Trace در ممیزی هم‌ترازی، یک چرخهٔ پیش‌نیاز. جزئیات در `WORLD_1_CONTENT_AUDIT_V0.4_FA.md`.
+- [Contracts Run #47261233273](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261233273) روی SHA مستندات `e97c8df7`: **PASS**.
+- [Android Run #47261153121](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261153121) روی کد `464e6f56`: JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود؛ Assemble، APK، SHA-256 و Room schema هنوز در همان اجرا نهایی نشده بودند.
+- [Android Run #47261233276](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261233276) روی HEAD گزارش `e97c8df7`: JUnit در آخرین بررسی در حال اجرا بود.
+- اجرای Instrumentation روی Emulator/دستگاه و آزمون کودک هنوز شاهد مستقل ندارند.
+- اصلاحات Stage copy و validatorهای جدید در کد `464e6f56` قرار دارند؛ گزارش ممیزی و مستندات وضعیت پس از آن تغییر مستنداتی‌اند.
+
+**محدودیت:** PASS قراردادها به معنی تأیید آموزشی یا تأیید منبع رسمی نیست. World 1 همچنان Draft است؛ PA-01 تا PA-07 و چرخهٔ Skill Graph باز هستند.
+
 # گزارش جاری QA و Build — Math Adventure v0.37.0 / Phase 5
 
 تاریخ ممیزی: 2026-12-04
