@@ -203,25 +203,104 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertEqual(finding["severity"], "high_review")
         self.assertEqual(result["traceErrorCount"], 0)
 
-    def test_clean_single_skill_transfer_has_no_alignment_flags(self):
+    def test_clean_single_skill_transfer_has_prior_instruction(self):
         pack = {
             "lessons": [{
                 "lessonId": "lesson-c",
                 "skillIds": ["MA-G1-CNT-001"],
-                "activities": [{
-                    "activityId": "a1", "stageId": "learning_transfer",
-                    "skillIds": ["MA-G1-CNT-001"],
-                    "interaction": {"type": "count_objects"},
-                    "objective": {"textFa": "پنج برگ را در چیدمان تازه بشمار."},
-                }],
-                "stageMap": [{
-                    "stageId": "learning_transfer", "activityIds": ["a1"],
-                    "skillIds": ["MA-G1-CNT-001"],
-                }],
+                # Raw array order is deliberately different from StageMap order.
+                "activities": [
+                    {"activityId": "a1", "stageId": "learning_transfer",
+                     "skillIds": ["MA-G1-CNT-001"],
+                     "interaction": {"type": "count_objects"},
+                     "objective": {"textFa": "پنج برگ را در چیدمان تازه بشمار."}},
+                    {"activityId": "a0", "stageId": "guided_practice",
+                     "skillIds": ["MA-G1-CNT-001"],
+                     "interaction": {"type": "count_objects"},
+                     "objective": {"textFa": "پنج مهره را بشمار."}},
+                ],
+                "stageMap": [
+                    {"stageId": "guided_practice", "activityIds": ["a0"],
+                     "skillIds": ["MA-G1-CNT-001"]},
+                    {"stageId": "learning_transfer", "activityIds": ["a1"],
+                     "skillIds": ["MA-G1-CNT-001"]},
+                ],
             }],
         }
         result = audit_pack(pack)
         self.assertEqual(result["issues"], [])
+        self.assertEqual(result["traceErrorCount"], 0)
+
+    def test_flags_skill_first_introduced_only_at_transfer(self):
+        pack = {
+            "lessons": [{
+                "lessonId": "lesson-subtraction",
+                "skillIds": ["MA-G1-CNT-001", "MA-G1-SUB-001"],
+                "activities": [
+                    {"activityId": "a1", "stageId": "learning_transfer",
+                     "skillIds": ["MA-G1-SUB-001"],
+                     "interaction": {"type": "remove_objects"},
+                     "objective": {"textFa": "از چهار مهره یکی بردار."}},
+                    {"activityId": "a0", "stageId": "guided_practice",
+                     "skillIds": ["MA-G1-CNT-001"],
+                     "interaction": {"type": "count_objects"},
+                     "objective": {"textFa": "چهار مهره را بشمار."}},
+                ],
+                "stageMap": [
+                    {"stageId": "guided_practice", "activityIds": ["a0"],
+                     "skillIds": ["MA-G1-CNT-001"]},
+                    {"stageId": "learning_transfer", "activityIds": ["a1"],
+                     "skillIds": ["MA-G1-SUB-001"]},
+                ],
+            }],
+        }
+        result = audit_pack(pack)
+        finding = next(
+            issue for issue in result["issues"]
+            if issue["code"] == "TRANSFER_SKILL_NOT_INTRODUCED_BEFORE_TRANSFER"
+        )
+        self.assertEqual(finding["severity"], "high_review")
+        self.assertIn("MA-G1-SUB-001", finding["detail"])
+        self.assertEqual(result["traceErrorCount"], 0)
+
+    def test_transfer_skill_can_be_prepared_in_an_earlier_lesson(self):
+        pack = {
+            "lessons": [
+                {
+                    "lessonId": "lesson-instruction",
+                    "skillIds": ["MA-G1-SUB-001"],
+                    "activities": [{
+                        "activityId": "instruction", "stageId": "guided_practice",
+                        "skillIds": ["MA-G1-SUB-001"],
+                        "interaction": {"type": "remove_objects"},
+                        "objective": {"textFa": "از یک دسته مهره بردار."},
+                    }],
+                    "stageMap": [{
+                        "stageId": "guided_practice", "activityIds": ["instruction"],
+                        "skillIds": ["MA-G1-SUB-001"],
+                    }],
+                },
+                {
+                    "lessonId": "lesson-transfer",
+                    "skillIds": ["MA-G1-SUB-001"],
+                    "activities": [{
+                        "activityId": "transfer", "stageId": "learning_transfer",
+                        "skillIds": ["MA-G1-SUB-001"],
+                        "interaction": {"type": "remove_objects"},
+                        "objective": {"textFa": "در یک موقعیت تازه از مجموعه بردار."},
+                    }],
+                    "stageMap": [{
+                        "stageId": "learning_transfer", "activityIds": ["transfer"],
+                        "skillIds": ["MA-G1-SUB-001"],
+                    }],
+                },
+            ],
+        }
+        result = audit_pack(pack)
+        self.assertNotIn(
+            "TRANSFER_SKILL_NOT_INTRODUCED_BEFORE_TRANSFER",
+            {issue["code"] for issue in result["issues"]},
+        )
         self.assertEqual(result["traceErrorCount"], 0)
 
 
