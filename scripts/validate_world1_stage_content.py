@@ -57,6 +57,16 @@ def main():
     fail('story stage must not imply scored math evidence')
    if st['stageId']=='learning_evidence' and 'Mastery' in st['evidencePlanFa']:
     fail('evidence stage must not invent mastery')
+ compare_lesson=next(x for x in lessons if x['lessonId']=='g1-compare-sets-001')
+ compare_stage=next(x for x in compare_lesson['stageMap'] if x['stageId']=='visual_representation')
+ compare_activity=next(x for x in compare_lesson['activities'] if x['activityId']=='g1-data-grid-002-a1')
+ grid=compare_activity['interaction']['promptData']
+ if compare_activity.get('stageId')!='visual_representation' or grid.get('targetCategoryId')!='leaves' or grid.get('categories',[])[1].get('count')!=3:
+  fail('compare visual activity must remain the three-leaf DataGrid task')
+ if 'ردیف برگ‌ها' not in compare_stage['childPromptFa'] or 'سه خانه' not in compare_stage['narrativeFa'] or 'ردیف پرنده‌ها' not in compare_stage['misconceptionFa']:
+  fail('compare visual stage must describe the linked DataGrid rows, not one-to-one pairing')
+ if 'جفت' in compare_stage['childPromptFa'] or 'جفت' in compare_stage['narrativeFa']:
+  fail('compare visual stage still describes pairing instead of reading the linked DataGrid')
  counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
  counting_activities={x['activityId']:x for x in counting['activities']}
  counting_stages={x['stageId']:x for x in counting['stageMap']}
