@@ -1,3 +1,18 @@
+## ارتقای تمرین الگوی World 2 به ساخت واقعی توالی و رفع خطای تست — 2026-12-05
+
+**HEAD:** `377f4be38ed30e969ec776d4d337c7af876a92d7`  
+**Contracts:** [Run #47446247946](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446247946) — **PASS**  
+**Android:** [Run #47446247955](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446247955) — در حال اجرا؛ JUnit و Lint عبور کرده‌اند، ساخت APK/Emulator هنوز نهایی نشده است.
+
+- Activity `g1-world2-repeat-pattern-001-a4` از انتخاب یک گزینه به ساخت کل توالی شش‌قطعه‌ای «برگ، قلب، قلب، برگ، قلب، قلب» تغییر کرد؛ پاسخ مورد انتظار و Hint/Feedback با همین تعامل هم‌راستا شدند.
+- `STAGE_MAP_V0.1.json` و `LESSON_DESIGN_SPEC_V0.1_FA.md` مرحلهٔ guided_practice را به `PatternConstructionBoard` متصل می‌کنند؛ مرحلهٔ hands_on همچنان تجربهٔ فیزیکی خارج از اپ و بدون Attempt است.
+- `validate_world2_section06_pattern_vertical_slice.py` اعتبارسنجی جداگانهٔ انتخاب عضو بعدی و ساخت توالی کامل را انجام می‌دهد؛ کنترل قطعه‌های لازم و ترتیب پاسخ نیز اضافه شد.
+- [Contracts #47446038182](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446038182) روی `6f0c38f` و [#47446093624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446093624) روی `024be73`: **PASS**.
+- Android runهای `47446093537` و `47445534670` در مرحلهٔ Compile به‌علت import ناموجود `assertDoesNotExist` شکست خوردند؛ در `377f4be` با `assertCountEquals(0)` جایگزین شد. [Android #47446247955](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446247955) این اصلاح را دوباره کامپایل می‌کند.
+
+قید انتشار حفظ شده: ۱۲ درس فعال Draft/۵۵ Candidate/۸۴ Stage، یک بستهٔ ۵ فعالیتی superseded خارج از شمارش فعال، Runtime World 1 با ۴۱ Activity، Release v0.37 و Room v5 بدون تغییر.
+
+---
 ## اصلاح دامنهٔ ممیزی World 2 و رگرسیون بازخورد — 2026-12-05
 
 **HEAD جاری:** `963c9437daee75726d08d4260ff5f27f6ca4421b`  

@@ -1,3 +1,18 @@
+## ساخت فعال الگوی تکراری در تمرین هدایت‌شدهٔ World 2 — ۵ دسامبر ۲۰۲۶
+
+**HEAD کد/محتوا:** `377f4be38ed30e969ec776d4d337c7af876a92d7`.
+
+- در Candidate `g1-world2-repeat-pattern-001-a4`، تمرین هدایت‌شده از انتخاب عضو بعدی به ساخت واقعی توالی ارتقا یافت: کودک واحد «برگ، قلب، قلب» را دو بار در شش جایگاه می‌چیند؛ هفت قطعه شامل یک گزینهٔ مزاحم ارائه می‌شود.
+- Renderer موجود `continue_pattern` در حالت `constructionLength`/`constructionTiles` استفاده می‌شود؛ نوع پاسخ رشتهٔ کامل و مرتب‌شده است. Activity ID، Skill ID، ترتیب و Stage انتقال تغییر نکردند.
+- Stage Map و `LESSON_DESIGN_SPEC` با PatternConstructionBoard، تجربهٔ ساخت، بازخورد، Hint، شواهد، متن صوتی و دسترس‌پذیری همگام شدند.
+- Validator اختصاصی Section 6 اکنون دو حالت پاسخ را تفکیک می‌کند: انتخاب عضو بعدی در برابر ساخت کل توالی؛ تعداد قطعه‌ها، واحد تکرار، توالی پاسخ و موجودی قطعه‌ها را بررسی می‌کند.
+- [Contracts #47446038182](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446038182) روی `6f0c38f`: **PASS**؛ validator ساخت توالی را گذراند.
+- [Contracts #47446093624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446093624) روی `024be73`: **PASS**؛ مستند طراحی نیز همگام است.
+- [Contracts #47446247946](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446247946) روی `377f4be`: **PASS**؛ اصلاح تست Compose و کنترل‌های محتوا تأیید شد.
+- [Android #47446247955](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446247955) روی `377f4be`: در حال اجرا؛ JUnit و Lint در آخرین بررسی عبور کرده‌اند و مرحلهٔ ساخت APK/Emulator هنوز نتیجهٔ نهایی ندارد.
+
+**گیت‌های باز:** اجرای کامل Emulator برای تست لمس «روش پیشنهادی» و تست جدید بسته‌شدن راهبرد با Activity جدید؛ بازبینی آموزگار/منبع رسمی؛ ارزیابی اینکه ساخت شش‌جایگاهی برای سن کودک مناسب است. هیچ Candidate وارد Runtime نشده است.
+
 ## تکمیل ممیزی Candidateهای World 2 و اصلاح گیت دسترس‌پذیری — ۵ دسامبر ۲۰۲۶
 
 **HEAD جاری:** `963c9437daee75726d08d4260ff5f27f6ca4421b` روی `main`.
