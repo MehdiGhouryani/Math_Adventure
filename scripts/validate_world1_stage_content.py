@@ -241,8 +241,24 @@ def main():
   fail('shapes-data visual stage must ask for shape identification, not feature counting')
  if shapes_activities['g1-shapes-data-001-a2']['interaction']['promptData'].get('questionMode')!='corners' or 'چند گوشه' not in shapes_stages['language_symbol']['childPromptFa']:
   fail('shapes-data language stage must ask for the linked corner-count task')
- if 'چوب‌خط' not in shapes_stages['guided_practice']['childPromptFa'] or 'دسته‌بندی' not in shapes_stages['guided_practice']['childPromptFa'] or 'a4' not in shapes_stages['guided_practice']['evidencePlanFa'] or 'a6' not in shapes_stages['guided_practice']['evidencePlanFa']:
-  fail('shapes-data guided stage must explain both independent DAT-001 activities and their evidence')
+ shapes_guided=shapes_stages['guided_practice']
+ tally_activity=shapes_activities['g1-shapes-data-001-a4']
+ tally_prompt=tally_activity['interaction']['promptData']
+ tally_counts={item['categoryId']:item['count'] for item in tally_prompt['categories']}
+ if tally_prompt.get('visualMode')!='tally' or tally_prompt.get('targetCategoryId')!='birds' or tally_counts!={'birds':3,'cats':2} or tally_activity['answerKey'].get('expected')!=3:
+  fail('shapes-data tally activity must retain the authored birds/cats rows and the bird-count answer')
+ if 'هر ردیف' not in tally_activity['instruction']['textFa'] or 'اشیای همان ردیف' not in tally_activity['instruction']['textFa']:
+  fail('shapes-data tally instruction must explain that every row is matched to its objects before submission')
+ if not all(token in shapes_guided['childPromptFa'] for token in ('همهٔ ردیف‌ها','چوب‌خط','دسته‌بندی')) or 'سه شیء' not in shapes_guided['experienceFa']:
+  fail('shapes-data guided stage must sequence full-row tally completion before independent object sorting')
+ if 'تعداد اشیایش' not in shapes_guided['hintFa'] or 'سه شیء' not in shapes_guided['successFeedbackFa'] or 'هر شیء' not in shapes_guided['gentleCorrectionFa']:
+  fail('shapes-data guided guidance and feedback must support both distinct activities')
+ sort_activity=shapes_activities['g1-shapes-data-001-a6']
+ sort_prompt=sort_activity['interaction']['promptData']
+ if sort_activity['interaction'].get('type')!='category_sort' or len(sort_prompt.get('items',[]))!=3 or set(item['categoryId'] for item in sort_prompt['items'])!={'leaves','animals','tools'}:
+  fail('shapes-data second guided activity must remain the three-item leaf/bird/tool category sort')
+ if 'a4' not in shapes_guided['evidencePlanFa'] or 'a6' not in shapes_guided['evidencePlanFa']:
+  fail('shapes-data guided stage must retain separate evidence for tally and sorting')
  counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
  counting_visual=next(x for x in counting['stageMap'] if x['stageId']=='visual_representation')
  counting_visual_activity=next(x for x in counting['activities'] if x['activityId']=='g1-counting-001-a2')

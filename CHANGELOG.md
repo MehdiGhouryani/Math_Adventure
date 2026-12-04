@@ -404,3 +404,8 @@
 - Activityهای PAT/GEO/DAT از Stage انتقال خارج و در `independentReviewDeck` اختیاری، خارج از هفت Stage، ثبت شدند.
 - Schema و تست قرارداد، عدم‌هم‌پوشانی Activityها، یکتایی پیوند، استقلال Skill evidence و اختیاری بودن مرورها را بررسی می‌کنند.
 - فقط Design Draft و قرارداد آن تغییر کردند؛ Pack فعال، Releaseها، Activity IDs و Room v5 بدون تغییرند.
+## رفع ابهام تکمیل همهٔ ردیف‌های چوب‌خط در shapes-data — 2026-12-04
+
+- `DataGridBoard` برای ثبت به برابری همهٔ ردیف‌ها با تعداد اشیای هر دسته نیاز دارد؛ دستور a4 اکنون این شرط را صریح می‌گوید و پاسخ نهایی همچنان تعداد پرنده‌هاست.
+- Stage guided_practice، Hint و Feedback ترتیب دو Activity مستقل را روشن می‌کنند: تکمیل چوب‌خط همهٔ ردیف‌ها، سپس دسته‌بندی برگ/پرنده/ابزار.
+- validator، payload چوب‌خط و سه قلم دسته‌بندی را کنترل می‌کند؛ Activity ID، Skill، پاسخ، ترتیب canonical و Room بدون تغییرند.
