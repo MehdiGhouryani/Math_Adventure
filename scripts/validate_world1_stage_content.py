@@ -104,7 +104,7 @@ def main():
  if set(combine_stages['learning_evidence']['skillIds'])!=set(combine_remove['skillIds']):
   fail('combine-remove evidence stage must enumerate every lesson skill')
  transfer_stage=combine_stages['learning_transfer']
- if 'شاهد انتقال SUB-001' not in transfer_stage['transferCueFa'] or 'سه تمرین تکمیلی' not in transfer_stage['pedagogyNoteFa']:
+ if 'شاهد انتقال مهارت SUB-001' not in transfer_stage['transferCueFa'] or 'سه تمرین تکمیلی' not in transfer_stage['pedagogyNoteFa']:
   fail('combine-remove transfer stage must distinguish subtraction transfer from independent pattern/geometry/data tasks')
  if 'a1 برای SUB-001' not in transfer_stage['evidencePlanFa'] or 'a4 برای PAT-001' not in transfer_stage['evidencePlanFa'] or 'a5 برای GEO-003' not in transfer_stage['evidencePlanFa'] or 'a7 برای DAT-001' not in transfer_stage['evidencePlanFa']:
   fail('combine-remove transfer evidence must keep the four activity skill traces independent')
