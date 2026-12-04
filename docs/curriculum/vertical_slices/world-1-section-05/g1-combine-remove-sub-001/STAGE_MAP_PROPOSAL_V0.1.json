@@ -293,61 +293,28 @@
       "step": 6,
       "key": "transfer",
       "runtimeStageId": "learning_transfer",
-      "titleFa": "۶. انتقال یادگیری و مرور مستقل",
+      "titleFa": "۶. انتقال یادگیری",
       "status": "draft",
-      "objectiveFa": "ابتدا برداشتن را در موقعیتی تازه به کار ببر؛ سپس سه کارت مستقل برای مرور الگو، شکل و داده انجام بده.",
-      "experienceFa": "کارت نخست چهار مهره را در چیدمانی تازه نشان می‌دهد؛ دو مهره برداشته می‌شوند و کودک دو مهرهٔ باقی‌مانده را پیدا می‌کند. پس از آن کارت‌های الگو، ساخت شکل و خواندن چوب‌خط جداگانه ارائه می‌شوند.",
+      "objectiveFa": "برداشتن از مجموعه را با تعداد و چیدمانی تازه به کار ببر.",
+      "experienceFa": "چهار مهره را در چیدمانی تازه ببین؛ دو مهره را بردار و تعداد مهره‌های باقی‌مانده را پیدا کن.",
       "components": [
-        "RemoveObjectsBoard",
-        "PatternChoiceBoard",
-        "ShapeGridBuilder",
-        "TallyBoard",
-        "DataGrid"
+        "RemoveObjectsBoard"
       ],
       "audioRequired": true,
       "activityIds": [
-        "g1-combine-remove-sub-transfer-a3",
-        "g1-combine-remove-001-a4",
-        "g1-combine-remove-001-a5",
-        "g1-combine-remove-001-a7"
+        "g1-combine-remove-sub-transfer-a3"
       ],
       "skillIds": [
-        "MA-G1-SUB-001",
-        "MA-G1-PAT-001",
-        "MA-G1-GEO-003",
-        "MA-G1-TOOL-002",
-        "MA-G1-DAT-001"
+        "MA-G1-SUB-001"
       ],
       "interaction": {
-        "mode": "transfer_then_independent_review",
-        "orderedRoles": [
+        "mode": "single_skill_near_transfer",
+        "activityRoles": [
           {
             "activityId": "g1-combine-remove-sub-transfer-a3",
-            "role": "near_transfer",
+            "role": "subtraction_near_transfer",
             "skillIds": [
               "MA-G1-SUB-001"
-            ]
-          },
-          {
-            "activityId": "g1-combine-remove-001-a4",
-            "role": "pattern_review",
-            "skillIds": [
-              "MA-G1-PAT-001"
-            ]
-          },
-          {
-            "activityId": "g1-combine-remove-001-a5",
-            "role": "geometry_review",
-            "skillIds": [
-              "MA-G1-GEO-003",
-              "MA-G1-TOOL-002"
-            ]
-          },
-          {
-            "activityId": "g1-combine-remove-001-a7",
-            "role": "data_review",
-            "skillIds": [
-              "MA-G1-DAT-001"
             ]
           }
         ]
@@ -359,42 +326,20 @@
           "skillIds": [
             "MA-G1-SUB-001"
           ]
-        },
-        {
-          "activityId": "g1-combine-remove-001-a4",
-          "role": "independent_pattern_review",
-          "skillIds": [
-            "MA-G1-PAT-001"
-          ]
-        },
-        {
-          "activityId": "g1-combine-remove-001-a5",
-          "role": "independent_geometry_review",
-          "skillIds": [
-            "MA-G1-GEO-003",
-            "MA-G1-TOOL-002"
-          ]
-        },
-        {
-          "activityId": "g1-combine-remove-001-a7",
-          "role": "independent_data_review",
-          "skillIds": [
-            "MA-G1-DAT-001"
-          ]
         }
       ],
-      "hookTitleFa": "یک موقعیت تازه و سه کارت مرور",
-      "narrativeFa": "این بار چیدمان مهره‌ها تغییر کرده است. ابتدا باقی‌مانده را پیدا کن؛ بعد هر کارت مرور را جداگانه انجام بده.",
+      "hookTitleFa": "برداشتن را در موقعیتی تازه به کار ببر",
+      "narrativeFa": "این بار چهار مهره در چیدمانی تازه روی میز است؛ دو مهره برداشته می‌شود و باید باقی‌مانده را پیدا کنی.",
       "childPromptFa": "پس از برداشتن دو مهره از چهار مهره، چند مهره باقی می‌ماند؟",
-      "hintFa": "دو مهره را از گروه جدا کن؛ فقط مهره‌هایی را که باقی مانده‌اند بشمار.",
-      "successFeedbackFa": "باقی‌مانده را در موقعیت تازه پیدا کردی؛ کارت‌های مرور هم جدا ثبت می‌شوند.",
-      "gentleCorrectionFa": "چهار تعداد آغازین و دو تعداد برداشته‌شده است؛ مهره‌های مانده را بشمار.",
-      "misconceptionFa": "در تفریق ممکن است کودک تعداد برداشته‌شده را پاسخ دهد؛ در کارت‌های مرور نیز هر مهارت خطای ویژهٔ خود را دارد.",
-      "pedagogyNoteFa": "فقط Candidate انتقال نزدیک شاهد انتقال SUB-001 است. سه Activity دیگر مرور مستقل PAT-001، GEO-003/TOOL-002 و DAT-001 هستند و نباید در گزارش تفریق یا جمع ادغام شوند.",
-      "evidencePlanFa": "Attempt تفریق با transferType=near و Skill SUB-001 جدا ثبت می‌شود. پاسخ‌های الگو، هندسه و داده به‌صورت شواهد مستقل هر Skill باقی می‌مانند.",
-      "interactionPlanFa": "چهار کارت به ترتیب نمایش داده می‌شوند؛ کارت اول از RemoveObjectsBoard و سه کارت بعدی از Rendererهای خودشان استفاده می‌کنند. عبور از کارت به کارت دیگر پاسخ‌ها را ادغام نمی‌کند.",
-      "audioScriptFa": "اول دو مهره را از چهار مهره بردار و باقی‌مانده را بشمار. بعد سه کارت مرور را جداگانه انجام بده.",
-      "accessibilityFa": "ترتیب کارت‌ها و Skill هر کارت برای صفحه‌خوان اعلام شود؛ هر سؤال مستقل، RTL، فونت بزرگ و کنترل Tap داشته باشد.",
+      "hintFa": "دو مهره را جدا کن؛ فقط مهره‌هایی را که باقی مانده‌اند بشمار.",
+      "successFeedbackFa": "باقی‌مانده را در چیدمانی تازه پیدا کردی.",
+      "gentleCorrectionFa": "چهار مهره در آغاز بود؛ دو مهره را جدا کن و فقط دو مهرهٔ مانده را بشمار.",
+      "misconceptionFa": "ممکن است کودک تعداد مهره‌های برداشته‌شده را به‌جای تعداد باقی‌مانده پاسخ دهد.",
+      "pedagogyNoteFa": "تنها Candidate انتقال نزدیک در این Stage شاهد SUB-001 است؛ کارت‌های PAT، GEO و DAT در بستهٔ مرور مستقل و خارج از Stage انتقال قرار دارند.",
+      "evidencePlanFa": "Attempt این کارت با transferType=near و Skill SUB-001 جدا ثبت می‌شود؛ پاسخ‌های مرور مستقل هیچ نقشی در شاهد تفریق ندارند.",
+      "interactionPlanFa": "کودک دو مهره را از چهار مهره به ناحیهٔ برداشته‌شده منتقل می‌کند و دو مهرهٔ باقی‌مانده را می‌شمارد؛ Undo و بازنشانی در دسترس‌اند.",
+      "audioScriptFa": "دو مهره را از چهار مهره بردار و مهره‌هایی را که باقی مانده‌اند بشمار.",
+      "accessibilityFa": "وضعیت هر مهره و گروه باقی‌مانده/برداشته‌شده برای TalkBack نام‌گذاری می‌شود؛ کنترل Tap، RTL و فونت بزرگ پشتیبانی می‌شوند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     },
@@ -441,5 +386,72 @@
       "contentReadiness": "content_draft_ready_for_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     }
-  ]
+  ],
+  "independentReviewDeck": {
+    "appearsAfterStageKey": "transfer",
+    "appearsBeforeStageKey": "evidence",
+    "requiredForLessonCompletion": false,
+    "countsAsTransferEvidence": false,
+    "progressPolicyFa": "هر کارت مرور، سابقه و شاهد Skill مستقل خودش را دارد. رد کردن کارت‌ها Stage انتقال را بازتفسیر نمی‌کند و شاهد ADD-001 یا SUB-001 نمی‌سازد.",
+    "cards": [
+      {
+        "cardId": "review-pattern-a4",
+        "titleFa": "مرور الگو",
+        "purposeFa": "واحد تکرار دو برگ و یک ستاره را در چیدمانی تازه دنبال کن.",
+        "sourceRuntimeStageId": "learning_transfer",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-combine-remove-001-a4"
+        ],
+        "skillIds": [
+          "MA-G1-PAT-001"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-ADD-001",
+          "MA-G1-SUB-001"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "فقط Attempt مربوط به PAT-001 ثبت می‌شود؛ این پاسخ شاهد انتقال جمع یا تفریق نیست."
+      },
+      {
+        "cardId": "review-geometry-a5",
+        "titleFa": "مرور ساخت شکل",
+        "purposeFa": "سه نقطهٔ مشخص را انتخاب کن تا مثلث روی شبکه ساخته شود.",
+        "sourceRuntimeStageId": "learning_transfer",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-combine-remove-001-a5"
+        ],
+        "skillIds": [
+          "MA-G1-GEO-003",
+          "MA-G1-TOOL-002"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-ADD-001",
+          "MA-G1-SUB-001"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "شاهد ساخت شکل و استفاده از ابزار جداگانه ثبت می‌شود؛ پاسخ به ADD-001 یا SUB-001 نسبت داده نمی‌شود."
+      },
+      {
+        "cardId": "review-data-a7",
+        "titleFa": "مرور چوب‌خط",
+        "purposeFa": "تعداد نشانه‌های ردیف گل‌ها را در نمایش داده بخوان.",
+        "sourceRuntimeStageId": "learning_transfer",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-combine-remove-001-a7"
+        ],
+        "skillIds": [
+          "MA-G1-DAT-001"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-ADD-001",
+          "MA-G1-SUB-001"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "فقط شاهد خواندن چوب‌خط DAT-001 ثبت می‌شود و انتقال جمع/تفریق را نشان نمی‌دهد."
+      }
+    ]
+  }
 }

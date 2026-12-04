@@ -419,11 +419,26 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             stage["key"]: stage["runtimeStageId"]
             for stage in stage_map["stages"]
         }
-        proposed_activity_ids = [
+        stage_activity_ids = [
             activity_id
             for stage in stage_map["stages"]
             for activity_id in stage.get("activityIds", [])
         ]
+        self.assertEqual(len(stage_activity_ids), len(set(stage_activity_ids)))
+
+        review_deck = stage_map["independentReviewDeck"]
+        self.assertEqual(review_deck["appearsAfterStageKey"], "transfer")
+        self.assertEqual(review_deck["appearsBeforeStageKey"], "evidence")
+        self.assertFalse(review_deck["requiredForLessonCompletion"])
+        self.assertFalse(review_deck["countsAsTransferEvidence"])
+        review_activity_ids = [
+            activity_id
+            for card in review_deck["cards"]
+            for activity_id in card["activityIds"]
+        ]
+        self.assertEqual(len(review_activity_ids), len(set(review_activity_ids)))
+        self.assertTrue(set(stage_activity_ids).isdisjoint(review_activity_ids))
+        proposed_activity_ids = stage_activity_ids + review_activity_ids
         self.assertEqual(len(proposed_activity_ids), len(set(proposed_activity_ids)))
 
         all_candidate_ids = candidate_ids + [story_activity["activityId"]]
@@ -432,6 +447,10 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             if activity_id in set(all_candidate_ids)
         ]
         self.assertCountEqual(candidate_references, all_candidate_ids)
+
+        transfer_stage = next(stage for stage in stage_map["stages"] if stage["key"] == "transfer")
+        self.assertEqual(transfer_stage["activityIds"], ["g1-combine-remove-sub-transfer-a3"])
+        self.assertEqual(transfer_stage["skillIds"], ["MA-G1-SUB-001"])
 
         for stage in stage_map["stages"]:
             linked_skills = set()
@@ -444,12 +463,28 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             if stage.get("activityIds"):
                 self.assertEqual(set(stage["skillIds"]), linked_skills)
 
+        review_skills = set()
+        for card in review_deck["cards"]:
+            self.assertTrue(card["isOptional"])
+            self.assertEqual(card["proposedPlacement"], "independent_review")
+            self.assertEqual(card["sourceRuntimeStageId"], "learning_transfer")
+            linked_card_skills = set()
+            for activity_id in card["activityIds"]:
+                self.assertIn(activity_id, activity_lookup)
+                activity = activity_lookup[activity_id]
+                self.assertEqual(activity["stageId"], card["sourceRuntimeStageId"])
+                linked_card_skills.update(activity["skillIds"])
+            self.assertEqual(set(card["skillIds"]), linked_card_skills)
+            self.assertTrue({"MA-G1-ADD-001", "MA-G1-SUB-001"}.issubset(set(card["notEvidenceForSkillIds"])))
+            self.assertTrue(set(card["skillIds"]).isdisjoint(set(card["notEvidenceForSkillIds"])))
+            review_skills.update(linked_card_skills)
+
         represented_skills = {
             skill_id
             for stage in stage_map["stages"]
             for activity_id in stage.get("activityIds", [])
             for skill_id in activity_lookup[activity_id]["skillIds"]
-        }
+        } | review_skills
         self.assertEqual(represented_skills, set(stage_map["skillIds"]))
         evidence_stage = next(stage for stage in stage_map["stages"] if stage["key"] == "evidence")
         self.assertEqual(set(evidence_stage["skillIds"]), represented_skills)

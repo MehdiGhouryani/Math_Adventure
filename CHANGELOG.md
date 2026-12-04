@@ -398,3 +398,9 @@
 - هدف اصلی ساختن پنج با دو جزء از تمرین‌های مکمل ساخت مثلث و خواندن جدول در objective درس جدا شد.
 - در hands_on و guided_practice، مراحل اصلی/مکمل و پرسش‌ها به‌صورت گام‌های شماره‌دار/متنی روشن شدند.
 - هیچ Activity، Skill، Answer Key، interaction data، ترتیب ۴۱ فعالیت، Release یا Room schema تغییر نکرد.
+## جداسازی Stage انتقال از بستهٔ مرور مستقل در طرح تفریق — 2026-12-04
+
+- Stage `transfer` در StageMap پیشنهادی فقط یک Activity انتقال نزدیک برای SUB-001 دارد.
+- Activityهای PAT/GEO/DAT از Stage انتقال خارج و در `independentReviewDeck` اختیاری، خارج از هفت Stage، ثبت شدند.
+- Schema و تست قرارداد، عدم‌هم‌پوشانی Activityها، یکتایی پیوند، استقلال Skill evidence و اختیاری بودن مرورها را بررسی می‌کنند.
+- فقط Design Draft و قرارداد آن تغییر کردند؛ Pack فعال، Releaseها، Activity IDs و Room v5 بدون تغییرند.
