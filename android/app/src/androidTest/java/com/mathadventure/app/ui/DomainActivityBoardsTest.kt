@@ -1,6 +1,8 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.ExpectedAnswer
@@ -1397,6 +1399,35 @@ class DomainActivityBoardsTest {
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
         composeRule.onNodeWithText("دیدن روش").assertExists()
         composeRule.onAllNodesWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertCountEquals(0)
+    }
+
+    @Test
+    fun expandedFeedbackStrategyCollapsesWhenNewActivityFeedbackArrives() {
+        var nextFeedback by mutableStateOf(false)
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    Column {
+                        Button(onClick = { nextFeedback = true }) { Text("فعالیت بعدی") }
+                        PilotBottomFeedbackPanel(
+                            hintFa = null,
+                            feedbackTitleFa = "راهنمایی",
+                            feedbackMessageFa = "با دقت نگاه کن.",
+                            feedbackStrategyFa = if (nextFeedback) "راهبرد فعالیت تازه" else "راهبرد فعالیت قبلی",
+                            isCorrect = false,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("روش پیشنهادی").performClick()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
+            .assert(hasStateDescription("روش پیشنهادی باز است"))
+        composeRule.onNodeWithText("فعالیت بعدی").performClick()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
+            .assert(hasStateDescription("روش پیشنهادی بسته است"))
+        composeRule.onNodeWithText("راهبرد فعالیت تازه").assertDoesNotExist()
     }
 
     @Test
