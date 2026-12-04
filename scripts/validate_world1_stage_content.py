@@ -84,6 +84,30 @@ def main():
   fail('compare transfer activity must remain the two-versus-four new-context comparison')
  if 'کدام سبد دانهٔ بیشتری دارد؟' not in compare_stages['learning_transfer']['childPromptFa'] or 'دو دانه' not in compare_stages['learning_transfer']['narrativeFa']:
   fail('compare transfer stage must describe the linked two-versus-four seed comparison')
+ number_build=next(x for x in lessons if x['lessonId']=='g1-number-build-001')
+ number_build_stages={x['stageId']:x for x in number_build['stageMap']}
+ number_build_activities={x['activityId']:x for x in number_build['activities']}
+ geometry_stage=number_build_stages['visual_representation']
+ geometry_activity=number_build_activities['g1-number-build-001-a5']
+ if geometry_activity['interaction']['promptData'].get('shapeId')!='triangle' or geometry_activity['answerKey'].get('expected')!='3':
+  fail('number-build visual activity must remain the triangle side-count task')
+ if 'مثلث چند ضلع دارد؟' not in geometry_stage['childPromptFa'] or 'مثلث' not in geometry_stage['narrativeFa']:
+  fail('number-build visual stage copy must describe the linked triangle side-count task')
+ hands_on_stage=number_build_stages['hands_on']
+ if 'نقطه‌های مشخص‌شده' not in hands_on_stage['childPromptFa'] or 'شکل' not in hands_on_stage['successFeedbackFa']:
+  fail('number-build hands-on stage must acknowledge both combining groups and building a shape')
+ guided_number_stage=number_build_stages['guided_practice']
+ if 'ردیف دانه‌ها' not in guided_number_stage['childPromptFa'] or 'فقط ردیف' not in guided_number_stage['hintFa']:
+  fail('number-build guided stage must explicitly distinguish finger and DataGrid tasks')
+ combine_remove=next(x for x in lessons if x['lessonId']=='g1-combine-remove-001')
+ combine_stages={x['stageId']:x for x in combine_remove['stageMap']}
+ if set(combine_stages['learning_evidence']['skillIds'])!=set(combine_remove['skillIds']):
+  fail('combine-remove evidence stage must enumerate every lesson skill')
+ transfer_stage=combine_stages['learning_transfer']
+ if 'شاهد انتقال SUB-001' not in transfer_stage['transferCueFa'] or 'سه تمرین مستقل' not in transfer_stage['pedagogyNoteFa']:
+  fail('combine-remove transfer stage must distinguish subtraction transfer from independent pattern/geometry/data tasks')
+ if 'a1 برای SUB-001' not in transfer_stage['evidencePlanFa'] or 'a4 برای PAT-001' not in transfer_stage['evidencePlanFa'] or 'a5 برای GEO-003' not in transfer_stage['evidencePlanFa'] or 'a7 برای DAT-001' not in transfer_stage['evidencePlanFa']:
+  fail('combine-remove transfer evidence must keep the four activity skill traces independent')
  counting=next(x for x in lessons if x['lessonId']=='g1-counting-001')
  counting_activities={x['activityId']:x for x in counting['activities']}
  counting_stages={x['stageId']:x for x in counting['stageMap']}
