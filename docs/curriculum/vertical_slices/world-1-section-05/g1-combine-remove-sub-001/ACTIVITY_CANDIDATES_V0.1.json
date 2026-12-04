@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-combine-remove-001",
+  "noteFa": "این Candidateها فقط برای طراحی Release مستقل پس از ۰٫۳۸ هستند و وارد Pilot Pack فعال نمی‌شوند. هدف، آموزش و تمرین مشاهده‌پذیر MA-G1-SUB-001 پیش از انتقال است. PDF اصلی C105 در این ممیزی مستقلاً در دسترس نبود؛ بخش ۵ و صفحات ۲۹ تا ۳۵ فقط هم‌راستاسازی ثبت‌شده در MA-02 v0.4 هستند، نه ادعای بازتولید صفحه یا تمرین مشخص.",
+  "activities": [
+    {
+      "activityId": "g1-combine-remove-sub-foundation-a1",
+      "version": 1,
+      "stageId": "hands_on",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از یک مجموعهٔ کوچک تعدادی شیء بردار و تعداد باقی‌مانده را با مدل عینی پیدا کن؛ تعداد آغازین از پنج بیشتر نیست.",
+      "instruction": {
+        "textFa": "سه مهره در سینی است. یکی را جدا کن؛ چند مهره در سینی می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 3,
+          "removedCount": 1,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            1,
+            2,
+            3
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-sub-foundation-a1-h1",
+          "level": 1,
+          "textFa": "اول هر سه مهرهٔ آغازین را در سینی پیدا کن."
+        },
+        {
+          "hintId": "g1-combine-remove-sub-foundation-a1-h2",
+          "level": 2,
+          "textFa": "فقط یک مهره را بردار؛ سپس مهره‌های مانده را یکی‌یکی بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ از سه مهره، یکی برداشته شد و دو مهره ماند.",
+        "incorrectTextFa": "تعداد آغازین را با تعداد برداشته‌شده یکی نگیر؛ فقط مهره‌های مانده را بشمار.",
+        "explanationFa": "کودک با لمس و جابه‌جایی واقعیِ هر مهره، برداشتن یک عضو و یافتن اندازهٔ مجموعهٔ باقی‌مانده را تجربه می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w1_section05_three_beads_remove_one_concrete",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          29,
+          35
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوای فعالیت، تألیف پیشنهادی Math Adventure است و به تمرین مشخصی از کتاب نسبت داده نمی‌شود. ارتباط با بخش ۵ و صفحات ۲۹ تا ۳۵ فقط بر اساس MA-02 Source Coverage Register v0.4 ثبت شده است؛ فایل PDF اصلی C105 در این ممیزی مستقلاً دریافت و بررسی نشد."
+      }
+    },
+    {
+      "activityId": "g1-combine-remove-sub-guided-a2",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از یک مجموعهٔ کوچک تعدادی شیء بردار و تعداد باقی‌مانده را با مدل عینی پیدا کن؛ تعداد آغازین از پنج بیشتر نیست.",
+      "instruction": {
+        "textFa": "پنج مهره در سینی است. دو مهره را کنار بگذار؛ چند مهره می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 5,
+          "removedCount": 2,
+          "assetId": "token.default",
+          "answerOptions": [
+            2,
+            3,
+            5
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-sub-guided-a2-h1",
+          "level": 1,
+          "textFa": "پیش از برداشتن، تعداد مهره‌های آغازین را بشمار."
+        },
+        {
+          "hintId": "g1-combine-remove-sub-guided-a2-h2",
+          "level": 2,
+          "textFa": "دو مهره را به بخش برداشته‌شده ببر؛ بعد فقط سه گروه را با هم قاطی نکن و مهره‌های مانده را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ پس از برداشتن دو مهره از پنج مهره، سه مهره باقی می‌ماند.",
+        "incorrectTextFa": "پنج، تعداد آغازین است و دو، تعداد برداشته‌شده؛ پاسخ را از شمارش مهره‌های باقی‌مانده پیدا کن.",
+        "explanationFa": "این تمرین هدایت‌شده، تفاوت تعداد آغازین، تعداد برداشته‌شده و تعداد باقی‌مانده را در یک مجموعهٔ پنج‌تایی تثبیت می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w1_section05_five_tokens_remove_two_guided",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          29,
+          35
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوای فعالیت، تألیف پیشنهادی Math Adventure است و به تمرین مشخصی از کتاب نسبت داده نمی‌شود. ارتباط با بخش ۵ و صفحات ۲۹ تا ۳۵ فقط بر اساس MA-02 Source Coverage Register v0.4 ثبت شده است؛ فایل PDF اصلی C105 در این ممیزی مستقلاً دریافت و بررسی نشد."
+      }
+    },
+    {
+      "activityId": "g1-combine-remove-sub-transfer-a3",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "RemoveObjectsBoard",
+        "ObjectGroupModel",
+        "CountedTray"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-001"
+      ],
+      "objective": "از یک مجموعهٔ کوچک تعدادی شیء بردار و تعداد باقی‌مانده را با مدل عینی پیدا کن؛ تعداد آغازین از پنج بیشتر نیست.",
+      "instruction": {
+        "textFa": "چهار مهره روی میز بود. دو مهره را برداشتیم؛ چند مهره روی میز باقی ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 4,
+          "removedCount": 2,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            1,
+            2,
+            4
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-sub-transfer-a3-h1",
+          "level": 1,
+          "textFa": "به تعداد مهره‌های آغازین و تعداد مهره‌های برداشته‌شده جداگانه نگاه کن."
+        },
+        {
+          "hintId": "g1-combine-remove-sub-transfer-a3-h2",
+          "level": 2,
+          "textFa": "دو مهره باید بیرون از گروه باقی‌مانده باشند؛ مهره‌های روی میز را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو مهره از چهار مهره برداشته شد و دو مهره ماند.",
+        "incorrectTextFa": "چهار تعداد آغازین است و دو تعداد برداشته‌شده؛ فقط مهره‌هایی را که روی میز مانده‌اند بشمار.",
+        "explanationFa": "در موقعیتی تازه، کودک مدل برداشتن و شمارش باقی‌مانده را مستقل به کار می‌گیرد؛ این فعالیت بعد از آموزش و تمرین دو مرحلهٔ قبل قرار می‌گیرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w1_section05_four_beads_remove_two_transfer",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "removed_count"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد آموزشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          29,
+          35
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوای فعالیت، تألیف پیشنهادی Math Adventure است و به تمرین مشخصی از کتاب نسبت داده نمی‌شود. ارتباط با بخش ۵ و صفحات ۲۹ تا ۳۵ فقط بر اساس MA-02 Source Coverage Register v0.4 ثبت شده است؛ فایل PDF اصلی C105 در این ممیزی مستقلاً دریافت و بررسی نشد."
+      }
+    }
+  ]
+}
