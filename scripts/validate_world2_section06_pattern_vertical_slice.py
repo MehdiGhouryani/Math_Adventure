@@ -136,6 +136,13 @@ def main() -> None:
         fail("every candidate Activity must be linked exactly once in the seven-stage map")
     if any(activity.get("skillIds") != [EXPECTED_SKILL] for activity in activities):
         fail("every candidate Activity must evidence only MA-G1-PAT-001")
+    guided_activity = next(activity for activity in activities if activity["activityId"].endswith("-a4"))
+    guided_prompt = guided_activity.get("interaction", {}).get("promptData", {})
+    guided_stage = next(stage for stage in stages if stage["key"] == "guided_practice")
+    if guided_prompt.get("constructionLength") != 6 or guided_stage.get("components", []).count("PatternConstructionBoard") != 1:
+        fail("guided practice must use the supported hands-on PatternConstructionBoard path")
+    if guided_prompt.get("repeatingUnit") != ["leaf", "heart", "heart"] or guided_activity.get("answerKey", {}).get("expected") != "leaf|heart|heart|leaf|heart|heart":
+        fail("guided construction must build two complete cycles of the authored three-piece unit")
 
     graph_skill = next(
         (skill for skill in skill_graph.get("skills", []) if skill.get("skillId") == EXPECTED_SKILL),
@@ -180,9 +187,23 @@ def main() -> None:
         if labels and set(options) != set(labels.keys()):
             fail(f"{activity['activityId']}: every verbal option must have exactly one authored label")
 
-        # A verbal unit-description task is checked for option coverage above.
-        # All next-symbol tasks must match the next member of the declared cycle.
-        if not labels:
+        # Construction tasks submit the complete ordered sequence; choice tasks
+        # submit only the next symbol or the verbal description of the unit.
+        construction_length = prompt.get("constructionLength")
+        if construction_length is not None:
+            if construction_length not in range(2, 9):
+                fail(f"{activity['activityId']}: construction length must be 2..8")
+            expected_sequence = [unit[index % len(unit)] for index in range(construction_length)]
+            expected_encoded = "|".join(expected_sequence)
+            if expected != expected_encoded:
+                fail(f"{activity['activityId']}: constructed answer must contain the full repeated sequence")
+            tiles = prompt.get("constructionTiles", [])
+            if len(tiles) < construction_length or any(tile not in PATTERN_SYMBOLS for tile in tiles):
+                fail(f"{activity['activityId']}: construction needs enough supported source tiles")
+            for symbol in set(expected_sequence):
+                if tiles.count(symbol) < expected_sequence.count(symbol):
+                    fail(f"{activity['activityId']}: source tiles do not contain enough {symbol} pieces")
+        elif not labels:
             expected_next = unit[len(sequence) % len(unit)]
             if expected != expected_next:
                 fail(
