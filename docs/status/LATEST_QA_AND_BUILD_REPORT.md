@@ -12,7 +12,7 @@
 - ممیز آموزشی: ۱۰ یافته (۷ high_review، ۳ review)، صفر خطای Trace در ممیزی هم‌ترازی، یک چرخهٔ پیش‌نیاز. جزئیات در `WORLD_1_CONTENT_AUDIT_V0.4_FA.md`.
 - [Contracts Run #47261233273](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261233273) روی SHA مستندات `e97c8df7`: **PASS**.
 - [Android Run #47261153121](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261153121) روی کد `464e6f56`: JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود؛ Assemble، APK، SHA-256 و Room schema هنوز در همان اجرا نهایی نشده بودند.
-- [Android Run #47261233276](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261233276) روی HEAD گزارش `e97c8df7`: JUnit در آخرین بررسی در حال اجرا بود.
+- [Android Run #47261233276](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47261233276) روی HEAD گزارش `e97c8df7`: JUnit **PASS**؛ Lint در آخرین بررسی در حال اجرا بود.
 - اجرای Instrumentation روی Emulator/دستگاه و آزمون کودک هنوز شاهد مستقل ندارند.
 - اصلاحات Stage copy و validatorهای جدید در کد `464e6f56` قرار دارند؛ گزارش ممیزی و مستندات وضعیت پس از آن تغییر مستنداتی‌اند.
 
