@@ -159,6 +159,15 @@ def main():
  if 'ردیف دانه‌ها' not in guided_number_stage['childPromptFa'] or 'فقط ردیف' not in guided_number_stage['hintFa']:
   fail('number-build guided stage must explicitly distinguish finger and DataGrid tasks')
  combine_remove=next(x for x in lessons if x['lessonId']=='g1-combine-remove-001')
+ pattern_transfer_instruction=next(x for x in pattern_lesson['activities'] if x['activityId']=='g1-pattern-001-a1')['instruction']['textFa']
+ if 'ستاره، قلب، ستاره، قلب، ستاره' not in pattern_transfer_instruction:
+  fail('pattern transfer activity instruction must match its star-heart prompt data')
+ combine_remove_visual=next(x for x in combine_remove['stageMap'] if x['stageId']=='visual_representation')
+ if 'چهار انگشت باز' not in combine_remove_visual['childPromptFa'] or 'مقایسهٔ تصویر قبل و بعد' not in combine_remove_visual['pedagogyNoteFa']:
+  fail('combine-remove visual stage must describe its finger-quantity activity and limit its evidence claim')
+ combine_remove_symbol=next(x for x in combine_remove['stageMap'] if x['stageId']=='language_symbol')
+ if 'کدام نشانه با پیوستن دانه‌ها جور است؟' not in combine_remove_symbol['childPromptFa']:
+  fail('combine-remove language stage must ask for the operation symbol used by its linked activity')
  combine_stages={x['stageId']:x for x in combine_remove['stageMap']}
  if set(combine_stages['learning_evidence']['skillIds'])!=set(combine_remove['skillIds']):
   fail('combine-remove evidence stage must enumerate every lesson skill')
