@@ -1,5 +1,17 @@
 # Curriculum documentation
 
-This folder contains the World 1 content book, authoring/production plan, stage maps, asset manifests, educator review checklists, and current traceability/completion matrices.
+This folder contains the World 1 content book, authoring and production plans, stage maps, asset manifests, educator-review checklists, and curriculum traceability/completion matrices.
 
-All pilot learning content remains draft until reviewed by a qualified educator. The future_grade2/ directory is reference material only and is not included in the active Android pilot.
+## Current World 1 audit reports
+
+- [Pedagogical alignment review V0.2](reports/WORLD_1_PEDAGOGICAL_ALIGNMENT_REVIEW_V0.2_FA.md) — lesson objectives, activity/skill alignment, stage coherence, cross-domain scope, and safe restructuring decisions.
+- [Source trace audit V0.2](reports/WORLD_1_SOURCE_TRACE_AUDIT_V0.2_FA.md) — current section-to-skill discrepancies across the Curriculum Map, MA-02 Source Register, and Skill Graph.
+- [Activity audit V0.3](reports/WORLD_1_ACTIVITY_AUDIT_V0.3.md) — activity-level content and runtime checks.
+- [Content audit V0.4](reports/WORLD_1_CONTENT_AUDIT_V0.4_FA.md) — overall content readiness and completion status.
+- [Acceptance report](reports/WORLD_1_ACCEPTANCE_REPORT.md) — acceptance criteria and remaining release gates.
+
+## Release status
+
+All active World 1 pilot learning content remains Draft until reviewed by a qualified educator and matched against a verified official 1405–1406 textbook source. Successful contracts, build, or runtime checks establish technical consistency only; they do not establish pedagogical approval or source-page verification.
+
+The `future_grade2/` directory is reference material only and is not included in the active Android pilot.
