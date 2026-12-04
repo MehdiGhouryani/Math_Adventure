@@ -3,7 +3,7 @@
 **تاریخ اجرا:** ۴ دسامبر ۲۰۲۶  
 **بسته:** `world-1-0.37.0-draft-001`  
 **دامنه:** ۷ درس، ۴۱ فعالیت، ۲۵ بخش Curriculum Map و ۵۲ Skill در گراف  
-**اجرای CI مبنا:** Contracts and repository checks روی کامیت `6e75d000f4f11e0df0a2a50adf441d6e571011f3`  
+**آخرین اجرای CI بازتولیدکنندهٔ همین نتیجه:** Contracts and repository checks روی کامیت `e8952f2debc38efdd6ab83b7c30a8d8b55ad52b4`  
 **نتیجهٔ تست:** PASS؛ ممیزی ۱۶ هشدار غیرمسدودکننده گزارش کرد.
 
 ## ۱. خلاصهٔ جاری
