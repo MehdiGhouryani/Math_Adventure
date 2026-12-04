@@ -1,4 +1,17 @@
 
+## گسترش ممیزی تنوع اهداف در تمام Candidateهای World 2 — ۵ دسامبر ۲۰۲۶
+
+**Commit:** `faa050f1ddbf14d45d7067da0b33e1d9e2d14f5c`.
+
+- Objectiveهای تکراری در چهار درس `g1-world2-combine-001`، `g1-world2-remove-001`، `g1-world2-number-five-001` و `g1-world2-number-six-seven-001` به هدف‌های دقیق‌تر و متناسب با شواهد هر Activity تبدیل شدند.
+- در هر چهار درس، تعدادها، interaction، Answer Key، Skill ID، Activity ID و Stage mapping دست‌نخورده باقی ماندند؛ فقط متن Objective دقیق‌تر شد.
+- ممیز `audit_world2_stage_quality.py` اکنون برای تمام ۱۲ درس Draft، تکرار عین Objective یا Instruction بین Candidateها را رد می‌کند؛ کنترل اختصاصی دو درس مقایسه نیز تنوع Hint و تطابق سؤال Renderer با دستور کودک را بررسی می‌کند.
+- Contracts روی commit `faa050f` در [Run #47431008528](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47431008528) **PASS** شد؛ از جمله مرحلهٔ ممیزی pedagogical specificity برای هر ۱۲ درس.
+- Android روی [Run #47431008426](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47431008426) در حال اجراست؛ JUnit در آخرین بررسی در حال اجرا بود. Build/Instrumentation این HEAD هنوز نتیجهٔ نهایی ندارد.
+
+**قید انتشار:** هیچ‌یک از ۵۵ Candidate به Runtime فعال اضافه نشده‌اند؛ ۴۱ Activity canonical، ترتیب آن‌ها، Content Release و Room v5 حفظ شده‌اند. Draft بودن به معنی پذیرش آموزشی نیست.
+
+
 ## پیگیری اجرای محتوای مقایسه‌ای World 2 — ۵ دسامبر ۲۰۲۶
 
 **آخرین تغییرات کاندیدای تألیف:** `ccb07f02113cf9b47a9ec5c67c07d8e01599a809` و کنترل رگرسیون کیفیت در `495f0e4c1b3808924da51eca712eb2861fd7fda0`.
