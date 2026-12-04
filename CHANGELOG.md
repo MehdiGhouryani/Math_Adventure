@@ -1,3 +1,9 @@
+## کنترل نسخهٔ منبع درسی و رد PDF ثالث — 2026-12-04
+
+- صفحهٔ دانلود دانشچی، نسخهٔ ریاضی اول ۱۴۰۵–۱۴۰۶ را معرفی می‌کند، اما PDF پیوندشده در شناسنامه خود چاپ شانزدهم ۱۳۹۵ را ثبت کرده است؛ این فایل برای تطبیق چاپ جاری رد شد.
+- وضعیت Source Verification تمام ۴۱ فعالیت `NOT_VERIFIED_AGAINST_1405_1406_TEXTBOOK` باقی می‌ماند؛ هیچ Source Trace بر اساس PDF قدیمی تأیید نشد.
+- Contracts #47266482587 روی کد `ddf613ec` PASS؛ Android #47266482624 در JUnit/Lint PASS و Assemble در حال اجراست. Emulator instrumentation هنوز نهایی نشده است.
+
 ## تطبیق Renderer، متن کودک و دارایی‌های محتوا — 2026-12-04
 
 - compare-sets و number-build از نظر نوع شیء قابل‌مشاهده، instruction، Hint، Feedback و Manifest دارایی هماهنگ شدند.

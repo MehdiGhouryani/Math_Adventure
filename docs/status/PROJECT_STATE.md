@@ -4,7 +4,7 @@
 
 ### پیگیری ممیزی معنایی و حفاظت Progress — 2026-12-04
 
-- آخرین کد ممیزی‌شده: `ddf613ec8ab5e9e78fdd706788463b29a1544db8`؛ گزارش به‌روزشده: `WORLD_1_CONTENT_AUDIT_V0.4_FA.md`.
+- آخرین کد ممیزی‌شده: `0d546a3802e017f36aae7ca09873ddce6401f338`؛ گزارش به‌روزشده: `WORLD_1_CONTENT_AUDIT_V0.4_FA.md`.
 - ناهماهنگی دستور Activity انتقال الگو با توالی ستاره/قلب، سؤال Stage بازنمایی چهار انگشت در combine/remove و سؤال نماد پیوستن دانه‌ها اصلاح شد. دو Activity مستقل چوب‌خط/دسته‌بندی در shapes-data در متن و Evidence Plan تفکیک شدند.
 - Hintها و اصلاح‌خطاهای بلند کوتاه شدند؛ Contracts روی کد 87c5 PASS است.
 - بررسی Progress نشان داد Stage Map ترتیب canonical فعالیت‌ها را می‌سازد و activeActivityIndex مکان‌نمای عددی در این ترتیب است. Attempts/Completed/Drafts با Activity ID ذخیره می‌شوند، اما Resume فقط با حفظ ID امن نمی‌شود؛ بازآرایی نیازمند Content Release جدید و مهاجرت cursor بر اساس Completed Activity IDs است.
@@ -21,6 +21,10 @@
 - تطبیق شیء واقعی Renderer با متن کودک در compare-set و number-build انجام شد: برگ/مهره در تصویر، instruction، Hint، Feedback و Manifest یکسان شدند. انتقال ۱+۴ نیز اکنون در تمام متن‌ها مهره را توصیف می‌کند.
 - اعتبارسنجی عمومی Asset Reference اضافه شد؛ در اسکن فعلی ۴۱ Activity هیچ داراییِ غیرقابل‌حل یا Manifest بلااستفاده‌ای باقی نماند.
 - [Contracts #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587) روی `ddf613ec` PASS؛ [Android #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624) در JUnit PASS و Lint در حال اجراست. Emulator instrumentation هنوز نهایی نشده است.
+
+
+- بررسی منبع ثالث نشان داد صفحهٔ دانلود ریاضی اولِ دانشچی سال ۱۴۰۵–۱۴۰۶ را ادعا می‌کند، اما PDF پیوندشده در شناسنامه چاپ شانزدهم ۱۳۹۵ دارد؛ فایل رد شد و Source Trace چاپ جاری همچنان تأییدنشده است.
+- [Contracts #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587) روی کد `ddf613ec` PASS؛ [Android #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624) در JUnit/Lint PASS و Assemble در حال اجراست. Emulator instrumentation هنوز نهایی نشده است.
 
 ### ممیزی عمیق محتوای World 1 — 2026-12-04
 

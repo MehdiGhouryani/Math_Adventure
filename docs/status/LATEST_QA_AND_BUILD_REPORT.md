@@ -1,3 +1,15 @@
+## کنترل نسخهٔ منبع درسی — 2026-12-04
+
+**کد مبنا:** `0d546a3802e017f36aae7ca09873ddce6401f338`  
+**Contracts:** [Run #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587) — **PASS**
+
+- صفحهٔ دانلود ثالث، نسخهٔ ریاضی اول ۱۴۰۵–۱۴۰۶ را معرفی می‌کند، اما PDF متصل در شناسنامه خود چاپ شانزدهم ۱۳۹۵ را ثبت می‌کند؛ فایل برای تطبیق چاپ جاری رد شد.
+- Source Trace هیچ‌یک از ۴۱ فعالیت بر اساس این PDF تأیید نشده است. وضعیت `NOT_VERIFIED_AGAINST_1405_1406_TEXTBOOK` حفظ می‌شود.
+- [Android #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624): JUnit/Lint PASS؛ Assemble در آخرین بررسی در حال اجرا. [Android #47265568586](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568586): Build/JUnit/Lint PASS؛ Emulator instrumentation هنوز در حال اجراست.
+- محتوای World 1 Draft باقی می‌ماند؛ هیچ صفحه/فعالیتی بر مبنای PDF ۱۳۹۵ تأیید یا منتشر نمی‌شود.
+
+---
+
 ## ممیزی تطابق شیء، متن و دارایی‌های Renderer — 2026-12-04
 
 **کد مبنا:** `ddf613ec8ab5e9e78fdd706788463b29a1544db8`  

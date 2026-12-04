@@ -20,7 +20,7 @@
 
 ۱۰ یافتهٔ ممیزی ماشینی (۷ high_review، ۳ review) ثبت شده‌اند؛ صفر خطای Trace ساختاری در ممیز هم‌ترازی به معنی تأیید آموزشی نیست. محتوا Draft باقی می‌ماند.
 
-SHA آخرین کدِ مبنای این ممیزی: `ddf613ec8ab5e9e78fdd706788463b29a1544db8`  
+SHA آخرین کدِ مبنای این ممیزی: `0d546a3802e017f36aae7ca09873ddce6401f338`  
 شاخهٔ هدف: `main`
 
 این سند مرجع اولویت و ترتیب اجرای کارهای باز است. هدف، زیادکردن قابلیت‌ها نیست؛ هدف، بستن گیت‌ها، رفع بدهی فنیِ قابل‌اندازه‌گیری و تکمیل محتوای قابل‌تأیید است.
@@ -55,10 +55,11 @@ SHA آخرین کدِ مبنای این ممیزی: `ddf613ec8ab5e9e78fdd7067884
 
 ### وضعیت CI روی کد مبنا — ۴ دسامبر ۲۰۲۶
 
-- آخرین SHA کدِ ممیزی‌شده: `ddf613ec8ab5e9e78fdd706788463b29a1544db8` روی `main`.
-- [Contracts — Run #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587): **PASS**؛ کنترل عمومی پاسخ‌ها، Skill Union، دارایی‌های Renderer و تمام گیت‌های قبلی موفق شدند.
-- [Android — Run #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624): JUnit **PASS**؛ Lint در آخرین بررسی در حال اجراست؛ Build و Instrumentation هنوز نهایی نشده‌اند.
+- آخرین SHA کدِ ممیزی‌شده: `0d546a3802e017f36aae7ca09873ddce6401f338` روی `main`.
+- [Contracts — Run #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587) روی کد `ddf613ec`: **PASS**؛ کنترل عمومی پاسخ‌ها، Skill Union، دارایی‌های Renderer و تمام گیت‌های قبلی موفق شدند.
+- [Android — Run #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624) روی کد `ddf613ec`: JUnit و Lint **PASS**؛ Assemble در آخرین بررسی در حال اجرا بود.
 - [Android — Run #47265568586](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568586) روی کد `d1a07edb`: Android Build، JUnit و Lint **PASS**؛ Room/Compose/Accessibility instrumentation روی Emulator در حال اجراست.
+- منبع ثالث دانشچی به‌دلیل تناقض فرادادهٔ صفحه (۱۴۰۵) با PDF پیوست (۱۳۹۵) رد شد؛ هیچ Source Trace چاپ جاری بر اساس آن تأیید نمی‌شود.
 - PASS قراردادها به معنی تأیید آموزشی نیست؛ World 1 همچنان Draft است.
 
 ### تغییرات آخرین برش
