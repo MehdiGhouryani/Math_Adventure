@@ -73,6 +73,20 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                 add("ACTIVITY_SKILL_NOT_DECLARED_BY_LESSON", "error", lesson_id, activity_id,
                     "Undeclared skill(s): " + ", ".join(sorted(unknown)), trace=True)
 
+        activity_skill_union = {
+            skill for activity in activities for skill in activity.get("skillIds", [])
+        }
+        unsupported_lesson_skills = lesson_skill_ids - activity_skill_union
+        if unsupported_lesson_skills:
+            add(
+                "LESSON_SKILL_WITHOUT_ACTIVITY_EVIDENCE",
+                "review",
+                lesson_id,
+                "lesson",
+                "Declared lesson skill(s) have no linked Activity evidence: "
+                + ", ".join(sorted(unsupported_lesson_skills)),
+            )
+
         stage_refs: Counter[str] = Counter()
         for stage in lesson.get("stageMap", []):
             stage_id = str(stage.get("stageId", "<missing-stage-id>"))
@@ -99,6 +113,23 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                 if activity_stage and activity_stage != stage_id:
                     add("ACTIVITY_STAGE_ID_MISMATCH", "error", lesson_id, activity_id,
                         f"Activity says {activity_stage}, but Stage Map places it in {stage_id}.", trace=True)
+
+            if stage_id != "learning_evidence":
+                stage_skill_ids = set(stage.get("skillIds", []))
+                activity_skill_ids = {
+                    skill for activity in stage_activities
+                    for skill in activity.get("skillIds", [])
+                }
+                unsupported_stage_skills = stage_skill_ids - activity_skill_ids
+                if unsupported_stage_skills:
+                    add(
+                        "STAGE_SKILL_NOT_EVIDENCED_BY_ACTIVITIES",
+                        "review",
+                        lesson_id,
+                        stage_id,
+                        "Stage declares skill(s) not measured by its linked activities: "
+                        + ", ".join(sorted(unsupported_stage_skills)),
+                    )
 
             if not stage_activities:
                 continue
@@ -183,6 +214,17 @@ def audit_pack(pack: dict[str, Any]) -> dict[str, Any]:
                 f"{len(lesson_skill_ids)} skill IDs across {len(domains)} mathematical domains "
                 f"({', '.join(sorted(domains))}). Confirm one clear primary objective and an explicit "
                 "instructional relationship for every secondary skill.",
+            )
+        elif len(domains) >= 2:
+            add(
+                "LESSON_CROSS_DOMAIN_SKILLS_REQUIRE_REVIEW",
+                "high_review",
+                lesson_id,
+                "lesson",
+                f"{len(lesson_skill_ids)} skill IDs span {len(domains)} mathematical domains "
+                f"({', '.join(sorted(domains))}). Confirm the primary objective explains why every "
+                "secondary-domain activity belongs in this lesson and is not mistaken for evidence "
+                "of the primary skill.",
             )
 
     counts = Counter(issue["severity"] for issue in issues)
