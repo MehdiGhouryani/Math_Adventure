@@ -171,3 +171,26 @@
 **نتیجهٔ CI:** [Contracts Run #47265568625](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568625) روی کد `d1a07edb`، شامل کنترل‌های جدید پاسخ و Skill، **PASS** است. در Android Run #47265568586، JUnit **PASS** و Lint در آخرین بررسی در حال اجرا بود؛ Instrumentation هنوز نتیجهٔ نهایی ندارد.
 
 این کنترل‌ها سازگاری داده و پاسخ را بررسی می‌کنند، نه کیفیت تدریس یا صحت تطبیق با کتاب. PA-01 تا PA-08، تأیید آموزگار و تطبیق مستقیم PDF چاپ جاری همچنان بازند. تمام محتوا Draft باقی می‌ماند.
+
+
+## ۱۱. تطبیق شیء قابل‌مشاهده، متن کودک و Manifest دارایی — ۴ دسامبر ۲۰۲۶
+
+بازبینی Renderer و promptData نشان داد در کنار پاسخ و Skill، نام شیء دیده‌شده نیز باید با متن و فهرست دارایی یکسان باشد:
+
+| فعالیت | وضعیت قبلی | اصلاح |
+|---|---|---|
+| `g1-compare-sets-001-a3` | Renderer از `leaf.token` استفاده می‌کرد، اما instruction، Hint و Feedback از گل حرف می‌زدند و Manifest دارایی `bead.teal` را ثبت کرده بود. | تصویر، Manifest، متن، Hint و بازخورد همگی اکنون برگ را توصیف می‌کنند. |
+| `g1-compare-sets-001-a4` | Renderer مهرهٔ فیروزه‌ای نشان می‌داد، اما instruction و Stage انتقال آن را دانه می‌نامیدند. | متن فعالیت و Stage انتقال با «مهره» هماهنگ شد؛ تعدادها و پاسخ `right_more` بدون تغییر ماندند. |
+| `g1-number-build-001-a2` | instruction از مهره می‌گفت، ولی Renderer و Manifest برگ نشان می‌دادند. | Renderer و Manifest به `bead.teal` تغییر کردند؛ سؤال، هدف و پاسخ ۳+۲=۵ حفظ شدند. |
+| `g1-number-build-001-a7` | انتقال ۱+۴ از نظر متن دانه و از نظر Renderer مهره بود؛ Manifest نیز قبلاً برگ را ثبت کرده بود. | instruction، Hint، Feedback، Stage copy و Manifest با مهرهٔ واقعی هماهنگ شدند. |
+
+### کنترل عمومی دارایی‌ها
+
+- تمام `assetId` و `itemAssetId`های promptData در ۴۱ فعالیت بررسی شدند.
+- هر دارایی باید یا در `activity.assets` ثبت شده باشد یا در فهرست دارایی‌های داخلی Renderer (فعلاً `bead.teal` و `token.default`) شناخته شود.
+- اسکن فعلی ۴۱ فعالیت: **صفر ارجاع داراییِ اعلام‌نشده و صفر دارایی Manifest بلااستفاده**.
+- قراردادها این شرط را برای تغییرات آینده اجرا می‌کنند.
+
+**CI:** [Contracts Run #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587) روی کد `ddf613ec` **PASS** است. [Android Run #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624) در JUnit **PASS** و Lint در آخرین بررسی در حال اجرا بود. [Android Run #47265568586](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568586) روی کد `d1a07edb`، Build/JUnit/Lint موفق شد؛ Emulator instrumentation هنوز در حال اجراست.
+
+این اصلاحات صرفاً انسجام محتوای بصری و داده را بالا می‌برند؛ بازآرایی ساختاری PA-01 تا PA-03، تأیید آموزگار و تطبیق مستقیم PDF چاپ جاری همچنان بازند. Content Release، شناسه‌ها و Room v5 حفظ شده‌اند و تمام محتوا Draft باقی می‌ماند.

@@ -1,3 +1,17 @@
+## ممیزی تطابق شیء، متن و دارایی‌های Renderer — 2026-12-04
+
+**کد مبنا:** `ddf613ec8ab5e9e78fdd706788463b29a1544db8`  
+**Content Release:** `world-1-0.37.0-draft-001` / **Room:** v5
+
+- در compare-sets، متن «گل/دانه» با برگ/مهرهٔ واقعی Renderer هماهنگ شد.
+- در number-build، فعالیت ۳+۲ و انتقال ۱+۴ اکنون با مهرهٔ واقعی و Manifest دارایی سازگارند.
+- Validator تمام assetId/itemAssetIdهای promptData را با Manifest و دارایی‌های داخلی Renderer تطبیق می‌دهد؛ اسکن ۴۱ Activity هیچ مغایرتی باقی نگذاشت.
+- [Contracts #47266482587](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482587): **PASS**.
+- [Android #47266482624](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47266482624): JUnit **PASS**؛ Lint/Build در حال اجرا. [Android #47265568586](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47265568586): Build/JUnit/Lint **PASS**؛ Emulator instrumentation هنوز در حال اجراست.
+- هیچ Activity جابه‌جا یا حذف نشده؛ شناسه‌ها، ۷ درس/۴۱ Activity/۴۹ Stage، Content Release و Room v5 حفظ شده‌اند. PA-01 تا PA-08 و تأیید آموزشی بازند.
+
+---
+
 ## ممیزی پاسخ‌های محاسبه‌پذیر و اصلاح انتقال الگو — 2026-12-04
 
 **کد مبنا:** `d1a07edbea1dd394333804c4560082c00d58549e`  

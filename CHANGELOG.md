@@ -1,3 +1,10 @@
+## تطبیق Renderer، متن کودک و دارایی‌های محتوا — 2026-12-04
+
+- compare-sets و number-build از نظر نوع شیء قابل‌مشاهده، instruction، Hint، Feedback و Manifest دارایی هماهنگ شدند.
+- انتقال ۱+۴ در number-build اکنون مهره را در تمام متن‌ها توصیف می‌کند؛ Asset Manifest نیز با `bead.teal` سازگار است.
+- Validator همهٔ assetId/itemAssetIdهای promptData را با Manifest و دارایی‌های داخلی تطبیق می‌دهد؛ اسکن ۴۱ فعالیت بدون مغایرت باقی ماند.
+- Contracts #47266482587 روی `ddf613ec` PASS؛ Android #47266482624 در JUnit PASS و Lint در حال اجراست. Instrumentation روی اجرای قبلی هنوز در حال اجراست.
+
 ## اعتبارسنجی پاسخ‌های محاسبه‌پذیر و اصلاح الگو — 2026-12-04
 
 - برای ۱۰ نوع تعامل پشتیبانی‌شده، Answer Key از دادهٔ prompt محاسبه و با پاسخ مورد انتظار مقایسه می‌شود؛ پاسخ باید در answerOptions نیز وجود داشته باشد.
