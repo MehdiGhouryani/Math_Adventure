@@ -134,6 +134,13 @@ def main() -> None:
         if set(by_id) & runtime_ids:
             fail(f"{lesson_id}: Draft Activity leaked into active Runtime")
 
+        authored_objectives = [str(a.get("objective", "")).strip() for a in candidates]
+        authored_instructions = [str(a.get("instruction", {}).get("textFa", "")).strip() for a in candidates]
+        if len(set(authored_objectives)) != expected_count:
+            fail(f"{lesson_id}: each Candidate needs a distinct, stage-specific learning objective")
+        if len(set(authored_instructions)) != expected_count:
+            fail(f"{lesson_id}: repeated child-facing instructions hide the progression between Activities")
+
         # Protect the authored Activity -> Stage contract for slices whose stages
         # were recently reconciled against their actual Candidate interactions.
         expected_stage_activities = {
