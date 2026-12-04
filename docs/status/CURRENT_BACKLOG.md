@@ -1,3 +1,15 @@
+## آزمون Compose اختصاصی ساخت الگوی سه‌عضوی — ۵ دسامبر ۲۰۲۶
+
+**HEAD کد/تست:** `2664800b1e861a5168cb9218b374090c5d4eb6df`.
+
+- تست `activityPromptRendererRoutesAuthoredPatternConstructionToOrderedBoard` از الگوی سادهٔ چهارجایگاهی به همان الگوی سه‌عضوی World 2 تغییر کرد: شش جایگاه، دو چرخهٔ «برگ، قلب، قلب»، شش انتخاب متوالی از قطعه‌های تکراری و یک Distractor.
+- این تست مسیر واقعی `ActivityPromptRenderer` تا `PatternConstructionBoard` را بررسی می‌کند و انتظار پاسخ رشتهٔ کامل را می‌سنجد.
+- [Contracts #47446668517](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446668517): **PASS**.
+- [Android #47446668482](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446668482): job اصلی Android شامل JUnit، Lint، compile tests، Build و APKها **PASS**؛ Room/Compose/Accessibility instrumentation روی Emulator در حال اجراست.
+- [Android #47446247955](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47446247955) روی `377f4be`: job اصلی Android **PASS**؛ Emulator instrumentation هنوز در حال اجراست.
+
+**گیت باز:** نتیجهٔ نهایی Emulator برای تست لمس پنل بازخورد، reset راهبرد هنگام تغییر Activity و ساخت شش‌جایگاهی الگو.
+
 ## ساخت فعال الگوی تکراری در تمرین هدایت‌شدهٔ World 2 — ۵ دسامبر ۲۰۲۶
 
 **HEAD کد/محتوا:** `377f4be38ed30e969ec776d4d337c7af876a92d7`.
