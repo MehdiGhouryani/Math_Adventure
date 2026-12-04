@@ -86,7 +86,7 @@ def main():
  transfer_prompt=transfer_compare['interaction']['promptData']
  if transfer_prompt.get('leftCount')!=2 or transfer_prompt.get('rightCount')!=4 or transfer_compare['answerKey'].get('expected')!='right_more':
   fail('compare transfer activity must remain the two-versus-four new-context comparison')
- if 'کدام سبد دانهٔ بیشتری دارد؟' not in compare_stages['learning_transfer']['childPromptFa'] or 'دو دانه' not in compare_stages['learning_transfer']['narrativeFa']:
+ if 'کدام سبد مهرهٔ بیشتری دارد؟' not in compare_stages['learning_transfer']['childPromptFa'] or 'دو مهره' not in compare_stages['learning_transfer']['narrativeFa']:
   fail('compare transfer stage must describe the linked two-versus-four seed comparison')
  pattern_lesson=next(x for x in lessons if x['lessonId']=='g1-pattern-001')
  pattern_transfer=next(x for x in pattern_lesson['activities'] if x['activityId']=='g1-pattern-001-a1')
@@ -191,6 +191,14 @@ def main():
  number_build_transfer_activity=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['activities'] if x['activityId']=='g1-number-build-001-a7')
  if number_build_transfer_activity['interaction']['promptData'].get('assetId')!='bead.teal' or [item.get('assetId') for item in number_build_transfer_activity.get('assets',[])]!=['bead.teal']:
   fail('number-build transfer must declare the same bead asset that its renderer displays')
+ number_build_combine_activity=next(x for x in next(x for x in lessons if x['lessonId']=='g1-number-build-001')['activities'] if x['activityId']=='g1-number-build-001-a2')
+ if number_build_combine_activity['interaction']['promptData'].get('assetId')!='bead.teal' or [item.get('assetId') for item in number_build_combine_activity.get('assets',[])]!=['bead.teal']:
+  fail('number-build hands-on combine task must display and declare beads, matching its learner copy')
+ if 'یک مهره داشتیم' not in number_build_transfer_activity['instruction']['textFa'] or 'یک مهره' not in number_build_transfer_stage['narrativeFa']:
+  fail('number-build transfer learner copy must match its rendered bead objects')
+ compare_transfer_activity=next(x for x in compare_lesson['activities'] if x['activityId']=='g1-compare-sets-001-a4')
+ if 'مهرهٔ بیشتری' not in compare_transfer_activity['instruction']['textFa'] or 'مهرهٔ بیشتری' not in compare_stages['learning_transfer']['childPromptFa']:
+  fail('compare transfer copy must identify the rendered bead tokens consistently')
  pattern=next(x for x in lessons if x['lessonId']=='g1-pattern-001')
  pattern_hands=next(x for x in pattern['stageMap'] if x['stageId']=='hands_on')
  if 'دست‌ورزی فیزیکی را اجرا نمی‌کند' not in pattern_hands['pedagogyNoteFa'] or 'a2' not in pattern_hands['evidencePlanFa']:
