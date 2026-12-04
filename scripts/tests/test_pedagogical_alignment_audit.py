@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
+
+from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -302,6 +305,55 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             {issue["code"] for issue in result["issues"]},
         )
         self.assertEqual(result["traceErrorCount"], 0)
+
+
+    def test_world1_subtraction_candidates_follow_activity_contract(self):
+        schema = json.loads(
+            (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")
+        )
+        candidate_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "ACTIVITY_CANDIDATES_V0.1.json"
+        )
+        candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+        pilot = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "pilot_pack_01.sample.json").read_text(encoding="utf-8")
+        )
+        validator = Draft202012Validator(schema)
+        active_ids = {
+            activity["activityId"]
+            for lesson in pilot["lessons"]
+            for activity in lesson["activities"]
+        }
+
+        self.assertEqual(candidate["status"], "design_draft_not_for_production")
+        self.assertEqual(candidate["lessonId"], "g1-combine-remove-001")
+        self.assertEqual(len(candidate["activities"]), 3)
+        self.assertEqual(
+            [activity["stageId"] for activity in candidate["activities"]],
+            ["hands_on", "guided_practice", "learning_transfer"],
+        )
+
+        candidate_ids = [activity["activityId"] for activity in candidate["activities"]]
+        self.assertEqual(len(candidate_ids), len(set(candidate_ids)))
+        self.assertTrue(set(candidate_ids).isdisjoint(active_ids))
+
+        for activity in candidate["activities"]:
+            errors = sorted(
+                validator.iter_errors(activity),
+                key=lambda error: list(error.path),
+            )
+            self.assertEqual(
+                errors,
+                [],
+                f"Candidate {activity['activityId']} violates activity.schema.json",
+            )
+            prompt = activity["interaction"]["promptData"]
+            expected = prompt["totalCount"] - prompt["removedCount"]
+            self.assertEqual(activity["answerKey"]["expected"], expected)
+            self.assertIn(expected, prompt["answerOptions"])
+            self.assertEqual(activity["skillIds"], ["MA-G1-SUB-001"])
 
 
 if __name__ == "__main__":
