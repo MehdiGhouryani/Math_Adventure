@@ -94,12 +94,18 @@ def main():
   fail('pattern transfer stage copy must describe the changed symbols in its linked activity')
  # Derive every supported activity's expected answer from its prompt data.
  for lesson in lessons:
+  lesson_skill_union={skill for activity in lesson.get('activities',[]) for skill in activity.get('skillIds',[])}
+  if lesson_skill_union!=set(lesson.get('skillIds',[])):
+   fail(f"{lesson['lessonId']}: lesson skills must exactly match the skills evidenced by its activities")
   for activity in lesson.get('activities',[]):
    interaction=activity.get('interaction',{})
    kind=interaction.get('type')
    data=interaction.get('promptData',{})
    expected=activity.get('answerKey',{}).get('expected')
    aid=activity.get('activityId')
+   options=data.get('answerOptions')
+   if isinstance(options,list) and expected not in options:
+    fail(f'{aid}: expected answer is not present in the learner-facing answer options')
    if kind=='compare_sets':
     left,right=data.get('leftCount'),data.get('rightCount')
     derived='left_more' if left>right else 'right_more' if right>left else 'equal'
