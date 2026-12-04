@@ -415,3 +415,9 @@
 - اسکریپت اکنون پیش از نصب، علاوه بر Package Manager، پاسخ Settings Provider و Binder serviceهای Activity/Package/Mount را بررسی می‌کند.
 - در شکست نصب، وضعیت serviceها و خطاهای اخیر system_server ثبت می‌شوند؛ اگر سرویس‌ها ناپایدار باشند، خود Emulator reboot و readiness دوباره کنترل می‌شود.
 - منابع Emulator برای runnerهای TCG از یک هسته/۲GB به دو هسته/۳GB (heap ۷۶۸MB) افزایش یافت. assertion یا تعداد تست‌ها تغییر نکرد.
+## StageMap پیشنهادی برای Candidate ساخت الگو — 2026-12-04
+
+- نقشهٔ هفت‌مرحله‌ای `g1-pattern-001` برای Release بعد از ۰٫۳۸ اضافه شد؛ Activity ساخت قطعه‌ای جای `g1-pattern-001-a2` انتخاب‌محور را در Release هدف می‌گیرد.
+- توالی آموزشی: ساخت برگ/ستاره، پیش‌بینی واحد سه‌شکلی، توصیف کلامی، تمرین هدایت‌شده و انتقال با ستاره/قلب.
+- `tapOrderMatters` در schema به Boolean عمومی تبدیل شد و برای StageMap ساخت الگو true است؛ طرح‌های بدون ترتیب همچنان false می‌مانند.
+- تست Candidate/StageMap، Schema، ترتیب و اتصال یکتای فعالیت‌ها، حذف a2 از Release هدف و حفظ جدایی Candidate از Pack فعال را بررسی می‌کند.

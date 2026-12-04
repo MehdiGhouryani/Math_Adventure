@@ -104,7 +104,8 @@
           "description": "حداکثر اندازهٔ مجموعه در طرح درس؛ بخش ۱۰ برای نمایش مجموعه‌های شش و هفت به سقف هفت نیاز دارد."
         },
         "tapOrderMatters": {
-          "const": false
+          "type": "boolean",
+          "description": "آیا ترتیب جای‌گذاری/انتخاب بخشی از پاسخ است؟ برای چیدن الگو true و برای گروه‌بندی بدون ترتیب false."
         },
         "rejectDuplicates": {
           "const": true

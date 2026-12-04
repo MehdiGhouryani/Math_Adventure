@@ -429,3 +429,8 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - preflight اکنون Settings Provider و Binder serviceهای activity/package/mount را قبل از نصب APK می‌سنجد؛ در نصب ناموفق diagnostics و خطاهای system_server ثبت می‌شود.
 - در صورت ناپایداری سرویس‌ها، recovery با reboot خود Emulator انجام می‌شود؛ resource budget نیز به ۲ core/۳GB RAM/۷۶۸MB heap افزایش یافت.
 - تست‌ها و assertionها حذف یا تضعیف نشده‌اند؛ CI روی SHA جدید باید این رفتار بازیابی را تأیید کند.
+## برش بعدی محتوا — StageMap ساخت الگو
+
+- Candidate `g1-pattern-build-foundation-a1` اکنون یک StageMap هفت‌مرحله‌ای برای Release پس از ۰٫۳۸ دارد. فعالیت a2 فعلی فقط در Releaseهای قدیمی باقی می‌ماند؛ Candidate با ID مستقل جایگزین آن می‌شود.
+- قاعدهٔ ترتیب در StageMap schema اکنون Boolean است؛ ترتیب ساخت در Candidate true ثبت شده است.
+- تست قراردادی Schema و اتصال Stage/Activity/Skill را بررسی می‌کند. Candidate و StageMap همچنان Draft و نیازمند تأیید منبع/آموزگارند.

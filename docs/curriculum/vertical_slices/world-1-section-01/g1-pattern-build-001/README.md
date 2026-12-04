@@ -3,7 +3,7 @@
 **درس هدف:** `g1-pattern-001`  
 **مهارت:** `MA-G1-PAT-001` — تشخیص واحد دیداری تکرارشونده و ادامه‌دادن آن.  
 **وضعیت:** پیش‌نویس طراحی برای Release بعد از ۰٫۳۸؛ خارج از Pilot Pack فعال.  
-**Candidate data:** [ACTIVITY_CANDIDATES_V0.1.json](ACTIVITY_CANDIDATES_V0.1.json)
+**Candidate data:** [ACTIVITY_CANDIDATES_V0.1.json](ACTIVITY_CANDIDATES_V0.1.json) · [StageMap proposal](STAGE_MAP_PROPOSAL_V0.1.json)
 
 ## ۱. مسئله و تصمیم طراحی
 
@@ -29,14 +29,32 @@ Renderer همچنان از خانوادهٔ `continue_pattern` استفاده م
 
 هیچ Asset تصویری جدیدی لازم نیست؛ Glyphهای فعلی برگ، ستاره و قلب استفاده می‌شوند. Room schema یا نوع پاسخ کلی Activity تغییر نمی‌کند.
 
-## ۴. Release و Progress
+## ۴. جایگاه پیشنهادی در StageMap
+
+نقشهٔ کامل هفت‌مرحله‌ای در [STAGE_MAP_PROPOSAL_V0.1.json](STAGE_MAP_PROPOSAL_V0.1.json) قرار دارد. ترتیب یادگیری در Release مستقل بعد از ۰٫۳۸ چنین است:
+
+| Stage | Activity | نقش آموزشی |
+|---|---|---|
+| `story` | بدون Activity امتیازدار | شناخت مسیر برگ و ستاره، بدون افشای پاسخ |
+| `hands_on` | `g1-pattern-build-foundation-a1` | ساخت دو دور از واحد برگ/ستاره با چهار جایگاه مرتب |
+| `visual_model` | `g1-pattern-001-a3` | پیش‌بینی عضو بعدی در واحد سه‌شکلی برگ/برگ/ستاره |
+| `math_symbol` | `g1-pattern-001-a4` | توصیف کلامیِ دو برگ و سپس یک ستاره |
+| `guided_practice` | `g1-pattern-001-a5` | ادامهٔ واحد ستاره/برگ/قلب با Hint درخواستی |
+| `transfer` | `g1-pattern-001-a1` | انتقال نزدیک با نشانه‌های تازهٔ ستاره/قلب |
+| `evidence` | مرور Attemptهای موجود | مشاهدهٔ شواهد PAT-001 بدون استنتاج Mastery خودکار |
+
+در این StageMap، فعالیت قدیمی `g1-pattern-001-a2` در Releaseهای ۰٫۳۷ و ۰٫۳۸ محفوظ است، اما در Release هدف با Candidate ساخت الگو جایگزین می‌شود. هیچ Attempt یا Draft از ID قدیمی به Candidate جدید منتقل نمی‌شود؛ `tapOrderMatters=true` نیز صریحاً ثبت می‌کند که ترتیب جایگاه‌های ساخته‌شده بخشی از پاسخ است.
+
+**قید منبع:** صفحات ۳ و ۷ فقط محدودهٔ کاری MA-02 v0.4 هستند؛ Candidate اصیل محصول است و تا دریافت PDF رسمی و بازبینی آموزگار، Source Trace نهایی یا محتوای تأییدشده محسوب نمی‌شود.
+
+## ۵. Release و Progress
 
 - Candidate وارد `pilot_pack_01.sample.json` یا Releaseهای ۰٫۳۷ و ۰٫۳۸ نمی‌شود.
 - Activity فعلی `g1-pattern-001-a2` و سابقهٔ آن در Releaseهای قبلی دست‌نخورده باقی می‌ماند.
 - Release بعد از ۰٫۳۸ می‌تواند Activity جدید را با ID جدید به‌جای فعالیت فعلی دست‌ورزی قرار دهد؛ هرگونه ادامهٔ Session در Release جدید به قرارداد مهاجرت جداگانه نیاز دارد.
 - Completion، Draft، Attempt و Review نسخه‌های قبلی به Candidate جدید منتقل یا کپی نمی‌شوند.
 
-## ۵. گیت‌های پذیرش
+## ۶. گیت‌های پذیرش
 
 1. اعتبارسنجی Candidate با Schema و هم‌خوانی پاسخ توالی با repeatingUnit؛
 2. اجرای Compose instrumentation برای ساخت ترتیب، Undo، Reset و بازیابی Draft؛
