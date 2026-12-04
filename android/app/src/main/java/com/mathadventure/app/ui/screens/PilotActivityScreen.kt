@@ -365,7 +365,11 @@ internal fun PilotBottomFeedbackPanel(
     feedbackStrategyFa: String?,
     isCorrect: Boolean,
 ) {
-    var strategyExpanded by remember { mutableStateOf(false) }
+    // A newly authored feedback state starts collapsed; do not carry an expanded
+    // explanation from the previous Activity into the next one.
+    var strategyExpanded by remember(hintFa, feedbackTitleFa, feedbackMessageFa, feedbackStrategyFa) {
+        mutableStateOf(false)
+    }
     // Read the state during composition so the merged accessibility semantics refresh
     // together with the visible expanded/collapsed content.
     val strategyStateDescription = if (strategyExpanded) {
