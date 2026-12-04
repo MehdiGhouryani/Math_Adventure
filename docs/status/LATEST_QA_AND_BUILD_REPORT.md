@@ -453,3 +453,15 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - Story Choice: Candidate جابه‌جایی واقعی دو گروه و Compose test وجود دارد؛ خارج از Pack فعال است.
 
 ممیزی خودکار فعال World 1 همچنان ۱۲ یافته تشخیصی (۹ high-review، ۳ review)، صفر خطای Trace ساختاری و یک چرخهٔ Skill Graph نشان می‌دهد. Candidateهای خارج از Pack، هشدارهای Runtime فعال را به‌صورت صوری حذف نمی‌کنند. تأیید منبع و آموزگار نیز هنوز دریافت نشده است.
+
+
+## اصلاح دسترس‌پذیری کنترل «روش پیشنهادی» — 2026-12-04
+
+**کد مبنا:** `a604470186eb0bdd88894c6a0b0c8c51a23c47b1`  
+**Contracts:** [Run #47426542236](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47426542236) — **PASS**  
+**Android:** [Run #47426542242](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47426542242) — در زمان ثبت این یادداشت در حال اجرا؛ نتیجهٔ نهایی Emulator هنوز تأیید نشده است.
+
+- کنترل «روش پیشنهادی» در پنل بازخورد به یک هدف قابل لمس با semantics صریح نام و وضعیت باز/بسته تغییر کرد؛ modifier کلیک پیش از semantics قرار گرفت تا stateDescription روی همان گره تعاملی قابل مشاهده باشد.
+- قرارداد ایستای مخزن و تست Compose موجود حفظ شدند؛ تست حذف یا تضعیف نشد.
+- ممیزی هم‌زمان World 1: ۱۲ یافتهٔ تشخیصی (۹ high-review، ۳ review)، صفر خطای Trace ساختاری و یک چرخهٔ Skill Graph. ممیز Source-section مستقل ۱۶ اختلاف Skill/Section در بخش‌های ۳ و ۵ نشان می‌دهد. این اختلاف‌ها برای تطبیق منبع/نظر متخصص باز می‌مانند.
+- Android build در اجرای قبلی موفق شده بود؛ اجرای جدید برای تأیید JUnit و Emulator در انتظار نتیجه است.

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -407,29 +408,29 @@ internal fun PilotBottomFeedbackPanel(
                 Text(feedbackMessageFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
             }
             if (hasStrategy) {
-                Row(
+                TextButton(
+                    onClick = { strategyExpanded = !strategyExpanded },
                     modifier = Modifier.fillMaxWidth()
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .clickable(
-                            role = Role.Button,
-                            onClick = { strategyExpanded = !strategyExpanded },
-                        )
                         .semantics {
                             contentDescription = "روش پیشنهادی"
                             stateDescription = strategyStateDescription
-                        }
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                        },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 ) {
-                    Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        if (strategyExpanded) "کمتر" else "دیدن روش",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = AdventurePalette.tealDark,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            if (strategyExpanded) "کمتر" else "دیدن روش",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AdventurePalette.tealDark,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
                 if (strategyExpanded) {
                     Text(feedbackStrategyFa.orEmpty(), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
