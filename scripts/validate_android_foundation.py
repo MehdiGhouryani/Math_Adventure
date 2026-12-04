@@ -203,7 +203,8 @@ if any(token not in strategy_panel for token in (
     "onClick = { strategyExpanded = !strategyExpanded }",
     'semantics(mergeDescendants = true)',
     'contentDescription = "روش پیشنهادی"',
-    'stateDescription = if (strategyExpanded)',
+    'val strategyStateDescription = if (strategyExpanded)',
+    'stateDescription = strategyStateDescription',
 )):
     raise SystemExit("FAIL: Pilot feedback strategy must use one stateful accessible Material button")
 if ".clickable(" in strategy_panel or ".toggleable(" in strategy_panel or "clearAndSetSemantics" in strategy_panel:

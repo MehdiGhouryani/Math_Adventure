@@ -364,3 +364,16 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - پس از جایگزینی toggleable با TextButton، Contracts یک الزام قدیمی و ناسازگار دربارهٔ حضور toggleable را گزارش کرد.
 - validator اکنون TextButton، callback یکتای تغییر وضعیت و semantics نام/وضعیت را الزام می‌کند و هم‌زمان هر مسیر کلیک یا semantics دوم را رد می‌کند.
 - این تغییر فقط قرارداد ایستا را با کنترل نهایی همگام می‌کند؛ تأیید رفتاری هنوز وابسته به Emulator است.
+
+## گیت Android/Emulator روی `d8ebaf1` — 2026-12-04
+
+- Android lint: **PASS**.
+- Compile Android tests و ساخت APKهای Debug و minified Release: **PASS**.
+- Room/Compose/Accessibility instrumentation: **95/96 PASS**؛ یک شکست مشخص در stateDescription دکمهٔ «روش پیشنهادی» در `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion`.
+- تست تعاملی Story Choice (`storyChoiceRequiresMovingBothGroupsBeforeChoosingTheStoryModel`) در همین اجرا **PASS** شد.
+- Contracts روی `d8ebaf1`: **PASS**؛ ۳۳ گام workflow موفق، شامل ۲۴ تست Python و اعتبارسنجی نقشهٔ مرحله.
+
+## اصلاح هدفمند پنل بازخورد — منتظر اجرای مجدد Emulator
+
+- مقدار stateDescription اکنون در مرحلهٔ Composition محاسبه و به semantics modifier داده می‌شود؛ تست علاوه بر باز شدن، بسته شدن مجدد و پنهان شدن متن راهنما را نیز بررسی می‌کند.
+- تا PASS شدن workflow جدید Emulator، مورد دسترس‌پذیری بسته تلقی نمی‌شود.

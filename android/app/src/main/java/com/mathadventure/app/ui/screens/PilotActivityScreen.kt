@@ -363,6 +363,13 @@ internal fun PilotBottomFeedbackPanel(
     isCorrect: Boolean,
 ) {
     var strategyExpanded by remember { mutableStateOf(false) }
+    // Read the state during composition so the merged accessibility semantics refresh
+    // together with the visible expanded/collapsed content.
+    val strategyStateDescription = if (strategyExpanded) {
+        "روش پیشنهادی باز است"
+    } else {
+        "روش پیشنهادی بسته است"
+    }
     val hasHint = !hintFa.isNullOrBlank()
     val hasFeedback = !feedbackTitleFa.isNullOrBlank() || !feedbackMessageFa.isNullOrBlank() ||
         !feedbackStrategyFa.isNullOrBlank()
@@ -403,7 +410,7 @@ internal fun PilotBottomFeedbackPanel(
                         .heightIn(min = 48.dp)
                         .semantics(mergeDescendants = true) {
                             contentDescription = "روش پیشنهادی"
-                            stateDescription = if (strategyExpanded) "روش پیشنهادی باز است" else "روش پیشنهادی بسته است"
+                            stateDescription = strategyStateDescription
                         },
                 ) {
                     Row(

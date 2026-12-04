@@ -366,3 +366,10 @@
 - Added two Section 7 Candidate Activities only; Runtime v0.37 and the Room v5 schema remain unchanged.
 - The guide paths are app-authored prototypes awaiting educator approval. The evaluator is a bounded guided-path matcher, not OCR or freehand handwriting recognition.
 - Added unit/Compose tests and a Contracts validator. CI/build execution on the resulting commit must still be verified.
+
+## اصلاح به‌روزرسانی وضعیت دسترس‌پذیر پنل بازخورد — 2026-12-04
+
+- اجرای Android روی `d8ebaf1`، lint و ساخت APKهای Debug/Release را با موفقیت گذراند؛ در Emulator از ۹۶ تست، ۹۵ تست موفق و فقط `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion` ناموفق بود.
+- تست دست‌ورزی Story Choice (`storyChoiceRequiresMovingBothGroupsBeforeChoosingTheStoryModel`) در همان اجرای Emulator موفق شد.
+- وضعیت `stateDescription` اکنون پیش از ساخت semantics modifier در Composition محاسبه می‌شود تا به‌روزرسانی semantics همراه state قابل مشاهده باشد؛ تست Emulator باز و بسته شدن و حذف محتوای بازشده را کنترل می‌کند.
+- این اصلاح تا اجرای موفق Emulator روی SHA جدید، تأیید نهایی محسوب نمی‌شود.

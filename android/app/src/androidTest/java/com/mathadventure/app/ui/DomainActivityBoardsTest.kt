@@ -1384,6 +1384,10 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی باز است"))
         composeRule.onNodeWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").performScrollTo().assertExists()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی").performClick()
+        composeRule.onNodeWithContentDescription("روش پیشنهادی")
+            .assert(hasStateDescription("روش پیشنهادی بسته است"))
+        composeRule.onAllNodesWithText("از سمت راست شروع کن و یکی‌یکی پیش برو.").assertCountEquals(0)
     }
 
     @Test
