@@ -13,6 +13,10 @@ This folder contains the World 1 content book, authoring and production plans, s
 - [Content audit V0.4](reports/WORLD_1_CONTENT_AUDIT_V0.4_FA.md) — overall content readiness and completion status.
 - [Acceptance report](reports/WORLD_1_ACCEPTANCE_REPORT.md) — acceptance criteria and remaining release gates.
 
+## Next-release World 1 candidate slices
+
+- [Section 5 — subtraction before transfer](vertical_slices/world-1-section-05/g1-combine-remove-sub-001/README.md) — three draft `SUB-001` activities (hands-on, guided practice, near transfer), intentionally excluded from the active pack until a post-0.38 release and educator/source review.
+
 ## Release status
 
 All active World 1 pilot learning content remains Draft until reviewed by a qualified educator and matched against a verified official 1405–1406 textbook source. Successful contracts, build, or runtime checks establish technical consistency only; they do not establish pedagogical approval or source-page verification.
