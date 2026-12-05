@@ -95,7 +95,7 @@ def main() -> None:
     symbol_stage = stage_components.split("internal fun SymbolStageContent(", 1)[1].split("@Composable", 1)[0]
     guided_stage = stage_components.split("internal fun GuidedPracticeStageContent(", 1)[1].split("@Composable", 1)[0]
     transfer_stage = stage_components.split("internal fun TransferStageContent(", 1)[1].split("@Composable", 1)[0]
-    assert "پنج برگ تازه" in visual_stage and 'FiveFrame(filledCount = 5, assetId = "leaf.token")' in visual_stage
+    assert "هر خانه یک برگ را نشان می‌دهد" in visual_stage and 'FiveFrame(filledCount = 5, assetId = "leaf.token")' in visual_stage
     assert "FingerModel(raisedFingers = 5)" in visual_stage
     assert "NumberChoiceRow(values = listOf(4, 5, 6)" in visual_stage
     assert "NumberChoiceRow(values = listOf(4, 5, 6)" in symbol_stage
