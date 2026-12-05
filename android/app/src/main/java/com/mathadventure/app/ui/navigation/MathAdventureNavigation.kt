@@ -172,13 +172,6 @@ private fun ActiveGradeNavigation(
     var introLessonId by rememberSaveable { mutableStateOf("") }
     val reduceMotion = LocalReduceMotion.current
 
-    var completedLessonTitle by rememberSaveable { mutableStateOf("") }
-    var completedLessonActivityCount by rememberSaveable { mutableStateOf(0) }
-    var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
-    var completedEvidencePrompt by rememberSaveable { mutableStateOf("") }
-    var introLessonId by rememberSaveable { mutableStateOf("") }
-    val reduceMotion = LocalReduceMotion.current
-
     NavHost(
         navController = navController,
         startDestination = AppRoute.HOME,
