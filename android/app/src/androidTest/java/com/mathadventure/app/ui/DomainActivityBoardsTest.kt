@@ -1387,9 +1387,7 @@ class DomainActivityBoardsTest {
             .assertHeightIsAtLeast(48.dp)
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
             .assert(hasClickAction())
-            .performTouchInput {
-                click()
-            }
+            .performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی باز است"))
