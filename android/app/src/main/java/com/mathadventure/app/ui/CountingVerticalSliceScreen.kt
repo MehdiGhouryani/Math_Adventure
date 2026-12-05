@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 private const val COUNTING_STAGE_COUNT = 7
 internal val countingBeadIds = listOf("bead-01", "bead-02", "bead-03", "bead-04")
 internal val transferLeafIds = listOf("leaf-01", "leaf-02", "leaf-03", "leaf-04", "leaf-05")
-internal val visualLeafIds = listOf("visual-leaf-01", "visual-leaf-02", "visual-leaf-03", "visual-leaf-04", "visual-leaf-05")
 
 /**
  * Native Compose design preview for the seven MA-02 stages.
