@@ -15,7 +15,7 @@
     ],
     "bookCode": "105",
     "printEdition": 16,
-    "noteFa": "بخش ۲ و صفحات ۸ تا ۱۴ فقط بر اساس Source Coverage Register و Source Trace فعلی Pilot Pack ثبت شده‌اند. PDF اصلی چاپ شانزدهم و راهنمای معلم در این ممیزی مستقلاً دریافت و صفحه‌به‌صفحه بررسی نشده‌اند؛ این طرح انتساب محتوای اصیل محصول به تمرین مشخص کتاب را تأیید نمی‌کند."
+    "noteFa": "PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ شناسایی و صفحات چاپی ۱ تا ۳۵ بصری بررسی شده‌اند؛ SHA-256 و Page Locator در Source Register آمده است. صفحهٔ چاپی ۹ برابری مجموعه‌ها را با جفت‌سازی/تناظر پشتیبانی می‌کند؛ Candidate جایگزین a2 محتوای اصیل محصول است و نماد رسمی برابری را زودتر از توالی کتاب آموزش یا ارزیابی نمی‌کند."
   },
   "skillIds": [
     "MA-G1-CNT-005",
@@ -45,7 +45,7 @@
     "preserveEarlierReleases": true,
     "migrateAttemptsOrDrafts": false,
     "roomSchemaChange": false,
-    "noteFa": "این نقشه فقط پیشنهاد Release آینده است. Activityها و Stageهای Release v0.37 immutable باقی می‌مانند؛ DataGrid در نسخه‌های قبلی همان‌جا قابل ادامه است و Attemptهای قدیمی به مسیر اصلی یا مهارت CNT-005 بازتفسیر نمی‌شوند. Sessionهای قدیمی با contentReleaseId خود ادامه می‌یابند؛ هر تغییر مسیر فقط در Release مستقل آینده و بدون مهاجرت خودکار Progress، Attempt یا Draft بررسی می‌شود."
+    "noteFa": "این StageMap فقط پیشنهاد Release مستقل پس از قرارداد ۰٫۳۸ است. Activity نمادمحور قدیمی g1-compare-sets-001-a2 در Release v0.37 حفظ می‌شود تا Sessionها و سابقهٔ قدیمی همان‌طور ادامه یابند. Release آینده از Candidate مستقل g1-compare-sets-equality-pairing-a2 استفاده می‌کند و برابری را با جفت‌سازی و واژهٔ «برابر» می‌سنجد؛ هیچ Session، Attempt، Completion، Draft، Review یا Progress قدیمی مهاجرت یا بازتفسیر نمی‌شود و Room v5 تغییر نمی‌کند."
   },
   "stages": [
     {
@@ -164,46 +164,48 @@
     {
       "step": 4,
       "key": "math_symbol",
-      "titleFa": "۴. زبان و نماد ریاضی",
+      "titleFa": "۴. بیان رابطه با واژه؛ بدون نماد رسمی",
       "status": "draft",
-      "objectiveFa": "برابری دو مجموعهٔ هم‌اندازه را به نشانهٔ = پیوند بده.",
-      "experienceFa": "سه گل در هر سبد است؛ کودک نشانهٔ برابر بودن را انتخاب می‌کند.",
+      "objectiveFa": "برابری دو مجموعهٔ هم‌اندازه را با جفت‌کردن یک‌به‌یک و گفتن واژهٔ «برابر» تشخیص بده.",
+      "experienceFa": "سه مهره در هر سبد قرار دارد؛ کودک برای هر مهره یک جفت پیدا می‌کند و سپس رابطهٔ دو گروه را با واژهٔ «برابر» بیان می‌کند. هیچ نماد رسمی نمایش داده یا ارزیابی نمی‌شود.",
       "components": [
-        "StoryChoiceBoard",
-        "MathSymbolChoice"
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
       ],
       "audioRequired": true,
       "activityIds": [
-        "g1-compare-sets-001-a2"
+        "g1-compare-sets-equality-pairing-a2"
       ],
       "skillIds": [
         "MA-G1-CNT-005"
       ],
       "activityRoles": [
         {
-          "activityId": "g1-compare-sets-001-a2",
-          "role": "link_equal_sets_to_equality_symbol",
+          "activityId": "g1-compare-sets-equality-pairing-a2",
+          "role": "one_to_one_pairing_to_express_equal_sets_verbally_without_formal_symbol",
           "skillIds": [
             "MA-G1-CNT-005"
           ]
         }
       ],
       "interaction": {
-        "mode": "math_symbol",
+        "mode": "verbal_relation_pairing",
         "responseMode": "tap_select"
       },
-      "hookTitleFa": "نشانهٔ برابری را پیدا کن",
-      "narrativeFa": "سه گل در هر سبد است؛ نشانه‌ای را انتخاب کن که برابری دو مقدار را نشان می‌دهد.",
-      "childPromptFa": "کدام نشانه رابطهٔ دو دسته را نشان می‌دهد؟",
-      "hintFa": "هر دو دسته سه گل دارند؛ دنبال نشانهٔ برابر بودن بگرد.",
-      "successFeedbackFa": "نشانهٔ = می‌گوید دو مقدار برابرند.",
-      "gentleCorrectionFa": "به تعداد هر دو گروه برگرد و گزینه‌ها را دوباره بخوان.",
-      "misconceptionFa": "ممکن است کودک شکل نماد را حفظ کند بی‌آنکه رابطه را بفهمد.",
-      "pedagogyNoteFa": "این Activity فقط پیوند رابطهٔ برابر با نماد را می‌سنجد.",
-      "evidencePlanFa": "Attempt a2 برای CNT-005 ثبت می‌شود؛ جایگزین شاهد جفت‌سازی نیست.",
-      "interactionPlanFa": "دو گروه سه‌تایی و نشانه‌ها نمایش داده می‌شوند؛ پاسخ با Tap.",
-      "audioScriptFa": "سه گل این‌جاست و سه گل هم آن‌جاست. کدام نشانه می‌گوید برابرند؟",
-      "accessibilityFa": "نام نشانه‌ها برای TalkBack؛ هدف لمسی و RTL.",
+      "hookTitleFa": "برای هر مهره یک جفت پیدا کن",
+      "narrativeFa": "سبد خرگوش و سبد سنجاب هر کدام سه مهره دارند؛ مهره‌ها را جفت کن و بعد رابطهٔ دو سبد را با واژه‌هایت بگو.",
+      "childPromptFa": "وقتی همهٔ مهره‌ها جفت شدند، رابطهٔ دو دسته چیست؟",
+      "hintFa": "هر مهره را فقط یک بار جفت کن؛ ببین چیزی بدون جفت باقی می‌ماند یا نه.",
+      "successFeedbackFa": "هر مهره یک جفت داشت؛ دو دسته برابرند.",
+      "gentleCorrectionFa": "جفت‌ها را از ابتدا بررسی کن؛ آیا مهره‌ای تنها مانده است؟",
+      "misconceptionFa": "ممکن است کودک از ظاهر سبدها یا رنگ آن‌ها نتیجه بگیرد؛ پاسخ باید از جفت‌سازی یک‌به‌یک به دست آید.",
+      "pedagogyNoteFa": "صفحهٔ چاپی ۹ کتاب C105 برابری مجموعه‌ها را از راه جفت‌سازی/تناظر نشان می‌دهد. نماد رسمی برابری در توالی بعدی کتاب معرفی می‌شود؛ این مرحله فقط رابطه را با واژهٔ «برابر» می‌سنجد.",
+      "evidencePlanFa": "Attempt این Candidate فقط برای CNT-005 ثبت می‌شود و شواهد جفت‌سازی/برابری کلامی را نگه می‌دارد؛ هیچ Evidence نماد رسمی تولید نمی‌شود.",
+      "interactionPlanFa": "کودک مهره‌های دو سبد را یکی‌یکی جفت می‌کند؛ پس از تکمیل جفت‌ها، یکی از گزینه‌های کلامی «برابر»، «سبد خرگوش بیشتر» یا «سبد سنجاب بیشتر» را انتخاب می‌کند. نمادهای رسمی نمایش داده نمی‌شوند.",
+      "audioScriptFa": "برای هر مهرهٔ سبد خرگوش، یک جفت در سبد سنجاب پیدا کن. حالا بگو دو دسته برابرند یا نه.",
+      "accessibilityFa": "نام هر گروه و هر مهره برای TalkBack خوانده شود؛ رابطهٔ جفت‌ها فقط با رنگ منتقل نشود؛ پاسخ Tap و ترتیب RTL حفظ شود.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     },

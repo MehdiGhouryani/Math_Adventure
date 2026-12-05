@@ -15,6 +15,8 @@ ACTIVITY_SCHEMA = ROOT / "contracts/activity.schema.json"
 STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
+COMPARE_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json"
+COMPARE_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 
 
@@ -107,6 +109,46 @@ def main() -> int:
             fail(f"{row['activity_id']} has a candidate page outside the visually reviewed range")
     if "g1-combine-remove-001-a8" not in active_ids:
         fail("legacy a8 must remain preserved in the active Pack")
+    compare_candidates = load(COMPARE_CANDIDATES)
+    compare_map = load(COMPARE_STAGE_MAP)
+    if compare_candidates.get("status") != "design_draft_not_for_production" or compare_candidates.get("lessonId") != "g1-compare-sets-001":
+        fail("Section 2 equality-pairing candidate must remain Draft-only for the compare lesson")
+    if len(compare_candidates.get("activities", [])) != 1:
+        fail("Section 2 equality candidate set must contain one candidate")
+    compare_candidate = compare_candidates["activities"][0]
+    errors = sorted(Draft202012Validator(activity_schema).iter_errors(compare_candidate), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 2 equality candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if compare_candidate.get("skillIds") != ["MA-G1-CNT-005"]:
+        fail("Section 2 candidate must measure CNT-005 only")
+    if compare_candidate.get("interaction", {}).get("type") != "compare_sets":
+        fail("Section 2 candidate must use compare_sets interaction")
+    compare_prompt = compare_candidate["interaction"]["promptData"]
+    if compare_prompt.get("leftCount") != compare_prompt.get("rightCount") or compare_candidate.get("answerKey", {}).get("expected") != "equal":
+        fail("Section 2 candidate must ask for equality of equal-sized sets")
+    if compare_candidate.get("sourceTrace", {}).get("printedPages") != [9]:
+        fail("Section 2 candidate must trace to printed page 9")
+    candidate_text = json.dumps(compare_candidate, ensure_ascii=False)
+    if any(symbol in candidate_text for symbol in ("=", "≠")):
+        fail("Section 2 candidate must not show or assess formal equality symbols")
+    errors = sorted(Draft202012Validator(stage_schema).iter_errors(compare_map), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 2 comparison StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
+    stage4_compare = next((s for s in compare_map.get("stages", []) if s.get("key") == "math_symbol"), None)
+    if stage4_compare is None or stage4_compare.get("activityIds") != [compare_candidate.get("activityId")]:
+        fail("Section 2 Stage 4 must link the pairing candidate, not the legacy symbol Activity")
+    if "بدون نماد رسمی" not in stage4_compare.get("titleFa", ""):
+        fail("Section 2 Stage 4 must explicitly defer formal symbol instruction")
+    if stage4_compare.get("skillIds") != ["MA-G1-CNT-005"]:
+        fail("Section 2 Stage 4 must link CNT-005 only")
+    stage4_text = json.dumps(stage4_compare, ensure_ascii=False)
+    if any(symbol in stage4_text for symbol in ("=", "≠")):
+        fail("Section 2 Stage 4 must not display or assess formal equality symbols")
+    compare_candidate_id = compare_candidate["activityId"]
+    if compare_candidate_id in active_ids or "g1-compare-sets-001-a2" not in active_ids:
+        fail("Section 2 replacement must remain outside the active Pack while legacy a2 is preserved")
 
     print("PASS: 35 page rows, 41 activity trace rows, stable seven-stage runtime IDs, SUB-001 page-31 boundary, Stage 4 defers formal symbols, active Pack unchanged (7/41).")
     return 0

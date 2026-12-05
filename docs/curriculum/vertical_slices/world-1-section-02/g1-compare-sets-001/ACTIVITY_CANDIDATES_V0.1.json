@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-compare-sets-001",
+  "noteFa": "Candidate جایگزین Activity نمادمحور a2 برای Release مستقل پس از ۰٫۳۸؛ برابری را با جفت‌سازی یک‌به‌یک و بیان کلامی می‌سنجد، بدون آموزش یا ارزیابی نماد رسمی. خارج از Pack فعال.",
+  "activities": [
+    {
+      "activityId": "g1-compare-sets-equality-pairing-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "objective": "برابری دو مجموعهٔ هم‌اندازه را با جفت‌کردن یک‌به‌یک و بیان رابطه با واژهٔ «برابر» تشخیص بده؛ نماد رسمی در این مرحله آموزش داده نمی‌شود.",
+      "instruction": {
+        "textFa": "برای هر مهرهٔ سبد خرگوش، جفتش را در سبد سنجاب پیدا کن؛ وقتی همه جفت شدند، رابطهٔ دو دسته را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 3,
+          "rightCount": 3,
+          "assetId": "bead.teal",
+          "leftLabelFa": "سبد خرگوش",
+          "rightLabelFa": "سبد سنجاب",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-compare-sets-equality-pairing-a2-h1",
+          "level": 1,
+          "textFa": "از یک سبد شروع کن و برای هر مهره فقط یک جفت در سبد دیگر پیدا کن."
+        },
+        {
+          "hintId": "g1-compare-sets-equality-pairing-a2-h2",
+          "level": 2,
+          "textFa": "اگر هیچ مهره‌ای بدون جفت نماند و هر دو گروه کامل جفت شدند، بگو دو گروه برابرند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای هر مهره یک جفت پیدا شد و دو دسته برابرند.",
+        "incorrectTextFa": "جفت‌ها را یکی‌یکی بررسی کن؛ ببین چیزی بدون جفت باقی می‌ماند یا نه.",
+        "explanationFa": "برابری مجموعه‌ها از تناظر یک‌به‌یک فهمیده می‌شود: هر عضو یک جفت دارد و هیچ عضوی اضافه نمی‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1_compare_equal_sets_pairing_without_formal_symbol",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد فیروزه‌ای"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          2
+        ],
+        "printedPages": [
+          9
+        ],
+        "sourceType": "original_product_content",
+        "note": "محتوای Candidate تألیف مستقل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی ۹ در C105 چاپ شانزدهم ۱۴۰۵ برابری دسته‌ها را با جفت‌سازی/تناظر پشتیبانی می‌کند؛ این Candidate فقط رابطهٔ برابری را با واژه می‌سنجد و نماد رسمی برابری را آموزش یا ارزیابی نمی‌کند."
+      }
+    }
+  ]
+}

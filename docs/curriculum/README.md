@@ -43,3 +43,10 @@ The active Pack remains at 7 lessons / 41 activities / 49 stages. Candidate file
 - [World 1 page register](production/data/WORLD_1_PRINTED_PAGE_SKILL_TRACE_V0.1.csv) — visually reviewed printed pages 1–35 and physical PDF page locator.
 
 These CSVs are review snapshots only. They do not rewrite the active Pack or approve skill mastery.
+
+## اصلاح توالی نماد برابری در درس مقایسه — 2026-12-06
+
+- [Section 2 equality-pairing candidate](vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json) — Draft replacement for the early equality-symbol choice; uses one-to-one pairing and verbal “equal” only.
+- [Section 2 comparison StageMap](vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json) — Stage 4 preserves the lesson sequence while deferring formal equality-symbol assessment.
+
+The active 0.37 activity remains unchanged; the replacement is proposed only for a future independent content release.
