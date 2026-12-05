@@ -1831,7 +1831,7 @@ class DomainActivityBoardsTest {
 
 
     @Test
-    fun curriculumMapKeepsCurrentGardenProminentAndUpcomingWorldsCompactAndNonPlayable() {
+    fun curriculumMapShowsEveryWorldAndKeepsSectionsWithoutPackActivitiesNonPlayable() {
         var openedLessonId: String? = null
         val worlds = listOf(
             CurriculumWorld("world-1", 1, "باغ شمارش", 1, 5, "تمرین شمارش", "آماده‌سازی"),
@@ -1908,20 +1908,28 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("نقشهٔ پایه اول").assertExists()
-        composeRule.onNodeWithText("پیشرفت باغ شمارش").assertExists()
+        composeRule.onNodeWithText("نقشهٔ پایهٔ اول").assertExists()
+        composeRule.onNodeWithText("پیشرفت مسیر یادگیری").assertExists()
         composeRule.onNodeWithText("۱ درس").assertExists()
         composeRule.onNodeWithText("۱ تمرین").assertExists()
-        composeRule.onNodeWithText("جهان‌های بعدی").assertExists()
-        listOf("اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها").forEach { title ->
-            composeRule.onNodeWithText(title).assertExists()
-        }
-        composeRule.onAllNodesWithText("در راه").assertCountEquals(4)
-        composeRule.onNode(
-            hasContentDescription("جهان ۲، اردوگاه عددها") and
-                hasStateDescription("در راه؛ هنوز برای بازی آماده نیست"),
-        ).assertExists()
-        composeRule.onAllNodesWithText("آمادگی جمع و تفریق با مدل عینی").assertCountEquals(0)
+
+        // Every curriculum world is represented in the roadmap; there is no separate
+        // inert "upcoming worlds" bucket any more.
+        listOf("باغ شمارش", "اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها")
+            .forEach { title -> composeRule.onNodeWithText(title).performScrollTo().assertExists() }
+
+        // World 2 has a curriculum section but no active Pack lesson. Expanding it
+        // exposes the honest non-playable state instead of manufacturing a launch path.
+        composeRule.onNodeWithContentDescription("اردوگاه عددها، نمایش بخش‌ها")
+            .performScrollTo()
+            .performClick()
+        composeRule.onNodeWithText("آمادگی جمع و تفریق با مدل عینی")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onNodeWithText("بازی‌های این بخش هنوز آماده نیستند.")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onAllNodesWithText("در صف تولید").assertCountEquals(0)
 
         composeRule.onNodeWithContentDescription("درس باغ نخست")
             .performScrollTo()
