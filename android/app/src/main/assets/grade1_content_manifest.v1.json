@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "gradeId": "grade-1",
+  "gradeLevel": 1,
+  "curriculum": {
+    "assetName": "grade1_curriculum_map.v1.json",
+    "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE"
+  },
+  "subjects": [
+    {
+      "subjectId": "mathematics",
+      "titleFa": "ریاضی",
+      "contentPackAssetName": "pilot_pack_01.sample.json",
+      "skillGraphAssetName": "grade1_skill_graph.v1.sample.json",
+      "expectedPackId": "g1-world-1-pack",
+      "expectedContentReleaseId": "world-1-0.37.0-draft-001",
+      "expectedContentSchemaVersion": "1.1",
+      "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+      "contentStatus": "draft_requires_educator_review"
+    }
+  ]
+}
