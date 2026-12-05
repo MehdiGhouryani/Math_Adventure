@@ -66,6 +66,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.GradeCurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
 import com.mathadventure.app.data.content.CurriculumWorld
@@ -82,8 +83,12 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun ReviewLibraryScreen(
     activities: List<ActivityTask>,
+    curriculum: GradeCurriculumMap,
     onBack: () -> Unit,
     onSelectActivity: (ActivityTask) -> Unit,
+    openingActivityId: String? = null,
+    actionErrorMessage: String? = null,
+    onDismissActionError: () -> Unit = {},
 ) {
     val lessonGroups = remember(activities) { activities.groupBy { it.lessonId to it.lessonTitleFa }.values.map { it.toList() } }
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
@@ -111,6 +116,9 @@ internal fun ReviewLibraryScreen(
                     )
                 }
             }
+            actionErrorMessage?.let { message ->
+                ActionErrorNotice(message = message, onDismiss = onDismissActionError)
+            }
             if (lessonGroups.isEmpty()) {
                 PlayfulEmptyState(
                     titleFa = "فعلاً بازی‌ای برای انتخاب نیست.",
@@ -119,15 +127,12 @@ internal fun ReviewLibraryScreen(
             } else {
                 lessonGroups.forEach { lessonActivities ->
                     val firstActivity = lessonActivities.first()
-                    val sectionNumber = firstActivity.relatedSections.firstOrNull() ?: 1
-                    val worldOrder = ((sectionNumber - 1) / 5 + 1).coerceIn(1, 5)
-                    val worldArt = when (worldOrder) {
-                        2 -> R.drawable.world_number_camp
-                        3 -> R.drawable.world_symbol_city
-                        4 -> R.drawable.world_tens_island
-                        5 -> R.drawable.world_problem_land
-                        else -> R.drawable.world_counting_garden
+                    val world = remember(curriculum, firstActivity.relatedSections) {
+                        worldForSections(curriculum, firstActivity.relatedSections)
                     }
+                    val worldTitle = world?.titleFa ?: "مسیر یادگیری"
+                    val worldOrder = world?.order
+                    val worldArt = world?.let(::worldArtworkResource) ?: R.drawable.world_counting_garden
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
@@ -136,10 +141,18 @@ internal fun ReviewLibraryScreen(
                     ) {
                         Column(Modifier.fillMaxWidth().padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                ImageArtwork(worldArt, "تصویر جهان ${worldOrder.toPersianDigits()}", Modifier.size(66.dp))
+                                ImageArtwork(worldArt, "تصویر $worldTitle", Modifier.size(66.dp))
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                     Text(firstActivity.lessonTitleFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
-                                    Text("${lessonActivities.size.toPersianDigits()} تمرین در این درس", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
+                                    Text(
+                                        buildString {
+                                            if (worldOrder != null) append("جهان ${worldOrder.toPersianDigits()} · ")
+                                            append(worldTitle)
+                                            append(" · ${lessonActivities.size.toPersianDigits()} تمرین")
+                                        },
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = AdventurePalette.muted,
+                                    )
                                 }
                             }
                             lessonActivities.forEachIndexed { index, activity ->
@@ -175,7 +188,10 @@ internal fun ReviewLibraryScreen(
                                             onClick = { onSelectActivity(activity) },
                                             modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 56.dp),
                                             shape = RoundedCornerShape(14.dp),
-                                        ) { Text("بازی") }
+                                            enabled = openingActivityId == null,
+                                        ) {
+                                            Text(if (openingActivityId == activity.activityId) "در حال باز کردن…" else "بازی")
+                                        }
                                     }
                                 }
                                 }

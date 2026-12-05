@@ -1,5 +1,7 @@
 {
   "schemaVersion": "1.0",
+  "gradeId": "grade-1",
+  "gradeLevel": 1,
   "catalogId": "IR-G1-1405-105-MA-CURRICULUM-v0.1",
   "status": "draft_requires_educator_review",
   "sourceDocument": "MA-02-Grade1-Curriculum-Blueprint-FA-v0.4.docx",
@@ -348,7 +350,7 @@
         63
       ],
       "workingTitleFa": "عدد ۵، صفر و نمایش‌های ترکیبی",
-      "focusSummaryFa": "ساخت و نوشتن ۵، مفهوم نبودن عضو/صفر، بازنمایی با انگشت و چوب‌خط، جمع/تفریق تصویری و تقارن/تکمیل شکل.",
+      "focusSummaryFa": "ساخت و نوشتن ۵، مفهوم نبودن عضو/صفر، بازنمایی با انگشت و چوب‌خط، جمع/تفریق تصویری، تقارن/تکمیل شکل و الگوی تکرارشونده.",
       "worldId": "world-2",
       "skillIds": [
         "MA-G1-NUM-003",
@@ -356,6 +358,7 @@
         "MA-G1-ADD-001",
         "MA-G1-SUB-001",
         "MA-G1-CNT-002",
+        "MA-G1-PAT-001",
         "MA-G1-GEO-004"
       ],
       "implementationStatus": "planned",

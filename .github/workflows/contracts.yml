@@ -46,6 +46,8 @@ jobs:
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema
         run: python scripts/validate_lesson_stage_maps.py
+      - name: Validate design-only CNT-002 counting transfer candidate
+        run: python scripts/validate_counting_cnt002_transfer_candidate.py
       - name: Validate runtime activity order against the seven-stage map
         run: python scripts/test_stage_activity_order.py
       - name: Guard the canonical World 1 activity prefix for future pack expansion
@@ -54,6 +56,12 @@ jobs:
         run: python scripts/validate_student_text_density.py
       - name: Validate Grade 1 curriculum map and pilot coverage
         run: python scripts/validate_grade1_curriculum_map.py
+      - name: Audit Grade 1 Skill Graph prerequisite cycles (educator review remains required)
+        run: python scripts/audit_skill_prerequisite_graph.py
+      - name: Audit Grade 1 active-Pack completion readiness
+        run: python scripts/audit_grade1_completion_readiness.py
+      - name: Validate multi-grade catalog, manifests and progress isolation
+        run: python scripts/validate_grade_catalog.py
       - name: Audit World 1 pedagogical alignment and enforce trace integrity
         run: python scripts/audit_pedagogical_alignment.py --strict-trace
       - name: Audit activity skill traces against the source-section register

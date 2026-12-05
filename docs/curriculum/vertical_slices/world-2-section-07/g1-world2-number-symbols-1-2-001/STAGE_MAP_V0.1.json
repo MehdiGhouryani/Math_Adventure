@@ -21,7 +21,7 @@
     "MA-G1-NUM-001",
     "MA-G1-TOOL-001"
   ],
-  "objectiveFa": "کودک مقدارهای یک و دو را در مدل‌های دیداری می‌بیند، نماد متناظر را انتخاب می‌کند و دو مسیر هدایت‌شدهٔ نمونه را دنبال می‌کند؛ این برش نوشتن آزاد یا ارزیابی کیفیت دست‌خط را پوشش نمی‌دهد.",
+  "objectiveFa": "کودک مقدارهای یک و دو را در مدل‌های دیداری می‌بیند و نماد متناظر را انتخاب می‌کند؛ ردگیری مسیر رقم‌ها در درس جداگانه است و این برش نوشتن آزاد یا ارزیابی کیفیت دست‌خط را پوشش نمی‌دهد.",
   "constraints": {
     "maxSetSize": 5,
     "tapOrderMatters": false,
@@ -205,14 +205,10 @@
         "GuidedPracticeShell",
         "FiveFrame",
         "CountTotalBoard",
+        "QuantitySymbolMatcher",
         "NumberOptions",
         "HintPanel",
-        "FeedbackPanel",
-        "NumberWritingBoard",
-        "NumberTraceCanvas",
-        "TraceUndo",
-        "TraceReset",
-        "TraceSubmit"
+        "FeedbackPanel"
       ],
       "audioRequired": true,
       "activityIds": [
@@ -258,12 +254,8 @@
         "TransferScene",
         "DataGridBoard",
         "TallyBoard",
-        "NumberOptions",
-        "NumberWritingBoard",
-        "NumberTraceCanvas",
-        "TraceUndo",
-        "TraceReset",
-        "TraceSubmit"
+        "QuantitySymbolMatcher",
+        "NumberOptions"
       ],
       "audioRequired": true,
       "activityIds": [

@@ -78,6 +78,42 @@ class DomainActivityBoardsTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private fun emptyGrade1Curriculum(): Grade1CurriculumMap = Grade1CurriculumMap(
+        sourceVersion = "instrumentation-test",
+        status = "draft",
+        importantNoteFa = "",
+        sectionCount = 1,
+        skillCount = 0,
+        pilotLessonCount = 0,
+        pilotActivityCount = 0,
+        skillsWithDraftActivities = 0,
+        skillsWithoutActivities = 0,
+        worlds = listOf(
+            CurriculumWorld(
+                worldId = "test-world-1",
+                order = 1,
+                titleFa = "جهان آزمایشی",
+                sectionStart = 1,
+                sectionEnd = 1,
+                descriptionFa = "جهان مخصوص آزمون رابط کاربری",
+                statusLabelFa = "آماده",
+            ),
+        ),
+        sections = listOf(
+            CurriculumSection(
+                sectionNumber = 1,
+                printedPageStart = 1,
+                printedPageEnd = 1,
+                workingTitleFa = "بخش آزمایشی",
+                focusSummaryFa = "محتوای نمونه برای تست",
+                worldId = "test-world-1",
+                skillIds = emptyList(),
+                pilotActivityIds = emptyList(),
+                pilotSkillIds = emptyList(),
+                statusLabelFa = "آماده",
+            ),
+        ),
+    )
 
     @Test
     fun activityPromptRendererRoutesAuthoredPatternConstructionToOrderedBoard() {
@@ -1296,6 +1332,7 @@ class DomainActivityBoardsTest {
                     Surface(Modifier.width(360.dp)) {
                         ReviewLibraryScreen(
                             activities = emptyList(),
+                            curriculum = emptyGrade1Curriculum(),
                             onBack = {},
                             onSelectActivity = {},
                         )
@@ -1794,7 +1831,7 @@ class DomainActivityBoardsTest {
 
 
     @Test
-    fun curriculumMapKeepsCurrentGardenProminentAndUpcomingWorldsCompactAndNonPlayable() {
+    fun curriculumMapShowsEveryWorldAndKeepsSectionsWithoutPackActivitiesNonPlayable() {
         var openedLessonId: String? = null
         val worlds = listOf(
             CurriculumWorld("world-1", 1, "باغ شمارش", 1, 5, "تمرین شمارش", "آماده‌سازی"),
@@ -1871,20 +1908,28 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("نقشهٔ پایه اول").assertExists()
-        composeRule.onNodeWithText("پیشرفت باغ شمارش").assertExists()
+        composeRule.onNodeWithText("نقشهٔ پایهٔ اول").assertExists()
+        composeRule.onNodeWithText("پیشرفت مسیر یادگیری").assertExists()
         composeRule.onNodeWithText("۱ درس").assertExists()
         composeRule.onNodeWithText("۱ تمرین").assertExists()
-        composeRule.onNodeWithText("جهان‌های بعدی").assertExists()
-        listOf("اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها").forEach { title ->
-            composeRule.onNodeWithText(title).assertExists()
-        }
-        composeRule.onAllNodesWithText("در راه").assertCountEquals(4)
-        composeRule.onNode(
-            hasContentDescription("جهان ۲، اردوگاه عددها") and
-                hasStateDescription("در راه؛ هنوز برای بازی آماده نیست"),
-        ).assertExists()
-        composeRule.onAllNodesWithText("آمادگی جمع و تفریق با مدل عینی").assertCountEquals(0)
+
+        // Every curriculum world is represented in the roadmap; there is no separate
+        // inert "upcoming worlds" bucket any more.
+        listOf("باغ شمارش", "اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها")
+            .forEach { title -> composeRule.onNodeWithText(title).performScrollTo().assertExists() }
+
+        // World 2 has a curriculum section but no active Pack lesson. Expanding it
+        // exposes the honest non-playable state instead of manufacturing a launch path.
+        composeRule.onNodeWithContentDescription("اردوگاه عددها، نمایش بخش‌ها")
+            .performScrollTo()
+            .performClick()
+        composeRule.onNodeWithText("آمادگی جمع و تفریق با مدل عینی")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onNodeWithText("بازی‌های این بخش هنوز آماده نیستند.")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onAllNodesWithText("در صف تولید").assertCountEquals(0)
 
         composeRule.onNodeWithContentDescription("درس باغ نخست")
             .performScrollTo()
@@ -2003,9 +2048,8 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun homeReplacesBlankReferenceTilesWithNamedAccessibleNavigationActions() {
+    fun homeKeepsOnePrimaryActionAndMovesReviewOutOfTheMainChildPath() {
         var openedCurriculum = false
-        var openedReview = false
         val activity = ActivityTask(
             activityId = "home-activity",
             lessonTitleFa = "باغ شمارش",
@@ -2028,9 +2072,9 @@ class DomainActivityBoardsTest {
                     Surface(Modifier.width(360.dp)) {
                         HomeScreen(
                             state = PilotAppUiState(isLoading = false, activities = listOf(activity)),
+                            curriculum = emptyGrade1Curriculum(),
                             onStartOrResume = {},
                             onStartNew = {},
-                            onOpenReview = { openedReview = true },
                             onOpenCurriculum = { openedCurriculum = true },
                             onRetryLoad = {},
                         )
@@ -2039,19 +2083,14 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("نقشه یادگیری")
+        composeRule.onNodeWithText("شروع ماجراجویی").assertExists()
+        composeRule.onNodeWithText("دیدن نقشهٔ یادگیری")
             .performScrollTo()
             .assertIsEnabled()
             .assert(hasClickAction())
             .performClick()
         composeRule.runOnIdle { assertTrue(openedCurriculum) }
-
-        composeRule.onNodeWithText("انتخاب تمرین")
-            .performScrollTo()
-            .assertIsEnabled()
-            .assert(hasClickAction())
-            .performClick()
-        composeRule.runOnIdle { assertTrue(openedReview) }
+        composeRule.onAllNodesWithText("انتخاب تمرین").assertCountEquals(0)
     }
 
 }

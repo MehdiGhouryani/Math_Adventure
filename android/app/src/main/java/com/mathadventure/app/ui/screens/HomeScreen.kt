@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -65,6 +64,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.GradeCurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
 import com.mathadventure.app.data.content.CurriculumWorld
@@ -108,25 +108,6 @@ private fun MapNavigationGlyph() {
     }
 }
 
-@Composable
-private fun ReviewNavigationGlyph() {
-    Canvas(Modifier.size(22.dp).clearAndSetSemantics { }) {
-        val strokeWidth = 2.dp.toPx()
-        val centerX = size.width / 2f
-        val page = Path().apply {
-            moveTo(centerX, size.height * 0.24f)
-            cubicTo(size.width * 0.34f, size.height * 0.12f, size.width * 0.17f, size.height * 0.16f, size.width * 0.1f, size.height * 0.24f)
-            lineTo(size.width * 0.1f, size.height * 0.78f)
-            cubicTo(size.width * 0.3f, size.height * 0.7f, size.width * 0.42f, size.height * 0.75f, centerX, size.height * 0.88f)
-            cubicTo(size.width * 0.58f, size.height * 0.75f, size.width * 0.7f, size.height * 0.7f, size.width * 0.9f, size.height * 0.78f)
-            lineTo(size.width * 0.9f, size.height * 0.24f)
-            cubicTo(size.width * 0.83f, size.height * 0.16f, size.width * 0.66f, size.height * 0.12f, centerX, size.height * 0.24f)
-        }
-        drawPath(page, AdventurePalette.tealDark, style = Stroke(strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        drawLine(AdventurePalette.tealDark, androidx.compose.ui.geometry.Offset(centerX, size.height * 0.24f), androidx.compose.ui.geometry.Offset(centerX, size.height * 0.88f), strokeWidth)
-    }
-}
-
 internal fun recommendedLessonIdForTrail(trail: LearningTrailSummary): String? =
     trail.lessons.firstOrNull { it.status != LessonTrailStatus.COMPLETED }?.lessonId
         ?: trail.lessons.firstOrNull()?.lessonId
@@ -134,11 +115,16 @@ internal fun recommendedLessonIdForTrail(trail: LearningTrailSummary): String? =
 @Composable
 internal fun HomeScreen(
     state: PilotAppUiState,
+    curriculum: GradeCurriculumMap,
     onStartOrResume: () -> Unit,
     onStartNew: (String?) -> Unit,
-    onOpenReview: () -> Unit,
     onOpenCurriculum: () -> Unit,
     onRetryLoad: () -> Unit,
+    gradeTitleFa: String = "پایهٔ اول",
+    onChangeGrade: () -> Unit = {},
+    isPrimaryActionInProgress: Boolean = false,
+    primaryActionError: String? = null,
+    onDismissPrimaryActionError: () -> Unit = {},
 ) {
     val learningTrail = remember(
         state.pack,
@@ -150,6 +136,11 @@ internal fun HomeScreen(
     val engagementSummary = remember(learningTrail) {
         LearningEngagementBuilder.build(learningTrail)
     }
+    val featuredWorld = remember(curriculum, state.pack?.lessons) {
+        featuredWorldForContent(curriculum, state.pack?.lessons.orEmpty())
+    }
+    val featuredWorldTitle = featuredWorld?.titleFa ?: "مسیر یادگیری"
+    val featuredWorldArtwork = featuredWorld?.let(::worldArtworkResource) ?: R.drawable.world_counting_garden
     val nextLessonId = recommendedLessonIdForTrail(learningTrail)
     val allLessonsCompleted = learningTrail.lessons.isNotEmpty() &&
         learningTrail.completedLessonCount == learningTrail.totalLessonCount
@@ -187,10 +178,16 @@ internal fun HomeScreen(
                         style = MaterialTheme.typography.titleLarge,
                         color = AdventurePalette.tealDark,
                     )
-                    Text("یک دنیای تازه برای کشف کردن!", color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
+                    Text(gradeTitleFa, color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
                 }
-                Surface(color = AdventurePalette.surface, shape = CircleShape, border = BorderStroke(1.dp, AdventurePalette.border)) {
-                    Text("✦", modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), color = AdventurePalette.orange, fontSize = 23.sp)
+                OutlinedButton(
+                    onClick = onChangeGrade,
+                    enabled = !isPrimaryActionInProgress,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Text("تغییر پایه", style = MaterialTheme.typography.labelLarge)
                 }
             }
 
@@ -226,13 +223,13 @@ internal fun HomeScreen(
                                 color = AdventurePalette.tealDark,
                             )
                             Text(
-                                "بیا در باغ شمارش چیزهای تازه کشف کنیم.",
+                                "بیا در $featuredWorldTitle چیزهای تازه کشف کنیم.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AdventurePalette.ink,
                             )
                             Surface(color = AdventurePalette.surface.copy(alpha = 0.9f), shape = RoundedCornerShape(50)) {
                                 Text(
-                                    "جهان ۱ · باغ شمارش",
+                                    featuredWorld?.let { "جهان ${it.order.toPersianDigits()} · ${it.titleFa}" } ?: gradeTitleFa,
                                     modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = AdventurePalette.tealDark,
@@ -241,14 +238,14 @@ internal fun HomeScreen(
                         }
                     }
                     ImageArtwork(
-                        resource = R.drawable.world_counting_garden,
-                        description = "صحنهٔ گرم باغ شمارش با درخت‌ها و مهره‌های رنگی",
+                        resource = featuredWorldArtwork,
+                        description = "تصویر جهان $featuredWorldTitle",
                         modifier = Modifier.fillMaxWidth().height(132.dp),
                     )
                     when {
                         state.isLoading -> PlayfulLoadingState(
                             titleFa = "داریم وسایل ماجراجویی را آماده می‌کنیم…",
-                            messageFa = "تا چند لحظهٔ دیگر باغ شمارش آماده است.",
+                            messageFa = "تا چند لحظهٔ دیگر مسیر یادگیری آماده است.",
                             compact = true,
                         )
                         state.errorMessage != null -> PlayfulErrorState(
@@ -258,7 +255,7 @@ internal fun HomeScreen(
                         )
                         state.activities.isEmpty() -> PlayfulEmptyState(
                             titleFa = "هنوز بازی‌ای آماده نیست",
-                            messageFa = "به‌زودی تمرین‌های باغ شمارش اینجا قرار می‌گیرند.",
+                            messageFa = "به‌زودی تمرین‌های این پایه اینجا قرار می‌گیرند.",
                         )
                         else -> {
                             Text(
@@ -266,13 +263,14 @@ internal fun HomeScreen(
                                     active -> "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
                                     allLessonsCompleted -> "همهٔ درس‌ها را پشت سر گذاشتی؛ دوست داری دوباره تمرین کنیم؟"
                                     hasLearningProgress -> "درس بعدی آماده است؛ با هم ادامه بدهیم."
-                                    else -> "چهار مهره منتظرند تا با هم بشماریم!"
+                                    else -> "یک بازی تازه برای کشف‌کردن آماده است!"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = AdventurePalette.muted,
                             )
                             Tactile3DButton(
                                 labelFa = when {
+                                    isPrimaryActionInProgress -> "در حال آماده‌سازی…"
                                     active -> "ادامهٔ ماجراجویی"
                                     allLessonsCompleted -> "تمرین دوباره"
                                     hasLearningProgress -> "ادامهٔ مسیر"
@@ -281,50 +279,34 @@ internal fun HomeScreen(
                                 onClick = {
                                     if (active) onStartOrResume() else onStartNew(nextLessonId)
                                 },
-                                enabled = canStart,
+                                enabled = canStart && !isPrimaryActionInProgress,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
                     }
                 }
             }
+            primaryActionError?.let { message ->
+                ActionErrorNotice(message = message, onDismiss = onDismissPrimaryActionError)
+            }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = onOpenCurriculum,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        MapNavigationGlyph()
-                        Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-                OutlinedButton(
-                    onClick = onOpenReview,
-                    enabled = canStart,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        ReviewNavigationGlyph()
-                        Text("انتخاب تمرین", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
-                    }
+            OutlinedButton(
+                onClick = onOpenCurriculum,
+                enabled = !isPrimaryActionInProgress,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    MapNavigationGlyph()
+                    Text("دیدن نقشهٔ یادگیری", style = MaterialTheme.typography.labelLarge)
                 }
             }
             if (learningTrail.lessons.isNotEmpty()) {
-                LearningEngagementCard(engagementSummary)
+                // Keep the learning trail available but collapsed: the primary next action
+                // remains the large Start/Continue button above.
                 LearningTrailCard(learningTrail, compact = true)
             }
-            Text(
-                "بازی‌های فعلی نمونهٔ اولیه‌اند و هنوز به بازبینی آموزگار نیاز دارند.",
-                style = MaterialTheme.typography.labelSmall,
-                color = AdventurePalette.muted,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 8.dp),
-            )
         }
     }
 }

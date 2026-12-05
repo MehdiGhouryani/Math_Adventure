@@ -67,8 +67,7 @@ import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
 import com.mathadventure.app.data.content.LearningEngagementBuilder
-import com.mathadventure.app.data.content.Grade1CurriculumMap
-import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
+import com.mathadventure.app.data.content.GradeCatalogEntry
 import com.mathadventure.app.data.content.CurriculumWorld
 import com.mathadventure.app.data.content.CurriculumSection
 import com.mathadventure.app.data.content.LessonTrailItem
@@ -80,6 +79,7 @@ import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 internal object AppRoute {
@@ -97,22 +97,85 @@ internal object AppRoute {
 @Composable
 internal fun MathAdventureNavigation() {
     val application = LocalContext.current.applicationContext as MathAdventureApplication
-    val factory = remember(application) {
+    val catalog = remember(application) { application.container.gradeCatalogRepository.load() }
+    val selectionStore = remember(application) { application.container.selectedGradeStore }
+    var selectedGradeId by rememberSaveable {
+        mutableStateOf(selectionStore.getSelectedGradeId()?.takeIf { catalog.grade(it) != null })
+    }
+    val selectedGrade = selectedGradeId?.let(catalog::grade)
+
+    when {
+        selectedGrade == null -> GradeSelectionScreen(
+            catalog = catalog,
+            selectedGradeId = null,
+            onSelectGrade = { grade ->
+                selectionStore.selectGrade(grade.gradeId)
+                selectedGradeId = grade.gradeId
+            },
+        )
+
+        !selectedGrade.isRuntimeAvailable -> GradeComingSoonScreen(
+            grade = selectedGrade,
+            onChooseAnotherGrade = {
+                selectionStore.clearSelection()
+                selectedGradeId = null
+            },
+        )
+
+        else -> {
+            val runtimeResult = remember(selectedGrade.gradeId) {
+                runCatching { application.container.gradeRuntimeRepository.load(selectedGrade) }
+            }
+            val onChangeGrade = {
+                selectionStore.clearSelection()
+                selectedGradeId = null
+            }
+            val runtime = runtimeResult.getOrNull()
+            if (runtime == null) {
+                GradeRuntimeErrorScreen(grade = selectedGrade, onChooseAnotherGrade = onChangeGrade)
+            } else {
+                ActiveGradeNavigation(
+                    application = application,
+                    grade = selectedGrade,
+                    runtime = runtime,
+                    onChangeGrade = onChangeGrade,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActiveGradeNavigation(
+    application: MathAdventureApplication,
+    grade: GradeCatalogEntry,
+    runtime: com.mathadventure.app.data.content.GradeRuntimeConfiguration,
+    onChangeGrade: () -> Unit,
+) {
+    val factory = remember(application, grade.gradeId, runtime.subject.expectedPackId, runtime.subject.expectedContentReleaseId) {
         PilotSessionViewModelFactory(
-            contentRepository = application.container.contentRepository,
+            contentRepository = runtime.contentRepository,
             progressRepository = application.container.progressRepository,
         )
     }
-    val viewModel: PilotSessionViewModel = viewModel(factory = factory)
+    val viewModel: PilotSessionViewModel = viewModel(
+        key = "${grade.gradeId}:${runtime.subject.expectedPackId}:${runtime.subject.expectedContentReleaseId}",
+        factory = factory,
+    )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
-    val curriculumMap = remember(application) { Grade1CurriculumMapRepository(application).load() }
-    var completedLessonTitle by rememberSaveable { mutableStateOf("") }
-    var completedLessonActivityCount by rememberSaveable { mutableStateOf(0) }
-    var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
-    var completedEvidencePrompt by rememberSaveable { mutableStateOf("") }
+    val curriculumMap = runtime.curriculumMap
+    var completedLessonId by rememberSaveable { mutableStateOf("") }
     var introLessonId by rememberSaveable { mutableStateOf("") }
+    var isPrimaryActionInProgress by remember { mutableStateOf(false) }
+    var primaryActionErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isLessonStartInProgress by remember { mutableStateOf(false) }
+    var lessonStartErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isLessonContinueInProgress by remember { mutableStateOf(false) }
+    var lessonContinueErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var openingReviewActivityId by remember { mutableStateOf<String?>(null) }
+    var reviewActionErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val reduceMotion = LocalReduceMotion.current
 
     NavHost(
@@ -166,43 +229,87 @@ internal fun MathAdventureNavigation() {
         composable(AppRoute.HOME) {
             HomeScreen(
                 state = uiState,
+                curriculum = curriculumMap,
+                gradeTitleFa = grade.titleFa,
+                onChangeGrade = onChangeGrade,
                 onRetryLoad = viewModel::retryInitialLoad,
                 onStartOrResume = {
-                    scope.launch {
-                        val session = viewModel.startOrResume()
-                        navController.navigate(if (session.status == PilotProgressRepository.STATUS_COMPLETED) AppRoute.COMPLETE else AppRoute.PILOT) {
-                            launchSingleTop = true
+                    if (!isPrimaryActionInProgress) {
+                        isPrimaryActionInProgress = true
+                        primaryActionErrorMessage = null
+                        scope.launch {
+                            try {
+                                val session = viewModel.startOrResume()
+                                navController.navigate(
+                                    if (session.status == PilotProgressRepository.STATUS_COMPLETED) AppRoute.COMPLETE else AppRoute.PILOT,
+                                ) {
+                                    popUpTo(AppRoute.HOME) { inclusive = false }
+                                    launchSingleTop = true
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                primaryActionErrorMessage = error.message ?: "شروع مسیر با مشکل روبه‌رو شد."
+                            } finally {
+                                isPrimaryActionInProgress = false
+                            }
                         }
                     }
                 },
                 onStartNew = { recommendedLessonId ->
-                    introLessonId = recommendedLessonId
-                        ?: uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
-                    navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
-                },
-                onOpenReview = {
-                    if (uiState.isReviewMode) viewModel.finishReview()
-                    navController.navigate(AppRoute.REVIEW_LIBRARY) { launchSingleTop = true }
+                    if (!isPrimaryActionInProgress) {
+                        introLessonId = recommendedLessonId
+                            ?: uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
+                        primaryActionErrorMessage = null
+                        navController.navigate(AppRoute.LESSON_INTRO) {
+                            popUpTo(AppRoute.HOME) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    }
                 },
                 onOpenCurriculum = {
-                    navController.navigate(AppRoute.CURRICULUM_MAP) { launchSingleTop = true }
+                    navController.navigate(AppRoute.CURRICULUM_MAP) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
+                isPrimaryActionInProgress = isPrimaryActionInProgress,
+                primaryActionError = primaryActionErrorMessage,
+                onDismissPrimaryActionError = { primaryActionErrorMessage = null },
             )
         }
         composable(AppRoute.LESSON_INTRO) {
-            val lesson = uiState.pack?.lessons?.firstOrNull { it.lessonId == introLessonId }
-                ?: uiState.pack?.lessons?.firstOrNull()
+            val lesson = if (introLessonId.isBlank()) {
+                uiState.pack?.lessons?.firstOrNull()
+            } else {
+                uiState.pack?.lessons?.firstOrNull { it.lessonId == introLessonId }
+            }
             LessonIntroScreen(
                 lesson = lesson,
+                isStarting = isLessonStartInProgress,
+                startErrorMessage = lessonStartErrorMessage,
+                onDismissStartError = { lessonStartErrorMessage = null },
                 onStart = {
-                    scope.launch {
-                        viewModel.startNewSession(lesson?.lessonId)
-                        if (lesson?.stageMap?.any { it.stageId == "story_context" } == true) {
-                            viewModel.recordLessonStageMilestone(lesson.lessonId, "story_context", "acknowledged")
-                        }
-                        navController.navigate(AppRoute.PILOT) {
-                            popUpTo(AppRoute.LESSON_INTRO) { inclusive = true }
-                            launchSingleTop = true
+                    if (lesson != null && !isLessonStartInProgress) {
+                        isLessonStartInProgress = true
+                        lessonStartErrorMessage = null
+                        scope.launch {
+                            try {
+                                viewModel.startNewSession(lesson.lessonId)
+                                if (lesson.stageMap.any { it.stageId == "story_context" }) {
+                                    viewModel.recordLessonStageMilestone(lesson.lessonId, "story_context", "acknowledged")
+                                }
+                                navController.navigate(AppRoute.PILOT) {
+                                    popUpTo(AppRoute.LESSON_INTRO) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                lessonStartErrorMessage = error.message ?: "شروع درس با مشکل روبه‌رو شد. دوباره تلاش کن."
+                            } finally {
+                                isLessonStartInProgress = false
+                            }
                         }
                     }
                 },
@@ -215,26 +322,44 @@ internal fun MathAdventureNavigation() {
             )
         }
         composable(AppRoute.LESSON_COMPLETE) {
-            val completedLessonForScreen = uiState.pack?.lessons?.firstOrNull { it.titleFa == completedLessonTitle }
-            val completedActivitiesForScreen = uiState.activities.filter { it.lessonId == completedLessonForScreen?.lessonId }
+            val completedLessonForScreen = uiState.pack?.lessons?.firstOrNull { it.lessonId == completedLessonId }
+            val completedActivitiesForScreen = uiState.activities.filter { it.lessonId == completedLessonId }
             LessonCompleteScreen(
-                lessonTitle = completedLessonTitle,
-                activityCount = completedLessonActivityCount,
+                lessonTitle = completedLessonForScreen?.titleFa ?: "درس تکمیل‌شده",
+                activityCount = completedActivitiesForScreen.size,
                 stages = completedLessonForScreen?.stageMap.orEmpty(),
                 activities = completedActivitiesForScreen,
                 completedActivityIds = uiState.completedActivityIds,
-                evidenceNarrative = completedEvidenceNarrative,
-                evidencePrompt = completedEvidencePrompt,
+                evidenceNarrative = completedLessonForScreen?.stageMap
+                    ?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
+                evidencePrompt = completedLessonForScreen?.stageMap
+                    ?.firstOrNull { it.stageId == "learning_evidence" }?.childPromptFa.orEmpty(),
+                isContinuing = isLessonContinueInProgress,
+                actionErrorMessage = lessonContinueErrorMessage,
+                onDismissActionError = { lessonContinueErrorMessage = null },
                 onContinue = {
-                    scope.launch {
-                        val completedSession = uiState.latestSession
-                        val completedLesson = uiState.pack?.lessons?.firstOrNull { it.titleFa == completedLessonTitle }
-                        if (completedSession != null && completedLesson?.stageMap?.any { it.stageId == "learning_evidence" } == true) {
-                            viewModel.recordLessonStageMilestone(completedLesson.lessonId, "learning_evidence", "reviewed")
-                        }
-                        navController.navigate(AppRoute.LESSON_INTRO) {
-                            popUpTo(AppRoute.LESSON_COMPLETE) { inclusive = true }
-                            launchSingleTop = true
+                    if (!isLessonContinueInProgress) {
+                        isLessonContinueInProgress = true
+                        lessonContinueErrorMessage = null
+                        scope.launch {
+                            try {
+                                val completedSession = uiState.latestSession
+                                if (completedSession != null &&
+                                    completedLessonForScreen?.stageMap?.any { it.stageId == "learning_evidence" } == true
+                                ) {
+                                    viewModel.recordLessonStageMilestone(completedLessonId, "learning_evidence", "reviewed")
+                                }
+                                navController.navigate(AppRoute.LESSON_INTRO) {
+                                    popUpTo(AppRoute.LESSON_COMPLETE) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                lessonContinueErrorMessage = error.message ?: "ادامهٔ مسیر با مشکل روبه‌رو شد."
+                            } finally {
+                                isLessonContinueInProgress = false
+                            }
                         }
                     }
                 },
@@ -252,12 +377,16 @@ internal fun MathAdventureNavigation() {
             }
             CurriculumMapScreen(
                 curriculum = curriculumMap,
+                gradeTitleFa = grade.titleFa,
                 lessons = uiState.pack?.lessons.orEmpty(),
                 completedActivityIds = uiState.completedActivityIds,
                 collectedBadgeLessonIds = engagementSummary.collectedBadges.map { it.lessonId }.toSet(),
                 onOpenLesson = { lessonId ->
                     introLessonId = lessonId
-                    navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
+                    navController.navigate(AppRoute.LESSON_INTRO) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
                 onBack = { navController.popBackStack() },
             )
@@ -278,7 +407,7 @@ internal fun MathAdventureNavigation() {
             } else if (!uiState.isReviewMode && session?.status == PilotProgressRepository.STATUS_COMPLETED) {
                 val lastLessonForCompletion = uiState.pack?.lessons?.lastOrNull()
                 CompletionScreen(
-                    correctCount = session.correctCount,
+                    correctCount = uiState.completedActivityIds.size,
                     activityCount = uiState.activities.size,
                     learningTrail = uiState.learningTrail,
                     stages = lastLessonForCompletion?.stageMap.orEmpty(),
@@ -318,13 +447,20 @@ internal fun MathAdventureNavigation() {
                         if (uiState.isReviewMode) {
                             viewModel.finishReview()
                             navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                                popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                                popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                                 launchSingleTop = true
                             }
                         } else {
                             scope.launch {
                                 val finishedTask = uiState.currentActivity
-                                val updated = viewModel.advance()
+                                val updated = try {
+                                    viewModel.advance()
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (error: Exception) {
+                                    viewModel.reportActionError(error.message ?: "ثبت پیشرفت فعالیت انجام نشد. دوباره تلاش کن.")
+                                    return@launch
+                                }
                                 if (updated.status == PilotProgressRepository.STATUS_COMPLETED) {
                                     navController.navigate(AppRoute.COMPLETE) {
                                         popUpTo(AppRoute.PILOT) { inclusive = true }
@@ -333,11 +469,7 @@ internal fun MathAdventureNavigation() {
                                 } else if (finishedTask != null) {
                                     val nextTask = uiState.activities.getOrNull(updated.activeActivityIndex)
                                     if (nextTask != null && nextTask.lessonId != finishedTask.lessonId) {
-                                        completedLessonTitle = finishedTask.lessonTitleFa
-                                        completedLessonActivityCount = uiState.activities.count { it.lessonId == finishedTask.lessonId }
-                                        val finishedLesson = uiState.pack?.lessons?.firstOrNull { it.lessonId == finishedTask.lessonId }
-                                        completedEvidenceNarrative = finishedLesson?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty()
-                                        completedEvidencePrompt = finishedLesson?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.childPromptFa.orEmpty()
+                                        completedLessonId = finishedTask.lessonId
                                         introLessonId = nextTask.lessonId
                                         navController.navigate(AppRoute.LESSON_COMPLETE) {
                                             popUpTo(AppRoute.PILOT) { inclusive = true }
@@ -352,10 +484,13 @@ internal fun MathAdventureNavigation() {
                         if (uiState.isReviewMode) {
                             viewModel.finishReview()
                             navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                                popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                                popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                                 launchSingleTop = true
                             }
-                        } else navController.navigate(AppRoute.HOME) { launchSingleTop = true }
+                        } else navController.navigate(AppRoute.HOME) {
+                            popUpTo(AppRoute.HOME) { inclusive = false }
+                            launchSingleTop = true
+                        }
                     },
                     onClearError = viewModel::clearError,
                 )
@@ -370,14 +505,33 @@ internal fun MathAdventureNavigation() {
         composable(AppRoute.REVIEW_LIBRARY) {
             ReviewLibraryScreen(
                 activities = uiState.activities,
+                curriculum = curriculumMap,
+                openingActivityId = openingReviewActivityId,
+                actionErrorMessage = reviewActionErrorMessage,
+                onDismissActionError = { reviewActionErrorMessage = null },
                 onBack = {
                     viewModel.finishReview()
-                    navController.navigate(AppRoute.HOME) { launchSingleTop = true }
+                    navController.navigate(AppRoute.HOME) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
                 onSelectActivity = { activity ->
-                    scope.launch {
-                        viewModel.startReview(activity.activityId)
-                        navController.navigate(AppRoute.REVIEW_ACTIVITY) { launchSingleTop = true }
+                    if (openingReviewActivityId == null) {
+                        openingReviewActivityId = activity.activityId
+                        reviewActionErrorMessage = null
+                        scope.launch {
+                            try {
+                                viewModel.startReview(activity.activityId)
+                                navController.navigate(AppRoute.REVIEW_ACTIVITY) { launchSingleTop = true }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                reviewActionErrorMessage = error.message ?: "باز کردن تمرین برای مرور ممکن نشد."
+                            } finally {
+                                openingReviewActivityId = null
+                            }
+                        }
                     }
                 },
             )
@@ -406,14 +560,14 @@ internal fun MathAdventureNavigation() {
                     onNext = {
                         viewModel.finishReview()
                         navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                            popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                            popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                             launchSingleTop = true
                         }
                     },
                     onExit = {
                         viewModel.finishReview()
                         navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                            popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                            popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                             launchSingleTop = true
                         }
                     },
@@ -424,7 +578,7 @@ internal fun MathAdventureNavigation() {
         composable(AppRoute.COMPLETE) {
             val session = uiState.latestSession
             CompletionScreen(
-                correctCount = session?.correctCount ?: 0,
+                correctCount = uiState.completedActivityIds.size,
                 activityCount = uiState.activities.size,
                 learningTrail = uiState.learningTrail,
                 evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),

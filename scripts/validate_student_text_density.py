@@ -16,8 +16,10 @@ illustrations=(ui/'KidFriendlyIllustrations.kt').read_text(encoding='utf-8')
 errors=[]
 # Lesson entry is now a single-scene + one-primary-action page rather than a text outline.
 intro=lesson_screens[lesson_screens.index('internal fun LessonIntroScreen('):lesson_screens.index('internal fun LessonCompleteScreen(')]
-for token in ('StageStoryCard(', 'includeAudio = true', 'Text("شروع بازی!"'):
+for token in ('StageStoryCard(', 'includeAudio = true', 'isStarting: Boolean = false', 'else "شروع بازی!"', '"در حال آماده‌سازی…"'):
     if token not in intro: errors.append(f'lesson intro missing {token}')
+if 'enabled = !isStarting' not in intro:
+    errors.append('lesson start action is not guarded while the session is being created')
 for token in ('objectiveFa', 'مسیر هفت‌مرحله‌ای یادگیری', 'پیش‌نویس آموزشی'):
     if token in intro: errors.append(f'lesson intro still exposes technical/long copy: {token}')
 # Narrative and hints are hidden until explicitly requested.

@@ -87,18 +87,30 @@ internal fun LessonIntroScreen(
     lesson: LessonContent?,
     onStart: () -> Unit,
     onBack: () -> Unit,
+    isStarting: Boolean = false,
+    startErrorMessage: String? = null,
+    onDismissStartError: () -> Unit = {},
 ) {
     val storyStage = lesson?.stageMap?.firstOrNull { it.stageId == "story_context" }
     Scaffold(
         containerColor = AdventurePalette.cream,
         bottomBar = {
-            Surface(color = AdventurePalette.surface, tonalElevation = 4.dp, shadowElevation = 5.dp) {
-                Tactile3DButton(
-                    labelFa = "شروع بازی!",
-                    onClick = onStart,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                    content = { Text("شروع بازی!", style = MaterialTheme.typography.titleLarge, color = Color.White) },
-                )
+            if (lesson != null) {
+                Surface(color = AdventurePalette.surface, tonalElevation = 4.dp, shadowElevation = 5.dp) {
+                    Tactile3DButton(
+                        labelFa = if (isStarting) "در حال آماده‌سازی…" else "شروع بازی!",
+                        onClick = onStart,
+                        enabled = !isStarting,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                        content = {
+                            Text(
+                                if (isStarting) "در حال آماده‌سازی…" else "شروع بازی!",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = Color.White,
+                            )
+                        },
+                    )
+                }
             }
         },
     ) { insets ->
@@ -119,7 +131,15 @@ internal fun LessonIntroScreen(
                 textAlign = TextAlign.Center,
                 maxLines = 2,
             )
-            if (storyStage != null && lesson != null) {
+            startErrorMessage?.let { message ->
+                ActionErrorNotice(message = message, onDismiss = onDismissStartError)
+            }
+            if (lesson == null) {
+                ActionErrorNotice(
+                    message = "محتوای این درس در بستهٔ فعال پیدا نشد. برای جلوگیری از شروع درس اشتباه، بازی آغاز نمی‌شود.",
+                    onDismiss = onBack,
+                )
+            } else if (storyStage != null) {
                 StageStoryCard(
                     stage = storyStage,
                     lessonId = lesson.lessonId,
@@ -147,6 +167,9 @@ internal fun LessonCompleteScreen(
     evidencePrompt: String,
     onContinue: () -> Unit,
     onHome: () -> Unit,
+    isContinuing: Boolean = false,
+    actionErrorMessage: String? = null,
+    onDismissActionError: () -> Unit = {},
 ) {
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
@@ -175,6 +198,9 @@ internal fun LessonCompleteScreen(
                     Text(evidencePrompt, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 }
             }
+            actionErrorMessage?.let { message ->
+                ActionErrorNotice(message = message, onDismiss = onDismissActionError)
+            }
             Text("${activityCount.toPersianDigits()} فعالیت این درس را با پاسخ درست پشت سر گذاشتی.", style = MaterialTheme.typography.bodyLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -196,8 +222,9 @@ internal fun LessonCompleteScreen(
             }
             Spacer(Modifier.height(20.dp))
             Tactile3DButton(
-                labelFa = "شواهد را دیدم؛ ادامهٔ ماجراجویی",
+                labelFa = if (isContinuing) "در حال ادامه…" else "شواهد را دیدم؛ ادامهٔ ماجراجویی",
                 onClick = onContinue,
+                enabled = !isContinuing,
                 modifier = Modifier.fillMaxWidth(),
             )
             TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }

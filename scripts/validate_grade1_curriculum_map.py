@@ -10,6 +10,7 @@ MAP_PATH = ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json"
 GRAPH_PATH = ROOT / "android/app/src/main/assets/grade1_skill_graph.v1.sample.json"
 PILOT_PATH = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 CURRICULUM_UI_PATH = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/screens/CurriculumMapScreen.kt"
+PRESENTATION_UI_PATH = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/screens/CurriculumPresentation.kt"
 
 
 def load(path: Path):
@@ -68,13 +69,17 @@ def main() -> None:
 
     # Future-world sections must not be hidden by a World 1-only section-number guard.
     curriculum_ui = CURRICULUM_UI_PATH.read_text(encoding="utf-8")
+    presentation_ui = PRESENTATION_UI_PATH.read_text(encoding="utf-8")
     section_row_start = curriculum_ui.index("internal fun CurriculumSectionRow(")
     section_row_end = curriculum_ui.index("internal fun AdventureLessonPath(", section_row_start)
     section_row = curriculum_ui[section_row_start:section_row_end]
-    assert "currentWorld = orderedWorlds.firstOrNull { it.order == 1 }" in curriculum_ui, "World 1 must remain the primary learner destination"
-    assert "UpcomingWorldsPreviewCard(worlds = upcomingWorlds)" in curriculum_ui, "Future worlds must use the compact preview instead of full roadmap cards"
-    assert "جهان‌های بعدی" in curriculum_ui, "The upcoming-world preview needs a clear learner-facing title"
-    assert "در راه؛ هنوز برای بازی آماده نیست" in curriculum_ui, "Future worlds need a non-interactive, accessible state"
+    assert "orderedWorlds.forEach { world ->" in curriculum_ui, "Every curriculum world must receive a roadmap card"
+    assert "lessonsByWorld" in curriculum_ui, "Executable lessons must be grouped by their owning world"
+    assert "lessonsForWorld(curriculum, world, lessons)" in curriculum_ui, "A lesson must be assigned to one primary world"
+    assert "worldForLesson(curriculum, lesson)?.worldId == world.worldId" in presentation_ui, "World ownership must be derived from section mapping, not arithmetic"
+    assert "UpcomingWorldsPreviewCard(worlds = upcomingWorlds)" not in curriculum_ui, "The roadmap must not hide future worlds in a separate preview"
+    assert "بازی‌های این بخش هنوز آماده نیستند." in section_row, "Sections without Pack lessons need an explicit non-playable state"
+    assert "در راه؛ هنوز بازی‌ای برای این بخش آماده نیست" in section_row, "Empty sections need accessible not-ready state"
     assert "section.sectionNumber in 1..5" not in section_row, "World 2+ sections are still hard-coded out of the lesson path"
     assert "lessons.filter { it.activityIds.isNotEmpty() }" in section_row, "Section lesson visibility must be data-driven"
 

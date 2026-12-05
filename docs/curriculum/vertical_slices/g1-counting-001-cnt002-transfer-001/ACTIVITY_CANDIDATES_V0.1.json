@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-counting-001",
+  "noteFa": "یک Activity مستقل برای انتقال CNT-002 در زمینهٔ چهار نشان با چیدمان شبکه‌ای. این Candidate فقط برای Release مستقل پس از ۰٫۳۸ طراحی شده، خارج از Pilot Pack فعال است و تا تأیید آموزگار، Source Review و آزمون Runtime مجاز به تولید نیست.",
+  "activities": [
+    {
+      "activityId": "g1-counting-001-cnt002-transfer-a1",
+      "version": 1,
+      "skillIds": [
+        "MA-G1-CNT-002"
+      ],
+      "objective": "پس از شمارش یک مجموعهٔ تازه، تعداد کل آن را انتخاب کن.",
+      "instruction": {
+        "textFa": "نشان‌ها را یکی‌یکی بشمار؛ سپس تعداد کل را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 4,
+          "assetId": "token.default",
+          "layoutVariant": "grid",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "questionMode": "count_total"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-counting-001-cnt002-transfer-a1-h1",
+          "level": 1,
+          "textFa": "نشان‌ها را یکی‌یکی بشمار؛ هیچ‌کدام را جا نگذار."
+        },
+        {
+          "hintId": "g1-counting-001-cnt002-transfer-a1-h2",
+          "level": 2,
+          "textFa": "پس از شمردن، آخرین عدد گفته‌شده تعداد کل است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ چهار نشان در این مجموعه وجود دارد.",
+        "incorrectTextFa": "یک بار دیگر همهٔ نشان‌ها را بشمار و تعداد کل را انتخاب کن.",
+        "explanationFa": "وقتی هر نشان را یک‌بار شمردی، عدد آخر گفته‌شده تعداد کل مجموعه را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-counting-001-cnt002-transfer-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "نشان کوچک برای شمارش"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          1
+        ],
+        "printedPages": [
+          1,
+          7
+        ],
+        "sourceType": "original_product_content",
+        "note": "صحنه و پرسش این فعالیت تألیفی محصول است؛ صفحات ۱ تا ۷ فقط محدودهٔ هم‌راستاسازی با بخش ۱ را مشخص می‌کنند و به تمرین خاصی از کتاب نسبت داده نمی‌شوند. تطبیق PDF چاپ هدف و بازبینی آموزگار همچنان لازم است."
+      },
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "GardenCountTotalBoard",
+        "NumberOptions"
+      ]
+    }
+  ]
+}

@@ -31,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -108,6 +109,10 @@ internal fun PilotActivityScreen(
     val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
+    var isAdvancing by remember(task.activityId) { mutableStateOf(false) }
+    LaunchedEffect(task.activityId, state.errorMessage) {
+        if (state.errorMessage != null) isAdvancing = false
+    }
     val mascotMood = PilotMascotReactionPolicy.forActivity(
         isCorrect = state.isCurrentCorrect,
         isCelebrationMoment = !state.isReviewMode &&
@@ -174,11 +179,18 @@ internal fun PilotActivityScreen(
                             if (state.isCurrentCorrect) {
                                 Tactile3DButton(
                                     labelFa = when {
+                                        isAdvancing -> "در حال ثبت…"
                                         state.isReviewMode -> "پایان مرور"
                                         lessonStep == lessonActivityCount -> "پایان درس"
                                         else -> "فعالیت بعدی"
                                     },
-                                    onClick = onNext,
+                                    onClick = {
+                                        if (!isAdvancing) {
+                                            isAdvancing = true
+                                            onNext()
+                                        }
+                                    },
+                                    enabled = !isAdvancing,
                                     modifier = Modifier.weight(1f),
                                 )
                             } else {

@@ -272,12 +272,12 @@ try:
         graph_state[skill_id] = 2
     for skill_id in graph_by_id:
         visit_skill(skill_id)
-    if not graph_cycles:
-        errors.append("Expected the current MA-02 v0.4 CNT-006 / NUM-008 prerequisite cycle to remain visible for review")
-    else:
-        print("Skill graph warnings (preserved, not auto-fixed):")
+    if graph_cycles:
+        print("Skill graph warnings (preserved for educator review; not auto-fixed):")
         for cycle in graph_cycles:
             print("- " + " -> ".join(cycle))
+    else:
+        print("Skill graph prerequisite audit: PASS (directed acyclic graph).")
 except Exception as exc:
     errors.append(f"Skill Graph cannot be loaded/validated: {exc}")
 

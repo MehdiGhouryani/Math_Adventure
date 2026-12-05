@@ -103,8 +103,8 @@
       "objectiveFa": "برچسب ردیف را با مقدار خانه‌های همان ردیف تطبیق بده.",
       "experienceFa": "دو جدول با برچسب‌های متفاوت نمایش داده می‌شود؛ ردیف هدف را جدا از سایر ردیف‌ها بخوان.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "DataGridBoard",
+        "NumberOptions"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -141,8 +141,8 @@
       "objectiveFa": "نام دسته را به مقدار عددی همان ردیف پیوند بده.",
       "experienceFa": "کودک نام دسته را می‌خواند و مقدار همان سطر را انتخاب می‌کند.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "DataGridBoard",
+        "NumberOptions"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -178,8 +178,11 @@
       "objectiveFa": "ردیف هدف را در نمایش چوب‌خط پیدا کن و نشانه‌های همان ردیف را بشمار.",
       "experienceFa": "جدول دو ردیفی و برچسب رنگی/متنی ردیف هدف نمایش داده می‌شود.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "DataGridBoard",
+        "TallyBoard",
+        "NumberOptions",
+        "HintPanel",
+        "FeedbackPanel"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -215,8 +218,8 @@
       "objectiveFa": "در جدول جدید ردیف قلب‌ها را پیدا کن و مقدار آن را تفسیر کن.",
       "experienceFa": "زمینه از دسته‌های روزمره به نشان‌های اردو تغییر می‌کند؛ راهبرد خواندن سطر ثابت می‌ماند.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "DataGridBoard",
+        "NumberOptions"
       ],
       "audioRequired": false,
       "activityIds": [
