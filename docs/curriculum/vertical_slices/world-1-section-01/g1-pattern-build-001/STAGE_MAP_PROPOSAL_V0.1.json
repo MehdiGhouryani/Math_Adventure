@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "documentType": "lesson_stage_design_spec",
   "status": "design_draft_not_for_production",
   "lessonId": "g1-pattern-001",
@@ -96,16 +96,7 @@
         "MA-G1-PAT-001"
       ],
       "interaction": {
-        "mode": "ordered_pattern_construction",
-        "activityRoles": [
-          {
-            "activityId": "g1-pattern-build-foundation-a1",
-            "role": "build_two_cycles_of_repeating_unit",
-            "skillIds": [
-              "MA-G1-PAT-001"
-            ]
-          }
-        ]
+        "mode": "ordered_pattern_construction"
       },
       "hookTitleFa": "حالا خودت الگو را بساز",
       "narrativeFa": "یک واحد از دو نشانه ساخته شده است: برگ و سپس ستاره. این واحد باید دوبار و با همان ترتیب در چهار جایگاه چیده شود.",
@@ -120,7 +111,16 @@
       "audioScriptFa": "برگ را بگذار، بعد ستاره را. همین واحد را یک بار دیگر با همان ترتیب بساز.",
       "accessibilityFa": "هر قطعه و جایگاه نام مستقل و وضعیت قابل‌خواندن دارد؛ Tap جایگزین Drag است؛ ترتیب، Undo و Reset با TalkBack قابل‌دسترسی‌اند.",
       "contentReadiness": "content_draft_ready_for_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-pattern-build-foundation-a1",
+          "role": "build_two_cycles_of_repeating_unit",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 3,
@@ -158,7 +158,16 @@
       "audioScriptFa": "سه شکل نخست را بخوان: برگ، برگ، ستاره. بعد همین سه شکل دوباره می‌آیند. حالا عضو بعدی را پیدا کن.",
       "accessibilityFa": "توالی برای TalkBack به‌ترتیب خوانده می‌شود؛ گزینه‌ها هدف لمسی حداقل ۴۸dp و نام غیرمتکی به رنگ دارند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-pattern-001-a3",
+          "role": "identify_next_member_in_three_shape_unit",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 4,
@@ -196,7 +205,16 @@
       "audioScriptFa": "کدام جمله می‌گوید دو برگ می‌آیند و بعد یک ستاره؟",
       "accessibilityFa": "گزینه‌ها با جملهٔ کامل برای TalkBack خوانده می‌شوند؛ ترتیب دیداری و متن با هم قابل‌دسترسی‌اند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-pattern-001-a4",
+          "role": "describe_repeating_unit_in_words",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 5,
@@ -235,7 +253,16 @@
       "audioScriptFa": "ستاره، برگ، قلب. این سه شکل با همین ترتیب تکرار می‌شوند. جای خالی بعدی را پیدا کن.",
       "accessibilityFa": "Hint قابل‌درخواست، گزینه‌های نام‌گذاری‌شده، RTL، هدف لمسی ۴۸dp و Reduce Motion رعایت می‌شوند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-pattern-001-a5",
+          "role": "guided_continue_three_shape_pattern",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 6,
@@ -273,7 +300,16 @@
       "audioScriptFa": "در نوار کنار گلخانه، ستاره و قلب یکی‌درمیان تکرار می‌شوند. کدام شکل بعد از ستاره می‌آید؟",
       "accessibilityFa": "متن کوتاه، خوانش اختیاری، توالی قابل‌خواندن با TalkBack، RTL و کنترل‌های Tap حداقل ۴۸dp.",
       "contentReadiness": "content_draft_ready_for_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-pattern-001-a1",
+          "role": "transfer_pattern_to_new_symbols",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 7,
@@ -311,5 +347,12 @@
       "contentReadiness": "content_draft_ready_for_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     }
-  ]
+  ],
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-PAT-001"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": []
+  }
 }
