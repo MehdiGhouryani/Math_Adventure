@@ -123,6 +123,7 @@ class DomainActivityBoardsTest {
         composeRule.runOnIdle { assertEquals("leaf|heart|heart|leaf|heart|heart", answer) }
     }
 
+    @Test
     fun patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots() {
         var answer: String? = null
         var savedDraft: String? = null
