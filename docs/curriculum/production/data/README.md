@@ -15,6 +15,7 @@
 - `GRADE1_ACTIVITY_SKILL_TRACE_V0.1.csv`: ۴۵ جفت Activity-Skill در ۴۱ Activity فعلی.
 - `GRADE1_SKILL_CATALOG_V0.1.csv`: ۵۲ Skill و پیش‌نیازها/بخش‌های ثبت‌شده در Map و Graph.
 - `GRADE1_REDESIGN_BACKLOG_V0.1.csv`: ۲۳ کار اولویت‌بندی‌شدهٔ Source, curriculum, redesign و Release.
+- `GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1.csv`: موجودی ۱۳ مجموعهٔ Candidate بخش‌های ۶ تا ۱۰؛ ۶۰ Activity ثبت‌شده، شامل ۵ Activity در یک مجموعهٔ superseded.
 
 ## آمار روابط
 - روابط Section-Skill در Curriculum Map: 156
@@ -29,3 +30,6 @@
 - خالی‌بودن Activity برای یک جفت Section-Skill به معنی بی‌ارزش‌بودن مهارت نیست؛ در بسیاری از بخش‌ها هنوز Pack تولید نشده است.
 - Source Trace فعلی، ارجاع به صفحات چاپی است و تا تطبیق PDF مبدأ در همان چاپ مستقلاً تأیید نشده است.
 - Activityهای چندحوزه‌ای حذف یا جابه‌جا نمی‌شوند؛ شواهد مهارت اصلی و مکمل باید جدا تحلیل شوند.
+
+
+گزارش تحلیلی این موجودی در `docs/curriculum/reports/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1_FA.md` است. شمارهای Candidate با ۴۱ Activity موجود در Pack فعال جمع یا جایگزین نمی‌شوند.

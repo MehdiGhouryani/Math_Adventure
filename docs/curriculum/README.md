@@ -57,3 +57,9 @@ The `future_grade2/` directory is reference material only and is not included in
 
 - [Prerequisite cycle review V0.1](reports/GRADE1_PREREQUISITE_CYCLE_REVIEW_V0.1_FA.md) — documents the open CNT-006 / NUM-008 cycle and educator decision options without changing prerequisite edges.
 - scripts/audit_skill_prerequisite_graph.py — repeatable graph audit; cycles remain warnings by default. Use --require-dag only after educator-approved remediation.
+
+
+## World 2 candidate inventory (sections 6–10)
+
+- [World 2 candidate inventory V0.1](reports/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1_FA.md) — 13 existing Candidate sets, 60 candidate activities, one explicitly superseded set, and section-skill coverage gaps to adjudicate.
+- [World 2 Candidate inventory CSV](production/data/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1.csv) — machine-readable per-set inventory and source-register comparison.
