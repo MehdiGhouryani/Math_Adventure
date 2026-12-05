@@ -36,4 +36,4 @@
 
 - `WORLD_1_SOURCE_TRACE_DECISIONS_V0.1.csv`: شش Activity بخش‌های ۳ و ۵، تمام ۱۶ هشدار کنترلی و تصمیم/مدرک لازم برای هرکدام.
 
-- Candidate مستقل انتقال CNT-002 پس از ۰٫۳۸: `../vertical_slices/g1-counting-001-cnt002-transfer-001/ACTIVITY_CANDIDATES_V0.1.json`؛ Stage Map طراحی V0.3 آن را به‌عنوان Attempt جداگانه ثبت می‌کند.
+- Candidate مستقل انتقال CNT-002 پس از ۰٫۳۸: `../../vertical_slices/g1-counting-001-cnt002-transfer-001/ACTIVITY_CANDIDATES_V0.1.json`؛ Stage Map طراحی V0.3 آن را به‌عنوان Attempt جداگانه ثبت می‌کند.
