@@ -71,6 +71,9 @@ def main() -> None:
             assert pack["curriculumVersion"]["id"] == subject["curriculumVersionId"]
             assert manifest["curriculum"]["curriculumVersionId"] == subject["curriculumVersionId"]
             assert graph["curriculumVersionId"] == subject["curriculumVersionId"]
+            assert graph["graphId"] == subject["expectedSkillGraphId"]
+            assert graph["schemaVersion"] == subject["expectedSkillGraphSchemaVersion"]
+            assert subject["curriculumVersionId"] == manifest["curriculum"]["curriculumVersionId"]
             assert pack_id not in seen_pack_ids, f"Pack ID reused across grades: {pack_id}"
             seen_pack_ids.add(pack_id)
             scope = (grade["gradeId"], subject["subjectId"], release_id)
