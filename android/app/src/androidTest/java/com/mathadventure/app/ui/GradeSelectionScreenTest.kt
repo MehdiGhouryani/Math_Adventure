@@ -55,7 +55,7 @@ class GradeSelectionScreenTest {
             ).assertIsDisplayed()
         }
 
-        composeRule.onNodeWithContentDescription("پایهٔ ۴، در حال آماده‌سازی").performClick()
+        composeRule.onNodeWithContentDescription("پایهٔ 4، در حال آماده‌سازی").performClick()
         composeRule.runOnIdle { assertEquals("grade-4", selectedGradeId) }
     }
 
