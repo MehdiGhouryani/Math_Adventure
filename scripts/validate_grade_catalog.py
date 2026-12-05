@@ -43,14 +43,31 @@ def main() -> None:
         curriculum_asset = ASSETS / manifest["curriculum"]["assetName"]
         assert curriculum_asset.is_file(), f"Missing curriculum asset for {grade['gradeId']}"
         curriculum = read_json(curriculum_asset)
-        assert curriculum.get("gradeId", grade["gradeId"]) == grade["gradeId"]
-        assert curriculum.get("gradeLevel", grade["gradeLevel"]) == grade["gradeLevel"]
+        assert curriculum["gradeId"] == grade["gradeId"]
+        assert curriculum["gradeLevel"] == grade["gradeLevel"]
         sections = curriculum["sections"]
         worlds = curriculum["worlds"]
+        assert sections, f"Curriculum has no sections for {grade['gradeId']}"
         assert worlds and len({world["worldId"] for world in worlds}) == len(worlds)
+        assert sorted(world["order"] for world in worlds) == list(range(1, len(worlds) + 1))
         assert len({section["sectionNumber"] for section in sections}) == len(sections)
         world_ids = {world["worldId"] for world in worlds}
         assert all(section["worldId"] in world_ids for section in sections)
+        declared_sections = []
+        for world in worlds:
+            start, end = world["sectionRange"]
+            assert start > 0 and end >= start
+            declared_sections.extend(range(start, end + 1))
+        actual_sections = {section["sectionNumber"] for section in sections}
+        assert len(declared_sections) == len(set(declared_sections)), "World section ranges overlap"
+        assert set(declared_sections) == actual_sections, "World ranges must cover all sections exactly once"
+        world_by_id = {world["worldId"]: world for world in worlds}
+        assert all(
+            world_by_id[section["worldId"]]["sectionRange"][0]
+            <= section["sectionNumber"]
+            <= world_by_id[section["worldId"]]["sectionRange"][1]
+            for section in sections
+        ), "Section is outside its owning world range"
 
         subjects = manifest["subjects"]
         assert subjects and len({subject["subjectId"] for subject in subjects}) == len(subjects)
