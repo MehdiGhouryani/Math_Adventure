@@ -350,14 +350,6 @@ internal fun EvidenceStageContent(
             color = AdventurePalette.ink,
         )
     }
-    Surface(color = AdventurePalette.softOrange, shape = RoundedCornerShape(16.dp)) {
-        Text(
-            "نماد عدد ۵ در مرحلهٔ چهارم معرفی شد؛ این پیش‌نمایش برای آن مرحله پاسخ مستقلی ثبت نمی‌کند. وضعیت تسلط تعیین نشده است.",
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = AdventurePalette.ink,
-        )
-    }
 }
 
 @Composable
