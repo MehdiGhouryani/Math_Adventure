@@ -218,7 +218,9 @@
       "evidence": [],
       "activityIds": [],
       "runtimeLinkStatus": "session_milestone_or_summary_only_runtime_not_verified",
-      "implementationGapFa": "این مرحله فقط زبان روایی را تمرین می‌کند؛ نمادهای رسمی جمع/تفریق در این بخش سنجیده نمی‌شوند و در توالی بعدی کتاب معرفی خواهند شد."
+      "implementationGapFa": "این مرحله فقط زبان روایی را تمرین می‌کند؛ نمادهای رسمی جمع/تفریق در این بخش سنجیده نمی‌شوند و در توالی بعدی کتاب معرفی خواهند شد.",
+      "runtimeStageId": "language_symbol",
+      "skillIds": []
     },
     {
       "step": 5,

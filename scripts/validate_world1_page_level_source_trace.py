@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACE = ROOT / "docs/curriculum/production/data/WORLD_1_PRINTED_PAGE_SKILL_TRACE_V0.1.csv"
+ACTIVITY_TRACE = ROOT / "docs/curriculum/production/data/GRADE1_ACTIVITY_SOURCE_TRACE_REVIEW_V0.1.csv"
 ACTIVITY_SCHEMA = ROOT / "contracts/activity.schema.json"
 STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
@@ -69,6 +70,13 @@ def main() -> int:
     if errors:
         e = errors[0]
         fail(f"Section 5 StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
+    expected_runtime_ids = {"story":"story_context","hands_on":"hands_on","visual_model":"visual_representation","math_symbol":"language_symbol","guided_practice":"guided_practice","transfer":"learning_transfer","evidence":"learning_evidence"}
+    expected_stage_order = ["story", "hands_on", "visual_model", "math_symbol", "guided_practice", "transfer", "evidence"]
+    if [stage["key"] for stage in stage_map["stages"]] != expected_stage_order:
+        fail("StageMap must retain the canonical seven-stage order")
+    for stage in stage_map["stages"]:
+        if stage.get("runtimeStageId") != expected_runtime_ids[stage["key"]]:
+            fail(f"{stage['key']} lost its stable runtimeStageId")
     stage4 = next((s for s in stage_map["stages"] if s.get("key") == "math_symbol"), None)
     if stage4 is None or stage4.get("activityIds") != []:
         fail("Section 5 Stage 4 must defer formal operation-symbol assessment")
@@ -83,10 +91,23 @@ def main() -> int:
     if len(lessons) != 7 or count != 41:
         fail(f"active Pack changed: lessons={len(lessons)}, activities={count}")
     active_ids = {a.get("activityId") for l in lessons for a in l.get("activities", [])}
+    with ACTIVITY_TRACE.open(encoding="utf-8-sig", newline="") as stream:
+        activity_rows = list(csv.DictReader(stream))
+    if len(activity_rows) != 41:
+        fail(f"activity trace must contain 41 rows, got {len(activity_rows)}")
+    trace_ids = [row["activity_id"] for row in activity_rows]
+    if len(trace_ids) != len(set(trace_ids)) or set(trace_ids) != active_ids:
+        fail("activity trace IDs must exactly match all 41 active Pack activities")
+    if any(row["decision_state"] != "review_required_not_approved" for row in activity_rows):
+        fail("activity source trace must remain a review snapshot, not an approval")
+    for row in activity_rows:
+        candidate_pages = [int(value) for value in row["candidate_pages"].split(";") if value]
+        if not candidate_pages or any(page < 1 or page > 35 for page in candidate_pages):
+            fail(f"{row['activity_id']} has a candidate page outside the visually reviewed range")
     if "g1-combine-remove-001-a8" not in active_ids:
         fail("legacy a8 must remain preserved in the active Pack")
 
-    print("PASS: 35 page rows, +7 physical locator, three SUB-001 candidates mapped to page 31, no early +/− in Section 5 Stage 4, active Pack unchanged (7/41).")
+    print("PASS: 35 page rows, 41 activity trace rows, stable seven-stage runtime IDs, SUB-001 page-31 boundary, Stage 4 defers formal symbols, active Pack unchanged (7/41).")
     return 0
 
 

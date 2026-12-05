@@ -35,3 +35,11 @@ The `future_grade2/` directory is reference material only and is not included in
 - [Counting gap review V0.2](vertical_slices/g1-counting-001/COUNTING_SLICE_GAP_REVIEW_V0.2_FA.md) — separate CNT-001 and CNT-002 transfer evidence.
 
 The active Pack remains at 7 lessons / 41 activities / 49 stages. Candidate files and design StageMaps are not Runtime or Released content.
+
+## Activity-level Source Trace Review — 2026-12-06
+
+- [41-Activity trace review](production/data/GRADE1_ACTIVITY_SOURCE_TRACE_REVIEW_V0.1.csv) — actual active Pack interactions/answers, current source pages, candidate page references and unresolved decisions.
+- [Activity-level review report](reports/WORLD_1_ACTIVITY_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — findings and required decisions across all seven active lessons.
+- [World 1 page register](production/data/WORLD_1_PRINTED_PAGE_SKILL_TRACE_V0.1.csv) — visually reviewed printed pages 1–35 and physical PDF page locator.
+
+These CSVs are review snapshots only. They do not rewrite the active Pack or approve skill mastery.
