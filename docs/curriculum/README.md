@@ -50,3 +50,7 @@ These CSVs are review snapshots only. They do not rewrite the active Pack or app
 - [Section 2 comparison StageMap](vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json) — Stage 4 preserves the lesson sequence while deferring formal equality-symbol assessment.
 
 The active 0.37 activity remains unchanged; the replacement is proposed only for a future independent content release.
+
+## وضعیت منبع درس ساخت مقدار پنج — 2026-12-06
+
+- [Section 3 number-build review](vertical_slices/world-1-section-03/g1-number-build-001/README.md) — replaces the obsolete claim that the official PDF was unavailable; records the visually reviewed printed pages 15–21 and the remaining Activity-level review gates.
