@@ -168,13 +168,13 @@ private fun ActiveGradeNavigation(
     val curriculumMap = runtime.curriculumMap
     var completedLessonId by rememberSaveable { mutableStateOf("") }
     var introLessonId by rememberSaveable { mutableStateOf("") }
-    var isPrimaryActionInProgress by rememberSaveable { mutableStateOf(false) }
+    var isPrimaryActionInProgress by remember { mutableStateOf(false) }
     var primaryActionErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
-    var isLessonStartInProgress by rememberSaveable { mutableStateOf(false) }
+    var isLessonStartInProgress by remember { mutableStateOf(false) }
     var lessonStartErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
-    var isLessonContinueInProgress by rememberSaveable { mutableStateOf(false) }
+    var isLessonContinueInProgress by remember { mutableStateOf(false) }
     var lessonContinueErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
-    var openingReviewActivityId by rememberSaveable { mutableStateOf<String?>(null) }
+    var openingReviewActivityId by remember { mutableStateOf<String?>(null) }
     var reviewActionErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val reduceMotion = LocalReduceMotion.current
 
