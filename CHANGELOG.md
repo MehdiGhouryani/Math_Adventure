@@ -454,3 +454,7 @@
 - Emulator run #47514032923 روی commit 65895591 با **97 tests PASS**؛ دو regression تست پنل بازخورد نیز در لاگ دیده می‌شوند.
 - annotation جاافتادهٔ `@Test` برای `patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots` اضافه شد تا تست ساخت مرتب، Undo و semantics جایگاه واقعاً اجرا شود. نتیجهٔ اجرای این تست روی SHA جدید هنوز pending است.
 - هیچ Activity جدیدی به Pilot Pack فعال اضافه نشد؛ Runtime، Release v0.37 و Room v5 تغییر نکردند.
+## تکمیل Skill/Activity mapping در StageMap الگو — 2026-12-05
+
+- StageMap `g1-pattern-001` به schema 1.1 ارتقا یافت و برای تمام Activityهای Candidate/Runtime، `activityRoles` و `skillGrouping` صریح اضافه شد.
+- Contracts #47516606304 روی 826cfdd5 PASS؛ Android main job #47516606308 PASS؛ Emulator job 145663869873 در حال اجرا برای تست PatternConstructionBoard است.

@@ -266,3 +266,8 @@ scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم 
 - Contracts روی e275d9b و 8e02db49 PASS؛ Android build روی e275d9b و 8e02db49 PASS؛ instrumentation نسخهٔ e275/defd هنوز در حال اجراست.
 
 **گیت‌های باز:** اجرای تست تازهٔ PatternConstructionBoard، Emulator run روی SHA نهایی، TalkBack/device QA، تأیید PDF رسمی چاپ جاری و آموزگار، و سازگاری Resume در Release آینده. StageMapها هنوز Draft هستند و PA-04/05/07 تأیید آموزشی نهایی ندارند.
+## StageMap الگو و اجرای تازهٔ Emulator — 2026-12-05
+
+- StageMap الگو به activityRoles/skillGrouping مجهز شد و تمام فعالیت‌های مسیر با Activity Catalog تطبیق داده شدند؛ Contracts #47516606304 PASS.
+- Android main job روی 826cfdd5 PASS؛ Emulator job 145663869873 در حال اجراست. تست فعال‌شدهٔ PatternConstructionBoard تا پایان همان job باز می‌ماند.
+- PASS قبلی 97/97 برای feedback accessibility روی 65895591 ثبت شده و به SHAهای بعدی تعمیم داده نمی‌شود.

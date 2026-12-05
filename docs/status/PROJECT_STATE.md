@@ -335,3 +335,8 @@ AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، KSP 2.3.14، JDK 17، SDK Platform 37
 - تست PatternConstructionBoard که annotation نداشت، در 8e02db49 به تست اجرایی تبدیل شد؛ ساخت چهار slot، Undo، دسترس‌پذیری و ثبت توالی بررسی می‌شوند. اجرای Emulator این نسخه هنوز در انتظار است.
 - Contracts روی e275d9b و 8e02db49 PASS هستند؛ Android job اصلی روی e275d9b و 8e02db49 PASS، و Android job 8e instrumentation را به مرحلهٔ setup رسانده است.
 - PA-04/05 هنوز به‌عنوان Draft باقی‌اند؛ Renderer و تست Compose وجود دارند ولی انتشار Activity جدید به Runtime مجاز نیست تا منبع، آموزگار و آزمون دستگاهی تأیید شوند.
+## StageMap الگو و وضعیت Emulator — 2026-12-05
+
+- `g1-pattern-001` StageMap دارای Skill Grouping و Activity Roles صریح است؛ Contracts #47516606304 PASS.
+- Android main build on 826cfdd5 PASS؛ Emulator job 145663869873 در حال اجرا؛ تست ساخت الگو پس از فعال‌سازی annotation منتظر اجرای نهایی است.
+- Emulator feedback accessibility قبلاً روی 65895591 با 97/97 PASS شده؛ این نتیجه فقط همان SHA را پوشش می‌دهد.

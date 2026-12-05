@@ -567,3 +567,11 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - Android job اصلی روی `e275d9b` PASS شده است؛ Emulator suite همان SHA در job جداگانه هنوز in progress است. 97/97 روی commit 658 فقط برای پوشش همان commit گزارش می‌شود و به runهای بعدی تعمیم داده نمی‌شود.
 
 **وضعیت انتشار:** همهٔ StageMapها Draft-only هستند. ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Session/Progress و Room v5 تغییر نکرده‌اند. PA-04 تا زمان اجرای تست تازهٔ ساخت الگو و بررسی RTL/TalkBack روی دستگاه بسته نمی‌شود.
+## آخرین گیت StageMap الگو و اجرای Emulator — 2026-12-05
+
+- StageMap `g1-pattern-001` با schemaVersion 1.1، skillGrouping و activityRoles برای تمام Activityهای مسیر به‌روز شد؛ هر Activity به Skill و Runtime Stage منبع خود وصل است.
+- Contracts [Run #47516606304](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47516606304) روی `826cfdd5dc4191fe0f943f48d047fd7392cccb4a` **PASS**؛ StageMap pattern نیز با کاتالوگ Candidate/Pack اعتبارسنجی شده است.
+- Android main job در [Run #47516606308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47516606308) **PASS** شده و job Emulator با شناسهٔ `145663869873` تازه شروع شده است. تست `PatternConstructionBoard` که در `8e02db49` با `@Test` فعال شد هنوز منتظر نتیجهٔ instrumentation است.
+- نتیجهٔ 97/97 تست روی commit 65895591 فقط برای همان SHA معتبر است؛ اجرای جدید با تست اضافهٔ PatternConstructionBoard باید جداگانه PASS شود.
+
+**قید انتشار:** StageMap الگو و سایر StageMapها Draft-only هستند. ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37 و Room v5 بدون تغییرند.
