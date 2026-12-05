@@ -83,12 +83,6 @@ def main() -> None:
     assert "section.sectionNumber in 1..5" not in section_row, "World 2+ sections are still hard-coded out of the lesson path"
     assert "lessons.filter { it.activityIds.isNotEmpty() }" in section_row, "Section lesson visibility must be data-driven"
 
-
-
-
-    assert "section.sectionNumber in 1..5" not in section_row, "World 2+ sections are still hard-coded out of the lesson path"
-    assert "lessons.filter { it.activityIds.isNotEmpty() }" in section_row, "Section lesson visibility must be data-driven"
-
     # Student-facing map must not expose curriculum-authoring metadata or repeated explanations.
     world_card_start = curriculum_ui.index("internal fun WorldRoadmapCard(")
     section_row_start = curriculum_ui.index("internal fun CurriculumSectionRow(")
