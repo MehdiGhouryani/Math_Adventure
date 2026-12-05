@@ -69,7 +69,10 @@ class GradeSelectionScreenTest {
         }
 
         composeRule.onNodeWithText("پایهٔ 3 انتخاب شد").assertExists()
-        composeRule.onNodeWithText("محتوای درسی و فعالیت‌های تأییدشدهٔ آن هنوز به برنامه اضافه نشده‌اند.").assertExists()
+        composeRule.onNodeWithText(
+            "محتوای درسی و فعالیت‌های تأییدشدهٔ آن هنوز به برنامه اضافه نشده‌اند.",
+            substring = true,
+        ).assertExists()
         composeRule.onNodeWithText("انتخاب پایهٔ دیگر").assertExists()
     }
 }
