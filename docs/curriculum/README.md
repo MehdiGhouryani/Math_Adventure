@@ -36,3 +36,18 @@ Older completion and production documents are historical snapshots unless explic
 All active World 1 pilot learning content remains Draft until reviewed by a qualified educator and matched against a verified official 1405–1406 textbook source. Successful contracts, build or runtime checks establish technical consistency only; they do not establish pedagogical approval or source-page verification.
 
 The `future_grade2/` directory is reference material only and is not included in the active Android pilot.
+
+
+## Crosswalk and redesign working data
+
+- [Section–Skill Crosswalk](production/data/GRADE1_SECTION_SKILL_CROSSWALK_V0.1.csv) — 309 Section–Skill relationship rows from the union of Curriculum Map and Skill Graph.
+- [25-section review](production/data/GRADE1_SECTION_REVIEW_V0.1.csv) — source concepts, current lessons/activities, missing coverage and section-level review notes.
+- [Activity–Skill Trace](production/data/GRADE1_ACTIVITY_SKILL_TRACE_V0.1.csv) — 45 Activity–Skill links across the active 41 activities.
+- [52-skill catalog](production/data/GRADE1_SKILL_CATALOG_V0.1.csv) — observable goals, prerequisite links and section declarations.
+- [Redesign backlog](production/data/GRADE1_REDESIGN_BACKLOG_V0.1.csv) — prioritized source, curriculum, redesign and release tasks.
+- [Crosswalk data dictionary](production/data/README.md) — interpretation notes and relationship counts.
+
+## Counting vertical slice — first review
+
+- [Counting slice gap review V0.1](vertical_slices/g1-counting-001/COUNTING_SLICE_GAP_REVIEW_V0.1_FA.md) — detailed source alignment and Evidence inconsistencies.
+- [Counting Stage Map V0.2](vertical_slices/g1-counting-001/STAGE_MAP_V0.2.json) — corrected skill-to-evidence assignments; design-only, not Runtime.
