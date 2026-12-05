@@ -93,4 +93,13 @@ class CurriculumPresentationTest {
         assertNotNull(featured)
         assertEquals("world-2", featured?.worldId)
     }
+
+    @Test
+    fun aLessonSpanningWorldBoundariesIsListedOnlyUnderItsPrimaryWorld() {
+        val crossWorldLesson = secondWorldLesson.copy(relatedSections = listOf(1, 12))
+
+        assertEquals(firstWorld, worldForLesson(curriculum, crossWorldLesson))
+        assertEquals(listOf(crossWorldLesson), lessonsForWorld(curriculum, firstWorld, listOf(crossWorldLesson)))
+        assertEquals(emptyList<LessonContent>(), lessonsForWorld(curriculum, secondWorld, listOf(crossWorldLesson)))
+    }
 }

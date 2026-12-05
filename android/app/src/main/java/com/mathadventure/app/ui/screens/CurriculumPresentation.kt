@@ -48,6 +48,18 @@ internal fun worldForLesson(
     lesson: LessonContent,
 ): CurriculumWorld? = worldForSections(curriculum, lesson.relatedSections.sorted())
 
+/**
+ * Each executable lesson has one primary world, determined by its earliest related section.
+ * This prevents a cross-section lesson from being duplicated under multiple world cards.
+ */
+internal fun lessonsForWorld(
+    curriculum: GradeCurriculumMap,
+    world: CurriculumWorld,
+    lessons: List<LessonContent>,
+): List<LessonContent> = lessons.filter { lesson ->
+    lesson.activityIds.isNotEmpty() && worldForLesson(curriculum, lesson)?.worldId == world.worldId
+}
+
 /** Picks the earliest world that actually owns an executable lesson, not merely the first world in the map. */
 internal fun featuredWorldForContent(
     curriculum: GradeCurriculumMap,
@@ -57,7 +69,9 @@ internal fun featuredWorldForContent(
     return curriculum.worlds.sortedBy { it.order }.firstOrNull { world ->
         val ownedSections = sectionsByWorld[world.worldId].orEmpty().map { it.sectionNumber }.toSet()
         lessons.any { lesson ->
-            lesson.activityIds.isNotEmpty() && lesson.relatedSections.any { it in ownedSections }
+            lesson.activityIds.isNotEmpty() &&
+                worldForLesson(curriculum, lesson)?.worldId == world.worldId &&
+                lesson.relatedSections.any { it in ownedSections }
         }
     } ?: curriculum.worlds.minByOrNull { it.order }
 }
