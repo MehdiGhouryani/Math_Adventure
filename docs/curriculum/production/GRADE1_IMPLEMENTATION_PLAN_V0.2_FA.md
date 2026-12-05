@@ -293,3 +293,14 @@
 - برای TOOL-001 بخش ۵ باید میان «ابزار پشتیبان نمایش مقدار» و «مهارت مستقل قابل سنجش» فرق گذاشته شود؛ برای DAT-001 باید معلوم شود Activity واقعاً خواندن دادهٔ دسته‌ای را می‌سنجد یا صرفاً تعداد را با چوب‌خط نشان می‌دهد.
 - گزارش WORLD_1_SOURCE_TRACE_DECISION_REVIEW_V0.1_FA.md و CSV همراه آن ثبت شدند. تمام تصمیم‌ها به‌صورت open_pdf_and_educator_review باقی مانده‌اند.
 - هیچ Section-Skill membership، Skill Graph edge، sourceTrace، Activity ID یا Progress در این مرحله تغییر نکرده است؛ 0.37 و پیشوند 0.38 دست‌نخورده‌اند.
+
+
+## ۱۲. Candidate مستقل برای انتقال CNT-002 — 2026-12-06
+
+- Activity Candidate با شناسه g1-counting-001-cnt002-transfer-a1 ساخته شد: انتخاب عدد کل یک مجموعهٔ تازهٔ چهار‌عضوی با پاسخ عددی ۴ و گزینه‌های ۳/۴/۵.
+- Candidate فقط MA-G1-CNT-002 را دارد؛ Answer Key آن numeric_value است و هیچ شناسهٔ لمس شیء یا معیار سرعت ندارد.
+- Stage Map V0.3 مرحلهٔ انتقال را به دو Activity و دو Attempt مستقل تقسیم می‌کند: a5 برای یکتایی لمس CNT-001 و Candidate تازه برای انتخاب تعداد کل CNT-002.
+- skillGrouping و activityRoles در V0.3 اضافه شد تا هر Activity دقیقاً با Skillهای خودش به Stage وصل شود؛ validator موجود تمام ۷ مرحله و ترتیب Activity را بررسی می‌کند.
+- اسکریپت validate_counting_cnt002_transfer_candidate.py فایل را با contracts/activity.schema.json می‌سنجد، خارج‌بودن از Pack فعال و قرارداد دو Attempt جدا را تأیید می‌کند و در CI اجرا می‌شود.
+- Candidate وضعیت design_draft_not_for_production دارد؛ شکاف CNT-002 بسته نشده و فقط پس از بازبینی آموزگار، Source Review، تست Runtime/دسترس‌پذیری و طرح Progress در Release مستقل پس از ۰٫۳۸ قابل بررسی است.
+- Pack 0.37، پیشوند 0.38، Activityهای فعال و Room v5 تغییر نکردند.

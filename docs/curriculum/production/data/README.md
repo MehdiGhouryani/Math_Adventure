@@ -35,3 +35,5 @@
 گزارش تحلیلی این موجودی در `docs/curriculum/reports/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1_FA.md` است. شمارهای Candidate با ۴۱ Activity موجود در Pack فعال جمع یا جایگزین نمی‌شوند.
 
 - `WORLD_1_SOURCE_TRACE_DECISIONS_V0.1.csv`: شش Activity بخش‌های ۳ و ۵، تمام ۱۶ هشدار کنترلی و تصمیم/مدرک لازم برای هرکدام.
+
+- Candidate مستقل انتقال CNT-002 پس از ۰٫۳۸: `../vertical_slices/g1-counting-001-cnt002-transfer-001/ACTIVITY_CANDIDATES_V0.1.json`؛ Stage Map طراحی V0.3 آن را به‌عنوان Attempt جداگانه ثبت می‌کند.

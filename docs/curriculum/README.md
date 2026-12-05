@@ -69,3 +69,9 @@ The `future_grade2/` directory is reference material only and is not included in
 
 - [Six-Activity Source Trace decision review V0.1](reports/WORLD_1_SOURCE_TRACE_DECISION_REVIEW_V0.1_FA.md) — maps all 16 control warnings to six Activity-level decisions, without speculative Section/Skill edits.
 - [Machine-readable six-Activity decisions](production/data/WORLD_1_SOURCE_TRACE_DECISIONS_V0.1.csv) — current Map/Graph/Source Register memberships, source evidence, rationale and exact verification gates.
+
+
+## Counting transfer candidate (CNT-002)
+
+- [CNT-002 transfer Activity Candidate V0.1](vertical_slices/g1-counting-001-cnt002-transfer-001/ACTIVITY_CANDIDATES_V0.1.json) — separate numeric total selection, design-only and outside the active Pilot Pack.
+- [Counting Stage Map V0.3](vertical_slices/g1-counting-001/STAGE_MAP_V0.3.json) — Stage 6 separates the CNT-001 unique-touch Attempt from the CNT-002 total-selection Attempt.
