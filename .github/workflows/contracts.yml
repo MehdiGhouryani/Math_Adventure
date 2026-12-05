@@ -48,6 +48,8 @@ jobs:
         run: python scripts/validate_lesson_stage_maps.py
       - name: Validate design-only CNT-002 transfer candidate
         run: python scripts/validate_counting_cnt002_transfer_candidate.py
+      - name: Validate World 1 printed-page source trace and Section 5 symbol boundary
+        run: python scripts/validate_world1_page_level_source_trace.py
       - name: Validate runtime activity order against the seven-stage map
         run: python scripts/test_stage_activity_order.py
       - name: Guard the canonical World 1 activity prefix for future pack expansion
