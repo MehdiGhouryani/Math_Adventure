@@ -267,15 +267,6 @@ private fun ActiveGradeNavigation(
                         }
                     }
                 },
-                onOpenReview = {
-                    if (uiState.isReviewMode) viewModel.finishReview()
-                    openingReviewActivityId = null
-                    reviewActionErrorMessage = null
-                    navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                        popUpTo(AppRoute.HOME) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                },
                 onOpenCurriculum = {
                     navController.navigate(AppRoute.CURRICULUM_MAP) {
                         popUpTo(AppRoute.HOME) { inclusive = false }
