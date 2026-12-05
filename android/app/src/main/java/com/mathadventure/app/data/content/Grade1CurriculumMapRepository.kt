@@ -64,6 +64,8 @@ class CurriculumMapRepository(
 
         val raw = context.assets.open(assetName).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(raw)
+        val gradeId = root.getString("gradeId")
+        val gradeLevel = root.getInt("gradeLevel")
         val summary = root.getJSONObject("coverageSummary")
         val worldsJson = root.getJSONArray("worlds")
         val worlds = (0 until worldsJson.length()).map { index ->
@@ -103,15 +105,33 @@ class CurriculumMapRepository(
         require(sections.size == summary.getInt("sectionCount")) { "Section count does not match coverage summary" }
         require(worlds.map { it.worldId }.distinct().size == worlds.size) { "Duplicate world ID" }
         require(worlds.map { it.order }.distinct().size == worlds.size) { "Duplicate world order" }
+        require(sections.isNotEmpty()) { "Curriculum must contain at least one section" }
         require(sections.map { it.sectionNumber }.distinct().size == sections.size) { "Duplicate section number" }
+        require(worlds.map { it.order }.sorted() == (1..worlds.size).toList()) {
+            "World order must be contiguous and start at one"
+        }
+        require(worlds.all { it.sectionStart > 0 && it.sectionEnd >= it.sectionStart }) {
+            "Invalid world section range"
+        }
         val worldIds = worlds.map { it.worldId }.toSet()
         require(sections.all { it.worldId in worldIds }) { "A section references an unknown world" }
+        val declaredSectionNumbers = worlds.flatMap { it.sectionStart..it.sectionEnd }
+        val actualSectionNumbers = sections.map { it.sectionNumber }
+        require(declaredSectionNumbers.distinct().size == declaredSectionNumbers.size) {
+            "World section ranges must not overlap"
+        }
+        require(declaredSectionNumbers.toSet() == actualSectionNumbers.toSet()) {
+            "World section ranges must cover every section exactly once"
+        }
+        val worldById = worlds.associateBy { it.worldId }
+        require(sections.all { section ->
+            val world = worldById.getValue(section.worldId)
+            section.sectionNumber in world.sectionStart..world.sectionEnd
+        }) { "Section is outside its owning world range" }
         require(sections.all { it.printedPageStart > 0 && it.printedPageEnd >= it.printedPageStart }) {
             "Invalid printed page range"
         }
 
-        val gradeId = root.optString("gradeId").takeIf { it.isNotBlank() } ?: expectedGradeId
-        val gradeLevel = root.optInt("gradeLevel", expectedGradeLevel)
         require(gradeId == expectedGradeId) { "Curriculum gradeId does not match its manifest" }
         require(gradeLevel == expectedGradeLevel) { "Curriculum gradeLevel does not match its manifest" }
 
@@ -125,8 +145,8 @@ class CurriculumMapRepository(
             pilotActivityCount = summary.optInt("pilotActivityCount", 0),
             skillsWithDraftActivities = summary.optInt("skillsWithDraftActivities", 0),
             skillsWithoutActivities = summary.optInt("skillsWithoutActivities", 0),
-            worlds = worlds,
-            sections = sections,
+            worlds = worlds.sortedBy { it.order },
+            sections = sections.sortedBy { it.sectionNumber },
             gradeId = gradeId,
             gradeLevel = gradeLevel,
         )
