@@ -1,10 +1,16 @@
 package com.mathadventure.app.data.content
 
 import android.content.Context
+import org.json.JSONArray
 import org.json.JSONObject
 
-/** Source-traceable Grade 1 roadmap. The source blueprint and content remain draft until educator review. */
-data class Grade1CurriculumMap(
+/**
+ * Grade-neutral curriculum roadmap.
+ *
+ * The data shape deliberately avoids assumptions about a fixed number of worlds or sections.
+ * Individual grade manifests choose the curriculum asset for their grade.
+ */
+data class GradeCurriculumMap(
     val sourceVersion: String,
     val status: String,
     val importantNoteFa: String,
@@ -16,7 +22,11 @@ data class Grade1CurriculumMap(
     val skillsWithoutActivities: Int,
     val worlds: List<CurriculumWorld>,
     val sections: List<CurriculumSection>,
+    val gradeId: String = "grade-1",
+    val gradeLevel: Int = 1,
 )
+
+typealias Grade1CurriculumMap = GradeCurriculumMap
 
 data class CurriculumWorld(
     val worldId: String,
@@ -41,15 +51,25 @@ data class CurriculumSection(
     val statusLabelFa: String,
 )
 
-class Grade1CurriculumMapRepository(private val context: Context) {
-    fun load(): Grade1CurriculumMap {
-        val raw = context.assets.open(ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
+class CurriculumMapRepository(
+    private val context: Context,
+    private val assetName: String,
+    private val expectedGradeId: String,
+    private val expectedGradeLevel: Int,
+) {
+    fun load(): GradeCurriculumMap {
+        require(assetName.isNotBlank()) { "Curriculum asset name must not be blank" }
+        require(expectedGradeId.matches(Regex("grade-[1-6]"))) { "Invalid expected grade ID" }
+        require(expectedGradeLevel in 1..6) { "Invalid expected grade level" }
+
+        val raw = context.assets.open(assetName).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(raw)
         val summary = root.getJSONObject("coverageSummary")
         val worldsJson = root.getJSONArray("worlds")
         val worlds = (0 until worldsJson.length()).map { index ->
             val item = worldsJson.getJSONObject(index)
             val range = item.getJSONArray("sectionRange")
+            require(range.length() == 2) { "World sectionRange must contain exactly two values" }
             CurriculumWorld(
                 worldId = item.getString("worldId"),
                 order = item.getInt("order"),
@@ -64,6 +84,7 @@ class Grade1CurriculumMapRepository(private val context: Context) {
         val sections = (0 until sectionsJson.length()).map { index ->
             val item = sectionsJson.getJSONObject(index)
             val pages = item.getJSONArray("printedPages")
+            require(pages.length() == 2) { "Section printedPages must contain exactly two values" }
             CurriculumSection(
                 sectionNumber = item.getInt("sectionNumber"),
                 printedPageStart = pages.getInt(0),
@@ -78,27 +99,51 @@ class Grade1CurriculumMapRepository(private val context: Context) {
             )
         }
 
-        require(worlds.size == 5) { "Grade 1 curriculum map must contain five worlds" }
+        require(worlds.isNotEmpty()) { "Curriculum must contain at least one world" }
         require(sections.size == summary.getInt("sectionCount")) { "Section count does not match coverage summary" }
+        require(worlds.map { it.worldId }.distinct().size == worlds.size) { "Duplicate world ID" }
+        require(worlds.map { it.order }.distinct().size == worlds.size) { "Duplicate world order" }
         require(sections.map { it.sectionNumber }.distinct().size == sections.size) { "Duplicate section number" }
+        val worldIds = worlds.map { it.worldId }.toSet()
+        require(sections.all { it.worldId in worldIds }) { "A section references an unknown world" }
+        require(sections.all { it.printedPageStart > 0 && it.printedPageEnd >= it.printedPageStart }) {
+            "Invalid printed page range"
+        }
 
-        return Grade1CurriculumMap(
+        val gradeId = root.optString("gradeId").takeIf { it.isNotBlank() } ?: expectedGradeId
+        val gradeLevel = root.optInt("gradeLevel", expectedGradeLevel)
+        require(gradeId == expectedGradeId) { "Curriculum gradeId does not match its manifest" }
+        require(gradeLevel == expectedGradeLevel) { "Curriculum gradeLevel does not match its manifest" }
+
+        return GradeCurriculumMap(
             sourceVersion = root.getString("sourceVersion"),
             status = root.getString("status"),
-            importantNoteFa = root.getString("importantNoteFa"),
+            importantNoteFa = root.optString("importantNoteFa"),
             sectionCount = summary.getInt("sectionCount"),
-            skillCount = summary.getInt("skillCount"),
-            pilotLessonCount = summary.getInt("pilotLessonCount"),
-            pilotActivityCount = summary.getInt("pilotActivityCount"),
-            skillsWithDraftActivities = summary.getInt("skillsWithDraftActivities"),
-            skillsWithoutActivities = summary.getInt("skillsWithoutActivities"),
+            skillCount = summary.optInt("skillCount", 0),
+            pilotLessonCount = summary.optInt("pilotLessonCount", 0),
+            pilotActivityCount = summary.optInt("pilotActivityCount", 0),
+            skillsWithDraftActivities = summary.optInt("skillsWithDraftActivities", 0),
+            skillsWithoutActivities = summary.optInt("skillsWithoutActivities", 0),
             worlds = worlds,
             sections = sections,
+            gradeId = gradeId,
+            gradeLevel = gradeLevel,
         )
     }
 
-    private fun org.json.JSONArray.stringList(): List<String> =
+    private fun JSONArray.stringList(): List<String> =
         (0 until length()).map { getString(it) }
+}
+
+/** Backward-compatible Grade 1 facade; newer grades use CurriculumMapRepository via their manifest. */
+class Grade1CurriculumMapRepository(private val context: Context) {
+    fun load(): Grade1CurriculumMap = CurriculumMapRepository(
+        context = context,
+        assetName = ASSET_NAME,
+        expectedGradeId = "grade-1",
+        expectedGradeLevel = 1,
+    ).load()
 
     companion object {
         private const val ASSET_NAME = "grade1_curriculum_map.v1.json"
