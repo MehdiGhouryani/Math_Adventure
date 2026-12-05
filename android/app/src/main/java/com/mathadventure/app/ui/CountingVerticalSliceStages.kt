@@ -186,41 +186,39 @@ internal fun HandsOnStageContent(countedIds: List<String>, onTap: (String) -> Un
 }
 
 @Composable
-internal fun VisualModelStageContent() {
-    Text("برای هر برگ، یک خانه", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
+internal fun VisualModelStageContent(answer: Int, onChoose: (Int) -> Unit) {
+    Text("قاب پنج‌خانه‌ای و مدل انگشتان را با هم ببین.", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
-        "پنج برگ تازه را در قاب پنج‌خانه‌ای می‌بینیم. هر خانهٔ پر، یکی از برگ‌ها را نشان می‌دهد.",
+        "هر خانه یک برگ را نشان می‌دهد و پنج انگشت هم همان مقدار را بازنمایی می‌کنند.",
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
     FiveFrame(filledCount = 5, assetId = "leaf.token")
-    Text("یک نمایش دیگر با انگشتان", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
     FingerModel(raisedFingers = 5)
-    Text(
-        "قاب پنج‌خانه‌ای و مدل پنج انگشت، دو نمایش برای مقدار پنج هستند.",
-        style = MaterialTheme.typography.bodySmall,
-        textAlign = TextAlign.Center,
-        color = AdventurePalette.muted,
-    )
+    Text("این دو نمایش چه تعداد را نشان می‌دهند؟", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
+    NumberChoiceRow(values = listOf(4, 5, 6), selected = answer, enabled = answer != 5, onChoose = onChoose)
+    when {
+        answer == 5 -> FeedbackNotice("درست است؛ قاب و انگشتان هر دو مقدار پنج را نشان می‌دهند.", success = true)
+        answer > 0 -> FeedbackNotice("خانه‌های پر و انگشتان را دوباره با هم مقایسه کن.", success = false)
+    }
 }
 
 @Composable
-internal fun SymbolStageContent() {
-    Text("عدد آخر چه چیزی را نشان می‌دهد؟", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
+internal fun SymbolStageContent(answer: Int, onChoose: (Int) -> Unit) {
+    Text("حالا مقدار را به نماد عددی پیوند بده.", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
-        "وقتی پنج برگ را در قاب دیدیم، عددی که در پایان می‌گوییم تعداد همهٔ برگ‌ها را نشان می‌دهد.",
+        "به پنج برگ در قاب نگاه کن؛ کدام عدد نام تعداد کل این مجموعه است؟",
         style = MaterialTheme.typography.bodyMedium,
         color = AdventurePalette.ink,
     )
-    PersianNumeralCard(value = 5, quantityLabel = "پنج برگ در همه")
-    Surface(color = AdventurePalette.softBlue, shape = RoundedCornerShape(16.dp)) {
-        Text(
-            "عدد ۵ را می‌خوانیم: پنج. این عدد نام تعداد کل این مجموعه است.",
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = AdventurePalette.ink,
-            textAlign = TextAlign.Center,
-        )
+    FiveFrame(filledCount = 5, assetId = "leaf.token")
+    NumberChoiceRow(values = listOf(4, 5, 6), selected = answer, enabled = answer != 5, onChoose = onChoose)
+    when {
+        answer == 5 -> {
+            FeedbackNotice("آفرین؛ نماد ۵ تعداد پنج برگ را نشان می‌دهد.", success = true)
+            PersianNumeralCard(value = 5, quantityLabel = "پنج برگ در همه")
+        }
+        answer > 0 -> FeedbackNotice("تعداد برگ‌ها را دوباره ببین و نماد مناسب را پیدا کن.", success = false)
     }
 }
 
@@ -312,6 +310,8 @@ internal fun TransferStageContent(
 internal fun EvidenceStageContent(
     countingTouchesComplete: Boolean,
     transferTouchesComplete: Boolean,
+    visualModelComplete: Boolean,
+    symbolMatchComplete: Boolean,
     guidedRecognitionComplete: Boolean,
     hintCount: Int,
     guidedWrongAttempts: Int,
@@ -326,6 +326,16 @@ internal fun EvidenceStageContent(
         title = "CNT-001 · شمردن هر شیء یک‌بار",
         description = "دو موقعیت مستقل: چهار مهره در تجربهٔ عینی و پنج برگ در انتقال. هر دو باید کامل شوند.",
         complete = countingTouchesComplete && transferTouchesComplete,
+    )
+    EvidenceItem(
+        title = "CNT-002 · انتخاب تعداد از بازنمایی دیداری",
+        description = "پاسخ به پرسش تعداد کل با استفاده از قاب پنج‌خانه‌ای و مدل پنج انگشت.",
+        complete = visualModelComplete,
+    )
+    EvidenceItem(
+        title = "CNT-002 · پیوند مقدار با نماد ۵",
+        description = "انتخاب نماد عددی پنج برای مجموعهٔ پنج‌تایی برگ‌ها.",
+        complete = symbolMatchComplete,
     )
     EvidenceItem(
         title = "CNT-003 · تشخیص سریع مقدار کوچک",
