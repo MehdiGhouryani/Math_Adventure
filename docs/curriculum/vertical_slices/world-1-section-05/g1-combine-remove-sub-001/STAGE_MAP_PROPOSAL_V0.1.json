@@ -421,8 +421,10 @@
           "MA-G1-PAT-001"
         ],
         "notEvidenceForSkillIds": [
+          "MA-G1-PRO-001",
           "MA-G1-ADD-001",
-          "MA-G1-SUB-001"
+          "MA-G1-SUB-001",
+          "MA-G1-TOOL-001"
         ],
         "isOptional": true,
         "evidencePlanFa": "فقط Attempt مربوط به PAT-001 ثبت می‌شود؛ این پاسخ شاهد انتقال جمع یا تفریق نیست."
@@ -441,8 +443,10 @@
           "MA-G1-TOOL-002"
         ],
         "notEvidenceForSkillIds": [
+          "MA-G1-PRO-001",
           "MA-G1-ADD-001",
-          "MA-G1-SUB-001"
+          "MA-G1-SUB-001",
+          "MA-G1-TOOL-001"
         ],
         "isOptional": true,
         "evidencePlanFa": "شاهد ساخت شکل و استفاده از ابزار جداگانه ثبت می‌شود؛ پاسخ به ADD-001 یا SUB-001 نسبت داده نمی‌شود."
@@ -460,8 +464,10 @@
           "MA-G1-DAT-001"
         ],
         "notEvidenceForSkillIds": [
+          "MA-G1-PRO-001",
           "MA-G1-ADD-001",
-          "MA-G1-SUB-001"
+          "MA-G1-SUB-001",
+          "MA-G1-TOOL-001"
         ],
         "isOptional": true,
         "evidencePlanFa": "فقط شاهد خواندن چوب‌خط DAT-001 ثبت می‌شود و انتقال جمع/تفریق را نشان نمی‌دهد."
