@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_pedagogical_alignment import audit_pack  # noqa: E402
+from validate_lesson_stage_maps import validate_interaction_sequences  # noqa: E402
 
 
 class PedagogicalAlignmentAuditTests(unittest.TestCase):
@@ -619,6 +620,43 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertTrue(integration["preserveEarlierReleases"])
         self.assertFalse(integration["migrateAttemptsOrDrafts"])
         self.assertFalse(integration["roomSchemaChange"])
+
+    def test_world1_shapes_data_sequence_keeps_separate_attempts(self):
+        schema = json.loads(
+            (ROOT / "contracts" / "lesson-stage-map.schema.json").read_text(encoding="utf-8")
+        )
+        stage_map_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-04"
+            / "g1-shapes-data-001" / "STAGE_MAP_PROPOSAL_V0.1.json"
+        )
+        stage_map = json.loads(stage_map_path.read_text(encoding="utf-8"))
+        Draft202012Validator(schema).validate(stage_map)
+
+        guided = next(stage for stage in stage_map["stages"] if stage["key"] == "guided_practice")
+        expected_order = ["g1-shapes-data-001-a4", "g1-shapes-data-001-a6"]
+        self.assertEqual(guided["activityIds"], expected_order)
+        self.assertEqual(guided["interaction"]["sequence"], expected_order)
+        self.assertIs(guided["interaction"]["eachRequiresSeparateAttempt"], True)
+        validate_interaction_sequences(stage_map, stage_map_path)
+
+        reversed_map = json.loads(json.dumps(stage_map))
+        reversed_guided = next(
+            stage for stage in reversed_map["stages"] if stage["key"] == "guided_practice"
+        )
+        reversed_guided["interaction"]["sequence"] = list(reversed(expected_order))
+        with self.assertRaises(SystemExit):
+            validate_interaction_sequences(reversed_map, stage_map_path)
+
+        merged_attempt_map = json.loads(json.dumps(stage_map))
+        merged_guided = next(
+            stage for stage in merged_attempt_map["stages"] if stage["key"] == "guided_practice"
+        )
+        merged_guided["interaction"]["eachRequiresSeparateAttempt"] = False
+        with self.assertRaises(Exception):
+            Draft202012Validator(schema).validate(merged_attempt_map)
+        with self.assertRaises(SystemExit):
+            validate_interaction_sequences(merged_attempt_map, stage_map_path)
+
 
 if __name__ == "__main__":
     unittest.main()

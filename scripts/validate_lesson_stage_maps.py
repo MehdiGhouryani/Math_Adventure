@@ -162,6 +162,26 @@ def validate_skill_grouping(document: dict, path: Path, valid_skill_ids: set[str
         fail(f"{path.name}: review card Skill IDs differ from independentReviewSkillIds")
 
 
+def validate_interaction_sequences(document: dict, path: Path) -> None:
+    """Keep ordered multi-Activity stages explicit and independently assessed."""
+    for stage in document["stages"]:
+        interaction = stage.get("interaction", {})
+        sequence = interaction.get("sequence")
+        if sequence is None:
+            continue
+        activity_ids = stage.get("activityIds", [])
+        if sequence != activity_ids:
+            fail(
+                f"{path.name}: interaction sequence must exactly match Activity order "
+                f"at stage {stage['key']}"
+            )
+        if interaction.get("eachRequiresSeparateAttempt") is not True:
+            fail(
+                f"{path.name}: every Activity in ordered sequence {stage['key']} "
+                "must have an independent Attempt"
+            )
+
+
 def main() -> int:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
@@ -209,6 +229,7 @@ def main() -> int:
                     fail(f"{path.name}: expectedTotal differs from objectIds length at stage {stage['step']}")
 
         validate_skill_grouping(document, path, skill_ids, activity_catalog)
+        validate_interaction_sequences(document, path)
 
         manifest = path.parent / "ASSET_MANIFEST_V0.1.csv"
         if manifest.exists():
