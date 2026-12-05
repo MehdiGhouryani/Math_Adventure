@@ -11,6 +11,8 @@ data class GradeSubjectManifest(
     val expectedPackId: String,
     val expectedContentReleaseId: String,
     val expectedContentSchemaVersion: String,
+    val expectedSkillGraphId: String,
+    val expectedSkillGraphSchemaVersion: String,
     val curriculumVersionId: String,
     val contentStatus: String,
 )
@@ -64,6 +66,8 @@ object GradeContentManifestParser {
                 expectedPackId = packId,
                 expectedContentReleaseId = item.getString("expectedContentReleaseId"),
                 expectedContentSchemaVersion = item.getString("expectedContentSchemaVersion"),
+                expectedSkillGraphId = item.getString("expectedSkillGraphId"),
+                expectedSkillGraphSchemaVersion = item.getString("expectedSkillGraphSchemaVersion"),
                 curriculumVersionId = item.getString("curriculumVersionId"),
                 contentStatus = item.getString("contentStatus"),
             )
@@ -76,6 +80,8 @@ object GradeContentManifestParser {
             it.titleFa.isNotBlank() && it.contentPackAssetName.isNotBlank() &&
                 it.skillGraphAssetName.isNotBlank() && it.expectedContentReleaseId.isNotBlank() &&
                 it.expectedContentSchemaVersion.isNotBlank() &&
+                it.expectedSkillGraphId.isNotBlank() &&
+                it.expectedSkillGraphSchemaVersion.isNotBlank() &&
                 it.curriculumVersionId == curriculumVersionId
         }) { "Subject manifest contains an incomplete or mismatched curriculum reference" }
 
@@ -137,6 +143,16 @@ class GradeRuntimeRepository(
         ).load()
 
         val skillGraphRepository = SkillGraphRepository(context, subject.skillGraphAssetName)
+        val skillGraph = skillGraphRepository.load()
+        require(skillGraph.graphId == subject.expectedSkillGraphId) {
+            "Skill graph ID does not match the selected grade manifest"
+        }
+        require(skillGraph.schemaVersion == subject.expectedSkillGraphSchemaVersion) {
+            "Skill graph schema version does not match the selected grade manifest"
+        }
+        require(skillGraph.curriculumVersionId == manifest.curriculumVersionId) {
+            "Skill graph curriculum version does not match the selected grade manifest"
+        }
         val contentRepository = PilotContentRepository(
             context = context,
             skillGraphRepository = skillGraphRepository,
