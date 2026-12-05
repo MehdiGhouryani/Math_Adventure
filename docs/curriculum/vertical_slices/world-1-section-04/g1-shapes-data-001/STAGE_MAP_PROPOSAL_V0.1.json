@@ -401,7 +401,8 @@
         "isOptional": true,
         "countsAsSkillEvidence": false,
         "evidencePolicy": "practice_only_no_skill_evidence",
-        "progressPolicyFa": "این کارت در صورت اجرا صرفاً تمرین اختیاری است؛ Attempt احتمالی آن نباید برای به‌روزرسانی DAT-001، Progress، Completion، انتقال یا Mastery استفاده شود."
+        "progressPolicyFa": "این کارت در صورت اجرا صرفاً تمرین اختیاری است؛ Attempt احتمالی آن نباید برای به‌روزرسانی DAT-001، Progress، Completion، انتقال یا Mastery استفاده شود.",
+        "evidencePlanFa": "این کارت هیچ Skill Evidence، Progress، Completion یا Transfer Evidence تولید نمی‌کند. پاسخ و تمرین a6 صرفاً practice-only است؛ شاهد اصلی DAT-001 از Activity a4 می‌آید."
       }
     ]
   }
