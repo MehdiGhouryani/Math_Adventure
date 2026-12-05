@@ -540,3 +540,20 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - قرارداد ایستای مخزن و تست Compose موجود حفظ شدند؛ تست حذف یا تضعیف نشد.
 - ممیزی هم‌زمان World 1: ۱۲ یافتهٔ تشخیصی (۹ high-review، ۳ review)، صفر خطای Trace ساختاری و یک چرخهٔ Skill Graph. ممیز Source-section مستقل ۱۶ اختلاف Skill/Section در بخش‌های ۳ و ۵ نشان می‌دهد. این اختلاف‌ها برای تطبیق منبع/نظر متخصص باز می‌مانند.
 - Android build در اجرای قبلی موفق شده بود؛ اجرای جدید برای تأیید JUnit و Emulator در انتظار نتیجه است.
+
+## StageMap و مرزبندی شواهد World 1 — 2026-12-05
+
+**HEAD بررسی‌شده:** defd16c68521bbc9933ce6307f97101da7874def  
+**Contracts:** [Run #47515352643](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352643) — **PASS**  
+**Android build:** [Run #47515352634](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352634) — job اصلی **PASS**؛ Room/Compose/Accessibility instrumentation جداگانه هنوز در حال اجراست.
+
+- پنج StageMap هفت‌مرحله‌ای در همان Contracts اجرا و PASS شدند: pattern construction (۱ Skill)، compare sets (۲ Skill)، number build (۷ Skill)، shapes/data (۶ Skill) و combine/remove (۸ Skill).
+- PA-01 / g1-number-build-001: مسیر اصلی به NUM-003، NUM-007 و TOOL-001 محدود شده؛ GEO/DAT در سه کارت مرور مستقل و اختیاری تعریف شده‌اند.
+- PA-03 / g1-compare-sets-001: مسیر اصلی فقط CNT-005 را می‌سنجد؛ DataGrid/DAT-002 به مرور اختیاری جدا منتقل شده و پاسخ آن شاهد مقایسه نیست.
+- PA-02 / g1-combine-remove-001: Candidateهای تفریق عینی/هدایت‌شده/انتقال در StageMap با Activityهای فعلی پیوند داده شده‌اند؛ PRO/ADD/SUB/TOOL مسیر اصلی و PAT/GEO/DAT مرور مستقل‌اند.
+- PA-07 / g1-shapes-data-001: دو Activity دادهٔ DAT-001 در تمرین هدایت‌شده به ترتیب صریح و Attempt/Feedback مستقل ثبت شده‌اند؛ DAT-002 انتقال دادهٔ جداست.
+- Validator از این پس Pilot Pack و دو نوع Candidate را در یک کاتالوگ شناسهٔ یکتا می‌خواند و یکتایی Activity، Stage واقعی، تطبیق Skill نقش با دادهٔ Activity، جدایی Evidence اصلی از Review و عدم‌هم‌پوشانی کارت‌ها را کنترل می‌کند.
+- Android job اصلی روی همین SHA شامل Gradle JUnit، Lint، compile tests، Debug/Release APK، SHA-256، upload و Room KSP schema registration را با موفقیت گذرانده است. آزمون Emulator روی همین SHA در job جدا در حال اجراست.
+- تست دسترس‌پذیری کنترل «روش پیشنهادی» در commit 65895591 با performScrollTo() پیش از کلیک اصلاح شد؛ Android job اصلی آن SHA موفق بوده، ولی Emulator run #47514032923 هنوز نتیجهٔ نهایی ندارد. این اصلاح هنوز از نظر تعامل واقعی روی Emulator تأییدشده محسوب نمی‌شود.
+
+**قید انتشار:** تمام StageMapها design_draft_not_for_production هستند. هیچ Activity به Pack فعال اضافه، حذف یا جابه‌جا نشده؛ ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Session/Progress و Room v5 حفظ شده‌اند. PDF رسمی چاپ شانزدهم و راهنمای معلم در این ممیزی مستقلاً صفحه‌به‌صفحه بررسی نشده‌اند؛ تأیید آموزگار و QA دستگاهی هنوز باز است.

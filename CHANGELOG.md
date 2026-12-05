@@ -435,3 +435,14 @@
 
 - ترتیب modifier کنترل «روش پیشنهادی» اصلاح شد تا stateDescription باز/بسته روی همان گره دارای click action قرار بگیرد؛ کنترل همچنان یک مسیر لمس و حداقل هدف ۴۸dp دارد.
 - Contracts روی commit `a604470` PASS شد. Android workflow #47426542242 هنگام ثبت این تغییرات هنوز در حال اجرا بود؛ نتیجهٔ Emulator تا تکمیل workflow اعلام نمی‌شود.
+
+## StageMapهای قابل‌اعتبارسنجی برای چهار یافتهٔ World 1 — 2026-12-05
+
+- برای g1-number-build-001، مسیر اصلی NUM-003/NUM-007/TOOL-001 از کارت‌های مرور مستقل GEO/DAT جدا شد؛ Evidence پایانی فقط مهارت‌های اصلی/پشتیبان را جمع می‌کند.
+- برای g1-compare-sets-001، CNT-005 هدف اصلی شد و DataGrid/DAT-002 به مرور اختیاری منتقل شد؛ بازنمایی دیداری به‌جای سنجش DAT، نمایش بدون Attempt از جفت‌های متناظر است.
+- برای g1-combine-remove-001، StageMap به activityRoles و skillGrouping مجهز شد؛ سه Candidate تفریق در hands_on/guided_practice/transfer پیوند داده شدند و مرورهای PAT/GEO/DAT از Evidence اصلی جدا شدند.
+- برای g1-shapes-data-001، ترتیب چوب‌خط و دسته‌بندی در guided practice صریح شد؛ هر Activity Attempt/Feedback مستقل دارد و DAT-002 انتقال داده جدا باقی می‌ماند.
+- validate_lesson_stage_maps.py Pilot Pack، ACTIVITY_CANDIDATES_V0.1.json و STORY_MANIPULATION_CANDIDATE_V0.1.json را در یک کاتالوگ می‌خواند و یکتایی شناسه، Stage منبع، Skill نقش، Evidence اصلی و استقلال Review را کنترل می‌کند.
+- تست StageMap تفریق به‌روزرسانی شد تا مهارت‌های مستقل Review را از Evidence اصلی جدا کند؛ این تغییر مانع برگشت ناخواستهٔ همان اختلاط مهارتی در قرارداد تست می‌شود.
+- Contracts [Run #47515352643](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352643) روی defd16c **PASS**؛ Android job اصلی [Run #47515352634](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352634) **PASS**؛ Room/Compose/Accessibility instrumentation در job جداگانه هنوز در حال اجراست.
+- هیچ Candidate وارد Runtime نشد؛ ۴۱ Activity، ۴۹ Stage، v0.37، Progress و Room v5 حفظ شدند. تأیید منبع چاپ جاری و آموزگار همچنان باز است.

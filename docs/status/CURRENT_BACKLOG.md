@@ -242,3 +242,18 @@ SHA آخرین کدِ مبنای این ممیزی: `0d546a3802e017f36aae7ca0987
 ## ۶. موارد خارج از دامنهٔ فعال
 
 Backend، Auth/OTP، حساب والد، CMS، Remote Sync، PostgreSQL، فروشگاه/سکه، Streak روزانه، Leaderboard، گزارش والد و سختی تطبیقی خودکار تا تصویب ADR/نیاز محصولی مستقل Deferred باقی می‌مانند.
+
+## پیشرفت StageMapهای World 1 — 2026-12-05
+
+چهار شکاف ساختاری PA-01، PA-02، PA-03 و PA-07 اکنون StageMapهای هفت‌مرحله‌ای و Draft قابل‌اعتبارسنجی دارند:
+
+| یافته | طراحی تکمیل‌شده در Draft | گیت باز |
+|---|---|---|
+| PA-01 — ساخت پنج | تفکیک NUM-003/NUM-007/TOOL-001 از مرور اختیاری GEO/DAT | PDF/راهنمای معلم، آموزگار، UX مرور اختیاری و حفظ cursor در Release آینده |
+| PA-02 — ترکیب/برداشتن | آموزش عینی و هدایت‌شدهٔ SUB-001 پیش از انتقال؛ PAT/GEO/DAT در مرور مستقل | بررسی renderer و تعامل واقعی، منبع/آموزگار، پذیرش Candidate و سازگاری Release |
+| PA-03 — مقایسهٔ مجموعه‌ها | CNT-005 مسیر اصلی؛ DataGrid/DAT-002 مرور اختیاری مستقل | پذیرش آموزشی، UX مرور و سیاست حفظ Session/Progress |
+| PA-07 — شکل‌ها و داده | ترتیب دو Activity مستقل DAT-001، Attempt/Feedback جدا و انتقال DAT-002 | بازبینی آموزگار، آزمون صفحه/دسترس‌پذیری و تأیید منبع |
+
+scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم برای Pilot Pack و هم Candidateهای مجزا بررسی می‌کند. Contracts روی HEAD defd16c، هر پنج StageMap را PASS کرده است.
+
+**وضعیت موارد:** این پیشرفت به معنی بستن PAها یا تأیید آموزشی نیست. همهٔ نقشه‌ها فقط Design Draft خارج از Runtime هستند. P0 منبع و آموزگار، Emulator/TalkBack، و طراحی مهاجرت/Resume برای Release بعدی همچنان باز می‌مانند. Release v0.37، پیشوند ۴۱ Activity، Sessionها، Attemptها و Room v5 بدون تغییرند.

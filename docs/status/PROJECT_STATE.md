@@ -1,6 +1,15 @@
 # وضعیت رسمی پروژه — Math Adventure v0.37.0
 
-آخرین به‌روزرسانی: 2026-12-04
+آخرین به‌روزرسانی: 2026-12-05
+
+### StageMapهای World 1 و گیت شواهد — 2026-12-05
+
+- چهار StageMap هفت‌مرحله‌ای برای PA-01، PA-02، PA-03 و PA-07 اضافه/بازطراحی شدند؛ Candidateها همچنان Draft و خارج از Runtime هستند.
+- مسیر ساخت پنج مهارت‌های NUM-003/NUM-007/TOOL-001 را از مرور GEO/DAT جدا می‌کند؛ مقایسهٔ مجموعه‌ها CNT-005 را از DataGrid/DAT-002 جدا می‌کند؛ ترکیب/برداشتن آموزش SUB-001 را پیش از انتقال قرار می‌دهد؛ shapes-data Attemptهای چوب‌خط و دسته‌بندی را مستقل نگه می‌دارد.
+- Validator مشترک اکنون از Pilot Pack و Candidate Catalog استفاده می‌کند و Stage واقعی Activity، Skill IDs، uniqueness و عدم‌هم‌پوشانی Evidence/Review را کنترل می‌کند.
+- Contracts [Run #47515352643](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352643) روی defd16c **PASS**؛ Android job اصلی [Run #47515352634](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352634) **PASS** (JUnit/Lint/Compile/Debug+Release APK/Room KSP). Emulator instrumentation همچنان در حال اجراست و PASS محسوب نمی‌شود.
+- Source PDF چاپ جاری و راهنمای معلم مستقلاً بررسی نشده‌اند؛ تأیید آموزگار، TalkBack/دستگاه واقعی و طراحی سازگاری Resume در Release بعدی باز است.
+- Runtime بدون تغییر: ۷ درس، ۴۱ Activity، ۴۹ Stage، Content Release v0.37 و Room v5.
 
 ### پیگیری ممیزی معنایی و حفاظت Progress — 2026-12-04
 
