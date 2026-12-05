@@ -145,6 +145,33 @@ def main() -> None:
             instruction = activity.get("instruction", {}).get("textFa")
             if prompt_question is not None and prompt_question != instruction:
                 fail(f"{activity['activityId']}: child instruction differs from the Renderer question")
+            interaction = activity.get("interaction", {})
+            prompt = interaction.get("promptData", {})
+            expected = activity.get("answerKey", {}).get("expected")
+            options = prompt.get("answerOptions")
+            if isinstance(options, list) and expected not in options:
+                fail(f"{activity['activityId']}: expected answer is not offered by the Renderer")
+            interaction_type = interaction.get("type")
+            calculated = None
+            if interaction_type == "combine_groups":
+                calculated = prompt.get("firstCount", 0) + prompt.get("secondCount", 0)
+            elif interaction_type == "remove_objects":
+                calculated = prompt.get("totalCount", 0) - prompt.get("removedCount", 0)
+            elif interaction_type == "count_objects":
+                calculated = prompt.get("objectCount")
+            elif interaction_type == "data_grid":
+                target = prompt.get("targetCategoryId")
+                calculated = next((item.get("count") for item in prompt.get("categories", []) if item.get("categoryId") == target), None)
+            elif interaction_type == "compare_lengths":
+                left, right = prompt.get("leftLengthUnits"), prompt.get("rightLengthUnits")
+                if left is not None and right is not None:
+                    calculated = "equal" if left == right else "left_longer" if left > right else "right_longer"
+            elif interaction_type == "compare_sets":
+                left, right = prompt.get("leftCount"), prompt.get("rightCount")
+                if left is not None and right is not None:
+                    calculated = "equal" if left == right else "left_more" if left > right else "right_more"
+            if calculated is not None and calculated != expected:
+                fail(f"{activity['activityId']}: expected answer {expected!r} disagrees with authored interaction data ({calculated!r})")
         for field, label in (
             ("correctTextFa", "correct feedback"),
             ("incorrectTextFa", "incorrect feedback"),
