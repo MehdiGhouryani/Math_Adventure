@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-shapes-data-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      4
+    ],
+    "printedPages": [
+      22,
+      28
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "بخش ۴ و صفحات ۲۲ تا ۲۸ از Source Trace فعلی Pilot Pack و Source Coverage Register ثبت شده‌اند. PDF اصلی چاپ شانزدهم و راهنمای معلم در این ممیزی مستقلاً دریافت و صفحه‌به‌صفحه بررسی نشده‌اند؛ این طرح انتساب محتوا به تمرین مشخص کتاب را تأیید نمی‌کند."
+  },
+  "skillIds": [
+    "MA-G1-GEO-001",
+    "MA-G1-GEO-002",
+    "MA-G1-GEO-003",
+    "MA-G1-DAT-001",
+    "MA-G1-DAT-002",
+    "MA-G1-TOOL-002"
+  ],
+  "objectiveFa": "این درس دو رشتهٔ روشن و مستقل دارد: شناخت و ساخت شکل‌های ساده (GEO-001/002/003 با TOOL-002 پشتیبان) و مشاهده/سازمان‌دهی داده (DAT-001/002). در Stage تمرین هدایت‌شده، تکمیل چوب‌خط و دسته‌بندی اشیا دو Activity با Attempt و بازخورد مستقل‌اند؛ پاسخ یکی جای دیگری را نمی‌گیرد.",
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-GEO-001",
+      "MA-G1-GEO-002",
+      "MA-G1-GEO-003",
+      "MA-G1-DAT-001",
+      "MA-G1-DAT-002"
+    ],
+    "supportingSkillIds": [
+      "MA-G1-TOOL-002"
+    ],
+    "independentReviewSkillIds": []
+  },
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "releaseIntegration": {
+    "target": "post-0.38-release-proposal",
+    "preserveEarlierReleases": true,
+    "migrateAttemptsOrDrafts": false,
+    "roomSchemaChange": false,
+    "noteFa": "این StageMap یک طرح آموزشی برای Release آینده است. هیچ Activity، Stage، Skill، ترتیب ۴۱ Activity یا Progress در Pilot Pack/Release v0.37 تغییر نمی‌کند. Attemptهای a4 و a6 باید جداگانه ذخیره و مرور شوند؛ Room v5 بدون Migration جدید حفظ می‌شود."
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک مسئلهٔ مشاهدهٔ شکل‌ها و دسته‌بندی داده‌های باغ را می‌شناسد.",
+      "experienceFa": "جغد باغ قرار است شکل‌ها و داده‌های چند دسته را بررسی کند؛ کودک با مأموریت و دو نوع مشاهده آشنا می‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement",
+        "responseMode": "none"
+      },
+      "hookTitleFa": "کارگاه شکل‌ها و داده‌های باغ",
+      "narrativeFa": "در باغ هم شکل‌ها دیده می‌شوند و هم داده‌ها. بیا به جغد کمک کنیم هرکدام را جداگانه بررسی کند.",
+      "childPromptFa": "جغد امروز چه چیزهایی را باید مشاهده کند؟",
+      "hintFa": "هنوز پاسخ ریاضی لازم نیست؛ فقط مأموریت را بشناس.",
+      "successFeedbackFa": "آماده‌ای؛ اول شکل را می‌سازیم.",
+      "gentleCorrectionFa": "به دو کار متفاوت امروز فکر کن: ساخت شکل و خواندن داده.",
+      "misconceptionFa": "کودک ممکن است همهٔ تصویرها را یک نوع فعالیت بداند.",
+      "pedagogyNoteFa": "این مرحله فقط زمینه‌سازی است و Skill Evidence تولید نمی‌کند.",
+      "evidencePlanFa": "فقط ورود و مشاهده ثبت می‌شود.",
+      "interactionPlanFa": "روایت کوتاه، تصویر باغ و CTA شروع مأموریت.",
+      "audioScriptFa": "در باغ شکل‌ها و داده‌ها را جدا بررسی می‌کنیم.",
+      "accessibilityFa": "متن کوتاه RTL، صوت اختیاری و CTA حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ دست‌ورزی",
+      "status": "draft",
+      "objectiveFa": "با انتخاب نقطه‌های شبکه، یک شکل ساده بساز.",
+      "experienceFa": "کودک چهار نقطهٔ مشخص را روی شبکه لمس می‌کند تا یک شکل بسته بسازد.",
+      "components": [
+        "ShapeBuildGrid",
+        "ShapeBuilderGrid",
+        "GridPoint",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-shapes-data-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-003",
+        "MA-G1-TOOL-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-shapes-data-001-a3",
+          "role": "construct_closed_shape_from_grid_points",
+          "skillIds": [
+            "MA-G1-GEO-003",
+            "MA-G1-TOOL-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "direct_shape_construction",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "نقطه‌ها را به هم وصل کن",
+      "narrativeFa": "چهار نقطهٔ مشخص روی شبکه قرار دارند. آن‌ها را انتخاب کن تا گوشه‌های شکل بسته شوند.",
+      "childPromptFa": "چهار گوشه را لمس کن تا شکل بسازی.",
+      "hintFa": "گوشه‌ها را یکی‌یکی انتخاب کن و هیچ نقطه‌ای را دوبار نزن.",
+      "successFeedbackFa": "شکل بسته را ساختی.",
+      "gentleCorrectionFa": "اگر نقطه‌ای جا مانده، دوباره شبکه را بررسی کن.",
+      "misconceptionFa": "ممکن است نقطه‌ای جا بماند یا نقطهٔ اضافی انتخاب شود.",
+      "pedagogyNoteFa": "Activity a3 شاهد ساخت شکل برای GEO-003 و استفاده از ابزار برای TOOL-002 است.",
+      "evidencePlanFa": "Attempt فعالیت a3 با پاسخ، صحت، Hint و responseMode ثبت می‌شود.",
+      "interactionPlanFa": "انتخاب نقطه‌ها با Tap؛ ترتیب لمس معیار نیست و هر نقطه فقط یک بار انتخاب می‌شود.",
+      "audioScriptFa": "چهار گوشه را لمس کن تا شکل بسته ساخته شود.",
+      "accessibilityFa": "نام نقطه‌ها برای TalkBack، هدف لمس حداقل ۴۸dp و جایگزین Tap.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "یک شکل دوبعدی ساده را از روی ظاهرش تشخیص بده.",
+      "experienceFa": "یک مثلث با مرز روشن نمایش داده می‌شود و کودک نام شکل را از میان گزینه‌ها انتخاب می‌کند.",
+      "components": [
+        "ShapeCard",
+        "ShapeNameMatcher",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-shapes-data-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-001"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-shapes-data-001-a1",
+          "role": "identify_two_dimensional_shape",
+          "skillIds": [
+            "MA-G1-GEO-001"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "visual_shape_identification",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "شکل را از روی ظاهرش بشناس",
+      "narrativeFa": "به ضلع‌ها و گوشه‌های شکل نگاه کن و نام آن را انتخاب کن.",
+      "childPromptFa": "نام این شکل چیست؟",
+      "hintFa": "مرز شکل را دنبال کن؛ به گزینه‌ها هم نگاه کن.",
+      "successFeedbackFa": "نام درست شکل را پیدا کردی.",
+      "gentleCorrectionFa": "به مرز شکل برگرد و دوباره گزینه‌ها را بخوان.",
+      "misconceptionFa": "ممکن است کودک شکل را از روی رنگ یا جایگاه گزینه حدس بزند.",
+      "pedagogyNoteFa": "این Activity فقط GEO-001 را می‌سنجد.",
+      "evidencePlanFa": "Attempt a1 برای GEO-001 ثبت می‌شود.",
+      "interactionPlanFa": "شکل با مرز واضح و گزینه‌های قابل لمس نمایش داده می‌شود.",
+      "audioScriptFa": "نام این شکل چیست؟",
+      "accessibilityFa": "توصیف شکل برای صفحه‌خوان، فونت بزرگ و RTL.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "تعداد گوشه‌های شکل را بشمار.",
+      "experienceFa": "پس از شناخت مثلث، کودک سه گوشهٔ آن را می‌شمارد و تعداد را انتخاب می‌کند.",
+      "components": [
+        "ShapeComponentCounter",
+        "ShapeFeatureHighlighter",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-shapes-data-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-shapes-data-001-a2",
+          "role": "count_vertices_of_triangle",
+          "skillIds": [
+            "MA-G1-GEO-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "count_shape_vertices",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "گوشه‌های مثلث را بشمار",
+      "narrativeFa": "از یک گوشه شروع کن و سه گوشه را یکی‌یکی دنبال کن.",
+      "childPromptFa": "این مثلث چند گوشه دارد؟",
+      "hintFa": "هر گوشه را فقط یک بار بشمار.",
+      "successFeedbackFa": "مثلث سه گوشه دارد.",
+      "gentleCorrectionFa": "اگر شک داری از نقطهٔ شروع دوباره دور شکل را دنبال کن.",
+      "misconceptionFa": "کودک ممکن است ضلع‌ها را به‌جای گوشه‌ها بشمارد.",
+      "pedagogyNoteFa": "این Activity فقط GEO-002 را می‌سنجد.",
+      "evidencePlanFa": "Attempt a2 برای GEO-002 ثبت می‌شود.",
+      "interactionPlanFa": "گوشه‌ها با نشانهٔ دیداری و توضیح متنی مشخص می‌شوند.",
+      "audioScriptFa": "این مثلث چند گوشه دارد؟",
+      "accessibilityFa": "نام گوشه‌ها و تعداد برای TalkBack؛ پاسخ Tap و RTL.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "دو کار مستقل داده را به ترتیب انجام بده: ابتدا چوب‌خط همهٔ ردیف‌ها را کامل کن؛ سپس اشیا را دسته‌بندی کن.",
+      "experienceFa": "ابتدا Activity a4 تعداد اشیای ردیف‌ها را با چوب‌خط نمایش می‌دهد؛ پس از ثبت پاسخ آن، Activity a6 سه شیء را در دستهٔ مناسب قرار می‌دهد. هرکدام Attempt و بازخورد جدا دارند.",
+      "components": [
+        "TallyBoard",
+        "DataGrid",
+        "CategorySortBoard",
+        "HintPanel"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-shapes-data-001-a4",
+        "g1-shapes-data-001-a6"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-001"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-shapes-data-001-a4",
+          "role": "match_tally_marks_to_bird_count",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        },
+        {
+          "activityId": "g1-shapes-data-001-a6",
+          "role": "classify_items_by_category",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "sequential_independent_data_tasks",
+        "sequence": [
+          "g1-shapes-data-001-a4",
+          "g1-shapes-data-001-a6"
+        ],
+        "eachRequiresSeparateAttempt": true
+      },
+      "hookTitleFa": "اول چوب‌خط، بعد دسته‌بندی",
+      "narrativeFa": "برای هر ردیف، چوب‌خط را با تعداد همان دسته برابر کن. پاسخ این کار را ثبت کن؛ سپس سراغ دسته‌بندی سه شیء برو.",
+      "childPromptFa": "اول چوب‌خط همهٔ ردیف‌ها را کامل کن؛ بعد هر شیء را در دستهٔ مناسب بگذار.",
+      "hintFa": "در کار اول فقط ردیف پرنده‌ها را بررسی کن؛ در کار دوم به ویژگی هر شیء نگاه کن.",
+      "successFeedbackFa": "تعداد چوب‌خط درست است؛ دسته‌بندی را هم جداگانه انجام دادی.",
+      "gentleCorrectionFa": "هر کار را جدا بررسی کن؛ ابتدا چوب‌خط، سپس دسته‌بندی.",
+      "misconceptionFa": "کودک ممکن است پاسخ یکی از دو کار را پاسخ هر دو بداند.",
+      "pedagogyNoteFa": "دو Activity مستقل داریم؛ هر کدام فقط شاهد پاسخ و مهارت همان کار برای DAT-001 است.",
+      "evidencePlanFa": "a4 و a6 دو Attempt مستقل با correctness، Hint و responseMode جدا هستند.",
+      "interactionPlanFa": "ترتیب Activityها ثابت است؛ هر Activity بازخورد و ثبت مستقل دارد.",
+      "audioScriptFa": "اول چوب‌خط ردیف پرنده‌ها را کامل کن. سپس سه شیء را دسته‌بندی کن.",
+      "accessibilityFa": "در هر دو Activity نام ردیف/شیء برای TalkBack خوانده شود؛ ترتیب RTL، هدف لمس و بازخورد غیررنگی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال یادگیری",
+      "status": "draft",
+      "objectiveFa": "از یک جدول تصویری در زمینه‌ای تازه، مقدار یک دسته را بخوان.",
+      "experienceFa": "در جدول تازه، کودک تعداد خانه‌های پر در ردیف مهره‌ها را پیدا می‌کند.",
+      "components": [
+        "DataGrid",
+        "RowColumnIndicator",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-shapes-data-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-shapes-data-001-a5",
+          "role": "read_target_row_in_new_pictograph",
+          "skillIds": [
+            "MA-G1-DAT-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "new_context_data_reading",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "جدول تازه را بخوان",
+      "narrativeFa": "این بار تعداد خانه‌های پر ردیف مهره‌ها را در نمایش تازه پیدا کن.",
+      "childPromptFa": "در ردیف مهره‌ها چند خانه پر شده است؟",
+      "hintFa": "فقط ردیف مهره‌ها را دنبال کن؛ خانه‌های ردیف‌های دیگر را نشمار.",
+      "successFeedbackFa": "تعداد ردیف مهره‌ها را پیدا کردی.",
+      "gentleCorrectionFa": "به برچسب ردیف مهره‌ها برگرد و خانه‌های پر را دوباره بشمار.",
+      "misconceptionFa": "ممکن است خانه‌های ردیف دیگر هم شمرده شوند.",
+      "pedagogyNoteFa": "این Activity انتقال DAT-002 است و نباید با DAT-001 یا هندسه ادغام شود.",
+      "evidencePlanFa": "Attempt a5 به‌صورت مستقل برای DAT-002 ثبت می‌شود.",
+      "interactionPlanFa": "DataGrid با نشانگر ردیف و پاسخ Tap نمایش داده می‌شود.",
+      "audioScriptFa": "در ردیف مهره‌ها چند خانه پر شده است؟",
+      "accessibilityFa": "نشانگر ردیف برای صفحه‌خوان، فونت بزرگ و RTL.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد شکل‌شناسی، ساخت شکل و خواندن/سازمان‌دهی داده را جداگانه مرور کن.",
+      "experienceFa": "Attemptهای شش فعالیت با Skill IDهای واقعی آن‌ها نمایش داده می‌شود؛ دو کار Stage تمرین داده نیز مستقل باقی می‌مانند.",
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-002",
+        "MA-G1-GEO-003",
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002",
+        "MA-G1-TOOL-002"
+      ],
+      "interaction": {
+        "mode": "integrated_skill_evidence_review",
+        "responseMode": "none"
+      },
+      "hookTitleFa": "شواهد هر کار را جدا ببین",
+      "narrativeFa": "پاسخ ساخت شکل، شناخت شکل، شمارش گوشه، چوب‌خط، دسته‌بندی و خواندن جدول هر کدام در Activity خود مرور می‌شوند.",
+      "childPromptFa": "چطور شکل را شناختی و داده را خواندی؟",
+      "hintFa": "اگر یک بخش دشوار بود، همان فعالیت را دوباره باز کن.",
+      "successFeedbackFa": "تلاش‌هایت ثبت شده‌اند.",
+      "gentleCorrectionFa": "هر Activity را جدا تمرین کن؛ پاسخ یک کار جای کار دیگر نیست.",
+      "misconceptionFa": "کودک ممکن است موفقیت در یک کار را به معنی تسلط بر همه مهارت‌ها بداند.",
+      "pedagogyNoteFa": "Evidence فقط از Attemptهای واقعی و Skill IDs ثبت‌شده می‌آید؛ هیچ نمرهٔ تجمیعی یا Mastery تازه ساخته نمی‌شود.",
+      "evidencePlanFa": "نمایش مستقل a1 تا a6 با Skill ID، correctness، Hint و responseMode؛ بدون Attempt مصنوعی.",
+      "interactionPlanFa": "کارت‌های شواهد قابل بازگشت‌اند و Progress قدیمی را بازتفسیر نمی‌کنند.",
+      "audioScriptFa": "امروز شکل ساختی، گوشه‌ها را شمردی و داده‌ها را خواندی. بیا هر تلاش را جدا مرور کنیم.",
+      "accessibilityFa": "کارت‌های برچسب‌دار، متن کودک‌فهم، RTL، فونت بزرگ و TalkBack.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
