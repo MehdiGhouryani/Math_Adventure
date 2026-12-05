@@ -122,18 +122,24 @@ internal fun MathAdventureNavigation() {
         )
 
         else -> {
-            val runtime = remember(selectedGrade.gradeId) {
-                application.container.gradeRuntimeRepository.load(selectedGrade)
+            val runtimeResult = remember(selectedGrade.gradeId) {
+                runCatching { application.container.gradeRuntimeRepository.load(selectedGrade) }
             }
-            ActiveGradeNavigation(
-                application = application,
-                grade = selectedGrade,
-                runtime = runtime,
-                onChangeGrade = {
-                    selectionStore.clearSelection()
-                    selectedGradeId = null
-                },
-            )
+            val onChangeGrade = {
+                selectionStore.clearSelection()
+                selectedGradeId = null
+            }
+            val runtime = runtimeResult.getOrNull()
+            if (runtime == null) {
+                GradeRuntimeErrorScreen(grade = selectedGrade, onChooseAnotherGrade = onChangeGrade)
+            } else {
+                ActiveGradeNavigation(
+                    application = application,
+                    grade = selectedGrade,
+                    runtime = runtime,
+                    onChangeGrade = onChangeGrade,
+                )
+            }
         }
     }
 }
