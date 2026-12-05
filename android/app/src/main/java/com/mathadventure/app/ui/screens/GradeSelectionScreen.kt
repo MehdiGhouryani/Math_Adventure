@@ -96,7 +96,7 @@ internal fun GradeSelectionScreen(
                         ) {
                             androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
                                 Text(
-                                    grade.gradeLevel.toString(),
+                                    grade.gradeLevel.toPersianDigits(),
                                     style = MaterialTheme.typography.headlineSmall,
                                     color = AdventurePalette.tealDark,
                                     fontWeight = FontWeight.Bold,
