@@ -163,7 +163,7 @@ internal fun GradeComingSoonScreen(
             ) {
                 androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
                     Text(
-                        grade.gradeLevel.toString(),
+                        grade.gradeLevel.toPersianDigits(),
                         style = MaterialTheme.typography.displayMedium,
                         color = AdventurePalette.tealDark,
                         fontWeight = FontWeight.Bold,
@@ -199,6 +199,34 @@ internal fun GradeComingSoonScreen(
                 shape = RoundedCornerShape(18.dp),
             ) {
                 Text("انتخاب پایهٔ دیگر", style = MaterialTheme.typography.titleSmall)
+            }
+        }
+    }
+}
+
+
+@Composable
+internal fun GradeRuntimeErrorScreen(
+    grade: GradeCatalogEntry,
+    onChooseAnotherGrade: () -> Unit,
+) {
+    Scaffold(containerColor = AdventurePalette.cream) { insets ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(insets).padding(horizontal = 24.dp, vertical = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text("ورود به ${grade.titleFa} فعلاً ممکن نیست", style = MaterialTheme.typography.headlineSmall, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "بستهٔ آموزشی این پایه کامل یا سازگار نیست. برای جلوگیری از نمایش محتوای پایهٔ اشتباه، ورود متوقف شد.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = AdventurePalette.ink,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(20.dp))
+            OutlinedButton(onClick = onChooseAnotherGrade, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = RoundedCornerShape(18.dp)) {
+                Text("انتخاب پایهٔ دیگر")
             }
         }
     }
