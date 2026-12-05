@@ -63,3 +63,9 @@ The `future_grade2/` directory is reference material only and is not included in
 
 - [World 2 candidate inventory V0.1](reports/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1_FA.md) — 13 existing Candidate sets, 60 candidate activities, one explicitly superseded set, and section-skill coverage gaps to adjudicate.
 - [World 2 Candidate inventory CSV](production/data/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1.csv) — machine-readable per-set inventory and source-register comparison.
+
+
+## World 1 Source Trace adjudication — sections 3 and 5
+
+- [Six-Activity Source Trace decision review V0.1](reports/WORLD_1_SOURCE_TRACE_DECISION_REVIEW_V0.1_FA.md) — maps all 16 control warnings to six Activity-level decisions, without speculative Section/Skill edits.
+- [Machine-readable six-Activity decisions](production/data/WORLD_1_SOURCE_TRACE_DECISIONS_V0.1.csv) — current Map/Graph/Source Register memberships, source evidence, rationale and exact verification gates.

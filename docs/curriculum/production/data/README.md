@@ -33,3 +33,5 @@
 
 
 گزارش تحلیلی این موجودی در `docs/curriculum/reports/GRADE1_WORLD2_CANDIDATE_INVENTORY_V0.1_FA.md` است. شمارهای Candidate با ۴۱ Activity موجود در Pack فعال جمع یا جایگزین نمی‌شوند.
+
+- `WORLD_1_SOURCE_TRACE_DECISIONS_V0.1.csv`: شش Activity بخش‌های ۳ و ۵، تمام ۱۶ هشدار کنترلی و تصمیم/مدرک لازم برای هرکدام.
