@@ -78,6 +78,42 @@ class DomainActivityBoardsTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private fun emptyGrade1Curriculum(): Grade1CurriculumMap = Grade1CurriculumMap(
+        sourceVersion = "instrumentation-test",
+        status = "draft",
+        importantNoteFa = "",
+        sectionCount = 1,
+        skillCount = 0,
+        pilotLessonCount = 0,
+        pilotActivityCount = 0,
+        skillsWithDraftActivities = 0,
+        skillsWithoutActivities = 0,
+        worlds = listOf(
+            CurriculumWorld(
+                worldId = "test-world-1",
+                order = 1,
+                titleFa = "جهان آزمایشی",
+                sectionStart = 1,
+                sectionEnd = 1,
+                descriptionFa = "جهان مخصوص آزمون رابط کاربری",
+                statusLabelFa = "آماده",
+            ),
+        ),
+        sections = listOf(
+            CurriculumSection(
+                sectionNumber = 1,
+                printedPageStart = 1,
+                printedPageEnd = 1,
+                workingTitleFa = "بخش آزمایشی",
+                focusSummaryFa = "محتوای نمونه برای تست",
+                worldId = "test-world-1",
+                skillIds = emptyList(),
+                pilotActivityIds = emptyList(),
+                pilotSkillIds = emptyList(),
+                statusLabelFa = "آماده",
+            ),
+        ),
+    )
 
     @Test
     fun activityPromptRendererRoutesAuthoredPatternConstructionToOrderedBoard() {
@@ -1296,6 +1332,7 @@ class DomainActivityBoardsTest {
                     Surface(Modifier.width(360.dp)) {
                         ReviewLibraryScreen(
                             activities = emptyList(),
+                            curriculum = emptyGrade1Curriculum(),
                             onBack = {},
                             onSelectActivity = {},
                         )
@@ -2028,6 +2065,7 @@ class DomainActivityBoardsTest {
                     Surface(Modifier.width(360.dp)) {
                         HomeScreen(
                             state = PilotAppUiState(isLoading = false, activities = listOf(activity)),
+                            curriculum = emptyGrade1Curriculum(),
                             onStartOrResume = {},
                             onStartNew = {},
                             onOpenReview = { openedReview = true },
