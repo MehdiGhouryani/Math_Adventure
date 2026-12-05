@@ -51,3 +51,9 @@ The `future_grade2/` directory is reference material only and is not included in
 
 - [Counting slice gap review V0.1](vertical_slices/g1-counting-001/COUNTING_SLICE_GAP_REVIEW_V0.1_FA.md) — detailed source alignment and Evidence inconsistencies.
 - [Counting Stage Map V0.2](vertical_slices/g1-counting-001/STAGE_MAP_V0.2.json) — corrected skill-to-evidence assignments; design-only, not Runtime.
+
+
+## Skill prerequisite cycle review
+
+- [Prerequisite cycle review V0.1](reports/GRADE1_PREREQUISITE_CYCLE_REVIEW_V0.1_FA.md) — documents the open CNT-006 / NUM-008 cycle and educator decision options without changing prerequisite edges.
+- scripts/audit_skill_prerequisite_graph.py — repeatable graph audit; cycles remain warnings by default. Use --require-dag only after educator-approved remediation.
