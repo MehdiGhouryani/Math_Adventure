@@ -16,7 +16,9 @@
       "expectedContentReleaseId": "world-1-0.37.0-draft-001",
       "expectedContentSchemaVersion": "1.1",
       "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
-      "contentStatus": "draft_requires_educator_review"
+      "contentStatus": "draft_requires_educator_review",
+      "expectedSkillGraphId": "IR-G1-1405-MA02-v0.4-draft",
+      "expectedSkillGraphSchemaVersion": "1.0"
     }
   ]
 }
