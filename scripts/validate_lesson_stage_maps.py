@@ -177,12 +177,20 @@ def validate_interaction_sequences(document: dict, path: Path) -> None:
     """Keep ordered multi-Activity stages explicit and independently assessed."""
     for stage in document["stages"]:
         interaction = stage.get("interaction", {})
-        if interaction.get("mode") != "sequential_independent_data_tasks":
+        if interaction.get("mode") not in {
+            "sequential_independent_data_tasks",
+            "sequenced_activities",
+            "sequenced_guided_practice",
+        }:
             continue
         sequence = interaction.get("sequence")
         if sequence is None:
             fail(f"{path.name}: sequential independent Activity stage {stage['key']} requires a sequence")
         activity_ids = stage.get("activityIds", [])
+        activity_modes = interaction.get("activityModes")
+        if interaction.get("mode") in {"sequenced_activities", "sequenced_guided_practice"}:
+            if not isinstance(activity_modes, dict) or set(activity_modes) != set(activity_ids):
+                fail(f"{path.name}: activityModes must map every Activity exactly once at stage {stage['key']}")
         if sequence != activity_ids:
             fail(
                 f"{path.name}: interaction sequence must exactly match Activity order "

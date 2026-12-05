@@ -462,6 +462,37 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertEqual(transfer_stage["activityIds"], ["g1-combine-remove-sub-transfer-a3"])
         self.assertEqual(transfer_stage["skillIds"], ["MA-G1-SUB-001"])
 
+        expected_sequences = {
+            "hands_on": [
+                "g1-combine-remove-001-a3",
+                "g1-combine-remove-story-manipulation-a1",
+                "g1-combine-remove-sub-foundation-a1",
+            ],
+            "guided_practice": [
+                "g1-combine-groups-001-a1",
+                "g1-combine-remove-sub-guided-a2",
+            ],
+        }
+        for stage_key, expected_ids in expected_sequences.items():
+            sequenced_stage = next(stage for stage in stage_map["stages"] if stage["key"] == stage_key)
+            self.assertEqual(sequenced_stage["activityIds"], expected_ids)
+            self.assertEqual(sequenced_stage["interaction"]["sequence"], expected_ids)
+            self.assertIs(sequenced_stage["interaction"]["eachRequiresSeparateAttempt"], True)
+            self.assertEqual(set(sequenced_stage["interaction"]["activityModes"]), set(expected_ids))
+        validate_interaction_sequences(stage_map, stage_map_path)
+
+        reversed_map = json.loads(json.dumps(stage_map))
+        reversed_hands_on = next(stage for stage in reversed_map["stages"] if stage["key"] == "hands_on")
+        reversed_hands_on["interaction"]["sequence"] = list(reversed(expected_sequences["hands_on"]))
+        with self.assertRaises(SystemExit):
+            validate_interaction_sequences(reversed_map, stage_map_path)
+
+        merged_map = json.loads(json.dumps(stage_map))
+        merged_guided = next(stage for stage in merged_map["stages"] if stage["key"] == "guided_practice")
+        merged_guided["interaction"]["eachRequiresSeparateAttempt"] = False
+        with self.assertRaises(SystemExit):
+            validate_interaction_sequences(merged_map, stage_map_path)
+
         for stage in stage_map["stages"]:
             linked_skills = set()
             expected_runtime_stage = runtime_stage_by_key[stage["key"]]

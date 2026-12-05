@@ -111,7 +111,13 @@
           "g1-combine-remove-001-a3": "story_choice",
           "g1-combine-remove-sub-foundation-a1": "object_manipulation",
           "g1-combine-remove-story-manipulation-a1": "story_manipulation_then_choice"
-        }
+        },
+        "sequence": [
+          "g1-combine-remove-001-a3",
+          "g1-combine-remove-story-manipulation-a1",
+          "g1-combine-remove-sub-foundation-a1"
+        ],
+        "eachRequiresSeparateAttempt": true
       },
       "activityRoles": [
         {
@@ -250,7 +256,12 @@
         "activityModes": {
           "g1-combine-groups-001-a1": "combine_groups",
           "g1-combine-remove-sub-guided-a2": "remove_objects"
-        }
+        },
+        "sequence": [
+          "g1-combine-groups-001-a1",
+          "g1-combine-remove-sub-guided-a2"
+        ],
+        "eachRequiresSeparateAttempt": true
       },
       "activityRoles": [
         {
