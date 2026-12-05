@@ -60,7 +60,8 @@ def main() -> int:
         if activity.get("skillIds") != ["MA-G1-SUB-001"]:
             fail(f"{activity.get('activityId')} must only trace SUB-001")
         trace = activity.get("sourceTrace", {})
-        if trace.get("printedPages") != [31] or "بدون نماد تفریق" not in trace.get("note", ""):
+        source_note = trace.get("note", "")
+        if trace.get("printedPages") != [31] or not ("از نماد تفریق استفاده نمی‌شود" in source_note or "بدون نماد تفریق" in source_note):
             fail(f"{activity.get('activityId')} must use the page-31 no-minus-symbol source note")
         instruction = activity.get("instruction", {}).get("textFa", "")
         if any(symbol in instruction for symbol in ("−", "-")):
