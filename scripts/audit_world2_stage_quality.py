@@ -170,6 +170,23 @@ def main() -> None:
                 left, right = prompt.get("leftCount"), prompt.get("rightCount")
                 if left is not None and right is not None:
                     calculated = "equal" if left == right else "left_more" if left > right else "right_more"
+            elif interaction_type == "trace_number":
+                calculated = prompt.get("number")
+            elif interaction_type == "continue_pattern":
+                unit = prompt.get("repeatingUnit", [])
+                sequence = prompt.get("sequence", [])
+                if not unit or not sequence:
+                    fail(f"{activity['activityId']}: pattern needs a visible sequence and a non-empty repeating unit")
+                if any(value != unit[index % len(unit)] for index, value in enumerate(sequence)):
+                    fail(f"{activity['activityId']}: visible sequence does not follow its declared repeating unit")
+                if "constructionLength" in prompt:
+                    constructed = [unit[index % len(unit)] for index in range(prompt["constructionLength"])]
+                    calculated = "|".join(constructed)
+                elif "answerLabels" in prompt:
+                    if expected not in prompt["answerLabels"]:
+                        fail(f"{activity['activityId']}: repeating-unit answer has no matching child-facing label")
+                else:
+                    calculated = unit[len(sequence) % len(unit)]
             if calculated is not None and calculated != expected:
                 fail(f"{activity['activityId']}: expected answer {expected!r} disagrees with authored interaction data ({calculated!r})")
         for field, label in (
