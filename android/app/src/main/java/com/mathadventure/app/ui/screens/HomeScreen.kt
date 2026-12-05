@@ -139,6 +139,8 @@ internal fun HomeScreen(
     onOpenReview: () -> Unit,
     onOpenCurriculum: () -> Unit,
     onRetryLoad: () -> Unit,
+    gradeTitleFa: String = "پایهٔ اول",
+    onChangeGrade: () -> Unit = {},
 ) {
     val learningTrail = remember(
         state.pack,
@@ -187,10 +189,15 @@ internal fun HomeScreen(
                         style = MaterialTheme.typography.titleLarge,
                         color = AdventurePalette.tealDark,
                     )
-                    Text("یک دنیای تازه برای کشف کردن!", color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
+                    Text(gradeTitleFa, color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
                 }
-                Surface(color = AdventurePalette.surface, shape = CircleShape, border = BorderStroke(1.dp, AdventurePalette.border)) {
-                    Text("✦", modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), color = AdventurePalette.orange, fontSize = 23.sp)
+                OutlinedButton(
+                    onClick = onChangeGrade,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Text("تغییر پایه", style = MaterialTheme.typography.labelLarge)
                 }
             }
 
