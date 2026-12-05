@@ -652,8 +652,7 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             stage for stage in merged_attempt_map["stages"] if stage["key"] == "guided_practice"
         )
         merged_guided["interaction"]["eachRequiresSeparateAttempt"] = False
-        with self.assertRaises(Exception):
-            Draft202012Validator(schema).validate(merged_attempt_map)
+        self.assertFalse(Draft202012Validator(schema).is_valid(merged_attempt_map))
         with self.assertRaises(SystemExit):
             validate_interaction_sequences(merged_attempt_map, stage_map_path)
 

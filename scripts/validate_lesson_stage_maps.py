@@ -166,9 +166,11 @@ def validate_interaction_sequences(document: dict, path: Path) -> None:
     """Keep ordered multi-Activity stages explicit and independently assessed."""
     for stage in document["stages"]:
         interaction = stage.get("interaction", {})
+        if interaction.get("mode") != "sequential_independent_data_tasks":
+            continue
         sequence = interaction.get("sequence")
         if sequence is None:
-            continue
+            fail(f"{path.name}: sequential independent Activity stage {stage['key']} requires a sequence")
         activity_ids = stage.get("activityIds", [])
         if sequence != activity_ids:
             fail(
