@@ -99,7 +99,7 @@ def validate_skill_grouping(document: dict, path: Path, valid_skill_ids: set[str
                 "visual_model": "visual_representation",
                 "math_symbol": "language_symbol",
                 "transfer": "learning_transfer",
-            }.get(stage_key, stage_key)
+            }.get(key, key)
             if activity["stageId"] != expected_runtime_stage:
                 fail(
                     f"{path.name}: Activity {activity_id} stage mismatch; "
