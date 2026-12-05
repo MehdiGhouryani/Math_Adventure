@@ -1,9 +1,10 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertFalse
@@ -33,7 +34,7 @@ class LessonIntroScreenTest {
             "محتوای این درس در بستهٔ فعال پیدا نشد. برای جلوگیری از شروع درس اشتباه، بازی آغاز نمی‌شود.",
             substring = true,
         ).assertIsDisplayed()
-        composeRule.onNodeWithText("شروع بازی!").assertDoesNotExist()
+        composeRule.onAllNodesWithText("شروع بازی!").assertCountEquals(0)
         composeRule.runOnIdle { assertFalse(startWasRequested) }
     }
 }
