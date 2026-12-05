@@ -257,3 +257,12 @@ Backend، Auth/OTP، حساب والد، CMS، Remote Sync، PostgreSQL، فرو
 scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم برای Pilot Pack و هم Candidateهای مجزا بررسی می‌کند. Contracts روی HEAD defd16c، هر پنج StageMap را PASS کرده است.
 
 **وضعیت موارد:** این پیشرفت به معنی بستن PAها یا تأیید آموزشی نیست. همهٔ نقشه‌ها فقط Design Draft خارج از Runtime هستند. P0 منبع و آموزگار، Emulator/TalkBack، و طراحی مهاجرت/Resume برای Release بعدی همچنان باز می‌مانند. Release v0.37، پیشوند ۴۱ Activity، Sessionها، Attemptها و Room v5 بدون تغییرند.
+
+## تکمیل گیت‌های ساخت و دسترس‌پذیری — 2026-12-05
+
+- تست Emulator کنترل پنل بازخورد در 65895591 **97/97 PASS** شد؛ بازشدن راهنمای پیشنهادی و collapse با ورود feedback فعالیت جدید هر دو اجرا و تأیید شدند.
+- توالی دو Activity مستقل DAT-001 در shapes/data اکنون در Schema/Validator محدود به mode مشخص است؛ Stage sequence باید دقیقاً با Activity order برابر و `eachRequiresSeparateAttempt=true` باشد. این شرط به توالی‌های تکراری الگو تعمیم داده نمی‌شود.
+- تست ساخت قطعه‌ای الگو در Compose از حالت تابع بدون annotation به تست اجرایی تبدیل شد (`@Test` در 8e02db49). گیت تازه‌اش شامل ساخت چهار slot، Undo، semantics و submit است؛ اجرای Android/Emulator این نسخه باز است.
+- Contracts روی e275d9b و 8e02db49 PASS؛ Android build روی e275d9b و 8e02db49 PASS؛ instrumentation نسخهٔ e275/defd هنوز در حال اجراست.
+
+**گیت‌های باز:** اجرای تست تازهٔ PatternConstructionBoard، Emulator run روی SHA نهایی، TalkBack/device QA، تأیید PDF رسمی چاپ جاری و آموزگار، و سازگاری Resume در Release آینده. StageMapها هنوز Draft هستند و PA-04/05/07 تأیید آموزشی نهایی ندارند.

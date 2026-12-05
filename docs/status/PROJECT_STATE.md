@@ -327,3 +327,11 @@ AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، KSP 2.3.14، JDK 17، SDK Platform 37
 - پاداش‌ها از Completionهای موجود Room و `LearningTrailSummary` مشتق می‌شوند؛ Room v5 و Local-First حفظ می‌شوند. Coins/Store، Daily Challenge، Profile/Personalization و Parent Report در نسخهٔ نخست Deferred هستند.
 - اولین پیاده‌سازی: `LearningEngagementBuilder`، کارت Engagement صفحهٔ Home، سیاست واکنش ماسکات و تست‌های Unit/Compose/Room برای یکتایی پاداش بین Sessionها به سورس افزوده شدند؛ اجرای CI روی SHA نهایی باید تأیید شود.
 - ماسکات شش pose و Feedback Engine/Review Mode/Learning Trail موجودند؛ چرخهٔ بعدی آن‌ها را بهبود می‌دهد، نه اینکه از صفر بازنویسی کند.
+
+## نتایج آزمون دسترس‌پذیری و ساخت الگو — 2026-12-05
+
+- Android Emulator run #47514032923 روی commit 65895591 با 97/97 تست موفق شد؛ تست بازشدن راهنمای پیشنهادی و بسته‌شدن آن هنگام تغییر Activity در لاگ ثبت شده است.
+- قید ترتیب و Attempt مستقل فقط به Stage نوع `sequential_independent_data_tasks` محدود شده؛ Pattern sequences با تکرار عناصر بدون قید یکتایی باقی می‌مانند.
+- تست PatternConstructionBoard که annotation نداشت، در 8e02db49 به تست اجرایی تبدیل شد؛ ساخت چهار slot، Undo، دسترس‌پذیری و ثبت توالی بررسی می‌شوند. اجرای Emulator این نسخه هنوز در انتظار است.
+- Contracts روی e275d9b و 8e02db49 PASS هستند؛ Android job اصلی روی e275d9b و 8e02db49 PASS، و Android job 8e instrumentation را به مرحلهٔ setup رسانده است.
+- PA-04/05 هنوز به‌عنوان Draft باقی‌اند؛ Renderer و تست Compose وجود دارند ولی انتشار Activity جدید به Runtime مجاز نیست تا منبع، آموزگار و آزمون دستگاهی تأیید شوند.

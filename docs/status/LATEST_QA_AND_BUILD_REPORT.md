@@ -554,6 +554,16 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - PA-07 / g1-shapes-data-001: دو Activity دادهٔ DAT-001 در تمرین هدایت‌شده به ترتیب صریح و Attempt/Feedback مستقل ثبت شده‌اند؛ DAT-002 انتقال دادهٔ جداست.
 - Validator از این پس Pilot Pack و دو نوع Candidate را در یک کاتالوگ شناسهٔ یکتا می‌خواند و یکتایی Activity، Stage واقعی، تطبیق Skill نقش با دادهٔ Activity، جدایی Evidence اصلی از Review و عدم‌هم‌پوشانی کارت‌ها را کنترل می‌کند.
 - Android job اصلی روی همین SHA شامل Gradle JUnit، Lint، compile tests، Debug/Release APK، SHA-256، upload و Room KSP schema registration را با موفقیت گذرانده است. آزمون Emulator روی همین SHA در job جدا در حال اجراست.
-- تست دسترس‌پذیری کنترل «روش پیشنهادی» در commit 65895591 با performScrollTo() پیش از کلیک اصلاح شد؛ Android job اصلی آن SHA موفق بوده، ولی Emulator run #47514032923 هنوز نتیجهٔ نهایی ندارد. این اصلاح هنوز از نظر تعامل واقعی روی Emulator تأییدشده محسوب نمی‌شود.
+- تست دسترس‌پذیری کنترل «روش پیشنهادی» در commit 65895591 با performScrollTo() پیش از کلیک اصلاح شد؛ Emulator run #47514032923 با 97/97 تست PASS شد و هر دو regression پنل بازخورد در لاگ نهایی دیده می‌شوند.
 
 **قید انتشار:** تمام StageMapها design_draft_not_for_production هستند. هیچ Activity به Pack فعال اضافه، حذف یا جابه‌جا نشده؛ ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Session/Progress و Room v5 حفظ شده‌اند. PDF رسمی چاپ شانزدهم و راهنمای معلم در این ممیزی مستقلاً صفحه‌به‌صفحه بررسی نشده‌اند؛ تأیید آموزگار و QA دستگاهی هنوز باز است.
+
+## تکمیل نتایج Emulator و گیت ترتیب فعالیت — 2026-12-05
+
+- اجرای [Android Emulator #47514032923](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47514032923) روی commit `65895591c30409e419a53d2bba4ccb563d6ee663` با **PASS — 97 tests** تمام شد. لاگ صریحاً هر دو تست `pilotBottomFeedbackPanelStaysReadableAt360RtlFontScaleWithReduceMotion` و `expandedFeedbackStrategyCollapsesWhenNewActivityFeedbackArrives` را دارد.
+- [Contracts #47515962497](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515962497) روی `e275d9b96e466e7554a5e972cf4e75e03ba5526b` **PASS** شد؛ قاعدهٔ sequence فقط به تعامل `sequential_independent_data_tasks` محدود شده تا توالی تکراری Patternها را نشکند. ترتیب Stage، تطبیق با Activity IDs و الزام Attempt مستقل در Schema، Validator و Unit Test کنترل می‌شوند.
+- تست Compose ساخت الگو که پیش‌تر در فایل بود اما `@Test` نداشت، در commit `8e02db49c429f4bb27e3ff1fb7ea54963dd81e1e` فعال شد. این تست ساخت ۴ جایگاه، Undo، semantics جایگاه‌ها و ارسال توالی صحیح را اجرا می‌کند؛ Restore Draft نیز تست مستقل دارد.
+- Contracts روی `8e02db49` [Run #47516218940](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47516218940) **PASS** است. Android run #47516218885 job اصلی **PASS** شده و instrumentation job #145662729677 در حال راه‌اندازی Emulator است؛ نتیجه تست تازه هنوز نهایی نیست.
+- Android job اصلی روی `e275d9b` PASS شده است؛ Emulator suite همان SHA در job جداگانه هنوز in progress است. 97/97 روی commit 658 فقط برای پوشش همان commit گزارش می‌شود و به runهای بعدی تعمیم داده نمی‌شود.
+
+**وضعیت انتشار:** همهٔ StageMapها Draft-only هستند. ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Session/Progress و Room v5 تغییر نکرده‌اند. PA-04 تا زمان اجرای تست تازهٔ ساخت الگو و بررسی RTL/TalkBack روی دستگاه بسته نمی‌شود.

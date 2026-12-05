@@ -446,3 +446,11 @@
 - تست StageMap تفریق به‌روزرسانی شد تا مهارت‌های مستقل Review را از Evidence اصلی جدا کند؛ این تغییر مانع برگشت ناخواستهٔ همان اختلاط مهارتی در قرارداد تست می‌شود.
 - Contracts [Run #47515352643](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352643) روی defd16c **PASS**؛ Android job اصلی [Run #47515352634](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/47515352634) **PASS**؛ Room/Compose/Accessibility instrumentation در job جداگانه هنوز در حال اجراست.
 - هیچ Candidate وارد Runtime نشد؛ ۴۱ Activity، ۴۹ Stage، v0.37، Progress و Room v5 حفظ شدند. تأیید منبع چاپ جاری و آموزگار همچنان باز است.
+
+## گیت ترتیب فعالیت‌های مستقل و پوشش اجرایی دست‌ورزی — 2026-12-05
+
+- Schema و Validator برای Stageهای `sequential_independent_data_tasks` الزام می‌کنند که sequence دقیقاً با Activity order برابر باشد و هر Activity Attempt مستقل داشته باشد؛ شرط به توالی‌های pattern تعمیم داده نمی‌شود.
+- Unit Test مثبت/منفی برای ترتیب صحیح، ترتیب معکوس و ادغام Attemptها اضافه شد. Contracts روی e275d9b و 8e02db49 PASS شدند.
+- Emulator run #47514032923 روی commit 65895591 با **97 tests PASS**؛ دو regression تست پنل بازخورد نیز در لاگ دیده می‌شوند.
+- annotation جاافتادهٔ `@Test` برای `patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots` اضافه شد تا تست ساخت مرتب، Undo و semantics جایگاه واقعاً اجرا شود. نتیجهٔ اجرای این تست روی SHA جدید هنوز pending است.
+- هیچ Activity جدیدی به Pilot Pack فعال اضافه نشد؛ Runtime، Release v0.37 و Room v5 تغییر نکردند.
