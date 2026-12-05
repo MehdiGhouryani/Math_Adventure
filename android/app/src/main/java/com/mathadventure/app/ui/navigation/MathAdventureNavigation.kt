@@ -67,8 +67,7 @@ import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
 import com.mathadventure.app.data.content.LearningEngagementBuilder
-import com.mathadventure.app.data.content.Grade1CurriculumMap
-import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
+import com.mathadventure.app.data.content.GradeCatalogEntry
 import com.mathadventure.app.data.content.CurriculumWorld
 import com.mathadventure.app.data.content.CurriculumSection
 import com.mathadventure.app.data.content.LessonTrailItem
@@ -97,17 +96,76 @@ internal object AppRoute {
 @Composable
 internal fun MathAdventureNavigation() {
     val application = LocalContext.current.applicationContext as MathAdventureApplication
-    val factory = remember(application) {
+    val catalog = remember(application) { application.container.gradeCatalogRepository.load() }
+    val selectionStore = remember(application) { application.container.selectedGradeStore }
+    var selectedGradeId by rememberSaveable {
+        mutableStateOf(selectionStore.getSelectedGradeId()?.takeIf { catalog.grade(it) != null })
+    }
+    val selectedGrade = selectedGradeId?.let(catalog::grade)
+
+    when {
+        selectedGrade == null -> GradeSelectionScreen(
+            catalog = catalog,
+            selectedGradeId = null,
+            onSelectGrade = { grade ->
+                selectionStore.selectGrade(grade.gradeId)
+                selectedGradeId = grade.gradeId
+            },
+        )
+
+        !selectedGrade.isRuntimeAvailable -> GradeComingSoonScreen(
+            grade = selectedGrade,
+            onChooseAnotherGrade = {
+                selectionStore.clearSelection()
+                selectedGradeId = null
+            },
+        )
+
+        else -> {
+            val runtime = remember(selectedGrade.gradeId) {
+                application.container.gradeRuntimeRepository.load(selectedGrade)
+            }
+            ActiveGradeNavigation(
+                application = application,
+                grade = selectedGrade,
+                runtime = runtime,
+                onChangeGrade = {
+                    selectionStore.clearSelection()
+                    selectedGradeId = null
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActiveGradeNavigation(
+    application: MathAdventureApplication,
+    grade: GradeCatalogEntry,
+    runtime: com.mathadventure.app.data.content.GradeRuntimeConfiguration,
+    onChangeGrade: () -> Unit,
+) {
+    val factory = remember(application, grade.gradeId, runtime.subject.expectedPackId, runtime.subject.expectedContentReleaseId) {
         PilotSessionViewModelFactory(
-            contentRepository = application.container.contentRepository,
+            contentRepository = runtime.contentRepository,
             progressRepository = application.container.progressRepository,
         )
     }
-    val viewModel: PilotSessionViewModel = viewModel(factory = factory)
+    val viewModel: PilotSessionViewModel = viewModel(
+        key = "${grade.gradeId}:${runtime.subject.expectedPackId}:${runtime.subject.expectedContentReleaseId}",
+        factory = factory,
+    )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
-    val curriculumMap = remember(application) { Grade1CurriculumMapRepository(application).load() }
+    val curriculumMap = runtime.curriculumMap
+    var completedLessonTitle by rememberSaveable { mutableStateOf("") }
+    var completedLessonActivityCount by rememberSaveable { mutableStateOf(0) }
+    var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
+    var completedEvidencePrompt by rememberSaveable { mutableStateOf("") }
+    var introLessonId by rememberSaveable { mutableStateOf("") }
+    val reduceMotion = LocalReduceMotion.current
+
     var completedLessonTitle by rememberSaveable { mutableStateOf("") }
     var completedLessonActivityCount by rememberSaveable { mutableStateOf(0) }
     var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
@@ -166,6 +224,8 @@ internal fun MathAdventureNavigation() {
         composable(AppRoute.HOME) {
             HomeScreen(
                 state = uiState,
+                gradeTitleFa = grade.titleFa,
+                onChangeGrade = onChangeGrade,
                 onRetryLoad = viewModel::retryInitialLoad,
                 onStartOrResume = {
                     scope.launch {
