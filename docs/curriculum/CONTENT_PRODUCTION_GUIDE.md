@@ -50,3 +50,8 @@
 ## Release و Progress
 
 Candidateها تا زمان تصویب آموزشی و طراحی Release مستقل در Pack فعال قرار نگیرند. حفظ Activity ID به‌تنهایی برای Resume کافی نیست؛ ترتیب canonical، activeActivityIndex، Attempt، Draft، Completion، Review و Stage Milestone باید در طرح سازگاری بررسی شوند. Room v5 بدون ADR و ضرورت اثبات‌شده تغییر نکند.
+
+
+## Working crosswalk outputs
+
+The current machine-readable baseline is in [production/data/README.md](production/data/README.md). Do not treat Map-only or Graph-only links as confirmed errors; adjudicate them with printed-page evidence and a documented decision. The first lesson-specific review is [g1-counting-001/COUNTING_SLICE_GAP_REVIEW_V0.1_FA.md](vertical_slices/g1-counting-001/COUNTING_SLICE_GAP_REVIEW_V0.1_FA.md), with a design-only [STAGE_MAP_V0.2.json](vertical_slices/g1-counting-001/STAGE_MAP_V0.2.json). Neither file changes the active Pilot Pack.
