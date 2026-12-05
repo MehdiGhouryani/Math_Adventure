@@ -3,11 +3,11 @@
   "documentType": "lesson_activity_candidate_set",
   "status": "design_draft_not_for_production",
   "lessonId": "g1-combine-remove-001",
-  "noteFa": "Candidate مکمل برای تشخیص تغییر داستانی با دست‌ورزی واقعی دو گروه؛ خارج از Pack فعال و پیشنهادشده برای Release پس از ۰٫۳۸.",
+  "noteFa": "Candidate مکمل برای تشخیص تغییر داستانی با دست‌ورزی واقعی دو گروه؛ در نسخهٔ ۲ متن دستور، تناظر هر مهره با یک پرنده صریح شده است. خارج از Pack فعال و پیشنهادشده برای Release پس از ۰٫۳۸.",
   "activities": [
     {
       "activityId": "g1-combine-remove-story-manipulation-a1",
-      "version": 1,
+      "version": 2,
       "stageId": "hands_on",
       "componentIds": [
         "StoryChoiceBoard",
@@ -19,7 +19,7 @@
       ],
       "objective": "تغییرِ پیوستن را در داستان تشخیص بده و دو گروه را با مهره‌ها به یک گروه مشترک تبدیل کن.",
       "instruction": {
-        "textFa": "دو گروه مهره را ببین؛ مهره‌های هر دو گروه را یکی‌یکی به سینی مشترک منتقل کن و سپس مدل داستان را انتخاب کن.",
+        "textFa": "در داستان، دو پرنده بودند و یک پرندهٔ دیگر به آن‌ها پیوست. حالا با مهره‌ها همان داستان را بساز: هر مهره یک پرنده را نشان می‌دهد. دو مهره در گروه اول و یک مهره در گروه دوم است؛ هر سه را یکی‌یکی به سینی مشترک منتقل کن و سپس مدل داستان را انتخاب کن.",
         "audioAssetId": null
       },
       "interaction": {
