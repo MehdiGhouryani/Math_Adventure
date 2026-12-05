@@ -2,7 +2,10 @@ package com.mathadventure.app
 
 import android.app.Application
 import androidx.room.Room
+import com.mathadventure.app.data.content.GradeCatalogRepository
+import com.mathadventure.app.data.content.GradeRuntimeRepository
 import com.mathadventure.app.data.content.PilotContentRepository
+import com.mathadventure.app.data.content.SelectedGradeStore
 import com.mathadventure.app.data.local.MathAdventureDatabase
 import com.mathadventure.app.data.progress.PilotProgressRepository
 
@@ -26,4 +29,7 @@ class AppContainer(application: Application) {
 
     val contentRepository = PilotContentRepository(application)
     val progressRepository = PilotProgressRepository(database)
+    val gradeCatalogRepository = GradeCatalogRepository(application)
+    val selectedGradeStore = SelectedGradeStore(application)
+    val gradeRuntimeRepository = GradeRuntimeRepository(application)
 }
