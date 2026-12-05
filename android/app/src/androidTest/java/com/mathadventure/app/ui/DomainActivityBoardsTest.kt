@@ -2048,9 +2048,8 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun homeReplacesBlankReferenceTilesWithNamedAccessibleNavigationActions() {
+    fun homeKeepsOnePrimaryActionAndMovesReviewOutOfTheMainChildPath() {
         var openedCurriculum = false
-        var openedReview = false
         val activity = ActivityTask(
             activityId = "home-activity",
             lessonTitleFa = "باغ شمارش",
@@ -2076,7 +2075,6 @@ class DomainActivityBoardsTest {
                             curriculum = emptyGrade1Curriculum(),
                             onStartOrResume = {},
                             onStartNew = {},
-                            onOpenReview = { openedReview = true },
                             onOpenCurriculum = { openedCurriculum = true },
                             onRetryLoad = {},
                         )
@@ -2085,19 +2083,14 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("نقشه یادگیری")
+        composeRule.onNodeWithText("شروع ماجراجویی").assertExists()
+        composeRule.onNodeWithText("دیدن نقشهٔ یادگیری")
             .performScrollTo()
             .assertIsEnabled()
             .assert(hasClickAction())
             .performClick()
         composeRule.runOnIdle { assertTrue(openedCurriculum) }
-
-        composeRule.onNodeWithText("انتخاب تمرین")
-            .performScrollTo()
-            .assertIsEnabled()
-            .assert(hasClickAction())
-            .performClick()
-        composeRule.runOnIdle { assertTrue(openedReview) }
+        composeRule.onAllNodesWithText("انتخاب تمرین").assertCountEquals(0)
     }
 
 }
