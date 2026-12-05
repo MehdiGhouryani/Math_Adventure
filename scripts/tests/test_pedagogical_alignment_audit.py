@@ -359,6 +359,9 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             self.assertEqual(activity["answerKey"]["expected"], expected)
             self.assertIn(expected, prompt["answerOptions"])
             self.assertEqual(activity["skillIds"], ["MA-G1-SUB-001"])
+            self.assertEqual(activity["sourceTrace"]["printedPages"], [31])
+            self.assertIn("نماد تفریق استفاده نمی‌شود", activity["sourceTrace"]["note"])
+            self.assertNotIn("−", activity["instruction"]["textFa"])
 
         stage_schema = json.loads(
             (ROOT / "contracts" / "lesson-stage-map.schema.json").read_text(encoding="utf-8")
@@ -413,6 +416,8 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertEqual(story_prompt["combineManipulation"]["completionOptionId"], "combine")
         self.assertEqual(story_activity["answerKey"]["expected"], "combine")
         self.assertEqual(story_activity["skillIds"], ["MA-G1-PRO-001"])
+        self.assertEqual(story_activity["sourceTrace"]["printedPages"], [30])
+        self.assertIn("صفحهٔ چاپی ۳۰", story_activity["sourceTrace"]["note"])
         self.assertEqual(story_prompt["combineManipulation"]["firstCount"], 2)
         self.assertEqual(story_prompt["combineManipulation"]["secondCount"], 1)
 
