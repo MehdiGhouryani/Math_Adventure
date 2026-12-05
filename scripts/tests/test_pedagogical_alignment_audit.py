@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_pedagogical_alignment import audit_pack  # noqa: E402
-from validate_lesson_stage_maps import validate_interaction_sequences  # noqa: E402
+from validate_lesson_stage_maps import (  # noqa: E402
+    build_activity_catalog,
+    validate_interaction_sequences,
+    validate_skill_grouping,
+)
 
 
 class PedagogicalAlignmentAuditTests(unittest.TestCase):
@@ -621,7 +625,7 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertFalse(integration["migrateAttemptsOrDrafts"])
         self.assertFalse(integration["roomSchemaChange"])
 
-    def test_world1_shapes_data_sequence_keeps_separate_attempts(self):
+    def test_world1_shapes_data_category_sort_is_optional_practice_only(self):
         schema = json.loads(
             (ROOT / "contracts" / "lesson-stage-map.schema.json").read_text(encoding="utf-8")
         )
@@ -633,28 +637,43 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         Draft202012Validator(schema).validate(stage_map)
 
         guided = next(stage for stage in stage_map["stages"] if stage["key"] == "guided_practice")
-        expected_order = ["g1-shapes-data-001-a4", "g1-shapes-data-001-a6"]
-        self.assertEqual(guided["activityIds"], expected_order)
-        self.assertEqual(guided["interaction"]["sequence"], expected_order)
-        self.assertIs(guided["interaction"]["eachRequiresSeparateAttempt"], True)
+        self.assertEqual(guided["activityIds"], ["g1-shapes-data-001-a4"])
+        self.assertEqual(guided["skillIds"], ["MA-G1-DAT-001"])
+        self.assertEqual(
+            [role["activityId"] for role in guided["activityRoles"]],
+            ["g1-shapes-data-001-a4"],
+        )
         validate_interaction_sequences(stage_map, stage_map_path)
 
-        reversed_map = json.loads(json.dumps(stage_map))
-        reversed_guided = next(
-            stage for stage in reversed_map["stages"] if stage["key"] == "guided_practice"
-        )
-        reversed_guided["interaction"]["sequence"] = list(reversed(expected_order))
-        with self.assertRaises(SystemExit):
-            validate_interaction_sequences(reversed_map, stage_map_path)
+        review_deck = stage_map["independentReviewDeck"]
+        self.assertFalse(review_deck["requiredForLessonCompletion"])
+        self.assertFalse(review_deck["countsAsTransferEvidence"])
+        self.assertEqual(len(review_deck["cards"]), 1)
+        category_card = review_deck["cards"][0]
+        self.assertTrue(category_card["isOptional"])
+        self.assertFalse(category_card["countsAsSkillEvidence"])
+        self.assertEqual(category_card["evidencePolicy"], "practice_only_no_skill_evidence")
+        self.assertEqual(category_card["activityIds"], ["g1-shapes-data-001-a6"])
+        self.assertEqual(category_card["skillIds"], ["MA-G1-DAT-001"])
+        self.assertIn("MA-G1-DAT-001", category_card["notEvidenceForSkillIds"])
+        self.assertNotIn("g1-shapes-data-001-a6", guided["activityIds"])
 
-        merged_attempt_map = json.loads(json.dumps(stage_map))
-        merged_guided = next(
-            stage for stage in merged_attempt_map["stages"] if stage["key"] == "guided_practice"
+        pack = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "pilot_pack_01.sample.json").read_text(encoding="utf-8")
         )
-        merged_guided["interaction"]["eachRequiresSeparateAttempt"] = False
-        self.assertFalse(Draft202012Validator(schema).is_valid(merged_attempt_map))
+        curriculum = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "grade1_curriculum_map.v1.json").read_text(encoding="utf-8")
+        )
+        valid_skill_ids = {item["skillId"] for item in curriculum["skills"]}
+        activity_catalog = build_activity_catalog(pack)
+        validate_skill_grouping(stage_map, stage_map_path, valid_skill_ids, activity_catalog)
+
+        invalid_map = json.loads(json.dumps(stage_map))
+        invalid_map["independentReviewDeck"]["cards"][0]["countsAsSkillEvidence"] = True
         with self.assertRaises(SystemExit):
-            validate_interaction_sequences(merged_attempt_map, stage_map_path)
+            validate_skill_grouping(invalid_map, stage_map_path, valid_skill_ids, activity_catalog)
 
 
 if __name__ == "__main__":

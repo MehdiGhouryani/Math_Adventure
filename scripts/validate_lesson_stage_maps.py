@@ -151,12 +151,23 @@ def validate_skill_grouping(document: dict, path: Path, valid_skill_ids: set[str
             actual_skills.update(activity["skillIds"])
 
         card_skills = set(card.get("skillIds", []))
-        if card_skills != actual_skills or card_skills - independent:
+        if card_skills != actual_skills:
             fail(f"{path.name}: review card {card['cardId']} Skill IDs differ from source Activity data")
         excluded = set(card.get("notEvidenceForSkillIds", []))
-        if excluded & card_skills or not core.issubset(excluded):
-            fail(f"{path.name}: review card {card['cardId']} must exclude all core skills")
-        review_skill_union.update(card_skills)
+        counts_as_skill_evidence = card.get("countsAsSkillEvidence", True)
+        if counts_as_skill_evidence:
+            if card_skills - independent:
+                fail(f"{path.name}: evidence review card {card['cardId']} must use independentReviewSkillIds")
+            if excluded & card_skills or not core.issubset(excluded):
+                fail(f"{path.name}: evidence review card {card['cardId']} must exclude all core skills")
+            review_skill_union.update(card_skills)
+        else:
+            if not card.get("isOptional"):
+                fail(f"{path.name}: practice-only review card {card['cardId']} must be optional")
+            if card.get("evidencePolicy") != "practice_only_no_skill_evidence":
+                fail(f"{path.name}: practice-only review card {card['cardId']} requires an explicit evidence policy")
+            if not card_skills.issubset(excluded) or not core.issubset(excluded):
+                fail(f"{path.name}: practice-only review card {card['cardId']} must exclude its source and all core Skills from evidence")
 
     if review_skill_union != independent:
         fail(f"{path.name}: review card Skill IDs differ from independentReviewSkillIds")

@@ -15,7 +15,7 @@
     ],
     "bookCode": "105",
     "printEdition": 16,
-    "noteFa": "بخش ۴ و صفحات ۲۲ تا ۲۸ از Source Trace فعلی Pilot Pack و Source Coverage Register ثبت شده‌اند. PDF اصلی چاپ شانزدهم و راهنمای معلم در این ممیزی مستقلاً دریافت و صفحه‌به‌صفحه بررسی نشده‌اند؛ این طرح انتساب محتوا به تمرین مشخص کتاب را تأیید نمی‌کند."
+    "noteFa": "PDF اصلی C105 چاپ شانزدهم ۱۴۰۵ با SHA-256 و Page Locator در Source Register ثبت شده است. صفحات چاپی ۲۲ تا ۲۸ (صفحات فیزیکی PDF شمارهٔ ۲۹ تا ۳۵) بصری بررسی شده‌اند: صفحهٔ ۲۳ شمارش گوشه/میله؛ صفحهٔ ۲۴ ثبت دسته‌ها با چوب‌خط و نمودار؛ صفحهٔ ۲۵ بازنمایی انگشتی؛ صفحهٔ ۲۶ رسم با شابلون؛ صفحهٔ ۲۷ چوب‌خط حیوانات؛ صفحهٔ ۲۸ شمارش مکعب/تکمیل جدول را نشان می‌دهند. Category Sort برگ/پرنده/ابزار در این صفحات به‌عنوان تکلیف مستقیم دیده نشده است؛ a6 محتوای اصیل محصول و تمرین اختیاری باقی می‌ماند. راهنمای تدریس معلم هنوز در مجموعهٔ پروژه ثبت نشده است."
   },
   "skillIds": [
     "MA-G1-GEO-001",
@@ -53,7 +53,7 @@
     "preserveEarlierReleases": true,
     "migrateAttemptsOrDrafts": false,
     "roomSchemaChange": false,
-    "noteFa": "این StageMap یک طرح آموزشی برای Release آینده است. هیچ Activity، Stage، Skill، ترتیب ۴۱ Activity یا Progress در Pilot Pack/Release v0.37 تغییر نمی‌کند. Attemptهای a4 و a6 باید جداگانه ذخیره و مرور شوند؛ Room v5 بدون Migration جدید حفظ می‌شود."
+    "noteFa": "این StageMap فقط پیشنهاد Release مستقل پس از قرارداد ۰٫۳۸ است. Pack فعال و Sessionهای Release v0.37 تغییر نمی‌کنند. Activityهای مسیر اصلی، Activityهای مرور اختیاری و سیاست Evidence آن‌ها در Release آینده جدا هستند؛ a6 در کارت اختیاری و practice-only می‌ماند و Progress/Mastery/Completion ایجاد یا بازتفسیر نمی‌کند. هیچ Attempt، Draft، Review یا Room v5 قدیمی مهاجرت نمی‌شود."
   },
   "stages": [
     {
@@ -238,20 +238,18 @@
     {
       "step": 5,
       "key": "guided_practice",
-      "titleFa": "۵. تمرین هدایت‌شده",
+      "titleFa": "۵. تمرین هدایت‌شده؛ ثبت با چوب‌خط",
       "status": "draft",
-      "objectiveFa": "دو کار مستقل داده را به ترتیب انجام بده: ابتدا چوب‌خط همهٔ ردیف‌ها را کامل کن؛ سپس اشیا را دسته‌بندی کن.",
-      "experienceFa": "ابتدا Activity a4 تعداد اشیای ردیف‌ها را با چوب‌خط نمایش می‌دهد؛ پس از ثبت پاسخ آن، Activity a6 سه شیء را در دستهٔ مناسب قرار می‌دهد. هرکدام Attempt و بازخورد جدا دارند.",
+      "objectiveFa": "تعداد یک دسته را با چوب‌خط ثبت و با مقدار همان ردیف تطبیق بده.",
+      "experienceFa": "کودک ردیف پرنده‌ها را در جدول دنبال می‌کند، چوب‌خط‌ها را با تعداد همان دسته تطبیق می‌دهد و پاسخ را در Attempt مستقل ثبت می‌کند. دسته‌بندی اشیا در کارت مرور اختیاری و جداگانه ارائه می‌شود.",
       "components": [
         "TallyBoard",
         "DataGrid",
-        "CategorySortBoard",
         "HintPanel"
       ],
       "audioRequired": true,
       "activityIds": [
-        "g1-shapes-data-001-a4",
-        "g1-shapes-data-001-a6"
+        "g1-shapes-data-001-a4"
       ],
       "skillIds": [
         "MA-G1-DAT-001"
@@ -263,35 +261,24 @@
           "skillIds": [
             "MA-G1-DAT-001"
           ]
-        },
-        {
-          "activityId": "g1-shapes-data-001-a6",
-          "role": "classify_items_by_category",
-          "skillIds": [
-            "MA-G1-DAT-001"
-          ]
         }
       ],
       "interaction": {
-        "mode": "sequential_independent_data_tasks",
-        "sequence": [
-          "g1-shapes-data-001-a4",
-          "g1-shapes-data-001-a6"
-        ],
-        "eachRequiresSeparateAttempt": true
+        "mode": "guided_single_data_task",
+        "responseMode": "tap_select"
       },
-      "hookTitleFa": "اول چوب‌خط، بعد دسته‌بندی",
-      "narrativeFa": "برای هر ردیف، چوب‌خط را با تعداد همان دسته برابر کن. پاسخ این کار را ثبت کن؛ سپس سراغ دسته‌بندی سه شیء برو.",
-      "childPromptFa": "اول چوب‌خط همهٔ ردیف‌ها را کامل کن؛ بعد هر شیء را در دستهٔ مناسب بگذار.",
-      "hintFa": "در کار اول فقط ردیف پرنده‌ها را بررسی کن؛ در کار دوم به ویژگی هر شیء نگاه کن.",
-      "successFeedbackFa": "تعداد چوب‌خط درست است؛ دسته‌بندی را هم جداگانه انجام دادی.",
-      "gentleCorrectionFa": "هر کار را جدا بررسی کن؛ ابتدا چوب‌خط، سپس دسته‌بندی.",
-      "misconceptionFa": "کودک ممکن است پاسخ یکی از دو کار را پاسخ هر دو بداند.",
-      "pedagogyNoteFa": "دو Activity مستقل داریم؛ هر کدام فقط شاهد پاسخ و مهارت همان کار برای DAT-001 است.",
-      "evidencePlanFa": "a4 و a6 دو Attempt مستقل با correctness، Hint و responseMode جدا هستند.",
-      "interactionPlanFa": "ترتیب Activityها ثابت است؛ هر Activity بازخورد و ثبت مستقل دارد.",
-      "audioScriptFa": "اول چوب‌خط ردیف پرنده‌ها را کامل کن. سپس سه شیء را دسته‌بندی کن.",
-      "accessibilityFa": "در هر دو Activity نام ردیف/شیء برای TalkBack خوانده شود؛ ترتیب RTL، هدف لمس و بازخورد غیررنگی.",
+      "hookTitleFa": "چوب‌خط تعداد پرنده‌ها را کامل کن",
+      "narrativeFa": "ردیف پرنده‌ها را پیدا کن و تعداد آن‌ها را با چوب‌خط نشان بده.",
+      "childPromptFa": "چند پرنده می‌بینی؟ چوب‌خط همان تعداد را کامل کن.",
+      "hintFa": "ابتدا برچسب ردیف را پیدا کن؛ سپس فقط همان ردیف را بشمار.",
+      "successFeedbackFa": "تعداد را با چوب‌خط درست ثبت کردی.",
+      "gentleCorrectionFa": "برچسب ردیف را دوباره بخوان و چوب‌خط‌ها را یکی‌یکی بررسی کن.",
+      "misconceptionFa": "ممکن است کودک خانه‌های ردیف دیگری را بشمارد یا هر خط را بیش از یک بار حساب کند.",
+      "pedagogyNoteFa": "این Activity تمرین اصلی DAT-001 در این Stage است. دسته‌بندی برگ/پرنده/ابزار در یک کارت اختیاریِ محتوای اصیل محصول تمرین می‌شود و به شواهد مهارت یا تکمیل مسیر اضافه نمی‌شود.",
+      "evidencePlanFa": "Attempt a4 جداگانه صحت پاسخ، Hint و responseMode را ثبت می‌کند؛ فقط این Activity در مسیر اصلی برای DAT-001 Evidence می‌سازد.",
+      "interactionPlanFa": "یک ردیف هدف، برچسب قابل‌خواندن و چوب‌خط‌های همان دسته؛ فقط یک Activity اجباری در این Stage.",
+      "audioScriptFa": "ردیف پرنده‌ها را پیدا کن. حالا چوب‌خط را با تعداد پرنده‌ها برابر کن.",
+      "accessibilityFa": "برچسب ردیف برای TalkBack خوانده شود؛ هدف لمسی مناسب، ترتیب RTL و بازخورد غیرمتکی به رنگ.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     },
@@ -383,5 +370,39 @@
       "contentReadiness": "content_draft_ready_for_educator_review",
       "educationalReviewStatus": "draft_requires_educator_review"
     }
-  ]
+  ],
+  "independentReviewDeck": {
+    "appearsAfterStageKey": "transfer",
+    "appearsBeforeStageKey": "evidence",
+    "requiredForLessonCompletion": false,
+    "countsAsTransferEvidence": false,
+    "progressPolicyFa": "کارت دسته‌بندی اختیاری است و فقط تمرین تکمیلیِ تعریف گستردهٔ DAT-001 است. محتوای دسته‌بندی برگ/پرنده/ابزار در صفحات چاپی ۲۷–۲۸ به‌صورت تکلیف مستقیم دیده نشده و به‌عنوان محتوای اصیل محصول نگه داشته می‌شود. اجرای آن نباید برای DAT-001 شواهد تسلط، شرط تکمیل درس یا شواهد انتقال بسازد؛ مسیر اصلی DAT-001 از Activity a4 پیروی می‌کند.",
+    "cards": [
+      {
+        "cardId": "review-category-sort-dat-001-product-extension",
+        "titleFa": "مرور دسته‌بندی اشیا",
+        "purposeFa": "سه شیء را در گروه برگ‌ها، جانوران و ابزارها قرار بده. این یک تمرین تکمیلیِ دسته‌بندی در محصول است، نه بازتولید تمرین مشخصی از صفحات ۲۷ یا ۲۸ کتاب.",
+        "sourceRuntimeStageId": "guided_practice",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-shapes-data-001-a6"
+        ],
+        "skillIds": [
+          "MA-G1-DAT-001"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-GEO-001",
+          "MA-G1-GEO-002",
+          "MA-G1-GEO-003",
+          "MA-G1-DAT-001",
+          "MA-G1-DAT-002",
+          "MA-G1-TOOL-002"
+        ],
+        "isOptional": true,
+        "countsAsSkillEvidence": false,
+        "evidencePolicy": "practice_only_no_skill_evidence",
+        "progressPolicyFa": "این کارت در صورت اجرا صرفاً تمرین اختیاری است؛ Attempt احتمالی آن نباید برای به‌روزرسانی DAT-001، Progress، Completion، انتقال یا Mastery استفاده شود."
+      }
+    ]
+  }
 }
