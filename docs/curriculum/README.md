@@ -1,33 +1,38 @@
 # Curriculum documentation
 
-This folder contains the World 1 content book, authoring and production plans, stage maps, asset manifests, educator-review checklists, and curriculum traceability/completion matrices.
+This folder contains the Grade 1 source references, World 1 content book, authoring and production plans, stage maps, asset manifests, educator-review checklists, and curriculum traceability/completion matrices.
 
-## Current completion readiness
+## Current source and implementation baseline
 
-- [Grade 1 research-backed source and completion readiness v0.3](production/GRADE1_COMPLETION_READINESS_V0.3_FA.md) — current source decision, C105 versus the separate experimental «ریاضی دوست‌داشتنی» resource, official-PDF verification gate, active Pack baseline, open trace/pedagogical risks and staged production gates.
-- [Grade 1 active-Pack readiness report v0.2](production/GRADE1_COMPLETION_READINESS_V0.2_FA.md) — prior packaged-status snapshot; retained for comparison.
+- [Grade 1 textbook reference — Markdown](../product/references/Math_Adventure_Grade1_Textbook_Reference_FA.md) — user-provided structured reference for the 25 sections and printed pages 1–175. It is a searchable analytical derivative, not a replacement for the source PDF.
+- [Grade 1 implementation plan V0.2](production/GRADE1_IMPLEMENTATION_PLAN_V0.2_FA.md) — current phased plan for source intake, 25-section/52-skill crosswalk, World 1 redesign and World 2–5 production.
+- [Grade 1 reference and design audit V0.1](reports/GRADE1_REFERENCE_AND_DESIGN_AUDIT_V0.1_FA.md) — full review findings, section-level risks and redesign backlog.
+- [Grade 1 research-backed source and completion readiness V0.3](production/GRADE1_COMPLETION_READINESS_V0.3_FA.md) — source decision, C105 versus the separate experimental «ریاضی دوست‌داشتنی» resource, official-PDF verification gate, active Pack baseline and open trace/pedagogical risks.
+- [Grade 1 active-Pack readiness report V0.2](production/GRADE1_COMPLETION_READINESS_V0.2_FA.md) — prior packaged-status snapshot; retained for comparison.
+- [Content production guide](CONTENT_PRODUCTION_GUIDE.md) — mandatory authoring and acceptance flow.
 - `scripts/audit_grade1_completion_readiness.py` — read-only CI audit of the active Grade 1 manifest, curriculum map, Pack, Skill Graph, stage references and source-section coverage.
 
-Older completion and production documents are historical snapshots unless explicitly promoted by a newer version. Always check the active source identity, Pack/Release identity and current readiness report before authoring lessons.
+Older completion and production documents are historical snapshots unless explicitly promoted by a newer version. Always check the source identity, current implementation plan, active Pack/Release identity and current readiness report before authoring lessons.
 
 ## Current World 1 audit reports
 
-- [Pedagogical alignment review V0.3](reports/WORLD_1_PEDAGOGICAL_ALIGNMENT_REVIEW_V0.3_FA.md) — current source-aware review; distinguishes source-faithful cross-domain activities from actual learning-sequence gaps, especially SUB-001 before transfer.
+- [Grade 1 reference and design audit V0.1](reports/GRADE1_REFERENCE_AND_DESIGN_AUDIT_V0.1_FA.md) — review of the new Markdown reference, section-to-skill alignment and redesign queue.
+- [Pedagogical alignment review V0.3](reports/WORLD_1_PEDAGOGICAL_ALIGNMENT_REVIEW_V0.3_FA.md) — distinguishes source-faithful cross-domain activities from actual learning-sequence gaps, especially SUB-001 before transfer.
 - [Pedagogical alignment review V0.2](reports/WORLD_1_PEDAGOGICAL_ALIGNMENT_REVIEW_V0.2_FA.md) — superseded diagnostic snapshot; retained for audit history.
-- [Source trace audit V0.2](reports/WORLD_1_SOURCE_TRACE_AUDIT_V0.2_FA.md) — current section-to-skill discrepancies across the Curriculum Map, MA-02 Source Register, and Skill Graph.
-- [Source identity review V0.1](reports/WORLD_1_SOURCE_IDENTITY_REVIEW_V0.1_FA.md) — distinguishes the 1405–1406 C105 main textbook from the experimental “Math Lovely” resource and rejects mislabelled 1391/1395 PDFs.
-- [Structural remediation plan V0.1](reports/WORLD_1_STRUCTURE_REMEDIATION_PLAN_V0.1_FA.md) — proposed lesson/activity restructuring and the Room/Release progress-safety constraints; no content movement is applied.
+- [Source trace audit V0.2](reports/WORLD_1_SOURCE_TRACE_AUDIT_V0.2_FA.md) — current section-to-skill discrepancies across the Curriculum Map, MA-02 Source Register and Skill Graph.
+- [Source identity review V0.1](reports/WORLD_1_SOURCE_IDENTITY_REVIEW_V0.1_FA.md) — distinguishes the 1405–1406 C105 main textbook from the experimental «ریاضی دوست‌داشتنی» resource and rejects mislabelled older PDFs.
+- [Structural remediation plan V0.1](reports/WORLD_1_STRUCTURE_REMEDIATION_PLAN_V0.1_FA.md) — proposed lesson/activity restructuring and Room/Release progress-safety constraints; no content movement is applied.
 - [Activity audit V0.3](reports/WORLD_1_ACTIVITY_AUDIT_V0.3.md) — activity-level content and runtime checks.
 - [Content audit V0.4](reports/WORLD_1_CONTENT_AUDIT_V0.4_FA.md) — overall content readiness and completion status.
 - [Acceptance report](reports/WORLD_1_ACCEPTANCE_REPORT.md) — acceptance criteria and remaining release gates.
 
 ## Next-release World 1 candidate slices
 
-- [Section 1 — pattern construction](vertical_slices/world-1-section-01/g1-pattern-build-001/README.md) — a draft `PAT-001` construction interaction with ordered slots, undo/reset and persisted draft; intentionally excluded from the active pack until a post-0.38 release and educator/source review.
-- [Section 5 — subtraction before transfer](vertical_slices/world-1-section-05/g1-combine-remove-sub-001/README.md) — three draft `SUB-001` activities (hands-on, guided practice, near transfer), with a schema-checked seven-stage Release proposal; intentionally excluded from the active pack until a post-0.38 release and educator/source review.
+- [Section 1 — pattern construction](vertical_slices/world-1-section-01/g1-pattern-build-001/README.md) — draft PAT-001 construction interaction with ordered slots, undo/reset and persisted draft; excluded from the active pack pending a post-0.38 release and educator/source review.
+- [Section 5 — subtraction before transfer](vertical_slices/world-1-section-05/g1-combine-remove-sub-001/README.md) — three draft SUB-001 activities (hands-on, guided practice, near transfer), with a schema-checked seven-stage Release proposal; excluded from the active pack pending a post-0.38 release and educator/source review.
 
 ## Release status
 
-All active World 1 pilot learning content remains Draft until reviewed by a qualified educator and matched against a verified official 1405–1406 textbook source. Successful contracts, build, or runtime checks establish technical consistency only; they do not establish pedagogical approval or source-page verification.
+All active World 1 pilot learning content remains Draft until reviewed by a qualified educator and matched against a verified official 1405–1406 textbook source. Successful contracts, build or runtime checks establish technical consistency only; they do not establish pedagogical approval or source-page verification.
 
 The `future_grade2/` directory is reference material only and is not included in the active Android pilot.
