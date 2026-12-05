@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.data.content.GradeCatalogRepository
+import com.mathadventure.app.data.content.CurriculumMapRepository
 import com.mathadventure.app.data.content.GradeRuntimeRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -47,4 +48,19 @@ class GradeRuntimeRepositoryTest {
             // Expected: the selected grade is unavailable and has no manifest reference.
         }
     }
+    @Test
+    fun gradeOneCurriculumCannotBeLoadedForGradeTwo() {
+        try {
+            CurriculumMapRepository(
+                context = context,
+                assetName = "grade1_curriculum_map.v1.json",
+                expectedGradeId = "grade-2",
+                expectedGradeLevel = 2,
+            ).load()
+            fail("A Grade 1 curriculum must not be accepted as Grade 2")
+        } catch (expected: IllegalArgumentException) {
+            // Expected: the curriculum asset declares its own Grade 1 identity.
+        }
+    }
+
 }
