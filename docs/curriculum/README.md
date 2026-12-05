@@ -4,10 +4,11 @@ This folder contains the World 1 content book, authoring and production plans, s
 
 ## Current completion readiness
 
-- [Grade 1 active-Pack readiness report v0.2](production/GRADE1_COMPLETION_READINESS_V0.2_FA.md) — current packaged status for the multi-grade runtime branch; distinguishes the 25-section curriculum map from sections/skills that have executable Activity traces in the active Release.
+- [Grade 1 research-backed source and completion readiness v0.3](production/GRADE1_COMPLETION_READINESS_V0.3_FA.md) — current source decision, C105 versus the separate experimental «ریاضی دوست‌داشتنی» resource, official-PDF verification gate, active Pack baseline, open trace/pedagogical risks and staged production gates.
+- [Grade 1 active-Pack readiness report v0.2](production/GRADE1_COMPLETION_READINESS_V0.2_FA.md) — prior packaged-status snapshot; retained for comparison.
 - `scripts/audit_grade1_completion_readiness.py` — read-only CI audit of the active Grade 1 manifest, curriculum map, Pack, Skill Graph, stage references and source-section coverage.
 
-Older completion documents are retained as historical snapshots. They must not be interpreted as the current Pack baseline without checking the release identity and generated readiness audit.
+Older completion and production documents are historical snapshots unless explicitly promoted by a newer version. Always check the active source identity, Pack/Release identity and current readiness report before authoring lessons.
 
 ## Current World 1 audit reports
 
