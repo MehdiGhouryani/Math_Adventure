@@ -104,8 +104,10 @@
       "objectiveFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
       "experienceFa": "خواندن و تفسیر بازنمایی دیداری با سؤال مستقل.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "SubitizingDotsBoard",
+        "CountTotalBoard",
+        "FingerModel",
+        "NumberOptions"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -143,8 +145,10 @@
       "objectiveFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
       "experienceFa": "پیوند نام دسته، مقدار و نمایش ریاضی در سطح آموخته‌شده.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "FingerModel",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -181,8 +185,13 @@
       "objectiveFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
       "experienceFa": "تمرین هدفمند با دو سطح راهنمایی و بازخورد اصلاحی.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "GuidedPracticeShell",
+        "FiveFrame",
+        "CountTotalBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions",
+        "HintPanel",
+        "FeedbackPanel"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -219,8 +228,11 @@
       "objectiveFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
       "experienceFa": "همان راهبرد در زمینه/بازنمایی تازه با Skill ثابت.",
       "components": [
-        "StageSceneIllustration",
-        "MascotGuide"
+        "TransferScene",
+        "DataGridBoard",
+        "TallyBoard",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
       ],
       "audioRequired": false,
       "activityIds": [
