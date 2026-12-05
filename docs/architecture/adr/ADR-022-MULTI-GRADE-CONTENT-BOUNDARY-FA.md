@@ -63,6 +63,8 @@ ViewModel با کلید ترکیبی پایه/Pack/Release ساخته می‌ش�
 
 مدل `GradeCurriculumMap` تعداد ثابت World/Section ندارد. هر پایه تعداد فصل، بخش و مهارت خودش را از asset و Manifest دریافت می‌کند.
 
+هر Curriculum Map باید در خود فایل، `gradeId` و `gradeLevel` را صریحاً ثبت کند. این دو مقدار نباید از Manifest یا نام فایل حدس زده شوند؛ نبودن یا ناسازگاری آن‌ها باعث رد شدن asset می‌شود. بازه‌های بخش هر World نیز باید غیرهم‌پوشان باشند و همهٔ Sectionها را دقیقاً یک‌بار پوشش دهند.
+
 `PilotContentRepository` و `SkillGraphRepository` نام asset را از پیکربندی دریافت می‌کنند و هویت پایه، Pack، Release، Schema و Curriculum را در زمان بارگذاری اعتبارسنجی می‌کنند. شناسه‌های Activity و Skill باید داخل دامنهٔ نسخهٔ محتوای خودشان معتبر و پایدار بمانند.
 
 ### ۷. مرز وضعیت آموزشی و وضعیت فنی
