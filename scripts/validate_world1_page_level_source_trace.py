@@ -39,8 +39,8 @@ def main() -> int:
             fail(f"physical-page locator mismatch at printed page {printed}")
         if int(row["section_no"]) != (printed - 1) // 7 + 1:
             fail(f"section membership mismatch at printed page {printed}")
-        if not row["decision_code"].startswith("SRC-"):
-            fail(f"missing review code at printed page {printed}")
+        if row.get("review_state") != "visually_reviewed_source_observation_not_activity_approval":
+            fail(f"printed page {printed} lacks the explicit non-approval review state")
 
     activity_schema = load(ACTIVITY_SCHEMA)
     stage_schema = load(STAGE_SCHEMA)
