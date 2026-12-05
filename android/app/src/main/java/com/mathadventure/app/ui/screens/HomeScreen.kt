@@ -109,25 +109,6 @@ private fun MapNavigationGlyph() {
     }
 }
 
-@Composable
-private fun ReviewNavigationGlyph() {
-    Canvas(Modifier.size(22.dp).clearAndSetSemantics { }) {
-        val strokeWidth = 2.dp.toPx()
-        val centerX = size.width / 2f
-        val page = Path().apply {
-            moveTo(centerX, size.height * 0.24f)
-            cubicTo(size.width * 0.34f, size.height * 0.12f, size.width * 0.17f, size.height * 0.16f, size.width * 0.1f, size.height * 0.24f)
-            lineTo(size.width * 0.1f, size.height * 0.78f)
-            cubicTo(size.width * 0.3f, size.height * 0.7f, size.width * 0.42f, size.height * 0.75f, centerX, size.height * 0.88f)
-            cubicTo(size.width * 0.58f, size.height * 0.75f, size.width * 0.7f, size.height * 0.7f, size.width * 0.9f, size.height * 0.78f)
-            lineTo(size.width * 0.9f, size.height * 0.24f)
-            cubicTo(size.width * 0.83f, size.height * 0.16f, size.width * 0.66f, size.height * 0.12f, centerX, size.height * 0.24f)
-        }
-        drawPath(page, AdventurePalette.tealDark, style = Stroke(strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        drawLine(AdventurePalette.tealDark, androidx.compose.ui.geometry.Offset(centerX, size.height * 0.24f), androidx.compose.ui.geometry.Offset(centerX, size.height * 0.88f), strokeWidth)
-    }
-}
-
 internal fun recommendedLessonIdForTrail(trail: LearningTrailSummary): String? =
     trail.lessons.firstOrNull { it.status != LessonTrailStatus.COMPLETED }?.lessonId
         ?: trail.lessons.firstOrNull()?.lessonId
@@ -138,7 +119,6 @@ internal fun HomeScreen(
     curriculum: GradeCurriculumMap,
     onStartOrResume: () -> Unit,
     onStartNew: (String?) -> Unit,
-    onOpenReview: () -> Unit,
     onOpenCurriculum: () -> Unit,
     onRetryLoad: () -> Unit,
     gradeTitleFa: String = "پایهٔ اول",
@@ -311,43 +291,52 @@ internal fun HomeScreen(
                 ActionErrorNotice(message = message, onDismiss = onDismissPrimaryActionError)
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = onOpenCurriculum,
-                    enabled = !isPrimaryActionInProgress,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        MapNavigationGlyph()
-                        Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge)
-                    }
+            OutlinedButton(
+                onClick = onOpenCurriculum,
+                enabled = !isPrimaryActionInProgress,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    MapNavigationGlyph()
+                    Text("دیدن نقشهٔ یادگیری", style = MaterialTheme.typography.labelLarge)
                 }
-                OutlinedButton(
-                    onClick = onOpenReview,
-                    enabled = canStart && !isPrimaryActionInProgress,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+            }
+            if (learningTrail.totalActivityCount > 0) {
+                val progress = (
+                    learningTrail.completedActivityCount.toFloat() /
+                        learningTrail.totalActivityCount.toFloat()
+                    ).coerceIn(0f, 1f)
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = AdventurePalette.surface,
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        ReviewNavigationGlyph()
-                        Text("انتخاب تمرین", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
+                    Column(
+                        Modifier.fillMaxWidth().padding(13.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("پیشرفت یادگیری", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
+                            Text(
+                                "${learningTrail.completedActivityCount.toPersianDigits()} از ${learningTrail.totalActivityCount.toPersianDigits()} فعالیت",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = AdventurePalette.ink,
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { progress },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
             }
-            if (learningTrail.lessons.isNotEmpty()) {
-                LearningEngagementCard(engagementSummary)
-                LearningTrailCard(learningTrail, compact = true)
-            }
-            Text(
-                "بازی‌های فعلی نمونهٔ اولیه‌اند و هنوز به بازبینی آموزگار نیاز دارند.",
-                style = MaterialTheme.typography.labelSmall,
-                color = AdventurePalette.muted,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 8.dp),
-            )
         }
     }
 }
