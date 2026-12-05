@@ -20,6 +20,7 @@ data class GradeContentManifest(
     val gradeId: String,
     val gradeLevel: Int,
     val curriculumMapAssetName: String,
+    val curriculumVersionId: String,
     val subjects: List<GradeSubjectManifest>,
 ) {
     fun subject(subjectId: String): GradeSubjectManifest? =
@@ -41,7 +42,10 @@ object GradeContentManifestParser {
 
         val curriculum = root.getJSONObject("curriculum")
         val curriculumAsset = curriculum.getString("assetName")
-        require(curriculumAsset.isNotBlank()) { "Curriculum asset name must not be blank" }
+        val curriculumVersionId = curriculum.getString("curriculumVersionId")
+        require(curriculumAsset.isNotBlank() && curriculumVersionId.isNotBlank()) {
+            "Curriculum asset and version references must not be blank"
+        }
 
         val subjectsJson = root.getJSONArray("subjects")
         val subjects = (0 until subjectsJson.length()).map { index ->
@@ -71,14 +75,16 @@ object GradeContentManifestParser {
         require(subjects.all {
             it.titleFa.isNotBlank() && it.contentPackAssetName.isNotBlank() &&
                 it.skillGraphAssetName.isNotBlank() && it.expectedContentReleaseId.isNotBlank() &&
-                it.expectedContentSchemaVersion.isNotBlank() && it.curriculumVersionId.isNotBlank()
-        }) { "Subject manifest contains an incomplete content reference" }
+                it.expectedContentSchemaVersion.isNotBlank() &&
+                it.curriculumVersionId == curriculumVersionId
+        }) { "Subject manifest contains an incomplete or mismatched curriculum reference" }
 
         return GradeContentManifest(
             schemaVersion = schemaVersion,
             gradeId = gradeId,
             gradeLevel = gradeLevel,
             curriculumMapAssetName = curriculumAsset,
+            curriculumVersionId = curriculumVersionId,
             subjects = subjects,
         )
     }
