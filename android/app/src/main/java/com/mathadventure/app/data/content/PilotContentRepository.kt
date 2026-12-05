@@ -28,6 +28,8 @@ class PilotContentRepository(
     private val expectedGrade: Int? = null,
     private val expectedPackId: String? = null,
     private val expectedContentReleaseId: String? = null,
+    private val expectedContentSchemaVersion: String? = null,
+    private val expectedCurriculumVersionId: String? = null,
 ) {
     @Volatile
     private var cachedPack: PilotContentPack? = null
@@ -122,6 +124,7 @@ class PilotContentRepository(
         val contentReleaseId = root.getString("contentReleaseId")
         val schemaVersion = root.getString("schemaVersion")
         val grade = root.optInt("grade", 1)
+        val curriculumVersionId = curriculum.getString("id")
         require(packId.isNotBlank() && contentReleaseId.isNotBlank() && schemaVersion.isNotBlank()) {
             "Pack identifiers and schema version must not be blank"
         }
@@ -134,6 +137,12 @@ class PilotContentRepository(
         require(expectedContentReleaseId == null || contentReleaseId == expectedContentReleaseId) {
             "Content release ID does not match the selected grade manifest"
         }
+        require(expectedContentSchemaVersion == null || schemaVersion == expectedContentSchemaVersion) {
+            "Content schema version does not match the selected grade manifest"
+        }
+        require(expectedCurriculumVersionId == null || curriculumVersionId == expectedCurriculumVersionId) {
+            "Curriculum version does not match the selected grade manifest"
+        }
 
         val graph = skillGraphRepository.load()
         val graphAnalysis = LearningGraphAnalyzer.analyze(graph)
@@ -141,7 +150,7 @@ class PilotContentRepository(
             packId = packId,
             contentReleaseId = contentReleaseId,
             schemaVersion = schemaVersion,
-            curriculumVersionId = curriculum.getString("id"),
+            curriculumVersionId = curriculumVersionId,
             grade = grade,
             status = pack.optString("status", "draft"),
             sectionNumbers = pack.getJSONArray("sections").intList(),
