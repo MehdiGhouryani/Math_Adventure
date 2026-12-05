@@ -54,6 +54,8 @@ jobs:
         run: python scripts/validate_student_text_density.py
       - name: Validate Grade 1 curriculum map and pilot coverage
         run: python scripts/validate_grade1_curriculum_map.py
+      - name: Validate multi-grade catalog, manifests and progress isolation
+        run: python scripts/validate_grade_catalog.py
       - name: Audit World 1 pedagogical alignment and enforce trace integrity
         run: python scripts/audit_pedagogical_alignment.py --strict-trace
       - name: Audit activity skill traces against the source-section register

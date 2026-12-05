@@ -256,6 +256,60 @@ class PilotProgressPersistenceTest {
     }
 
     @Test
+    fun gradeScopedPacksKeepSessionAttemptsAndCompletionsSeparate() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val activityIds = listOf("shared-activity-id")
+        val sharedReleaseId = "shared-release-id"
+
+        val gradeOneSession = repository.startOrResume(
+            "g1-world-1-pack",
+            sharedReleaseId,
+            "1.0",
+            activityIds,
+        )
+        val gradeTwoSession = repository.startOrResume(
+            "g2-world-1-pack",
+            sharedReleaseId,
+            "1.0",
+            activityIds,
+        )
+        assertFalse(gradeOneSession.sessionId == gradeTwoSession.sessionId)
+
+        repository.recordAttempt(
+            gradeOneSession.sessionId,
+            sampleTask("shared-activity-id"),
+            activityIds,
+            ActivityResponse.NumericValue(1),
+            EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+        repository.recordAttempt(
+            gradeTwoSession.sessionId,
+            sampleTask("shared-activity-id"),
+            activityIds,
+            ActivityResponse.NumericValue(1),
+            EvaluationResult.CORRECT,
+            hintsUsed = 0,
+        )
+
+        val dao = db.pilotSessionDao()
+        assertEquals(
+            listOf("shared-activity-id"),
+            dao.getCompletedActivityIdsForPack("g1-world-1-pack", sharedReleaseId),
+        )
+        assertEquals(
+            listOf("shared-activity-id"),
+            dao.getCompletedActivityIdsForPack("g2-world-1-pack", sharedReleaseId),
+        )
+        assertEquals(1, dao.observeAttemptsForPack("g1-world-1-pack", sharedReleaseId).first().size)
+        assertEquals(1, dao.observeAttemptsForPack("g2-world-1-pack", sharedReleaseId).first().size)
+        assertEquals(1, repository.getAttemptCount(gradeOneSession.sessionId))
+        assertEquals(1, repository.getAttemptCount(gradeTwoSession.sessionId))
+    }
+
+    @Test
     fun aDifferentContentReleaseDoesNotResumeAnOlderSession() = runBlocking {
         val db = openDatabase(); database = db
         val repository = PilotProgressRepository(db)

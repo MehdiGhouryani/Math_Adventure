@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "catalogVersion": "2026.1",
+  "grades": [
+    {
+      "gradeId": "grade-1",
+      "gradeLevel": 1,
+      "titleFa": "پایهٔ اول",
+      "subtitleFa": "باغ شمارش · نسخهٔ آزمایشی",
+      "availability": "available_for_preview",
+      "contentManifestAssetName": "grade1_content_manifest.v1.json"
+    },
+    {
+      "gradeId": "grade-2",
+      "gradeLevel": 2,
+      "titleFa": "پایهٔ دوم",
+      "subtitleFa": "مسیر یادگیری پایهٔ دوم",
+      "availability": "coming_soon",
+      "contentManifestAssetName": null
+    },
+    {
+      "gradeId": "grade-3",
+      "gradeLevel": 3,
+      "titleFa": "پایهٔ سوم",
+      "subtitleFa": "مسیر یادگیری پایهٔ سوم",
+      "availability": "coming_soon",
+      "contentManifestAssetName": null
+    },
+    {
+      "gradeId": "grade-4",
+      "gradeLevel": 4,
+      "titleFa": "پایهٔ چهارم",
+      "subtitleFa": "مسیر یادگیری پایهٔ چهارم",
+      "availability": "coming_soon",
+      "contentManifestAssetName": null
+    },
+    {
+      "gradeId": "grade-5",
+      "gradeLevel": 5,
+      "titleFa": "پایهٔ پنجم",
+      "subtitleFa": "مسیر یادگیری پایهٔ پنجم",
+      "availability": "coming_soon",
+      "contentManifestAssetName": null
+    },
+    {
+      "gradeId": "grade-6",
+      "gradeLevel": 6,
+      "titleFa": "پایهٔ ششم",
+      "subtitleFa": "مسیر یادگیری پایهٔ ششم",
+      "availability": "coming_soon",
+      "contentManifestAssetName": null
+    }
+  ]
+}

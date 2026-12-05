@@ -24,6 +24,12 @@ import org.json.JSONObject
 class PilotContentRepository(
     private val context: Context,
     private val skillGraphRepository: SkillGraphRepository = SkillGraphRepository(context),
+    private val contentPackAssetName: String = ASSET_NAME,
+    private val expectedGrade: Int? = null,
+    private val expectedPackId: String? = null,
+    private val expectedContentReleaseId: String? = null,
+    private val expectedContentSchemaVersion: String? = null,
+    private val expectedCurriculumVersionId: String? = null,
 ) {
     @Volatile
     private var cachedPack: PilotContentPack? = null
@@ -37,7 +43,7 @@ class PilotContentRepository(
     }
 
     private fun parsePack(): PilotContentPack {
-        val raw = context.assets.open(ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val raw = context.assets.open(contentPackAssetName).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(raw)
         val pack = root.getJSONObject("pack")
         val curriculum = root.getJSONObject("curriculumVersion")
@@ -117,8 +123,25 @@ class PilotContentRepository(
         val packId = pack.getString("packId")
         val contentReleaseId = root.getString("contentReleaseId")
         val schemaVersion = root.getString("schemaVersion")
+        val grade = root.optInt("grade", 1)
+        val curriculumVersionId = curriculum.getString("id")
         require(packId.isNotBlank() && contentReleaseId.isNotBlank() && schemaVersion.isNotBlank()) {
             "Pack identifiers and schema version must not be blank"
+        }
+        require(expectedGrade == null || grade == expectedGrade) {
+            "Content pack grade $grade does not match the selected grade $expectedGrade"
+        }
+        require(expectedPackId == null || packId == expectedPackId) {
+            "Content pack ID does not match the selected grade manifest"
+        }
+        require(expectedContentReleaseId == null || contentReleaseId == expectedContentReleaseId) {
+            "Content release ID does not match the selected grade manifest"
+        }
+        require(expectedContentSchemaVersion == null || schemaVersion == expectedContentSchemaVersion) {
+            "Content schema version does not match the selected grade manifest"
+        }
+        require(expectedCurriculumVersionId == null || curriculumVersionId == expectedCurriculumVersionId) {
+            "Curriculum version does not match the selected grade manifest"
         }
 
         val graph = skillGraphRepository.load()
@@ -127,8 +150,8 @@ class PilotContentRepository(
             packId = packId,
             contentReleaseId = contentReleaseId,
             schemaVersion = schemaVersion,
-            curriculumVersionId = curriculum.getString("id"),
-            grade = root.optInt("grade", 1),
+            curriculumVersionId = curriculumVersionId,
+            grade = grade,
             status = pack.optString("status", "draft"),
             sectionNumbers = pack.getJSONArray("sections").intList(),
             titleFa = pack.getString("titleFa"),
