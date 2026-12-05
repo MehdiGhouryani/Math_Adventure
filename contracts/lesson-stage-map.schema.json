@@ -261,6 +261,37 @@
               "null"
             ],
             "pattern": "^aud\\.[a-z0-9][a-z0-9._-]{2,90}$"
+          },
+          "activityRoles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "activityId",
+                "role",
+                "skillIds"
+              ],
+              "properties": {
+                "activityId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{2,100}$"
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 3
+                },
+                "skillIds": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^MA-G1-[A-Z]+-[0-9]{3}$"
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
           }
         },
         "additionalProperties": true
@@ -324,7 +355,13 @@
                 "minLength": 10
               },
               "sourceRuntimeStageId": {
-                "const": "learning_transfer"
+                "enum": [
+                  "hands_on",
+                  "visual_representation",
+                  "language_symbol",
+                  "guided_practice",
+                  "learning_transfer"
+                ]
               },
               "proposedPlacement": {
                 "const": "independent_review"
@@ -365,6 +402,42 @@
               }
             },
             "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "skillGrouping": {
+      "type": "object",
+      "required": [
+        "primarySkillIds",
+        "supportingSkillIds",
+        "independentReviewSkillIds"
+      ],
+      "properties": {
+        "primarySkillIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^MA-G1-[A-Z]+-[0-9]{3}$"
+          }
+        },
+        "supportingSkillIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^MA-G1-[A-Z]+-[0-9]{3}$"
+          }
+        },
+        "independentReviewSkillIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^MA-G1-[A-Z]+-[0-9]{3}$"
           }
         }
       },

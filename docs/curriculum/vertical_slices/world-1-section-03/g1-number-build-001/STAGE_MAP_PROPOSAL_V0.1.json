@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-number-build-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      3
+    ],
+    "printedPages": [
+      15,
+      21
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "بخش ۳ و صفحات ۱۵ تا ۲۱ فقط از MA-02 Source Coverage Register v0.4 گرفته شده‌اند. PDF اصلی چاپ شانزدهم در این ممیزی مستقلاً دریافت و صفحه‌به‌صفحه بررسی نشده است؛ این ارجاع تأیید محتوای کتاب یا نسبت‌دادن فعالیت اصیل محصول به تمرین کتاب نیست."
+  },
+  "skillIds": [
+    "MA-G1-NUM-003",
+    "MA-G1-NUM-007",
+    "MA-G1-TOOL-001",
+    "MA-G1-GEO-002",
+    "MA-G1-GEO-003",
+    "MA-G1-TOOL-002",
+    "MA-G1-DAT-002"
+  ],
+  "objectiveFa": "هدف اصلی این درس ساختن مقدار پنج از دو جزء و پیوند آن با نماد ۵ است. بازنمایی با انگشت نقش پشتیبان دارد. ساخت مثلث، شناخت ضلع و خواندن جدول در کارت‌های مرور مستقل و اختیاری می‌آیند؛ این فعالیت‌ها شرط تکمیل مسیر اصلی یا شاهد ساختن پنج نیستند.",
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-NUM-003",
+      "MA-G1-NUM-007"
+    ],
+    "supportingSkillIds": [
+      "MA-G1-TOOL-001"
+    ],
+    "independentReviewSkillIds": [
+      "MA-G1-GEO-002",
+      "MA-G1-GEO-003",
+      "MA-G1-TOOL-002",
+      "MA-G1-DAT-002"
+    ]
+  },
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "releaseIntegration": {
+    "target": "post-0.38-release-proposal",
+    "preserveEarlierReleases": true,
+    "migrateAttemptsOrDrafts": false,
+    "roomSchemaChange": false,
+    "noteFa": "این نقشه فقط پیشنهاد Release آینده است. Release v0.37 و ترتیب/Progress آن immutable می‌ماند. Activityهای a4/a5/a6 در نسخهٔ قدیمی در Stageهای قبلی قابل ادامه‌اند؛ در Release آینده فقط به کارت‌های مرور مستقل و اختیاری منتقل می‌شوند. Sessionهای قدیمی با contentReleaseId خود ادامه می‌یابند؛ هیچ Attempt، Draft، Completion یا Stage cursor به‌طور خودکار بازتفسیر یا کپی نمی‌شود."
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک مسئلهٔ ساختن مقدار پنج را در داستان کارگاه باغ می‌شناسد.",
+      "experienceFa": "سنجاب برای نشان باغ پنج مهره لازم دارد. سه مهره در یک کاسه و دو مهره در کاسهٔ دیگر هستند؛ کودک می‌بیند که قرار است این دو بخش به یک مقدار کل تبدیل شوند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "نشان پنج‌تایی کارگاه را بسازیم",
+      "narrativeFa": "سنجاب برای نشان تازه‌اش پنج مهره می‌خواهد. سه مهره اینجاست و دو مهره هم در کاسهٔ کناری است. بیا ببینیم با کنار هم گذاشتنشان چه می‌شود.",
+      "childPromptFa": "سنجاب چند مهره لازم دارد؟ در دو کاسه چه می‌بینی؟",
+      "hintFa": "به هر کاسه جداگانه نگاه کن؛ هنوز لازم نیست پاسخ نهایی را بگویی.",
+      "successFeedbackFa": "هر دو بخش را دیدی؛ حالا می‌توانیم مهره‌ها را کنار هم بگذاریم.",
+      "gentleCorrectionFa": "آرام نگاه کن: یک کاسه سه مهره دارد و کاسهٔ دیگر دو مهره.",
+      "misconceptionFa": "کودک ممکن است فقط یک کاسه را بشمارد یا تعداد دو گروه را با مقدار کل اشتباه بگیرد.",
+      "pedagogyNoteFa": "این گام فقط مسئله را معرفی می‌کند؛ ورود به درس یا شنیدن داستان Attempt سنجشی و شاهد NUM-007 نیست.",
+      "evidencePlanFa": "فقط ورود به درس ثبت می‌شود. هیچ نمره، Skill Evidence یا استنتاج تسلط از این مرحله ساخته نمی‌شود.",
+      "interactionPlanFa": "مشاهدهٔ تصویر دو کاسه و شنیدن/خواندن روایت؛ شروع مأموریت با یک CTA مستقل.",
+      "audioScriptFa": "سنجاب پنج مهره می‌خواهد. سه مهره در این کاسه و دو مهره در کاسهٔ دیگر است. بیا آن‌ها را با هم ببینیم.",
+      "accessibilityFa": "ترتیب خواندن RTL، توصیف متنی جدا برای هر گروه، صوت اختیاری با متن جایگزین و CTA حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ دست‌ورزی",
+      "status": "draft",
+      "objectiveFa": "سه مهره و دو مهره را با هم ترکیب کن و مقدار کل را پیدا کن.",
+      "experienceFa": "کودک دو گروه جدا را روی صفحه می‌بیند و با CombineGroupsBoard مهره‌ها را به سینی مشترک منتقل می‌کند. پس از ترکیب، کل مهره‌ها را می‌شمارد و پاسخ عددی را ثبت می‌کند.",
+      "components": [
+        "CombineGroupsBoard",
+        "CountableToken",
+        "ObjectGroupModel",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-number-build-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-007",
+        "MA-G1-TOOL-001"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-number-build-001-a2",
+          "role": "compose_two_parts_to_make_five",
+          "skillIds": [
+            "MA-G1-NUM-007",
+            "MA-G1-TOOL-001"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "object_combination",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "سه مهره و دو مهره را کنار هم بگذار",
+      "narrativeFa": "سه مهره را از کاسهٔ اول بردار و کنار دو مهرهٔ کاسهٔ دوم بگذار. وقتی هر دو گروه کنار هم قرار گرفتند، همه را بشمار.",
+      "childPromptFa": "سه مهره را با دو مهره کنار هم بگذار؛ روی هم چندتا می‌شوند؟",
+      "hintFa": "اول هر دو گروه را جدا ببین؛ بعد همهٔ مهره‌ها را یکی‌یکی بشمار.",
+      "successFeedbackFa": "سه مهره و دو مهره با هم پنج مهره می‌شوند.",
+      "gentleCorrectionFa": "ممکن است یک مهره جا مانده باشد؛ هر دو گروه را کنار هم بگذار و از ابتدا بشمار.",
+      "misconceptionFa": "کودک ممکن است فقط یکی از دو گروه را بشمارد، یک مهره را دوبار بشمارد یا هنگام انتقال مهره‌ای را جا بگذارد.",
+      "pedagogyNoteFa": "پاسخ اصلی شاهد ترکیب دو جزء برای ساخت پنج است. مهارت ابزار در این Activity نقش پشتیبان دارد و یک Attempt به‌تنهایی Mastery پایدار ایجاد نمی‌کند.",
+      "evidencePlanFa": "Attempt فعالیت a2 با پاسخ، صحت، Hint و responseMode ذخیره می‌شود؛ شاهد آن به NUM-007 و زمینهٔ دست‌ورزی همین Activity محدود است.",
+      "interactionPlanFa": "هر مهره با Tap به سینی مشترک منتقل می‌شود؛ انتخاب/ترتیب لمس معیار پاسخ نیست. کنترل بازنشانی و بازگرداندن آخرین مهره باید در نسخهٔ آینده حفظ شود.",
+      "audioScriptFa": "سه مهره را به سینی مشترک ببر. حالا دو مهرهٔ دیگر را هم اضافه کن. همهٔ مهره‌ها چندتا شدند؟",
+      "accessibilityFa": "هر مهره نام دسترس‌پذیر و وضعیت مستقل دارد؛ جایگزین Tap برای Drag، هدف حداقل ۴۸dp، RTL و عدم اتکا به رنگ رعایت شود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "ببین که پنج خانهٔ قاب با سه مهره و دو مهره پر می‌شود.",
+      "experienceFa": "پس از دست‌ورزی، پنج‌خانهٔ قاب به‌صورت مدل دیداری نمایش داده می‌شود: سه خانه با نشانهٔ گروه اول و دو خانه با نشانهٔ گروه دوم پر می‌شوند. نمایش، نتیجهٔ ۳ و ۲ را کنار هم قابل مشاهده می‌کند و از کودک پاسخ تازه نمی‌خواهد.",
+      "components": [
+        "FiveFrame",
+        "ObjectGroupModel",
+        "VisualGrouping",
+        "MascotGuide"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "visual_demonstration_no_attempt"
+      },
+      "hookTitleFa": "پنج خانه را در قاب ببین",
+      "narrativeFa": "هر خانه یک مهره را نشان می‌دهد. سه خانه برای گروه اول و دو خانه برای گروه دوم پر می‌شوند؛ حالا پنج خانه پر است.",
+      "childPromptFa": "به قاب نگاه کن؛ چند خانه برای گروه اول و چند خانه برای گروه دوم پر شد؟",
+      "hintFa": "سه خانه و دو خانه را جداگانه دنبال کن؛ سپس قاب کامل را یک‌جا ببین.",
+      "successFeedbackFa": "دو بخش را در یک قاب دیدی؛ مجموع خانه‌های پر پنج تاست.",
+      "gentleCorrectionFa": "از سمت راست قاب شروع کن و خانه‌های پر را یکی‌یکی دنبال کن.",
+      "misconceptionFa": "کودک ممکن است خانهٔ خالی را هم بشمارد یا دو گروه را بدون توجه به مرز دیداری یک گروه واحد فرض کند.",
+      "pedagogyNoteFa": "این گام بازنمایی بدون Attempt است؛ هیچ پاسخ یا تسلط جدیدی از مشاهدهٔ قاب استنباط نمی‌شود.",
+      "evidencePlanFa": "هیچ Attempt یا Skill Evidence تولید نمی‌شود؛ فقط مدل دیداری برای آماده‌سازی پیوند به نماد نمایش داده می‌شود.",
+      "interactionPlanFa": "قاب پنج‌خانه‌ای با الگوی پایدار و برچسب متنی برای هر گروه نمایش داده می‌شود؛ حرکت تزئینی نباید سرعت یا ترتیب را به معیار پاسخ تبدیل کند.",
+      "audioScriptFa": "سه خانه برای گروه اول و دو خانه برای گروه دوم است. وقتی همه را کنار هم می‌بینیم، پنج خانه پر می‌شود.",
+      "accessibilityFa": "گروه‌ها علاوه بر رنگ با بافت/برچسب متنی متفاوت می‌شوند؛ توضیح قاب برای TalkBack و ترتیب خواندن RTL آماده باشد.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "مقدار پنج را در قاب بشناس و نماد ۵ را به آن پیوند بده.",
+      "experienceFa": "قاب پنج‌خانه‌ای با پنج مهره نمایش داده می‌شود. کودک از روی مقدار قابل مشاهده، عدد درست را بین گزینه‌ها انتخاب می‌کند.",
+      "components": [
+        "FiveFrame",
+        "QuantitySymbolMatcher",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-number-build-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-003"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-number-build-001-a1",
+          "role": "match_five_frame_quantity_to_numeral",
+          "skillIds": [
+            "MA-G1-NUM-003"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "quantity_to_numeral",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "عدد مناسب قاب را پیدا کن",
+      "narrativeFa": "پنج مهره در قاب دیده می‌شود. حالا عددی را پیدا کن که همین مقدار را نشان می‌دهد.",
+      "childPromptFa": "کدام عدد تعداد پنج مهره را نشان می‌دهد؟",
+      "hintFa": "خانه‌های پر را بشمار؛ بعد عددی را انتخاب کن که همین تعداد را نشان می‌دهد.",
+      "successFeedbackFa": "درست است؛ پنج مهره با نماد ۵ نشان داده می‌شود.",
+      "gentleCorrectionFa": "خانه‌های پر را یکی‌یکی بشمار و سپس دوباره به گزینه‌ها نگاه کن.",
+      "misconceptionFa": "کودک ممکن است خانه‌های خالی قاب یا شمارهٔ گزینه را به‌جای تعداد مهره‌ها در نظر بگیرد.",
+      "pedagogyNoteFa": "این فعالیت فقط پیوند مقدار پنج با نماد عددی را می‌سنجد؛ مهارت هندسه و داده در آن دخیل نیست.",
+      "evidencePlanFa": "Attempt a1 برای NUM-003 ثبت می‌شود؛ پاسخ این فعالیت به‌عنوان شاهد ساخت یا ترکیب دو جزء گزارش نمی‌شود.",
+      "interactionPlanFa": "گزینه‌ها با Tap انتخاب می‌شوند؛ جابه‌جایی ترتیب گزینه‌ها نباید معیار صحت یا سرنخ پاسخ باشد.",
+      "audioScriptFa": "پنج مهره در قاب است. کدام عدد نشان می‌دهد که پنج مهره داریم؟",
+      "accessibilityFa": "توصیف عددی قاب برای صفحه‌خوان، اندازه متن قابل افزایش، هدف‌های لمسی کافی و ترتیب RTL حفظ شود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "با پنج انگشت باز، مقدار پنج را دوباره بازنمایی کن.",
+      "experienceFa": "مدل پنج انگشت باز دیده می‌شود. کودک تعداد انگشتان را می‌شمارد و مقدار متناظر را انتخاب می‌کند؛ راهنما فقط در صورت درخواست ظاهر می‌شود.",
+      "components": [
+        "FingerModel",
+        "QuantitySymbolMatcher",
+        "NumberOptions",
+        "HintPanel"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-number-build-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-TOOL-001"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-number-build-001-a3",
+          "role": "represent_quantity_with_fingers",
+          "skillIds": [
+            "MA-G1-TOOL-001"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "guided_finger_representation",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "این بار با انگشتانت نشان بده",
+      "narrativeFa": "پنج انگشت باز را می‌بینی. هر انگشت یک واحد است؛ آن‌ها را یکی‌یکی بشمار و مقدار را انتخاب کن.",
+      "childPromptFa": "با پنج انگشت باز، کدام مقدار را نشان می‌دهی؟",
+      "hintFa": "از یک سمت شروع کن و هر انگشت باز را فقط یک بار بشمار.",
+      "successFeedbackFa": "پنج انگشت باز، مقدار پنج را نشان می‌دهد.",
+      "gentleCorrectionFa": "دوباره انگشت‌ها را یکی‌یکی بشمار؛ هیچ انگشتی را جا نگذار.",
+      "misconceptionFa": "کودک ممکن است تعداد دست‌ها را به‌جای تعداد انگشتان باز بشمارد یا انگشتی را دوبار حساب کند.",
+      "pedagogyNoteFa": "این فعالیت بازنمایی با ابزار انگشت را تمرین می‌کند؛ شاهد عددشناسی NUM-003 یا ترکیب NUM-007 فقط از پاسخ درست آن استنباط نمی‌شود.",
+      "evidencePlanFa": "Attempt a3 فقط برای TOOL-001 ثبت می‌شود؛ هیچ شاهد DAT-002 از این مرحله ساخته نمی‌شود.",
+      "interactionPlanFa": "مدل انگشتان با نام دسترس‌پذیر و گزینه‌های عددی ارائه می‌شود؛ Hint اختیاری است و فشار زمانی وجود ندارد.",
+      "audioScriptFa": "هر پنج انگشت باز را یکی‌یکی بشمار. این دو دست چه مقداری را نشان می‌دهند؟",
+      "accessibilityFa": "تعداد انگشتان در متن جایگزین گفته می‌شود؛ کنتراست، فونت بزرگ، RTL و پاسخ Tap رعایت شود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال یادگیری",
+      "status": "draft",
+      "objectiveFa": "در داستانی تازه، یک مهره و چهار مهره را ترکیب کن و مقدار کل را پیدا کن.",
+      "experienceFa": "در سبد کنار گلخانه یک مهره هست و چهار مهرهٔ دیگر به آن می‌پیوندند. چیدمان و زمینه با فعالیت اصلی فرق دارد، اما کودک همان رابطهٔ جزء و کل را به کار می‌گیرد.",
+      "components": [
+        "CombineGroupsBoard",
+        "CountableToken",
+        "ObjectGroupModel",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-number-build-001-a7"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-007"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-number-build-001-a7",
+          "role": "near_transfer_with_new_partition_and_context",
+          "skillIds": [
+            "MA-G1-NUM-007"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "near_transfer_combine_groups",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "مأموریت تازه کنار گلخانه",
+      "narrativeFa": "در سبد یک مهره است. چهار مهرهٔ دیگر از مسیر آمده‌اند و به آن می‌پیوندند.",
+      "childPromptFa": "یک مهره داشتیم؛ چهار مهرهٔ دیگر آمد. حالا چند مهره داریم؟",
+      "hintFa": "گروه یک‌تایی و چهارتایی را جدا ببین؛ سپس هر دو را کنار هم بگذار.",
+      "successFeedbackFa": "درست است؛ یک مهره و چهار مهره با هم پنج مهره می‌شوند.",
+      "gentleCorrectionFa": "مهرهٔ اول را نگه دار؛ چهار مهرهٔ دیگر را به آن اضافه کن و همه را دوباره بشمار.",
+      "misconceptionFa": "کودک ممکن است فقط گروه چهار‌تایی را بشمارد یا مهرهٔ آغازین را در مقدار کل وارد نکند.",
+      "pedagogyNoteFa": "این انتقال نزدیک NUM-007 است؛ تغییر زمینه و تجزیهٔ عددی وجود دارد، اما یک پاسخ به‌تنهایی تسلط پایدار را اثبات نمی‌کند.",
+      "evidencePlanFa": "Attempt a7 فقط برای NUM-007 و انتقال نزدیک ثبت می‌شود؛ Activityهای کارت مرور در این شاهد دخالت ندارند.",
+      "interactionPlanFa": "دو گروه با اشیای جدا نشان داده می‌شوند؛ کودک آن‌ها را در مدل مشترک می‌بیند و پاسخ را با Tap ثبت می‌کند.",
+      "audioScriptFa": "یک مهره در سبد بود و چهار مهرهٔ دیگر به آن پیوست. حالا همهٔ مهره‌ها چندتا هستند؟",
+      "accessibilityFa": "گروه آغازین و گروه تازه با برچسب متنی مجزا معرفی می‌شوند؛ ترتیب RTL، Tap و هدف حداقل ۴۸dp رعایت شود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد سه مهارت مسیر اصلی را جداگانه مرور کن؛ پاسخ‌های مرور اختیاری را با آن‌ها یکی نکن.",
+      "experienceFa": "پاسخ‌های ثبت‌شده برای شناخت نماد پنج، ترکیب دو جزء و بازنمایی با انگشت به تفکیک Activity نمایش داده می‌شوند. کارت‌های اختیاری هندسه و داده در سابقهٔ خود باقی می‌مانند، اما شرط تکمیل مسیر اصلی نیستند.",
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-003",
+        "MA-G1-NUM-007",
+        "MA-G1-TOOL-001"
+      ],
+      "interaction": {
+        "mode": "core_evidence_review"
+      },
+      "hookTitleFa": "ببین چه راه‌هایی برای ساخت پنج به کار بردی",
+      "narrativeFa": "با مهره‌ها، قاب و انگشتان کار کردی. با هم پاسخ‌ها و راهنمایی‌هایی را مرور می‌کنیم که برای همین سه مهارت ثبت شده‌اند.",
+      "childPromptFa": "کدام راه بیشتر کمک کرد مقدار پنج را پیدا کنی؟",
+      "hintFa": "هر فعالیت یک راه جدا برای دیدن یا ساختن مقدار پنج بود.",
+      "successFeedbackFa": "تلاش‌هایت ثبت شده‌اند؛ می‌توانی هر بخش را دوباره مرور کنی.",
+      "gentleCorrectionFa": "اگر بخشی هنوز دشوار است، اشکالی ندارد؛ همان فعالیت را دوباره تمرین می‌کنیم.",
+      "misconceptionFa": "کودک ممکن است یک پاسخ درست را به معنی تسلط بر همهٔ مهارت‌ها بداند.",
+      "pedagogyNoteFa": "شواهد NUM-003، NUM-007 و TOOL-001 جدا نمایش داده می‌شوند؛ کارت‌های اختیاری GEO/DAT به Mastery مسیر اصلی اضافه نمی‌شوند.",
+      "evidencePlanFa": "Attemptهای موجود بدون تولید دادهٔ مصنوعی به تفکیک Activity و Skill نمایش داده می‌شوند؛ عدم وجود Attempt به معنی تسلط نیست.",
+      "interactionPlanFa": "نمایش Evidence با پاسخ، صحت، تعداد Hint و روش پاسخ؛ امکان بازگشت به فعالیت مرتبط بدون بازتفسیر Progress.",
+      "audioScriptFa": "امروز برای ساخت پنج از مهره‌ها، قاب و انگشتانت کمک گرفتی. بیا ببینیم هر راه چه چیزی به ما نشان داد.",
+      "accessibilityFa": "کارت‌های شواهد برچسب و توضیح متنی دارند؛ صفحه‌خوان نام مهارت را با عنوان کودک‌فهم می‌خواند، نه فقط Skill ID فنی.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ],
+  "independentReviewDeck": {
+    "appearsAfterStageKey": "transfer",
+    "appearsBeforeStageKey": "evidence",
+    "requiredForLessonCompletion": false,
+    "countsAsTransferEvidence": false,
+    "progressPolicyFa": "کارت‌های مرور اختیاری‌اند و تکمیل آن‌ها شرط عبور از درس نیست. هر Attempt در Skill و Activity اصلی خودش ثبت می‌شود؛ هیچ‌کدام شاهد NUM-003، NUM-007 یا TOOL-001 نیستند و رد کردن کارت‌ها Stage انتقال را بازتفسیر نمی‌کند.",
+    "cards": [
+      {
+        "cardId": "review-triangle-construction",
+        "titleFa": "مرور ساخت مثلث",
+        "purposeFa": "سه نقطهٔ مشخص را انتخاب کن تا مثلث روی شبکه ساخته شود؛ این کارت تمرین هندسه است، نه ساخت مقدار پنج.",
+        "sourceRuntimeStageId": "hands_on",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-number-build-001-a4"
+        ],
+        "skillIds": [
+          "MA-G1-GEO-003",
+          "MA-G1-TOOL-002"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-NUM-003",
+          "MA-G1-NUM-007",
+          "MA-G1-TOOL-001",
+          "MA-G1-GEO-002",
+          "MA-G1-DAT-002"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "Attempt a4 در Release قدیمی با Skillهای منبع خودش حفظ می‌شود؛ در طرح جدید فقط شاهد فعالیت هندسه/ابزار است و نباید به مهارت‌های اصلی عدد پنج نسبت داده شود."
+      },
+      {
+        "cardId": "review-triangle-sides",
+        "titleFa": "مرور ضلع‌های مثلث",
+        "purposeFa": "ضلع‌های مثلث را یکی‌یکی دنبال کن و تعدادشان را پیدا کن.",
+        "sourceRuntimeStageId": "visual_representation",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-number-build-001-a5"
+        ],
+        "skillIds": [
+          "MA-G1-GEO-002"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-NUM-003",
+          "MA-G1-NUM-007",
+          "MA-G1-TOOL-001",
+          "MA-G1-GEO-003",
+          "MA-G1-TOOL-002",
+          "MA-G1-DAT-002"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "Attempt a5 فقط شاهد شمارش ضلع‌ها برای GEO-002 است؛ پاسخ آن شاهد ساخت پنج یا ساخت مثلث با نقطه‌ها نیست."
+      },
+      {
+        "cardId": "review-data-grid",
+        "titleFa": "مرور خواندن جدول",
+        "purposeFa": "تعداد خانه‌های پر در ردیف دانه‌ها را پیدا کن و فقط همان ردیف را بخوان.",
+        "sourceRuntimeStageId": "guided_practice",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-number-build-001-a6"
+        ],
+        "skillIds": [
+          "MA-G1-DAT-002"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-NUM-003",
+          "MA-G1-NUM-007",
+          "MA-G1-TOOL-001",
+          "MA-G1-GEO-002",
+          "MA-G1-GEO-003",
+          "MA-G1-TOOL-002"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "Attempt a6 فقط شاهد خواندن DataGrid برای DAT-002 است؛ شمارش ردیف دانه‌ها به‌عنوان ساخت مقدار پنج گزارش نمی‌شود."
+      }
+    ]
+  }
+}

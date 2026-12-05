@@ -15,16 +15,135 @@ except ImportError as exc:  # pragma: no cover - environment-specific
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "contracts/lesson-stage-map.schema.json"
 CURRICULUM_PATH = ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json"
+PACK_PATH = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 
 
 def fail(message: str) -> None:
     raise SystemExit(f"FAIL: {message}")
 
 
+def build_activity_catalog(pack: dict) -> dict[str, dict]:
+    catalog: dict[str, dict] = {}
+    for lesson in pack.get("lessons", []):
+        for activity in lesson.get("activities", []):
+            activity_id = activity.get("activityId")
+            if not activity_id:
+                continue
+            if activity_id in catalog:
+                fail(f"duplicate Activity ID in Pilot Pack: {activity_id}")
+            catalog[activity_id] = {
+                "lessonId": lesson.get("lessonId"),
+                "stageId": activity.get("stageId"),
+                "skillIds": set(activity.get("skillIds", [])),
+            }
+    return catalog
+
+
+def validate_skill_grouping(document: dict, path: Path, valid_skill_ids: set[str], activity_catalog: dict[str, dict]) -> None:
+    grouping = document.get("skillGrouping")
+    if grouping is None:
+        return
+
+    primary = set(grouping.get("primarySkillIds", []))
+    supporting = set(grouping.get("supportingSkillIds", []))
+    independent = set(grouping.get("independentReviewSkillIds", []))
+    if not primary:
+        fail(f"{path.name}: primarySkillIds must not be empty")
+    categories = [primary, supporting, independent]
+    if any(categories[i] & categories[j] for i in range(3) for j in range(i + 1, 3)):
+        fail(f"{path.name}: skillGrouping categories must be disjoint")
+    grouped = primary | supporting | independent
+    declared = set(document["skillIds"])
+    if grouped != declared:
+        fail(f"{path.name}: skillGrouping union differs from lesson skillIds")
+    if grouped - valid_skill_ids:
+        fail(f"{path.name}: skillGrouping references unknown Skill IDs {sorted(grouped - valid_skill_ids)}")
+
+    core = primary | supporting
+    mapped_core: set[str] = set()
+    core_activity_ids: set[str] = set()
+    for stage in document["stages"]:
+        key = stage["key"]
+        activity_ids = stage.get("activityIds", [])
+        roles = stage.get("activityRoles", [])
+        role_ids = [role.get("activityId") for role in roles]
+        if len(role_ids) != len(set(role_ids)) or set(role_ids) != set(activity_ids):
+            fail(f"{path.name}: activityRoles must map every Activity exactly once at stage {key}")
+
+        role_skill_union: set[str] = set()
+        for role in roles:
+            activity_id = role["activityId"]
+            role_skills = set(role.get("skillIds", []))
+            if not role_skills or role_skills - valid_skill_ids:
+                fail(f"{path.name}: empty or unknown role Skill IDs for {activity_id}")
+            activity = activity_catalog.get(activity_id)
+            if activity is None:
+                fail(f"{path.name}: missing Pilot Pack Activity {activity_id}")
+            if activity["lessonId"] != document["lessonId"]:
+                fail(f"{path.name}: Activity {activity_id} belongs to another lesson")
+            if role_skills != activity["skillIds"]:
+                fail(f"{path.name}: activityRoles Skill IDs differ from Pilot Pack for {activity_id}")
+            role_skill_union.update(role_skills)
+            core_activity_ids.add(activity_id)
+
+        if activity_ids and not roles:
+            fail(f"{path.name}: stage {key} has Activities but no activityRoles")
+        if activity_ids and role_skill_union != set(stage.get("skillIds", [])):
+            fail(f"{path.name}: stage {key} skillIds must equal the union of activityRoles")
+        if not activity_ids and key != "evidence" and stage.get("skillIds", []):
+            fail(f"{path.name}: non-evidence stage {key} has skills but no Activity evidence")
+        if key == "evidence" and set(stage.get("skillIds", [])) != core:
+            fail(f"{path.name}: evidence stage must summarize only primary/supporting core skills")
+        mapped_core.update(role_skill_union)
+
+    if mapped_core != core:
+        fail(f"{path.name}: core Activity Skill IDs differ from primary/supporting grouping")
+
+    deck = document.get("independentReviewDeck")
+    if independent and deck is None:
+        fail(f"{path.name}: independentReviewSkillIds require an independentReviewDeck")
+    if deck is None:
+        return
+
+    review_activity_ids: set[str] = set()
+    review_skill_union: set[str] = set()
+    for card in deck.get("cards", []):
+        card_ids = set(card.get("activityIds", []))
+        if not card_ids:
+            fail(f"{path.name}: review card {card.get('cardId')} has no Activity IDs")
+        if review_activity_ids & card_ids or core_activity_ids & card_ids:
+            fail(f"{path.name}: an Activity is duplicated or both core and review")
+        review_activity_ids.update(card_ids)
+
+        actual_skills: set[str] = set()
+        for activity_id in card_ids:
+            activity = activity_catalog.get(activity_id)
+            if activity is None:
+                fail(f"{path.name}: review card references missing Activity {activity_id}")
+            if activity["lessonId"] != document["lessonId"]:
+                fail(f"{path.name}: review Activity {activity_id} belongs to another lesson")
+            if activity["stageId"] != card["sourceRuntimeStageId"]:
+                fail(f"{path.name}: review Activity {activity_id} source stage mismatch")
+            actual_skills.update(activity["skillIds"])
+
+        card_skills = set(card.get("skillIds", []))
+        if card_skills != actual_skills or card_skills - independent:
+            fail(f"{path.name}: review card {card['cardId']} Skill IDs differ from source Activity data")
+        excluded = set(card.get("notEvidenceForSkillIds", []))
+        if excluded & card_skills or not core.issubset(excluded):
+            fail(f"{path.name}: review card {card['cardId']} must exclude all core skills")
+        review_skill_union.update(card_skills)
+
+    if review_skill_union != independent:
+        fail(f"{path.name}: review card Skill IDs differ from independentReviewSkillIds")
+
+
 def main() -> int:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
+    pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
     skill_ids = {item["skillId"] for item in curriculum["skills"]}
+    activity_catalog = build_activity_catalog(pack)
     validator = Draft202012Validator(schema)
     files = sorted((ROOT / "docs/curriculum/vertical_slices").rglob("STAGE_MAP_*.json"))
     if not files:
@@ -64,6 +183,8 @@ def main() -> int:
                 expected_total = interaction.get("expectedTotal")
                 if expected_total is not None and expected_total != len(object_ids):
                     fail(f"{path.name}: expectedTotal differs from objectIds length at stage {stage['step']}")
+
+        validate_skill_grouping(document, path, skill_ids, activity_catalog)
 
         manifest = path.parent / "ASSET_MANIFEST_V0.1.csv"
         if manifest.exists():
