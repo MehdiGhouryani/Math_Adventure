@@ -109,7 +109,7 @@ internal fun PilotActivityScreen(
     val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
-    var isAdvancing by rememberSaveable(task.activityId) { mutableStateOf(false) }
+    var isAdvancing by remember(task.activityId) { mutableStateOf(false) }
     LaunchedEffect(task.activityId, state.errorMessage) {
         if (state.errorMessage != null) isAdvancing = false
     }
