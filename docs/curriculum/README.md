@@ -23,3 +23,15 @@ This folder contains the World 1 content book, authoring and production plans, s
 All active World 1 pilot learning content remains Draft until reviewed by a qualified educator and matched against a verified official 1405–1406 textbook source. Successful contracts, build, or runtime checks establish technical consistency only; they do not establish pedagogical approval or source-page verification.
 
 The `future_grade2/` directory is reference material only and is not included in the active Android pilot.
+
+## Grade 1 source and completion baseline — 2026-12-06
+
+- [Textbook source reference](../product/references/Math_Adventure_Grade1_Textbook_Reference_FA.md) — analytical Markdown for the 25 sections.
+- [Source Register](../product/references/SOURCE_REGISTER_FA.md) — C105 print 16 identity, SHA-256 and printed/physical PDF Page Locator.
+- [Completion readiness V0.4](production/GRADE1_COMPLETION_READINESS_V0.4_FA.md) — current execution baseline and gates for 25 sections / 52 Skills.
+- [Reference and design audit V0.2](reports/GRADE1_REFERENCE_AND_DESIGN_AUDIT_V0.2_FA.md) — source intake update and current design gaps.
+- [Section-Skill Crosswalk V0.1](production/data/GRADE1_SECTION_SKILL_CROSSWALK_V0.1.csv) — 309 Section–Skill relations across all 25 sections.
+- [Prerequisite-cycle review](reports/GRADE1_PREREQUISITE_CYCLE_REVIEW_V0.1_FA.md) — CNT-006/NUM-008 remains an educator decision.
+- [Counting gap review V0.2](vertical_slices/g1-counting-001/COUNTING_SLICE_GAP_REVIEW_V0.2_FA.md) — separate CNT-001 and CNT-002 transfer evidence.
+
+The active Pack remains at 7 lessons / 41 activities / 49 stages. Candidate files and design StageMaps are not Runtime or Released content.
