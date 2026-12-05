@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-compare-sets-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      2
+    ],
+    "printedPages": [
+      8,
+      14
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "بخش ۲ و صفحات ۸ تا ۱۴ فقط بر اساس Source Coverage Register و Source Trace فعلی Pilot Pack ثبت شده‌اند. PDF اصلی چاپ شانزدهم و راهنمای معلم در این ممیزی مستقلاً دریافت و صفحه‌به‌صفحه بررسی نشده‌اند؛ این طرح انتساب محتوای اصیل محصول به تمرین مشخص کتاب را تأیید نمی‌کند."
+  },
+  "skillIds": [
+    "MA-G1-CNT-005",
+    "MA-G1-DAT-002"
+  ],
+  "objectiveFa": "هدف اصلی این درس تشخیص برابر یا نابرابر بودن دو مجموعه با جفت‌سازی یک‌به‌یک و شناسایی مجموعهٔ بیشتر/کمتر است. خواندن تعداد یک ردیف جدول، مهارتی مستقل در DAT-002 است و فقط در کارت مرور اختیاری ارائه می‌شود؛ پاسخ جدول شاهد مقایسهٔ مجموعه‌ها یا شرط تکمیل این درس نیست.",
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-CNT-005"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": [
+      "MA-G1-DAT-002"
+    ]
+  },
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "releaseIntegration": {
+    "target": "post-0.38-release-proposal",
+    "preserveEarlierReleases": true,
+    "migrateAttemptsOrDrafts": false,
+    "roomSchemaChange": false,
+    "noteFa": "این نقشه فقط پیشنهاد Release آینده است. Activityها و Stageهای Release v0.37 immutable باقی می‌مانند؛ DataGrid در نسخه‌های قبلی همان‌جا قابل ادامه است و Attemptهای قدیمی به مسیر اصلی یا مهارت CNT-005 بازتفسیر نمی‌شوند. Sessionهای قدیمی با contentReleaseId خود ادامه می‌یابند؛ هر تغییر مسیر فقط در Release مستقل آینده و بدون مهاجرت خودکار Progress، Attempt یا Draft بررسی می‌شود."
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک مسئلهٔ مقایسهٔ دو دسته را در داستان باغ می‌شناسد.",
+      "experienceFa": "خرگوش می‌خواهد دو سبد مهره را مقایسه کند و برای هر مهره جفتی پیدا کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story",
+        "responseMode": "none"
+      },
+      "hookTitleFa": "برای هر مهره یک جفت پیدا کنیم",
+      "narrativeFa": "دو سبد را نگاه کن؛ یکی از گروه‌ها را با دیگری مقایسه می‌کنیم.",
+      "childPromptFa": "چطور می‌توانیم بفهمیم دو سبد برابرند؟",
+      "hintFa": "به هر دو سبد نگاه کن؛ هنوز لازم نیست نشانهٔ ریاضی را انتخاب کنی.",
+      "successFeedbackFa": "داستان را شناختی؛ حالا جفت‌ها را پیدا می‌کنیم.",
+      "gentleCorrectionFa": "دو گروه را جدا ببین و هر مهره را فقط یک بار بشمار.",
+      "misconceptionFa": "ورود به درس به‌تنهایی شاهد مهارت نیست.",
+      "pedagogyNoteFa": "فقط مشاهده و ورود ثبت می‌شود؛ Attempt یا Skill Evidence تولید نمی‌شود.",
+      "evidencePlanFa": "تصویر دو سبد و روایت کوتاه؛ CTA شروع مأموریت.",
+      "interactionPlanFa": "خرگوش می‌خواهد بداند دو سبد برابرند یا نه. بیا مهره‌ها را جفت کنیم.",
+      "audioScriptFa": "تصویر و نام دو گروه برای TalkBack؛ ترتیب RTL و CTA حداقل ۴۸dp.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ دست‌ورزی",
+      "status": "draft",
+      "objectiveFa": "با جفت‌کردن یک‌به‌یک، برابر بودن دو مجموعه را تشخیص بده.",
+      "experienceFa": "سه مهره در هر گروه دیده می‌شود؛ کودک با PairingBoard جفت‌های یک‌به‌یک را می‌سازد.",
+      "components": [
+        "PairingBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-compare-sets-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-compare-sets-001-a1",
+          "role": "one_to_one_pairing_to_identify_equal_sets",
+          "skillIds": [
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "hands_on",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "مهره‌ها را یکی‌یکی جفت کن",
+      "narrativeFa": "از گروه سبز یک مهره انتخاب کن و جفتش را در گروه آبی پیدا کن.",
+      "childPromptFa": "برای هر مهرهٔ سبد اول جفتی پیدا کن؛ مهره‌ای تنها می‌ماند؟",
+      "hintFa": "از یک گروه شروع کن و مطمئن شو هر مهره فقط یک جفت دارد.",
+      "successFeedbackFa": "هیچ مهره‌ای تنها نماند؛ دو گروه به یک اندازه‌اند.",
+      "gentleCorrectionFa": "اگر مهره‌ای بدون جفت ماند، گروه‌ها را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است یک مهره دوبار جفت شود یا یک مهره جا بماند.",
+      "pedagogyNoteFa": "این فعالیت شاهد اصلی CNT-005 برای برابری با جفت‌سازی است.",
+      "evidencePlanFa": "Attempt فعالیت a1 با پاسخ، صحت و شیوهٔ پاسخ ثبت می‌شود.",
+      "interactionPlanFa": "هر مهره یک بار انتخاب و جفت می‌شود؛ پس از تکمیل جفت‌ها پاسخ ثبت می‌شود.",
+      "audioScriptFa": "نام و وضعیت هر مهره برای TalkBack؛ Tap، هدف ۴۸dp و عدم اتکا به رنگ.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "رابطهٔ برابر بودن دو مجموعه را با جفت‌های متناظر ببین.",
+      "experienceFa": "یک نمایش ثابت از دو گروه و جفت‌های متناظر نشان داده می‌شود؛ پاسخ سنجشی تازه‌ای درخواست نمی‌شود.",
+      "components": [
+        "PairedSetIllustration",
+        "ObjectGroupModel"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "visual_model",
+        "responseMode": "none"
+      },
+      "hookTitleFa": "هر مهره یک جفت دارد",
+      "narrativeFa": "وقتی برای هر مهره در گروه اول یک مهره در گروه دوم باشد، دو گروه برابرند.",
+      "childPromptFa": "در تصویر، آیا برای هر مهره یک جفت دیده می‌شود؟",
+      "hintFa": "جفت‌ها را دنبال کن و مهرهٔ بدون جفت را پیدا کن.",
+      "successFeedbackFa": "هر مهره یک جفت دارد؛ این دو گروه برابرند.",
+      "gentleCorrectionFa": "اگر جفتی پیدا نمی‌کنی، تصویر را از ابتدا دنبال کن.",
+      "misconceptionFa": "برابری با تقارن یا ظاهر یکسان اشتباه گرفته نشود.",
+      "pedagogyNoteFa": "این بازنمایی بدون Attempt است و شاهد تازه تولید نمی‌کند.",
+      "evidencePlanFa": "هیچ Attempt یا Skill Evidence تازه‌ای ثبت نمی‌شود.",
+      "interactionPlanFa": "نمایش ایستا با اتصال دیداری جفت‌ها و برچسب گروه‌ها.",
+      "audioScriptFa": "هر مهره در یک گروه، یک جفت در گروه دیگر دارد.",
+      "accessibilityFa": "اتصال جفت‌ها با خط/شماره و توصیف متنی؛ نه فقط رنگ.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "برابری دو مجموعهٔ هم‌اندازه را به نشانهٔ = پیوند بده.",
+      "experienceFa": "سه گل در هر سبد است؛ کودک نشانهٔ برابر بودن را انتخاب می‌کند.",
+      "components": [
+        "StoryChoiceBoard",
+        "MathSymbolChoice"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-compare-sets-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-compare-sets-001-a2",
+          "role": "link_equal_sets_to_equality_symbol",
+          "skillIds": [
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "math_symbol",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "نشانهٔ برابری را پیدا کن",
+      "narrativeFa": "سه گل در هر سبد است؛ نشانه‌ای را انتخاب کن که برابری دو مقدار را نشان می‌دهد.",
+      "childPromptFa": "کدام نشانه رابطهٔ دو دسته را نشان می‌دهد؟",
+      "hintFa": "هر دو دسته سه گل دارند؛ دنبال نشانهٔ برابر بودن بگرد.",
+      "successFeedbackFa": "نشانهٔ = می‌گوید دو مقدار برابرند.",
+      "gentleCorrectionFa": "به تعداد هر دو گروه برگرد و گزینه‌ها را دوباره بخوان.",
+      "misconceptionFa": "ممکن است کودک شکل نماد را حفظ کند بی‌آنکه رابطه را بفهمد.",
+      "pedagogyNoteFa": "این Activity فقط پیوند رابطهٔ برابر با نماد را می‌سنجد.",
+      "evidencePlanFa": "Attempt a2 برای CNT-005 ثبت می‌شود؛ جایگزین شاهد جفت‌سازی نیست.",
+      "interactionPlanFa": "دو گروه سه‌تایی و نشانه‌ها نمایش داده می‌شوند؛ پاسخ با Tap.",
+      "audioScriptFa": "سه گل این‌جاست و سه گل هم آن‌جاست. کدام نشانه می‌گوید برابرند؟",
+      "accessibilityFa": "نام نشانه‌ها برای TalkBack؛ هدف لمسی و RTL.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "با جفت‌سازی یک‌به‌یک، دستهٔ دارای یک عضو بیشتر را پیدا کن.",
+      "experienceFa": "چهار برگ در یک سبد و سه برگ در سبد دیگر؛ کودک برگ اضافه را پیدا می‌کند.",
+      "components": [
+        "PairingBoard",
+        "ObjectGroupModel",
+        "CountableToken"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-compare-sets-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-compare-sets-001-a3",
+          "role": "identify_one_extra_item_after_pairing",
+          "skillIds": [
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "guided_practice",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "کدام برگ بدون جفت می‌ماند؟",
+      "narrativeFa": "چهار برگ در یک سبد و سه برگ در سبد دیگر است؛ جفت‌ها را بساز و برگ اضافه را پیدا کن.",
+      "childPromptFa": "کدام سبد یک برگِ بدون جفت دارد؟",
+      "hintFa": "برای هر برگ یک جفت پیدا کن؛ برگ تنها را فراموش نکن.",
+      "successFeedbackFa": "یک برگ اضافه پیدا کردی؛ آن سبد یک عضو بیشتر دارد.",
+      "gentleCorrectionFa": "جفت‌ها را دوباره بساز و ببین کدام طرف برگ تنها دارد.",
+      "misconceptionFa": "به جایگاه یا اندازهٔ تصویر تکیه نکن؛ تعداد را مقایسه کن.",
+      "pedagogyNoteFa": "این تمرین هدایت‌شده CNT-005 را در حالت نابرابر می‌سنجد.",
+      "evidencePlanFa": "Attempt a3 پاسخ و استفاده از Hint را ثبت می‌کند.",
+      "interactionPlanFa": "جفت‌سازی با Tap و یک برگ باقی‌مانده؛ Undo و بازنشانی در دسترس.",
+      "audioScriptFa": "برگ‌ها را جفت کن. کدام طرف یک برگ اضافه دارد؟",
+      "accessibilityFa": "نام گروه، جهت RTL، TalkBack و بازخورد غیرمتکی به رنگ.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال یادگیری",
+      "status": "draft",
+      "objectiveFa": "مقایسهٔ بیشتر و کمتر را در دو سبد با اشیای تازه به کار ببر.",
+      "experienceFa": "سبد سنجاب و سبد پرنده با دو و چهار مهره نشان داده می‌شوند؛ برچسب و زمینه تغییر کرده است.",
+      "components": [
+        "PairingBoard",
+        "ObjectGroupModel",
+        "NumberOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-compare-sets-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-compare-sets-001-a4",
+          "role": "near_transfer_more_less_with_new_labels",
+          "skillIds": [
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "interaction": {
+        "mode": "transfer",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "مأموریت تازهٔ دو سبد",
+      "narrativeFa": "دو و چهار مهره در سبدهای سنجاب و پرنده قرار دارند؛ سبد دارای مقدار بیشتر را پیدا کن.",
+      "childPromptFa": "کدام سبد مهرهٔ بیشتری دارد؟",
+      "hintFa": "دو گروه را جداگانه ببین؛ اگر لازم شد جفت‌سازی کن.",
+      "successFeedbackFa": "سبد پرنده مهرهٔ بیشتری دارد.",
+      "gentleCorrectionFa": "مهره‌های دو سبد را یکی‌یکی مقایسه کن.",
+      "misconceptionFa": "نام سبد یا جایگاه نباید به‌جای تعداد معیار شود.",
+      "pedagogyNoteFa": "این Activity انتقال نزدیک CNT-005 در زمینه و برچسب تازه است.",
+      "evidencePlanFa": "Attempt a4 جداگانه به‌عنوان انتقال نزدیک ثبت می‌شود.",
+      "interactionPlanFa": "مقایسه با برچسب‌های تازه و پاسخ Tap؛ بدون زمان‌سنج.",
+      "audioScriptFa": "سبد سنجاب دو مهره دارد و سبد پرنده چهار مهره. کدام بیشتر است؟",
+      "accessibilityFa": "نام و تعداد دسترس‌پذیر، RTL و هدف لمس مناسب.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد برابری، نابرابری و انتقال نزدیک CNT-005 را جداگانه مرور کن.",
+      "experienceFa": "تلاش‌ها و راهنمایی‌های چهار فعالیت اصلی به تفکیک CNT-005 مرور می‌شوند.",
+      "components": [
+        "EvidenceCapture",
+        "SkillEvidenceCard",
+        "StageResult"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "interaction": {
+        "mode": "evidence",
+        "responseMode": "none"
+      },
+      "hookTitleFa": "ردّ جفت‌ها را با هم مرور کنیم",
+      "narrativeFa": "پاسخ‌های برابری، نماد، عضو اضافه و انتقال نزدیک مرور می‌شوند.",
+      "childPromptFa": "چه چیزی کمک کرد بفهمی کدام گروه بیشتر است؟",
+      "hintFa": "به راهبرد جفت‌سازی فکر کن؛ پاسخ‌های قبلی را با هم ببین.",
+      "successFeedbackFa": "تلاش‌ها و راهنمایی‌هایت ثبت شده‌اند.",
+      "gentleCorrectionFa": "اگر هنوز مطمئن نیستی، گروه‌ها را دوباره جفت کن.",
+      "misconceptionFa": "یک پاسخ درست به‌تنهایی تسلط کامل نیست.",
+      "pedagogyNoteFa": "فقط CNT-005 مرور می‌شود؛ DAT-002 در کارت مستقل می‌ماند.",
+      "evidencePlanFa": "Attemptهای موجود به تفکیک Activity و CNT-005 نمایش داده می‌شوند.",
+      "interactionPlanFa": "مرور چهار Activity اصلی با امکان بازگشت؛ بدون بازتفسیر Progress.",
+      "audioScriptFa": "با جفت‌کردن فهمیدی دو دسته برابرند یا نه. حالا تلاش‌هایت را مرور کنیم.",
+      "accessibilityFa": "نام کودک‌فهم، TalkBack، RTL، فونت بزرگ و کارت‌های قابل پیمایش.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ],
+  "independentReviewDeck": {
+    "appearsAfterStageKey": "transfer",
+    "appearsBeforeStageKey": "evidence",
+    "requiredForLessonCompletion": false,
+    "countsAsTransferEvidence": false,
+    "progressPolicyFa": "کارت مرور DAT-002 اختیاری است و شرط عبور از درس نیست. پاسخ DataGrid فقط برای DAT-002 ثبت می‌شود؛ این پاسخ شاهد CNT-005 نیست و رد کردن کارت، مسیر اصلی یا شواهد مقایسه را تغییر نمی‌دهد.",
+    "cards": [
+      {
+        "cardId": "review-data-grid-dat-002",
+        "titleFa": "مرور خواندن جدول",
+        "purposeFa": "تعداد خانه‌های رنگی ردیف برگ‌ها را در جدول ساده پیدا کن؛ این فعالیت خواندن داده است، نه مقایسهٔ دو مجموعه.",
+        "sourceRuntimeStageId": "visual_representation",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-data-grid-002-a1"
+        ],
+        "skillIds": [
+          "MA-G1-DAT-002"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-CNT-005"
+        ],
+        "isOptional": true,
+        "evidencePlanFa": "Attempt این Activity فقط برای DAT-002 ثبت می‌شود؛ نه شرط تکمیل درس است و نه شاهد برابری، بیشتر/کمتر یا انتقال CNT-005."
+      }
+    ]
+  }
+}
