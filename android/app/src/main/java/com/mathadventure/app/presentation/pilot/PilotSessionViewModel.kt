@@ -230,7 +230,15 @@ class PilotSessionViewModel(
 
     suspend fun recordLessonStageMilestone(lessonId: String, stageId: String, milestone: String) {
         val session = _uiState.value.latestSession ?: error("No active lesson session")
-        progressRepository.recordLessonStageMilestone(session.sessionId, lessonId, stageId, milestone)
+        try {
+            progressRepository.recordLessonStageMilestone(session.sessionId, lessonId, stageId, milestone)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            _uiState.update {
+                it.copy(errorMessage = error.message ?: "ذخیرهٔ یادداشت این مرحله انجام نشد.")
+            }
+        }
     }
 
     suspend fun startNewSession(lessonId: String? = null): PilotSessionEntity {
@@ -248,11 +256,16 @@ class PilotSessionViewModel(
             contentSchemaVersion = pack.schemaVersion,
             startActivityIndex = startIndex,
         )
+        val (completedActivityIds, skillEvidence) = withContext(Dispatchers.IO) {
+            progressRepository.getCompletedActivityIdsForPack(pack.packId, pack.contentReleaseId) to
+                progressRepository.observeSkillEvidenceForPack(pack.packId, pack.contentReleaseId).first()
+        }
         _uiState.update {
             it.copy(
                 latestSession = session,
-                skillEvidence = emptyMap(),
-                completedActivityIds = emptySet(),
+                // Session is per lesson; release-wide evidence must survive starting the next lesson.
+                skillEvidence = skillEvidence,
+                completedActivityIds = completedActivityIds,
                 currentTappedIds = emptyList(),
                 currentInteractionDraftJson = null,
                 currentFeedback = null,
@@ -487,49 +500,60 @@ class PilotSessionViewModel(
     }
 
     suspend fun revealNextHint(): String? = hintMutex.withLock {
-        val current = _uiState.value
-        val task = current.currentActivity ?: return@withLock null
-        if (current.isCurrentCorrect) return@withLock null
-        val nextHint = task.hintsFa.getOrNull(current.currentHintsUsed) ?: return@withLock null
-        if (current.isReviewMode) {
-            val pack = current.pack ?: return@withLock null
-            val nextCount = current.reviewHintsUsed + 1
-            withContext(Dispatchers.IO) {
-                progressRepository.saveReviewDraft(
-                    packId = pack.packId,
-                    contentReleaseId = pack.contentReleaseId,
-                    task = task,
-                    selectedObjectIds = current.currentTappedIds,
-                    lastEvaluationResult = current.currentEvaluation?.takeIf { it == EvaluationResult.INCORRECT },
-                    hintsUsed = nextCount,
-                    lastHintTextFa = nextHint,
-                )
+        try {
+            val current = _uiState.value
+            val task = current.currentActivity ?: return@withLock null
+            if (current.isCurrentCorrect) return@withLock null
+            val nextHint = task.hintsFa.getOrNull(current.currentHintsUsed) ?: return@withLock null
+            if (current.isReviewMode) {
+                val pack = current.pack ?: return@withLock null
+                val nextCount = current.reviewHintsUsed + 1
+                withContext(Dispatchers.IO) {
+                    progressRepository.saveReviewDraft(
+                        packId = pack.packId,
+                        contentReleaseId = pack.contentReleaseId,
+                        task = task,
+                        selectedObjectIds = current.currentTappedIds,
+                        lastEvaluationResult = current.currentEvaluation?.takeIf { it == EvaluationResult.INCORRECT },
+                        hintsUsed = nextCount,
+                        lastHintTextFa = nextHint,
+                    )
+                }
+                _uiState.update {
+                    it.copy(
+                        reviewHintsUsed = nextCount,
+                        currentHint = nextHint,
+                        interactionStatus = ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.HintRequested),
+                        errorMessage = null,
+                    )
+                }
+            } else {
+                val session = current.latestSession ?: return@withLock null
+                val updated = withContext(Dispatchers.IO) {
+                    progressRepository.setHintsUsed(
+                        session.sessionId,
+                        session.hintsUsedForCurrentActivity + 1,
+                        nextHint,
+                    )
+                }
+                _uiState.update {
+                    it.copy(
+                        latestSession = updated,
+                        currentHint = nextHint,
+                        interactionStatus = ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.HintRequested),
+                        errorMessage = null,
+                    )
+                }
             }
+            nextHint
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
             _uiState.update {
-                it.copy(
-                    reviewHintsUsed = nextCount,
-                    currentHint = nextHint,
-                    interactionStatus = ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.HintRequested),
-                )
+                it.copy(errorMessage = error.message ?: "نمایش راهنما با مشکل روبه‌رو شد.")
             }
-        } else {
-            val session = current.latestSession ?: return@withLock null
-            val updated = withContext(Dispatchers.IO) {
-                progressRepository.setHintsUsed(
-                    session.sessionId,
-                    session.hintsUsedForCurrentActivity + 1,
-                    nextHint,
-                )
-            }
-            _uiState.update {
-                it.copy(
-                    latestSession = updated,
-                    currentHint = nextHint,
-                    interactionStatus = ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.HintRequested),
-                )
-            }
+            null
         }
-        nextHint
     }
 
     /** Saves a compact renderer state as a draft, not as an answer attempt or mastery signal. */
@@ -742,6 +766,11 @@ class PilotSessionViewModel(
                 ),
             )
         }
+    }
+
+    fun reportActionError(message: String) {
+        if (message.isBlank()) return
+        _uiState.update { it.copy(errorMessage = message) }
     }
 
     fun clearError() {

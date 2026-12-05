@@ -2,6 +2,13 @@
 
 This folder contains the World 1 content book, authoring and production plans, stage maps, asset manifests, educator-review checklists, and curriculum traceability/completion matrices.
 
+## Current completion readiness
+
+- [Grade 1 active-Pack readiness report v0.2](production/GRADE1_COMPLETION_READINESS_V0.2_FA.md) — current packaged status for the multi-grade runtime branch; distinguishes the 25-section curriculum map from sections/skills that have executable Activity traces in the active Release.
+- `scripts/audit_grade1_completion_readiness.py` — read-only CI audit of the active Grade 1 manifest, curriculum map, Pack, Skill Graph, stage references and source-section coverage.
+
+Older completion documents are retained as historical snapshots. They must not be interpreted as the current Pack baseline without checking the release identity and generated readiness audit.
+
 ## Current World 1 audit reports
 
 - [Pedagogical alignment review V0.3](reports/WORLD_1_PEDAGOGICAL_ALIGNMENT_REVIEW_V0.3_FA.md) — current source-aware review; distinguishes source-faithful cross-domain activities from actual learning-sequence gaps, especially SUB-001 before transfer.

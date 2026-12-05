@@ -65,6 +65,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
+import com.mathadventure.app.data.content.GradeCurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
 import com.mathadventure.app.data.content.CurriculumWorld
@@ -134,6 +135,7 @@ internal fun recommendedLessonIdForTrail(trail: LearningTrailSummary): String? =
 @Composable
 internal fun HomeScreen(
     state: PilotAppUiState,
+    curriculum: GradeCurriculumMap,
     onStartOrResume: () -> Unit,
     onStartNew: (String?) -> Unit,
     onOpenReview: () -> Unit,
@@ -141,6 +143,9 @@ internal fun HomeScreen(
     onRetryLoad: () -> Unit,
     gradeTitleFa: String = "پایهٔ اول",
     onChangeGrade: () -> Unit = {},
+    isPrimaryActionInProgress: Boolean = false,
+    primaryActionError: String? = null,
+    onDismissPrimaryActionError: () -> Unit = {},
 ) {
     val learningTrail = remember(
         state.pack,
@@ -152,6 +157,11 @@ internal fun HomeScreen(
     val engagementSummary = remember(learningTrail) {
         LearningEngagementBuilder.build(learningTrail)
     }
+    val featuredWorld = remember(curriculum, state.pack?.lessons) {
+        featuredWorldForContent(curriculum, state.pack?.lessons.orEmpty())
+    }
+    val featuredWorldTitle = featuredWorld?.titleFa ?: "مسیر یادگیری"
+    val featuredWorldArtwork = featuredWorld?.let(::worldArtworkResource) ?: R.drawable.world_counting_garden
     val nextLessonId = recommendedLessonIdForTrail(learningTrail)
     val allLessonsCompleted = learningTrail.lessons.isNotEmpty() &&
         learningTrail.completedLessonCount == learningTrail.totalLessonCount
@@ -193,6 +203,7 @@ internal fun HomeScreen(
                 }
                 OutlinedButton(
                     onClick = onChangeGrade,
+                    enabled = !isPrimaryActionInProgress,
                     modifier = Modifier.heightIn(min = 48.dp),
                     shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),
@@ -233,13 +244,13 @@ internal fun HomeScreen(
                                 color = AdventurePalette.tealDark,
                             )
                             Text(
-                                "بیا در باغ شمارش چیزهای تازه کشف کنیم.",
+                                "بیا در $featuredWorldTitle چیزهای تازه کشف کنیم.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AdventurePalette.ink,
                             )
                             Surface(color = AdventurePalette.surface.copy(alpha = 0.9f), shape = RoundedCornerShape(50)) {
                                 Text(
-                                    "جهان ۱ · باغ شمارش",
+                                    featuredWorld?.let { "جهان ${it.order.toPersianDigits()} · ${it.titleFa}" } ?: gradeTitleFa,
                                     modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = AdventurePalette.tealDark,
@@ -248,14 +259,14 @@ internal fun HomeScreen(
                         }
                     }
                     ImageArtwork(
-                        resource = R.drawable.world_counting_garden,
-                        description = "صحنهٔ گرم باغ شمارش با درخت‌ها و مهره‌های رنگی",
+                        resource = featuredWorldArtwork,
+                        description = "تصویر جهان $featuredWorldTitle",
                         modifier = Modifier.fillMaxWidth().height(132.dp),
                     )
                     when {
                         state.isLoading -> PlayfulLoadingState(
                             titleFa = "داریم وسایل ماجراجویی را آماده می‌کنیم…",
-                            messageFa = "تا چند لحظهٔ دیگر باغ شمارش آماده است.",
+                            messageFa = "تا چند لحظهٔ دیگر مسیر یادگیری آماده است.",
                             compact = true,
                         )
                         state.errorMessage != null -> PlayfulErrorState(
@@ -265,7 +276,7 @@ internal fun HomeScreen(
                         )
                         state.activities.isEmpty() -> PlayfulEmptyState(
                             titleFa = "هنوز بازی‌ای آماده نیست",
-                            messageFa = "به‌زودی تمرین‌های باغ شمارش اینجا قرار می‌گیرند.",
+                            messageFa = "به‌زودی تمرین‌های این پایه اینجا قرار می‌گیرند.",
                         )
                         else -> {
                             Text(
@@ -273,13 +284,14 @@ internal fun HomeScreen(
                                     active -> "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
                                     allLessonsCompleted -> "همهٔ درس‌ها را پشت سر گذاشتی؛ دوست داری دوباره تمرین کنیم؟"
                                     hasLearningProgress -> "درس بعدی آماده است؛ با هم ادامه بدهیم."
-                                    else -> "چهار مهره منتظرند تا با هم بشماریم!"
+                                    else -> "یک بازی تازه برای کشف‌کردن آماده است!"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = AdventurePalette.muted,
                             )
                             Tactile3DButton(
                                 labelFa = when {
+                                    isPrimaryActionInProgress -> "در حال آماده‌سازی…"
                                     active -> "ادامهٔ ماجراجویی"
                                     allLessonsCompleted -> "تمرین دوباره"
                                     hasLearningProgress -> "ادامهٔ مسیر"
@@ -288,17 +300,21 @@ internal fun HomeScreen(
                                 onClick = {
                                     if (active) onStartOrResume() else onStartNew(nextLessonId)
                                 },
-                                enabled = canStart,
+                                enabled = canStart && !isPrimaryActionInProgress,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
                     }
                 }
             }
+            primaryActionError?.let { message ->
+                ActionErrorNotice(message = message, onDismiss = onDismissPrimaryActionError)
+            }
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
                     onClick = onOpenCurriculum,
+                    enabled = !isPrimaryActionInProgress,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
@@ -310,7 +326,7 @@ internal fun HomeScreen(
                 }
                 OutlinedButton(
                     onClick = onOpenReview,
-                    enabled = canStart,
+                    enabled = canStart && !isPrimaryActionInProgress,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),

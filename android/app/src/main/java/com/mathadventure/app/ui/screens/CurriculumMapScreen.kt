@@ -77,7 +77,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
-import com.mathadventure.app.data.content.Grade1CurriculumMap
+import com.mathadventure.app.data.content.GradeCurriculumMap
 import com.mathadventure.app.data.content.Grade1CurriculumMapRepository
 import com.mathadventure.app.data.content.CurriculumWorld
 import com.mathadventure.app.data.content.CurriculumSection
@@ -95,17 +95,26 @@ import com.mathadventure.app.ui.components.MascotMood
 
 @Composable
 internal fun CurriculumMapScreen(
-    curriculum: Grade1CurriculumMap,
+    curriculum: GradeCurriculumMap,
     lessons: List<LessonContent>,
     completedActivityIds: Set<String>,
     collectedBadgeLessonIds: Set<String> = emptySet(),
+    gradeTitleFa: String = "پایهٔ اول",
     onOpenLesson: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     val orderedWorlds = remember(curriculum.worlds) { curriculum.worlds.sortedBy { it.order } }
     val sectionsByWorld = remember(curriculum.sections) { curriculum.sections.groupBy { it.worldId } }
-    val currentWorld = orderedWorlds.firstOrNull { it.order == 1 } ?: orderedWorlds.firstOrNull()
-    val upcomingWorlds = orderedWorlds.filterNot { it.worldId == currentWorld?.worldId }
+    val lessonsByWorld = remember(orderedWorlds, sectionsByWorld, lessons) {
+        orderedWorlds.associate { world ->
+            val ownedSectionNumbers = sectionsByWorld[world.worldId].orEmpty()
+                .map { it.sectionNumber }
+                .toSet()
+            world.worldId to lessons.filter { lesson ->
+                lesson.activityIds.isNotEmpty() && lesson.relatedSections.any { it in ownedSectionNumbers }
+            }
+        }
+    }
     val totalActivities = lessons.sumOf { it.activityIds.size }
     val completedActivities = lessons.sumOf { lesson ->
         lesson.activityIds.count { it in completedActivityIds }
@@ -126,12 +135,12 @@ internal fun CurriculumMapScreen(
             }
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
-                    "نقشهٔ پایه اول",
+                    "نقشهٔ $gradeTitleFa",
                     style = MaterialTheme.typography.headlineSmall,
                     color = AdventurePalette.tealDark,
                 )
                 Text(
-                    "از باغ شمارش شروع کن؛ ماجراجویی‌های بعدی در راه‌اند.",
+                    "جهان‌ها و بخش‌های قابل‌بازی بر اساس محتوای واقعی همین پایه نمایش داده می‌شوند.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = AdventurePalette.muted,
                 )
@@ -140,7 +149,7 @@ internal fun CurriculumMapScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth()
                     .semantics(mergeDescendants = true) {
-                        contentDescription = "پیشرفت باغ شمارش"
+                        contentDescription = "پیشرفت $gradeTitleFa"
                         stateDescription =
                             "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} تمرین کامل شده است"
                     },
@@ -158,7 +167,7 @@ internal fun CurriculumMapScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "پیشرفت باغ شمارش",
+                            "پیشرفت مسیر یادگیری",
                             style = MaterialTheme.typography.labelLarge,
                             color = AdventurePalette.tealDark,
                             fontWeight = FontWeight.Bold,
@@ -177,20 +186,18 @@ internal fun CurriculumMapScreen(
                 }
             }
 
-            currentWorld?.let { world ->
+            orderedWorlds.forEach { world ->
                 key(world.worldId) {
                     WorldRoadmapCard(
                         world = world,
                         sections = sectionsByWorld[world.worldId].orEmpty().sortedBy { it.sectionNumber },
-                        lessons = lessons,
+                        lessons = lessonsByWorld[world.worldId].orEmpty(),
                         completedActivityIds = completedActivityIds,
                         collectedBadgeLessonIds = collectedBadgeLessonIds,
                         onOpenLesson = onOpenLesson,
                     )
                 }
             }
-
-            UpcomingWorldsPreviewCard(worlds = upcomingWorlds)
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -289,7 +296,7 @@ internal fun WorldRoadmapCard(
     collectedBadgeLessonIds: Set<String> = emptySet(),
     onOpenLesson: (String) -> Unit,
 ) {
-    var expanded by rememberSaveable(world.worldId) { mutableStateOf(world.order == 1) }
+    var expanded by rememberSaveable(world.worldId, lessons.isNotEmpty()) { mutableStateOf(lessons.isNotEmpty()) }
     val accent = when (world.order) {
         1 -> AdventurePalette.worldGarden
         2 -> AdventurePalette.worldCamp
@@ -452,7 +459,7 @@ internal fun CurriculumSectionRow(
     }
 }
 
-/** World 1 garden journey: completed lessons bloom, the next node is active, later nodes wait. */
+/** Lesson path state is derived from this world's activity completion evidence. */
 @Composable
 internal fun AdventureLessonPath(
     lessons: List<LessonContent>,
@@ -669,7 +676,7 @@ internal fun AdventureLessonPath(
             }
         }
         Text(
-            "هر درس که کامل می‌شود، یک گوشه از باغچه شکوفا می‌شود.",
+            "هر درس که کامل می‌شود، یک گام از مسیر یادگیری روشن‌تر می‌شود.",
             color = AdventurePalette.muted,
             style = MaterialTheme.typography.labelSmall,
             textAlign = TextAlign.Center,

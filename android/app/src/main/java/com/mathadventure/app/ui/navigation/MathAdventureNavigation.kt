@@ -79,6 +79,7 @@ import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
 import com.mathadventure.app.ui.theme.LocalReduceMotion
 import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 internal object AppRoute {
@@ -165,11 +166,16 @@ private fun ActiveGradeNavigation(
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
     val curriculumMap = runtime.curriculumMap
-    var completedLessonTitle by rememberSaveable { mutableStateOf("") }
-    var completedLessonActivityCount by rememberSaveable { mutableStateOf(0) }
-    var completedEvidenceNarrative by rememberSaveable { mutableStateOf("") }
-    var completedEvidencePrompt by rememberSaveable { mutableStateOf("") }
+    var completedLessonId by rememberSaveable { mutableStateOf("") }
     var introLessonId by rememberSaveable { mutableStateOf("") }
+    var isPrimaryActionInProgress by rememberSaveable { mutableStateOf(false) }
+    var primaryActionErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isLessonStartInProgress by rememberSaveable { mutableStateOf(false) }
+    var lessonStartErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isLessonContinueInProgress by rememberSaveable { mutableStateOf(false) }
+    var lessonContinueErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var openingReviewActivityId by rememberSaveable { mutableStateOf<String?>(null) }
+    var reviewActionErrorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val reduceMotion = LocalReduceMotion.current
 
     NavHost(
@@ -223,45 +229,96 @@ private fun ActiveGradeNavigation(
         composable(AppRoute.HOME) {
             HomeScreen(
                 state = uiState,
+                curriculum = curriculumMap,
                 gradeTitleFa = grade.titleFa,
                 onChangeGrade = onChangeGrade,
                 onRetryLoad = viewModel::retryInitialLoad,
                 onStartOrResume = {
-                    scope.launch {
-                        val session = viewModel.startOrResume()
-                        navController.navigate(if (session.status == PilotProgressRepository.STATUS_COMPLETED) AppRoute.COMPLETE else AppRoute.PILOT) {
-                            launchSingleTop = true
+                    if (!isPrimaryActionInProgress) {
+                        isPrimaryActionInProgress = true
+                        primaryActionErrorMessage = null
+                        scope.launch {
+                            try {
+                                val session = viewModel.startOrResume()
+                                navController.navigate(
+                                    if (session.status == PilotProgressRepository.STATUS_COMPLETED) AppRoute.COMPLETE else AppRoute.PILOT,
+                                ) {
+                                    popUpTo(AppRoute.HOME) { inclusive = false }
+                                    launchSingleTop = true
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                primaryActionErrorMessage = error.message ?: "شروع مسیر با مشکل روبه‌رو شد."
+                            } finally {
+                                isPrimaryActionInProgress = false
+                            }
                         }
                     }
                 },
                 onStartNew = { recommendedLessonId ->
-                    introLessonId = recommendedLessonId
-                        ?: uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
-                    navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
+                    if (!isPrimaryActionInProgress) {
+                        introLessonId = recommendedLessonId
+                            ?: uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
+                        primaryActionErrorMessage = null
+                        navController.navigate(AppRoute.LESSON_INTRO) {
+                            popUpTo(AppRoute.HOME) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    }
                 },
                 onOpenReview = {
                     if (uiState.isReviewMode) viewModel.finishReview()
-                    navController.navigate(AppRoute.REVIEW_LIBRARY) { launchSingleTop = true }
+                    openingReviewActivityId = null
+                    reviewActionErrorMessage = null
+                    navController.navigate(AppRoute.REVIEW_LIBRARY) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
                 onOpenCurriculum = {
-                    navController.navigate(AppRoute.CURRICULUM_MAP) { launchSingleTop = true }
+                    navController.navigate(AppRoute.CURRICULUM_MAP) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
+                isPrimaryActionInProgress = isPrimaryActionInProgress,
+                primaryActionError = primaryActionErrorMessage,
+                onDismissPrimaryActionError = { primaryActionErrorMessage = null },
             )
         }
         composable(AppRoute.LESSON_INTRO) {
-            val lesson = uiState.pack?.lessons?.firstOrNull { it.lessonId == introLessonId }
-                ?: uiState.pack?.lessons?.firstOrNull()
+            val lesson = if (introLessonId.isBlank()) {
+                uiState.pack?.lessons?.firstOrNull()
+            } else {
+                uiState.pack?.lessons?.firstOrNull { it.lessonId == introLessonId }
+            }
             LessonIntroScreen(
                 lesson = lesson,
+                isStarting = isLessonStartInProgress,
+                startErrorMessage = lessonStartErrorMessage,
+                onDismissStartError = { lessonStartErrorMessage = null },
                 onStart = {
-                    scope.launch {
-                        viewModel.startNewSession(lesson?.lessonId)
-                        if (lesson?.stageMap?.any { it.stageId == "story_context" } == true) {
-                            viewModel.recordLessonStageMilestone(lesson.lessonId, "story_context", "acknowledged")
-                        }
-                        navController.navigate(AppRoute.PILOT) {
-                            popUpTo(AppRoute.LESSON_INTRO) { inclusive = true }
-                            launchSingleTop = true
+                    if (lesson != null && !isLessonStartInProgress) {
+                        isLessonStartInProgress = true
+                        lessonStartErrorMessage = null
+                        scope.launch {
+                            try {
+                                viewModel.startNewSession(lesson.lessonId)
+                                if (lesson.stageMap.any { it.stageId == "story_context" }) {
+                                    viewModel.recordLessonStageMilestone(lesson.lessonId, "story_context", "acknowledged")
+                                }
+                                navController.navigate(AppRoute.PILOT) {
+                                    popUpTo(AppRoute.LESSON_INTRO) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                lessonStartErrorMessage = error.message ?: "شروع درس با مشکل روبه‌رو شد. دوباره تلاش کن."
+                            } finally {
+                                isLessonStartInProgress = false
+                            }
                         }
                     }
                 },
@@ -274,26 +331,44 @@ private fun ActiveGradeNavigation(
             )
         }
         composable(AppRoute.LESSON_COMPLETE) {
-            val completedLessonForScreen = uiState.pack?.lessons?.firstOrNull { it.titleFa == completedLessonTitle }
-            val completedActivitiesForScreen = uiState.activities.filter { it.lessonId == completedLessonForScreen?.lessonId }
+            val completedLessonForScreen = uiState.pack?.lessons?.firstOrNull { it.lessonId == completedLessonId }
+            val completedActivitiesForScreen = uiState.activities.filter { it.lessonId == completedLessonId }
             LessonCompleteScreen(
-                lessonTitle = completedLessonTitle,
-                activityCount = completedLessonActivityCount,
+                lessonTitle = completedLessonForScreen?.titleFa ?: "درس تکمیل‌شده",
+                activityCount = completedActivitiesForScreen.size,
                 stages = completedLessonForScreen?.stageMap.orEmpty(),
                 activities = completedActivitiesForScreen,
                 completedActivityIds = uiState.completedActivityIds,
-                evidenceNarrative = completedEvidenceNarrative,
-                evidencePrompt = completedEvidencePrompt,
+                evidenceNarrative = completedLessonForScreen?.stageMap
+                    ?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
+                evidencePrompt = completedLessonForScreen?.stageMap
+                    ?.firstOrNull { it.stageId == "learning_evidence" }?.childPromptFa.orEmpty(),
+                isContinuing = isLessonContinueInProgress,
+                actionErrorMessage = lessonContinueErrorMessage,
+                onDismissActionError = { lessonContinueErrorMessage = null },
                 onContinue = {
-                    scope.launch {
-                        val completedSession = uiState.latestSession
-                        val completedLesson = uiState.pack?.lessons?.firstOrNull { it.titleFa == completedLessonTitle }
-                        if (completedSession != null && completedLesson?.stageMap?.any { it.stageId == "learning_evidence" } == true) {
-                            viewModel.recordLessonStageMilestone(completedLesson.lessonId, "learning_evidence", "reviewed")
-                        }
-                        navController.navigate(AppRoute.LESSON_INTRO) {
-                            popUpTo(AppRoute.LESSON_COMPLETE) { inclusive = true }
-                            launchSingleTop = true
+                    if (!isLessonContinueInProgress) {
+                        isLessonContinueInProgress = true
+                        lessonContinueErrorMessage = null
+                        scope.launch {
+                            try {
+                                val completedSession = uiState.latestSession
+                                if (completedSession != null &&
+                                    completedLessonForScreen?.stageMap?.any { it.stageId == "learning_evidence" } == true
+                                ) {
+                                    viewModel.recordLessonStageMilestone(completedLessonId, "learning_evidence", "reviewed")
+                                }
+                                navController.navigate(AppRoute.LESSON_INTRO) {
+                                    popUpTo(AppRoute.LESSON_COMPLETE) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                lessonContinueErrorMessage = error.message ?: "ادامهٔ مسیر با مشکل روبه‌رو شد."
+                            } finally {
+                                isLessonContinueInProgress = false
+                            }
                         }
                     }
                 },
@@ -311,12 +386,16 @@ private fun ActiveGradeNavigation(
             }
             CurriculumMapScreen(
                 curriculum = curriculumMap,
+                gradeTitleFa = grade.titleFa,
                 lessons = uiState.pack?.lessons.orEmpty(),
                 completedActivityIds = uiState.completedActivityIds,
                 collectedBadgeLessonIds = engagementSummary.collectedBadges.map { it.lessonId }.toSet(),
                 onOpenLesson = { lessonId ->
                     introLessonId = lessonId
-                    navController.navigate(AppRoute.LESSON_INTRO) { launchSingleTop = true }
+                    navController.navigate(AppRoute.LESSON_INTRO) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
                 onBack = { navController.popBackStack() },
             )
@@ -337,7 +416,7 @@ private fun ActiveGradeNavigation(
             } else if (!uiState.isReviewMode && session?.status == PilotProgressRepository.STATUS_COMPLETED) {
                 val lastLessonForCompletion = uiState.pack?.lessons?.lastOrNull()
                 CompletionScreen(
-                    correctCount = session.correctCount,
+                    correctCount = uiState.completedActivityIds.size,
                     activityCount = uiState.activities.size,
                     learningTrail = uiState.learningTrail,
                     stages = lastLessonForCompletion?.stageMap.orEmpty(),
@@ -377,13 +456,20 @@ private fun ActiveGradeNavigation(
                         if (uiState.isReviewMode) {
                             viewModel.finishReview()
                             navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                                popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                                popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                                 launchSingleTop = true
                             }
                         } else {
                             scope.launch {
                                 val finishedTask = uiState.currentActivity
-                                val updated = viewModel.advance()
+                                val updated = try {
+                                    viewModel.advance()
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (error: Exception) {
+                                    viewModel.reportActionError(error.message ?: "ثبت پیشرفت فعالیت انجام نشد. دوباره تلاش کن.")
+                                    return@launch
+                                }
                                 if (updated.status == PilotProgressRepository.STATUS_COMPLETED) {
                                     navController.navigate(AppRoute.COMPLETE) {
                                         popUpTo(AppRoute.PILOT) { inclusive = true }
@@ -392,11 +478,7 @@ private fun ActiveGradeNavigation(
                                 } else if (finishedTask != null) {
                                     val nextTask = uiState.activities.getOrNull(updated.activeActivityIndex)
                                     if (nextTask != null && nextTask.lessonId != finishedTask.lessonId) {
-                                        completedLessonTitle = finishedTask.lessonTitleFa
-                                        completedLessonActivityCount = uiState.activities.count { it.lessonId == finishedTask.lessonId }
-                                        val finishedLesson = uiState.pack?.lessons?.firstOrNull { it.lessonId == finishedTask.lessonId }
-                                        completedEvidenceNarrative = finishedLesson?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty()
-                                        completedEvidencePrompt = finishedLesson?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.childPromptFa.orEmpty()
+                                        completedLessonId = finishedTask.lessonId
                                         introLessonId = nextTask.lessonId
                                         navController.navigate(AppRoute.LESSON_COMPLETE) {
                                             popUpTo(AppRoute.PILOT) { inclusive = true }
@@ -411,10 +493,13 @@ private fun ActiveGradeNavigation(
                         if (uiState.isReviewMode) {
                             viewModel.finishReview()
                             navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                                popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                                popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                                 launchSingleTop = true
                             }
-                        } else navController.navigate(AppRoute.HOME) { launchSingleTop = true }
+                        } else navController.navigate(AppRoute.HOME) {
+                            popUpTo(AppRoute.HOME) { inclusive = false }
+                            launchSingleTop = true
+                        }
                     },
                     onClearError = viewModel::clearError,
                 )
@@ -429,14 +514,33 @@ private fun ActiveGradeNavigation(
         composable(AppRoute.REVIEW_LIBRARY) {
             ReviewLibraryScreen(
                 activities = uiState.activities,
+                curriculum = curriculumMap,
+                openingActivityId = openingReviewActivityId,
+                actionErrorMessage = reviewActionErrorMessage,
+                onDismissActionError = { reviewActionErrorMessage = null },
                 onBack = {
                     viewModel.finishReview()
-                    navController.navigate(AppRoute.HOME) { launchSingleTop = true }
+                    navController.navigate(AppRoute.HOME) {
+                        popUpTo(AppRoute.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
                 onSelectActivity = { activity ->
-                    scope.launch {
-                        viewModel.startReview(activity.activityId)
-                        navController.navigate(AppRoute.REVIEW_ACTIVITY) { launchSingleTop = true }
+                    if (openingReviewActivityId == null) {
+                        openingReviewActivityId = activity.activityId
+                        reviewActionErrorMessage = null
+                        scope.launch {
+                            try {
+                                viewModel.startReview(activity.activityId)
+                                navController.navigate(AppRoute.REVIEW_ACTIVITY) { launchSingleTop = true }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                reviewActionErrorMessage = error.message ?: "باز کردن تمرین برای مرور ممکن نشد."
+                            } finally {
+                                openingReviewActivityId = null
+                            }
+                        }
                     }
                 },
             )
@@ -465,14 +569,14 @@ private fun ActiveGradeNavigation(
                     onNext = {
                         viewModel.finishReview()
                         navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                            popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                            popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                             launchSingleTop = true
                         }
                     },
                     onExit = {
                         viewModel.finishReview()
                         navController.navigate(AppRoute.REVIEW_LIBRARY) {
-                            popUpTo(AppRoute.REVIEW_ACTIVITY) { inclusive = true }
+                            popUpTo(AppRoute.REVIEW_LIBRARY) { inclusive = false }
                             launchSingleTop = true
                         }
                     },
@@ -483,7 +587,7 @@ private fun ActiveGradeNavigation(
         composable(AppRoute.COMPLETE) {
             val session = uiState.latestSession
             CompletionScreen(
-                correctCount = session?.correctCount ?: 0,
+                correctCount = uiState.completedActivityIds.size,
                 activityCount = uiState.activities.size,
                 learningTrail = uiState.learningTrail,
                 evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
