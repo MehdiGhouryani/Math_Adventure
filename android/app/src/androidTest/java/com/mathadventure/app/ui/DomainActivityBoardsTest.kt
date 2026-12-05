@@ -1421,9 +1421,11 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription("روش پیشنهادی").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی باز است"))
         composeRule.onNodeWithText("فعالیت بعدی").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("روش پیشنهادی")
             .assert(hasStateDescription("روش پیشنهادی بسته است"))
         composeRule.onAllNodesWithText("راهبرد فعالیت تازه").assertCountEquals(0)
