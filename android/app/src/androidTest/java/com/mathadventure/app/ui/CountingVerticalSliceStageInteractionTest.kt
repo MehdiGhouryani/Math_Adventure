@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -53,8 +54,12 @@ class CountingVerticalSliceStageInteractionTest {
         }
 
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
-        composeRule.onNodeWithContentDescription("عدد ۵").performClick()
+        composeRule.onNodeWithContentDescription("عدد ۴").performClick()
+        composeRule.onNodeWithText("تعداد برگ‌ها را دوباره ببین و نماد مناسب را پیدا کن.").assertExists()
+        composeRule.onNodeWithContentDescription("عدد ۵؛ پنج برگ در همه").assertDoesNotExist()
+        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
 
+        composeRule.onNodeWithContentDescription("عدد ۵").performClick()
         composeRule.onNodeWithText("آفرین؛ نماد ۵ تعداد پنج برگ را نشان می‌دهد.").assertExists()
         composeRule.onNodeWithContentDescription("عدد ۵؛ پنج برگ در همه").assertExists()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
