@@ -24,18 +24,32 @@ def fail(message: str) -> None:
 
 def build_activity_catalog(pack: dict) -> dict[str, dict]:
     catalog: dict[str, dict] = {}
+
+    def add_activity(lesson_id: str, activity: dict, origin: str) -> None:
+        activity_id = activity.get("activityId")
+        if not activity_id:
+            return
+        if activity_id in catalog:
+            fail(f"duplicate Activity ID across Pack/Candidates: {activity_id} ({origin})")
+        catalog[activity_id] = {
+            "lessonId": lesson_id,
+            "stageId": activity.get("stageId"),
+            "skillIds": set(activity.get("skillIds", [])),
+            "origin": origin,
+        }
+
     for lesson in pack.get("lessons", []):
         for activity in lesson.get("activities", []):
-            activity_id = activity.get("activityId")
-            if not activity_id:
-                continue
-            if activity_id in catalog:
-                fail(f"duplicate Activity ID in Pilot Pack: {activity_id}")
-            catalog[activity_id] = {
-                "lessonId": lesson.get("lessonId"),
-                "stageId": activity.get("stageId"),
-                "skillIds": set(activity.get("skillIds", [])),
-            }
+            add_activity(lesson.get("lessonId"), activity, "pilot_pack")
+
+    candidate_root = ROOT / "docs/curriculum/vertical_slices"
+    candidate_names = ("ACTIVITY_CANDIDATES_V0.1.json", "STORY_MANIPULATION_CANDIDATE_V0.1.json")
+    for candidate_name in candidate_names:
+        for path in sorted(candidate_root.rglob(candidate_name)):
+            document = json.loads(path.read_text(encoding="utf-8"))
+            for activity in document.get("activities", []):
+                add_activity(document.get("lessonId"), activity, str(path.relative_to(ROOT)))
+
     return catalog
 
 
@@ -81,6 +95,16 @@ def validate_skill_grouping(document: dict, path: Path, valid_skill_ids: set[str
                 fail(f"{path.name}: missing Pilot Pack Activity {activity_id}")
             if activity["lessonId"] != document["lessonId"]:
                 fail(f"{path.name}: Activity {activity_id} belongs to another lesson")
+            expected_runtime_stage = {
+                "visual_model": "visual_representation",
+                "math_symbol": "language_symbol",
+                "transfer": "learning_transfer",
+            }.get(stage_key, stage_key)
+            if activity["stageId"] != expected_runtime_stage:
+                fail(
+                    f"{path.name}: Activity {activity_id} stage mismatch; "
+                    f"map={stage_key}/{expected_runtime_stage}, activity={activity['stageId']}"
+                )
             if role_skills != activity["skillIds"]:
                 fail(f"{path.name}: activityRoles Skill IDs differ from Pilot Pack for {activity_id}")
             role_skill_union.update(role_skills)

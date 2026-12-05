@@ -116,21 +116,21 @@
       "activityRoles": [
         {
           "activityId": "g1-combine-remove-001-a3",
-          "role": "story_change_identification",
+          "role": "identify_story_change_before_manipulation",
           "skillIds": [
             "MA-G1-PRO-001"
           ]
         },
         {
           "activityId": "g1-combine-remove-story-manipulation-a1",
-          "role": "story_change_with_concrete_group_combination",
+          "role": "combine_two_groups_with_real_object_movement",
           "skillIds": [
             "MA-G1-PRO-001"
           ]
         },
         {
           "activityId": "g1-combine-remove-sub-foundation-a1",
-          "role": "subtraction_concrete_introduction",
+          "role": "concrete_subtraction_introduction",
           "skillIds": [
             "MA-G1-SUB-001"
           ]
@@ -187,7 +187,16 @@
       "audioScriptFa": "انگشتان باز را بشمار. این تصویر چه مقداری را نشان می‌دهد؟",
       "accessibilityFa": "توصیف متنی تعداد انگشتان برای TalkBack، پاسخ قابل انتخاب با Tap، کنتراست کافی و فونت فارسی خوانا.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-combine-remove-001-a6",
+          "role": "represent_quantity_with_fingers",
+          "skillIds": [
+            "MA-G1-TOOL-001"
+          ]
+        }
+      ]
     },
     {
       "step": 4,
@@ -226,7 +235,16 @@
       "audioScriptFa": "سه دانه داریم و دو دانه به آن‌ها می‌پیوندند. کدام نشانه برای این تغییر مناسب است؟",
       "accessibilityFa": "خوانش نام نشانه‌ها، ترتیب RTL، هدف لمسی کافی و امکان پاسخ بدون Drag.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-combine-remove-001-a8",
+          "role": "link_joining_story_to_plus_symbol",
+          "skillIds": [
+            "MA-G1-PRO-001"
+          ]
+        }
+      ]
     },
     {
       "step": 5,
@@ -261,14 +279,14 @@
       "activityRoles": [
         {
           "activityId": "g1-combine-groups-001-a1",
-          "role": "guided_addition_practice",
+          "role": "guided_addition_with_objects",
           "skillIds": [
             "MA-G1-ADD-001"
           ]
         },
         {
           "activityId": "g1-combine-remove-sub-guided-a2",
-          "role": "guided_subtraction_practice",
+          "role": "guided_concrete_subtraction",
           "skillIds": [
             "MA-G1-SUB-001"
           ]
@@ -362,11 +380,7 @@
         "MA-G1-PRO-001",
         "MA-G1-ADD-001",
         "MA-G1-SUB-001",
-        "MA-G1-PAT-001",
-        "MA-G1-GEO-003",
-        "MA-G1-TOOL-002",
-        "MA-G1-TOOL-001",
-        "MA-G1-DAT-001"
+        "MA-G1-TOOL-001"
       ],
       "interaction": {
         "mode": "evidence_review"
@@ -452,6 +466,22 @@
         "isOptional": true,
         "evidencePlanFa": "فقط شاهد خواندن چوب‌خط DAT-001 ثبت می‌شود و انتقال جمع/تفریق را نشان نمی‌دهد."
       }
+    ]
+  },
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-PRO-001",
+      "MA-G1-ADD-001",
+      "MA-G1-SUB-001"
+    ],
+    "supportingSkillIds": [
+      "MA-G1-TOOL-001"
+    ],
+    "independentReviewSkillIds": [
+      "MA-G1-PAT-001",
+      "MA-G1-GEO-003",
+      "MA-G1-TOOL-002",
+      "MA-G1-DAT-001"
     ]
   }
 }
