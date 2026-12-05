@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -303,39 +302,10 @@ internal fun HomeScreen(
                     Text("دیدن نقشهٔ یادگیری", style = MaterialTheme.typography.labelLarge)
                 }
             }
-            if (learningTrail.totalActivityCount > 0) {
-                val progress = (
-                    learningTrail.completedActivityCount.toFloat() /
-                        learningTrail.totalActivityCount.toFloat()
-                    ).coerceIn(0f, 1f)
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = AdventurePalette.surface,
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                ) {
-                    Column(
-                        Modifier.fillMaxWidth().padding(13.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text("پیشرفت یادگیری", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
-                            Text(
-                                "${learningTrail.completedActivityCount.toPersianDigits()} از ${learningTrail.totalActivityCount.toPersianDigits()} فعالیت",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = AdventurePalette.ink,
-                            )
-                        }
-                        LinearProgressIndicator(
-                            progress = { progress },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                }
+            if (learningTrail.lessons.isNotEmpty()) {
+                // Keep the learning trail available but collapsed: the primary next action
+                // remains the large Start/Continue button above.
+                LearningTrailCard(learningTrail, compact = true)
             }
         }
     }
