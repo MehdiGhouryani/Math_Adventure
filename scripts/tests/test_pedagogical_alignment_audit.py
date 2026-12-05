@@ -475,7 +475,7 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
                 self.assertEqual(activity["stageId"], card["sourceRuntimeStageId"])
                 linked_card_skills.update(activity["skillIds"])
             self.assertEqual(set(card["skillIds"]), linked_card_skills)
-            self.assertTrue({"MA-G1-ADD-001", "MA-G1-SUB-001"}.issubset(set(card["notEvidenceForSkillIds"])))
+            self.assertTrue({"MA-G1-PRO-001", "MA-G1-ADD-001", "MA-G1-SUB-001", "MA-G1-TOOL-001"}.issubset(set(card["notEvidenceForSkillIds"])))
             self.assertTrue(set(card["skillIds"]).isdisjoint(set(card["notEvidenceForSkillIds"])))
             review_skills.update(linked_card_skills)
 
@@ -486,8 +486,22 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
             for skill_id in activity_lookup[activity_id]["skillIds"]
         } | review_skills
         self.assertEqual(represented_skills, set(stage_map["skillIds"]))
+
+        grouping = stage_map["skillGrouping"]
+        primary = set(grouping["primarySkillIds"])
+        supporting = set(grouping["supportingSkillIds"])
+        independent = set(grouping["independentReviewSkillIds"])
+        self.assertEqual(primary, {"MA-G1-PRO-001", "MA-G1-ADD-001", "MA-G1-SUB-001"})
+        self.assertEqual(supporting, {"MA-G1-TOOL-001"})
+        self.assertEqual(independent, review_skills)
+        self.assertFalse(primary & supporting)
+        self.assertFalse(primary & independent)
+        self.assertFalse(supporting & independent)
+        self.assertEqual(primary | supporting | independent, represented_skills)
+
         evidence_stage = next(stage for stage in stage_map["stages"] if stage["key"] == "evidence")
-        self.assertEqual(set(evidence_stage["skillIds"]), represented_skills)
+        self.assertEqual(set(evidence_stage["skillIds"]), primary | supporting)
+        self.assertTrue(independent.isdisjoint(set(evidence_stage["skillIds"])))
 
         integration = stage_map["releaseIntegration"]
         replaced_activity_id = integration["nextReleaseReplacesActivityId"]
