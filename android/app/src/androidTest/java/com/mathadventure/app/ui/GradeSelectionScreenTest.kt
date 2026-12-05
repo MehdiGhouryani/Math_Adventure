@@ -1,6 +1,6 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -52,7 +52,7 @@ class GradeSelectionScreenTest {
         (1..6).forEach { level ->
             composeRule.onNodeWithContentDescription(
                 "پایهٔ $level، ${if (level == 1) "نسخهٔ آزمایشی آماده" else "در حال آماده‌سازی"}",
-            ).assertExists()
+            ).assertIsDisplayed()
         }
 
         composeRule.onNodeWithContentDescription("پایهٔ ۴، در حال آماده‌سازی").performClick()
@@ -68,11 +68,11 @@ class GradeSelectionScreenTest {
             )
         }
 
-        composeRule.onNodeWithText("پایهٔ 3 انتخاب شد").assertExists()
+        composeRule.onNodeWithText("پایهٔ 3 انتخاب شد").assertIsDisplayed()
         composeRule.onNodeWithText(
             "محتوای درسی و فعالیت‌های تأییدشدهٔ آن هنوز به برنامه اضافه نشده‌اند.",
             substring = true,
-        ).assertExists()
-        composeRule.onNodeWithText("انتخاب پایهٔ دیگر").assertExists()
+        ).assertIsDisplayed()
+        composeRule.onNodeWithText("انتخاب پایهٔ دیگر").assertIsDisplayed()
     }
 }
