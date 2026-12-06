@@ -502,15 +502,22 @@ internal fun DataGridBoard(
     onSubmitCount: (Int) -> Unit,
     showPromptText: Boolean = true,
 ) {
-    val key = categories.joinToString("|") { "${it.categoryId}:${it.count}" } + visualMode
-    val initialCounts = initialDraft?.takeIf { encoded -> encoded.split(',').size == categories.size }
-        ?: List(categories.size) { 0 }.joinToString(",")
+    val isCombinedTally = visualMode == "combined_tally"
+    val draftSlotCount = if (isCombinedTally) 1 else categories.size
+    val key = categories.joinToString("|") { it.categoryId + ":" + it.count.toString() } + visualMode
+    val initialCounts = initialDraft?.takeIf { encoded -> encoded.split(',').size == draftSlotCount }
+        ?: List(draftSlotCount) { 0 }.joinToString(",")
     var encodedCounts by rememberSaveable(key, initialDraft) { mutableStateOf(initialCounts) }
     val counts = encodedCounts.split(',').mapNotNull(String::toIntOrNull).let { values ->
-        if (values.size == categories.size && values.all { it in 0..5 }) values else List(categories.size) { 0 }
+        if (values.size == draftSlotCount && values.all { it in 0..5 }) values else List(draftSlotCount) { 0 }
     }
     val state = TallyBoardState(counts, maxPerCategory = 5)
-    val isComplete = TallyEngine.isMatching(state, categories.map { it.count })
+    val expectedCounts = if (isCombinedTally) listOf(categories.sumOf { it.count }) else categories.map { it.count }
+    val isComplete = TallyEngine.isMatching(state, expectedCounts)
+    val targetIndex = categories.indexOfFirst { it.categoryId == targetCategoryId }.coerceAtLeast(0)
+    val responseIndex = if (isCombinedTally) 0 else targetIndex
+    val responseLabel = if (isCombinedTally) "مجموع دو گروه" else "مقدار ردیف " + categories.getOrNull(targetIndex)?.labelFa.orEmpty()
+    val responseValue = state.countAt(responseIndex)
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -518,13 +525,17 @@ internal fun DataGridBoard(
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
     ) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (showPromptText) Text("اشیا را بشمار و جدول را با خانه یا چوب‌خط بساز.", color = AdventurePalette.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            if (showPromptText) {
+                val boardPrompt = if (isCombinedTally) "دو گروه را بشمار و یک چوب‌خط برای مجموعشان بساز."
+                    else "اشیا را بشمار و جدول را با خانه یا چوب‌خط بساز."
+                Text(boardPrompt, color = AdventurePalette.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            }
             categories.forEachIndexed { rowIndex, item ->
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(item.labelFa, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
                         Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                            repeat(item.count.coerceAtMost(5)) { index ->
+                            repeat(item.count.coerceAtMost(5)) {
                                 CountingObjectToken(
                                     if (item.categoryId.contains("leaf", ignoreCase = true) || item.labelFa.contains("برگ")) "leaf.token" else "bead.teal",
                                     Modifier.size(19.dp),
@@ -533,9 +544,22 @@ internal fun DataGridBoard(
                             Text("مجموعهٔ اشیا", color = AdventurePalette.muted, style = MaterialTheme.typography.labelSmall)
                         }
                     }
-                    if (visualMode == "tally") {
+                    if (!isCombinedTally && visualMode == "tally") {
                         TallyGroup(state.countAt(rowIndex))
-                    } else {
+                        TallyInput(
+                            rowLabelFa = item.labelFa,
+                            value = state.countAt(rowIndex),
+                            enabled = enabled,
+                            onDecrease = {
+                                encodedCounts = TallyEngine.remove(state, rowIndex).counts.joinToString(",")
+                                onDraftChanged(encodedCounts)
+                            },
+                            onIncrease = {
+                                encodedCounts = TallyEngine.add(state, rowIndex).counts.joinToString(",")
+                                onDraftChanged(encodedCounts)
+                            },
+                        )
+                    } else if (!isCombinedTally && visualMode == "grid") {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             repeat(5) { cell ->
                                 DataCell(
@@ -553,42 +577,59 @@ internal fun DataGridBoard(
                                 )
                             }
                         }
+                        TallyInput(
+                            rowLabelFa = item.labelFa,
+                            value = state.countAt(rowIndex),
+                            enabled = enabled,
+                            onDecrease = {
+                                encodedCounts = TallyEngine.remove(state, rowIndex).counts.joinToString(",")
+                                onDraftChanged(encodedCounts)
+                            },
+                            onIncrease = {
+                                encodedCounts = TallyEngine.add(state, rowIndex).counts.joinToString(",")
+                                onDraftChanged(encodedCounts)
+                            },
+                        )
                     }
+                }
+                if (rowIndex < categories.lastIndex) androidx.compose.material3.HorizontalDivider(color = AdventurePalette.border)
+            }
+            if (isCombinedTally) {
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("چوب‌خطِ تعداد کل", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+                    TallyGroup(responseValue)
                     TallyInput(
-                        rowLabelFa = item.labelFa,
-                        value = state.countAt(rowIndex),
+                        rowLabelFa = "مجموع دو گروه",
+                        value = responseValue,
                         enabled = enabled,
                         onDecrease = {
-                            encodedCounts = TallyEngine.remove(state, rowIndex).counts.joinToString(",")
+                            encodedCounts = TallyEngine.remove(state, 0).counts.joinToString(",")
                             onDraftChanged(encodedCounts)
                         },
                         onIncrease = {
-                            encodedCounts = TallyEngine.add(state, rowIndex).counts.joinToString(",")
+                            encodedCounts = TallyEngine.add(state, 0).counts.joinToString(",")
                             onDraftChanged(encodedCounts)
                         },
                     )
                 }
-                if (rowIndex < categories.lastIndex) androidx.compose.material3.HorizontalDivider(color = AdventurePalette.border)
             }
-            val targetIndex = categories.indexOfFirst { it.categoryId == targetCategoryId }.coerceAtLeast(0)
-            TallyResult(
-                label = "مقدار ردیف ${categories.getOrNull(targetIndex)?.labelFa.orEmpty()}",
-                value = state.countAt(targetIndex),
-                isComplete = isComplete,
-            )
+            TallyResult(label = responseLabel, value = responseValue, isComplete = isComplete)
             if (!isComplete) {
-                Text("هنوز همهٔ ردیف‌ها با مجموعهٔ اشیا برابر نیستند. می‌توانی تعداد هر ردیف را اصلاح کنی.", color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                val correction = if (isCombinedTally) "هر دو گروه را در نظر بگیر و یک چوب‌خط برای تعداد کل بساز."
+                    else "هنوز همهٔ ردیف‌ها با مجموعهٔ اشیا برابر نیستند. می‌توانی تعداد هر ردیف را اصلاح کنی."
+                Text(correction, color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
             }
             androidx.compose.material3.Button(
-                onClick = { onSubmitCount(state.countAt(targetIndex)) },
+                onClick = { onSubmitCount(responseValue) },
                 enabled = enabled && isComplete,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 shape = RoundedCornerShape(15.dp),
-            ) { Text("ثبت جدول و پاسخ") }
+            ) {
+                Text(if (isCombinedTally) "ثبت مجموع دو گروه" else "ثبت جدول و پاسخ")
+            }
         }
     }
 }
-
 @Composable
 private fun DataCell(modifier: Modifier, rowLabelFa: String, index: Int, filled: Boolean, enabled: Boolean, onClick: () -> Unit) {
     Surface(

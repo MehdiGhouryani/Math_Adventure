@@ -105,11 +105,15 @@ internal object ActivityAnswerOptionsValidator {
                     }
                 }
                 is ActivityPrompt.DataGrid -> {
-                    val target = prompt.categories.firstOrNull { it.categoryId == prompt.targetCategoryId }
-                    if (target == null) {
+                    val expectedCount = if (prompt.visualMode == "combined_tally") {
+                        prompt.categories.sumOf { it.count }
+                    } else {
+                        prompt.categories.firstOrNull { it.categoryId == prompt.targetCategoryId }?.count
+                    }
+                    if (expectedCount == null) {
                         errors += "دسته هدف در جدول داده فعالیت $activityId پیدا نشد."
-                    } else if (expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(target.count)) {
-                        errors += "پاسخ جدول داده فعالیت $activityId با تعداد دسته هدف سازگار نیست."
+                    } else if (expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(expectedCount)) {
+                        errors += "پاسخ جدول داده فعالیت $activityId با تعداد مورد انتظار سازگار نیست."
                     }
                     if (expected is ExpectedAnswer.NumericValue && !prompt.answerOptions.containsAll(expected.acceptedValues)) {
                         errors += "پاسخ فعالیت $activityId در گزینه‌های جدول داده وجود ندارد."

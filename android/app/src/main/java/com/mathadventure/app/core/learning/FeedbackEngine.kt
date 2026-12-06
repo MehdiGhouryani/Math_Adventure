@@ -221,10 +221,14 @@ object FeedbackEngine {
 
             is ActivityPrompt.DataGrid -> FeedbackPresentation(
                 FeedbackKind.DATA_REVIEW,
-                "جدول را دوباره بخوانیم",
+                if (prompt.visualMode == "combined_tally") "دو گروه را با هم در نظر بگیر" else "جدول را دوباره بخوانیم",
                 authoredIncorrectFeedback,
                 "از کجا شروع کنیم؟",
-                "نام دسته‌ای را که در پرسش آمده پیدا کن؛ سپس نشانه‌های چوب‌خط یا خانه‌های همان ردیف را یکی‌یکی بخوان.",
+                if (prompt.visualMode == "combined_tally") {
+                    "تعداد گروه سمت چپ را بشمار؛ سپس گروه سمت راست را هم بشمار و یک چوب‌خط برای مجموع هر دو بساز."
+                } else {
+                    "نام دسته‌ای را که در پرسش آمده پیدا کن؛ سپس نشانه‌های چوب‌خط یا خانه‌های همان ردیف را یکی‌یکی بخوان."
+                },
                 true,
             )
 

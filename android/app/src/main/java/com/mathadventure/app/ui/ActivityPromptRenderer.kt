@@ -56,6 +56,9 @@ internal data class CompareSetsPromptCopy(
     val instructionFa: String,
 )
 
+internal fun dataGridPromptCueTitle(prompt: ActivityPrompt.DataGrid): String =
+    if (prompt.visualMode == "combined_tally") "دو گروه را یکی کن" else "بشمار و بچین"
+
 internal fun shapeQuestionTextFa(questionMode: String): String = when (questionMode) {
     "sides" -> "این شکل چند ضلع دارد؟"
     "corners" -> "این شکل چند گوشه دارد؟"
@@ -368,7 +371,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.DataGrid -> {
-                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "بشمار و بچین", prompt.questionFa)
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, dataGridPromptCueTitle(prompt), prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 DataGridBoard(
                     categories = prompt.categories,

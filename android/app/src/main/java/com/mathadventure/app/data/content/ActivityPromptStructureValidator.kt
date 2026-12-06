@@ -120,9 +120,18 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.categories.size !in 2..5) errors += "جدول داده $activityId باید ۲ تا ۵ دسته داشته باشد."
                     if (prompt.categories.map { it.categoryId }.distinct().size != prompt.categories.size) errors += "شناسه دسته‌های جدول $activityId تکراری است."
                     if (prompt.categories.any { it.categoryId.isBlank() || it.labelFa.isBlank() || it.count !in 0..5 }) errors += "مقادیر دسته‌های جدول $activityId نامعتبرند."
-                    if (prompt.categories.none { it.categoryId == prompt.targetCategoryId }) errors += "دسته هدف جدول $activityId وجود ندارد."
+                    if (prompt.visualMode == "combined_tally") {
+                        if (prompt.categories.size != 2 || prompt.targetCategoryId != "combined") {
+                            errors += "نمایش چوب‌خطِ مجموع در $activityId باید دقیقاً دو گروه و هدف combined داشته باشد."
+                        }
+                        if (prompt.categories.sumOf { it.count } !in 0..5) {
+                            errors += "مجموع دو گروه در $activityId باید تا پنج باشد."
+                        }
+                    } else if (prompt.categories.none { it.categoryId == prompt.targetCategoryId }) {
+                        errors += "دسته هدف جدول $activityId وجود ندارد."
+                    }
                     if (prompt.questionFa.isBlank()) errors += "پرسش جدول $activityId خالی است."
-                    if (prompt.visualMode !in setOf("tally", "grid")) errors += "روش نمایش جدول $activityId پشتیبانی نمی‌شود."
+                    if (prompt.visualMode !in setOf("tally", "grid", "combined_tally")) errors += "روش نمایش جدول $activityId پشتیبانی نمی‌شود."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..5 }) errors += "گزینه‌های جدول $activityId نامعتبرند."
                 }
                 is ActivityPrompt.SymmetryComplete -> {
