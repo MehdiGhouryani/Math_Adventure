@@ -2,6 +2,7 @@ package com.mathadventure.app.data.content
 
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ActivityPromptVisualContract
+import com.mathadventure.app.core.learning.expectedMirrorCellIds
 
 /** Structural and visual-contract validation for activity-specific prompt payloads. */
 internal object ActivityPromptStructureValidator {

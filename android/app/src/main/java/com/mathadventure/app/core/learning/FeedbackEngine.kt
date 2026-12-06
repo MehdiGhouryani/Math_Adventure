@@ -241,6 +241,15 @@ object FeedbackEngine {
                 true,
             )
 
+            is ActivityPrompt.SymmetryComplete -> FeedbackPresentation(
+                FeedbackKind.SHAPE_REVIEW,
+                "دو سوی محور را با هم مقایسه کن",
+                authoredIncorrectFeedback,
+                "راهنمای بازتاب",
+                "از محور تقارن شروع کن؛ هر خانهٔ پر در یک سو باید در فاصلهٔ برابر، در سوی دیگر هم پر شود. ردیف و ستون خانهٔ روبه‌رو را دوباره بررسی کن.",
+                true,
+            )
+
             is ActivityPrompt.StoryChoice -> FeedbackPresentation(
                 FeedbackKind.STORY_MODEL_REVIEW,
                 "داستان را به شکل ریاضی تبدیل کنیم",
