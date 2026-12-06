@@ -684,15 +684,27 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         review_deck = stage_map["independentReviewDeck"]
         self.assertFalse(review_deck["requiredForLessonCompletion"])
         self.assertFalse(review_deck["countsAsTransferEvidence"])
-        self.assertEqual(len(review_deck["cards"]), 1)
-        category_card = review_deck["cards"][0]
+        self.assertEqual(len(review_deck["cards"]), 2)
+        category_card = next(
+            card for card in review_deck["cards"]
+            if card["activityIds"] == ["g1-shapes-data-001-a6"]
+        )
         self.assertTrue(category_card["isOptional"])
         self.assertFalse(category_card["countsAsSkillEvidence"])
         self.assertEqual(category_card["evidencePolicy"], "practice_only_no_skill_evidence")
-        self.assertEqual(category_card["activityIds"], ["g1-shapes-data-001-a6"])
         self.assertEqual(category_card["skillIds"], ["MA-G1-DAT-001"])
         self.assertIn("MA-G1-DAT-001", category_card["notEvidenceForSkillIds"])
         self.assertNotIn("g1-shapes-data-001-a6", guided["activityIds"])
+
+        finger_card = next(
+            card for card in review_deck["cards"]
+            if card["activityIds"] == ["g1-shapes-data-001-tool-finger-a1"]
+        )
+        self.assertTrue(finger_card["isOptional"])
+        self.assertTrue(finger_card["countsAsSkillEvidence"])
+        self.assertEqual(finger_card["skillIds"], ["MA-G1-TOOL-001"])
+        self.assertNotIn("MA-G1-TOOL-001", finger_card["notEvidenceForSkillIds"])
+        self.assertEqual(finger_card["sourceRuntimeStageId"], "visual_representation")
 
         pack = json.loads(
             (ROOT / "android" / "app" / "src" / "main" / "assets"
@@ -707,9 +719,22 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         validate_skill_grouping(stage_map, stage_map_path, valid_skill_ids, activity_catalog)
 
         invalid_map = json.loads(json.dumps(stage_map))
-        invalid_map["independentReviewDeck"]["cards"][0]["countsAsSkillEvidence"] = True
+        category_index = next(
+            index for index, card in enumerate(invalid_map["independentReviewDeck"]["cards"])
+            if card["activityIds"] == ["g1-shapes-data-001-a6"]
+        )
+        invalid_map["independentReviewDeck"]["cards"][category_index]["countsAsSkillEvidence"] = True
         with self.assertRaises(SystemExit):
             validate_skill_grouping(invalid_map, stage_map_path, valid_skill_ids, activity_catalog)
+
+        invalid_finger_map = json.loads(json.dumps(stage_map))
+        finger_index = next(
+            index for index, card in enumerate(invalid_finger_map["independentReviewDeck"]["cards"])
+            if card["activityIds"] == ["g1-shapes-data-001-tool-finger-a1"]
+        )
+        invalid_finger_map["independentReviewDeck"]["cards"][finger_index]["notEvidenceForSkillIds"].append("MA-G1-TOOL-001")
+        with self.assertRaises(SystemExit):
+            validate_skill_grouping(invalid_finger_map, stage_map_path, valid_skill_ids, activity_catalog)
 
 
 if __name__ == "__main__":
