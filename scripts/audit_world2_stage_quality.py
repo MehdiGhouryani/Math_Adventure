@@ -26,6 +26,7 @@ LESSONS = [
     ("world-2-section-06/g1-world2-combine-001", "g1-world2-combine-001", 6, [36, 42], 4),
     ("world-2-section-06/g1-world2-remove-001", "g1-world2-remove-001", 6, [36, 42], 4),
     ("world-2-section-06/g1-world2-repeat-pattern-001", "g1-world2-repeat-pattern-001", 6, [36, 42], 5),
+    ("world-2-section-06/g1-world2-symmetry-001", "g1-world2-symmetry-001", 6, [36, 42], 4),
     ("world-2-section-07/g1-world2-number-symbols-1-2-001", "g1-world2-number-symbols-1-2-001", 7, [43, 49], 5),
     ("world-2-section-07/g1-world2-number-trace-1-2-001", "g1-world2-number-trace-1-2-001", 7, [43, 49], 2),
     ("world-2-section-08/g1-world2-number-symbols-3-4-001", "g1-world2-number-symbols-3-4-001", 8, [50, 56], 5),
@@ -222,6 +223,12 @@ def main() -> None:
                 "guided_practice": {"g1-world2-repeat-pattern-001-a4"},
                 "transfer": {"g1-world2-repeat-pattern-001-a5"},
             },
+            "g1-world2-symmetry-001": {
+                "visual_model": {"g1-world2-symmetry-001-a1"},
+                "math_symbol": {"g1-world2-symmetry-001-a2"},
+                "guided_practice": {"g1-world2-symmetry-001-a3"},
+                "transfer": {"g1-world2-symmetry-001-a4"},
+            },
             "g1-world2-number-symbols-1-2-001": {
                 "visual_model": {"g1-world2-number-symbols-1-2-001-a1", "g1-world2-number-symbols-1-2-001-a2"},
                 "math_symbol": {"g1-world2-number-symbols-1-2-001-a3"},
@@ -410,9 +417,9 @@ def main() -> None:
 
     if len(all_activity_ids) != total_activities:
         fail("duplicate Activity IDs across World 2 Draft lessons")
-    if len(LESSONS) != 12 or total_stages != 84 or total_activities != 55:
-        fail(f"expected 12 active Draft lessons / 84 stages / 55 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
-    print("PASS: World 2 quality — 12 active Draft lessons, 84 stages, 55 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
+    if len(LESSONS) != 13 or total_stages != 91 or total_activities != 59:
+        fail(f"expected 13 active Draft lessons / 91 stages / 59 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
+    print("PASS: World 2 quality — 13 active Draft lessons, 91 stages, 59 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
 
 
 if __name__ == "__main__":
