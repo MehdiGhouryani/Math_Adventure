@@ -32,13 +32,19 @@ if 'val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experie
 for token in (
     'PromptVisualCue(PromptCueKind.TOUCH, "هرکدام را لمس کن"',
     'PromptVisualCue(PromptCueKind.COUNT, "چندتاست؟"',
-    'PromptVisualCue(PromptCueKind.PATTERN, "بعدش چی می‌آید؟"',
+    'PromptVisualCue(PromptCueKind.PATTERN, patternPromptCueTitle(prompt)',
     'PromptVisualCue(PromptCueKind.CHOICE, "کدام را برمی‌داری؟"',
     'PromptVisualCue(PromptCueKind.GROUPS, "هرکدام کجا می‌رود؟"',
     'PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟"',
     'PromptVisualCue(PromptCueKind.REMOVE, "چندتا ماند؟"',
 ):
     if token not in render: errors.append(f'visual cue missing: {token}')
+if (
+    'internal fun patternPromptCueTitle(prompt: ActivityPrompt.ContinuePattern)' not in render
+    or '"بعدش چی می‌آید؟"' not in render
+    or '"بخش تکرارشونده را بساز"' not in render
+):
+    errors.append('pattern visual cue must distinguish continuation from repeating-unit construction')
 for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'PATH', 'ADD', 'REMOVE'):
     if f'PromptCueKind.{cue_kind}' not in render or f'PromptCueKind.{cue_kind}' not in illustrations:
         errors.append(f'vector cue kind is not wired: {cue_kind}')
