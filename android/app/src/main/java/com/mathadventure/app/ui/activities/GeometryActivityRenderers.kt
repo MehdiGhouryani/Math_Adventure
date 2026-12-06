@@ -113,6 +113,7 @@ internal fun SymmetryBoard(
                                 val isGiven = cellId in given
                                 val isSelected = cellId in selected
                                 val canSelect = cellId in selectable
+                                val canSelectNow = canSelect && enabled && !isSelected && selectedCellIds.size < selectionLimit
                                 val description = when {
                                     isGiven -> "خانهٔ داده‌شده"
                                     isSelected -> "خانهٔ انتخاب‌شده"
@@ -123,7 +124,7 @@ internal fun SymmetryBoard(
                                     modifier = Modifier
                                         .size(48.dp)
                                         .then(
-                                            if (canSelect && enabled && !isSelected) {
+                                            if (canSelectNow) {
                                                 Modifier.clickable(role = Role.Button) { onSelectCell(cellId) }
                                             } else {
                                                 Modifier
@@ -134,10 +135,11 @@ internal fun SymmetryBoard(
                                             stateDescription = when {
                                                 isGiven -> "نیمهٔ داده‌شدهٔ شکل"
                                                 isSelected -> "انتخاب شده"
-                                                canSelect -> "خالی و قابل انتخاب"
+                                                canSelectNow -> "خالی و قابل انتخاب"
+                                                canSelect -> "تعداد انتخاب کامل شده؛ برای تلاش دوباره یک خانه را بازگردان"
                                                 else -> "خالی"
                                             }
-                                            if (canSelect) role = Role.Button
+                                            if (canSelectNow) role = Role.Button
                                         },
                                     color = when {
                                         isGiven -> AdventurePalette.softBlue

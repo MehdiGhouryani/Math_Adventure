@@ -328,7 +328,9 @@ class PilotSessionViewModel(
                 val objectIds = task.prompt.tapSequenceObjectIds() ?: return@withLock
                 val selectionLimit = task.prompt.tapSequenceSelectionLimit() ?: objectIds.size
                 if (selectionLimit !in 1..objectIds.size) return@withLock
-                if (current.isCurrentCorrect || objectId !in objectIds || objectId in current.currentTappedIds) return@withLock
+                if (current.isCurrentCorrect || current.currentTappedIds.size >= selectionLimit ||
+                    objectId !in objectIds || objectId in current.currentTappedIds
+                ) return@withLock
                 if (current.isReviewMode && pack == null) return@withLock
                 if (!current.isReviewMode && session == null) return@withLock
 
