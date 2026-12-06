@@ -69,4 +69,4 @@ PDF اصلی C105 چاپ شانزدهم ۱۴۰۵ با SHA-256 ثبت‌شده د
 
 ## ثبت تصمیم‌های باز مرز مهارت
 
-برای تطبیق نگاشت رسمی بخش، Skillهای واقعی Pack، Page Register و StageMap Draft، ثبت‌نامهٔ `../../reports/WORLD_1_SKILL_SCOPE_DECISION_REGISTER_V0.1_FA.md` مرجع تصمیم‌های باز a1 تا a7 و گیت‌های پذیرش است. هیچ‌یک از این تصمیم‌ها به‌معنی تأیید آموزگار یا تغییر Pack فعال نیست.
+برای تطبیق نگاشت رسمی بخش، Skillهای واقعی Pack، Page Register و StageMap Draft، ثبت‌نامهٔ `../../../reports/WORLD_1_SKILL_SCOPE_DECISION_REGISTER_V0.1_FA.md` مرجع تصمیم‌های باز a1 تا a7 و گیت‌های پذیرش است. هیچ‌یک از این تصمیم‌ها به‌معنی تأیید آموزگار یا تغییر Pack فعال نیست.
