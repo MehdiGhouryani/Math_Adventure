@@ -3,6 +3,7 @@ package com.mathadventure.app.data.content
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.core.learning.NumberRelation
+import com.mathadventure.app.core.learning.expectedMirrorCellIds
 
 /** Domain rules that tie each authored expected answer to the semantics of its prompt. */
 internal object ActivityAnswerOptionsValidator {

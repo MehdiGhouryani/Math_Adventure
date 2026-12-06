@@ -611,6 +611,54 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun symmetryBoardCompletesMirrorCellsWithTapUndoResetAndTalkBackLabels() {
+        var selectedIds by mutableStateOf(emptyList<String>())
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.SymmetryComplete(
+                            rows = 5,
+                            columns = 5,
+                            axisOrientation = "vertical",
+                            axisIndex = 2,
+                            givenCells = listOf("r0c0", "r1c1"),
+                            selectableCells = listOf(
+                                "r0c3", "r0c4", "r1c3", "r1c4", "r2c3",
+                                "r2c4", "r3c3", "r3c4", "r4c3", "r4c4",
+                            ),
+                            selectionLimit = 2,
+                            questionFa = "خانه‌های متناظر را در سوی دیگر محور تقارن انتخاب کن.",
+                        ),
+                        currentTappedIds = selectedIds,
+                        isCurrentCorrect = false,
+                        onTapObject = { selectedIds = selectedIds + it },
+                        onSubmitNumber = {},
+                        onSubmitChoice = {},
+                        onResetCount = { selectedIds = emptyList() },
+                        onUndoCount = { selectedIds = selectedIds.dropLast(1) },
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۵")
+            .assertExists()
+            .performClick()
+        composeRule.onNodeWithText("۱ از ۲ خانهٔ آینه‌ای انتخاب شد").assertExists()
+        composeRule.onNodeWithText("یک‌قدم عقب").performClick()
+        composeRule.onNodeWithText("۰ از ۲ خانهٔ آینه‌ای انتخاب شد").assertExists()
+
+        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۵").performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۲ ستون ۴").performClick()
+        composeRule.onNodeWithText("۲ از ۲ خانهٔ آینه‌ای انتخاب شد").assertExists()
+        composeRule.onNodeWithText("از نو").performClick()
+        composeRule.onNodeWithText("۰ از ۲ خانهٔ آینه‌ای انتخاب شد").assertExists()
+    }
+
+    @Test
     fun geometryFeatureSelectionIsTapAccessibleAndOrderIndependent() {
         var answer: String? = null
         composeRule.setContent {

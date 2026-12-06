@@ -87,7 +87,8 @@
             "category_sort",
             "trace_number",
             "compare_lengths",
-            "sort_lengths"
+            "sort_lengths",
+            "symmetry_complete"
           ]
         },
         "promptData": {
@@ -1189,6 +1190,132 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "interaction": {
+            "properties": {
+              "type": {
+                "const": "symmetry_complete"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "interaction"
+        ]
+      },
+      "then": {
+        "properties": {
+          "interaction": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "required": [
+                  "rows",
+                  "columns",
+                  "axisOrientation",
+                  "axisIndex",
+                  "givenCells",
+                  "selectableCells",
+                  "selectionLimit",
+                  "questionFa"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "rows": {
+                    "type": "integer",
+                    "enum": [
+                      3,
+                      5,
+                      7
+                    ]
+                  },
+                  "columns": {
+                    "type": "integer",
+                    "enum": [
+                      3,
+                      5,
+                      7
+                    ]
+                  },
+                  "axisOrientation": {
+                    "type": "string",
+                    "enum": [
+                      "vertical",
+                      "horizontal"
+                    ]
+                  },
+                  "axisIndex": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "givenCells": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^r[0-6]c[0-6]$"
+                    }
+                  },
+                  "selectableCells": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 24,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^r[0-6]c[0-6]$"
+                    }
+                  },
+                  "selectionLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 140
+                  }
+                }
+              }
+            },
+            "required": [
+              "type",
+              "promptData",
+              "responseMode"
+            ]
+          },
+          "answerKey": {
+            "properties": {
+              "evaluationType": {
+                "const": "unique_selection"
+              },
+              "expected": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^r[0-6]c[0-6]$"
+                }
+              }
+            },
+            "required": [
+              "evaluationType",
+              "expected"
+            ]
           }
         }
       }

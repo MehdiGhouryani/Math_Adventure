@@ -74,6 +74,10 @@ if "data class UniqueIds" not in learning_models or "ExpectedAnswer.UniqueIds" n
     raise SystemExit("FAIL: order-independent unique-object selection semantics are missing")
 if "unique_selection" not in renderer_registry:
     raise SystemExit("FAIL: count_objects renderer does not register unique_selection")
+if 'ActivityRendererDefinition("symmetry_complete", setOf("tap_select"), setOf("unique_selection"))' not in renderer_registry:
+    raise SystemExit("FAIL: symmetry completion renderer contract is missing")
+if "expectedMirrorCellIds" not in learning_models or "tapSequenceSelectionLimit" not in learning_models:
+    raise SystemExit("FAIL: symmetry mirror mapping / bounded tap selection contract is missing")
 if 'ActivityRendererDefinition("trace_number", setOf("draw_trace"), setOf("number_trace"))' not in renderer_registry:
     raise SystemExit("FAIL: guided numeral tracing renderer contract is missing")
 if "ActivityPromptVisualContract" not in content_validator:

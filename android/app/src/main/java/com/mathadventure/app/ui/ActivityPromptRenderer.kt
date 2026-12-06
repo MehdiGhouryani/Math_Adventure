@@ -364,6 +364,37 @@ internal fun ActivityPromptRenderer(
                     showPromptText = !visualFirst,
                 )
             }
+            is ActivityPrompt.SymmetryComplete -> {
+                if (visualFirst) {
+                    PromptVisualCue(
+                        PromptCueKind.SHAPE,
+                        "نیمهٔ آینه‌ای را کامل کن",
+                        prompt.questionFa,
+                    )
+                } else {
+                    Text(
+                        prompt.questionFa,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = AdventurePalette.tealDark,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                SymmetryBoard(
+                    rows = prompt.rows,
+                    columns = prompt.columns,
+                    axisOrientation = prompt.axisOrientation,
+                    axisIndex = prompt.axisIndex,
+                    givenCells = prompt.givenCells,
+                    selectableCells = prompt.selectableCells,
+                    selectionLimit = prompt.selectionLimit,
+                    selectedCellIds = currentTappedIds,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelectCell = onTapObject,
+                    onUndo = onUndoCount,
+                    onReset = onResetCount,
+                )
+            }
             is ActivityPrompt.ShapeQuestion -> {
                 val question = when (prompt.questionMode) {
                     "sides" -> "این شکل چند ضلع دارد؟"

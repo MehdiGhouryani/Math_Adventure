@@ -5,6 +5,8 @@ import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.core.learning.LearningGraphAnalyzer
 import com.mathadventure.app.core.learning.NumberRelation
+import com.mathadventure.app.core.learning.tapSequenceObjectIds
+import com.mathadventure.app.core.learning.tapSequenceSelectionLimit
 import com.mathadventure.app.core.learning.SectionSkillMap
 import com.mathadventure.app.core.learning.SkillDefinition
 import com.mathadventure.app.core.learning.SkillGraph
@@ -317,6 +319,50 @@ class ActivityContentValidatorTest {
         val wrongSection = validate(prompt, ExpectedAnswer.NumericValue(setOf(4)), activitySections = listOf(2))
         assertFalse(wrongLesson.isEmpty())
         assertFalse(wrongSection.isEmpty())
+    }
+
+    @Test
+    fun symmetryCompletionValidatesTheComputedMirrorCellsAndTapLimit() {
+        val prompt = ActivityPrompt.SymmetryComplete(
+            rows = 5,
+            columns = 5,
+            axisOrientation = "vertical",
+            axisIndex = 2,
+            givenCells = listOf("r0c0", "r1c1"),
+            selectableCells = listOf(
+                "r0c3", "r0c4", "r1c3", "r1c4", "r2c3",
+                "r2c4", "r3c3", "r3c4", "r4c3", "r4c4",
+            ),
+            selectionLimit = 2,
+            questionFa = "خانه‌های روبه‌روی شکل را در سوی دیگر محور کامل کن.",
+        )
+        val expected = ExpectedAnswer.UniqueIds(setOf("r0c4", "r1c3"))
+        val errors = validate(prompt, expected)
+        assertTrue(errors.toString(), errors.isEmpty())
+        assertEquals(prompt.selectableCells, prompt.tapSequenceObjectIds())
+        assertEquals(2, prompt.tapSequenceSelectionLimit())
+        assertFalse(
+            validate(prompt, ExpectedAnswer.UniqueIds(setOf("r0c3", "r1c4"))).isEmpty(),
+        )
+    }
+
+    @Test
+    fun symmetryCompletionRejectsCellsOnTheWrongSideAndWrongAxis() {
+        val prompt = ActivityPrompt.SymmetryComplete(
+            rows = 5,
+            columns = 5,
+            axisOrientation = "vertical",
+            axisIndex = 2,
+            givenCells = listOf("r0c0"),
+            selectableCells = listOf("r0c3", "r0c4", "r1c3", "r1c4"),
+            selectionLimit = 1,
+            questionFa = "نیمهٔ دیگر شکل را کامل کن.",
+        )
+        val invalidAnswer = ExpectedAnswer.UniqueIds(setOf("r0c4"))
+        val invalidPrompt = prompt.copy(selectableCells = listOf("r0c0", "r0c4"))
+        assertFalse(validate(invalidPrompt, invalidAnswer).isEmpty())
+        val wrongAxis = prompt.copy(axisIndex = 1)
+        assertFalse(validate(wrongAxis, ExpectedAnswer.UniqueIds(setOf("r0c4"))).isEmpty())
     }
 
     private fun validate(
