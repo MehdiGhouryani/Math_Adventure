@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the World 1 page locator and Section 5 source/sequence boundaries."""
+"""Validate World 1 printed-page traces and source/sequence boundaries."""
 from __future__ import annotations
 
 import csv
@@ -14,6 +14,7 @@ ACTIVITY_TRACE = ROOT / "docs/curriculum/production/data/GRADE1_ACTIVITY_SOURCE_
 ACTIVITY_SCHEMA = ROOT / "contracts/activity.schema.json"
 STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
+STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STORY_MANIPULATION_CANDIDATE_V0.1.json"
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
 COMPARE_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json"
 COMPARE_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json"
@@ -226,7 +227,104 @@ def main() -> int:
     if "g1-pattern-001-a2" not in active_ids:
         fail("legacy pattern Activity a2 must remain in the active Pack")
 
-    print("PASS: 35 page rows, 41 activity trace rows, Section 1 pattern build traced to pages 4–5, Section 2 equality deferred-symbol boundary, Section 5 SUB-001 page-31 boundary, active Pack unchanged (7/41).")
+    story_candidate_set = load(STORY_CANDIDATE)
+    if story_candidate_set.get("status") != "design_draft_not_for_production" or story_candidate_set.get("lessonId") != "g1-combine-remove-001":
+        fail("Section 5 story-manipulation Candidate must remain Draft-only for the target lesson")
+    if len(story_candidate_set.get("activities", [])) != 1:
+        fail("expected one independent Section 5 story-manipulation Candidate")
+    story_activity = story_candidate_set["activities"][0]
+    errors = sorted(Draft202012Validator(activity_schema).iter_errors(story_activity), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 5 story-manipulation Candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if story_activity.get("activityId") != "g1-combine-remove-story-manipulation-a1":
+        fail("Section 5 story-manipulation Activity ID changed")
+    if story_activity.get("stageId") != "hands_on" or story_activity.get("skillIds") != ["MA-G1-PRO-001"]:
+        fail("Section 5 story-manipulation Candidate must only measure PRO-001 in hands_on")
+    story_trace = story_activity.get("sourceTrace", {})
+    if story_trace.get("sectionNumbers") != [5] or story_trace.get("printedPages") != [30] or story_trace.get("bookCode") != "105" or story_trace.get("printEdition") != 16:
+        fail("Section 5 story-manipulation Candidate must trace to printed page 30 of C105 edition 16")
+    if story_activity.get("interaction", {}).get("type") != "story_choice" or story_activity.get("answerKey", {}).get("expected") != "combine":
+        fail("Section 5 story-manipulation Candidate must identify the combine story after its authored object movement")
+    if story_activity.get("activityId") in active_ids:
+        fail("Section 5 story-manipulation Candidate must remain outside the active Pilot Pack")
+
+    candidate_ids = {a["activityId"] for a in candidate_set["activities"]}
+    expected_sub_ids = {
+        "g1-combine-remove-sub-foundation-a1",
+        "g1-combine-remove-sub-guided-a2",
+        "g1-combine-remove-sub-transfer-a3",
+    }
+    if candidate_ids != expected_sub_ids:
+        fail("SUB-001 Candidate IDs must remain foundation / guided / near-transfer")
+    for activity in candidate_set["activities"]:
+        prompt = activity.get("interaction", {}).get("promptData", {})
+        total = prompt.get("totalCount")
+        removed = prompt.get("removedCount")
+        expected_remaining = total - removed if isinstance(total, int) and isinstance(removed, int) else None
+        answer = activity.get("answerKey", {}).get("expected")
+        if expected_remaining is None or total < 1 or total > 5 or removed < 1 or removed > total or answer != expected_remaining:
+            fail(f"{activity.get('activityId')}: answer must equal the remaining objects and stay within the source range up to five")
+        if answer not in prompt.get("answerOptions", []):
+            fail(f"{activity.get('activityId')}: correct remaining count must be an available answer option")
+        if activity.get("interaction", {}).get("type") != "remove_objects" or activity.get("stageId") not in {"hands_on", "guided_practice", "learning_transfer"}:
+            fail(f"{activity.get('activityId')}: expected remove_objects in foundation, guided practice or transfer")
+        trace_note = activity.get("sourceTrace", {}).get("note", "")
+        if "از نماد تفریق استفاده نمی‌شود" not in trace_note and "بدون نماد تفریق" not in trace_note:
+            fail(f"{activity.get('activityId')}: page-31 source note must defer formal subtraction notation")
+
+    expected_sub_stage = {
+        "hands_on": ["g1-combine-remove-001-a3", "g1-combine-remove-story-manipulation-a1", "g1-combine-remove-sub-foundation-a1"],
+        "visual_model": ["g1-combine-remove-001-a6"],
+        "guided_practice": ["g1-combine-groups-001-a1", "g1-combine-remove-sub-guided-a2"],
+        "transfer": ["g1-combine-remove-sub-transfer-a3"],
+    }
+    for key, expected_ids in expected_sub_stage.items():
+        current_stage = next((item for item in stage_map["stages"] if item.get("key") == key), None)
+        if current_stage is None or current_stage.get("activityIds", []) != expected_ids:
+            fail(f"Section 5 StageMap has an unexpected Activity order at {key}")
+        role_ids = [role.get("activityId") for role in current_stage.get("activityRoles", [])]
+        if role_ids != expected_ids:
+            fail(f"Section 5 StageMap activityRoles must map each Activity exactly once at {key}")
+        role_skills = {skill for role in current_stage.get("activityRoles", []) for skill in role.get("skillIds", [])}
+        if role_skills != set(current_stage.get("skillIds", [])):
+            fail(f"Section 5 StageMap Skill IDs must equal Activity-role evidence at {key}")
+
+    hands_on = next(item for item in stage_map["stages"] if item.get("key") == "hands_on")
+    hands_interaction = hands_on.get("interaction", {})
+    if hands_interaction.get("sequence") != expected_sub_stage["hands_on"] or hands_interaction.get("eachRequiresSeparateAttempt") is not True:
+        fail("Section 5 hands_on sequence must preserve three ordered, independently attempted tasks")
+    if set(hands_interaction.get("activityModes", {})) != set(expected_sub_stage["hands_on"]):
+        fail("Section 5 hands_on activityModes must cover all three activities")
+    guided = next(item for item in stage_map["stages"] if item.get("key") == "guided_practice")
+    guided_interaction = guided.get("interaction", {})
+    if guided_interaction.get("sequence") != expected_sub_stage["guided_practice"] or guided_interaction.get("eachRequiresSeparateAttempt") is not True:
+        fail("Section 5 guided_practice must keep addition and subtraction as separate Attempts")
+    if set(guided_interaction.get("activityModes", {})) != set(expected_sub_stage["guided_practice"]):
+        fail("Section 5 guided_practice activityModes must cover both activities")
+    if guided.get("skillIds") != ["MA-G1-ADD-001", "MA-G1-SUB-001"]:
+        fail("Section 5 guided practice must keep ADD-001 and SUB-001 evidence separate")
+
+    transfer = next(item for item in stage_map["stages"] if item.get("key") == "transfer")
+    if transfer.get("skillIds") != ["MA-G1-SUB-001"] or transfer.get("interaction", {}).get("mode") != "single_skill_near_transfer":
+        fail("Section 5 transfer must be a near-transfer task for SUB-001 only")
+    if not any(role.get("activityId") == "g1-combine-remove-sub-transfer-a3" and role.get("skillIds") == ["MA-G1-SUB-001"] for role in transfer.get("interaction", {}).get("activityRoles", [])):
+        fail("Section 5 transfer activity role must explicitly identify SUB-001")
+    deck = stage_map.get("independentReviewDeck", {})
+    if deck.get("requiredForLessonCompletion") is not False or deck.get("countsAsTransferEvidence") is not False:
+        fail("Section 5 independent review cards must not be required or count as transfer")
+    core_skills = {"MA-G1-PRO-001", "MA-G1-ADD-001", "MA-G1-SUB-001", "MA-G1-TOOL-001"}
+    for card in deck.get("cards", []):
+        if card.get("isOptional") is not True or not core_skills.issubset(set(card.get("notEvidenceForSkillIds", []))):
+            fail(f"Section 5 review card {card.get('cardId')} must remain optional and excluded from core evidence")
+
+    release = stage_map.get("releaseIntegration", {})
+    if release.get("target") != "post-0.38-release-proposal" or release.get("preserveEarlierReleases") is not True or release.get("migrateAttemptsOrDrafts") is not False or release.get("roomSchemaChange") is not False:
+        fail("Section 5 StageMap must preserve prior Release history, Progress and Room v5")
+    if "g1-remove-objects-001-a1" not in active_ids:
+        fail("legacy SUB-001 Activity must remain preserved in the active Pack")
+
+    print("PASS: World 1 page/source contracts — PAT-001 pages 4–5 construction, CNT-005 equality without early symbol, SUB-001 page-31 answers and stage sequence, active Pack unchanged (7/41).")
     return 0
 
 
