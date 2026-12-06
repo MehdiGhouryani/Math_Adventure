@@ -2,6 +2,14 @@
 
 آخرین به‌روزرسانی: 2026-12-06
 
+### Candidate اختیاری بازنمایی انگشتی TOOL-001 برای بخش ۴ — 2026-12-06
+
+- برای شکاف شاهد محلی TOOL-001 در Section 4، Candidate مستقل `g1-shapes-data-001-tool-finger-a1` با نمایش سه انگشت و Source Trace مفهومی به صفحهٔ چاپی ۲۵ ساخته شد.
+- Candidate در StageMap آینده یک کارت Review اختیاری است؛ فقط پاسخ خودش شاهد TOOL-001 می‌شود و شرط تکمیل یا انتقال نیست.
+- Category Sort قدیمی a6 همچنان practice-only و بدون Skill Evidence باقی می‌ماند؛ Candidate جدید جایگزین آن نیست.
+- Validator بخش ۴، Candidate را Draft-only، خارج از Pilot Pack، محدود به TOOL-001 و صفحهٔ ۲۵ کنترل می‌کند.
+- Pack فعال، ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Progress و Room v5 تغییر نکردند. کار فقط روی `main`.
+
 ### ثبت‌نامه تصمیم مرز مهارت‌های بخش‌های ۳ و ۵ — 2026-12-06
 
 - گزارش `WORLD_1_SKILL_SCOPE_DECISION_REGISTER_V0.1_FA.md` برای تصمیم‌های باز Source Skill ↔ Activity Evidence ایجاد شد.

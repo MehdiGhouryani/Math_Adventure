@@ -18,6 +18,8 @@ STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_README = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/README.md"
+SECTION4_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-04/g1-shapes-data-001/ACTIVITY_CANDIDATES_V0.1.json"
+SECTION4_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-04/g1-shapes-data-001/STAGE_MAP_PROPOSAL_V0.1.json"
 COMPARE_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json"
 COMPARE_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
@@ -185,6 +187,71 @@ def main() -> int:
         fail("SUB-001 Candidate note contains a superseded PDF-unavailable statement")
     if "صفحهٔ چاپی ۳۱" not in candidate_set.get("noteFa", "") or "بدون نماد تفریق" not in candidate_set.get("noteFa", ""):
         fail("SUB-001 Candidate note must identify page 31 and the no-formal-minus boundary")
+
+    # Section 4: keep finger representation as optional, separate TOOL-001 evidence.
+    section4_candidates = load(SECTION4_CANDIDATES)
+    section4_map = load(SECTION4_STAGE_MAP)
+    if section4_candidates.get("status") != "design_draft_not_for_production" or section4_candidates.get("lessonId") != "g1-shapes-data-001":
+        fail("Section 4 finger-representation Candidate must remain Draft-only for the shapes/data lesson")
+    if len(section4_candidates.get("activities", [])) != 1:
+        fail("Section 4 must contain one independent finger-representation Candidate")
+    finger_candidate = section4_candidates["activities"][0]
+    errors = sorted(Draft202012Validator(activity_schema).iter_errors(finger_candidate), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 4 finger Candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if finger_candidate.get("activityId") != "g1-shapes-data-001-tool-finger-a1":
+        fail("Section 4 finger Candidate Activity ID changed")
+    if finger_candidate.get("stageId") != "visual_representation" or finger_candidate.get("skillIds") != ["MA-G1-TOOL-001"]:
+        fail("Section 4 finger Candidate must measure TOOL-001 only and originate in visual_representation")
+    finger_prompt = finger_candidate.get("interaction", {}).get("promptData", {})
+    if finger_candidate.get("interaction", {}).get("type") != "count_objects" or finger_prompt.get("layoutVariant") != "finger-model" or finger_prompt.get("objectCount") != 3:
+        fail("Section 4 finger Candidate must use the existing three-finger model interaction")
+    if finger_candidate.get("answerKey", {}).get("expected") != 3 or 3 not in finger_prompt.get("answerOptions", []):
+        fail("Section 4 finger Candidate must correctly identify three open fingers")
+    finger_trace = finger_candidate.get("sourceTrace", {})
+    if finger_trace.get("sectionNumbers") != [4] or finger_trace.get("printedPages") != [25] or finger_trace.get("bookCode") != "105" or finger_trace.get("printEdition") != 16:
+        fail("Section 4 finger Candidate must trace conceptually to C105 printed page 25")
+    if finger_trace.get("sourceType") != "original_product_content" or "تألیف مستقل" not in finger_trace.get("note", ""):
+        fail("Section 4 finger Candidate must remain identified as original product content")
+    if finger_candidate.get("activityId") in active_ids:
+        fail("Section 4 finger Candidate must remain outside the active Pilot Pack")
+
+    errors = sorted(Draft202012Validator(stage_schema).iter_errors(section4_map), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 4 shapes/data StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if section4_map.get("status") != "design_draft_not_for_production" or section4_map.get("lessonId") != "g1-shapes-data-001":
+        fail("Section 4 shapes/data StageMap must remain Draft-only for the correct lesson")
+    grouping = section4_map.get("skillGrouping", {})
+    if grouping.get("independentReviewSkillIds") != ["MA-G1-TOOL-001"]:
+        fail("Section 4 must keep TOOL-001 as an independent optional-review Skill")
+    if set(section4_map.get("skillIds", [])) != {
+        "MA-G1-GEO-001","MA-G1-GEO-002","MA-G1-GEO-003",
+        "MA-G1-DAT-001","MA-G1-DAT-002","MA-G1-TOOL-001","MA-G1-TOOL-002"
+    }:
+        fail("Section 4 StageMap must preserve the official seven-skill scope including TOOL-001")
+    deck = section4_map.get("independentReviewDeck", {})
+    if deck.get("requiredForLessonCompletion") is not False or deck.get("countsAsTransferEvidence") is not False:
+        fail("Section 4 review deck must remain optional and excluded from transfer evidence")
+    cards = deck.get("cards", [])
+    finger_cards = [card for card in cards if card.get("activityIds") == [finger_candidate["activityId"]]]
+    category_cards = [card for card in cards if card.get("activityIds") == ["g1-shapes-data-001-a6"]]
+    if len(finger_cards) != 1 or len(category_cards) != 1:
+        fail("Section 4 review deck must contain separate finger and category-sort cards")
+    finger_card = finger_cards[0]
+    if finger_card.get("skillIds") != ["MA-G1-TOOL-001"] or finger_card.get("countsAsSkillEvidence") is not True or finger_card.get("isOptional") is not True:
+        fail("Section 4 finger review card must optionally produce only TOOL-001 evidence")
+    if finger_card.get("sourceRuntimeStageId") != "visual_representation":
+        fail("Section 4 finger review card must retain its visual-representation origin")
+    core_skills = {"MA-G1-GEO-001","MA-G1-GEO-002","MA-G1-GEO-003","MA-G1-DAT-001","MA-G1-DAT-002","MA-G1-TOOL-002"}
+    if not core_skills.issubset(set(finger_card.get("notEvidenceForSkillIds", []))) or "MA-G1-TOOL-001" in finger_card.get("notEvidenceForSkillIds", []):
+        fail("Section 4 finger card must isolate TOOL-001 from all core geometry/data evidence")
+    if category_cards[0].get("countsAsSkillEvidence") is not False or category_cards[0].get("evidencePolicy") != "practice_only_no_skill_evidence" or "MA-G1-DAT-001" not in category_cards[0].get("notEvidenceForSkillIds", []):
+        fail("Section 4 category-sort a6 must remain optional practice-only, not DAT-001 evidence")
+    section4_release = section4_map.get("releaseIntegration", {})
+    if section4_release.get("target") != "post-0.38-release-proposal" or section4_release.get("preserveEarlierReleases") is not True or section4_release.get("migrateAttemptsOrDrafts") is not False or section4_release.get("roomSchemaChange") is not False:
+        fail("Section 4 StageMap must preserve earlier Releases and Room v5 without Progress migration")
 
     compare_candidates = load(COMPARE_CANDIDATES)
     compare_map = load(COMPARE_STAGE_MAP)

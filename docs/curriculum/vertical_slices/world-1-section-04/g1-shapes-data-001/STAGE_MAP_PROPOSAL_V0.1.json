@@ -23,9 +23,10 @@
     "MA-G1-GEO-003",
     "MA-G1-DAT-001",
     "MA-G1-DAT-002",
+    "MA-G1-TOOL-001",
     "MA-G1-TOOL-002"
   ],
-  "objectiveFa": "این درس دو رشتهٔ روشن و مستقل دارد: شناخت و ساخت شکل‌های ساده (GEO-001/002/003 با TOOL-002 پشتیبان) و مشاهده/سازمان‌دهی داده (DAT-001/002). در Stage تمرین هدایت‌شده، تکمیل چوب‌خط و دسته‌بندی اشیا دو Activity با Attempt و بازخورد مستقل‌اند؛ پاسخ یکی جای دیگری را نمی‌گیرد.",
+  "objectiveFa": "این درس دو رشتهٔ روشن و مستقل دارد: شناخت و ساخت شکل‌های ساده (GEO-001/002/003 با TOOL-002 پشتیبان) و مشاهده/سازمان‌دهی داده (DAT-001/002). در Stage تمرین هدایت‌شده، تکمیل چوب‌خط و دسته‌بندی اشیا دو Activity با Attempt و بازخورد مستقل‌اند؛ پاسخ یکی جای دیگری را نمی‌گیرد. بازنمایی انگشتی TOOL-001 فقط در یک کارت مرور اختیاری مستقل ارائه می‌شود.",
   "skillGrouping": {
     "primarySkillIds": [
       "MA-G1-GEO-001",
@@ -37,7 +38,9 @@
     "supportingSkillIds": [
       "MA-G1-TOOL-002"
     ],
-    "independentReviewSkillIds": []
+    "independentReviewSkillIds": [
+      "MA-G1-TOOL-001"
+    ]
   },
   "constraints": {
     "maxSetSize": 5,
@@ -376,7 +379,7 @@
     "appearsBeforeStageKey": "evidence",
     "requiredForLessonCompletion": false,
     "countsAsTransferEvidence": false,
-    "progressPolicyFa": "کارت دسته‌بندی اختیاری است و فقط تمرین تکمیلیِ تعریف گستردهٔ DAT-001 است. محتوای دسته‌بندی برگ/پرنده/ابزار در صفحات چاپی ۲۷–۲۸ به‌صورت تکلیف مستقیم دیده نشده و به‌عنوان محتوای اصیل محصول نگه داشته می‌شود. اجرای آن نباید برای DAT-001 شواهد تسلط، شرط تکمیل درس یا شواهد انتقال بسازد؛ مسیر اصلی DAT-001 از Activity a4 پیروی می‌کند.",
+    "progressPolicyFa": "دو کارت اختیاری مستقل وجود دارد: دسته‌بندی اشیا a6 فقط practice-only است و هیچ Skill Evidence تولید نمی‌کند؛ کارت بازنمایی انگشتی اگر اجرا شود فقط شاهد مستقل TOOL-001 ثبت می‌کند. هیچ‌یک شرط تکمیل درس یا شاهد انتقال نیستند و هیچ‌یک پاسخ خود را به مهارت‌های اصلی هندسه/داده نسبت نمی‌دهند.",
     "cards": [
       {
         "cardId": "review-category-sort-dat-001-product-extension",
@@ -403,6 +406,30 @@
         "evidencePolicy": "practice_only_no_skill_evidence",
         "progressPolicyFa": "این کارت در صورت اجرا صرفاً تمرین اختیاری است؛ Attempt احتمالی آن نباید برای به‌روزرسانی DAT-001، Progress، Completion، انتقال یا Mastery استفاده شود.",
         "evidencePlanFa": "این کارت هیچ Skill Evidence، Progress، Completion یا Transfer Evidence تولید نمی‌کند. پاسخ و تمرین a6 صرفاً practice-only است؛ شاهد اصلی DAT-001 از Activity a4 می‌آید."
+      },
+      {
+        "cardId": "review-finger-representation-tool-001",
+        "titleFa": "مرور بازنمایی با انگشت",
+        "purposeFa": "سه انگشت باز را بخوان و مقدار نشان‌داده‌شده را انتخاب کن؛ این کارت فقط مهارت ابزار TOOL-001 را مرور می‌کند.",
+        "sourceRuntimeStageId": "visual_representation",
+        "proposedPlacement": "independent_review",
+        "activityIds": [
+          "g1-shapes-data-001-tool-finger-a1"
+        ],
+        "skillIds": [
+          "MA-G1-TOOL-001"
+        ],
+        "notEvidenceForSkillIds": [
+          "MA-G1-GEO-001",
+          "MA-G1-GEO-002",
+          "MA-G1-GEO-003",
+          "MA-G1-DAT-001",
+          "MA-G1-DAT-002",
+          "MA-G1-TOOL-002"
+        ],
+        "isOptional": true,
+        "countsAsSkillEvidence": true,
+        "evidencePlanFa": "در صورت انتخاب کارت، فقط Attempt مستقل TOOL-001 ثبت می‌شود؛ این پاسخ شاهد مهارت‌های هندسه، داده، TOOL-002 یا انتقال هیچ‌یک از مهارت‌های اصلی نیست."
       }
     ]
   }

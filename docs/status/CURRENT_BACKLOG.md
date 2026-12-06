@@ -1,3 +1,13 @@
+## تکمیل Draft شاهد TOOL-001 برای بخش ۴ — ۶ دسامبر ۲۰۲۶
+
+- Page Register صفحهٔ چاپی ۲۵ را بازنمایی مقدار با انگشت ثبت کرده؛ Curriculum Map بخش ۴ نیز TOOL-001 را در مهارت‌های منبع دارد، اما Pack فعال برای این بخش Activity شاهد TOOL-001 ندارد.
+- Candidate مستقل `g1-shapes-data-001-tool-finger-a1` برای نمایش سه انگشت باز و خواندن مقدار سه ساخته شد؛ Source Trace آن هم‌راستایی مفهومی صفحهٔ ۲۵ را ثبت می‌کند، نه بازتولید تمرین کتاب.
+- در StageMap آینده، Candidate به‌صورت کارت Review اختیاری وصل می‌شود؛ فقط Attempt این کارت می‌تواند شاهد مستقل TOOL-001 باشد. کارت دسته‌بندی a6 همچنان practice-only و بدون Skill Evidence است.
+- Validator صفحه‌ای، Schema، مهارت، پاسخ، صفحهٔ ۲۵، جداسازی Evidence و عدم نشت Candidate به Pack فعال را کنترل می‌کند.
+- هیچ Activity فعال، Pilot Skill، Progress، Release v0.37 یا Room v5 تغییر نکرده است. فقط `main`.
+
+---
+
 ## ثبت‌نامه تصمیم مرز مهارت‌های بخش‌های ۳ و ۵ — ۶ دسامبر ۲۰۲۶
 
 - ثبت‌نامهٔ تفصیلی در `docs/curriculum/reports/WORLD_1_SKILL_SCOPE_DECISION_REGISTER_V0.1_FA.md` ایجاد شد؛ تفاوت میان نگاشت منبع بخش، Skill واقعی Activity، Source Trace و StageMap Draft را برای درس‌های ساخت مقدار پنج و ترکیب/برداشتن جدا می‌کند.
