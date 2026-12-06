@@ -388,7 +388,8 @@
                       "identify",
                       "sides",
                       "corners",
-                      "rods"
+                      "rods",
+                      "edges"
                     ]
                   },
                   "answerOptions": {

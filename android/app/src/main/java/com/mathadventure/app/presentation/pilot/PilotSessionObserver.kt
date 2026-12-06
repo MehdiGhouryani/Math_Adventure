@@ -21,7 +21,7 @@ internal fun ActivityTask.interactionDraftType(): String? = when (val activityPr
     is ActivityPrompt.CombineGroups -> PilotProgressRepository.DRAFT_TYPE_COMBINE
     is ActivityPrompt.RemoveObjects -> PilotProgressRepository.DRAFT_TYPE_REMOVE
     is ActivityPrompt.ShapeQuestion ->
-        if (activityPrompt.questionMode == "sides" || activityPrompt.questionMode == "corners" || activityPrompt.questionMode == "rods")
+        if (activityPrompt.questionMode == "sides" || activityPrompt.questionMode == "corners" || activityPrompt.questionMode == "rods" || activityPrompt.questionMode == "edges")
             PilotProgressRepository.DRAFT_TYPE_SHAPE_FEATURES else null
     is ActivityPrompt.CategorySort ->
         if (activityPrompt.items.isNotEmpty()) PilotProgressRepository.DRAFT_TYPE_CATEGORY_SORT else null

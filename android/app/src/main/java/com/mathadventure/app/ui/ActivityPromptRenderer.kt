@@ -60,6 +60,7 @@ internal fun shapeQuestionTextFa(questionMode: String): String = when (questionM
     "sides" -> "این شکل چند ضلع دارد؟"
     "corners" -> "این شکل چند گوشه دارد؟"
     "rods" -> "این شکل با چند میله ساخته شده است؟"
+    "edges" -> "این شکل چند لبه دارد؟"
     else -> "نام این شکل چیست؟"
 }
 

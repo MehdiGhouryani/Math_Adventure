@@ -210,7 +210,7 @@ internal fun ShapeQuestionBoard(
     onDraftChanged: (String) -> Unit,
     onSelect: (String) -> Unit,
 ) {
-    if (questionMode == "sides" || questionMode == "corners" || questionMode == "rods") {
+    if (questionMode == "sides" || questionMode == "corners" || questionMode == "rods" || questionMode == "edges") {
         ShapeFeatureHighlighter(
             shapeId = shapeId,
             feature = questionMode,
@@ -293,7 +293,7 @@ private fun ShapeFeatureGlyph(shapeId: String, feature: String, selectedIndices:
                 close()
             }
             drawPath(path, AdventurePalette.tealDark, style = Stroke(width = 4.dp.toPx()))
-            if (feature == "sides" || feature == "rods") {
+            if (feature == "sides" || feature == "rods" || feature == "edges") {
                 pixelPoints.indices.forEach { index ->
                     if (index in selectedIndices) {
                         val start = pixelPoints[index]
@@ -313,6 +313,7 @@ private fun ShapeFeatureGlyph(shapeId: String, feature: String, selectedIndices:
 private fun featureLabelFa(feature: String): String = when (feature) {
     "sides" -> "ضلع"
     "rods" -> "میله"
+    "edges" -> "لبه"
     else -> "گوشه"
 }
 

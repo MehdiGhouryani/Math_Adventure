@@ -150,6 +150,13 @@ fun feedbackEngineChecks() {
         "میلهٔ مستقیم",
     )
     assertReview(
+        ActivityPrompt.ShapeQuestion("rectangle", "edges", listOf("3", "4", "5")),
+        ActivityResponse.ExactChoice("3"),
+        ExpectedAnswer.ExactChoice(setOf("4")),
+        FeedbackKind.SHAPE_REVIEW,
+        "لبهٔ مستقیم",
+    )
+    assertReview(
         ActivityPrompt.StoryChoice(
             storyFa = "دو سیب به سبد اضافه شد",
             questionFa = "چه اتفاقی افتاد؟",

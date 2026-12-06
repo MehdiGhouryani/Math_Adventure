@@ -5,6 +5,11 @@ import org.junit.Test
 
 class ActivityPromptRendererCopyTest {
     @Test
+    fun pageThirtyFiveGeometryQuestionUsesEdgeVocabulary() {
+        assertEquals("این شکل چند لبه دارد؟", shapeQuestionTextFa("edges"))
+    }
+
+    @Test
     fun matchstickQuestionUsesChildFriendlyRodVocabulary() {
         assertEquals("این شکل با چند میله ساخته شده است؟", shapeQuestionTextFa("rods"))
     }

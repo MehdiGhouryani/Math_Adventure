@@ -710,6 +710,33 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun edgeCountingUsesAccessibleTapTargetsAndSubmitsFourEdges() {
+        var answer: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    ShapeQuestionBoard(
+                        shapeId = "rectangle",
+                        questionMode = "edges",
+                        answerOptions = listOf("3", "4", "5"),
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = {},
+                        onSelect = { answer = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("لبه ۳").performClick()
+        composeRule.onNodeWithText("لبه ۱").performClick()
+        composeRule.onNodeWithText("لبه ۴").performClick()
+        composeRule.onNodeWithText("لبه ۲").performClick()
+        composeRule.onNodeWithText("ثبت تعداد").performClick()
+        composeRule.runOnIdle { assertEquals("4", answer) }
+    }
+
+    @Test
     fun multiItemDataSortingBoardMovesItemsByTapAndEmitsAssignments() {
         val items = listOf(
             SortItem("leaf_1", "leaf.token", "برگ سبز", "leaves", "🍃"),

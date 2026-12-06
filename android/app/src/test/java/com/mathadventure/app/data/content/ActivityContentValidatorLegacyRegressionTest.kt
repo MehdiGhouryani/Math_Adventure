@@ -110,6 +110,9 @@ fun activityContentValidatorChecks() {
     check(errors(ActivityPrompt.ShapeQuestion("triangle", "corners", listOf("2", "3", "4")), ExpectedAnswer.ExactChoice(setOf("3"))).isEmpty())
     check(errors(ActivityPrompt.ShapeQuestion("triangle", "rods", listOf("2", "3", "4")), ExpectedAnswer.ExactChoice(setOf("3"))).isEmpty())
     check(errors(ActivityPrompt.ShapeQuestion("triangle", "rods", listOf("2", "3", "4")), ExpectedAnswer.ExactChoice(setOf("2"))).isNotEmpty())
+    check(errors(ActivityPrompt.ShapeQuestion("rectangle", "edges", listOf("3", "4", "5")), ExpectedAnswer.ExactChoice(setOf("4"))).isEmpty())
+    check(errors(ActivityPrompt.ShapeQuestion("rectangle", "edges", listOf("3", "4", "5")), ExpectedAnswer.ExactChoice(setOf("3"))).isNotEmpty())
+    check(errors(ActivityPrompt.ShapeQuestion("circle", "edges", listOf("0", "1", "2")), ExpectedAnswer.ExactChoice(setOf("0"))).isNotEmpty())
     check(errors(ActivityPrompt.StoryChoice(
         "یک پرنده دیگر آمد.", "کدام مدل مناسب است؟",
         listOf(StoryChoiceOption("combine", "گروه بزرگ‌تر شد", "combine"), StoryChoiceOption("remove", "یک مورد برداشته شد", "remove")),

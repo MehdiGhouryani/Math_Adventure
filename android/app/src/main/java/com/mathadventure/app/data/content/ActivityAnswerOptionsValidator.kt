@@ -127,6 +127,7 @@ internal object ActivityAnswerOptionsValidator {
                         "sides" -> shapeSideCount(prompt.shapeId)?.toString()
                         "corners" -> shapeCornerCount(prompt.shapeId)?.toString()
                         "rods" -> shapeRodCount(prompt.shapeId)?.toString()
+                        "edges" -> shapeEdgeCount(prompt.shapeId)?.toString()
                         else -> null
                     }
                     if (expectedValue == null || expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(expectedValue)) {
@@ -250,4 +251,6 @@ internal object ActivityAnswerOptionsValidator {
             "square", "rectangle" -> 4
             else -> null
         }
+
+    private fun shapeEdgeCount(shapeId: String): Int? = shapeSideCount(shapeId)
 }
