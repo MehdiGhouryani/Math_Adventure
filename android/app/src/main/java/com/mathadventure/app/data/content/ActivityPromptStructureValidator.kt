@@ -124,6 +124,55 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.visualMode !in setOf("tally", "grid")) errors += "روش نمایش جدول $activityId پشتیبانی نمی‌شود."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..5 }) errors += "گزینه‌های جدول $activityId نامعتبرند."
                 }
+                is ActivityPrompt.SymmetryComplete -> {
+                    val axisIsVertical = prompt.axisOrientation == "vertical"
+                    val axisIsHorizontal = prompt.axisOrientation == "horizontal"
+                    if (!axisIsVertical && !axisIsHorizontal) errors += "جهت محور تقارن $activityId نامعتبر است."
+                    if (prompt.rows !in 3..7 || prompt.rows % 2 == 0 || prompt.columns !in 3..7 || prompt.columns % 2 == 0) {
+                        errors += "شبکهٔ تقارن $activityId باید ۳، ۵ یا ۷ ردیف و ستون داشته باشد."
+                    }
+                    val expectedAxisIndex = when {
+                        axisIsVertical && prompt.columns % 2 == 1 -> prompt.columns / 2
+                        axisIsHorizontal && prompt.rows % 2 == 1 -> prompt.rows / 2
+                        else -> -1
+                    }
+                    if (prompt.axisIndex != expectedAxisIndex) errors += "محور تقارن $activityId باید از مرکز شبکه عبور کند."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش تکمیل تقارن $activityId خالی است."
+                    val givenIds = prompt.givenCells
+                    val selectableIds = prompt.selectableCells
+                    if (givenIds.isEmpty() || givenIds.size > 12 || givenIds.any(String::isBlank) || givenIds.distinct().size != givenIds.size) {
+                        errors += "خانه‌های داده‌شده در $activityId باید شناسه‌های یکتا و معتبر داشته باشند."
+                    }
+                    if (selectableIds.size !in 2..24 || selectableIds.any(String::isBlank) || selectableIds.distinct().size != selectableIds.size) {
+                        errors += "خانه‌های قابل انتخاب در $activityId باید ۲ تا ۲۴ شناسهٔ یکتا داشته باشند."
+                    }
+                    val givenPositions = givenIds.mapNotNull { com.mathadventure.app.core.learning.parseSymmetryCellPosition(it) }
+                    val selectablePositions = selectableIds.mapNotNull { com.mathadventure.app.core.learning.parseSymmetryCellPosition(it) }
+                    if (givenPositions.size != givenIds.size || givenPositions.any { (row, column) -> row !in 0 until prompt.rows || column !in 0 until prompt.columns }) {
+                        errors += "شناسه یا مختصات خانه‌های داده‌شده در $activityId خارج از شبکه است."
+                    }
+                    if (selectablePositions.size != selectableIds.size || selectablePositions.any { (row, column) -> row !in 0 until prompt.rows || column !in 0 until prompt.columns }) {
+                        errors += "شناسه یا مختصات خانه‌های قابل انتخاب در $activityId خارج از شبکه است."
+                    }
+                    if (givenIds.toSet().intersect(selectableIds.toSet()).isNotEmpty()) {
+                        errors += "خانه‌های اولیه و خانه‌های قابل انتخاب در $activityId نباید هم‌پوشانی داشته باشند."
+                    }
+                    val onGivenSide = givenPositions.all { (row, column) ->
+                        if (axisIsVertical) column < prompt.axisIndex else row < prompt.axisIndex
+                    }
+                    val onSelectableSide = selectablePositions.all { (row, column) ->
+                        if (axisIsVertical) column > prompt.axisIndex else row > prompt.axisIndex
+                    }
+                    if (givenPositions.isNotEmpty() && !onGivenSide) errors += "همه خانه‌های اولیه در $activityId باید در یک سوی محور باشند."
+                    if (selectablePositions.isNotEmpty() && !onSelectableSide) errors += "خانه‌های قابل انتخاب در $activityId باید در سوی مقابل محور باشند."
+                    val mirrored = prompt.expectedMirrorCellIds()
+                    if (mirrored.isEmpty() || !selectableIds.toSet().containsAll(mirrored)) {
+                        errors += "خانه‌های متناظر آینه‌ای در $activityId باید در گزینه‌های قابل انتخاب وجود داشته باشند."
+                    }
+                    if (prompt.selectionLimit != mirrored.size || prompt.selectionLimit !in 1..selectableIds.size) {
+                        errors += "تعداد انتخاب لازم در $activityId باید دقیقاً با تعداد خانه‌های آینه‌ای برابر باشد."
+                    }
+                }
                 is ActivityPrompt.ShapeQuestion -> {
                     if (prompt.shapeId !in setOf("circle", "triangle", "square", "rectangle")) errors += "شناسه شکل ${prompt.shapeId} در $activityId پشتیبانی نمی‌شود."
                     if (prompt.questionMode !in setOf("identify", "sides", "corners")) errors += "نوع پرسش شکل $activityId نامعتبر است."

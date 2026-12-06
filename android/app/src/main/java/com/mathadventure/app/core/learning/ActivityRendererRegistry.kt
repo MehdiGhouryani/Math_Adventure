@@ -23,6 +23,7 @@ object ActivityRendererRegistry {
         ActivityRendererDefinition("remove_objects", setOf("tap_select"), setOf("numeric_value")),
         ActivityRendererDefinition("data_grid", setOf("tap_select"), setOf("numeric_value")),
         ActivityRendererDefinition("shape_question", setOf("tap_select"), setOf("exact_choice")),
+        ActivityRendererDefinition("symmetry_complete", setOf("tap_select"), setOf("unique_selection")),
         ActivityRendererDefinition("story_choice", setOf("tap_select"), setOf("exact_choice")),
         ActivityRendererDefinition("category_sort", setOf("tap_select", "tap_select_target"), setOf("exact_choice", "category_assignments")),
     ).associateBy { it.rendererId }

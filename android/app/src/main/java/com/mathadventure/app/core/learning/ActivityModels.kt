@@ -112,6 +112,18 @@ sealed interface ActivityPrompt {
         val answerOptions: List<String>,
     ) : ActivityPrompt
 
+    /** Complete the missing half of a grid-based mirror shape by tapping its reflected cells. */
+    data class SymmetryComplete(
+        val rows: Int,
+        val columns: Int,
+        val axisOrientation: String,
+        val axisIndex: Int,
+        val givenCells: List<String>,
+        val selectableCells: List<String>,
+        val selectionLimit: Int,
+        val questionFa: String,
+    ) : ActivityPrompt
+
     /** Interpreting a short illustrated story before choosing a mathematical model. */
     data class StoryChoice(
         val storyFa: String,
@@ -151,8 +163,35 @@ fun ActivityPrompt.countSelectionLimit(): Int? = when (this) {
 fun ActivityPrompt.tapSequenceObjectIds(): List<String>? = when (this) {
     is ActivityPrompt.CountSequence -> objectIds
     is ActivityPrompt.SortLengths -> items.map { it.itemId }
+    is ActivityPrompt.SymmetryComplete -> selectableCells
     else -> null
 }
+
+/** Number of taps that completes an ordered selection; symmetry leaves distractor cells untapped. */
+fun ActivityPrompt.tapSequenceSelectionLimit(): Int? = when (this) {
+    is ActivityPrompt.SymmetryComplete -> selectionLimit
+    else -> tapSequenceObjectIds()?.size
+}
+
+internal fun parseSymmetryCellPosition(cellId: String): Pair<Int, Int>? {
+    if (!cellId.startsWith("r")) return null
+    val separator = cellId.indexOf('c')
+    if (separator <= 1 || separator == cellId.lastIndex) return null
+    val row = cellId.substring(1, separator).toIntOrNull() ?: return null
+    val column = cellId.substring(separator + 1).toIntOrNull() ?: return null
+    return row to column
+}
+
+/** Derives the unique cells that mirror the given half across the declared central axis. */
+internal fun ActivityPrompt.SymmetryComplete.expectedMirrorCellIds(): Set<String> =
+    givenCells.mapNotNull { cellId ->
+        val (row, column) = parseSymmetryCellPosition(cellId) ?: return@mapNotNull null
+        when (axisOrientation) {
+            "vertical" -> "r${row}c${2 * axisIndex - column}"
+            "horizontal" -> "r${2 * axisIndex - row}c${column}"
+            else -> null
+        }
+    }.toSet()
 
 data class DataCategory(
     val categoryId: String,

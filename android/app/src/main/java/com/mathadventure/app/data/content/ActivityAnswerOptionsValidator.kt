@@ -114,6 +114,12 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "پاسخ فعالیت $activityId در گزینه‌های جدول داده وجود ندارد."
                     }
                 }
+                is ActivityPrompt.SymmetryComplete -> {
+                    val mirrorCells = prompt.expectedMirrorCellIds()
+                    if (expected !is ExpectedAnswer.UniqueIds || expected.values != mirrorCells) {
+                        errors += "پاسخ تقارن $activityId باید دقیقاً شامل خانه‌های بازتاب‌یافتهٔ نیمهٔ داده‌شده باشد."
+                    }
+                }
                 is ActivityPrompt.ShapeQuestion -> {
                     val expectedValue = when (prompt.questionMode) {
                         "identify" -> prompt.shapeId

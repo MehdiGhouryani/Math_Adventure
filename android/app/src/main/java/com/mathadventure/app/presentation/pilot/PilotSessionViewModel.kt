@@ -9,6 +9,7 @@ import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.tapSequenceObjectIds
+import com.mathadventure.app.core.learning.tapSequenceSelectionLimit
 import com.mathadventure.app.core.learning.NumberTraceStroke
 import com.mathadventure.app.core.learning.DataSortingEngine
 import com.mathadventure.app.core.learning.ActivityTask
@@ -325,6 +326,8 @@ class PilotSessionViewModel(
                 val session = current.latestSession
                 val pack = current.pack
                 val objectIds = task.prompt.tapSequenceObjectIds() ?: return@withLock
+                val selectionLimit = task.prompt.tapSequenceSelectionLimit() ?: objectIds.size
+                if (selectionLimit !in 1..objectIds.size) return@withLock
                 if (current.isCurrentCorrect || objectId !in objectIds || objectId in current.currentTappedIds) return@withLock
                 if (current.isReviewMode && pack == null) return@withLock
                 if (!current.isReviewMode && session == null) return@withLock
@@ -374,7 +377,7 @@ class PilotSessionViewModel(
                     return@withLock
                 }
 
-                if (nextTaps.size == objectIds.size) {
+                if (nextTaps.size == selectionLimit) {
                     submitResponse(
                         ActivityResponse.OrderedIds(nextTaps),
                         sessionId = if (current.isReviewMode) null else session?.sessionId,

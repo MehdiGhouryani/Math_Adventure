@@ -288,6 +288,16 @@ class PilotContentRepository(
                 questionMode = promptData.getString("questionMode"),
                 answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
             )
+            "symmetry_complete" -> ActivityPrompt.SymmetryComplete(
+                rows = promptData.getInt("rows"),
+                columns = promptData.getInt("columns"),
+                axisOrientation = promptData.getString("axisOrientation"),
+                axisIndex = promptData.getInt("axisIndex"),
+                givenCells = promptData.getJSONArray("givenCells").toStringList(),
+                selectableCells = promptData.getJSONArray("selectableCells").toStringList(),
+                selectionLimit = promptData.getInt("selectionLimit"),
+                questionFa = promptData.getString("questionFa"),
+            )
             "story_choice" -> ActivityPrompt.StoryChoice(
                 storyFa = promptData.getString("storyFa"),
                 questionFa = promptData.getString("questionFa"),

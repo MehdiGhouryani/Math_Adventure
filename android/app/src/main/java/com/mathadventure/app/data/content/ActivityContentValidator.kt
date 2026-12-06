@@ -173,6 +173,7 @@ object ActivityContentValidator {
         is ActivityPrompt.RemoveObjects -> "remove_objects"
         is ActivityPrompt.DataGrid -> "data_grid"
         is ActivityPrompt.ShapeQuestion -> "shape_question"
+        is ActivityPrompt.SymmetryComplete -> "symmetry_complete"
         is ActivityPrompt.StoryChoice -> "story_choice"
         is ActivityPrompt.CategorySort -> prompt.interactionKind
     }
