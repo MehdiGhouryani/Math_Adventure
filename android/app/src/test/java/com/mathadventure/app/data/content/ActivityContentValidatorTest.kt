@@ -10,6 +10,7 @@ import com.mathadventure.app.core.learning.tapSequenceSelectionLimit
 import com.mathadventure.app.core.learning.SectionSkillMap
 import com.mathadventure.app.core.learning.SkillDefinition
 import com.mathadventure.app.core.learning.SkillGraph
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
