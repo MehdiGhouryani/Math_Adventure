@@ -131,7 +131,7 @@ fun feedbackEngineChecks() {
             ),
             questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
             targetCategoryId = "combined",
-            answerOptions = listOf(4, 5, 6),
+            answerOptions = listOf(2, 4, 5),
             visualMode = "combined_tally",
         ),
         ActivityResponse.NumericValue(4),

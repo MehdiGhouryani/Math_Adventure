@@ -25,7 +25,7 @@ class ActivityContentValidatorTest {
             ),
             questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
             targetCategoryId = "combined",
-            answerOptions = listOf(4, 5, 6),
+            answerOptions = listOf(2, 4, 5),
             visualMode = "combined_tally",
         )
         val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(5)))
@@ -41,7 +41,7 @@ class ActivityContentValidatorTest {
             ),
             questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
             targetCategoryId = "combined",
-            answerOptions = listOf(4, 5, 6),
+            answerOptions = listOf(2, 4, 5),
             visualMode = "combined_tally",
         )
         assertFalse(validate(prompt, ExpectedAnswer.NumericValue(setOf(2))).isEmpty())
