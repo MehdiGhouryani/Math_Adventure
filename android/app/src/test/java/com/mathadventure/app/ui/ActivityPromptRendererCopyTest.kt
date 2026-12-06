@@ -15,6 +15,21 @@ class ActivityPromptRendererCopyTest {
     }
 
     @Test
+    fun patternConstructionCanHideTheAnswerGuideWithoutChangingLegacyDefault() {
+        val legacy = com.mathadventure.app.core.learning.ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),
+            answerOptions = listOf("leaf|leaf|star", "leaf|star|leaf"),
+            repeatingUnit = listOf("leaf", "leaf", "star"),
+        )
+        assertEquals(legacy.repeatingUnit, patternGuideUnit(legacy))
+        assertEquals("بعدش چی می‌آید؟", patternPromptCueTitle(legacy))
+
+        val discovery = legacy.copy(constructionLength = 3, revealRepeatingUnit = false)
+        assertEquals(emptyList<String>(), patternGuideUnit(discovery))
+        assertEquals("بخش تکرارشونده را بساز", patternPromptCueTitle(discovery))
+    }
+
+    @Test
     fun equalSetsAskAboutEqualityInsteadOfWhichGroupIsMore() {
         val copy = compareSetsPromptCopy(leftCount = 3, rightCount = 3)
         assertEquals("آیا دو گروه برابرند؟", copy.titleFa)

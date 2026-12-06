@@ -665,6 +665,10 @@
                       ]
                     }
                   },
+                  "revealRepeatingUnit": {
+                    "type": "boolean",
+                    "description": "Whether the renderer may highlight/show the declared repeating unit. Defaults to true for backward compatibility."
+                  },
                   "answerOptions": {
                     "type": "array",
                     "minItems": 2,

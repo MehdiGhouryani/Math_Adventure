@@ -41,6 +41,8 @@ sealed interface ActivityPrompt {
         val constructionLength: Int? = null,
         /** Individual source tiles; duplicates are intentional and each index is independently movable. */
         val constructionTiles: List<String> = emptyList(),
+        /** Hide the solution highlight when the learner must independently discover the repeating unit. */
+        val revealRepeatingUnit: Boolean = true,
     ) : ActivityPrompt
 
     data class CompareSets(

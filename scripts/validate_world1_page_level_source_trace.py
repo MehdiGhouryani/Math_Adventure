@@ -15,6 +15,7 @@ ACTIVITY_SCHEMA = ROOT / "contracts/activity.schema.json"
 STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
 SECTION5_GEOMETRY_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/GEOMETRY_FEATURE_CANDIDATES_V0.1.json"
+SECTION5_PATTERN_UNIT_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/PATTERN_REPEAT_UNIT_CANDIDATES_V0.1.json"
 STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STORY_MANIPULATION_CANDIDATE_V0.1.json"
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
@@ -574,6 +575,48 @@ def main() -> int:
         fail("Section 5 geometry feature Candidates must remain unlinked until Skill scope approval")
     if "g1-combine-remove-001-a5" not in active_ids:
         fail("legacy Section 5 point-grid triangle construction must remain preserved in the active Pack")
+
+    # Section 5 page 34: draft-only interactive construction of the repeating unit, with the answer guide hidden.
+    section5_pattern_candidates = load(SECTION5_PATTERN_UNIT_CANDIDATES)
+    if section5_pattern_candidates.get("status") != "design_draft_not_for_production" or section5_pattern_candidates.get("lessonId") != "g1-combine-remove-001":
+        fail("Section 5 repeating-unit Candidate must remain Draft-only for the correct lesson")
+    if len(section5_pattern_candidates.get("activities", [])) != 1:
+        fail("Section 5 repeating-unit Candidate set must contain one interactive construction task")
+    pattern_candidate = section5_pattern_candidates["activities"][0]
+    errors = sorted(Draft202012Validator(activity_schema).iter_errors(pattern_candidate), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"{pattern_candidate.get('activityId')} repeating-unit Candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if pattern_candidate.get("activityId") != "g1-combine-remove-pattern-unit-review-a1" or pattern_candidate.get("skillIds") != ["MA-G1-PAT-001"]:
+        fail("Section 5 repeating-unit Candidate must keep its stable ID and PAT-001 trace")
+    prompt = pattern_candidate.get("interaction", {}).get("promptData", {})
+    expected_unit = ["leaf", "leaf", "star"]
+    expected_sequence = ["leaf", "leaf", "star", "leaf", "leaf", "star"]
+    expected_answer = "|".join(expected_unit)
+    if pattern_candidate.get("interaction", {}).get("type") != "continue_pattern":
+        fail("Section 5 repeating-unit Candidate must reuse the continue_pattern interaction")
+    if prompt.get("sequence") != expected_sequence or prompt.get("repeatingUnit") != expected_unit:
+        fail("Section 5 repeating-unit Candidate sequence and declared unit must match")
+    if prompt.get("revealRepeatingUnit") is not False:
+        fail("Section 5 repeating-unit Candidate must hide its authored answer guide")
+    if prompt.get("constructionLength") != 3 or prompt.get("answerOptions", [None])[0] != expected_answer:
+        fail("Section 5 repeating-unit Candidate must construct the three-piece expected unit")
+    if pattern_candidate.get("answerKey", {}).get("expected") != expected_answer:
+        fail("Section 5 repeating-unit Candidate answer must match the repeated unit")
+    if prompt.get("constructionTiles", []).count("leaf") < 2 or prompt.get("constructionTiles", []).count("star") < 1:
+        fail("Section 5 repeating-unit Candidate tile bank must contain the needed pieces")
+    trace = pattern_candidate.get("sourceTrace", {})
+    if trace.get("sectionNumbers") != [5] or trace.get("printedPages") != [34] or trace.get("bookCode") != "105" or trace.get("printEdition") != 16:
+        fail("Section 5 repeating-unit Candidate must point to C105 printed page 34")
+    if trace.get("sourceType") != "original_product_content" or "جایگزین رسم" not in trace.get("note", ""):
+        fail("Section 5 repeating-unit Candidate must state its independent digital adaptation boundary")
+    if pattern_candidate.get("activityId") in active_ids:
+        fail("Section 5 repeating-unit Candidate must remain outside the active Pilot Pack")
+    pattern_map = load(STAGE_MAP)
+    pattern_ids = {aid for stage in pattern_map.get("stages", []) for aid in stage.get("activityIds", [])}
+    pattern_ids.update(aid for card in pattern_map.get("independentReviewDeck", {}).get("cards", []) for aid in card.get("activityIds", []))
+    if pattern_candidate.get("activityId") in pattern_ids:
+        fail("Section 5 repeating-unit Candidate must remain unlinked until educator review")
 
     print("PASS: World 1 page/source contracts — PAT-001 pages 4–5, Section 3 number-build / DAT-002 DataGrid, CNT-005 equality without early symbol, SUB-001 page-31 answers and stage sequence, active Pack unchanged (7/41).")
     return 0

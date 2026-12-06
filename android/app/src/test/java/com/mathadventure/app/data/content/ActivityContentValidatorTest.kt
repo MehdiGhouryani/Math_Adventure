@@ -111,6 +111,25 @@ class ActivityContentValidatorTest {
     }
 
     @Test
+    fun patternUnitConstructionWithHiddenGuideRemainsAValidAuthoredPrompt() {
+        val prompt = ActivityPrompt.ContinuePattern(
+            sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),
+            answerOptions = listOf("leaf|leaf|star", "leaf|star|leaf"),
+            repeatingUnit = listOf("leaf", "leaf", "star"),
+            questionFa = "بخش تکرارشونده را در سه جایگاه بساز.",
+            answerLabels = mapOf(
+                "leaf|leaf|star" to "دو برگ و سپس یک ستاره",
+                "leaf|star|leaf" to "یک برگ، یک ستاره و سپس یک برگ",
+            ),
+            constructionLength = 3,
+            constructionTiles = listOf("leaf", "star", "leaf", "heart", "leaf", "star"),
+            revealRepeatingUnit = false,
+        )
+        val errors = validate(prompt, ExpectedAnswer.ExactChoice(setOf("leaf|leaf|star")))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
     fun languagePatternMayUseStableLabelIdsForTheRepeatingUnitDescription() {
         val prompt = ActivityPrompt.ContinuePattern(
             sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),

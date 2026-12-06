@@ -124,6 +124,45 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun patternUnitConstructionDoesNotRevealTheRepeatingUnitInTheGuide() {
+        var answer: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.ContinuePattern(
+                            sequence = listOf("leaf", "leaf", "star", "leaf", "leaf", "star"),
+                            answerOptions = listOf("leaf|leaf|star", "leaf|star|leaf"),
+                            repeatingUnit = listOf("leaf", "leaf", "star"),
+                            questionFa = "بخش تکرارشونده را در سه جایگاه بساز.",
+                            constructionLength = 3,
+                            constructionTiles = listOf("leaf", "star", "leaf", "heart", "leaf", "star"),
+                            revealRepeatingUnit = false,
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { answer = it },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = true,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("واحد تکرار:").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
+        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.runOnIdle { assertEquals("leaf|leaf|star", answer) }
+    }
+
+    @Test
     fun patternConstructionBoardBuildsOrderedSequenceWithUndoAndAccessibleSlots() {
         var answer: String? = null
         var savedDraft: String? = null

@@ -64,6 +64,12 @@ internal fun shapeQuestionTextFa(questionMode: String): String = when (questionM
     else -> "نام این شکل چیست؟"
 }
 
+internal fun patternGuideUnit(prompt: ActivityPrompt.ContinuePattern): List<String> =
+    if (prompt.revealRepeatingUnit) prompt.repeatingUnit else emptyList()
+
+internal fun patternPromptCueTitle(prompt: ActivityPrompt.ContinuePattern): String =
+    if (prompt.constructionLength != null) "بخش تکرارشونده را بساز" else "بعدش چی می‌آید؟"
+
 internal fun compareSetsPromptCopy(leftCount: Int, rightCount: Int): CompareSetsPromptCopy {
     require(leftCount >= 0 && rightCount >= 0) { "Set counts cannot be negative" }
     val title = if (leftCount == rightCount) "آیا دو گروه برابرند؟" else "کدام گروه بیشتر است؟"
@@ -280,9 +286,9 @@ internal fun ActivityPromptRenderer(
                 NumberOptions(prompt.answerOptions, !isCurrentCorrect && isInputEnabled, onSubmitNumber)
             }
             is ActivityPrompt.ContinuePattern -> {
-                if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, "بعدش چی می‌آید؟", prompt.questionFa)
+                if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, patternPromptCueTitle(prompt), prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                PatternStrip(prompt.sequence, prompt.repeatingUnit)
+                PatternStrip(prompt.sequence, patternGuideUnit(prompt))
                 if (prompt.constructionLength != null) {
                     PatternConstructionBoard(
                         tiles = prompt.constructionTiles,

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-combine-remove-001",
+  "scopeDecision": "draft_optional_review_candidate_for_existing_PAT-001_section_skill",
+  "noteFa": "Candidate تکمیلی برای فعالیت الگوی فعال a4: تشخیص و ساخت واحد تکرار با قطعه‌های قابل‌چیدن. PAT-001 در Skillهای رسمی بخش ۵ حضور دارد، اما جایگاه این Candidate به‌عنوان تمرین اجباری یا مرور اختیاری نیازمند بازبینی آموزگار است. Candidate از قابلیت ساخت الگو در Renderer فعلی استفاده می‌کند و راهنمای نمایشی واحد تکرار را خاموش می‌کند تا پاسخ آشکار نشود. Candidate خارج از Pilot Pack و StageMap فعال است.",
+  "activities": [
+    {
+      "activityId": "g1-combine-remove-pattern-unit-review-a1",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "PatternStrip",
+        "PatternConstructionBoard"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "بخش کوتاهی را که در الگو تکرار می‌شود، با قطعه‌ها بساز.",
+      "instruction": {
+        "textFa": "بخش تکرارشوندهٔ الگو را در سه جایگاه بچین.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "leaf",
+            "star",
+            "leaf",
+            "leaf",
+            "star"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "leaf",
+            "star"
+          ],
+          "revealRepeatingUnit": false,
+          "questionFa": "بخش تکرارشونده را در سه جایگاه بساز.",
+          "answerOptions": [
+            "leaf|leaf|star",
+            "leaf|star|leaf"
+          ],
+          "answerLabels": {
+            "leaf|leaf|star": "دو برگ و سپس یک ستاره",
+            "leaf|star|leaf": "یک برگ، یک ستاره و سپس یک برگ"
+          },
+          "constructionLength": 3,
+          "constructionTiles": [
+            "leaf",
+            "star",
+            "leaf",
+            "heart",
+            "leaf",
+            "star"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf|leaf|star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-pattern-unit-review-a1-h1",
+          "level": 1,
+          "textFa": "از ابتدای ردیف نگاه کن؛ کدام بخش با همان ترتیب دوباره دیده می‌شود؟"
+        },
+        {
+          "hintId": "g1-combine-remove-pattern-unit-review-a1-h2",
+          "level": 2,
+          "textFa": "قطعه‌ها را از مخزن بردار و به ترتیب درست در جایگاه‌ها بچین."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ بخش تکرارشونده را با همان ترتیب ساختی.",
+        "incorrectTextFa": "به ردیف بالا نگاه کن و ترتیب بخشی را که دوباره می‌آید بررسی کن.",
+        "explanationFa": "در یک الگوی تکراری، یک گروه کوتاه از شکل‌ها دوباره با همان ترتیب می‌آید."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section5_page34_repeating_unit_construction",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          34
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۳۴ از کودک می‌خواهد الگو را در هر ردیف ادامه دهد و بخش تکرارشونده را در سمت راست رسم کند. Candidate دیجیتال با چیدن قطعه‌های جداگانه، همان مهارت مشاهده و ساخت واحد تکرار را به‌صورت تألیف مستقل محصول تمرین می‌کند؛ جایگزین رسم با مداد و تکلیف نوشتاری کتاب نیست."
+      }
+    }
+  ]
+}

@@ -214,6 +214,7 @@ class PilotContentRepository(
                 }.orEmpty(),
                 constructionLength = promptData.optInt("constructionLength").takeIf { promptData.has("constructionLength") },
                 constructionTiles = promptData.optJSONArray("constructionTiles")?.toStringList().orEmpty(),
+                revealRepeatingUnit = promptData.optBoolean("revealRepeatingUnit", true),
             )
             "compare_sets", "match_one_to_one" -> ActivityPrompt.CompareSets(
                 leftCount = promptData.getInt("leftCount"),

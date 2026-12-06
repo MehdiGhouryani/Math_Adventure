@@ -661,6 +661,45 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertFalse(integration["migrateAttemptsOrDrafts"])
         self.assertFalse(integration["roomSchemaChange"])
 
+    def test_section5_page34_repeating_unit_candidate_hides_answer_and_stays_draft(self):
+        activity_schema = json.loads(
+            (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")
+        )
+        candidate_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "PATTERN_REPEAT_UNIT_CANDIDATES_V0.1.json"
+        )
+        candidates = json.loads(candidate_path.read_text(encoding="utf-8"))
+        self.assertEqual(candidates["status"], "design_draft_not_for_production")
+        self.assertEqual(candidates["scopeDecision"], "draft_optional_review_candidate_for_existing_PAT-001_section_skill")
+        self.assertEqual(len(candidates["activities"]), 1)
+        activity = candidates["activities"][0]
+        Draft202012Validator(activity_schema).validate(activity)
+        prompt = activity["interaction"]["promptData"]
+        self.assertEqual(activity["skillIds"], ["MA-G1-PAT-001"])
+        self.assertEqual(prompt["repeatingUnit"], ["leaf", "leaf", "star"])
+        self.assertEqual(prompt["constructionLength"], 3)
+        self.assertFalse(prompt["revealRepeatingUnit"])
+        self.assertEqual(activity["answerKey"]["expected"], "leaf|leaf|star")
+        self.assertEqual(activity["sourceTrace"]["printedPages"], [34])
+
+        pack = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "pilot_pack_01.sample.json").read_text(encoding="utf-8")
+        )
+        self.assertNotIn(
+            activity["activityId"],
+            {a["activityId"] for lesson in pack["lessons"] for a in lesson["activities"]},
+        )
+        stage_map_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "STAGE_MAP_PROPOSAL_V0.1.json"
+        )
+        stage_map = json.loads(stage_map_path.read_text(encoding="utf-8"))
+        linked = {aid for stage in stage_map["stages"] for aid in stage.get("activityIds", [])}
+        linked.update(aid for card in stage_map["independentReviewDeck"]["cards"] for aid in card.get("activityIds", []))
+        self.assertNotIn(activity["activityId"], linked)
+
     def test_section5_page35_geometry_candidates_remain_practice_only_until_skill_scope_approval(self):
         activity_schema = json.loads(
             (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")
