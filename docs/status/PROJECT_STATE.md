@@ -2,6 +2,15 @@
 
 آخرین به‌روزرسانی: 2026-12-06
 
+### برش محتوایی GEO-004 / تقارن — 2026-12-06
+
+- برای صفحهٔ چاپی ۴۲ بخش ۶، یک درس مستقل Draft با شناسهٔ `g1-world2-symmetry-001` و هدف `MA-G1-GEO-004` ایجاد شد.
+- چهار Activity اصیل محصول از مدل `SymmetryComplete` و Renderer موجود `SymmetryBoard` استفاده می‌کنند؛ هر چهار مورد Source Trace دقیق به صفحهٔ ۴۲ دارند.
+- StageMap هفت‌مرحله‌ای، نقش Activityها و Skill grouping ثبت شده‌اند. Validator اختصاصی، محاسبهٔ خانه‌های آینه‌ای، Source Trace و عدم نشت به Pilot Pack را کنترل می‌کند.
+- ممیزی Candidateهای World 2 اکنون ۱۳ درس Draft / ۵۹ Activity / ۹۱ Stage را می‌شمارد؛ این عدد، پوشش فعال Runtime نیست.
+- Import جاافتادهٔ `assertEquals` در تست Unit مربوط به اعتبارسنجی تقارن اصلاح شد؛ نتیجهٔ CI روی Commit جدید باید ثبت شود.
+- Runtime همچنان ۷ درس / ۴۱ Activity / ۴۹ Stage، Content Release `world-1-0.37.0-draft-001` و Room v5 است. تأیید آموزگار و QA دستگاهی باز هستند.
+
 ### ممیزی صفحه‌به‌صفحهٔ بخش ۶ — 2026-12-06
 
 - PDF رسمی C105 چاپ شانزدهم، صفحات چاپی ۳۶–۴۲ (PDF فیزیکی ۴۳–۴۹) بصری بررسی شد.
