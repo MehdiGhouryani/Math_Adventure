@@ -1,3 +1,14 @@
+## ثبت‌نامه تصمیم مرز مهارت‌های بخش‌های ۳ و ۵ — ۶ دسامبر ۲۰۲۶
+
+- ثبت‌نامهٔ تفصیلی در `docs/curriculum/reports/WORLD_1_SKILL_SCOPE_DECISION_REGISTER_V0.1_FA.md` ایجاد شد؛ تفاوت میان نگاشت منبع بخش، Skill واقعی Activity، Source Trace و StageMap Draft را برای درس‌های ساخت مقدار پنج و ترکیب/برداشتن جدا می‌کند.
+- خط مبنا با Curriculum Map، Skill Graph، Pilot Pack، CSV ردیابی ۴۱ Activity و Page Register تطبیق داده شد. هیچ Skill ID، Activity ID یا Progress جابه‌جا نشده است.
+- یک ناسازگاری مستندی قطعی اصلاح شد: توضیح a6 درس بخش ۳ در README با payload واقعی (DataGrid / DAT-002 / ردیف دانه‌ها) همگام شد.
+- یادداشت قدیمی «PDF در دسترس نبود» در Candidateهای SUB-001 بخش ۵، با وضعیت جدید Source Register و مشاهدهٔ صفحات ۲۹–۳۵ جایگزین شد؛ سه Candidate همچنان محتوای اصیل، فقط صفحهٔ ۳۱، بدون نماد تفریق و Draft هستند.
+- تصمیم‌های S3-MAP-01، a1 تا a7 و S5-MAP-01، a5 تا a8 باز و `review_required_not_approved` باقی می‌مانند؛ هیچ نگاشت رسمی یا Skill Graph بدون تأیید آموزگار تغییر نمی‌کند.
+- **شاخهٔ اجرا فقط `main` است.** Pack `world-1-0.37.0-draft-001`، ۷ درس، ۴۱ Activity، ۴۹ Stage، Progress و Room v5 دست‌نخورده‌اند.
+
+---
+
 ## اصلاح Source Trace Candidate ساخت الگو در بخش ۱ — ۶ دسامبر ۲۰۲۶
 
 - Page Register صفحات چاپی ۴ و ۵ (PDF فیزیکی ۱۱ و ۱۲) را به‌ترتیب برای ادامهٔ الگوی شکل‌ها و انتخاب/ادامهٔ دستهٔ دارای الگو ثبت می‌کند.
