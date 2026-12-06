@@ -58,5 +58,7 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 
 ## بازبینی صفحه‌به‌صفحهٔ منبع بخش ۶ — 2026-12-06
 
-- [Section 6 page-level source review](vertical_slices/world-2-section-06/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — maps printed pages 36–42 to physical PDF pages 43–49, aligns the current combine/remove/pattern Candidate activities to individual pages, and records the unimplemented symmetry/measurement work separately.
-- The three lesson StageMaps and Candidate sets remain Draft-only. The active v0.37 Pack / 41 Activity prefix is unchanged.
+- [Section 6 page-level source review](vertical_slices/world-2-section-06/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — maps printed pages 36–42 to physical PDF pages 43–49, aligns the current combine/remove/pattern Candidate activities to individual pages, and records the GEO-004 symmetry Draft and the unresolved measurement question separately.
+- The four Section 6 lesson StageMaps and Candidate sets remain Draft-only. The active v0.37 Pack / 41 Activity prefix is unchanged.
+
+- [Section 6 symmetry / GEO-004 Draft](vertical_slices/world-2-section-06/g1-world2-symmetry-001/LESSON_DESIGN_SPEC_V0.1_FA.md) — four original-product Activities and a seven-stage map traced to printed page 42; not connected to the active Pack.
