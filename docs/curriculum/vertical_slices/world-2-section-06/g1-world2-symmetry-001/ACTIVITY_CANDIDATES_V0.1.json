@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-symmetry-001",
+  "noteFa": "چهار Activity تألیفی برای مهارت GEO-004 بر پایهٔ مفهوم صفحهٔ چاپی ۴۲ طراحی شده‌اند؛ این Candidateها خارج از Pilot Pack فعال‌اند و نیازمند بازبینی آموزگار هستند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-symmetry-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانه‌های آینه‌ای دو خانه را نسبت به محور مرکزی پیدا کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی دو خانهٔ پر را در سوی دیگر محور کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c1"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r2c4"
+          ],
+          "selectionLimit": 2,
+          "questionFa": "خانه‌های روبه‌روی دو خانهٔ پر را در سوی دیگر محور کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-001-a1-h1",
+          "level": 1,
+          "textFa": "از خط میانی شروع کن و ببین هر خانه چند خانه با آن فاصله دارد."
+        },
+        {
+          "hintId": "g1-world2-symmetry-001-a1-h2",
+          "level": 2,
+          "textFa": "خانهٔ روبه‌رو در همان ردیف و با همان فاصله از محور قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ هر دو خانه را در فاصلهٔ برابر از محور پیدا کردی.",
+        "incorrectTextFa": "ردیف و فاصلهٔ هر خانه تا خط میانی را دوباره بررسی کن.",
+        "explanationFa": "در شکل متقارن، خانهٔ روبه‌رو در سمت دیگر محور همان فاصله را از محور دارد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s6_symmetry_visual_pair",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۲ کتاب C105 ساخت شکل با شابلون و توجه به تقارن و تطبیق دو سوی شکل را مطرح می‌کند. شبکهٔ ۵×۵، آرایش خانه‌ها، پرسش‌ها، پاسخ‌ها و تعامل دیجیتال در این Candidate تألیف محصول‌اند و بازتولید تصویر یا تمرین کتاب نیستند. این Activity فقط برای هم‌راستایی مفهومی با GEO-004 به صفحهٔ ۴۲ ارجاع می‌دهد؛ تأیید آموزگار و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانهٔ متناظر را با توجه به فاصله از محور تقارن تشخیص بده.",
+      "instruction": {
+        "textFa": "با توجه به محور تقارن، خانهٔ روبه‌روی خانهٔ پر را در سمت دیگر کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r2c0"
+          ],
+          "selectableCells": [
+            "r2c3",
+            "r2c4",
+            "r3c3",
+            "r3c4"
+          ],
+          "selectionLimit": 1,
+          "questionFa": "با توجه به محور تقارن، خانهٔ روبه‌روی خانهٔ پر را در سمت دیگر کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r2c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-001-a2-h1",
+          "level": 1,
+          "textFa": "به خط وسط و خانهٔ پر در سمت چپ نگاه کن."
+        },
+        {
+          "hintId": "g1-world2-symmetry-001-a2-h2",
+          "level": 2,
+          "textFa": "خانهٔ متناظر در همان ردیف، دو خانه از محور فاصله دارد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانهٔ روبه‌رو را در فاصلهٔ درست از محور انتخاب کردی.",
+        "incorrectTextFa": "خانه باید در همان ردیف و در سوی دیگر محور باشد؛ فاصله را دوباره بشمار.",
+        "explanationFa": "محور تقارن دو سوی شکل را روبه‌روی هم قرار می‌دهد؛ فاصلهٔ خانه‌های متناظر از آن برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s6_symmetry_axis_vocabulary",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۲ کتاب C105 ساخت شکل با شابلون و توجه به تقارن و تطبیق دو سوی شکل را مطرح می‌کند. شبکهٔ ۵×۵، آرایش خانه‌ها، پرسش‌ها، پاسخ‌ها و تعامل دیجیتال در این Candidate تألیف محصول‌اند و بازتولید تصویر یا تمرین کتاب نیستند. این Activity فقط برای هم‌راستایی مفهومی با GEO-004 به صفحهٔ ۴۲ ارجاع می‌دهد؛ تأیید آموزگار و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "سه خانه را با حفظ ردیف و فاصله از محور در سوی دیگر بازتاب بده.",
+      "instruction": {
+        "textFa": "سه خانهٔ روبه‌رو را پیدا کن تا نیمهٔ شکل کامل شود.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c1",
+            "r2c0"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r2c4"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "سه خانهٔ روبه‌رو را پیدا کن تا نیمهٔ شکل کامل شود."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c3",
+          "r2c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-001-a3-h1",
+          "level": 1,
+          "textFa": "هر خانه را جداگانه در ردیف خودش بررسی کن."
+        },
+        {
+          "hintId": "g1-world2-symmetry-001-a3-h2",
+          "level": 2,
+          "textFa": "برای هر خانه، از محور به همان اندازه به سمت راست برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "شکل کامل شد؛ سه خانه را در ردیف و فاصلهٔ درست قرار دادی.",
+        "incorrectTextFa": "خانه‌ها را یکی‌یکی بررسی کن؛ ردیف تغییر نمی‌کند و فاصله از محور برابر می‌ماند.",
+        "explanationFa": "برای کامل‌کردن نیمهٔ آینه‌ای، هر خانه باید در سوی دیگر محور و در همان ردیف با فاصلهٔ برابر قرار بگیرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s6_symmetry_guided_three_cells",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۲ کتاب C105 ساخت شکل با شابلون و توجه به تقارن و تطبیق دو سوی شکل را مطرح می‌کند. شبکهٔ ۵×۵، آرایش خانه‌ها، پرسش‌ها، پاسخ‌ها و تعامل دیجیتال در این Candidate تألیف محصول‌اند و بازتولید تصویر یا تمرین کتاب نیستند. این Activity فقط برای هم‌راستایی مفهومی با GEO-004 به صفحهٔ ۴۲ ارجاع می‌دهد؛ تأیید آموزگار و راهنمای تدریس هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "رابطهٔ آینه‌ای را در چیدمان تازهٔ خانه‌ها به کار ببر.",
+      "instruction": {
+        "textFa": "در چیدمان تازه، خانه‌های آینه‌ای سه نقطه را در سوی دیگر محور انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c1",
+            "r2c0",
+            "r4c1"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r2c3",
+            "r2c4",
+            "r4c3",
+            "r4c4"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "در چیدمان تازه، خانه‌های آینه‌ای سه نقطه را در سوی دیگر محور انتخاب کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c3",
+          "r2c4",
+          "r4c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-001-a4-h1",
+          "level": 1,
+          "textFa": "جای خانه‌های پر عوض شده است؛ از محور برای پیدا کردن جفت هر خانه کمک بگیر."
+        },
+        {
+          "hintId": "g1-world2-symmetry-001-a4-h2",
+          "level": 2,
+          "textFa": "خانه‌های روبه‌رو در ردیف‌های صفر، دو و چهار قرار می‌گیرند و فاصله‌شان از محور برابر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست انجام دادی؛ همان رابطهٔ تقارن را در چیدمان تازه به کار بردی.",
+        "incorrectTextFa": "به هر خانهٔ پر جداگانه نگاه کن و جفت آن را در سوی دیگر محور پیدا کن.",
+        "explanationFa": "چیدمان خانه‌ها تغییر کرده است، اما در تقارن، ردیف متناظر و فاصله از محور برابر می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s6_symmetry_new_arrangement_transfer",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          6
+        ],
+        "printedPages": [
+          42
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۲ کتاب C105 ساخت شکل با شابلون و توجه به تقارن و تطبیق دو سوی شکل را مطرح می‌کند. شبکهٔ ۵×۵، آرایش خانه‌ها، پرسش‌ها، پاسخ‌ها و تعامل دیجیتال در این Candidate تألیف محصول‌اند و بازتولید تصویر یا تمرین کتاب نیستند. این Activity فقط برای هم‌راستایی مفهومی با GEO-004 به صفحهٔ ۴۲ ارجاع می‌دهد؛ تأیید آموزگار و راهنمای تدریس هنوز انجام نشده است."
+      }
+    }
+  ]
+}
