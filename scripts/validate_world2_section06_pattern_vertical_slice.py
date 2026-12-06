@@ -75,10 +75,17 @@ def main() -> None:
         fail(f"expected {EXPECTED_ACTIVITY_COUNT} candidate Activities, got {len(activities)}")
 
     activity_validator = Draft202012Validator(activity_schema)
+    expected_trace_pages = {
+        f"g1-world2-repeat-pattern-001-a{index}": [39]
+        for index in range(1, EXPECTED_ACTIVITY_COUNT + 1)
+    }
     for activity in activities:
         trace = activity.get("sourceTrace", {})
-        if trace.get("sectionNumbers") != [6] or trace.get("printedPages") != [36, 42]:
-            fail(f"{activity.get('activityId')}: Source Trace must remain section 6 / pages 36..42")
+        if trace.get("sectionNumbers") != [6] or trace.get("printedPages") != expected_trace_pages.get(activity.get("activityId")):
+            fail(f"{activity.get('activityId')}: Activity-level Source Trace must point to printed page 39")
+        source_note = trace.get("note", "")
+        if "صفحهٔ چاپی ۳۹" not in source_note or "محتوای اصیل محصول" not in source_note or "هم‌راستایی" not in source_note:
+            fail(f"{activity.get('activityId')}: Source Trace must separate page alignment from product authorship")
         if trace.get("sourceType") != "original_product_content":
             fail(f"{activity.get('activityId')}: content must be identified as original app-authored content")
         errors = sorted(
@@ -218,10 +225,13 @@ def main() -> None:
 
     lesson_markdown = LESSON_PATH.read_text(encoding="utf-8")
     if (
-        "پنج Activity در سطح بخش ۶ و بازهٔ صفحات چاپی ۳۶ تا ۴۲ Trace می‌شوند" not in lesson_markdown
-        or "این سند هیچ Activity را به شمارهٔ صفحه یا تمرین مشخصی از کتاب نسبت نمی‌دهد" not in lesson_markdown
+        "پنج Candidate به صفحهٔ چاپی ۳۹" not in lesson_markdown
+        or "محتوای اصیل اپ‌اند" not in lesson_markdown
+        or "راهنمای تدریس معلم هنوز در مخزن ثبت نشده" not in lesson_markdown
     ):
-        fail("lesson spec must preserve its section-level source-trace caveat")
+        fail("lesson spec must preserve the page-39 alignment and original-product-content caveat")
+    if "صفحهٔ چاپی ۳۹" not in stage_doc.get("source", {}).get("noteFa", ""):
+        fail("StageMap source note must include the page-level Section 6 review")
     if "MA-G1-PAT-001" not in lesson_markdown:
         fail("lesson spec must declare PAT-001")
 

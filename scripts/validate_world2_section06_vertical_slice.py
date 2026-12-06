@@ -17,10 +17,16 @@ def main():
  runtime={a["activityId"] for l in pack["lessons"] for a in l["activities"]}
  mapping={"story":"story_context","hands_on":"hands_on","visual_model":"visual_representation","math_symbol":"language_symbol","guided_practice":"guided_practice","transfer":"learning_transfer","evidence":"learning_evidence"}
  expected=[
-  ("g1-world2-combine-001",{"MA-G1-ADD-001","MA-G1-PRO-001"},{"combine_groups","story_choice"},4),
-  ("g1-world2-remove-001",{"MA-G1-SUB-001"},{"remove_objects"},4)
+  ("g1-world2-combine-001",{"MA-G1-ADD-001","MA-G1-PRO-001"},{"combine_groups","story_choice"},4,{
+   "g1-world2-combine-001-a1":[37],"g1-world2-combine-001-a2":[41],
+   "g1-world2-combine-001-a3":[37],"g1-world2-combine-001-a4":[37]
+  }),
+  ("g1-world2-remove-001",{"MA-G1-SUB-001"},{"remove_objects"},4,{
+   "g1-world2-remove-001-a1":[38,40],"g1-world2-remove-001-a2":[38,40],
+   "g1-world2-remove-001-a3":[38,40],"g1-world2-remove-001-a4":[38,40]
+  })
  ]
- for lid,skills,renderers,count in expected:
+ for lid,skills,renderers,count,expected_pages in expected:
   folder=BASE/lid;c=load(folder/"ACTIVITY_CANDIDATES_V0.1.json");m=load(folder/"STAGE_MAP_V0.1.json");spec=(folder/"LESSON_DESIGN_SPEC_V0.1_FA.md").read_text(encoding="utf-8")
   if c.get("lessonId")!=lid or m.get("lessonId")!=lid: fail(lid+": lesson identity mismatch")
   if c.get("status")!="design_draft_not_for_production" or m.get("status")!="design_draft_not_for_production": fail(lid+": must remain Draft")
@@ -45,12 +51,17 @@ def main():
    if st["key"]=="hands_on" and (refs or st.get("interaction",{}).get("mode")!="offline_manipulative"): fail(lid+": hands_on must be real physical manipulation without Attempt")
    if st["key"]=="transfer" and not refs and st.get("interaction",{}).get("mode")!="offline_manipulative": fail(lid+": unscored transfer must be explicit")
   if len(linked)!=count or len(set(linked))!=count or set(linked)!=set(byid): fail(lid+": each Activity must be linked exactly once")
+  source_note=m.get("source",{}).get("noteFa","")
+  if "صفحهٔ ۳۷" not in source_note or "صفحهٔ ۳۸" not in source_note or "صفحهٔ ۳۹" not in source_note or "صفحهٔ ۴۰" not in source_note or "صفحهٔ ۴۱" not in source_note or "صفحهٔ ۴۲" not in source_note:
+   fail(lid+": page-level source note must describe printed pages 36..42")
   for a in acts:
    errs=sorted(Draft202012Validator(schema).iter_errors(a),key=lambda e:list(e.path))
    if errs: fail(a["activityId"]+": "+errs[0].message)
    if a["interaction"]["type"] not in renderers or not set(a["skillIds"]).issubset(skills): fail(a["activityId"]+": renderer/Skill outside lesson goal")
    src=a.get("sourceTrace",{})
-   if src.get("sourceType")!="original_product_content" or src.get("sectionNumbers")!=[6] or src.get("printedPages")!=[36,42]: fail(a["activityId"]+": invalid Source Trace")
+   if src.get("sourceType")!="original_product_content" or src.get("sectionNumbers")!=[6] or src.get("printedPages")!=expected_pages[a["activityId"]]: fail(a["activityId"]+": Activity-level Source Trace page mismatch")
+   if "صفحهٔ چاپی" not in src.get("note","") or "محتوای اصیل محصول" not in src.get("note","") or "هم‌راستاسازی مفهومی" not in src.get("note",""): fail(a["activityId"]+": Source Trace must distinguish authoring from conceptual alignment")
+   if a["activityId"]=="g1-world2-remove-001-a4" and ("بسط محصولی" not in src["note"] or "درس مستقل صفر" not in src["note"]): fail("zero outcome must be labelled as a product extension, not direct source instruction")
    q=a.get("instruction",{}).get("textFa","")
    if not q or len(q)>140 or q.count("؟")!=1: fail(a["activityId"]+": must contain one clear Persian question")
    p=a["interaction"]["promptData"];ans=a["answerKey"]["expected"];opts=p.get("answerOptions",[])
