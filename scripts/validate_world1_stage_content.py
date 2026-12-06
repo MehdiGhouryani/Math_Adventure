@@ -174,7 +174,7 @@ def main():
     shape=data.get('shapeId')
     mode=data.get('questionMode')
     expected_feature_count = {'triangle': 3, 'square': 4, 'rectangle': 4}.get(shape)
-   if mode in ('sides','corners','rods','edges') and expected_feature_count is not None and expected not in (expected_feature_count, str(expected_feature_count)):
+    if mode in ('sides','corners','rods','edges') and expected_feature_count is not None and expected not in (expected_feature_count, str(expected_feature_count)):
      fail(f'{aid}: shape feature count does not match the authored geometry')
    elif kind=='count_objects':
     if 'objectCount' in data and expected!=data['objectCount']:
