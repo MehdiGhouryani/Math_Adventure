@@ -661,6 +661,35 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertFalse(integration["migrateAttemptsOrDrafts"])
         self.assertFalse(integration["roomSchemaChange"])
 
+    def test_section5_page30_combined_tally_candidates_sum_two_groups_once(self):
+        activity_schema = json.loads(
+            (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")
+        )
+        path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "TALLY_SUM_CANDIDATES_V0.1.json"
+        )
+        candidate_set = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(candidate_set["status"], "design_draft_not_for_production")
+        self.assertEqual(len(candidate_set["activities"]), 5)
+        expected = [(2, 3, 5), (3, 2, 5), (1, 2, 3), (3, 2, 5), (2, 2, 4)]
+        for activity, (left, right, total) in zip(candidate_set["activities"], expected):
+            Draft202012Validator(activity_schema).validate(activity)
+            self.assertEqual(activity["skillIds"], ["MA-G1-ADD-001"])
+            prompt = activity["interaction"]["promptData"]
+            self.assertEqual(prompt["visualMode"], "combined_tally")
+            self.assertEqual(prompt["targetCategoryId"], "combined")
+            self.assertEqual([x["count"] for x in prompt["categories"]], [left, right])
+            self.assertEqual(activity["answerKey"]["expected"], total)
+            self.assertEqual(activity["sourceTrace"]["printedPages"], [30])
+
+        pack = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "pilot_pack_01.sample.json").read_text(encoding="utf-8")
+        )
+        active_ids = {a["activityId"] for l in pack["lessons"] for a in l["activities"]}
+        self.assertTrue(all(a["activityId"] not in active_ids for a in candidate_set["activities"]))
+
     def test_section5_page34_repeating_unit_candidate_hides_answer_and_stays_draft(self):
         activity_schema = json.loads(
             (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")

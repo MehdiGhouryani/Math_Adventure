@@ -125,6 +125,22 @@ fun feedbackEngineChecks() {
     )
     assertReview(
         ActivityPrompt.DataGrid(
+            categories = listOf(
+                DataCategory("left", "سمت چپ", 2),
+                DataCategory("right", "سمت راست", 3),
+            ),
+            questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+            targetCategoryId = "combined",
+            answerOptions = listOf(4, 5, 6),
+            visualMode = "combined_tally",
+        ),
+        ActivityResponse.NumericValue(4),
+        ExpectedAnswer.NumericValue(setOf(5)),
+        FeedbackKind.DATA_REVIEW,
+        "یک چوب‌خط برای مجموع",
+    )
+    assertReview(
+        ActivityPrompt.DataGrid(
             categories = listOf(DataCategory("fruit", "میوه", 2)),
             questionFa = "چند میوه داریم؟",
             targetCategoryId = "fruit",

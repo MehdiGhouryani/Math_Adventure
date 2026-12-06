@@ -16,6 +16,7 @@ STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
 SECTION5_GEOMETRY_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/GEOMETRY_FEATURE_CANDIDATES_V0.1.json"
 SECTION5_PATTERN_UNIT_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/PATTERN_REPEAT_UNIT_CANDIDATES_V0.1.json"
+SECTION5_TALLY_SUM_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/TALLY_SUM_CANDIDATES_V0.1.json"
 STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STORY_MANIPULATION_CANDIDATE_V0.1.json"
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
@@ -575,6 +576,51 @@ def main() -> int:
         fail("Section 5 geometry feature Candidates must remain unlinked until Skill scope approval")
     if "g1-combine-remove-001-a5" not in active_ids:
         fail("legacy Section 5 point-grid triangle construction must remain preserved in the active Pack")
+
+    # Section 5 page 30: two source groups are represented by one combined tally.
+    section5_tally_sum_candidates = load(SECTION5_TALLY_SUM_CANDIDATES)
+    if section5_tally_sum_candidates.get("status") != "design_draft_not_for_production" or section5_tally_sum_candidates.get("lessonId") != "g1-combine-remove-001":
+        fail("Section 5 page-30 combined-tally Candidates must remain Draft-only for the correct lesson")
+    if section5_tally_sum_candidates.get("scopeDecision") != "aligned_candidate_for_official_ADD-001_section_skill_needs_educator_review":
+        fail("Section 5 page-30 Candidates require educator placement review")
+    if len(section5_tally_sum_candidates.get("activities", [])) != 5:
+        fail("Section 5 page-30 Candidate set must contain five two-group examples")
+    expected_sums = {
+        "g1-combine-remove-tally-sum-a1": (2, 3, 5),
+        "g1-combine-remove-tally-sum-a2": (3, 2, 5),
+        "g1-combine-remove-tally-sum-a3": (1, 2, 3),
+        "g1-combine-remove-tally-sum-a4": (3, 2, 5),
+        "g1-combine-remove-tally-sum-a5": (2, 2, 4),
+    }
+    for activity in section5_tally_sum_candidates["activities"]:
+        errors = sorted(Draft202012Validator(activity_schema).iter_errors(activity), key=lambda e: list(e.path))
+        if errors:
+            e = errors[0]
+            fail(f"{activity.get('activityId')} page-30 Candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+        activity_id = activity.get("activityId")
+        expected = expected_sums.get(activity_id)
+        if expected is None:
+            fail(f"unexpected page-30 Candidate ID: {activity_id}")
+        prompt = activity.get("interaction", {}).get("promptData", {})
+        counts = [item.get("count") for item in prompt.get("categories", [])]
+        if activity.get("interaction", {}).get("type") != "data_grid" or prompt.get("visualMode") != "combined_tally":
+            fail(f"{activity_id} must use the one-tally-for-two-groups interaction")
+        if counts != [expected[0], expected[1]] or prompt.get("targetCategoryId") != "combined":
+            fail(f"{activity_id} source group counts/combined target changed")
+        if activity.get("skillIds") != ["MA-G1-ADD-001"] or activity.get("answerKey", {}).get("expected") != expected[2]:
+            fail(f"{activity_id} must trace ADD-001 and the sum of both source groups")
+        trace = activity.get("sourceTrace", {})
+        if trace.get("sectionNumbers") != [5] or trace.get("printedPages") != [30] or trace.get("bookCode") != "105" or trace.get("printEdition") != 16:
+            fail(f"{activity_id} must point to the visually reviewed C105 page 30")
+        if trace.get("sourceType") != "original_product_content" or "تألیف مستقل" not in trace.get("note", ""):
+            fail(f"{activity_id} must identify the Candidate as original product content")
+        if activity_id in active_ids:
+            fail(f"{activity_id} must remain outside the active Pilot Pack")
+    p30_ids = set(expected_sums)
+    if p30_ids & {aid for stage in load(STAGE_MAP).get("stages", []) for aid in stage.get("activityIds", [])}:
+        fail("Section 5 page-30 Candidates must not be linked to the proposed StageMap before educator review")
+    if p30_ids & {aid for card in load(STAGE_MAP).get("independentReviewDeck", {}).get("cards", []) for aid in card.get("activityIds", [])}:
+        fail("Section 5 page-30 Candidates must remain unlinked until educator review")
 
     # Section 5 page 34: draft-only interactive construction of the repeating unit, with the answer guide hidden.
     section5_pattern_candidates = load(SECTION5_PATTERN_UNIT_CANDIDATES)

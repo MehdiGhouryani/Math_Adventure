@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-combine-remove-001",
+  "scopeDecision": "aligned_candidate_for_official_ADD-001_section_skill_needs_educator_review",
+  "evidencePolicy": "candidate_review_required_not_linked_to_stage_or_runtime",
+  "noteFa": "پنج Candidate برای پرسش صفحهٔ چاپی ۳۰ ساخته شده‌اند: دو گروه جداگانه دیده می‌شوند و کودک فقط یک ردیف چوب‌خط برای مجموع آن‌ها می‌سازد. این تعامل با ADD-001 هم‌راستاست که در فهرست رسمی Section 5 وجود دارد؛ بااین‌حال، ترتیب دقیق جای‌گذاری و ادغام آن در مسیر اصلی یا مرور اختیاری باید به تأیید آموزگار برسد. همهٔ مثال‌ها و توکن‌های دیجیتال، محتوای اصیل محصول‌اند و رونویسی تصویر کتاب نیستند.",
+  "activities": [
+    {
+      "activityId": "g1-combine-remove-tally-sum-a1",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه را با هم در نظر بگیر و برای تعداد کل یک چوب‌خط بساز.",
+      "instruction": {
+        "textFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟ برای تعداد کل چوب‌خط بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "left_group",
+              "labelFa": "سمت چپ",
+              "count": 2
+            },
+            {
+              "categoryId": "right_group",
+              "labelFa": "سمت راست",
+              "count": 3
+            }
+          ],
+          "questionFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "combined_tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-tally-sum-a1-h1",
+          "level": 1,
+          "textFa": "اول تعداد گروه سمت چپ را بشمار."
+        },
+        {
+          "hintId": "g1-combine-remove-tally-sum-a1-h2",
+          "level": 2,
+          "textFa": "حالا گروه سمت راست را هم بشمار و هر دو را با هم در نظر بگیر."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای تعداد کل یک چوب‌خط ساختی.",
+        "incorrectTextFa": "هر دو گروه را بشمار؛ چوب‌خط باید تعداد هر دو گروه را با هم نشان بدهد.",
+        "explanationFa": "در این تمرین، یک ردیف چوب‌خط برای مجموع دو گروه ساخته می‌شود؛ نه برای هر گروه جداگانه."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section5_page30_combined_tally",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          30
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۳۰ می‌خواهد با کشیدن چوب‌خط بگویند شکل‌های سمت چپ و راست با هم چندتا هستند و پیش از آن شمارش ملموس اشیای تا پنج را پیشنهاد می‌کند. این Candidate دیجیتال با دو گروه دیداری و ساخت یک ردیف چوب‌خط برای مجموع، تألیف مستقل محصول است؛ بازتولید عین تصویرها یا مثال‌های کتاب نیست."
+      }
+    },
+    {
+      "activityId": "g1-combine-remove-tally-sum-a2",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه را با هم در نظر بگیر و برای تعداد کل یک چوب‌خط بساز.",
+      "instruction": {
+        "textFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟ برای تعداد کل چوب‌خط بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "left_group",
+              "labelFa": "سمت چپ",
+              "count": 3
+            },
+            {
+              "categoryId": "right_group",
+              "labelFa": "سمت راست",
+              "count": 2
+            }
+          ],
+          "questionFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "combined_tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-tally-sum-a2-h1",
+          "level": 1,
+          "textFa": "اول تعداد گروه سمت چپ را بشمار."
+        },
+        {
+          "hintId": "g1-combine-remove-tally-sum-a2-h2",
+          "level": 2,
+          "textFa": "حالا گروه سمت راست را هم بشمار و هر دو را با هم در نظر بگیر."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای تعداد کل یک چوب‌خط ساختی.",
+        "incorrectTextFa": "هر دو گروه را بشمار؛ چوب‌خط باید تعداد هر دو گروه را با هم نشان بدهد.",
+        "explanationFa": "در این تمرین، یک ردیف چوب‌خط برای مجموع دو گروه ساخته می‌شود؛ نه برای هر گروه جداگانه."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section5_page30_combined_tally",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          30
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۳۰ می‌خواهد با کشیدن چوب‌خط بگویند شکل‌های سمت چپ و راست با هم چندتا هستند و پیش از آن شمارش ملموس اشیای تا پنج را پیشنهاد می‌کند. این Candidate دیجیتال با دو گروه دیداری و ساخت یک ردیف چوب‌خط برای مجموع، تألیف مستقل محصول است؛ بازتولید عین تصویرها یا مثال‌های کتاب نیست."
+      }
+    },
+    {
+      "activityId": "g1-combine-remove-tally-sum-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه را با هم در نظر بگیر و برای تعداد کل یک چوب‌خط بساز.",
+      "instruction": {
+        "textFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟ برای تعداد کل چوب‌خط بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "left_group",
+              "labelFa": "سمت چپ",
+              "count": 1
+            },
+            {
+              "categoryId": "right_group",
+              "labelFa": "سمت راست",
+              "count": 2
+            }
+          ],
+          "questionFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "combined_tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-tally-sum-a3-h1",
+          "level": 1,
+          "textFa": "اول تعداد گروه سمت چپ را بشمار."
+        },
+        {
+          "hintId": "g1-combine-remove-tally-sum-a3-h2",
+          "level": 2,
+          "textFa": "حالا گروه سمت راست را هم بشمار و هر دو را با هم در نظر بگیر."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای تعداد کل یک چوب‌خط ساختی.",
+        "incorrectTextFa": "هر دو گروه را بشمار؛ چوب‌خط باید تعداد هر دو گروه را با هم نشان بدهد.",
+        "explanationFa": "در این تمرین، یک ردیف چوب‌خط برای مجموع دو گروه ساخته می‌شود؛ نه برای هر گروه جداگانه."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section5_page30_combined_tally",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          30
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۳۰ می‌خواهد با کشیدن چوب‌خط بگویند شکل‌های سمت چپ و راست با هم چندتا هستند و پیش از آن شمارش ملموس اشیای تا پنج را پیشنهاد می‌کند. این Candidate دیجیتال با دو گروه دیداری و ساخت یک ردیف چوب‌خط برای مجموع، تألیف مستقل محصول است؛ بازتولید عین تصویرها یا مثال‌های کتاب نیست."
+      }
+    },
+    {
+      "activityId": "g1-combine-remove-tally-sum-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه را با هم در نظر بگیر و برای تعداد کل یک چوب‌خط بساز.",
+      "instruction": {
+        "textFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟ برای تعداد کل چوب‌خط بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "left_group",
+              "labelFa": "سمت چپ",
+              "count": 3
+            },
+            {
+              "categoryId": "right_group",
+              "labelFa": "سمت راست",
+              "count": 2
+            }
+          ],
+          "questionFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "combined_tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-tally-sum-a4-h1",
+          "level": 1,
+          "textFa": "اول تعداد گروه سمت چپ را بشمار."
+        },
+        {
+          "hintId": "g1-combine-remove-tally-sum-a4-h2",
+          "level": 2,
+          "textFa": "حالا گروه سمت راست را هم بشمار و هر دو را با هم در نظر بگیر."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای تعداد کل یک چوب‌خط ساختی.",
+        "incorrectTextFa": "هر دو گروه را بشمار؛ چوب‌خط باید تعداد هر دو گروه را با هم نشان بدهد.",
+        "explanationFa": "در این تمرین، یک ردیف چوب‌خط برای مجموع دو گروه ساخته می‌شود؛ نه برای هر گروه جداگانه."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section5_page30_combined_tally",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          30
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۳۰ می‌خواهد با کشیدن چوب‌خط بگویند شکل‌های سمت چپ و راست با هم چندتا هستند و پیش از آن شمارش ملموس اشیای تا پنج را پیشنهاد می‌کند. این Candidate دیجیتال با دو گروه دیداری و ساخت یک ردیف چوب‌خط برای مجموع، تألیف مستقل محصول است؛ بازتولید عین تصویرها یا مثال‌های کتاب نیست."
+      }
+    },
+    {
+      "activityId": "g1-combine-remove-tally-sum-a5",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-001"
+      ],
+      "objective": "دو گروه را با هم در نظر بگیر و برای تعداد کل یک چوب‌خط بساز.",
+      "instruction": {
+        "textFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟ برای تعداد کل چوب‌خط بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "left_group",
+              "labelFa": "سمت چپ",
+              "count": 2
+            },
+            {
+              "categoryId": "right_group",
+              "labelFa": "سمت راست",
+              "count": 2
+            }
+          ],
+          "questionFa": "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "combined_tally"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-combine-remove-tally-sum-a5-h1",
+          "level": 1,
+          "textFa": "اول تعداد گروه سمت چپ را بشمار."
+        },
+        {
+          "hintId": "g1-combine-remove-tally-sum-a5-h2",
+          "level": 2,
+          "textFa": "حالا گروه سمت راست را هم بشمار و هر دو را با هم در نظر بگیر."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای تعداد کل یک چوب‌خط ساختی.",
+        "incorrectTextFa": "هر دو گروه را بشمار؛ چوب‌خط باید تعداد هر دو گروه را با هم نشان بدهد.",
+        "explanationFa": "در این تمرین، یک ردیف چوب‌خط برای مجموع دو گروه ساخته می‌شود؛ نه برای هر گروه جداگانه."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section5_page30_combined_tally",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          5
+        ],
+        "printedPages": [
+          30
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۳۰ می‌خواهد با کشیدن چوب‌خط بگویند شکل‌های سمت چپ و راست با هم چندتا هستند و پیش از آن شمارش ملموس اشیای تا پنج را پیشنهاد می‌کند. این Candidate دیجیتال با دو گروه دیداری و ساخت یک ردیف چوب‌خط برای مجموع، تألیف مستقل محصول است؛ بازتولید عین تصویرها یا مثال‌های کتاب نیست."
+      }
+    }
+  ]
+}

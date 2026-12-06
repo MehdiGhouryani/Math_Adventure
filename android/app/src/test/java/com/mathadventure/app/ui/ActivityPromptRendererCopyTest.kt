@@ -5,6 +5,21 @@ import org.junit.Test
 
 class ActivityPromptRendererCopyTest {
     @Test
+    fun combinedTallyDataGridUsesTheTwoGroupsCue() {
+        val prompt = com.mathadventure.app.core.learning.ActivityPrompt.DataGrid(
+            categories = listOf(
+                com.mathadventure.app.core.learning.DataCategory("left", "سمت چپ", 2),
+                com.mathadventure.app.core.learning.DataCategory("right", "سمت راست", 3),
+            ),
+            questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+            targetCategoryId = "combined",
+            answerOptions = listOf(4, 5, 6),
+            visualMode = "combined_tally",
+        )
+        assertEquals("دو گروه را یکی کن", dataGridPromptCueTitle(prompt))
+    }
+
+    @Test
     fun pageThirtyFiveGeometryQuestionUsesEdgeVocabulary() {
         assertEquals("این شکل چند لبه دارد؟", shapeQuestionTextFa("edges"))
     }

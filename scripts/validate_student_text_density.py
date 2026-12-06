@@ -40,6 +40,12 @@ for token in (
 ):
     if token not in render: errors.append(f'visual cue missing: {token}')
 if (
+    'internal fun dataGridPromptCueTitle(prompt: ActivityPrompt.DataGrid)' not in render
+    or '"بشمار و بچین"' not in render
+    or '"دو گروه را یکی کن"' not in render
+):
+    errors.append('DataGrid visual cue must distinguish row reading from combined tally construction')
+if (
     'internal fun patternPromptCueTitle(prompt: ActivityPrompt.ContinuePattern)' not in render
     or '"بعدش چی می‌آید؟"' not in render
     or '"بخش تکرارشونده را بساز"' not in render

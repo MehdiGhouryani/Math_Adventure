@@ -152,9 +152,14 @@ def main():
      fail(f'{aid}: remove_objects answer does not equal the remaining quantity')
    elif kind=='data_grid':
     target=data.get('targetCategoryId')
-    count=next((item.get('count') for item in data.get('categories',[]) if item.get('categoryId')==target),None)
+    if data.get('visualMode')=='combined_tally':
+     count=sum(item.get('count',0) for item in data.get('categories',[]))
+     if len(data.get('categories',[]))!=2 or target!='combined':
+      fail(f'{aid}: combined_tally must have exactly two source groups and target combined')
+    else:
+     count=next((item.get('count') for item in data.get('categories',[]) if item.get('categoryId')==target),None)
     if count is None or expected!=count:
-     fail(f'{aid}: DataGrid answer does not match its target row')
+     fail(f'{aid}: DataGrid answer does not match its target row or combined sum')
    elif kind=='continue_pattern':
     sequence=data.get('sequence',[])
     unit=data.get('repeatingUnit',[])

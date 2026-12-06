@@ -18,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
@@ -345,6 +346,40 @@ class DomainActivityBoardsTest {
         composeRule.onAllNodesWithText("+")[1].performClick()
         composeRule.onNodeWithText("ثبت جدول و پاسخ").performClick()
         composeRule.runOnIdle { assertEquals(2, answer) }
+    }
+
+    @Test
+    fun combinedTallyBoardBuildsOneTallyForTwoSourceGroups() {
+        var answer: Int? = null
+        var latestDraft: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    DataGridBoard(
+                        categories = listOf(
+                            DataCategory("left", "سمت چپ", 2),
+                            DataCategory("right", "سمت راست", 3),
+                        ),
+                        visualMode = "combined_tally",
+                        targetCategoryId = "combined",
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = { latestDraft = it },
+                        onSubmitCount = { answer = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onAllNodesWithText("+").assertCountEquals(1)
+        repeat(2) { composeRule.onAllNodesWithText("+")[0].performClick() }
+        composeRule.onNodeWithText("ثبت مجموع دو گروه").assertIsNotEnabled()
+        repeat(3) { composeRule.onAllNodesWithText("+")[0].performClick() }
+        composeRule.onNodeWithText("ثبت مجموع دو گروه").performClick()
+        composeRule.runOnIdle {
+            assertEquals(5, answer)
+            assertEquals("5", latestDraft)
+        }
     }
 
     @Test

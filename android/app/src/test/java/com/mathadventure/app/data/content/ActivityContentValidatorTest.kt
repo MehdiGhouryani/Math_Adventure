@@ -17,6 +17,37 @@ import org.junit.Test
 
 class ActivityContentValidatorTest {
     @Test
+    fun combinedTallyDataGridAcceptsTwoGroupsAndTheirSum() {
+        val prompt = ActivityPrompt.DataGrid(
+            categories = listOf(
+                com.mathadventure.app.core.learning.DataCategory("left", "سمت چپ", 2),
+                com.mathadventure.app.core.learning.DataCategory("right", "سمت راست", 3),
+            ),
+            questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+            targetCategoryId = "combined",
+            answerOptions = listOf(4, 5, 6),
+            visualMode = "combined_tally",
+        )
+        val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(5)))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun combinedTallyDataGridRejectsOneGroupTotalInsteadOfTheSum() {
+        val prompt = ActivityPrompt.DataGrid(
+            categories = listOf(
+                com.mathadventure.app.core.learning.DataCategory("left", "سمت چپ", 2),
+                com.mathadventure.app.core.learning.DataCategory("right", "سمت راست", 3),
+            ),
+            questionFa = "شکل‌های سمت چپ و راست با هم چندتا هستند؟",
+            targetCategoryId = "combined",
+            answerOptions = listOf(4, 5, 6),
+            visualMode = "combined_tally",
+        )
+        assertFalse(validate(prompt, ExpectedAnswer.NumericValue(setOf(2))).isEmpty())
+    }
+
+    @Test
     fun validCombineGroupsActivityIsAccepted() {
         val prompt = ActivityPrompt.CombineGroups(2, 3, "token.default", listOf(4, 5, 6))
         val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(5)))
