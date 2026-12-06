@@ -54,3 +54,9 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 ## وضعیت منبع درس ساخت مقدار پنج — 2026-12-06
 
 - [Section 3 number-build review](vertical_slices/world-1-section-03/g1-number-build-001/README.md) — replaces the obsolete claim that the official PDF was unavailable; records the visually reviewed printed pages 15–21 and the remaining Activity-level review gates.
+
+
+## بازبینی صفحه‌به‌صفحهٔ منبع بخش ۶ — 2026-12-06
+
+- [Section 6 page-level source review](vertical_slices/world-2-section-06/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — maps printed pages 36–42 to physical PDF pages 43–49, aligns the current combine/remove/pattern Candidate activities to individual pages, and records the unimplemented symmetry/measurement work separately.
+- The three lesson StageMaps and Candidate sets remain Draft-only. The active v0.37 Pack / 41 Activity prefix is unchanged.
