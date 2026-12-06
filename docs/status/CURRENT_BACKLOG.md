@@ -1,3 +1,15 @@
+## بازطراحی Candidate شمارش میله‌ها و مرز NUM-003 در بخش ۳ — ۶ دسامبر ۲۰۲۶
+
+- PDF مستقیم بازبینی شد: صفحهٔ چاپی ۱۸ (PDF فیزیکی ۲۵) شمارش چوب‌کبریت‌های سازندهٔ شکل را می‌خواهد؛ صفحهٔ ۲۳ (فیزیکی ۳۰، بخش ۴) شمارش میله‌ها را مطرح می‌کند و می‌گوید نیازی به واژه‌های «ضلع/رأس» نیست.
+- Candidate مستقل `g1-number-build-001-a5-rods-review-a1` با Skill `GEO-002`، پاسخ سه و interaction تازهٔ `shape_question / rods` ساخته شد. متن کودک از واژهٔ «میله» استفاده می‌کند؛ Source Trace صفحات ۱۸ و ۲۳ مفهومی است، نه رونویسی.
+- StageMap آینده a5 قدیمی را با Candidate تازه در Review Deck اختیاری جایگزین می‌کند؛ a5 فعال نسخهٔ v0.37 و Attemptهای قبلی حفظ می‌شوند.
+- a1 با Skill `NUM-003` نیز از مسیر اجباری StageMap آینده به کارت مرور اختیاری منتقل می‌شود؛ این کار اختلاف Curriculum Map را خودکار اصلاح نمی‌کند.
+- Renderer `rods` با تکیه بر ShapeFeatureHighlighter فعلی، Schema، answer/structure validator، feedback، ذخیرهٔ Draft، Android Compose و رگرسیون Unit پوشش داده شد.
+- Page-level validator حفظ نسخهٔ قدیمی a1/a5، Skill grouping جدید، SourceTrace Candidate و پرهیز از «ضلع/رأس» در متن کودک را کنترل می‌کند.
+- Pack فعال، ۷ درس، ۴۱ Activity، ۴۹ Stage، Release v0.37، Progress و Room v5 بدون تغییرند. فقط `main`.
+
+---
+
 ## تکمیل Draft شاهد TOOL-001 برای بخش ۴ — ۶ دسامبر ۲۰۲۶
 
 - Page Register صفحهٔ چاپی ۲۵ را بازنمایی مقدار با انگشت ثبت کرده؛ Curriculum Map بخش ۴ نیز TOOL-001 را در مهارت‌های منبع دارد، اما Pack فعال برای این بخش Activity شاهد TOOL-001 ندارد.

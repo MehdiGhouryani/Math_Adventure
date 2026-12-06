@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-number-build-001",
+  "noteFa": "Candidate مستقل برای شمارش میله‌های مستقیم سازندهٔ شکل در مرور GEO-002. صفحه‌های چاپی ۱۸ و ۲۳ C105 به‌عنوان هم‌راستاسازی مفهومی ثبت شده‌اند؛ تعامل با واژهٔ کودک‌فهم «میله» از اصطلاح رسمی ضلع/رأس پرهیز می‌کند. Candidate خارج از Pilot Pack فعال و پیشنهادشده برای Release مستقل آینده است؛ بازبینی آموزگار، Renderer و QA دستگاهی باقی است.",
+  "activities": [
+    {
+      "activityId": "g1-number-build-001-a5-rods-review-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ShapeFeatureHighlighter",
+        "ShapeComponentCounter"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-002"
+      ],
+      "objective": "میله‌های مستقیم سازندهٔ یک شکل ساده را بشمار.",
+      "instruction": {
+        "textFa": "این مثلث با چند میله ساخته شده است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "shape_question",
+        "promptData": {
+          "shapeId": "triangle",
+          "questionMode": "rods",
+          "answerOptions": [
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "3",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-number-build-001-a5-rods-review-a1-h1",
+          "level": 1,
+          "textFa": "خطوط مستقیمی را که شکل را ساخته‌اند نگاه کن."
+        },
+        {
+          "hintId": "g1-number-build-001-a5-rods-review-a1-h2",
+          "level": 2,
+          "textFa": "هر میلهٔ مستقیم را فقط یک بار بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ سه میلهٔ مستقیم، این مثلث را می‌سازند.",
+        "incorrectTextFa": "دور شکل را دنبال کن و میله‌های مستقیم را یکی‌یکی بشمار.",
+        "explanationFa": "در این پرسش، میله‌های مستقیم سازندهٔ شکل شمرده می‌شوند؛ واژهٔ رسمی ضلع لازم نیست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1_number_build_section3_triangle_rods_review",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          3,
+          4
+        ],
+        "printedPages": [
+          18,
+          23
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۱۸ پرسش ساخت شکل با چوب‌کبریت و شمارش آن را دارد؛ صفحهٔ ۲۳ شمارش میله‌های سازندهٔ شکل را کنار گوشه‌ها مطرح می‌کند و راهنمای همان صفحه می‌گوید نیازی به واژه‌های ضلع یا رأس نیست. این Candidate تألیف مستقل محصول و هم‌راستاسازی مفهومی است، نه بازتولید یا تأیید نهایی تکلیف کتاب."
+      }
+    }
+  ]
+}

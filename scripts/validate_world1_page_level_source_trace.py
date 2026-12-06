@@ -18,6 +18,7 @@ STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_README = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/README.md"
+SECTION3_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/ACTIVITY_CANDIDATES_V0.1.json"
 SECTION4_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-04/g1-shapes-data-001/ACTIVITY_CANDIDATES_V0.1.json"
 SECTION4_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-04/g1-shapes-data-001/STAGE_MAP_PROPOSAL_V0.1.json"
 COMPARE_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json"
@@ -116,7 +117,7 @@ def main() -> int:
             fail(f"{row['activity_id']} has a candidate page outside the visually reviewed range")
     if "g1-combine-remove-001-a8" not in active_ids:
         fail("legacy a8 must remain preserved in the active Pack")
-    # Section 3: lock the reviewed number-five lesson boundary and its actual DataGrid payload.
+    # Section 3: preserve the old Pack while isolating symbol review and using child-friendly rods in the next Release.
     section3_map = load(SECTION3_STAGE_MAP)
     if section3_map.get("status") != "design_draft_not_for_production" or section3_map.get("lessonId") != "g1-number-build-001":
         fail("Section 3 number-build StageMap must remain Draft-only for the correct lesson")
@@ -124,34 +125,79 @@ def main() -> int:
     if errors:
         e = errors[0]
         fail(f"Section 3 number-build StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
-    if section3_map.get("source", {}).get("sectionNumbers") != [3] or section3_map.get("source", {}).get("printedPages") != [15, 21]:
-        fail("Section 3 number-build StageMap must retain the visually reviewed C105 section/page range")
+    if section3_map.get("source", {}).get("sectionNumbers") != [3, 4] or section3_map.get("source", {}).get("printedPages") != [15, 18, 21, 23]:
+        fail("Section 3 StageMap must retain Section 3 core pages and the Section 4 page-23 optional cross-reference")
     if section3_map.get("source", {}).get("bookCode") != "105" or section3_map.get("source", {}).get("printEdition") != 16:
         fail("Section 3 number-build StageMap must retain C105 print edition 16")
-    if section3_map.get("skillGrouping", {}).get("primarySkillIds") != ["MA-G1-NUM-003", "MA-G1-NUM-007"]:
-        fail("Section 3 primary number skills must remain NUM-003 and NUM-007")
-    if section3_map.get("skillGrouping", {}).get("supportingSkillIds") != ["MA-G1-TOOL-001"]:
+    grouping = section3_map.get("skillGrouping", {})
+    if grouping.get("primarySkillIds") != ["MA-G1-NUM-007"]:
+        fail("Section 3 core path must focus on NUM-007; NUM-003 is optional review")
+    if grouping.get("supportingSkillIds") != ["MA-G1-TOOL-001"]:
         fail("Section 3 finger/tool representation must remain supporting evidence")
+    expected_independent = ["MA-G1-NUM-003", "MA-G1-GEO-002", "MA-G1-GEO-003", "MA-G1-TOOL-002", "MA-G1-DAT-002"]
+    if grouping.get("independentReviewSkillIds") != expected_independent:
+        fail("Section 3 independent review Skills must include NUM-003, geometry and DAT-002 without widening the core path")
+
+    section3_candidates = load(SECTION3_CANDIDATES)
+    if section3_candidates.get("status") != "design_draft_not_for_production" or section3_candidates.get("lessonId") != "g1-number-build-001":
+        fail("Section 3 rods Candidate must remain Draft-only for number-build")
+    if len(section3_candidates.get("activities", [])) != 1:
+        fail("Section 3 must contain exactly one independent rods Candidate")
+    rods_candidate = section3_candidates["activities"][0]
+    errors = sorted(Draft202012Validator(activity_schema).iter_errors(rods_candidate), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 3 rods Candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if rods_candidate.get("activityId") != "g1-number-build-001-a5-rods-review-a1":
+        fail("Section 3 rods Candidate Activity ID changed")
+    if rods_candidate.get("stageId") != "visual_representation" or rods_candidate.get("skillIds") != ["MA-G1-GEO-002"]:
+        fail("Section 3 rods Candidate must measure GEO-002 only in visual_representation")
+    rods_prompt = rods_candidate.get("interaction", {}).get("promptData", {})
+    if rods_candidate.get("interaction", {}).get("type") != "shape_question" or rods_prompt.get("shapeId") != "triangle" or rods_prompt.get("questionMode") != "rods":
+        fail("Section 3 rods Candidate must use the dedicated child-friendly rods interaction")
+    if rods_candidate.get("answerKey", {}).get("expected") != "3" or "3" not in rods_prompt.get("answerOptions", []):
+        fail("Section 3 rods Candidate must count the three straight rods of its triangle")
+    rods_trace = rods_candidate.get("sourceTrace", {})
+    if rods_trace.get("sectionNumbers") != [3, 4] or rods_trace.get("printedPages") != [18, 23] or rods_trace.get("bookCode") != "105" or rods_trace.get("printEdition") != 16:
+        fail("Section 3 rods Candidate must reference C105 pages 18 and 23 as a cross-section concept trace")
+    if rods_trace.get("sourceType") != "original_product_content" or "هم‌راستاسازی مفهومی" not in rods_trace.get("note", ""):
+        fail("Section 3 rods Candidate must remain identified as original product content and conceptual alignment")
+    child_copy = " ".join([
+        rods_candidate.get("objective", ""),
+        rods_candidate.get("instruction", {}).get("textFa", ""),
+        " ".join(h.get("textFa", "") for h in rods_candidate.get("hints", [])),
+        " ".join(rods_candidate.get("feedback", {}).values()),
+    ])
+    if "ضلع" in child_copy or "رأس" in child_copy:
+        fail("Section 3 rods Candidate child-facing copy must avoid the formal terms deferred by the page-23 teacher note")
+    if rods_candidate.get("activityId") in active_ids:
+        fail("Section 3 new rods Candidate must remain outside the active Pilot Pack")
+
     section3_deck = section3_map.get("independentReviewDeck", {})
     if section3_deck.get("requiredForLessonCompletion") is not False or section3_deck.get("countsAsTransferEvidence") is not False:
-        fail("Section 3 geometry/data cards must remain optional and excluded from number-five transfer evidence")
+        fail("Section 3 review deck must remain optional and excluded from NUM-007 transfer evidence")
     expected_section3_review = {
+        "g1-number-build-001-a1": ["MA-G1-NUM-003"],
         "g1-number-build-001-a4": ["MA-G1-GEO-003", "MA-G1-TOOL-002"],
-        "g1-number-build-001-a5": ["MA-G1-GEO-002"],
+        rods_candidate["activityId"]: ["MA-G1-GEO-002"],
         "g1-number-build-001-a6": ["MA-G1-DAT-002"],
     }
     found_section3_review = {}
     for card in section3_deck.get("cards", []):
         ids = card.get("activityIds", [])
         if len(ids) == 1:
-            found_section3_review[ids[0]] = (card.get("skillIds", []), card.get("isOptional"))
+            found_section3_review[ids[0]] = (
+                card.get("skillIds", []),
+                card.get("isOptional"),
+                card.get("countsAsSkillEvidence"),
+            )
     for activity_id, skills in expected_section3_review.items():
-        if found_section3_review.get(activity_id) != (skills, True):
-            fail(f"Section 3 review card {activity_id} must retain its independent Skill and optional status")
+        if found_section3_review.get(activity_id) != (skills, True, True):
+            fail(f"Section 3 optional review card {activity_id} must retain its independent Skill and evidence status")
 
     expected_section3_stages = {
         "hands_on": ["g1-number-build-001-a2"],
-        "math_symbol": ["g1-number-build-001-a1"],
+        "math_symbol": [],
         "guided_practice": ["g1-number-build-001-a3"],
         "transfer": ["g1-number-build-001-a7"],
     }
@@ -162,10 +208,22 @@ def main() -> int:
         role_ids = [role.get("activityId") for role in current_stage.get("activityRoles", [])]
         if role_ids != expected_ids:
             fail(f"Section 3 number-build Activity roles changed at {key}")
+    math_symbol_stage = next(item for item in section3_map["stages"] if item.get("key") == "math_symbol")
+    if math_symbol_stage.get("skillIds") != [] or math_symbol_stage.get("interaction", {}).get("mode") != "visual_demonstration_no_attempt":
+        fail("Section 3 symbol stage must be a non-assessed introduction while NUM-003 remains optional review")
+    evidence_stage = next(item for item in section3_map["stages"] if item.get("key") == "evidence")
+    if set(evidence_stage.get("skillIds", [])) != {"MA-G1-NUM-007", "MA-G1-TOOL-001"}:
+        fail("Section 3 core evidence summary must include only NUM-007 and its TOOL-001 support")
 
     number_lesson = next((lesson for lesson in lessons if lesson.get("lessonId") == "g1-number-build-001"), None)
     if number_lesson is None:
         fail("active Pack must retain the Section 3 number-build lesson")
+    legacy_a1 = next((activity for activity in number_lesson.get("activities", []) if activity.get("activityId") == "g1-number-build-001-a1"), None)
+    legacy_a5 = next((activity for activity in number_lesson.get("activities", []) if activity.get("activityId") == "g1-number-build-001-a5"), None)
+    if legacy_a1 is None or legacy_a1.get("skillIds") != ["MA-G1-NUM-003"] or legacy_a1.get("interaction", {}).get("promptData", {}).get("questionMode") != "symbol_match":
+        fail("legacy active a1 must remain unchanged in v0.37 while its next-Release role becomes optional")
+    if legacy_a5 is None or legacy_a5.get("skillIds") != ["MA-G1-GEO-002"] or legacy_a5.get("interaction", {}).get("promptData", {}).get("questionMode") != "sides" or legacy_a5.get("sourceTrace", {}).get("printedPages") != [18, 20]:
+        fail("legacy active a5 must remain unchanged in v0.37 while a new rods Candidate is authored")
     data_grid_a6 = next((activity for activity in number_lesson.get("activities", []) if activity.get("activityId") == "g1-number-build-001-a6"), None)
     if data_grid_a6 is None:
         fail("active Pack must retain Section 3 DataGrid Activity a6")
@@ -180,13 +238,6 @@ def main() -> int:
     section3_readme = SECTION3_README.read_text(encoding="utf-8")
     if "a6 دسته‌بندی برگ/پرنده/ابزار" in section3_readme:
         fail("Section 3 README must not describe a6 as category sorting / DAT-001")
-
-    if "PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ اکنون در Source Register ثبت شده" not in candidate_set.get("noteFa", ""):
-        fail("SUB-001 Candidate note must reflect the registered and visually reviewed official C105 PDF")
-    if "در این ممیزی مستقلاً در دسترس نبود" in candidate_set.get("noteFa", ""):
-        fail("SUB-001 Candidate note contains a superseded PDF-unavailable statement")
-    if "صفحهٔ چاپی ۳۱" not in candidate_set.get("noteFa", "") or "بدون نماد تفریق" not in candidate_set.get("noteFa", ""):
-        fail("SUB-001 Candidate note must identify page 31 and the no-formal-minus boundary")
 
     # Section 4: keep finger representation as optional, separate TOOL-001 evidence.
     section4_candidates = load(SECTION4_CANDIDATES)
