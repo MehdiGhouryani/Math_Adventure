@@ -18,6 +18,8 @@ STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combin
 COMPARE_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json"
 COMPARE_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
+PATTERN_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-01/g1-pattern-build-001/ACTIVITY_CANDIDATES_V0.1.json"
+PATTERN_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-01/g1-pattern-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
 
 
 def load(path: Path):
@@ -150,7 +152,81 @@ def main() -> int:
     if compare_candidate_id in active_ids or "g1-compare-sets-001-a2" not in active_ids:
         fail("Section 2 replacement must remain outside the active Pack while legacy a2 is preserved")
 
-    print("PASS: 35 page rows, 41 activity trace rows, stable seven-stage runtime IDs, SUB-001 page-31 boundary, Stage 4 defers formal symbols, active Pack unchanged (7/41).")
+    pattern_candidates = load(PATTERN_CANDIDATES)
+    pattern_map = load(PATTERN_STAGE_MAP)
+    if pattern_candidates.get("status") != "design_draft_not_for_production":
+        fail("Section 1 pattern-construction Candidate must remain Draft-only")
+    if pattern_candidates.get("lessonId") != "g1-pattern-001":
+        fail("Section 1 pattern-construction Candidate lesson identity mismatch")
+    if len(pattern_candidates.get("activities", [])) != 1:
+        fail("expected one independent Section 1 pattern-construction Candidate")
+    pattern_candidate = pattern_candidates["activities"][0]
+    errors = sorted(Draft202012Validator(activity_schema).iter_errors(pattern_candidate), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 1 pattern Candidate schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if pattern_candidate.get("activityId") != "g1-pattern-build-foundation-a1":
+        fail("Section 1 pattern-construction Activity ID changed")
+    if pattern_candidate.get("skillIds") != ["MA-G1-PAT-001"] or pattern_candidate.get("stageId") != "hands_on":
+        fail("Section 1 pattern-construction Candidate must only measure PAT-001 in hands_on")
+    pattern_trace = pattern_candidate.get("sourceTrace", {})
+    if pattern_trace.get("sectionNumbers") != [1] or pattern_trace.get("printedPages") != [4, 5]:
+        fail("Section 1 pattern-construction Candidate must trace to printed pages 4 and 5")
+    if pattern_trace.get("bookCode") != "105" or pattern_trace.get("printEdition") != 16 or pattern_trace.get("sourceType") != "original_product_content":
+        fail("Section 1 pattern Candidate must retain C105 edition 16 and original-product authorship")
+    pattern_prompt = pattern_candidate.get("interaction", {}).get("promptData", {})
+    if pattern_candidate.get("interaction", {}).get("type") != "continue_pattern":
+        fail("Section 1 pattern Candidate must use continue_pattern")
+    if pattern_prompt.get("repeatingUnit") != ["leaf", "star"] or pattern_prompt.get("constructionLength") != 4:
+        fail("Section 1 pattern Candidate must build two cycles of the authored two-shape unit")
+    if pattern_prompt.get("answerOptions") is None or pattern_candidate.get("answerKey", {}).get("expected") != "leaf|star|leaf|star" or pattern_candidate["answerKey"]["expected"] not in pattern_prompt.get("answerOptions", []):
+        fail("Section 1 pattern Candidate answer must match the complete ordered construction")
+    tiles = pattern_prompt.get("constructionTiles", [])
+    if tiles.count("leaf") < 2 or tiles.count("star") < 2 or "heart" not in tiles:
+        fail("Section 1 pattern Candidate requires two copies of each unit member and one distinct distractor")
+    if pattern_candidate["interaction"].get("responseMode") != "tap_select":
+        fail("Section 1 ordered construction must keep the accessible tap response mode")
+    if pattern_candidate.get("activityId") in active_ids:
+        fail("Section 1 new pattern Candidate must remain outside the active Pilot Pack")
+
+    errors = sorted(Draft202012Validator(stage_schema).iter_errors(pattern_map), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 1 pattern StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if pattern_map.get("status") != "design_draft_not_for_production" or pattern_map.get("lessonId") != "g1-pattern-001":
+        fail("Section 1 pattern StageMap must remain a Draft for g1-pattern-001")
+    if pattern_map.get("source", {}).get("printedPages") != [4, 5] or pattern_map.get("source", {}).get("sectionNumbers") != [1]:
+        fail("Section 1 pattern StageMap must trace the reviewed pattern pages 4 and 5")
+    pattern_stage_order = ["story", "hands_on", "visual_model", "math_symbol", "guided_practice", "transfer", "evidence"]
+    if [s.get("key") for s in pattern_map.get("stages", [])] != pattern_stage_order:
+        fail("Section 1 pattern StageMap must preserve the seven canonical stages")
+    expected_pattern_stage_ids = {
+        "story": [],
+        "hands_on": ["g1-pattern-build-foundation-a1"],
+        "visual_model": ["g1-pattern-001-a3"],
+        "math_symbol": ["g1-pattern-001-a4"],
+        "guided_practice": ["g1-pattern-001-a5"],
+        "transfer": ["g1-pattern-001-a1"],
+        "evidence": [],
+    }
+    for stage_item in pattern_map["stages"]:
+        key = stage_item["key"]
+        if stage_item.get("activityIds", []) != expected_pattern_stage_ids[key]:
+            fail(f"Section 1 pattern StageMap Activity sequence changed at {key}")
+        role_ids = [r.get("activityId") for r in stage_item.get("activityRoles", [])]
+        if role_ids != expected_pattern_stage_ids[key]:
+            fail(f"Section 1 pattern StageMap Activity roles changed at {key}")
+        if stage_item.get("activityIds") and any(r.get("skillIds") != ["MA-G1-PAT-001"] for r in stage_item.get("activityRoles", [])):
+            fail(f"Section 1 pattern StageMap roles must only measure PAT-001 at {key}")
+    integration = pattern_map.get("releaseIntegration", {})
+    if integration.get("target") != "post-0.38-release-proposal" or integration.get("nextReleaseReplacesActivityId") != "g1-pattern-001-a2":
+        fail("Section 1 pattern StageMap must preserve the legacy a2 until a later Release")
+    if integration.get("preserveEarlierReleases") is not True or integration.get("migrateAttemptsOrDrafts") is not False or integration.get("roomSchemaChange") is not False:
+        fail("Section 1 pattern StageMap must preserve old Release history without Progress migration or Room changes")
+    if "g1-pattern-001-a2" not in active_ids:
+        fail("legacy pattern Activity a2 must remain in the active Pack")
+
+    print("PASS: 35 page rows, 41 activity trace rows, Section 1 pattern build traced to pages 4–5, Section 2 equality deferred-symbol boundary, Section 5 SUB-001 page-31 boundary, active Pack unchanged (7/41).")
     return 0
 
 
