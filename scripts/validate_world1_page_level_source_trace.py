@@ -16,6 +16,8 @@ STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
 STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STORY_MANIPULATION_CANDIDATE_V0.1.json"
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
+SECTION3_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
+SECTION3_README = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/README.md"
 COMPARE_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/ACTIVITY_CANDIDATES_V0.1.json"
 COMPARE_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-02/g1-compare-sets-001/STAGE_MAP_PROPOSAL_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
@@ -112,6 +114,78 @@ def main() -> int:
             fail(f"{row['activity_id']} has a candidate page outside the visually reviewed range")
     if "g1-combine-remove-001-a8" not in active_ids:
         fail("legacy a8 must remain preserved in the active Pack")
+    # Section 3: lock the reviewed number-five lesson boundary and its actual DataGrid payload.
+    section3_map = load(SECTION3_STAGE_MAP)
+    if section3_map.get("status") != "design_draft_not_for_production" or section3_map.get("lessonId") != "g1-number-build-001":
+        fail("Section 3 number-build StageMap must remain Draft-only for the correct lesson")
+    errors = sorted(Draft202012Validator(stage_schema).iter_errors(section3_map), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        fail(f"Section 3 number-build StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
+    if section3_map.get("source", {}).get("sectionNumbers") != [3] or section3_map.get("source", {}).get("printedPages") != [15, 21]:
+        fail("Section 3 number-build StageMap must retain the visually reviewed C105 section/page range")
+    if section3_map.get("source", {}).get("bookCode") != "105" or section3_map.get("source", {}).get("printEdition") != 16:
+        fail("Section 3 number-build StageMap must retain C105 print edition 16")
+    if section3_map.get("skillGrouping", {}).get("primarySkillIds") != ["MA-G1-NUM-003", "MA-G1-NUM-007"]:
+        fail("Section 3 primary number skills must remain NUM-003 and NUM-007")
+    if section3_map.get("skillGrouping", {}).get("supportingSkillIds") != ["MA-G1-TOOL-001"]:
+        fail("Section 3 finger/tool representation must remain supporting evidence")
+    section3_deck = section3_map.get("independentReviewDeck", {})
+    if section3_deck.get("requiredForLessonCompletion") is not False or section3_deck.get("countsAsTransferEvidence") is not False:
+        fail("Section 3 geometry/data cards must remain optional and excluded from number-five transfer evidence")
+    expected_section3_review = {
+        "g1-number-build-001-a4": ["MA-G1-GEO-003", "MA-G1-TOOL-002"],
+        "g1-number-build-001-a5": ["MA-G1-GEO-002"],
+        "g1-number-build-001-a6": ["MA-G1-DAT-002"],
+    }
+    found_section3_review = {}
+    for card in section3_deck.get("cards", []):
+        ids = card.get("activityIds", [])
+        if len(ids) == 1:
+            found_section3_review[ids[0]] = (card.get("skillIds", []), card.get("isOptional"))
+    for activity_id, skills in expected_section3_review.items():
+        if found_section3_review.get(activity_id) != (skills, True):
+            fail(f"Section 3 review card {activity_id} must retain its independent Skill and optional status")
+
+    expected_section3_stages = {
+        "hands_on": ["g1-number-build-001-a2"],
+        "math_symbol": ["g1-number-build-001-a1"],
+        "guided_practice": ["g1-number-build-001-a3"],
+        "transfer": ["g1-number-build-001-a7"],
+    }
+    for key, expected_ids in expected_section3_stages.items():
+        current_stage = next((item for item in section3_map["stages"] if item.get("key") == key), None)
+        if current_stage is None or current_stage.get("activityIds", []) != expected_ids:
+            fail(f"Section 3 number-build StageMap Activity order changed at {key}")
+        role_ids = [role.get("activityId") for role in current_stage.get("activityRoles", [])]
+        if role_ids != expected_ids:
+            fail(f"Section 3 number-build Activity roles changed at {key}")
+
+    number_lesson = next((lesson for lesson in lessons if lesson.get("lessonId") == "g1-number-build-001"), None)
+    if number_lesson is None:
+        fail("active Pack must retain the Section 3 number-build lesson")
+    data_grid_a6 = next((activity for activity in number_lesson.get("activities", []) if activity.get("activityId") == "g1-number-build-001-a6"), None)
+    if data_grid_a6 is None:
+        fail("active Pack must retain Section 3 DataGrid Activity a6")
+    if data_grid_a6.get("interaction", {}).get("type") != "data_grid" or data_grid_a6.get("skillIds") != ["MA-G1-DAT-002"]:
+        fail("Section 3 a6 must remain the DAT-002 DataGrid activity, not category sorting")
+    if data_grid_a6.get("instruction", {}).get("textFa") != "در ردیف دانه‌ها چند خانه رنگی است؟":
+        fail("Section 3 a6 instruction must match its actual seeds-row DataGrid interaction")
+    if data_grid_a6.get("answerKey", {}).get("expected") != 3:
+        fail("Section 3 a6 DataGrid answer must remain three colored cells")
+    if data_grid_a6.get("sourceTrace", {}).get("sectionNumbers") != [3] or data_grid_a6.get("sourceTrace", {}).get("printedPages") != [19, 21]:
+        fail("Section 3 a6 must retain its current original-product source trace to pages 19 and 21")
+    section3_readme = SECTION3_README.read_text(encoding="utf-8")
+    if "a6 دسته‌بندی برگ/پرنده/ابزار" in section3_readme:
+        fail("Section 3 README must not describe a6 as category sorting / DAT-001")
+
+    if "PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ اکنون در Source Register ثبت شده" not in candidate_set.get("noteFa", ""):
+        fail("SUB-001 Candidate note must reflect the registered and visually reviewed official C105 PDF")
+    if "در این ممیزی مستقلاً در دسترس نبود" in candidate_set.get("noteFa", ""):
+        fail("SUB-001 Candidate note contains a superseded PDF-unavailable statement")
+    if "صفحهٔ چاپی ۳۱" not in candidate_set.get("noteFa", "") or "بدون نماد تفریق" not in candidate_set.get("noteFa", ""):
+        fail("SUB-001 Candidate note must identify page 31 and the no-formal-minus boundary")
+
     compare_candidates = load(COMPARE_CANDIDATES)
     compare_map = load(COMPARE_STAGE_MAP)
     if compare_candidates.get("status") != "design_draft_not_for_production" or compare_candidates.get("lessonId") != "g1-compare-sets-001":
@@ -324,7 +398,7 @@ def main() -> int:
     if "g1-remove-objects-001-a1" not in active_ids:
         fail("legacy SUB-001 Activity must remain preserved in the active Pack")
 
-    print("PASS: World 1 page/source contracts — PAT-001 pages 4–5 construction, CNT-005 equality without early symbol, SUB-001 page-31 answers and stage sequence, active Pack unchanged (7/41).")
+    print("PASS: World 1 page/source contracts — PAT-001 pages 4–5, Section 3 number-build / DAT-002 DataGrid, CNT-005 equality without early symbol, SUB-001 page-31 answers and stage sequence, active Pack unchanged (7/41).")
     return 0
 
 
