@@ -661,6 +661,73 @@ class PedagogicalAlignmentAuditTests(unittest.TestCase):
         self.assertFalse(integration["migrateAttemptsOrDrafts"])
         self.assertFalse(integration["roomSchemaChange"])
 
+    def test_section5_page35_geometry_candidates_remain_practice_only_until_skill_scope_approval(self):
+        activity_schema = json.loads(
+            (ROOT / "contracts" / "activity.schema.json").read_text(encoding="utf-8")
+        )
+        candidate_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "GEOMETRY_FEATURE_CANDIDATES_V0.1.json"
+        )
+        candidates = json.loads(candidate_path.read_text(encoding="utf-8"))
+        self.assertEqual(candidates["status"], "design_draft_not_for_production")
+        self.assertEqual(candidates["scopeDecision"], "pending_curriculum_skill_scope_review")
+        self.assertEqual(candidates["evidencePolicy"], "practice_only_no_skill_evidence_until_GEO-002_is_approved_for_section_5")
+        self.assertEqual(len(candidates["activities"]), 2)
+
+        expected = {
+            "g1-combine-remove-geo-edges-review-a1": ("rectangle", "edges", "4"),
+            "g1-combine-remove-geo-corners-review-a1": ("triangle", "corners", "3"),
+        }
+        for activity in candidates["activities"]:
+            Draft202012Validator(activity_schema).validate(activity)
+            self.assertEqual(activity["skillIds"], ["MA-G1-GEO-002"])
+            prompt = activity["interaction"]["promptData"]
+            self.assertEqual(
+                (prompt["shapeId"], prompt["questionMode"], activity["answerKey"]["expected"]),
+                expected[activity["activityId"]],
+            )
+            self.assertEqual(activity["sourceTrace"]["printedPages"], [35])
+            child_copy = " ".join([
+                activity["objective"],
+                activity["instruction"]["textFa"],
+                *[hint["textFa"] for hint in activity["hints"]],
+                *activity["feedback"].values(),
+            ])
+            self.assertNotIn("مثلث", child_copy)
+            self.assertNotIn("مستطیل", child_copy)
+
+        curriculum = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "grade1_curriculum_map.v1.json").read_text(encoding="utf-8")
+        )
+        section5 = next(s for s in curriculum["sections"] if s["sectionNumber"] == 5)
+        self.assertNotIn("MA-G1-GEO-002", section5["skillIds"])
+
+        graph = json.loads(
+            (ROOT / "android" / "app" / "src" / "main" / "assets"
+             / "grade1_skill_graph.v1.sample.json").read_text(encoding="utf-8")
+        )
+        geo2 = next(s for s in graph["skills"] if s["skillId"] == "MA-G1-GEO-002")
+        self.assertIn(5, geo2["relatedSections"])
+
+        stage_map_path = (
+            ROOT / "docs" / "curriculum" / "vertical_slices" / "world-1-section-05"
+            / "g1-combine-remove-sub-001" / "STAGE_MAP_PROPOSAL_V0.1.json"
+        )
+        stage_map = json.loads(stage_map_path.read_text(encoding="utf-8"))
+        linked_ids = {
+            aid
+            for stage in stage_map["stages"]
+            for aid in stage.get("activityIds", [])
+        }
+        linked_ids.update(
+            aid
+            for card in stage_map.get("independentReviewDeck", {}).get("cards", [])
+            for aid in card.get("activityIds", [])
+        )
+        self.assertTrue(set(expected).isdisjoint(linked_ids))
+
     def test_world1_shapes_data_category_sort_is_optional_practice_only(self):
         schema = json.loads(
             (ROOT / "contracts" / "lesson-stage-map.schema.json").read_text(encoding="utf-8")

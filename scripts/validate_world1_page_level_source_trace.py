@@ -14,6 +14,7 @@ ACTIVITY_TRACE = ROOT / "docs/curriculum/production/data/GRADE1_ACTIVITY_SOURCE_
 ACTIVITY_SCHEMA = ROOT / "contracts/activity.schema.json"
 STAGE_SCHEMA = ROOT / "contracts/lesson-stage-map.schema.json"
 SUB_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/ACTIVITY_CANDIDATES_V0.1.json"
+SECTION5_GEOMETRY_CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/GEOMETRY_FEATURE_CANDIDATES_V0.1.json"
 STORY_CANDIDATE = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STORY_MANIPULATION_CANDIDATE_V0.1.json"
 STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/STAGE_MAP_PROPOSAL_V0.1.json"
 SECTION3_STAGE_MAP = ROOT / "docs/curriculum/vertical_slices/world-1-section-03/g1-number-build-001/STAGE_MAP_PROPOSAL_V0.1.json"
@@ -515,6 +516,64 @@ def main() -> int:
         fail("Section 5 StageMap must preserve prior Release history, Progress and Room v5")
     if "g1-remove-objects-001-a1" not in active_ids:
         fail("legacy SUB-001 Activity must remain preserved in the active Pack")
+
+    # Section 5 page 35: keep the original drawing/cutting task distinct from digital geometry-feature review.
+    section5_geometry_candidates = load(SECTION5_GEOMETRY_CANDIDATES)
+    if section5_geometry_candidates.get("status") != "design_draft_not_for_production" or section5_geometry_candidates.get("lessonId") != "g1-combine-remove-001":
+        fail("Section 5 geometry feature Candidates must remain Draft-only for the correct lesson")
+    if section5_geometry_candidates.get("scopeDecision") != "pending_curriculum_skill_scope_review" or section5_geometry_candidates.get("evidencePolicy") != "practice_only_no_skill_evidence_until_GEO-002_is_approved_for_section_5":
+        fail("Section 5 GEO-002 Candidate scope/evidence must remain pending and practice-only")
+    geometry_candidates = section5_geometry_candidates.get("activities", [])
+    if len(geometry_candidates) != 2:
+        fail("Section 5 page-35 geometry Candidate set must contain one edge and one corner task")
+    expected_geometry = {
+        "g1-combine-remove-geo-edges-review-a1": ("rectangle", "edges", "4"),
+        "g1-combine-remove-geo-corners-review-a1": ("triangle", "corners", "3"),
+    }
+    for activity in geometry_candidates:
+        errors = sorted(Draft202012Validator(activity_schema).iter_errors(activity), key=lambda e: list(e.path))
+        if errors:
+            e = errors[0]
+            fail(f"{activity.get('activityId')} Section 5 geometry Activity schema: {'/'.join(map(str,e.path))}: {e.message}")
+        activity_id = activity.get("activityId")
+        expected = expected_geometry.get(activity_id)
+        if expected is None:
+            fail(f"unexpected Section 5 geometry Candidate ID: {activity_id}")
+        prompt = activity.get("interaction", {}).get("promptData", {})
+        if activity.get("skillIds") != ["MA-G1-GEO-002"]:
+            fail(f"{activity_id} must retain GEO-002 as its proposed but unapproved Skill")
+        if activity.get("interaction", {}).get("type") != "shape_question" or (prompt.get("shapeId"), prompt.get("questionMode"), activity.get("answerKey", {}).get("expected")) != expected:
+            fail(f"{activity_id} shape/feature/answer must match the page-35 Candidate definition")
+        trace = activity.get("sourceTrace", {})
+        if trace.get("sectionNumbers") != [5] or trace.get("printedPages") != [35] or trace.get("bookCode") != "105" or trace.get("printEdition") != 16:
+            fail(f"{activity_id} must point to the visually reviewed C105 page 35")
+        if trace.get("sourceType") != "original_product_content" or "جایگزین" not in trace.get("note", ""):
+            fail(f"{activity_id} must disclose original digital adaptation rather than claim equivalence with scissors work")
+        child_copy = " ".join([
+            activity.get("objective", ""),
+            activity.get("instruction", {}).get("textFa", ""),
+            " ".join(h.get("textFa", "") for h in activity.get("hints", [])),
+            " ".join(activity.get("feedback", {}).values()),
+        ])
+        if any(name in child_copy for name in ("مثلث", "مستطیل", "مربع", "دایره")):
+            fail(f"{activity_id} must not ask the learner to identify/name a geometric shape")
+        if activity_id in active_ids:
+            fail(f"{activity_id} must remain outside the active Pilot Pack")
+
+    geo2 = next((skill for skill in load(ROOT / "android/app/src/main/assets/grade1_skill_graph.v1.sample.json").get("skills", []) if skill.get("skillId") == "MA-G1-GEO-002"), None)
+    section5_curriculum = next((section for section in load(ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json").get("sections", []) if section.get("sectionNumber") == 5), None)
+    if geo2 is None or 5 not in geo2.get("relatedSections", []):
+        fail("GEO-002 must remain present in the Skill Graph and related to Section 5")
+    if section5_curriculum is None or "MA-G1-GEO-002" in section5_curriculum.get("skillIds", []):
+        fail("Section 5 GEO-002 remains a formal Curriculum Map scope decision, not an automatic Candidate insertion")
+    section5_map = load(STAGE_MAP)
+    geometry_ids = set(expected_geometry)
+    section5_runtime_ids = {aid for stage in section5_map.get("stages", []) for aid in stage.get("activityIds", [])}
+    review_ids = {aid for card in section5_map.get("independentReviewDeck", {}).get("cards", []) for aid in card.get("activityIds", [])}
+    if geometry_ids & (section5_runtime_ids | review_ids):
+        fail("Section 5 geometry feature Candidates must remain unlinked until Skill scope approval")
+    if "g1-combine-remove-001-a5" not in active_ids:
+        fail("legacy Section 5 point-grid triangle construction must remain preserved in the active Pack")
 
     print("PASS: World 1 page/source contracts — PAT-001 pages 4–5, Section 3 number-build / DAT-002 DataGrid, CNT-005 equality without early symbol, SUB-001 page-31 answers and stage sequence, active Pack unchanged (7/41).")
     return 0
