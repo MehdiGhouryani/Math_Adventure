@@ -69,7 +69,7 @@ def main():
    if a["interaction"]["type"]=="combine_groups" and ans!=p.get("firstCount",-1)+p.get("secondCount",-2): fail(a["activityId"]+": combination total mismatch")
    if a["interaction"]["type"]=="remove_objects" and ans!=p.get("totalCount",-1)-p.get("removedCount",-2): fail(a["activityId"]+": remaining count mismatch")
    if a["interaction"]["type"]=="story_choice" and ans not in [o["optionId"] for o in p.get("options",[])]: fail(a["activityId"]+": story choice answer missing")
-  if "Source Coverage Register" not in spec or "Draft" not in spec: fail(lid+": missing source/Draft caveat")
+  if "PDF رسمی C105" not in spec or "Draft" not in spec or "راهنمای تدریس معلم هنوز ثبت نشده" not in spec: fail(lid+": missing official-source review/Draft caveat")
  legacy=load(BASE/"g1-world2-combine-remove-001/ACTIVITY_CANDIDATES_V0.1.json")
  if legacy.get("status")!="superseded" or "SUPERSEDED" not in legacy.get("noteFa",""): fail("legacy mixed lesson must be marked superseded")
  if pack.get("contentReleaseId")!="world-1-0.37.0-draft-001": fail("Runtime release changed")
