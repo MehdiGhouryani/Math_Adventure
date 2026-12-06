@@ -387,7 +387,8 @@
                     "enum": [
                       "identify",
                       "sides",
-                      "corners"
+                      "corners",
+                      "rods"
                     ]
                   },
                   "answerOptions": {

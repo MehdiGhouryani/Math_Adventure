@@ -176,7 +176,8 @@ internal object ActivityPromptStructureValidator {
                 }
                 is ActivityPrompt.ShapeQuestion -> {
                     if (prompt.shapeId !in setOf("circle", "triangle", "square", "rectangle")) errors += "شناسه شکل ${prompt.shapeId} در $activityId پشتیبانی نمی‌شود."
-                    if (prompt.questionMode !in setOf("identify", "sides", "corners")) errors += "نوع پرسش شکل $activityId نامعتبر است."
+                    if (prompt.questionMode !in setOf("identify", "sides", "corners", "rods")) errors += "نوع پرسش شکل $activityId نامعتبر است."
+                    if (prompt.questionMode == "rods" && prompt.shapeId == "circle") errors += "شکل دایره در فعالیت $activityId میلهٔ مستقیم ندارد."
                     if (prompt.answerOptions.size !in 2..4 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any(String::isBlank)) errors += "گزینه‌های پرسش شکل $activityId نامعتبرند."
                 }
                 is ActivityPrompt.StoryChoice -> {

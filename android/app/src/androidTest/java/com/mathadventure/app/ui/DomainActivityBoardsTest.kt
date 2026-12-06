@@ -684,6 +684,32 @@ class DomainActivityBoardsTest {
         composeRule.runOnIdle { assertEquals("3", answer) }
     }
     @Test
+    fun matchstickCountingUsesAccessibleTapTargetsAndSubmitsThreeRods() {
+        var answer: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    ShapeQuestionBoard(
+                        shapeId = "triangle",
+                        questionMode = "rods",
+                        answerOptions = listOf("2", "3", "4"),
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = {},
+                        onSelect = { answer = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("میله ۳").performClick()
+        composeRule.onNodeWithText("میله ۱").performClick()
+        composeRule.onNodeWithText("میله ۲").performClick()
+        composeRule.onNodeWithText("ثبت تعداد").performClick()
+        composeRule.runOnIdle { assertEquals("3", answer) }
+    }
+
+    @Test
     fun multiItemDataSortingBoardMovesItemsByTapAndEmitsAssignments() {
         val items = listOf(
             SortItem("leaf_1", "leaf.token", "برگ سبز", "leaves", "🍃"),

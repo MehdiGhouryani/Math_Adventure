@@ -126,6 +126,7 @@ internal object ActivityAnswerOptionsValidator {
                         "identify" -> prompt.shapeId
                         "sides" -> shapeSideCount(prompt.shapeId)?.toString()
                         "corners" -> shapeCornerCount(prompt.shapeId)?.toString()
+                        "rods" -> shapeRodCount(prompt.shapeId)?.toString()
                         else -> null
                     }
                     if (expectedValue == null || expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(expectedValue)) {
@@ -241,6 +242,12 @@ internal object ActivityAnswerOptionsValidator {
             "triangle" -> 3
             "square", "rectangle" -> 4
             "circle" -> 0
+            else -> null
+        }
+
+    private fun shapeRodCount(shapeId: String): Int? = when (shapeId) {
+            "triangle" -> 3
+            "square", "rectangle" -> 4
             else -> null
         }
 }

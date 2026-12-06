@@ -5,6 +5,11 @@ import org.junit.Test
 
 class ActivityPromptRendererCopyTest {
     @Test
+    fun matchstickQuestionUsesChildFriendlyRodVocabulary() {
+        assertEquals("این شکل با چند میله ساخته شده است؟", shapeQuestionTextFa("rods"))
+    }
+
+    @Test
     fun equalSetsAskAboutEqualityInsteadOfWhichGroupIsMore() {
         val copy = compareSetsPromptCopy(leftCount = 3, rightCount = 3)
         assertEquals("آیا دو گروه برابرند؟", copy.titleFa)

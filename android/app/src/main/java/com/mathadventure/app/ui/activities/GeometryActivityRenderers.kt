@@ -210,7 +210,7 @@ internal fun ShapeQuestionBoard(
     onDraftChanged: (String) -> Unit,
     onSelect: (String) -> Unit,
 ) {
-    if (questionMode == "sides" || questionMode == "corners") {
+    if (questionMode == "sides" || questionMode == "corners" || questionMode == "rods") {
         ShapeFeatureHighlighter(
             shapeId = shapeId,
             feature = questionMode,
@@ -244,7 +244,7 @@ private fun ShapeFeatureHighlighter(shapeId: String, feature: String, enabled: B
         "circle" -> 0
         else -> 0
     }
-    val featureLabel = if (feature == "sides") "ضلع" else "گوشه"
+    val featureLabel = featureLabelFa(feature)
     var selectedEncoded by rememberSaveable(shapeId, feature, initialDraft) { mutableStateOf(initialDraft.orEmpty()) }
     val selected = selectedEncoded.split(',').mapNotNull(String::toIntOrNull).filter { it in 0 until total }.toSet()
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -293,7 +293,7 @@ private fun ShapeFeatureGlyph(shapeId: String, feature: String, selectedIndices:
                 close()
             }
             drawPath(path, AdventurePalette.tealDark, style = Stroke(width = 4.dp.toPx()))
-            if (feature == "sides") {
+            if (feature == "sides" || feature == "rods") {
                 pixelPoints.indices.forEach { index ->
                     if (index in selectedIndices) {
                         val start = pixelPoints[index]
@@ -310,7 +310,11 @@ private fun ShapeFeatureGlyph(shapeId: String, feature: String, selectedIndices:
     }
 }
 
-private fun featureLabelFa(feature: String): String = if (feature == "sides") "ضلع" else "گوشه"
+private fun featureLabelFa(feature: String): String = when (feature) {
+    "sides" -> "ضلع"
+    "rods" -> "میله"
+    else -> "گوشه"
+}
 
 
 

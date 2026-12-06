@@ -56,6 +56,13 @@ internal data class CompareSetsPromptCopy(
     val instructionFa: String,
 )
 
+internal fun shapeQuestionTextFa(questionMode: String): String = when (questionMode) {
+    "sides" -> "این شکل چند ضلع دارد؟"
+    "corners" -> "این شکل چند گوشه دارد؟"
+    "rods" -> "این شکل با چند میله ساخته شده است؟"
+    else -> "نام این شکل چیست؟"
+}
+
 internal fun compareSetsPromptCopy(leftCount: Int, rightCount: Int): CompareSetsPromptCopy {
     require(leftCount >= 0 && rightCount >= 0) { "Set counts cannot be negative" }
     val title = if (leftCount == rightCount) "آیا دو گروه برابرند؟" else "کدام گروه بیشتر است؟"
@@ -396,11 +403,7 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.ShapeQuestion -> {
-                val question = when (prompt.questionMode) {
-                    "sides" -> "این شکل چند ضلع دارد؟"
-                    "corners" -> "این شکل چند گوشه دارد؟"
-                    else -> "نام این شکل چیست؟"
-                }
+                val question = shapeQuestionTextFa(prompt.questionMode)
                 if (visualFirst) PromptVisualCue(PromptCueKind.SHAPE, "چه شکلیه؟", question)
                 else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 ShapeQuestionBoard(

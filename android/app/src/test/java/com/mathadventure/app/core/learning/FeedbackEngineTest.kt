@@ -143,6 +143,13 @@ fun feedbackEngineChecks() {
         "نقطه‌هایی را پیدا کن",
     )
     assertReview(
+        ActivityPrompt.ShapeQuestion("triangle", "rods", listOf("2", "3", "4")),
+        ActivityResponse.ExactChoice("2"),
+        ExpectedAnswer.ExactChoice(setOf("3")),
+        FeedbackKind.SHAPE_REVIEW,
+        "میلهٔ مستقیم",
+    )
+    assertReview(
         ActivityPrompt.StoryChoice(
             storyFa = "دو سیب به سبد اضافه شد",
             questionFa = "چه اتفاقی افتاد؟",
