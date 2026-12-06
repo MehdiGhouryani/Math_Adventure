@@ -125,7 +125,7 @@ def main() -> int:
     if errors:
         e = errors[0]
         fail(f"Section 3 number-build StageMap schema: {'/'.join(map(str,e.path))}: {e.message}")
-    if section3_map.get("source", {}).get("sectionNumbers") != [3, 4] or section3_map.get("source", {}).get("printedPages") != [15, 18, 23]:
+    if section3_map.get("source", {}).get("sectionNumbers") != [3, 4] or section3_map.get("source", {}).get("printedPages") != [15, 23]:
         fail("Section 3 StageMap must retain Section 3 core pages and the Section 4 page-23 optional cross-reference")
     if section3_map.get("source", {}).get("bookCode") != "105" or section3_map.get("source", {}).get("printEdition") != 16:
         fail("Section 3 number-build StageMap must retain C105 print edition 16")
