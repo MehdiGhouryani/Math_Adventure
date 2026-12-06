@@ -154,7 +154,7 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("واحد تکرار:").assertDoesNotExist()
+        composeRule.onAllNodesWithText("واحد تکرار:").assertCountEquals(0)
         composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
         composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
         composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
