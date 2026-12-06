@@ -27,6 +27,10 @@ class ActivityPromptRendererCopyTest {
         val discovery = legacy.copy(constructionLength = 3, revealRepeatingUnit = false)
         assertEquals(emptyList<String>(), patternGuideUnit(discovery))
         assertEquals("بخش تکرارشونده را بساز", patternPromptCueTitle(discovery))
+        assertEquals(
+            "الگو را با قطعه‌ها بساز",
+            patternPromptCueTitle(discovery.copy(constructionLength = 6)),
+        )
     }
 
     @Test

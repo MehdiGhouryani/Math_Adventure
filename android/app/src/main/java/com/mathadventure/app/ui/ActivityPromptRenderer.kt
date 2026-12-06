@@ -67,8 +67,11 @@ internal fun shapeQuestionTextFa(questionMode: String): String = when (questionM
 internal fun patternGuideUnit(prompt: ActivityPrompt.ContinuePattern): List<String> =
     if (prompt.revealRepeatingUnit) prompt.repeatingUnit else emptyList()
 
-internal fun patternPromptCueTitle(prompt: ActivityPrompt.ContinuePattern): String =
-    if (prompt.constructionLength != null) "بخش تکرارشونده را بساز" else "بعدش چی می‌آید؟"
+internal fun patternPromptCueTitle(prompt: ActivityPrompt.ContinuePattern): String = when {
+    prompt.constructionLength == null -> "بعدش چی می‌آید؟"
+    prompt.constructionLength == prompt.repeatingUnit.size -> "بخش تکرارشونده را بساز"
+    else -> "الگو را با قطعه‌ها بساز"
+}
 
 internal fun compareSetsPromptCopy(leftCount: Int, rightCount: Int): CompareSetsPromptCopy {
     require(leftCount >= 0 && rightCount >= 0) { "Set counts cannot be negative" }

@@ -43,6 +43,7 @@ if (
     'internal fun patternPromptCueTitle(prompt: ActivityPrompt.ContinuePattern)' not in render
     or '"بعدش چی می‌آید؟"' not in render
     or '"بخش تکرارشونده را بساز"' not in render
+    or '"الگو را با قطعه‌ها بساز"' not in render
 ):
     errors.append('pattern visual cue must distinguish continuation from repeating-unit construction')
 for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'PATH', 'ADD', 'REMOVE'):
