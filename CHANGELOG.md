@@ -484,3 +484,7 @@
 - Added a page-traced tally chart lesson using existing DataGridBoard: 4 Draft activities, 7 stages, DAT-001 + DAT-002.
 - Number 8 lesson now records NUM-007 as a supporting composition/decomposition skill; Section11 map includes GEO-003 for the printed-page-77 ruler drawing task.
 - Ruler drawing remains physical hands-on until an appropriate digital drawing renderer exists; no unrelated tap renderer is substituted.
+
+
+### Added — World 3 Section 11 pattern review
+- Added four Candidate Activities for the printed-page-75 stencil/repeating-pattern objective using existing `continue_pattern`, skill PAT-001; all remain Draft-only.

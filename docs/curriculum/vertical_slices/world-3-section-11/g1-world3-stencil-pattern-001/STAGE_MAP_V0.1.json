@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-stencil-pattern-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      11
+    ],
+    "printedPages": [
+      71,
+      77
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۷۵ تمرین ادامه‌دادن الگو با شابلون را در کنار مرور نماد مساوی نشان می‌دهد؛ داده‌های الگو در Candidate مستقل‌اند."
+  },
+  "skillIds": [
+    "MA-G1-PAT-001"
+  ],
+  "objectiveFa": "الگوی دیداری تکرارشونده را تشخیص دهد، واحد تکرار را با زبان ساده بیان کند و آن را با ترتیب درست ادامه دهد.",
+  "constraints": {
+    "maxSetSize": 8,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-PAT-001"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": []
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک در یک مسیر تصویری، نشانه‌هایی را با نظم تکرارشونده می‌بیند.",
+      "experienceFa": "به شکل‌ها نگاه کن و حدس بزن چه چیزی دوباره می‌آید.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "داستان و زمینه‌سازی",
+      "narrativeFa": "به شکل‌ها نگاه کن و حدس بزن چه چیزی دوباره می‌آید.",
+      "childPromptFa": "کودک در یک مسیر تصویری، نشانه‌هایی را با نظم تکرارشونده می‌بیند.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "کودک در یک مسیر تصویری، نشانه‌هایی را با نظم تکرارشونده می‌بیند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود؛ این مرحله برای زمینه‌سازی، دست‌ورزی یا مرور است.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی و با انتخاب ساده پاسخ می‌دهد.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک با شابلون یا کارت‌های شکل، یک واحد کوچک می‌سازد و آن را تکرار می‌کند.",
+      "experienceFa": "دو کارت را به ترتیب کنار هم بگذار و همان ترتیب را دوباره بساز.",
+      "components": [
+        "PhysicalStencilCards",
+        "ShapeTiles"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "تجربهٔ فیزیکی",
+      "narrativeFa": "دو کارت را به ترتیب کنار هم بگذار و همان ترتیب را دوباره بساز.",
+      "childPromptFa": "کودک با شابلون یا کارت‌های شکل، یک واحد کوچک می‌سازد و آن را تکرار می‌کند.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "شابلون و کارت شکل در این مرحله فیزیکی هستند؛ صفحه جایگزین ابزار واقعی نیست.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود؛ این مرحله برای زمینه‌سازی، دست‌ورزی یا مرور است.",
+      "interactionPlanFa": "کودک با شابلون یا کارت‌های شکل واقعی کار می‌کند.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "الگوی دوشکلی را از روی دنبالهٔ دیداری تشخیص بده.",
+      "experienceFa": "دنبالهٔ شکل‌ها نمایش داده می‌شود و کودک شکل بعدی را انتخاب می‌کند.",
+      "components": [
+        "PatternSequenceBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-stencil-pattern-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "بازنمایی دیداری",
+      "narrativeFa": "دنبالهٔ شکل‌ها نمایش داده می‌شود و کودک شکل بعدی را انتخاب می‌کند.",
+      "childPromptFa": "الگوی دوشکلی را از روی دنبالهٔ دیداری تشخیص بده.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "الگوی دوشکلی را از روی دنبالهٔ دیداری تشخیص بده.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی و با انتخاب ساده پاسخ می‌دهد.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-stencil-pattern-001-a1",
+          "role": "تشخیص شکل بعدی در واحد برگ و ستاره",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "واحد تکرار را با زبان ساده توصیف کن.",
+      "experienceFa": "کودک جمله‌ای را انتخاب می‌کند که ترتیب دو شکل را درست بیان می‌کند.",
+      "components": [
+        "PatternSequenceBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-stencil-pattern-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "زبان و نماد",
+      "narrativeFa": "کودک جمله‌ای را انتخاب می‌کند که ترتیب دو شکل را درست بیان می‌کند.",
+      "childPromptFa": "واحد تکرار را با زبان ساده توصیف کن.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "واحد تکرار را با زبان ساده توصیف کن.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی و با انتخاب ساده پاسخ می‌دهد.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-stencil-pattern-001-a2",
+          "role": "بیان زبانی واحد قلب و برگ",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "واحد تکرار را در شش جایگاه با همان ترتیب بساز.",
+      "experienceFa": "کودک جایگاه‌های خالی را با قطعه‌های الگو کامل می‌کند.",
+      "components": [
+        "PatternSequenceBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-stencil-pattern-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "narrativeFa": "کودک جایگاه‌های خالی را با قطعه‌های الگو کامل می‌کند.",
+      "childPromptFa": "واحد تکرار را در شش جایگاه با همان ترتیب بساز.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "واحد تکرار را در شش جایگاه با همان ترتیب بساز.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی و با انتخاب ساده پاسخ می‌دهد.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-stencil-pattern-001-a3",
+          "role": "ساخت واحد تکرار در شش جایگاه",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "الگو را در زمینه‌ای تازه ادامه بده.",
+      "experienceFa": "الگوی قلب و ستاره در مسیر تازهٔ اردو تکرار می‌شود.",
+      "components": [
+        "PatternSequenceBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-stencil-pattern-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "انتقال نزدیک",
+      "narrativeFa": "الگوی قلب و ستاره در مسیر تازهٔ اردو تکرار می‌شود.",
+      "childPromptFa": "الگو را در زمینه‌ای تازه ادامه بده.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "الگو را در زمینه‌ای تازه ادامه بده.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی و با انتخاب ساده پاسخ می‌دهد.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-stencil-pattern-001-a4",
+          "role": "انتقال الگو به مسیر تازه",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "توانایی تشخیص واحد تکرار و ادامهٔ الگو را مرور کن.",
+      "experienceFa": "پاسخ، خطای ترتیب، و استفاده از راهنما مرور می‌شود؛ نمرهٔ سرعتی وجود ندارد.",
+      "components": [
+        "PatternSequenceBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "narrativeFa": "پاسخ، خطای ترتیب، و استفاده از راهنما مرور می‌شود؛ نمرهٔ سرعتی وجود ندارد.",
+      "childPromptFa": "توانایی تشخیص واحد تکرار و ادامهٔ الگو را مرور کن.",
+      "hintFa": "واحد کوچک تکرارشونده را پیدا کن و ترتیب آن را تغییر نده.",
+      "successFeedbackFa": "آفرین؛ الگو را با ترتیب درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای الگو بخوان و همان ترتیب را دوباره بساز.",
+      "misconceptionFa": "کودک ممکن است واحد تکرار را جابه‌جا کند یا به‌جای ادامهٔ واحد، یک شکل را چند بار تکرار کند.",
+      "pedagogyNoteFa": "توانایی تشخیص واحد تکرار و ادامهٔ الگو را مرور کن.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود؛ این مرحله برای زمینه‌سازی، دست‌ورزی یا مرور است.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی و با انتخاب ساده پاسخ می‌دهد.",
+      "audioScriptFa": "به ترتیب شکل‌ها نگاه می‌کنیم و واحدی را که تکرار می‌شود پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
+    }
+  ]
+}

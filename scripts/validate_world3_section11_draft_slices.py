@@ -19,7 +19,8 @@ skills={s["skillId"]:s for s in sg.get("skills",[])}
 specs=[
  ("g1-world3-equality-symbol-001",{"MA-G1-EQ-001","MA-G1-CNT-005"},[72,73,73,75,75],["compare_sets","equality_symbol","equality_symbol","equality_symbol","equality_symbol"]),
  ("g1-world3-number-eight-001",{"MA-G1-NUM-006","MA-G1-NUM-007"},[74,74,74,74],["combine_groups","count_objects","count_objects","combine_groups"]),
- ("g1-world3-data-tally-001",{"MA-G1-DAT-001","MA-G1-DAT-002"},[76,76,76,76],["data_grid","data_grid","data_grid","data_grid"])
+ ("g1-world3-data-tally-001",{"MA-G1-DAT-001","MA-G1-DAT-002"},[76,76,76,76],["data_grid","data_grid","data_grid","data_grid"]),
+ ("g1-world3-stencil-pattern-001",{"MA-G1-PAT-001"},[75,75,75,75],["continue_pattern","continue_pattern","continue_pattern","continue_pattern"])
 ]
 canonical=["story","hands_on","visual_model","math_symbol","guided_practice","transfer","evidence"]
 stage_ids={"visual_model":"visual_representation","math_symbol":"language_symbol","guided_practice":"guided_practice","transfer":"learning_transfer"}
@@ -81,6 +82,19 @@ for lesson,allowed,pages,types in specs:
    if a["answerKey"]["expected"]!=expected or "≠" in json.dumps(a,ensure_ascii=False): fail(aid+": equality semantics/glyph invalid")
   elif t=="combine_groups":
    if p["firstCount"]+p["secondCount"]!=8 or a["answerKey"]["expected"]!=8 or 8 not in p["answerOptions"]: fail(aid+": number 8 must be 5+3")
+  elif t=="continue_pattern":
+   seq=p.get("sequence",[]); unit=p.get("repeatingUnit",[]); opts=p.get("answerOptions",[])
+   if not seq or not unit or not set(seq).issubset({"leaf","star","heart"}) or not set(unit).issubset({"leaf","star","heart"}): fail(aid+": unsupported or empty visual pattern")
+   if any(token!=unit[i%len(unit)] for i,token in enumerate(seq)): fail(aid+": pattern sequence does not follow its declared repeating unit")
+   if a["answerKey"].get("expected") not in opts: fail(aid+": pattern answer must be an available option")
+   if p.get("answerLabels") and a["answerKey"].get("expected") not in p["answerLabels"]: fail(aid+": pattern language answer has no label")
+   if p.get("constructionLength"):
+    if p.get("constructionLength")!=6 or len(p.get("constructionTiles",[]))<2: fail(aid+": construction pattern needs six slots and source tiles")
+    expected="|".join(unit[i%len(unit)] for i in range(6))
+    if a["answerKey"].get("expected")!=expected: fail(aid+": constructed pattern answer does not repeat the declared unit")
+   elif not p.get("answerLabels"):
+    expected=unit[len(seq)%len(unit)]
+    if a["answerKey"].get("expected")!=expected: fail(aid+": next pattern token does not match the repeating unit")
   elif t=="data_grid":
    categories=p.get("categories",[]); target=next((x for x in categories if x.get("categoryId")==p.get("targetCategoryId")),None)
    if p.get("visualMode")!="tally" or len(categories)!=4 or target is None: fail(aid+": tally chart needs four categories and a valid target")
@@ -93,4 +107,4 @@ for lesson,allowed,pages,types in specs:
    else:
     ids=[o["id"] for o in p["objects"]]
     if len(ids)!=8 or len(set(ids))!=8 or set(ids)!=set(a["answerKey"]["expected"]): fail(aid+": eight countable unique objects required")
-print("World 3 Section 11 validated: 3 Draft lessons, 13 Activities, 21 canonical Stages; no Runtime leakage.")
+print("World 3 Section 11 validated: 4 Draft lessons, 17 Activities, 28 canonical Stages; no Runtime leakage.")

@@ -436,3 +436,9 @@ AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، KSP 2.3.14، JDK 17، SDK Platform 37
 
 ### نگاشت مهارت
 Section11 در Curriculum Map اکنون NUM-007 را برای ساخت ۵+۳ و GEO-003 را برای ترسیم شکل با خط‌کش نیز دارد. در World3 data tally، DAT-002 به‌عنوان Skill پشتیبان کنار DAT-001 ثبت شد.
+
+
+## تکمیل پوشش PAT-001 در Section 11 — 2026-12-08
+
+- صفحهٔ چاپی ۷۵ علاوه بر تمرین نماد مساوی، هدف مستقل ادامهٔ الگو با شابلون دارد. برش `g1-world3-stencil-pattern-001` با چهار Candidate و Renderer موجود `continue_pattern` اضافه شد.
+- World3 Section11 اکنون چهار درس Draft / ۱۷ Activity Candidate / ۲۸ Stage دارد؛ مهارت PAT-001 به Section11 در Curriculum Map و Crosswalk وصل شد.

@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-stencil-pattern-001",
+  "noteFa": "چهار Activity Candidate تألیفی برای تشخیص، توصیف، ساخت و انتقال الگوی تکرارشونده؛ از Renderer موجود continue_pattern استفاده می‌شود و تمرین کتاب بازتولید نشده است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-stencil-pattern-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PatternSequenceBoard",
+        "PatternUnitCue",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "الگوی دیداری دوشکلی را تشخیص بده و شکل بعدی را انتخاب کن.",
+      "instruction": {
+        "textFa": "بعد از برگ، ستاره، برگ، ستاره و برگ چه شکلی می‌آید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star"
+          ],
+          "revealRepeatingUnit": false,
+          "answerOptions": [
+            "star",
+            "heart",
+            "leaf"
+          ],
+          "questionFa": "به ترتیب برگ و ستاره نگاه کن؛ بعد از برگ آخر چه شکلی می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a1-h1",
+          "level": 1,
+          "textFa": "دو شکل نخست را کنار هم ببین؛ همان ترتیب دوباره تکرار می‌شود."
+        },
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a1-h2",
+          "level": 2,
+          "textFa": "واحد تکرار برگ، سپس ستاره است؛ پس بعد از برگ نوبت ستاره می‌رسد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پس از برگ، ستاره می‌آید و واحد دوشکلی کامل می‌شود.",
+        "incorrectTextFa": "از ابتدای ردیف بخوان و ترتیب دو شکل را حفظ کن.",
+        "explanationFa": "الگو با واحد برگ و ستاره تکرار می‌شود؛ بعد از برگ، ستاره قرار می‌گیرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-stencil-pattern-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          75
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است؛ صفحهٔ چاپی ۷۵ تمرین ادامه‌دادن الگو با شابلون را در کنار مرور برابری نشان می‌دهد. ترتیب نشانه‌ها، سؤال و پاسخ این Candidate مستقل طراحی شده و تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-stencil-pattern-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "PatternSequenceBoard",
+        "PatternUnitCue",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد تکرار الگو را پیدا کن و جملهٔ درست را برای توصیف آن انتخاب کن.",
+      "instruction": {
+        "textFa": "کدام جمله، واحد تکرار این الگو را درست می‌گوید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "heart",
+            "leaf",
+            "heart",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "heart",
+            "leaf"
+          ],
+          "revealRepeatingUnit": false,
+          "answerOptions": [
+            "unit_heart_leaf",
+            "unit_leaf_heart",
+            "unit_heart_heart"
+          ],
+          "questionFa": "کدام جمله ترتیب قلب، برگ، قلب، برگ را درست توصیف می‌کند؟",
+          "answerLabels": {
+            "unit_heart_leaf": "یک قلب، سپس یک برگ",
+            "unit_leaf_heart": "یک برگ، سپس یک قلب",
+            "unit_heart_heart": "دو قلب پشت سر هم"
+          }
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "unit_heart_leaf",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a2-h1",
+          "level": 1,
+          "textFa": "از دو شکل اول شروع کن و ببین چه چیزی دوباره آمده است."
+        },
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a2-h2",
+          "level": 2,
+          "textFa": "اول یک قلب و بعد یک برگ می‌آید؛ همین دو شکل با همین ترتیب تکرار می‌شوند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ واحد تکرار یک قلب و سپس یک برگ است.",
+        "incorrectTextFa": "دو شکل اول را با هم بخوان؛ ترتیب آن‌ها مهم است.",
+        "explanationFa": "واحد تکرار کوچک‌ترین بخش منظمی است که در الگو دوباره تکرار می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-stencil-pattern-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          75
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است؛ صفحهٔ چاپی ۷۵ تمرین ادامه‌دادن الگو با شابلون را در کنار مرور برابری نشان می‌دهد. ترتیب نشانه‌ها، سؤال و پاسخ این Candidate مستقل طراحی شده و تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-stencil-pattern-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "PatternSequenceBoard",
+        "PatternUnitCue",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "الگوی تکرارشونده را در شش جایگاه با همان ترتیب بساز.",
+      "instruction": {
+        "textFa": "شش جایگاه را با تکرار درست واحد برگ و ستاره کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star"
+          ],
+          "revealRepeatingUnit": false,
+          "answerOptions": [
+            "leaf|star|leaf|star|leaf|star",
+            "leaf|star|star|leaf|star|leaf",
+            "star|leaf|star|leaf|star|leaf"
+          ],
+          "questionFa": "واحد برگ و ستاره را در شش جایگاه، با همان ترتیب تکرار کن.",
+          "constructionLength": 6,
+          "constructionTiles": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "heart"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf|star|leaf|star|leaf|star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a3-h1",
+          "level": 1,
+          "textFa": "الگو را از ابتدا بخوان و بخش دوشکلی آن را پیدا کن."
+        },
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a3-h2",
+          "level": 2,
+          "textFa": "پس از هر برگ، ستاره می‌آید؛ پس همین ترتیب را تا شش جایگاه ادامه بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ واحد دوشکلی را بدون تغییر ترتیب تکرار کردی.",
+        "incorrectTextFa": "هر جایگاه را با نوبت درست پر کن؛ دو شکل الگو را جابه‌جا نکن.",
+        "explanationFa": "برای ساخت الگو، واحد تکرار را تا کامل‌شدن همهٔ جایگاه‌ها تکرار می‌کنیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-stencil-pattern-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          75
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است؛ صفحهٔ چاپی ۷۵ تمرین ادامه‌دادن الگو با شابلون را در کنار مرور برابری نشان می‌دهد. ترتیب نشانه‌ها، سؤال و پاسخ این Candidate مستقل طراحی شده و تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-stencil-pattern-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "PatternSequenceBoard",
+        "PatternUnitCue",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "الگوی دیداری را در یک زمینهٔ تازه ادامه بده.",
+      "instruction": {
+        "textFa": "در مسیر تازه، الگوی قلب و ستاره را ادامه بده.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "heart",
+            "star",
+            "heart",
+            "star",
+            "heart"
+          ],
+          "repeatingUnit": [
+            "heart",
+            "star"
+          ],
+          "revealRepeatingUnit": false,
+          "answerOptions": [
+            "star",
+            "leaf",
+            "heart"
+          ],
+          "questionFa": "در مسیر تازهٔ اردو، بعد از قلب، ستاره، قلب، ستاره و قلب چه شکلی می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a4-h1",
+          "level": 1,
+          "textFa": "به دو شکل نخست مسیر توجه کن."
+        },
+        {
+          "hintId": "g1-world3-stencil-pattern-001-a4-h2",
+          "level": 2,
+          "textFa": "قلب و سپس ستاره تکرار می‌شود؛ بعد از قلب باید ستاره بیاید."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ الگو با ستاره ادامه پیدا می‌کند.",
+        "incorrectTextFa": "دو شکل نخست مسیر را به ترتیب بخوان و همان ترتیب را ادامه بده.",
+        "explanationFa": "همان واحد تکرار می‌تواند در یک موقعیت تازه هم استفاده شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-stencil-pattern-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          75
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است؛ صفحهٔ چاپی ۷۵ تمرین ادامه‌دادن الگو با شابلون را در کنار مرور برابری نشان می‌دهد. ترتیب نشانه‌ها، سؤال و پاسخ این Candidate مستقل طراحی شده و تمرین کتاب بازتولید نشده است."
+      }
+    }
+  ]
+}

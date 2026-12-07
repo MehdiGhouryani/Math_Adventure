@@ -403,7 +403,8 @@
         "MA-G1-DAT-001",
         "MA-G1-DAT-002",
         "MA-G1-GEO-003",
-        "MA-G1-GEO-004"
+        "MA-G1-GEO-004",
+        "MA-G1-PAT-001"
       ],
       "implementationStatus": "planned",
       "pilotActivityIds": [],

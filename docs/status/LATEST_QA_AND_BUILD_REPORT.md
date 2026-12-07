@@ -589,3 +589,10 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - سومین درس `g1-world3-data-tally-001` از `DataGridBoard` موجود بهره می‌برد؛ ۴ Activity با صفحهٔ چاپی ۷۶ و مهارت‌های DAT-001/DAT-002.
 - مهارت‌های پشتیبان: NUM-007 برای ساخت عدد ۸ با ۵+۳؛ GEO-003 در نقشهٔ Section11 برای تمرین صفحهٔ ۷۷ که فعلاً فیزیکی است.
 - Contracts برای HEAD قبل از به‌روزرسانی مهارت‌های پشتیبان PASS بود؛ اجرای جدید پس از این commit باید نتیجهٔ نهایی را تأیید کند. Android: JUnit و Build/Room Snapshot موفق در اجرای کد قبلی؛ Emulator instrumentation هنوز آخرین مرحلهٔ مستقل است.
+
+
+## 2026-12-08 — PAT-001 added to World3 Section11
+
+- Added four page-traced Draft Activities in `g1-world3-stencil-pattern-001`; uses existing `continue_pattern` renderer, no Kotlin/runtime changes.
+- Section11 total now 4 Draft lessons, 17 Activities, 28 Stages; Curriculum Map and Crosswalk include PAT-001.
+- Contracts and World3 validator must be re-run against this commit; Android UI behavior itself is unchanged.

@@ -436,3 +436,8 @@ scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم 
 
 ### گام بعدی تولید
 پس از تأیید آموزگار و QA سه برش Section11، تمرین خط‌کش p77 به‌صورت فیزیکی بازبینی می‌شود؛ سپس Section12 با واژه‌های کمتر/بیشتر، ورود مرحله‌ای > در p80 و < در p82، و عدد ۹ با ۵+۴ تولید می‌شود.
+
+
+## Section 11 — افزودن الگوی شابلونی
+
+- چهارمین برش Draft `g1-world3-stencil-pattern-001` صفحهٔ ۷۵، PAT-001، چهار Activity با `continue_pattern` موجود؛ مجموع Section11: ۴ درس / ۱۷ Activity / ۲۸ Stage.

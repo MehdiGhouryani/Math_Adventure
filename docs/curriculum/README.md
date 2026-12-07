@@ -95,3 +95,9 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - جدول چوب‌خط مهارت DAT-001 و خواندن ردیف/جدول DAT-002 را پوشش می‌دهد.
 - صفحهٔ ۷۷ به GEO-003 نگاشت شده، اما تمرین ترسیم با خط‌کش فعلاً فقط در Hands-on فیزیکی باقی می‌ماند؛ هیچ Renderer ترسیم دیجیتال موجود را به‌اشتباه معادل آن قرار نداده‌ایم.
 - همهٔ Candidateها Draft-only هستند و Pilot Pack فعال تغییری نکرده است.
+
+
+### ادامهٔ الگوی دیداری — Section 11، صفحهٔ ۷۵
+
+- [برش الگوی شابلونی](vertical_slices/world-3-section-11/g1-world3-stencil-pattern-001/README.md) — چهار Activity با Renderer موجود `continue_pattern`، مهارت PAT-001، Draft-only.
+- وضعیت آغازین Section11 اکنون ۴ درس / ۱۷ Activity Candidate / ۲۸ Stage است. صفحهٔ ۷۷ (ترسیم با خط‌کش) همچنان دست‌ورزی فیزیکی است.

@@ -48,7 +48,7 @@ jobs:
         run: python scripts/validate_world2_sections08_10_vertical_slices.py
       - name: Validate page-traced MEA-002 measurement and Section 10 symmetry drafts
         run: python scripts/validate_world2_measurement_symmetry_slices.py
-      - name: Validate World 3 Section 11 equality and number eight draft slices
+      - name: Validate World 3 Section 11 draft slices
         run: python scripts/validate_world3_section11_draft_slices.py
       - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
