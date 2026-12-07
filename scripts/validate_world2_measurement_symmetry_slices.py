@@ -10,6 +10,10 @@ def load(path):
 def fail(message):
     raise SystemExit("FAIL: " + message)
 
+def normalize_digits(value: str) -> str:
+    translation = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+    return value.translate(translation)
+
 stage_validator = Draft202012Validator(load(ROOT / "contracts/lesson-stage-map.schema.json"))
 activity_validator = Draft202012Validator(load(ROOT / "contracts/activity.schema.json"))
 curriculum = load(ROOT / "android/app/src/main/assets/grade1_curriculum_map.v1.json")
@@ -87,7 +91,7 @@ for spec in LESSONS:
         if set(a.get("skillIds",[]))!=spec["skills"]: fail(f"{aid}: Candidate Skill scope mismatch")
         if a.get("sourceTrace",{}).get("sectionNumbers")!=[spec["section"]] or a.get("sourceTrace",{}).get("printedPages")!=[spec["activity_page"]]:
             fail(f"{aid}: Activity needs an exact page-level Source Trace")
-        if a.get("sourceTrace",{}).get("sourceType")!="original_product_content" or f"صفحهٔ چاپی {spec['activity_page']}" not in a.get("sourceTrace",{}).get("note",""):
+        if a.get("sourceTrace",{}).get("sourceType")!="original_product_content" or f"صفحهٔ چاپی {spec['activity_page']}" not in normalize_digits(a.get("sourceTrace",{}).get("note","")):
             fail(f"{aid}: Source Trace must distinguish original product content from the source activity")
         instruction=a.get("instruction",{}).get("textFa","")
         prompt=a.get("interaction",{}).get("promptData",{})
