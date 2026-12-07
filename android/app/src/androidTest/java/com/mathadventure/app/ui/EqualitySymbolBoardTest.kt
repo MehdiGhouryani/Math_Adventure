@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
@@ -27,7 +28,7 @@ class EqualitySymbolBoardTest {
     } }
    }
   }
-  composeRule.onNodeWithText("=").assertExists().performClick()
+  composeRule.onNodeWithContentDescription("نماد مساوی").assertExists().performClick()
   composeRule.onNodeWithText("برابر نیستند").assertExists()
   composeRule.runOnIdle{assertEquals("equal",selected)}
  }
@@ -39,7 +40,7 @@ class EqualitySymbolBoardTest {
    } }
   }
   composeRule.onNodeWithText("≠").assertDoesNotExist()
-  composeRule.onNodeWithText("برابر نیستند").performClick()
+  composeRule.onNodeWithContentDescription("گروه‌ها برابر نیستند").performClick()
   composeRule.runOnIdle{assertEquals("different",selected)}
  }
 }

@@ -317,7 +317,7 @@ internal fun ActivityPromptRenderer(
             }
             is ActivityPrompt.CompareSets -> {
                 if (prompt.interactionKind == "equality_symbol") {
-                    val question = "دو گروه را بشمار؛ اگر تعدادشان یکسان است، نماد مساوی را انتخاب کن."
+                    val question = "دو گروه را بشمار؛ آیا تعدادشان برابر است؟"
                     if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "نماد برابری", question)
                     else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                     EqualitySymbolBoard(prompt.leftCount,prompt.rightCount,prompt.leftLabelFa,prompt.rightLabelFa,prompt.objectAssetId,prompt.answerOptions,!isCurrentCorrect && isInputEnabled,onSubmitChoice)

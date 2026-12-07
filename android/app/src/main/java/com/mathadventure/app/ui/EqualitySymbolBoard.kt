@@ -35,10 +35,12 @@ internal fun EqualitySymbolBoard(leftCount:Int,rightCount:Int,leftLabelFa:String
    Text("؟",fontSize=25.sp,fontWeight=FontWeight.Bold,color=AdventurePalette.tealDark)
    EqualityQuantityCard(rightLabelFa,rightCount,objectAssetId,Modifier.weight(1f))
   }
-  Text("کدام عبارت، رابطهٔ دو گروه را درست نشان می‌دهد؟",color=AdventurePalette.muted,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
+  Text("آیا تعداد دو گروه برابر است؟",color=AdventurePalette.muted,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
    answerOptions.forEach { option ->
-    OutlinedButton(onClick={onSelect(option)},enabled=enabled,modifier=Modifier.weight(1f).heightIn(min=60.dp),shape=RoundedCornerShape(14.dp)) {
+    OutlinedButton(onClick={onSelect(option)},enabled=enabled,modifier=Modifier.weight(1f).heightIn(min=60.dp).semantics(mergeDescendants=true) {
+      contentDescription=if(option=="equal") "نماد مساوی" else "گروه‌ها برابر نیستند"
+     },shape=RoundedCornerShape(14.dp)) {
      Text(when(option){"equal"->"=";"different"->"برابر نیستند";else->option},fontSize=if(option=="equal")30.sp else 15.sp,fontWeight=FontWeight.Bold,textAlign=TextAlign.Center,color=AdventurePalette.tealDark)
     }
    }
