@@ -56,6 +56,13 @@ for spec in lessons:
     linked=[]
     for st in stages:
         refs=st.get("activityIds",[])
+        roles=st.get("activityRoles",[])
+        role_ids=[role.get("activityId") for role in roles]
+        if len(role_ids)!=len(set(role_ids)) or set(role_ids)!=set(refs):
+            fail(f"{lesson_id}/{st.get('key')}: activityRoles must map every Activity exactly once")
+        for role in roles:
+            if set(role.get("skillIds",[])) != spec["skills"]:
+                fail(f"{lesson_id}/{st.get('key')}: activityRole Skill IDs differ from lesson Skill scope")
         for aid in refs:
             activity=by_id.get(aid)
             if activity is None or activity.get("stageId") != stage_ids.get(st.get("key")):

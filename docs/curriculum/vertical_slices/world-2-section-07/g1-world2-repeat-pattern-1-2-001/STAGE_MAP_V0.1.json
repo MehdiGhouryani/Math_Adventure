@@ -64,7 +64,8 @@
       "audioScriptFa": "نشان‌های مسیر یک ترتیب دارند. بیا ببینیم چه شکلی دوباره تکرار می‌شود.",
       "accessibilityFa": "متن فارسی کوتاه، RTL، صوت اختیاری با متن جایگزین و CTA حداقل ۴۸dp.",
       "contentReadiness": "content_draft_ready_for_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
     },
     {
       "step": 2,
@@ -97,7 +98,8 @@
       "audioScriptFa": "برگ و ستاره را به همین ترتیب بچین. دوباره همان ترتیب را بساز.",
       "accessibilityFa": "نام فارسی هر glyph برای TalkBack، Tap، RTL و Reduce Motion.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
     },
     {
       "step": 3,
@@ -136,7 +138,23 @@
       "audioScriptFa": "برگ، ستاره، ستاره؛ دوباره برگ، ستاره، ستاره. حالا نوبت کدام شکل است؟",
       "accessibilityFa": "نام و ترتیب glyphها برای TalkBack خوانده شوند؛ پاسخ با Tap.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-repeat-pattern-1-2-001-a1",
+          "role": "تشخیص عضو بعدی در واحد دوشکلی",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        },
+        {
+          "activityId": "g1-world2-repeat-pattern-1-2-001-a2",
+          "role": "تشخیص عضو بعدی در واحد سه‌شکلی",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 4,
@@ -196,7 +214,16 @@
       "audioScriptFa": "ستاره، قلب، برگ؛ کدام جمله همین ترتیب را توصیف می‌کند؟",
       "accessibilityFa": "متن کامل گزینه‌ها در TalkBack خوانده شود؛ برچسب‌ها مستقل از رنگ باشند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-repeat-pattern-1-2-001-a3",
+          "role": "توصیف کلامی واحد تکرار",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 5,
@@ -263,7 +290,16 @@
       "audioScriptFa": "واحد برگ، قلب، قلب را ببین. همین ترتیب را دوباره بساز تا شش جایگاه پر شود.",
       "accessibilityFa": "هر قطعه نام دیداری و شماره دارد؛ جایگاه‌ها به ترتیب RTL خوانده می‌شوند و با Tap قابل انتخاب‌اند.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-repeat-pattern-1-2-001-a4",
+          "role": "ساخت واحد تکرار در شش جایگاه",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 6,
@@ -319,7 +355,16 @@
       "audioScriptFa": "این بار قلب و ستاره تکرار می‌شوند. کدام شکل بعدی می‌آید؟",
       "accessibilityFa": "متن و نام شکل‌ها برای TalkBack، Tap، RTL و Reduce Motion.",
       "contentReadiness": "activity_content_draft_requires_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-repeat-pattern-1-2-001-a5",
+          "role": "انتقال الگوی دوشکلی به زمینه تازه",
+          "skillIds": [
+            "MA-G1-PAT-001"
+          ]
+        }
+      ]
     },
     {
       "step": 7,
@@ -356,7 +401,8 @@
       "audioScriptFa": "با هم ببینیم چه الگوهایی را پیدا کردی و کجا از راهنما کمک گرفتی.",
       "accessibilityFa": "متن فارسی و RTL، semantics وضعیت شواهد و عدم اتکا به رنگ.",
       "contentReadiness": "content_draft_ready_for_educator_review",
-      "educationalReviewStatus": "draft_requires_educator_review"
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
     }
   ],
   "skillGrouping": {
