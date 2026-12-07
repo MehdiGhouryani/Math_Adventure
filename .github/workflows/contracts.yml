@@ -42,9 +42,11 @@ jobs:
         run: python scripts/validate_world2_section07_numeral_vertical_slice.py
       - name: Validate the guided Number Writing tracing draft slice
         run: python scripts/validate_number_trace_vertical_slice.py
+      - name: Validate additional World 2 Section 7 pattern and Section 9 symmetry drafts
+        run: python scripts/validate_world2_sections07_09_additional_slices.py
       - name: Validate World 2 Sections 8-10 draft vertical slices
         run: python scripts/validate_world2_sections08_10_vertical_slices.py
-      - name: Audit pedagogical specificity across all thirteen World 2 draft lessons
+      - name: Audit pedagogical specificity across all fifteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema
         run: python scripts/validate_lesson_stage_maps.py

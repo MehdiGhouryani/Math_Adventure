@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-repeat-pattern-1-2-001",
+  "noteFa": "پنج Activity تألیفی برای الگویابی بخش ۷ ایجاد شده‌اند: دو عضو و سه عضو در الگوی دیداری، توصیف زبانی واحد تکرار، ساخت چندجایگاهی و انتقال به ترتیب تازه. Activityها به صفحات چاپی ۴۶ و ۴۸ ارجاع دقیق دارند؛ خارج از Pilot Pack فعال‌اند و نیازمند بازبینی آموزگار هستند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-repeat-pattern-1-2-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد دوشکلی برگ و ستاره را تشخیص بده و عضو بعدی را پیدا کن.",
+      "instruction": {
+        "textFa": "بعد از برگ، ستاره، برگ، ستاره و برگ چه شکلی می‌آید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star"
+          ],
+          "answerOptions": [
+            "star",
+            "heart",
+            "leaf"
+          ],
+          "questionFa": "بعد از برگ، ستاره، برگ، ستاره و برگ چه شکلی می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a1-h1",
+          "level": 1,
+          "textFa": "دو شکل نخست را کنار هم ببین؛ همان ترتیب دوباره تکرار می‌شود."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a1-h2",
+          "level": 2,
+          "textFa": "واحد تکرار برگ، سپس ستاره است؛ پس بعد از برگ نوبت ستاره می‌رسد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پس از برگ، ستاره می‌آید و واحد دوشکلی کامل می‌شود.",
+        "incorrectTextFa": "از ابتدای ردیف بخوان و ترتیب دو شکل را حفظ کن.",
+        "explanationFa": "واحد تکرار از دو عضو ساخته شده است: برگ و ستاره."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s7_pattern_a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          46
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۶ ادامه‌دادن الگو و ترسیم شکل تکرارشونده را می‌خواهد؛ صفحهٔ چاپی ۴۸ تمرین الگوی دیداری/عددی را با خط‌کش ادامه می‌دهد. ترتیب شکل‌ها، سؤال‌ها و پاسخ‌های این Candidate تألیف محصول‌اند و تصویر یا تمرین کتاب را بازتولید نمی‌کنند. این Activity فقط به مفهوم مشاهده‌شده در صفحهٔ مشخص ارجاع می‌دهد؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-1-2-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد سه‌شکلی برگ، ستاره، ستاره را در یک توالی تکراری دنبال کن.",
+      "instruction": {
+        "textFa": "بعد از برگ، ستاره، ستاره؛ برگ، ستاره، ستاره چه شکلی می‌آید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star",
+            "star",
+            "leaf",
+            "star",
+            "star"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star",
+            "star"
+          ],
+          "answerOptions": [
+            "leaf",
+            "heart",
+            "star"
+          ],
+          "questionFa": "بعد از برگ، ستاره، ستاره؛ برگ، ستاره، ستاره چه شکلی می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a2-h1",
+          "level": 1,
+          "textFa": "سه شکل نخست را یک‌جا ببین."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a2-h2",
+          "level": 2,
+          "textFa": "واحد تکرار یک برگ و دو ستاره است؛ دوباره با برگ آغاز می‌شود."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ واحد سه‌شکلی را با برگ آغاز کردی.",
+        "incorrectTextFa": "دو ستاره را در واحد جا نگذار؛ بعد از هر دو ستاره دوباره برگ می‌آید.",
+        "explanationFa": "الگو با واحد برگ، ستاره، ستاره تکرار می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s7_pattern_a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          46
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۶ ادامه‌دادن الگو و ترسیم شکل تکرارشونده را می‌خواهد؛ صفحهٔ چاپی ۴۸ تمرین الگوی دیداری/عددی را با خط‌کش ادامه می‌دهد. ترتیب شکل‌ها، سؤال‌ها و پاسخ‌های این Candidate تألیف محصول‌اند و تصویر یا تمرین کتاب را بازتولید نمی‌کنند. این Activity فقط به مفهوم مشاهده‌شده در صفحهٔ مشخص ارجاع می‌دهد؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-1-2-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "ترتیب اعضای واحد تکرار را به یک توصیف کلامی درست پیوند بده.",
+      "instruction": {
+        "textFa": "کدام جمله ترتیب قلب، برگ، قلب، برگ را درست توصیف می‌کند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "heart",
+            "leaf",
+            "heart",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "heart",
+            "leaf"
+          ],
+          "answerOptions": [
+            "unit_heart_leaf",
+            "unit_leaf_heart",
+            "unit_heart_heart"
+          ],
+          "questionFa": "کدام جمله ترتیب قلب، برگ، قلب، برگ را درست توصیف می‌کند؟",
+          "answerLabels": {
+            "unit_heart_leaf": "یک قلب، سپس یک برگ",
+            "unit_leaf_heart": "یک برگ، سپس یک قلب",
+            "unit_heart_heart": "دو قلب پشت سر هم"
+          }
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "unit_heart_leaf",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a3-h1",
+          "level": 1,
+          "textFa": "دو شکل نخست را با همان ترتیب نام ببر."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a3-h2",
+          "level": 2,
+          "textFa": "واحد از قلب شروع می‌شود و پس از آن برگ می‌آید."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست گفتی؛ جمله، ترتیب قلب و برگ را حفظ می‌کند.",
+        "incorrectTextFa": "به ترتیب نخستین دو شکل برگرد؛ جابه‌جایی ترتیب، واحد دیگری می‌سازد.",
+        "explanationFa": "واحد تکرار شامل یک قلب و سپس یک برگ است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s7_pattern_a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          48
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۶ ادامه‌دادن الگو و ترسیم شکل تکرارشونده را می‌خواهد؛ صفحهٔ چاپی ۴۸ تمرین الگوی دیداری/عددی را با خط‌کش ادامه می‌دهد. ترتیب شکل‌ها، سؤال‌ها و پاسخ‌های این Candidate تألیف محصول‌اند و تصویر یا تمرین کتاب را بازتولید نمی‌کنند. این Activity فقط به مفهوم مشاهده‌شده در صفحهٔ مشخص ارجاع می‌دهد؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-1-2-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "واحد دوشکلی را با حفظ ترتیب در شش جایگاه بساز.",
+      "instruction": {
+        "textFa": "واحد برگ و ستاره را در شش جایگاه، با همان ترتیب تکرار کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "leaf"
+          ],
+          "repeatingUnit": [
+            "leaf",
+            "star"
+          ],
+          "answerOptions": [
+            "leaf|star|leaf|star|leaf|star",
+            "leaf|star|star|leaf|star|leaf",
+            "star|leaf|star|leaf|star|leaf"
+          ],
+          "questionFa": "واحد برگ و ستاره را در شش جایگاه، با همان ترتیب تکرار کن.",
+          "constructionLength": 6,
+          "constructionTiles": [
+            "leaf",
+            "star",
+            "leaf",
+            "star",
+            "heart"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "leaf|star|leaf|star|leaf|star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a4-h1",
+          "level": 1,
+          "textFa": "اولین دو جایگاه را به عنوان یک واحد ببین."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a4-h2",
+          "level": 2,
+          "textFa": "واحد برگ، ستاره است؛ همین دو شکل را سه بار به همان ترتیب بچین."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "عالی است؛ هر سه چرخه را با ترتیب یکسان ساختی.",
+        "incorrectTextFa": "جایگاه‌ها را از اول بررسی کن؛ پس از برگ، ستاره می‌آید.",
+        "explanationFa": "الگوی کامل از سه بار تکرار واحد برگ و ستاره ساخته می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s7_pattern_a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          48
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۶ ادامه‌دادن الگو و ترسیم شکل تکرارشونده را می‌خواهد؛ صفحهٔ چاپی ۴۸ تمرین الگوی دیداری/عددی را با خط‌کش ادامه می‌دهد. ترتیب شکل‌ها، سؤال‌ها و پاسخ‌های این Candidate تألیف محصول‌اند و تصویر یا تمرین کتاب را بازتولید نمی‌کنند. این Activity فقط به مفهوم مشاهده‌شده در صفحهٔ مشخص ارجاع می‌دهد؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-repeat-pattern-1-2-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "PatternStrip",
+        "PatternChoiceBoard",
+        "RepeatUnitHighlighter"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "objective": "الگوی دوشکلی را در زمینهٔ تازه و با نام‌گذاری متفاوت ادامه بده.",
+      "instruction": {
+        "textFa": "در مسیر تازهٔ اردو، بعد از قلب، ستاره، قلب، ستاره و قلب چه شکلی می‌آید؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "continue_pattern",
+        "promptData": {
+          "sequence": [
+            "heart",
+            "star",
+            "heart",
+            "star",
+            "heart"
+          ],
+          "repeatingUnit": [
+            "heart",
+            "star"
+          ],
+          "answerOptions": [
+            "star",
+            "leaf",
+            "heart"
+          ],
+          "questionFa": "در مسیر تازهٔ اردو، بعد از قلب، ستاره، قلب، ستاره و قلب چه شکلی می‌آید؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "star",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a5-h1",
+          "level": 1,
+          "textFa": "به دو نشان نخست نگاه کن؛ همان ترتیب در مسیر تکرار می‌شود."
+        },
+        {
+          "hintId": "g1-world2-repeat-pattern-1-2-001-a5-h2",
+          "level": 2,
+          "textFa": "قلب و ستاره یک واحد دوشکلی هستند؛ پس از قلب نوبت ستاره است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ الگو را در مسیر تازه با همان واحد ادامه دادی.",
+        "incorrectTextFa": "قانون الگوی قبلی را به خاطر نیاور؛ به توالی تازه نگاه کن.",
+        "explanationFa": "ترتیب قلب و ستاره، بدون تغییر، دوباره تکرار می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s7_pattern_a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "pattern_order"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          7
+        ],
+        "printedPages": [
+          48
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۴۶ ادامه‌دادن الگو و ترسیم شکل تکرارشونده را می‌خواهد؛ صفحهٔ چاپی ۴۸ تمرین الگوی دیداری/عددی را با خط‌کش ادامه می‌دهد. ترتیب شکل‌ها، سؤال‌ها و پاسخ‌های این Candidate تألیف محصول‌اند و تصویر یا تمرین کتاب را بازتولید نمی‌کنند. این Activity فقط به مفهوم مشاهده‌شده در صفحهٔ مشخص ارجاع می‌دهد؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده است."
+      }
+    }
+  ]
+}

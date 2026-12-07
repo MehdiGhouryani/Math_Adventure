@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-slice quality gate for twelve active World 2 Draft lessons plus superseded-artifact isolation."""
+"""Cross-slice quality gate for fifteen active World 2 Draft lessons plus superseded-artifact isolation."""
 from __future__ import annotations
 
 import json
@@ -29,11 +29,13 @@ LESSONS = [
     ("world-2-section-06/g1-world2-symmetry-001", "g1-world2-symmetry-001", 6, [36, 42], 4),
     ("world-2-section-07/g1-world2-number-symbols-1-2-001", "g1-world2-number-symbols-1-2-001", 7, [43, 49], 5),
     ("world-2-section-07/g1-world2-number-trace-1-2-001", "g1-world2-number-trace-1-2-001", 7, [43, 49], 2),
+    ("world-2-section-07/g1-world2-repeat-pattern-1-2-001", "g1-world2-repeat-pattern-1-2-001", 7, [43, 49], 5),
     ("world-2-section-08/g1-world2-number-symbols-3-4-001", "g1-world2-number-symbols-3-4-001", 8, [50, 56], 5),
     ("world-2-section-08/g1-world2-data-grid-001", "g1-world2-data-grid-001", 8, [50, 56], 5),
     ("world-2-section-08/g1-world2-length-compare-001", "g1-world2-length-compare-001", 8, [50, 56], 5),
     ("world-2-section-09/g1-world2-number-five-001", "g1-world2-number-five-001", 9, [57, 63], 5),
     ("world-2-section-09/g1-world2-zero-001", "g1-world2-zero-001", 9, [57, 63], 5),
+    ("world-2-section-09/g1-world2-symmetry-five-001", "g1-world2-symmetry-five-001", 9, [57, 63], 4),
     ("world-2-section-10/g1-world2-number-six-seven-001", "g1-world2-number-six-seven-001", 10, [64, 70], 5),
     ("world-2-section-10/g1-world2-compare-six-seven-001", "g1-world2-compare-six-seven-001", 10, [64, 70], 5),
 ]
@@ -239,6 +241,18 @@ def main() -> None:
                 "guided_practice": {"g1-world2-number-trace-1-2-001-a1"},
                 "transfer": {"g1-world2-number-trace-1-2-001-a2"},
             },
+            "g1-world2-repeat-pattern-1-2-001": {
+                "visual_model": {"g1-world2-repeat-pattern-1-2-001-a1", "g1-world2-repeat-pattern-1-2-001-a2"},
+                "math_symbol": {"g1-world2-repeat-pattern-1-2-001-a3"},
+                "guided_practice": {"g1-world2-repeat-pattern-1-2-001-a4"},
+                "transfer": {"g1-world2-repeat-pattern-1-2-001-a5"},
+            },
+            "g1-world2-symmetry-five-001": {
+                "visual_model": {"g1-world2-symmetry-five-001-a1"},
+                "math_symbol": {"g1-world2-symmetry-five-001-a2"},
+                "guided_practice": {"g1-world2-symmetry-five-001-a3"},
+                "transfer": {"g1-world2-symmetry-five-001-a4"},
+            },
         }
         for stage_key, expected_ids in expected_stage_activities.get(lesson_id, {}).items():
             actual_ids = {
@@ -417,9 +431,9 @@ def main() -> None:
 
     if len(all_activity_ids) != total_activities:
         fail("duplicate Activity IDs across World 2 Draft lessons")
-    if len(LESSONS) != 13 or total_stages != 91 or total_activities != 59:
-        fail(f"expected 13 active Draft lessons / 91 stages / 59 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
-    print("PASS: World 2 quality — 13 active Draft lessons, 91 stages, 59 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
+    if len(LESSONS) != 15 or total_stages != 105 or total_activities != 68:
+        fail(f"expected 15 active Draft lessons / 105 stages / 68 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
+    print("PASS: World 2 quality — 15 active Draft lessons, 105 stages, 68 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
 
 
 if __name__ == "__main__":

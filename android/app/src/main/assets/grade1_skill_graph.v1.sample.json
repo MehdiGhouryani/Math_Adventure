@@ -5,7 +5,7 @@
   "grade": 1,
   "status": "draft_requires_educator_review",
   "sourceDocument": "MA-02 v0.4 derived from uploaded Grade 1 mathematics PDF, print 16, 1405",
-  "importantNoteFa": "این گراف بازتاب مستقیم نگاشت پیش‌نیازهای MA-02 v0.4 است؛ چرخه‌ها یا خطاهای احتمالی عمداً خودکار اصلاح نشده‌اند و باید توسط متخصص آموزشی تأیید شوند.",
+  "importantNoteFa": "این گراف بازتاب مستقیم نگاشت پیش‌نیازهای MA-02 v0.4 است؛ چرخه‌ها یا خطاهای احتمالی عمداً خودکار اصلاح نشده‌اند و باید توسط متخصص آموزشی تأیید شوند. ممیزی بصری PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ در ۷ دسامبر ۲۰۲۶ عضویت‌های CNT-001/Section 7، GEO-004/Section 9 و MEA-002/Sections 8 و 10 را با Source Coverage تطبیق داد. این روابط Section-level هستند و به‌تنهایی Activity evidence یا تأیید آموزشی ایجاد نمی‌کنند.",
   "skills": [
     {
       "skillId": "MA-G1-CNT-001",
@@ -18,7 +18,8 @@
         2,
         3,
         4,
-        5
+        5,
+        7
       ],
       "sourceStatus": "draft_from_MA02_v0.4"
     },
@@ -591,6 +592,7 @@
       ],
       "relatedSections": [
         6,
+        9,
         10,
         11,
         12,
@@ -667,6 +669,8 @@
         "MA-G1-CNT-004"
       ],
       "relatedSections": [
+        8,
+        10,
         17,
         20,
         21

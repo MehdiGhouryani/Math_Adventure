@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-symmetry-five-001",
+  "noteFa": "چهار Activity تألیفی برای GEO-004 در بخش ۹، با ردیابی دقیق به صفحهٔ چاپی ۶۰ ساخته شده‌اند. مثال‌ها و شبکهٔ دیجیتال در محصول تألیف شده‌اند؛ Candidateها خارج از Pilot Pack فعال‌اند و به بازبینی آموزگار نیاز دارند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-symmetry-five-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "دو خانهٔ متناظر را در نیمهٔ دیگر شبکه پیدا کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی دو خانهٔ پر را در سوی دیگر محور انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c1"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r2c4"
+          ],
+          "selectionLimit": 2,
+          "questionFa": "خانه‌های روبه‌روی دو خانهٔ پر را در سوی دیگر محور انتخاب کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-five-001-a1-h1",
+          "level": 1,
+          "textFa": "از خط میانی شروع کن و جای هر خانه را در همان ردیف پیدا کن."
+        },
+        {
+          "hintId": "g1-world2-symmetry-five-001-a1-h2",
+          "level": 2,
+          "textFa": "خانهٔ روبه‌رو با همان فاصله از محور در سمت دیگر قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو خانه را در جایگاه‌های متناظر قرار دادی.",
+        "incorrectTextFa": "ردیف و فاصلهٔ هر خانه تا محور را دوباره بررسی کن.",
+        "explanationFa": "در شکل متقارن، خانهٔ روبه‌رو در همان ردیف و با فاصلهٔ برابر از محور قرار می‌گیرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s9_symmetry_a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          60
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۰ نیمهٔ دیگر شکل‌ها را با همان الگوی نیمهٔ رنگ‌شده کامل می‌کند و به توجه به شکل‌های متقارن اشاره دارد. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ‌های دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط با مفهوم تقارن صفحهٔ ۶۰ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-five-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانهٔ متناظر یک خانهٔ پر را با حفظ فاصله از محور پیدا کن.",
+      "instruction": {
+        "textFa": "خانهٔ روبه‌روی خانهٔ پر را در همان ردیف کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r2c1"
+          ],
+          "selectableCells": [
+            "r2c3",
+            "r2c4",
+            "r3c3"
+          ],
+          "selectionLimit": 1,
+          "questionFa": "خانهٔ روبه‌روی خانهٔ پر را در همان ردیف کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r2c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-five-001-a2-h1",
+          "level": 1,
+          "textFa": "به ردیف خانهٔ پر نگاه کن؛ ردیف تغییر نمی‌کند."
+        },
+        {
+          "hintId": "g1-world2-symmetry-five-001-a2-h2",
+          "level": 2,
+          "textFa": "خانهٔ متناظر در همان ردیف و با فاصلهٔ برابر از محور قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانهٔ متناظر را در ردیف و فاصلهٔ درست انتخاب کردی.",
+        "incorrectTextFa": "خانه باید در همان ردیف و در سوی دیگر محور باشد.",
+        "explanationFa": "تقارن، جایگاه خانه را در سوی دیگر محور با فاصلهٔ برابر حفظ می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s9_symmetry_a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          60
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۰ نیمهٔ دیگر شکل‌ها را با همان الگوی نیمهٔ رنگ‌شده کامل می‌کند و به توجه به شکل‌های متقارن اشاره دارد. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ‌های دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط با مفهوم تقارن صفحهٔ ۶۰ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-five-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "سه خانه را با حفظ ردیف و فاصله از محور بازتاب بده.",
+      "instruction": {
+        "textFa": "سه خانهٔ روبه‌رو را پیدا کن تا نیمهٔ شکل کامل شود.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c0",
+            "r2c1"
+          ],
+          "selectableCells": [
+            "r0c4",
+            "r1c4",
+            "r2c3",
+            "r0c3",
+            "r1c3"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "سه خانهٔ روبه‌رو را پیدا کن تا نیمهٔ شکل کامل شود."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c4",
+          "r2c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-five-001-a3-h1",
+          "level": 1,
+          "textFa": "هر خانه را جداگانه در ردیف خودش بررسی کن."
+        },
+        {
+          "hintId": "g1-world2-symmetry-five-001-a3-h2",
+          "level": 2,
+          "textFa": "برای هر خانه، از محور به همان اندازه به سمت دیگر برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "شکل کامل شد؛ سه خانه را در جایگاه‌های متناظر قرار دادی.",
+        "incorrectTextFa": "خانه‌ها را یکی‌یکی بررسی کن؛ ردیف و فاصله از محور باید حفظ شود.",
+        "explanationFa": "برای تکمیل نیمهٔ آینه‌ای، هر خانه در سمت دیگر محور با فاصلهٔ برابر قرار می‌گیرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s9_symmetry_a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          60
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۰ نیمهٔ دیگر شکل‌ها را با همان الگوی نیمهٔ رنگ‌شده کامل می‌کند و به توجه به شکل‌های متقارن اشاره دارد. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ‌های دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط با مفهوم تقارن صفحهٔ ۶۰ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-five-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "قانون تقارن را در چیدمان تازه‌ای از خانه‌ها به کار ببر.",
+      "instruction": {
+        "textFa": "در چیدمان تازه، خانه‌های آینه‌ای سه نقطه را در سوی دیگر محور انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c1",
+            "r2c0",
+            "r4c1"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r2c3",
+            "r2c4",
+            "r4c3",
+            "r4c4"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "در چیدمان تازه، خانه‌های آینه‌ای سه نقطه را در سوی دیگر محور انتخاب کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c3",
+          "r2c4",
+          "r4c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-five-001-a4-h1",
+          "level": 1,
+          "textFa": "جای خانه‌های پر عوض شده است؛ از محور برای پیدا کردن جفت هر خانه کمک بگیر."
+        },
+        {
+          "hintId": "g1-world2-symmetry-five-001-a4-h2",
+          "level": 2,
+          "textFa": "خانه‌های متناظر در همان ردیف و با فاصلهٔ برابر از خط میانی هستند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست انجام دادی؛ همان قانون تقارن را در چیدمان تازه به کار بردی.",
+        "incorrectTextFa": "برای هر خانهٔ پر، جفت آن را در سوی دیگر محور پیدا کن.",
+        "explanationFa": "ترتیب شبکه عوض شده اما ردیف و فاصلهٔ خانه‌های متناظر از محور برابر می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s9_symmetry_a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "layout",
+          "object_position"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          9
+        ],
+        "printedPages": [
+          60
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۰ نیمهٔ دیگر شکل‌ها را با همان الگوی نیمهٔ رنگ‌شده کامل می‌کند و به توجه به شکل‌های متقارن اشاره دارد. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ‌های دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط با مفهوم تقارن صفحهٔ ۶۰ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    }
+  ]
+}
