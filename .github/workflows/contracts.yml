@@ -46,7 +46,9 @@ jobs:
         run: python scripts/validate_world2_sections07_09_additional_slices.py
       - name: Validate World 2 Sections 8-10 draft vertical slices
         run: python scripts/validate_world2_sections08_10_vertical_slices.py
-      - name: Audit pedagogical specificity across all fifteen World 2 draft lessons
+      - name: Validate page-traced MEA-002 measurement and Section 10 symmetry drafts
+        run: python scripts/validate_world2_measurement_symmetry_slices.py
+      - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema
         run: python scripts/validate_lesson_stage_maps.py

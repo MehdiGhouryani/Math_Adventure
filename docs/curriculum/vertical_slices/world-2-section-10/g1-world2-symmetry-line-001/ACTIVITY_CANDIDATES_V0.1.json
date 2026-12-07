@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-symmetry-line-001",
+  "noteFa": "چهار Activity تألیفی برای GEO-004 در بخش ۱۰، با Source Trace دقیق به صفحهٔ چاپی ۶۸ ساخته شده‌اند. شبکه و پرسش‌های دیجیتال در محصول تألیف شده‌اند؛ Candidateها خارج از Pilot Pack فعال‌اند و نیازمند بازبینی آموزگار هستند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-symmetry-line-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "دو خانهٔ متناظر را با حفظ ردیف و فاصله از محور پیدا کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی دو خانهٔ پر را در سوی دیگر محور انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c1"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r1c4"
+          ],
+          "selectionLimit": 2,
+          "questionFa": "خانه‌های روبه‌روی دو خانهٔ پر را در سوی دیگر محور انتخاب کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-line-001-a1-h1",
+          "level": 1,
+          "textFa": "برای هر خانه، فاصله‌اش تا خط میانی را ببین."
+        },
+        {
+          "hintId": "g1-world2-symmetry-line-001-a1-h2",
+          "level": 2,
+          "textFa": "جفت آن در همان ردیف و با فاصلهٔ برابر در سوی دیگر قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ هر دو خانه در جایگاه آینه‌ای خود قرار گرفتند.",
+        "incorrectTextFa": "ردیف و فاصلهٔ هر خانه تا خط میانی را دوباره بررسی کن.",
+        "explanationFa": "دو خانهٔ متناظر باید در یک ردیف و با فاصلهٔ برابر از محور باشند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s10_symmetry_a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          68
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۸ رسم خطی را می‌خواهد که شکل را به دو نیمهٔ مثل هم تقسیم کند و از شبکه/خط‌کش برای بررسی برابری دو نیمه استفاده می‌شود. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط به مفهوم GEO-004 صفحهٔ ۶۸ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-line-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "جفت آینه‌ای یک خانه را در سمت دیگر محور انتخاب کن.",
+      "instruction": {
+        "textFa": "خانهٔ روبه‌روی خانهٔ پر را در همان ردیف کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r2c1"
+          ],
+          "selectableCells": [
+            "r2c3",
+            "r3c3"
+          ],
+          "selectionLimit": 1,
+          "questionFa": "خانهٔ روبه‌روی خانهٔ پر را در همان ردیف کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r2c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-line-001-a2-h1",
+          "level": 1,
+          "textFa": "ردیف خانهٔ پر را نگه دار؛ فقط سمت آن نسبت به محور عوض می‌شود."
+        },
+        {
+          "hintId": "g1-world2-symmetry-line-001-a2-h2",
+          "level": 2,
+          "textFa": "خانهٔ متناظر در همان ردیف و فاصلهٔ برابر از محور است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانهٔ روبه‌رو در جایگاه درست قرار گرفت.",
+        "incorrectTextFa": "خانه باید در همان ردیف و در سوی دیگر خط باشد.",
+        "explanationFa": "در بازتاب عمودی، ردیف ثابت می‌ماند و فاصله از محور برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s10_symmetry_a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          68
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۸ رسم خطی را می‌خواهد که شکل را به دو نیمهٔ مثل هم تقسیم کند و از شبکه/خط‌کش برای بررسی برابری دو نیمه استفاده می‌شود. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط به مفهوم GEO-004 صفحهٔ ۶۸ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-line-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "سه خانه را با حفظ ردیف و فاصله در سمت دیگر محور بازتاب بده.",
+      "instruction": {
+        "textFa": "سه خانهٔ متناظر را در سوی دیگر محور انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "vertical",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c0",
+            "r2c1"
+          ],
+          "selectableCells": [
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r2c4"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "سه خانهٔ متناظر را در سوی دیگر محور انتخاب کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c4",
+          "r2c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-line-001-a3-h1",
+          "level": 1,
+          "textFa": "هر خانهٔ پر را جداگانه از محور تا جایگاهش دنبال کن."
+        },
+        {
+          "hintId": "g1-world2-symmetry-line-001-a3-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از محور به طرف دیگر برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "سه خانهٔ متناظر را درست پیدا کردی.",
+        "incorrectTextFa": "هر خانه را جداگانه بررسی کن؛ یک ردیف را جابه‌جا نکن.",
+        "explanationFa": "بازتاب هر خانه، ردیف و فاصلهٔ آن از محور را حفظ می‌کند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s10_symmetry_a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          68
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۸ رسم خطی را می‌خواهد که شکل را به دو نیمهٔ مثل هم تقسیم کند و از شبکه/خط‌کش برای بررسی برابری دو نیمه استفاده می‌شود. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط به مفهوم GEO-004 صفحهٔ ۶۸ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world2-symmetry-line-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "قانون تقارن را در بازتاب افقی و چیدمان تازه به کار ببر.",
+      "instruction": {
+        "textFa": "در این شکل، نیمهٔ پایین را با خانه‌های روبه‌رو کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 5,
+          "columns": 5,
+          "axisOrientation": "horizontal",
+          "axisIndex": 2,
+          "givenCells": [
+            "r0c0",
+            "r1c1",
+            "r1c3"
+          ],
+          "selectableCells": [
+            "r3c1",
+            "r3c3",
+            "r3c2",
+            "r4c0",
+            "r4c1",
+            "r4c3"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "در این شکل، نیمهٔ پایین را با خانه‌های روبه‌رو کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r4c0",
+          "r3c1",
+          "r3c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-symmetry-line-001-a4-h1",
+          "level": 1,
+          "textFa": "این بار خط میانی افقی است؛ ردیف هر خانه در سمت دیگر تغییر می‌کند."
+        },
+        {
+          "hintId": "g1-world2-symmetry-line-001-a4-h2",
+          "level": 2,
+          "textFa": "خانهٔ متناظر در همان ستون و با فاصلهٔ برابر زیر محور قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ همان قانون را برای محور افقی هم به کار بردی.",
+        "incorrectTextFa": "ستون را حفظ کن و خانهٔ متناظر را با فاصلهٔ برابر در نیمهٔ پایین پیدا کن.",
+        "explanationFa": "در بازتاب افقی، ستون ثابت می‌ماند و فاصله از محور افقی برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s10_symmetry_a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "axis_orientation",
+          "layout"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          10
+        ],
+        "printedPages": [
+          68
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۶۸ رسم خطی را می‌خواهد که شکل را به دو نیمهٔ مثل هم تقسیم کند و از شبکه/خط‌کش برای بررسی برابری دو نیمه استفاده می‌شود. شبکهٔ ۵×۵، محور، خانه‌های انتخابی و پاسخ دیجیتال در این Candidate تألیف محصول‌اند؛ تصویر صفحهٔ کتاب بازتولید نمی‌شود. این Activity فقط به مفهوم GEO-004 صفحهٔ ۶۸ هم‌راستاست؛ راهنمای تدریس و تأیید آموزگار هنوز دریافت نشده‌اند."
+      }
+    }
+  ]
+}

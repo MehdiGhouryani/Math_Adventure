@@ -1,0 +1,407 @@
+{
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-measure-clips-001",
+  "noteFa": "پنج Activity تألیفی برای اندازه‌گیری با گیرهٔ هم‌اندازه در بخش 8 ساخته شده‌اند. Source Trace مستقل هر Activity به صفحهٔ چاپی 55 متصل است. Candidateها Draft-only هستند و به بازبینی آموزگار نیاز دارند.",
+  "activities": [
+    {
+      "activityId": "g1-world2-measure-clips-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "MeasureLengthBoard",
+        "MeasureLengthObjectBar",
+        "MeasureLengthUnitRow"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "طول نوار را با تکرار گیره‌های هم‌اندازه و شمارش واحدهای پوشیده‌شده اندازه بگیر.",
+      "instruction": {
+        "textFa": "نوار کاغذی را با گیره‌های هم‌اندازه اندازه بگیر و تعداد واحدها را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 2,
+          "objectLabelFa": "نوار کاغذی",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ هم‌اندازه",
+          "questionFa": "نوار کاغذی را با گیره‌های هم‌اندازه اندازه بگیر و تعداد واحدها را انتخاب کن.",
+          "answerOptions": [
+            1,
+            2,
+            3
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-measure-clips-001-a1-h1",
+          "level": 1,
+          "textFa": "به جایی نگاه کن که اندازه‌گیری از آن شروع می‌شود."
+        },
+        {
+          "hintId": "g1-world2-measure-clips-001-a1-h2",
+          "level": 2,
+          "textFa": "واحدها را یکی‌یکی و کنار هم از ابتدا تا انتهای شیء قرار بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ طول شیء با واحدهای هم‌اندازه پوشانده شد.",
+        "incorrectTextFa": "واحدها را از یک سر شروع کن و بین آن‌ها فاصله نگذار.",
+        "explanationFa": "وقتی واحدهای هم‌اندازه پشت سر هم و بدون فاصله قرار می‌گیرند، تعداد آن‌ها اندازهٔ طول را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s8_measure_paper_clip_a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          55
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 55 کتاب، اندازه‌گیری طول با گیرهٔ هم‌اندازه و بیان تعداد واحدهای به‌کاررفته را نشان می‌دهد. نام اشیا، عددهای مدل، پرسش‌ها، گزینه‌ها و برد تعاملی در این Activity تألیف محصول‌اند و تصویر یا تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-measure-clips-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "MeasureLengthBoard",
+        "MeasureLengthObjectBar",
+        "MeasureLengthUnitRow"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "اندازه‌گیری شکل کشیده را با حفظ تماس و هم‌اندازه‌بودن گیره‌ها انجام بده.",
+      "instruction": {
+        "textFa": "طول شکل کشیده را با چیدن گیره‌ها بدون فاصله اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 3,
+          "objectLabelFa": "شکل کشیده",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ هم‌اندازه",
+          "questionFa": "طول شکل کشیده را با چیدن گیره‌ها بدون فاصله اندازه بگیر.",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-measure-clips-001-a2-h1",
+          "level": 1,
+          "textFa": "اولین واحد را در ابتدای شکل بگذار."
+        },
+        {
+          "hintId": "g1-world2-measure-clips-001-a2-h2",
+          "level": 2,
+          "textFa": "هر واحد باید به واحد بعدی برسد؛ فاصله یا هم‌پوشانی نداشته باشند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ واحدها را به شکل پیوسته به کار بردی.",
+        "incorrectTextFa": "اگر میان واحدها فاصله باشد یا روی هم بیفتند، اندازه‌گیری دقیق نیست.",
+        "explanationFa": "هر واحد باید همان اندازهٔ واحد دیگر باشد و دقیقاً کنار آن قرار بگیرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s8_measure_paper_clip_a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          55
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 55 کتاب، اندازه‌گیری طول با گیرهٔ هم‌اندازه و بیان تعداد واحدهای به‌کاررفته را نشان می‌دهد. نام اشیا، عددهای مدل، پرسش‌ها، گزینه‌ها و برد تعاملی در این Activity تألیف محصول‌اند و تصویر یا تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-measure-clips-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "MeasureLengthBoard",
+        "MeasureLengthObjectBar",
+        "MeasureLengthUnitRow"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "واژهٔ واحد را به هر گیره پیوند بده و تعداد واحدهای طول را انتخاب کن.",
+      "instruction": {
+        "textFa": "هر گیره یک واحد است؛ تعداد واحدهای نوار رنگی را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 4,
+          "objectLabelFa": "نوار رنگی",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ هم‌اندازه",
+          "questionFa": "هر گیره یک واحد است؛ تعداد واحدهای نوار رنگی را پیدا کن.",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-measure-clips-001-a3-h1",
+          "level": 1,
+          "textFa": "به نام واحدی که استفاده می‌کنی توجه کن."
+        },
+        {
+          "hintId": "g1-world2-measure-clips-001-a3-h2",
+          "level": 2,
+          "textFa": "هر گیره یا چینه یک واحد برابر است؛ تعداد واحدها را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست گفتی؛ هر گیره یا چینه یک واحد طول است.",
+        "incorrectTextFa": "به واحدی که تکرار شده توجه کن و تعداد واحدها را جدا از نام شیء بشمار.",
+        "explanationFa": "اندازه‌گیری طول، شمارش واحدهای برابر است؛ نه فقط شمردن هر شیء دلخواه."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s8_measure_paper_clip_a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          55
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 55 کتاب، اندازه‌گیری طول با گیرهٔ هم‌اندازه و بیان تعداد واحدهای به‌کاررفته را نشان می‌دهد. نام اشیا، عددهای مدل، پرسش‌ها، گزینه‌ها و برد تعاملی در این Activity تألیف محصول‌اند و تصویر یا تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-measure-clips-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "MeasureLengthBoard",
+        "MeasureLengthObjectBar",
+        "MeasureLengthUnitRow"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "واحدهای گیره را بدون هم‌پوشانی و فاصله از یک سر شیء تا سر دیگر مرتب کن و بشمار.",
+      "instruction": {
+        "textFa": "گیره‌ها را از یک سر نوار باریک کنار هم بچین و تعدادشان را بشمار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 5,
+          "objectLabelFa": "نوار باریک",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ هم‌اندازه",
+          "questionFa": "گیره‌ها را از یک سر نوار باریک کنار هم بچین و تعدادشان را بشمار.",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-measure-clips-001-a4-h1",
+          "level": 1,
+          "textFa": "از یک سر شیء شروع کن و جلو برو."
+        },
+        {
+          "hintId": "g1-world2-measure-clips-001-a4-h2",
+          "level": 2,
+          "textFa": "ردیف واحدها را بدون فاصله، هم‌پوشانی یا جاافتادگی کامل کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "واحدها را از ابتدای شیء دوباره بررسی کن.",
+        "incorrectTextFa": "ردیف واحدها را بدون فاصله، هم‌پوشانی یا جاافتادگی کامل کن.",
+        "explanationFa": "شروع مشترک و واحدهای هم‌اندازه باعث می‌شوند تعداد، طول را درست نشان دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s8_measure_paper_clip_a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          55
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 55 کتاب، اندازه‌گیری طول با گیرهٔ هم‌اندازه و بیان تعداد واحدهای به‌کاررفته را نشان می‌دهد. نام اشیا، عددهای مدل، پرسش‌ها، گزینه‌ها و برد تعاملی در این Activity تألیف محصول‌اند و تصویر یا تمرین کتاب بازتولید نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world2-measure-clips-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "MeasureLengthBoard",
+        "MeasureLengthObjectBar",
+        "MeasureLengthUnitRow"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "اندازه‌گیری را برای روبان در زمینه‌ای تازه با همان واحد غیرمعیار انجام بده.",
+      "instruction": {
+        "textFa": "طول روبان اردو را با همان گیره‌های هم‌اندازه اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 4,
+          "objectLabelFa": "روبان اردو",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ هم‌اندازه",
+          "questionFa": "طول روبان اردو را با همان گیره‌های هم‌اندازه اندازه بگیر.",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world2-measure-clips-001-a5-h1",
+          "level": 1,
+          "textFa": "در این موقعیت هم از همان واحد استفاده کن."
+        },
+        {
+          "hintId": "g1-world2-measure-clips-001-a5-h2",
+          "level": 2,
+          "textFa": "از ابتدای شیء تا انتهای آن، همان واحد را بدون فاصله تکرار کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "این بار همان روش اندازه‌گیری را در موقعیت تازه به کار بردی.",
+        "incorrectTextFa": "واحد اندازه‌گیری را عوض نکن؛ از همان واحدهای هم‌اندازه استفاده کن.",
+        "explanationFa": "برای بیان طول، واحد تکراری باید در سراسر اندازه‌گیری ثابت و برابر بماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "w2_s8_measure_paper_clip_a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          8
+        ],
+        "printedPages": [
+          55
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 55 کتاب، اندازه‌گیری طول با گیرهٔ هم‌اندازه و بیان تعداد واحدهای به‌کاررفته را نشان می‌دهد. نام اشیا، عددهای مدل، پرسش‌ها، گزینه‌ها و برد تعاملی در این Activity تألیف محصول‌اند و تصویر یا تمرین کتاب بازتولید نشده است."
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-slice quality gate for fifteen active World 2 Draft lessons plus superseded-artifact isolation."""
+"""Cross-slice quality gate for eighteen active World 2 Draft lessons plus superseded-artifact isolation."""
 from __future__ import annotations
 
 import json
@@ -38,6 +38,9 @@ LESSONS = [
     ("world-2-section-09/g1-world2-symmetry-five-001", "g1-world2-symmetry-five-001", 9, [57, 63], 4),
     ("world-2-section-10/g1-world2-number-six-seven-001", "g1-world2-number-six-seven-001", 10, [64, 70], 5),
     ("world-2-section-10/g1-world2-compare-six-seven-001", "g1-world2-compare-six-seven-001", 10, [64, 70], 5),
+    ("world-2-section-08/g1-world2-measure-clips-001", "g1-world2-measure-clips-001", 8, [50, 56], 5),
+    ("world-2-section-10/g1-world2-measure-cubes-001", "g1-world2-measure-cubes-001", 10, [64, 70], 5),
+    ("world-2-section-10/g1-world2-symmetry-line-001", "g1-world2-symmetry-line-001", 10, [64, 70], 4),
 ]
 STAGE_KEYS = ["story", "hands_on", "visual_model", "math_symbol", "guided_practice", "transfer", "evidence"]
 RUNTIME_STAGE_IDS = {
@@ -169,6 +172,8 @@ def main() -> None:
                 left, right = prompt.get("leftLengthUnits"), prompt.get("rightLengthUnits")
                 if left is not None and right is not None:
                     calculated = "equal" if left == right else "left_longer" if left > right else "right_longer"
+            elif interaction_type == "measure_length":
+                calculated = prompt.get("measuredUnits")
             elif interaction_type == "compare_sets":
                 left, right = prompt.get("leftCount"), prompt.get("rightCount")
                 if left is not None and right is not None:
@@ -252,6 +257,24 @@ def main() -> None:
                 "math_symbol": {"g1-world2-symmetry-five-001-a2"},
                 "guided_practice": {"g1-world2-symmetry-five-001-a3"},
                 "transfer": {"g1-world2-symmetry-five-001-a4"},
+            },
+            "g1-world2-measure-clips-001": {
+                "visual_model": {"g1-world2-measure-clips-001-a1", "g1-world2-measure-clips-001-a2"},
+                "math_symbol": {"g1-world2-measure-clips-001-a3"},
+                "guided_practice": {"g1-world2-measure-clips-001-a4"},
+                "transfer": {"g1-world2-measure-clips-001-a5"},
+            },
+            "g1-world2-measure-cubes-001": {
+                "visual_model": {"g1-world2-measure-cubes-001-a1", "g1-world2-measure-cubes-001-a2"},
+                "math_symbol": {"g1-world2-measure-cubes-001-a3"},
+                "guided_practice": {"g1-world2-measure-cubes-001-a4"},
+                "transfer": {"g1-world2-measure-cubes-001-a5"},
+            },
+            "g1-world2-symmetry-line-001": {
+                "visual_model": {"g1-world2-symmetry-line-001-a1"},
+                "math_symbol": {"g1-world2-symmetry-line-001-a2"},
+                "guided_practice": {"g1-world2-symmetry-line-001-a3"},
+                "transfer": {"g1-world2-symmetry-line-001-a4"},
             },
         }
         for stage_key, expected_ids in expected_stage_activities.get(lesson_id, {}).items():
@@ -431,9 +454,9 @@ def main() -> None:
 
     if len(all_activity_ids) != total_activities:
         fail("duplicate Activity IDs across World 2 Draft lessons")
-    if len(LESSONS) != 15 or total_stages != 105 or total_activities != 68:
-        fail(f"expected 15 active Draft lessons / 105 stages / 68 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
-    print("PASS: World 2 quality — 15 active Draft lessons, 105 stages, 68 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
+    if len(LESSONS) != 18 or total_stages != 126 or total_activities != 82:
+        fail(f"expected 18 active Draft lessons / 126 stages / 82 activities, got {len(LESSONS)} / {total_stages} / {total_activities}")
+    print("PASS: World 2 quality — 18 active Draft lessons, 126 stages, 82 Draft Activities; superseded slice isolated; active World 1 Runtime unchanged.")
 
 
 if __name__ == "__main__":

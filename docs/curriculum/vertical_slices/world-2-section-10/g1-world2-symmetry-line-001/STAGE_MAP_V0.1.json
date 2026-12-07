@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-symmetry-line-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      10
+    ],
+    "printedPages": [
+      64,
+      70
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ بصری بررسی شده است. صفحهٔ چاپی ۶۸ رسم خطی را نشان می‌دهد که شکل را به دو نیمهٔ مثل هم تقسیم کند؛ خط‌کش و شبکه برای بازبینی برابری نیمه‌ها به کار می‌روند. Candidateهای این درس فقط GEO-004 را هدف می‌گیرند؛ شبکه و پرسش‌های دیجیتال تألیف اصیل محصول‌اند و تصویر کتاب بازتولید نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-GEO-004"
+  ],
+  "objectiveFa": "کودک با توجه به محور عمودی یا افقی، نیمهٔ دیگر شکل را به‌گونه‌ای کامل می‌کند که دو نیمه متناظر باشند.",
+  "constraints": {
+    "maxSetSize": 3,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-GEO-004"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": []
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت: شکل را به دو نیمه تقسیم کن",
+      "status": "draft",
+      "objectiveFa": "کودک متوجه می‌شود یک خط می‌تواند شکل را به دو نیمهٔ هم‌شکل تقسیم کند.",
+      "experienceFa": "راهنمای اردو طرحی را نشان می‌دهد و از کودک می‌خواهد حدس بزند خط میانی از کجا می‌گذرد.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement",
+        "primaryActionFa": "شروع مأموریت"
+      },
+      "hookTitleFa": "خطی پیدا کن که دو نیمه را برابر کند",
+      "narrativeFa": "در بعضی شکل‌ها می‌توان خطی کشید که دو طرف آن مثل هم باشند.",
+      "childPromptFa": "به دو سوی خط فرضی نگاه کن؛ آیا می‌توانند روبه‌روی هم قرار بگیرند؟",
+      "hintFa": "جای بخش‌های دو طرف را نسبت به خط میانی مقایسه کن.",
+      "successFeedbackFa": "به رابطهٔ دو نیمه توجه کردی.",
+      "gentleCorrectionFa": "شکل را از دو سوی خط میانی با هم بررسی می‌کنیم.",
+      "misconceptionFa": "ممکن است کودک دو قسمت هم‌مساحت اما ناهم‌شکل را متقارن تصور کند.",
+      "pedagogyNoteFa": "فقط مفهوم دو نیمهٔ متناظر معرفی می‌شود؛ هنوز پاسخ دیجیتال سنجیده نمی‌شود.",
+      "evidencePlanFa": "ورود به درس ثبت می‌شود؛ این Stage Attempt سنجشی ندارد.",
+      "interactionPlanFa": "کودک Scene را مشاهده می‌کند و وارد ساخت نیمهٔ متناظر می‌شود.",
+      "audioScriptFa": "ببین آیا خطی می‌توانی پیدا کنی که دو سوی شکل را مثل هم کند.",
+      "accessibilityFa": "متن کوتاه فارسی، توصیف تصویر برای صفحه‌خوان و CTA با هدف لمس مناسب.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی با کاغذ و خط‌کش",
+      "status": "draft",
+      "objectiveFa": "کودک با تا کردن کاغذ یا استفاده از خط‌کش، جایگاه‌های روبه‌روی هم را بررسی می‌کند.",
+      "experienceFa": "کودک شکل ساده‌ای را روی کاغذ تاخورده رسم می‌کند و دو سوی خط را با هم مقایسه می‌کند.",
+      "components": [
+        "PaperGrid",
+        "Ruler",
+        "EducatorPrompt"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "دو نیمه را روی کاغذ بررسی کن",
+      "narrativeFa": "کاغذ تاخورده کمک می‌کند ببینی کدام نقطه‌ها روی هم قرار می‌گیرند.",
+      "childPromptFa": "کاغذ را تا کن و دو طرف شکل را با هم مقایسه کن.",
+      "hintFa": "خط تا را به‌عنوان محور در نظر بگیر.",
+      "successFeedbackFa": "جایگاه‌های متناظر را با ابزار واقعی بررسی کردی.",
+      "gentleCorrectionFa": "اگر دو سوی شکل هماهنگ نیستند، نقطه‌های متناظر را دوباره پیدا کن.",
+      "misconceptionFa": "ممکن است کودک فقط شکل کلی را ببیند و فاصلهٔ نقطه‌ها از محور را نسنجد.",
+      "pedagogyNoteFa": "تجربه با کاغذ و خط‌کش خارج از Attempt دیجیتال انجام می‌شود.",
+      "evidencePlanFa": "آموزگار مشاهده می‌کند که کودک دو سوی شکل را مقایسه می‌کند؛ بدون Attempt دیجیتال.",
+      "interactionPlanFa": "کاغذ، تا و خط‌کش ابزار واقعی این مرحله‌اند؛ ورودی دیجیتال ندارد.",
+      "audioScriptFa": "خط تا را پیدا کن و دو طرف شکل را روی هم بررسی کن.",
+      "accessibilityFa": "کاغذ و ابزار واقعی با اندازهٔ مناسب و راهنمای گفتاری ارائه می‌شوند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری محور تقارن",
+      "status": "draft",
+      "objectiveFa": "کودک خانه‌های متناظر را نسبت به محور مرکزی شبکه پیدا می‌کند.",
+      "experienceFa": "یک شبکه با محور مشخص و خانه‌های اولیه نشان داده می‌شود تا کودک جفت‌های روبه‌رو را کامل کند.",
+      "components": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-symmetry-line-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-symmetry-line-001-a1",
+          "role": "تمرین a1 در مسیر GEO-004",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "symmetry_complete",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "نیمهٔ دیگر شبکه را کامل کن",
+      "narrativeFa": "هر خانه در یک سو، جایگاه متناظر خود را در سوی دیگر دارد.",
+      "childPromptFa": "خانه‌های روبه‌رو را در سوی دیگر محور انتخاب کن.",
+      "hintFa": "از محور تا هر خانه فاصله را بشمار.",
+      "successFeedbackFa": "خانه‌های متناظر را در جایگاه درست قرار دادی.",
+      "gentleCorrectionFa": "ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک ردیف را درست اما فاصله از محور را نادرست انتخاب کند.",
+      "pedagogyNoteFa": "بازنمایی شبکه‌ای، رابطهٔ مکانی دو نیمه را بدون معرفی نماد تازه می‌سنجد.",
+      "evidencePlanFa": "Attempt مستقل برای GEO-004 با پاسخ مجموعه‌ای خانه‌های متناظر ثبت می‌شود.",
+      "interactionPlanFa": "SymmetryBoard محور، نیمهٔ داده‌شده و خانه‌های قابل انتخاب را نمایش می‌دهد.",
+      "audioScriptFa": "خانه‌های روبه‌رو را در طرف دیگر محور انتخاب کن.",
+      "accessibilityFa": "مختصات خانه‌ها برای TalkBack خوانا هستند؛ پاسخ فقط به رنگ وابسته نیست.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان ریاضی: خطی که دو نیمه را برابر می‌کند",
+      "status": "draft",
+      "objectiveFa": "کودک محور افقی و عمودی را در توضیح شفاهی از هم متمایز می‌کند.",
+      "experienceFa": "کودک با دیدن یک شبکهٔ تازه، رابطهٔ همان ستون یا همان ردیف را در بازتاب تشخیص می‌دهد.",
+      "components": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-symmetry-line-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-symmetry-line-001-a2",
+          "role": "تمرین a2 در مسیر GEO-004",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "symmetry_complete",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "بگو خط از کدام جهت می‌گذرد",
+      "narrativeFa": "گاهی خط از بالا به پایین و گاهی از چپ به راست شکل را به دو نیمه تقسیم می‌کند.",
+      "childPromptFa": "برای کامل‌کردن نیمهٔ پایین، خانه‌های روبه‌رو را در همان ستون پیدا کن.",
+      "hintFa": "وقتی محور افقی است، ستون ثابت می‌ماند.",
+      "successFeedbackFa": "قانون تقارن را برای محور افقی هم به کار بردی.",
+      "gentleCorrectionFa": "این بار ردیف عوض می‌شود اما ستون ثابت می‌ماند.",
+      "misconceptionFa": "ممکن است کودک قانون بازتاب عمودی را به محور افقی هم تعمیم دهد.",
+      "pedagogyNoteFa": "پاسخ کلامی و دیداری به GEO-004 متصل است؛ فرمول یا نماد تازه معرفی نمی‌شود.",
+      "evidencePlanFa": "Attempt مستقل برای تکمیل نیمهٔ افقی ثبت می‌شود.",
+      "interactionPlanFa": "SymmetryBoard با محور افقی و دادهٔ تازه اجرا می‌شود.",
+      "audioScriptFa": "محور افقی است؛ ستون را نگه دار و خانهٔ روبه‌رو را پایین خط پیدا کن.",
+      "accessibilityFa": "جهت محور در برچسب صفحه‌خوان اعلام می‌شود و انتخاب با Tap انجام می‌گیرد.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شدهٔ تکمیل نیمه",
+      "status": "draft",
+      "objectiveFa": "کودک چند خانهٔ متناظر را با حفظ فاصله از محور کامل می‌کند.",
+      "experienceFa": "کودک سه خانه را با راهنمایی مرحله‌ای در سمت مقابل بازتاب می‌دهد.",
+      "components": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-symmetry-line-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-symmetry-line-001-a3",
+          "role": "تمرین a3 در مسیر GEO-004",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "symmetry_complete",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "سه جایگاه متناظر را کامل کن",
+      "narrativeFa": "هر خانهٔ پر باید جفت روبه‌روی خود را داشته باشد.",
+      "childPromptFa": "سه خانه را در طرف دیگر محور کامل کن.",
+      "hintFa": "خانه‌ها را یکی‌یکی بررسی کن.",
+      "successFeedbackFa": "سه خانهٔ متناظر را کامل کردی.",
+      "gentleCorrectionFa": "برای هر خانه، همان ردیف یا ستون و همان فاصله را نگه دار.",
+      "misconceptionFa": "ممکن است هنگام تکمیل چند خانه، یکی از جایگاه‌ها جابه‌جا شود.",
+      "pedagogyNoteFa": "تعداد خانه‌ها افزایش می‌یابد اما Skill GEO-004 ثابت می‌ماند.",
+      "evidencePlanFa": "درستی مجموعهٔ خانه‌ها و استفاده از Hint ثبت می‌شود؛ Mastery خودکار تعریف نشده است.",
+      "interactionPlanFa": "کودک چند خانه را با Tap انتخاب می‌کند و امکان Undo/Reset دارد.",
+      "audioScriptFa": "برای هر خانه، جفت روبه‌روی آن را پیدا کن.",
+      "accessibilityFa": "Undo و Reset قابل لمس و مختصات شبکه برای صفحه‌خوان خوانا هستند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال به شکل و محور تازه",
+      "status": "draft",
+      "objectiveFa": "کودک رابطهٔ تقارن را با تغییر جهت محور و آرایش خانه‌ها به کار می‌برد.",
+      "experienceFa": "شبکهٔ تازه این بار محور افقی دارد و کودک باید نیمهٔ پایین را کامل کند.",
+      "components": [
+        "ActivityPromptRenderer",
+        "SymmetryBoard"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-symmetry-line-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-symmetry-line-001-a4",
+          "role": "تمرین a4 در مسیر GEO-004",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "symmetry_complete",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "همان قانون را در جهت تازه اجرا کن",
+      "narrativeFa": "جهت خط عوض شده، اما دو نیمه هنوز باید متناظر باشند.",
+      "childPromptFa": "در این چیدمان، خانه‌های متناظر نیمهٔ پایین را انتخاب کن.",
+      "hintFa": "این بار به فاصلهٔ هر خانه از خط افقی توجه کن.",
+      "successFeedbackFa": "قاعدهٔ تقارن را به چیدمان تازه منتقل کردی.",
+      "gentleCorrectionFa": "ستون خانه ثابت است؛ جای متناظر را در فاصلهٔ برابر زیر محور پیدا کن.",
+      "misconceptionFa": "ممکن است کودک فقط جایگاه‌های تمرین عمودی را به خاطر بسپارد.",
+      "pedagogyNoteFa": "تغییر محور و چیدمان، انتقال نزدیک برای GEO-004 را فراهم می‌کند.",
+      "evidencePlanFa": "Attempt انتقال با محور افقی جداگانه ثبت می‌شود و به‌تنهایی Mastery نمی‌سازد.",
+      "interactionPlanFa": "همان SymmetryBoard با محور افقی و دادهٔ تازه اجرا می‌شود.",
+      "audioScriptFa": "محور را دنبال کن و نیمهٔ روبه‌رو را کامل کن.",
+      "accessibilityFa": "برچسب جهت محور و مختصات برای TalkBack؛ RTL و Reduce Motion حفظ می‌شوند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. مرور شواهد تقارن",
+      "status": "draft",
+      "objectiveFa": "کودک و آموزگار راهبرد یافتن خانه‌های متناظر را مرور می‌کنند.",
+      "experienceFa": "پاسخ‌های محور عمودی و افقی و Hintهای استفاده‌شده کنار هم دیده می‌شوند.",
+      "components": [
+        "LearningEvidenceSummary",
+        "ReflectionPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "evidence_review",
+        "masteryPromotion": false
+      },
+      "hookTitleFa": "دو نیمه را با هم مرور کن",
+      "narrativeFa": "چند شکل را کامل کردی؛ حالا می‌بینیم چگونه جای خانهٔ روبه‌رو را پیدا کردی.",
+      "childPromptFa": "چه چیزی کمک کرد دو نیمه را مثل هم بسازی؟",
+      "hintFa": "به خط میانی و فاصلهٔ برابر از آن فکر کن.",
+      "successFeedbackFa": "روش پیدا کردن خانه‌های متناظر را مرور کردی.",
+      "gentleCorrectionFa": "اگر یک شکل دشوار بود، دوباره با کاغذ و خط‌کش بررسی می‌کنیم.",
+      "misconceptionFa": "یک پاسخ درست به‌تنهایی به معنای تسلط کامل بر همهٔ جهت‌های تقارن نیست.",
+      "pedagogyNoteFa": "شواهد در سطح هر Activity مرور می‌شوند؛ هیچ آستانهٔ عددی وجود ندارد.",
+      "evidencePlanFa": "فقط Attemptهای A1 تا A4 مرور می‌شوند؛ Attempt مصنوعی ساخته نمی‌شود.",
+      "interactionPlanFa": "خلاصهٔ پاسخ‌ها و Hintها برای گفت‌وگو نمایش داده می‌شود.",
+      "audioScriptFa": "با هم مرور کنیم که خط میانی چگونه به پیدا کردن دو نیمه کمک کرد.",
+      "accessibilityFa": "خلاصهٔ متنی و صوتی با ترتیب روشن و بدون رتبه‌بندی ارائه می‌شود.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

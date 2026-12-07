@@ -83,13 +83,7 @@ if set(lesson_ids)!=expected_world1: errors.append(f'World 1 illustration mappin
 scene_start=illustrations.index('internal fun lessonSceneArtwork(')
 scene_end=illustrations.index('/** Original, text-free scene art', scene_start)
 scene_mapper=illustrations[scene_start:scene_end]
-expected_world2={
-    'g1-world2-combine-001','g1-world2-remove-001','g1-world2-repeat-pattern-001',
-    'g1-world2-number-symbols-1-2-001','g1-world2-number-trace-1-2-001',
-    'g1-world2-number-symbols-3-4-001','g1-world2-data-grid-001','g1-world2-length-compare-001',
-    'g1-world2-number-five-001','g1-world2-zero-001','g1-world2-number-six-seven-001',
-    'g1-world2-compare-six-seven-001',
-}
+expected_world2={'g1-world2-combine-001','g1-world2-remove-001','g1-world2-repeat-pattern-001','g1-world2-symmetry-001','g1-world2-number-symbols-1-2-001','g1-world2-number-trace-1-2-001','g1-world2-repeat-pattern-1-2-001','g1-world2-number-symbols-3-4-001','g1-world2-data-grid-001','g1-world2-length-compare-001','g1-world2-measure-clips-001','g1-world2-number-five-001','g1-world2-zero-001','g1-world2-symmetry-five-001','g1-world2-number-six-seven-001','g1-world2-compare-six-seven-001','g1-world2-measure-cubes-001','g1-world2-symmetry-line-001'}
 mapped_world2={lesson_id for lesson_id in expected_world2 if f'"{lesson_id}"' in scene_mapper}
 if mapped_world2!=expected_world2 or 'R.drawable.world_number_camp' not in scene_mapper:
     errors.append(f'World 2 camp illustration mapping mismatch: {sorted(expected_world2-mapped_world2)}')

@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world2-measure-cubes-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      10
+    ],
+    "printedPages": [
+      64,
+      70
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ به‌صورت بصری بررسی شده است. صفحهٔ چاپی 66 اندازه‌گیری طول با چینهٔ هم‌اندازه و بیان تعداد واحدها را نشان می‌دهد. Candidateها به همین صفحه ردیابی می‌شوند؛ اشیا و پرسش‌های اپ تألیفی‌اند و تصویر کتاب بازتولید نشده است."
+  },
+  "skillIds": [
+    "MA-G1-MEA-002"
+  ],
+  "objectiveFa": "کودک طول یک شیء را با تکرار چینهٔ هم‌اندازه، بدون فاصله و هم‌پوشانی، اندازه می‌گیرد و تعداد واحدها را بیان می‌کند.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "۱. داستان و موقعیت: اندازهٔ وسایل اردو",
+      "status": "draft",
+      "objectiveFa": "کودک متوجه می‌شود که برای بیان طول یک شیء باید از واحدهای هم‌اندازه استفاده کند.",
+      "experienceFa": "راهنمای اردو وسیله‌ای را نشان می‌دهد و می‌پرسد چگونه می‌توان طول آن را با چند واحد یکسان بیان کرد.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "AudioInstruction",
+        "PrimaryAction"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement",
+        "primaryActionFa": "شروع مأموریت"
+      },
+      "hookTitleFa": "ببین چند واحد کنار هم جا می‌گیرد",
+      "narrativeFa": "برای ساختن وسایل اردو باید طول چند چیز را بدانیم؛ واحدهای هم‌اندازه به ما کمک می‌کنند.",
+      "childPromptFa": "آماده‌ای طول وسیله را با واحدهای یکسان اندازه بگیری؟",
+      "hintFa": "واحدی را انتخاب کن که اندازهٔ همهٔ نمونه‌هایش برابر باشد.",
+      "successFeedbackFa": "حالا می‌دانیم برای اندازه‌گیری از واحدهای هم‌اندازه کمک می‌گیریم.",
+      "gentleCorrectionFa": "اندازه‌گیری را از یک سر شیء شروع می‌کنیم و واحدها را کنار هم قرار می‌دهیم.",
+      "misconceptionFa": "ممکن است کودک فاصلهٔ میان واحدها را هم جزئی از اندازه بداند یا واحدهای ناهم‌اندازه به کار ببرد.",
+      "pedagogyNoteFa": "این مرحله فقط مفهوم واحد تکراری را معرفی می‌کند و هنوز Attempt سنجشی ندارد.",
+      "evidencePlanFa": "فقط ورود به درس و مشاهده ثبت می‌شود؛ پاسخ سنجشی یا Mastery تولید نمی‌شود.",
+      "interactionPlanFa": "کودک صحنه را می‌بیند و با CTA وارد مشاهدهٔ واحدهای اندازه‌گیری می‌شود.",
+      "audioScriptFa": "برای اندازه‌گیری، واحدهای هم‌اندازه را یکی‌یکی کنار هم می‌گذاریم.",
+      "accessibilityFa": "توضیح فارسی کوتاه، RTL، متن جایگزین تصویر و CTA با هدف لمس مناسب.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "۲. تجربهٔ عینی با واحدهای واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با واحد فیزیکی واقعی، یک شیء را از ابتدا تا انتها و بدون فاصله اندازه می‌گیرد.",
+      "experienceFa": "کودک گیره‌ها یا چینه‌های هم‌اندازه را کنار شیء قرار می‌دهد و هر واحد را به واحد قبلی می‌رساند.",
+      "components": [
+        "PhysicalMeasurementUnits",
+        "EducatorPrompt"
+      ],
+      "audioRequired": true,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "واحدها را روی میز کنار هم بچین",
+      "narrativeFa": "این واحدها باید هم‌اندازه باشند و درست کنار هم قرار بگیرند.",
+      "childPromptFa": "واحدهای واقعی را از یک سر شیء تا سر دیگر بچین.",
+      "hintFa": "از ابتدای شیء شروع کن و هر واحد را به واحد قبلی بچسبان.",
+      "successFeedbackFa": "واحدها را پیوسته و بدون فاصله چیدی.",
+      "gentleCorrectionFa": "اگر فاصله یا هم‌پوشانی دیدی، چیدمان را اصلاح کن.",
+      "misconceptionFa": "ممکن است بین واحدها فاصله بماند، واحدها روی هم قرار بگیرند یا واحدهای متفاوت مخلوط شوند.",
+      "pedagogyNoteFa": "اندازه‌گیری عینی با ابزار واقعی انجام می‌شود و ورودی دیجیتال ندارد.",
+      "evidencePlanFa": "آموزگار می‌تواند پیوستگی و برابری واحدها را مشاهده کند؛ این مشاهده Attempt دیجیتال نیست.",
+      "interactionPlanFa": "کودک با گیره یا چینهٔ واقعی کار می‌کند؛ در اپ لمس یا ذخیرهٔ پاسخ انجام نمی‌شود.",
+      "audioScriptFa": "واحدها را از یک سر شروع کن؛ هرکدام باید درست کنار واحد قبلی باشد.",
+      "accessibilityFa": "واحدهای واقعی در دسترس باشند؛ آموزگار می‌تواند ترتیب چیدن را با گفتار توصیف کند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "۳. بازنمایی دیداری اندازه‌گیری",
+      "status": "draft",
+      "objectiveFa": "کودک تعداد واحدهای هم‌اندازه را در بازنمایی دیداری طول تشخیص می‌دهد.",
+      "experienceFa": "دو Activity دیداری، طول دو شیء متفاوت را با همان نوع واحد نشان می‌دهند و کودک تعداد واحدها را انتخاب می‌کند.",
+      "components": [
+        "MeasureLengthBoard",
+        "MeasureLengthUnitRow",
+        "NumberAnswerOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-measure-cubes-001-a1",
+        "g1-world2-measure-cubes-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-measure-cubes-001-a1",
+          "role": "اندازه‌گیری دیداری 1",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        },
+        {
+          "activityId": "g1-world2-measure-cubes-001-a2",
+          "role": "اندازه‌گیری دیداری 2",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "measure_length",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "واحدهای تکراری را بشمار",
+      "narrativeFa": "هر نشانه یک واحد برابر را نشان می‌دهد؛ واحدها از ابتدای شیء تا انتهای آن قرار گرفته‌اند.",
+      "childPromptFa": "واحدهای هم‌اندازه را بشمار و تعدادشان را انتخاب کن.",
+      "hintFa": "به هر واحد جداگانه نگاه کن و هیچ‌کدام را دوبار نشمار.",
+      "successFeedbackFa": "تعداد واحدهای برابر را درست شمردی.",
+      "gentleCorrectionFa": "از ابتدای ردیف شروع کن و واحدها را یکی‌یکی بشمار.",
+      "misconceptionFa": "ممکن است کودک عدد را از طول تصویری حدس بزند یا واحدها را با هم جمع نکند.",
+      "pedagogyNoteFa": "دو Activity مستقل با اشیای متفاوت اما واحد ثابت ارائه می‌شود.",
+      "evidencePlanFa": "دو پاسخ مستقل عددی برای MEA-002 ثبت می‌شود؛ هر پاسخ فقط یک موقعیت اندازه‌گیری را نشان می‌دهد.",
+      "interactionPlanFa": "برد، شیء، واحدهای تکراری و گزینه‌های عددی را نشان می‌دهد؛ کودک تعداد واحدها را انتخاب می‌کند.",
+      "audioScriptFa": "واحدهای هم‌اندازه را یکی‌یکی بشمار و تعداد کل را انتخاب کن.",
+      "accessibilityFa": "هر واحد برای TalkBack برچسب جدا دارد؛ رنگ تنها راه تشخیص نیست و گزینه‌ها هدف لمسی مناسب دارند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "۴. زبان ریاضی: واحد اندازه‌گیری",
+      "status": "draft",
+      "objectiveFa": "کودک واژهٔ واحد را به هر گیره یا چینهٔ هم‌اندازه پیوند می‌دهد.",
+      "experienceFa": "یک بازنمایی دیداری نشان می‌دهد هر واحد تکراری سهم برابری از طول را می‌پوشاند.",
+      "components": [
+        "MeasureLengthBoard",
+        "MeasureLengthUnitRow",
+        "NumberAnswerOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-measure-cubes-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-measure-cubes-001-a3",
+          "role": "پیوند زبان واحد به عدد",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "measure_length",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "هر گیره یا چینه یک واحد است",
+      "narrativeFa": "به جای نام شیء، تعداد واحدهای برابر را می‌شماریم تا طول آن را بیان کنیم.",
+      "childPromptFa": "یک واحد را بشناس و تعداد واحدهای طول را انتخاب کن.",
+      "hintFa": "هر نماد دیداری یک واحد برابر را نشان می‌دهد.",
+      "successFeedbackFa": "نام واحد را به شمارش عددی پیوند دادی.",
+      "gentleCorrectionFa": "به واحدی که در تمام ردیف تکرار شده توجه کن.",
+      "misconceptionFa": "ممکن است کودک عدد گزینه را به‌عنوان نام واحد بگیرد یا یک واحد را چندبار بشمارد.",
+      "pedagogyNoteFa": "این مرحله واژهٔ واحد را به بازنمایی عددی پیوند می‌دهد و نماد تازه‌ای معرفی نمی‌کند.",
+      "evidencePlanFa": "یک پاسخ عددی همراه با متن و واحد برگزیده ثبت می‌شود.",
+      "interactionPlanFa": "کودک ردیف واحدهای برابر را می‌بیند و تعداد واحدها را انتخاب می‌کند.",
+      "audioScriptFa": "هر گیره یا چینه یک واحد هم‌اندازه است؛ تعداد واحدها را بشمار.",
+      "accessibilityFa": "نام واحد با گفتار فارسی و برچسب مستقل برای TalkBack ارائه می‌شود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "۵. تمرین هدایت‌شدهٔ اندازه‌گیری",
+      "status": "draft",
+      "objectiveFa": "کودک یک شیء را با واحدهای هم‌اندازه از ابتدا تا انتها می‌سنجد و تعداد را ثبت می‌کند.",
+      "experienceFa": "برد اندازه‌گیری یک ردیف پیوسته از واحدها را نشان می‌دهد و کودک تعداد واحدها را انتخاب می‌کند.",
+      "components": [
+        "MeasureLengthBoard",
+        "MeasureLengthUnitRow",
+        "NumberAnswerOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-measure-cubes-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-measure-cubes-001-a4",
+          "role": "تمرین شمارش واحدهای پیوسته",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "measure_length",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "واحدها را از یک سر تا سر دیگر دنبال کن",
+      "narrativeFa": "این بار خودت ردیف واحدها را بررسی کن و تعدادشان را به دست بیاور.",
+      "childPromptFa": "واحدهای کنار شیء را کامل بشمار و پاسخ را انتخاب کن.",
+      "hintFa": "به نقطهٔ شروع توجه کن؛ واحد اول از همان‌جا آغاز می‌شود.",
+      "successFeedbackFa": "اندازه‌گیری را تا انتهای شیء کامل کردی.",
+      "gentleCorrectionFa": "اگر واحدی جا افتاده یا دوباره شمرده شده، از ابتدا بررسی کن.",
+      "misconceptionFa": "ممکن است کودک واحد اول یا آخر را نادیده بگیرد یا واحدها را ناپیوسته بشمارد.",
+      "pedagogyNoteFa": "تمرین هدایت‌شده شمارش واحدها را با حفظ هم‌اندازه‌بودن و پیوستگی تقویت می‌کند.",
+      "evidencePlanFa": "پاسخ عددی، نوع واحد و استفاده از راهنمایی ثبت می‌شوند؛ هیچ حدنصاب Mastery وجود ندارد.",
+      "interactionPlanFa": "کودک شیء و ردیف واحدهای آن را می‌بیند و تعداد را با Tap انتخاب می‌کند.",
+      "audioScriptFa": "واحدها را از ابتدا تا انتها بشمار؛ هیچ فاصله‌ای میان آن‌ها نگذار.",
+      "accessibilityFa": "گزینه‌ها با Tap، RTL، فونت بزرگ و Reduce Motion سازگارند.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "۶. انتقال به وسیله و موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک همان روش اندازه‌گیری را در موقعیتی تازه با همان نوع واحد به کار می‌برد.",
+      "experienceFa": "وسیله و زمینه عوض می‌شوند اما واحد اندازه‌گیری همچنان ثابت و هم‌اندازه است.",
+      "components": [
+        "MeasureLengthBoard",
+        "MeasureLengthUnitRow",
+        "NumberAnswerOptions"
+      ],
+      "audioRequired": true,
+      "activityIds": [
+        "g1-world2-measure-cubes-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world2-measure-cubes-001-a5",
+          "role": "انتقال روش اندازه‌گیری به وسیلهٔ تازه",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "interaction": {
+        "type": "measure_length",
+        "responseMode": "tap_select"
+      },
+      "hookTitleFa": "همان واحد را در موقعیت تازه به کار ببر",
+      "narrativeFa": "حالا وسیلهٔ دیگری در اردوگاه داریم؛ روش اندازه‌گیری تغییر نمی‌کند.",
+      "childPromptFa": "وسیلهٔ تازه را با همان واحد اندازه بگیر و تعداد را انتخاب کن.",
+      "hintFa": "واحد را عوض نکن؛ از همان واحدهای برابر کمک بگیر.",
+      "successFeedbackFa": "روش اندازه‌گیری را به وسیلهٔ تازه منتقل کردی.",
+      "gentleCorrectionFa": "از ابتدای وسیله شروع کن و همان واحد را بدون فاصله تکرار کن.",
+      "misconceptionFa": "ممکن است کودک با دیدن شیء تازه روش را فراموش کند یا واحد دیگری انتخاب کند.",
+      "pedagogyNoteFa": "انتقال نزدیک با تغییر شیء و زمینه انجام می‌شود و Skill ثابت می‌ماند.",
+      "evidencePlanFa": "پاسخ انتقال جداگانه ثبت می‌شود و به تنهایی Mastery ایجاد نمی‌کند.",
+      "interactionPlanFa": "برد همان واحد اندازه‌گیری را برای شیء تازه نمایش می‌دهد.",
+      "audioScriptFa": "وسیله عوض شده، اما واحد هم‌اندازه همان است؛ دوباره اندازه بگیر.",
+      "accessibilityFa": "نام شیء و واحد برای صفحه‌خوان واضح است؛ ورودی فقط با انتخاب عدد انجام می‌شود.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "۷. مرور شواهد اندازه‌گیری",
+      "status": "draft",
+      "objectiveFa": "کودک و آموزگار پاسخ‌ها و روش شمارش واحدهای اندازه‌گیری را مرور می‌کنند.",
+      "experienceFa": "پاسخ‌های اندازه‌گیری، نوع واحد و راهنمایی‌های استفاده‌شده کنار هم دیده می‌شوند.",
+      "components": [
+        "LearningEvidenceSummary",
+        "ReflectionPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "evidence_review",
+        "masteryPromotion": false
+      },
+      "hookTitleFa": "ببین چگونه طول را اندازه گرفتی",
+      "narrativeFa": "چند شیء را اندازه گرفتی؛ حالا روش استفاده از واحدهای برابر را مرور می‌کنیم.",
+      "childPromptFa": "چه چیزی کمک کرد واحدها را درست بشماری؟",
+      "hintFa": "به شروع مشترک و واحدهایی که بدون فاصله چیدی نگاه کن.",
+      "successFeedbackFa": "روش اندازه‌گیری خود را مرور کردی.",
+      "gentleCorrectionFa": "اگر پاسخ دشوار بود، دوباره با واحدهای واقعی تمرین می‌کنیم.",
+      "misconceptionFa": "یک پاسخ درست یا نادرست به تنهایی به معنی تسلط یا ناتوانی کامل نیست.",
+      "pedagogyNoteFa": "مرور فقط شواهد همین درس را جمع‌بندی می‌کند؛ Mastery خودکار یا آستانه عددی تعریف نمی‌شود.",
+      "evidencePlanFa": "فقط Attemptهای A1 تا A5 مرور می‌شوند؛ Attempt مصنوعی ساخته نمی‌شود.",
+      "interactionPlanFa": "خلاصهٔ پاسخ‌ها و Hintها برای گفت‌وگو نمایش داده می‌شود و ورودی سنجشی جدید ندارد.",
+      "audioScriptFa": "با هم مرور کنیم چگونه واحدهای هم‌اندازه را شمردی.",
+      "accessibilityFa": "خلاصهٔ متنی و صوتی با ترتیب روشن و بدون اتکا به رنگ یا رتبه‌بندی.",
+      "contentReadiness": "content_draft_ready_for_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ],
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-MEA-002"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": []
+  }
+}
