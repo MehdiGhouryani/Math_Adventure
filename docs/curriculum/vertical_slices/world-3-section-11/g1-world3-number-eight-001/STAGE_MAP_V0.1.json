@@ -294,7 +294,9 @@
       ],
       "audioRequired": false,
       "activityIds": [],
-      "skillIds": [],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
       "interaction": {
         "mode": "evidence_review"
       },

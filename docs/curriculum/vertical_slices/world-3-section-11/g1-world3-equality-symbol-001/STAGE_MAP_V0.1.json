@@ -312,7 +312,10 @@
       ],
       "audioRequired": false,
       "activityIds": [],
-      "skillIds": [],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
       "interaction": {
         "mode": "evidence_review"
       },
