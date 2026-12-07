@@ -81,3 +81,9 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [برش عدد ۸ و ساخت ۵+۳](vertical_slices/world-3-section-11/g1-world3-number-eight-001/README.md)
 
 این مرحله ۲ درس Draft، ۹ Activity Candidate و ۱۴ Stage دارد؛ هیچ محتوا وارد Runtime یا Release نشده است.
+
+
+### ثبت داده با چوب‌خط — Section 11
+
+- [برش چوب‌خط](vertical_slices/world-3-section-11/g1-world3-data-tally-001/README.md) — چهار Activity با Renderer موجود `DataGridBoard`، صفحهٔ چاپی ۷۶، Draft-only.
+- وضعیت آغازین Section 11 اکنون ۳ درس / ۱۳ Activity Candidate / ۲۱ Stage است. صفحهٔ ۷۷ (ترسیم با خط‌کش) فعلاً فقط دست‌ورزی فیزیکی است و Renderer دیجیتال ترسیم ندارد.

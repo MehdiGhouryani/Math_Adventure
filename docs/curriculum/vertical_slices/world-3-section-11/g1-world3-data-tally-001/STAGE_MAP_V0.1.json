@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-data-tally-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      11
+    ],
+    "printedPages": [
+      71,
+      77
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۷۶ ثبت تعداد دسته‌ها با چوب‌خط و خواندن مقدار را تمرین می‌دهد؛ چهار Candidate از داده و نام دستهٔ تألیفی استفاده می‌کنند."
+  },
+  "skillIds": [
+    "MA-G1-DAT-001"
+  ],
+  "objectiveFa": "داده‌های ساده را با چوب‌خط ثبت کند و تعداد دستهٔ خواسته‌شده را از جدول بخواند.",
+  "constraints": {
+    "maxSetSize": 5,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-DAT-001"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": []
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک در یک موقعیت روزمره چند دسته از اشیا را می‌بیند.",
+      "experienceFa": "به نام گروه‌ها نگاه کن و حدس بزن هرکدام چند عضو دارند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "داستان و زمینه‌سازی",
+      "narrativeFa": "به نام گروه‌ها نگاه کن و حدس بزن هرکدام چند عضو دارند.",
+      "childPromptFa": "کودک در یک موقعیت روزمره چند دسته از اشیا را می‌بیند.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "کودک در یک موقعیت روزمره چند دسته از اشیا را می‌بیند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی ردیف‌ها را کامل می‌کند.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک دسته‌های واقعی را می‌چیند، می‌شمارد و برای هرکدام چوب‌خط کاغذی می‌زند.",
+      "experienceFa": "اشیای واقعی را بر اساس نوع جدا کن و تعداد هر دسته را روی کاغذ ثبت کن.",
+      "components": [
+        "PhysicalObjects",
+        "PaperTally"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "تجربهٔ فیزیکی",
+      "narrativeFa": "اشیای واقعی را بر اساس نوع جدا کن و تعداد هر دسته را روی کاغذ ثبت کن.",
+      "childPromptFa": "کودک دسته‌های واقعی را می‌چیند، می‌شمارد و برای هرکدام چوب‌خط کاغذی می‌زند.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "چوب‌خط روی کاغذ و کار با اشیای واقعی بیرون از اپ انجام می‌شود.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "کودک با اشیای واقعی و کاغذ کار می‌کند؛ صفحه جایگزین دست‌ورزی نیست.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "دادهٔ چند دسته را با چوب‌خط نمایش بده و یک ردیف را بخوان.",
+      "experienceFa": "همهٔ ردیف‌ها را با تعداد مهره‌های همان دسته کامل کن.",
+      "components": [
+        "DataGridBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-data-tally-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "بازنمایی دیداری",
+      "narrativeFa": "همهٔ ردیف‌ها را با تعداد مهره‌های همان دسته کامل کن.",
+      "childPromptFa": "دادهٔ چند دسته را با چوب‌خط نمایش بده و یک ردیف را بخوان.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "دادهٔ چند دسته را با چوب‌خط نمایش بده و یک ردیف را بخوان.",
+      "evidencePlanFa": "پاسخ عددی، تکمیل هر ردیف و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی ردیف‌ها را کامل می‌کند.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-data-tally-001-a1",
+          "role": "ثبت داده با چوب‌خط و خواندن پروانه‌ها",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "چوب‌خط هر دسته را به مقدار عددی همان دسته پیوند بده.",
+      "experienceFa": "از ردیف چوب‌خط مقدار را بخوان و گزینهٔ عددی متناظر را انتخاب کن.",
+      "components": [
+        "DataGridBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-data-tally-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "زبان و نماد",
+      "narrativeFa": "از ردیف چوب‌خط مقدار را بخوان و گزینهٔ عددی متناظر را انتخاب کن.",
+      "childPromptFa": "چوب‌خط هر دسته را به مقدار عددی همان دسته پیوند بده.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "چوب‌خط هر دسته را به مقدار عددی همان دسته پیوند بده.",
+      "evidencePlanFa": "پاسخ عددی، تکمیل هر ردیف و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی ردیف‌ها را کامل می‌کند.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-data-tally-001-a2",
+          "role": "خواندن مقدار سنجاقک‌ها از جدول",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "جدول چندردیفی را کامل کن و مقدار دستهٔ خواسته‌شده را بخوان.",
+      "experienceFa": "نشانه‌های چوب‌خط را با تعداد مهره‌های هر ردیف هماهنگ کن.",
+      "components": [
+        "DataGridBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-data-tally-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "narrativeFa": "نشانه‌های چوب‌خط را با تعداد مهره‌های هر ردیف هماهنگ کن.",
+      "childPromptFa": "جدول چندردیفی را کامل کن و مقدار دستهٔ خواسته‌شده را بخوان.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "جدول چندردیفی را کامل کن و مقدار دستهٔ خواسته‌شده را بخوان.",
+      "evidencePlanFa": "پاسخ عددی، تکمیل هر ردیف و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی ردیف‌ها را کامل می‌کند.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-data-tally-001-a3",
+          "role": "تمرین هدایت‌شدهٔ چوب‌خط و خواندن برگ‌ها",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "ثبت چوب‌خط را در زمینهٔ تازهٔ وسایل کلاس به کار ببر.",
+      "experienceFa": "دسته‌های مداد، پاک‌کن، خط‌کش و کتاب را با چوب‌خط ثبت کن.",
+      "components": [
+        "DataGridBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-data-tally-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "hookTitleFa": "انتقال نزدیک",
+      "narrativeFa": "دسته‌های مداد، پاک‌کن، خط‌کش و کتاب را با چوب‌خط ثبت کن.",
+      "childPromptFa": "ثبت چوب‌خط را در زمینهٔ تازهٔ وسایل کلاس به کار ببر.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "ثبت چوب‌خط را در زمینهٔ تازهٔ وسایل کلاس به کار ببر.",
+      "evidencePlanFa": "پاسخ عددی، تکمیل هر ردیف و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی ردیف‌ها را کامل می‌کند.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-data-tally-001-a4",
+          "role": "انتقال به شمارش وسایل کلاس و پاک‌کن‌ها",
+          "skillIds": [
+            "MA-G1-DAT-001"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "توانایی ثبت داده با چوب‌خط و خواندن مقدار یک دسته را مرور کن.",
+      "experienceFa": "پاسخ، خطای ثبت چوب‌خط، انتخاب ردیف و راهنمای استفاده‌شده را جداگانه مرور کن.",
+      "components": [
+        "DataGridBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-DAT-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "narrativeFa": "پاسخ، خطای ثبت چوب‌خط، انتخاب ردیف و راهنمای استفاده‌شده را جداگانه مرور کن.",
+      "childPromptFa": "توانایی ثبت داده با چوب‌خط و خواندن مقدار یک دسته را مرور کن.",
+      "hintFa": "هر ردیف را جداگانه بشمار و چوب‌خط را با همان دسته برابر کن.",
+      "successFeedbackFa": "آفرین؛ داده‌ها را دقیق ثبت کردی.",
+      "gentleCorrectionFa": "هر ردیف را دوباره با مهره‌های همان دسته مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است نشانه‌های ردیف‌ها را با هم جمع کند یا مقدار یک ردیف را به ردیف دیگر نسبت دهد.",
+      "pedagogyNoteFa": "توانایی ثبت داده با چوب‌خط و خواندن مقدار یک دسته را مرور کن.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "کودک بدون محدودیت زمانی ردیف‌ها را کامل می‌کند.",
+      "audioScriptFa": "هر دسته را جدا می‌شماریم و تعدادش را ثبت می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "activityRoles": []
+    }
+  ]
+}

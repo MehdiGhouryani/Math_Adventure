@@ -17,7 +17,8 @@ sections={s["sectionNumber"]:set(s.get("skillIds",[])) for s in cm.get("sections
 skills={s["skillId"]:s for s in sg.get("skills",[])}
 specs=[
  ("g1-world3-equality-symbol-001",{"MA-G1-EQ-001","MA-G1-CNT-005"},[72,73,73,75,75],["compare_sets","equality_symbol","equality_symbol","equality_symbol","equality_symbol"]),
- ("g1-world3-number-eight-001",{"MA-G1-NUM-006"},[74,74,74,74],["combine_groups","count_objects","count_objects","combine_groups"])
+ ("g1-world3-number-eight-001",{"MA-G1-NUM-006"},[74,74,74,74],["combine_groups","count_objects","count_objects","combine_groups"]),
+ ("g1-world3-data-tally-001",{"MA-G1-DAT-001"},[76,76,76,76],["data_grid","data_grid","data_grid","data_grid"])
 ]
 canonical=["story","hands_on","visual_model","math_symbol","guided_practice","transfer","evidence"]
 stage_ids={"visual_model":"visual_representation","math_symbol":"language_symbol","guided_practice":"guided_practice","transfer":"learning_transfer"}
@@ -79,10 +80,16 @@ for lesson,allowed,pages,types in specs:
    if a["answerKey"]["expected"]!=expected or "≠" in json.dumps(a,ensure_ascii=False): fail(aid+": equality semantics/glyph invalid")
   elif t=="combine_groups":
    if p["firstCount"]+p["secondCount"]!=8 or a["answerKey"]["expected"]!=8 or 8 not in p["answerOptions"]: fail(aid+": number 8 must be 5+3")
+  elif t=="data_grid":
+   categories=p.get("categories",[]); target=next((x for x in categories if x.get("categoryId")==p.get("targetCategoryId")),None)
+   if p.get("visualMode")!="tally" or len(categories)!=4 or target is None: fail(aid+": tally chart needs four categories and a valid target")
+   if any(x.get("count") not in range(1,6) for x in categories) or len({x.get("categoryId") for x in categories})!=4: fail(aid+": tally categories must be unique and have counts 1 to 5")
+   if a["answerKey"].get("expected")!=target["count"] or target["count"] not in p.get("answerOptions",[]): fail(aid+": tally answer differs from requested row")
+   if "چوب‌خط" not in a["instruction"]["textFa"]: fail(aid+": tally instruction missing")
   elif t=="count_objects":
    if "objectCount" in p:
     if p["objectCount"]!=8 or a["answerKey"]["expected"]!=8 or 8 not in p["answerOptions"]: fail(aid+": number 8 count/number link invalid")
    else:
     ids=[o["id"] for o in p["objects"]]
     if len(ids)!=8 or len(set(ids))!=8 or set(ids)!=set(a["answerKey"]["expected"]): fail(aid+": eight countable unique objects required")
-print("World 3 Section 11 validated: 2 Draft lessons, 9 Activities, 14 canonical Stages; no Runtime leakage.")
+print("World 3 Section 11 validated: 3 Draft lessons, 13 Activities, 21 canonical Stages; no Runtime leakage.")
