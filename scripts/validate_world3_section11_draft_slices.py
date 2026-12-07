@@ -33,6 +33,8 @@ for lesson,allowed,pages,types in specs:
  if errs: fail(lesson+": StageMap schema "+errs[0].message)
  ss=stage.get("stages",[])
  if [s.get("key") for s in ss]!=canonical: fail(lesson+": canonical seven-stage order mismatch")
+ evidence_stage=next((s for s in ss if s.get("key")=="evidence"),None)
+ if evidence_stage is None or set(evidence_stage.get("skillIds",[]))!=allowed: fail(lesson+": evidence stage must summarize primary/supporting core skills")
  acts=cand.get("activities",[]); byid={a.get("activityId"):a for a in acts}
  if len(acts)!=len(pages) or len(byid)!=len(acts): fail(lesson+": activity count or IDs invalid")
  if set(byid)&runtime: fail(lesson+": candidate leaked into Pilot Pack")
