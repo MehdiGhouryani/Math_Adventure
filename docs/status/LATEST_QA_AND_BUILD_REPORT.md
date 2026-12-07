@@ -575,3 +575,10 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - نتیجهٔ 97/97 تست روی commit 65895591 فقط برای همان SHA معتبر است؛ اجرای جدید با تست اضافهٔ PatternConstructionBoard باید جداگانه PASS شود.
 
 **قید انتشار:** StageMap الگو و سایر StageMapها Draft-only هستند. ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37 و Room v5 بدون تغییرند.
+
+## گزارش QA — 2026-12-08 (World 3 entry)
+
+- Contracts run `47931651076` برای HEAD `92e9051318fcc5cd1976ad05e47a1712e811bc74`: **PASS**؛ validator اختصاصی World3، audit عمومی StageMap و سایر قراردادهای موجود عبور کردند.
+- Android JUnit run `47931351705` روی کد UI برابری: **PASS**؛ Lint در آخرین poll در حال اجرا بود. APKهای Debug/Release و Emulator instrumentation هنوز نباید PASS فرض شوند تا مرحله‌های آن‌ها صریحاً سبز شوند.
+- تست‌های Compose Board برای RTL، انتخاب = با TalkBack label و گزینهٔ کلامی نابرابر ثبت شده‌اند؛ اجرا روی Emulator pending است.
+- World2 و World3 Candidateها Draft-only هستند؛ Pilot Pack و Room schema v5 تغییر نکرده‌اند.

@@ -468,3 +468,14 @@
 
 - StageMap `g1-pattern-001` به schema 1.1 ارتقا یافت و برای تمام Activityهای Candidate/Runtime، `activityRoles` و `skillGrouping` صریح اضافه شد.
 - Contracts #47516606304 روی 826cfdd5 PASS؛ Android main job #47516606308 PASS؛ Emulator job 145663869873 در حال اجرا برای تست PatternConstructionBoard است.
+
+## 2026-12-08
+
+### Added
+- Initial World 3 Section 11 Drafts for equality/equality symbol and number 8 (5+3): 2 lessons, 9 Candidate Activities and 14 stages.
+- Typed `equality_symbol` interaction, native Compose board, accessible Persian labels, exact-choice evaluation and dedicated regression tests.
+- Independent World 3 Section 11 source-trace and Runtime-isolation validator, including a dedicated Contracts step.
+- World 3 Sections 11–15 execution plan and printed-page source review.
+
+### Preserved
+- Active World 1 Pilot Pack / v0.37, Progress and Room v5 remain unchanged. No World 2 or World 3 Draft content is released.

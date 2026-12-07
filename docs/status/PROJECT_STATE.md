@@ -412,3 +412,16 @@ AGP 9.3.3، Gradle 9.7.0، Kotlin 2.4.20، KSP 2.3.14، JDK 17، SDK Platform 37
 - `g1-pattern-001` StageMap دارای Skill Grouping و Activity Roles صریح است؛ Contracts #47516606304 PASS.
 - Android main build on 826cfdd5 PASS؛ Emulator job 145663869873 در حال اجرا؛ تست ساخت الگو پس از فعال‌سازی annotation منتظر اجرای نهایی است.
 - Emulator feedback accessibility قبلاً روی 65895591 با 97/97 PASS شده؛ این نتیجه فقط همان SHA را پوشش می‌دهد.
+
+## وضعیت دنیای ۲ و ورود به دنیای ۳ — 2026-12-08
+
+- World 2 اکنون ۱۸ درس Draft، ۸۲ Activity Candidate و ۱۲۶ Stage دارد؛ سه برش اندازه‌گیری/تقارن صفحه‌محور و Renderer typed اندازه‌گیری ثبت شده‌اند.
+- World 3 (Sections 11–15) با منبع C105، چاپ شانزدهم ۱۴۰۵، صفحه‌به‌صفحه طرح‌ریزی شد. ترتیب نمادها تثبیت است: = در Section11؛ > در صفحهٔ ۸۰ و < در صفحهٔ ۸۲؛ + در صفحهٔ ۸۶؛ − در صفحهٔ ۹۳؛ ده‌تایی/یکی در صفحهٔ ۱۰۲.
+- دو درس ابتدایی Section11 به‌صورت Draft ساخته شد: برابری/نماد مساوی (۵ Activity) و عدد ۸ با ساخت ۵+۳ (۴ Activity). مجموع جدید: ۲ درس، ۹ Candidate و ۱۴ Stage.
+- Renderer `equality_symbol` در Schema، Registry، Parser، validatorهای ساختار/پاسخ و Compose Board افزوده شده است؛ برچسب TalkBack «نماد مساوی» و عبارت کلامی نابرابر استفاده می‌شود.
+- Contracts و Validatorهای World2/World3 روی commit `92e9051318fcc5cd1976ad05e47a1712e811bc74` PASS شده‌اند؛ Android JUnit روی کد UI همین سری PASS است، Lint/APK/Emulator هنوز pending در آخرین بررسی.
+- Runtime فعال دست‌نخورده است: World1 release `world-1-0.37.0-draft-001`، ۷ درس/۴۱ Activity/۴۹ Stage، Room v5 و Progress. هیچ Draft به Release اضافه نشده است.
+- همهٔ تغییرات مستقیم روی `main` ثبت شده‌اند؛ branch یا PR جدیدی ایجاد نشده است.
+
+### ادامهٔ کار
+گام محتوایی بعدی: بستن Section11 (چوب‌خط/داده و فعالیت خط‌کش صفحه‌های ۷۶–۷۷) پس از بازبینی تصویری، سپس Section12 با ترتیب دقیق معرفی > و بعد < و عدد ۹=۵+۴. جمع + و تفریق − تا قبل از رسیدن به صفحات معرفی‌شان جلو آورده نشوند.

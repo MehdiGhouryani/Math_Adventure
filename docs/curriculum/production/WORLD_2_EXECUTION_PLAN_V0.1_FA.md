@@ -391,3 +391,9 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 3. تألیف Candidateهای صفحه‌محور برای اندازه‌گیری بخش‌های ۸ و ۱۰ و بازبینی Candidate مرتب‌سازی طول MEA-001.
 4. کنترل تقارن صفحهٔ ۶۸ بخش ۱۰ و جداسازی GEO-004 از NUM-005/CMP-001.
 5. اجرای Contracts و Android CI روی HEAD جدید؛ تمام Draftها بیرون از Runtime بمانند.
+
+## به‌روزرسانی اجرایی — 2026-12-08
+
+سه برش آخر صفحه‌محور World 2 اکنون ثبت شده‌اند: اندازه‌گیری با گیرهٔ هم‌اندازه در Section8 p55 (پنج Activity)، اندازه‌گیری با چینه در Section10 p66 (پنج Activity) و تقارن خطی Section10 p68 (چهار Activity). Renderer تایپ‌شدهٔ `measure_length` شامل Schema، Parser، Validator، Compose Board و تست RTL است. Validator مستقل Section10 نیز در Contracts قرار دارد.
+
+وضعیت ممیزی World 2: ۱۸ درس Draft، ۸۲ Activity Candidate و ۱۲۶ Stage. هیچ Candidateی به Pilot Pack فعال اضافه نشده است. گیت‌های باقی‌مانده: تصویربینی منبع، بازبینی آموزگار و QA دستگاهی.

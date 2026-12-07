@@ -70,7 +70,7 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [Section 7 repeat pattern Draft](vertical_slices/world-2-section-07/g1-world2-repeat-pattern-1-2-001/LESSON_DESIGN_SPEC_V0.1_FA.md) — پنج Activity مستقل برای PAT-001 با Source Trace صفحه‌به‌صفحه به صفحات ۴۶ و ۴۸.
 - [Section 9 symmetry Draft](vertical_slices/world-2-section-09/g1-world2-symmetry-five-001/LESSON_DESIGN_SPEC_V0.1_FA.md) — چهار Activity مستقل برای GEO-004 با Source Trace دقیق به صفحهٔ ۶۰.
 - Graph membershipهای CNT-001/Section 7، GEO-004/Section 9 و MEA-002/Sections 8 و 10 با شواهد PDF هماهنگ شدند؛ این اصلاح‌ها Activity evidence یا approval ایجاد نمی‌کنند.
-- ممیزی کیفیت کل World 2 اکنون ۱۵ درس Draft، ۶۸ Activity Candidate و ۱۰۵ Stage را کنترل می‌کند. هیچ‌یک به Pilot Pack یا Release فعال اضافه نشده‌اند.
+- ممیزی کیفیت کل World 2 اکنون ۱۸ درس Draft، ۸۲ Activity Candidate و ۱۲۶ Stage را کنترل می‌کند. هیچ‌یک به Pilot Pack یا Release فعال اضافه نشده‌اند.
 
 
 ## ورود به دنیای ۳ — 2026-12-08

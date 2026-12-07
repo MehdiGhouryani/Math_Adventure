@@ -39,3 +39,11 @@ Source Coverage، تقارن/تکمیل شکل را در بخش‌های ۶، ۹
 - این پیاده‌سازی فقط پیوستگی بازنمایی ۵+۱/۵+۲ و انتخاب نماد را تقویت می‌کند؛ به‌تنهایی پوشش منبع، تأیید آموزگار یا Mastery را ثابت نمی‌کند.
 ## ۶. معیار پذیرش
 هر Renderer جدید باید schema و parser، مدل دامنهٔ typed، evaluator پاسخ، Compose Board، reset/retry، semantics فارسی/TalkBack، RTL، Reduce Motion و تست پاسخ درست/نادرست/ناقص و مرزهای عددی داشته باشد. برای `compare_lengths` تست‌های ساختار، پاسخ صحیح/برابر/نادرست، RTL و انتخاب گزینه اضافه شده‌اند؛ اجرای CI روی HEAD جاری هنوز باید تأیید شود. یک پاسخ Activity نباید به‌تنهایی Mastery را نتیجه دهد.
+
+## ۷. MEA-002 اندازه‌گیری واحدمحور — پیاده‌سازی شد
+
+Renderer تایپ‌شدهٔ `measure_length` اکنون برای واحدهای هم‌اندازهٔ مجاز `paper_clip` و `linking_cube` پیاده‌سازی شده است. قرارداد Schema، مدل Prompt، Parser، Structure/Answer Validator، Board مستقل Compose، semantics مجزای TalkBack برای واحدهای تکرارشونده و تست RTL/حالت گزینهٔ غیرفعال افزوده شده‌اند. برش‌های Draft صفحه‌محور Section8 p55 و Section10 p66 هرکدام پنج Activity دارند.
+
+## ۸. Source Trace تقارن صفحهٔ ۶۸ Section 10
+
+چهار Activity تقارن `g1-world2-symmetry-line-001` به صفحهٔ چاپی ۶۸ Trace شده‌اند. Validator مستقل Section10 با نرمال‌سازی رقم فارسی و عربی اجرا می‌شود. هیچ‌یک از این Draftها در Pilot Pack نیستند؛ تأیید آموزگار و QA دستگاهی همچنان Release Gate است.

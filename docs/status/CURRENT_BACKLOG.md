@@ -417,3 +417,11 @@ scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم 
 - StageMap الگو به activityRoles/skillGrouping مجهز شد و تمام فعالیت‌های مسیر با Activity Catalog تطبیق داده شدند؛ Contracts #47516606304 PASS.
 - Android main job روی 826cfdd5 PASS؛ Emulator job 145663869873 در حال اجراست. تست فعال‌شدهٔ PatternConstructionBoard تا پایان همان job باز می‌ماند.
 - PASS قبلی 97/97 برای feedback accessibility روی 65895591 ثبت شده و به SHAهای بعدی تعمیم داده نمی‌شود.
+
+## وضعیت اجرایی — ۸ دسامبر ۲۰۲۶
+
+- World2: ۱۸ درس / ۸۲ Candidate / ۱۲۶ Stage؛ Renderer اندازه‌گیری واحدمحور و Draftهای صفحات چاپی ۵۵، ۶۶ و ۶۸ ثبت شده‌اند.
+- World3: نقشه و Source Review بخش‌های ۱۱ تا ۱۵؛ دو برش Draft در Section11 (برابری/نماد مساوی، عدد ۸ با ۵+۳) با ۹ Activity و ۱۴ Stage.
+- گیت بعدی: بازبینی تصویری و آموزگار صفحات ۷۶–۱۰۵؛ سپس تکمیل محتوای صفحه‌محور Section11 و ورود کنترل‌شده به Section12. برای Section12، < نباید پیش از مرحلهٔ صفحهٔ ۸۲ وارد شود.
+- Android CI کد برابری: JUnit موفق؛ Lint و تکمیل APK/Emulator در آخرین poll هنوز در حال اجراست.
+- Active Runtime و Room v5 ثابت‌اند؛ Draftهای World2/World3 همچنان خارج از Pilot Pack هستند.
