@@ -14,7 +14,7 @@ SPECS=[
  ("g1-world3-compare-language-001",[79]*5,{CMP,CNT},"compare_language"),
  ("g1-world3-greater-than-001",[80]*5,{CMP,CNT,EQ},"greater_than"),
  ("g1-world3-number-nine-001",[81]*4,{NUM,NUM7},"number_nine"),
- ("g1-world3-less-than-001",[82]*4,{CMP},"less_than"),
+ ("g1-world3-less-than-001",[82]*4,{CMP,CNT},"less_than"),
 ]
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
 def fail(m): raise SystemExit("FAIL: "+m)

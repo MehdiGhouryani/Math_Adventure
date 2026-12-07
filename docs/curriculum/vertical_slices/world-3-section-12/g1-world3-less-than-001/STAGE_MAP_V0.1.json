@@ -18,7 +18,8 @@
     "noteFa": "صفحهٔ چاپی 82 در مرجع نوشتاری پروژه پیشنهاد شده است؛ تطبیق تصویری PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز باز است."
   },
   "skillIds": [
-    "MA-G1-CMP-001"
+    "MA-G1-CMP-001",
+    "MA-G1-CNT-005"
   ],
   "objectiveFa": "کودک نشانه‌های < و > را پس از آموزش تدریجی تشخیص می‌دهد و رابطهٔ دو عدد را از چپ به راست می‌خواند.",
   "constraints": {
@@ -296,7 +297,8 @@
       "audioRequired": false,
       "activityIds": [],
       "skillIds": [
-        "MA-G1-CMP-001"
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
       ],
       "interaction": {
         "mode": "evidence_review"
