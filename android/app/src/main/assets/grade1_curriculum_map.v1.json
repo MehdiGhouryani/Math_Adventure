@@ -423,7 +423,10 @@
       "skillIds": [
         "MA-G1-CMP-001",
         "MA-G1-CNT-005",
+        "MA-G1-EQ-001",
+        "MA-G1-GEO-004",
         "MA-G1-NUM-006",
+        "MA-G1-NUM-007",
         "MA-G1-PAT-002",
         "MA-G1-MEA-001",
         "MA-G1-MEA-002"

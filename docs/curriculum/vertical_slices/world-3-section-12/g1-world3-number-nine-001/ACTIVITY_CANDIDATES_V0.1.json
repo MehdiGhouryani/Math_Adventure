@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-nine-001",
+  "noteFa": "عدد ۹ و ساخت ۵+۴. Draft-only؛ نیازمند تطبیق تصویری PDF چاپ ۱۴۰۵، تأیید آموزگار و QA مستقل است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-number-nine-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
+      ],
+      "objective": "عدد ۹ را با ساختن دو گروه پنج‌تایی و چهارتایی بساز.",
+      "instruction": {
+        "textFa": "پنج مهره را با چهار مهرهٔ دیگر در یک سینی بگذار؛ روی هم چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 4,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            8,
+            9,
+            10
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 9,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-nine-001-a1-h1",
+          "level": 1,
+          "textFa": "تعداد هر گروه را جداگانه ببین."
+        },
+        {
+          "hintId": "g1-world3-number-nine-001-a1-h2",
+          "level": 2,
+          "textFa": "پنج مهره و چهار مهرهٔ دیگر را با هم بشمار؛ هیچ‌کدام را جا نینداز."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پنج و چهار روی هم نه مهره می‌شوند.",
+        "incorrectTextFa": "دو گروه را از ابتدا بشمار و تعداد کل را پیدا کن.",
+        "explanationFa": "۹ را می‌توان با ۵ و ۴ ساخت؛ جابه‌جایی ترتیب گروه‌ها مقدار را تغییر نمی‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-nine-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای ساخت ۵+۴"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          81
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 81 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۱ ساخت عدد ۹ به شکل ۵+۴ و ترکیب‌های آن را پشتیبانی می‌کند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-nine-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "objective": "یک مجموعهٔ نه‌تایی را با نماد عدد ۹ پیوند بده.",
+      "instruction": {
+        "textFa": "همهٔ برگ‌ها را بشمار؛ کدام عدد تعداد آن‌ها را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 9,
+          "assetId": "leaf.token",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            8,
+            9,
+            10
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 9,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-nine-001-a2-h1",
+          "level": 1,
+          "textFa": "از ابتدای ردیف شروع کن و هر برگ را یک بار بشمار."
+        },
+        {
+          "hintId": "g1-world3-number-nine-001-a2-h2",
+          "level": 2,
+          "textFa": "پس از شمردن نه برگ، رقم متناظر را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نه برگ با نماد ۹ نشان داده می‌شود.",
+        "incorrectTextFa": "ردیف را منظم بشمار و مراقب دوباره‌شماری باش.",
+        "explanationFa": "نماد عدد باید با تعداد کل اشیا هماهنگ باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-nine-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ شمارشی برای نمایش مقدار نه"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          81
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 81 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۱ نمایش عدد ۹ و ساخت ۵+۴ را پشتیبانی می‌کند؛ تمرین شمارش و گزینه‌ها مستقل طراحی شده‌اند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-nine-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "objective": "نه شیء را منظم و بدون جاافتادگی یا دوباره‌شماری بشمار.",
+      "instruction": {
+        "textFa": "هر برگ را یک بار لمس کن تا همهٔ نه برگ شمرده شوند.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objects": [
+            {
+              "id": "nine-leaf-1",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-2",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-3",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-4",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-5",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-6",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-7",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-8",
+              "assetId": "leaf.token"
+            },
+            {
+              "id": "nine-leaf-9",
+              "assetId": "leaf.token"
+            }
+          ],
+          "layoutVariant": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "nine-leaf-1",
+          "nine-leaf-2",
+          "nine-leaf-3",
+          "nine-leaf-4",
+          "nine-leaf-5",
+          "nine-leaf-6",
+          "nine-leaf-7",
+          "nine-leaf-8",
+          "nine-leaf-9"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-nine-001-a3-h1",
+          "level": 1,
+          "textFa": "از ردیف بالا شروع کن و به ترتیب جلو برو."
+        },
+        {
+          "hintId": "g1-world3-number-nine-001-a3-h2",
+          "level": 2,
+          "textFa": "پس از لمس هر برگ، آن را دوباره انتخاب نکن؛ تا برگ نهم ادامه بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "هر نه برگ را دقیقاً یک بار شمردی.",
+        "incorrectTextFa": "برگ‌های جاافتاده را پیدا کن و مراقب انتخاب دوبارهٔ یک برگ باش.",
+        "explanationFa": "شمارش منظم کمک می‌کند تعداد کل درست به دست بیاید."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-nine-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ شمارشی برای شمارش منظم"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          81
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 81 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۱ عدد ۹ را با بازنمایی دیداری پیوند می‌دهد؛ چیدمان و داده‌ها تألیفی‌اند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-nine-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
+      ],
+      "objective": "عدد ۹ را با ساختن دو گروه پنج‌تایی و چهارتایی بساز.",
+      "instruction": {
+        "textFa": "چهار نشان در یک جعبه و پنج نشان در جعبهٔ دیگر است؛ همه با هم چند نشان‌اند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 4,
+          "secondCount": 5,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            8,
+            9,
+            10
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 9,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-nine-001-a4-h1",
+          "level": 1,
+          "textFa": "تعداد هر گروه را جداگانه ببین."
+        },
+        {
+          "hintId": "g1-world3-number-nine-001-a4-h2",
+          "level": 2,
+          "textFa": "پنج مهره و چهار مهرهٔ دیگر را با هم بشمار؛ هیچ‌کدام را جا نینداز."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ پنج و چهار روی هم نه مهره می‌شوند.",
+        "incorrectTextFa": "دو گروه را از ابتدا بشمار و تعداد کل را پیدا کن.",
+        "explanationFa": "۹ را می‌توان با ۵ و ۴ ساخت؛ جابه‌جایی ترتیب گروه‌ها مقدار را تغییر نمی‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-nine-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای ساخت ۵+۴"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          81
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 81 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. انتقال ساخت ۵+۴ به نمایش با ترتیب گروه‌های جابه‌جا شده؛ مجموع همچنان ۹ است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}

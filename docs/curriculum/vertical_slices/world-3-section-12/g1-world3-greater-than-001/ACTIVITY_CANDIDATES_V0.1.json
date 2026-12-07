@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-greater-than-001",
+  "noteFa": "معرفی نشانهٔ بزرگ‌تر از. Draft-only؛ نیازمند تطبیق تصویری PDF چاپ ۱۴۰۵، تأیید آموزگار و QA مستقل است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-greater-than-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "کدام دسته مهرهٔ بیشتری دارد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 3,
+          "rightCount": 5,
+          "assetId": "bead.teal",
+          "leftLabelFa": "سه مهره",
+          "rightLabelFa": "پنج مهره",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-greater-than-001-a1-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-greater-than-001-a1-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-greater-than-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          80
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 80 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۰ پس از تجربهٔ کلامی مقایسه، به نماد > می‌رسد. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-greater-than-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "EqualitySymbolBoard",
+        "EqualSetsBoard",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "نماد مساویِ آموخته‌شده را برای دو مقدار برابر تشخیص بده.",
+      "instruction": {
+        "textFa": "دو گروه هر کدام چهار مهره دارند؛ کدام نشانه برابری آن‌ها را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "equality_symbol",
+        "promptData": {
+          "leftCount": 4,
+          "rightCount": 4,
+          "assetId": "bead.teal",
+          "leftLabelFa": "چهار مهره",
+          "rightLabelFa": "چهار مهره",
+          "answerOptions": [
+            "equal",
+            "different"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-greater-than-001-a2-h1",
+          "level": 1,
+          "textFa": "تعداد هر دو دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-greater-than-001-a2-h2",
+          "level": 2,
+          "textFa": "هر دو دسته چهار مهره دارند؛ دنبال نشانهٔ برابری بگرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو مقدار برابرند و با = نشان داده می‌شوند.",
+        "incorrectTextFa": "دو دسته را دوباره بشمار و مقدارهایشان را مقایسه کن.",
+        "explanationFa": "نماد = می‌گوید مقدار سمت چپ و راست برابر است؛ اینجا نماد نابرابری آموزش داده نمی‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-greater-than-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای نمایش دو مقدار برابر"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          80
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 80 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۰ نشانهٔ > را در کنار = به کار می‌برد؛ این Activity فقط نماد مساویِ آموخته‌شده را مرور می‌کند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-greater-than-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "objective": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+      "instruction": {
+        "textFa": "برای نشان‌دادن اینکه عدد سمت چپ از عدد سمت راست بیشتر است، کدام نشانه را انتخاب می‌کنی؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "در سینی سمت چپ ۵ مهره و در سینی سمت راست ۳ مهره قرار دارد.",
+          "questionFa": "برای نشان‌دادن اینکه عدد سمت چپ از عدد سمت راست بیشتر است، کدام نشانه را انتخاب می‌کنی؟",
+          "options": [
+            {
+              "optionId": "greater_than",
+              "labelFa": "۵ از ۳ بیشتر است",
+              "visualType": "greater_than"
+            },
+            {
+              "optionId": "equal",
+              "labelFa": "۵ و ۳ برابرند",
+              "visualType": "equal"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "greater_than",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-greater-than-001-a3-h1",
+          "level": 1,
+          "textFa": "اول دو عدد را بخوان و مشخص کن کدام مقدار بیشتر است."
+        },
+        {
+          "hintId": "g1-world3-greater-than-001-a3-h2",
+          "level": 2,
+          "textFa": "رابطه را از عدد سمت چپ به عدد سمت راست بخوان؛ جهت بازشدگی نشانه را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نشانهٔ مناسب را انتخاب کردی.",
+        "incorrectTextFa": "به ترتیب دو عدد و جهت نشانه توجه کن؛ سپس دوباره بخوان.",
+        "explanationFa": "نشانه باید همان رابطه‌ای را نشان دهد که میان دو مقدار برقرار است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-greater-than-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          80
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 80 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۰ نشانهٔ > را پیشنهاد می‌کند؛ نشانهٔ < عمداً در این درس وجود ندارد. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-greater-than-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "objective": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+      "instruction": {
+        "textFa": "کدام نشانه رابطهٔ ۷ و ۴ را درست نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "در قفسهٔ اول ۷ کتاب و در قفسهٔ دوم ۴ کتاب است.",
+          "questionFa": "کدام نشانه رابطهٔ ۷ و ۴ را درست نشان می‌دهد؟",
+          "options": [
+            {
+              "optionId": "greater_than",
+              "labelFa": "۷ از ۴ بیشتر است",
+              "visualType": "greater_than"
+            },
+            {
+              "optionId": "equal",
+              "labelFa": "۷ و ۴ برابرند",
+              "visualType": "equal"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "greater_than",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-greater-than-001-a4-h1",
+          "level": 1,
+          "textFa": "اول دو عدد را بخوان و مشخص کن کدام مقدار بیشتر است."
+        },
+        {
+          "hintId": "g1-world3-greater-than-001-a4-h2",
+          "level": 2,
+          "textFa": "رابطه را از عدد سمت چپ به عدد سمت راست بخوان؛ جهت بازشدگی نشانه را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نشانهٔ مناسب را انتخاب کردی.",
+        "incorrectTextFa": "به ترتیب دو عدد و جهت نشانه توجه کن؛ سپس دوباره بخوان.",
+        "explanationFa": "نشانه باید همان رابطه‌ای را نشان دهد که میان دو مقدار برقرار است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-greater-than-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          80
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 80 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. تمرین با عددهای تازه، نشانهٔ > را تثبیت می‌کند؛ < هنوز به صفحهٔ ۸۲ موکول است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-greater-than-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "objective": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+      "instruction": {
+        "textFa": "برای خواندن رابطهٔ تعداد دو جعبه، کدام نشانه مناسب است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "در جعبهٔ آبی ۶ نشان و در جعبهٔ سبز ۲ نشان است.",
+          "questionFa": "برای خواندن رابطهٔ تعداد دو جعبه، کدام نشانه مناسب است؟",
+          "options": [
+            {
+              "optionId": "greater_than",
+              "labelFa": "۶ از ۲ بیشتر است",
+              "visualType": "greater_than"
+            },
+            {
+              "optionId": "equal",
+              "labelFa": "۶ و ۲ برابرند",
+              "visualType": "equal"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "greater_than",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-greater-than-001-a5-h1",
+          "level": 1,
+          "textFa": "اول دو عدد را بخوان و مشخص کن کدام مقدار بیشتر است."
+        },
+        {
+          "hintId": "g1-world3-greater-than-001-a5-h2",
+          "level": 2,
+          "textFa": "رابطه را از عدد سمت چپ به عدد سمت راست بخوان؛ جهت بازشدگی نشانه را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نشانهٔ مناسب را انتخاب کردی.",
+        "incorrectTextFa": "به ترتیب دو عدد و جهت نشانه توجه کن؛ سپس دوباره بخوان.",
+        "explanationFa": "نشانه باید همان رابطه‌ای را نشان دهد که میان دو مقدار برقرار است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-greater-than-001-a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          80
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 80 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. انتقال به زمینهٔ تازهٔ نشان‌ها؛ هیچ نماد کمتر از در Candidate این درس درج نشده است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}

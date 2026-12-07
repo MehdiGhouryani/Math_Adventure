@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-greater-than-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      12
+    ],
+    "printedPages": [
+      80
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی 80 در مرجع نوشتاری پروژه پیشنهاد شده است؛ تطبیق تصویری PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-CMP-001",
+    "MA-G1-CNT-005",
+    "MA-G1-EQ-001"
+  ],
+  "objectiveFa": "کودک پس از مقایسهٔ کلامی و دیداری، نشانهٔ > را برای نشان‌دادن بزرگ‌تر بودن مقدار سمت چپ نسبت به مقدار سمت راست انتخاب می‌کند؛ < در این درس وارد نمی‌شود.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک مسئله را در موقعیتی آشنا می‌بیند و دربارهٔ هدف درس فکر می‌کند.",
+      "experienceFa": "راهنمای داستان یک موقعیت کوتاه و قابل مشاهده را مطرح می‌کند؛ هنوز پاسخ سنجشی ثبت نمی‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "ماجرای تازه",
+      "narrativeFa": "راهنمای داستان یک موقعیت کوتاه و قابل مشاهده را مطرح می‌کند؛ هنوز پاسخ سنجشی ثبت نمی‌شود.",
+      "childPromptFa": "به داستان نگاه کن و برای شروع آماده شو.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "محتوا و داده‌ها Draft هستند و به بازبینی آموزگار نیاز دارند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "کنترل ساده، RTL، بدون زمان‌سنج و امکان استفاده از دو سطح راهنما.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک مفهوم را با اشیای واقعی و گفت‌وگوی آموزگار تجربه می‌کند.",
+      "experienceFa": "کودک با مهره، کارت یا اشیای واقعی کار می‌کند؛ این تجربه بیرون از اپ انجام می‌شود.",
+      "components": [
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با دست‌های خودت امتحان کن",
+      "narrativeFa": "کودک با مهره، کارت یا اشیای واقعی کار می‌کند؛ این تجربه بیرون از اپ انجام می‌شود.",
+      "childPromptFa": "اشیا را روی میز بچین و با صدای بلند توضیح بده.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "دست‌ورزی واقعی بیرون از اپ انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "اشیای فیزیکی؛ بدون Tap یا ذخیرهٔ پاسخ در اپ.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک رابطه یا مقدار هدف را در یک مدل دیداری تشخیص می‌دهد.",
+      "experienceFa": "یک یا چند Activity با برد دیداری موجود، رابطه را پیش از نماد رسمی نمایش می‌دهد.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-greater-than-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-greater-than-001-a1",
+          "role": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+          "skillIds": [
+            "MA-G1-CMP-001",
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "hookTitleFa": "مدل را ببین",
+      "narrativeFa": "یک یا چند Activity با برد دیداری موجود، رابطه را پیش از نماد رسمی نمایش می‌دهد.",
+      "childPromptFa": "به مدل نگاه کن و پاسخ مناسب را انتخاب کن.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "محتوا و داده‌ها Draft هستند و به بازبینی آموزگار نیاز دارند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کنترل ساده، RTL، بدون زمان‌سنج و امکان استفاده از دو سطح راهنما.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک مفهوم دیداری را به واژه یا نماد ریاضی پیوند می‌دهد.",
+      "experienceFa": "نماد تنها پس از مدل دیداری/عینی و مطابق صفحهٔ مجاز کتاب معرفی می‌شود.",
+      "components": [
+        "StoryChoiceBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-greater-than-001-a2",
+        "g1-world3-greater-than-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005",
+        "MA-G1-CMP-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-greater-than-001-a2",
+          "role": "نماد مساویِ آموخته‌شده را برای دو مقدار برابر تشخیص بده.",
+          "skillIds": [
+            "MA-G1-EQ-001",
+            "MA-G1-CNT-005"
+          ]
+        },
+        {
+          "activityId": "g1-world3-greater-than-001-a3",
+          "role": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+          "skillIds": [
+            "MA-G1-CMP-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "نشانه را بشناس",
+      "narrativeFa": "نماد تنها پس از مدل دیداری/عینی و مطابق صفحهٔ مجاز کتاب معرفی می‌شود.",
+      "childPromptFa": "نشانهٔ مناسب را انتخاب کن.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "محتوا و داده‌ها Draft هستند و به بازبینی آموزگار نیاز دارند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کنترل ساده، RTL، بدون زمان‌سنج و امکان استفاده از دو سطح راهنما.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد آموخته‌شده را با داده‌های تازه و دو سطح راهنما تمرین می‌کند.",
+      "experienceFa": "Activity تازه همان مهارت را با مقدار یا چینش متفاوت می‌سنجد.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-greater-than-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-greater-than-001-a4",
+          "role": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+          "skillIds": [
+            "MA-G1-CMP-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "خودت تمرین کن",
+      "narrativeFa": "Activity تازه همان مهارت را با مقدار یا چینش متفاوت می‌سنجد.",
+      "childPromptFa": "این بار خودت پاسخ را پیدا کن.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "محتوا و داده‌ها Draft هستند و به بازبینی آموزگار نیاز دارند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کنترل ساده، RTL، بدون زمان‌سنج و امکان استفاده از دو سطح راهنما.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد را در یک موقعیت یا چیدمان تازه به کار می‌برد.",
+      "experienceFa": "داده و زمینه عوض می‌شوند اما مهارت هدف و سطح دشواری حفظ می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-greater-than-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-greater-than-001-a5",
+          "role": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+          "skillIds": [
+            "MA-G1-CMP-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "در موقعیت تازه امتحان کن",
+      "narrativeFa": "داده و زمینه عوض می‌شوند اما مهارت هدف و سطح دشواری حفظ می‌شود.",
+      "childPromptFa": "همان راهبرد را در این موقعیت تازه به کار ببر.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "محتوا و داده‌ها Draft هستند و به بازبینی آموزگار نیاز دارند.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "کنترل ساده، RTL، بدون زمان‌سنج و امکان استفاده از دو سطح راهنما.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "پاسخ‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "experienceFa": "آموزگار می‌تواند کیفیت راهبرد و خطاهای تکرارشونده را مرور کند.",
+      "components": [
+        "ActivityEvidenceReview"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "آنچه یاد گرفتی مرور کن",
+      "narrativeFa": "آموزگار می‌تواند کیفیت راهبرد و خطاهای تکرارشونده را مرور کند.",
+      "childPromptFa": "با کمک آموزگار پاسخ‌ها را مرور کن.",
+      "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "جایگاه دیداری یا شتاب نباید جای فهم مقدار و رابطه را بگیرد.",
+      "pedagogyNoteFa": "مرور شواهد تازهٔ سنجشی یا Mastery خودکار تولید نمی‌کند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "فقط مرور شواهد موجود؛ بدون Activity جدید.",
+      "audioScriptFa": "به موقعیت نگاه کن و با راهنمایی کوتاه تمرین را انجام بده.",
+      "accessibilityFa": "RTL، متن فارسی روشن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون محدودیت زمانی و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

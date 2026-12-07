@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-less-than-001",
+  "noteFa": "معرفی نشانهٔ کوچک‌تر از. Draft-only؛ نیازمند تطبیق تصویری PDF چاپ ۱۴۰۵، تأیید آموزگار و QA مستقل است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-less-than-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "کدام دسته ستارهٔ بیشتری دارد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 3,
+          "rightCount": 6,
+          "assetId": "bead.teal",
+          "leftLabelFa": "سه ستاره",
+          "rightLabelFa": "شش ستاره",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-less-than-001-a1-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-less-than-001-a1-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-less-than-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          82
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 82 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۸۲ انتخاب میان < و > را در مقایسهٔ عددها وارد می‌کند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-less-than-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "objective": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+      "instruction": {
+        "textFa": "کدام نشانه نشان می‌دهد عدد سمت چپ از عدد سمت راست کوچک‌تر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "روی کارت اول عدد ۴ و روی کارت دوم عدد ۷ نوشته شده است.",
+          "questionFa": "کدام نشانه نشان می‌دهد عدد سمت چپ از عدد سمت راست کوچک‌تر است؟",
+          "options": [
+            {
+              "optionId": "less_than",
+              "labelFa": "۴ از ۷ کوچک‌تر است",
+              "visualType": "less_than"
+            },
+            {
+              "optionId": "greater_than",
+              "labelFa": "۴ از ۷ بزرگ‌تر است",
+              "visualType": "greater_than"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "less_than",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-less-than-001-a2-h1",
+          "level": 1,
+          "textFa": "اول دو عدد را بخوان و مشخص کن کدام مقدار بیشتر است."
+        },
+        {
+          "hintId": "g1-world3-less-than-001-a2-h2",
+          "level": 2,
+          "textFa": "رابطه را از عدد سمت چپ به عدد سمت راست بخوان؛ جهت بازشدگی نشانه را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نشانهٔ مناسب را انتخاب کردی.",
+        "incorrectTextFa": "به ترتیب دو عدد و جهت نشانه توجه کن؛ سپس دوباره بخوان.",
+        "explanationFa": "نشانه باید همان رابطه‌ای را نشان دهد که میان دو مقدار برقرار است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-less-than-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          82
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 82 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. نماد < در صفحهٔ مقرر وارد می‌شود؛ پیش از این فعالیت در درس بزرگ‌تر از استفاده نشده است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-less-than-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "objective": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+      "instruction": {
+        "textFa": "کدام نشانه رابطهٔ این دو عدد را درست نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "روی کارت سمت چپ ۲ و روی کارت سمت راست ۸ قرار دارد.",
+          "questionFa": "کدام نشانه رابطهٔ این دو عدد را درست نشان می‌دهد؟",
+          "options": [
+            {
+              "optionId": "less_than",
+              "labelFa": "۲ از ۸ کوچک‌تر است",
+              "visualType": "less_than"
+            },
+            {
+              "optionId": "greater_than",
+              "labelFa": "۲ از ۸ بزرگ‌تر است",
+              "visualType": "greater_than"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "less_than",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-less-than-001-a3-h1",
+          "level": 1,
+          "textFa": "اول دو عدد را بخوان و مشخص کن کدام مقدار بیشتر است."
+        },
+        {
+          "hintId": "g1-world3-less-than-001-a3-h2",
+          "level": 2,
+          "textFa": "رابطه را از عدد سمت چپ به عدد سمت راست بخوان؛ جهت بازشدگی نشانه را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نشانهٔ مناسب را انتخاب کردی.",
+        "incorrectTextFa": "به ترتیب دو عدد و جهت نشانه توجه کن؛ سپس دوباره بخوان.",
+        "explanationFa": "نشانه باید همان رابطه‌ای را نشان دهد که میان دو مقدار برقرار است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-less-than-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          82
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 82 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. تمرین جهت‌خوانی با عددهای متفاوت برای جلوگیری از وارونگی علامت طراحی شده است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-less-than-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "StoryProblemScene",
+        "StoryChoiceBoard"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001"
+      ],
+      "objective": "نشانهٔ مقایسه را با رابطهٔ مقدارهای دو عدد پیوند بده.",
+      "instruction": {
+        "textFa": "برای مقایسهٔ تعداد دو سبد، کدام نشانه درست است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "story_choice",
+        "promptData": {
+          "storyFa": "در سبد اول ۳ توپ و در سبد دوم ۵ توپ قرار دارد.",
+          "questionFa": "برای مقایسهٔ تعداد دو سبد، کدام نشانه درست است؟",
+          "options": [
+            {
+              "optionId": "less_than",
+              "labelFa": "۳ از ۵ کوچک‌تر است",
+              "visualType": "less_than"
+            },
+            {
+              "optionId": "greater_than",
+              "labelFa": "۳ از ۵ بزرگ‌تر است",
+              "visualType": "greater_than"
+            }
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "less_than",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-less-than-001-a4-h1",
+          "level": 1,
+          "textFa": "اول دو عدد را بخوان و مشخص کن کدام مقدار بیشتر است."
+        },
+        {
+          "hintId": "g1-world3-less-than-001-a4-h2",
+          "level": 2,
+          "textFa": "رابطه را از عدد سمت چپ به عدد سمت راست بخوان؛ جهت بازشدگی نشانه را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "نشانهٔ مناسب را انتخاب کردی.",
+        "incorrectTextFa": "به ترتیب دو عدد و جهت نشانه توجه کن؛ سپس دوباره بخوان.",
+        "explanationFa": "نشانه باید همان رابطه‌ای را نشان دهد که میان دو مقدار برقرار است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-less-than-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          82
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 82 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. انتقال به موقعیت داستانی تازه؛ پاسخ همچنان به جهت دو مقدار وابسته است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}

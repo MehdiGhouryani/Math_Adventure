@@ -2229,4 +2229,31 @@ class DomainActivityBoardsTest {
         composeRule.runOnIdle { assertTrue(openedReview) }
     }
 
+
+    @Test
+    fun greaterAndLessComparisonSymbolsExposeReadableAccessibleChoices() {
+        var answer: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    StoryChoiceBoard(
+                        storyFa = "روی کارت اول عدد ۵ و روی کارت دوم عدد ۳ نوشته شده است.",
+                        questionFa = "کدام نشانه بزرگ‌تر بودن عدد سمت چپ را نشان می‌دهد؟",
+                        options = listOf(
+                            StoryChoiceOption("greater", "۵ از ۳ بزرگ‌تر است", "greater_than"),
+                            StoryChoiceOption("less", "۳ از ۵ کوچک‌تر است", "less_than"),
+                        ),
+                        enabled = true,
+                        onSelect = { answer = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("۵ از ۳ بزرگ‌تر است").assertExists().performClick()
+        composeRule.onNodeWithContentDescription(">، ۵ از ۳ بزرگ‌تر است").assertExists()
+        composeRule.onNodeWithContentDescription("<، ۳ از ۵ کوچک‌تر است").assertExists()
+        composeRule.runOnIdle { assertEquals("greater", answer) }
+    }
+
 }

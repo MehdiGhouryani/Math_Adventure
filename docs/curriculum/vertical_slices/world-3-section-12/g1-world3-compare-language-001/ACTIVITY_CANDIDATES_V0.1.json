@@ -1,0 +1,454 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-compare-language-001",
+  "noteFa": "مقایسهٔ کلامی: بیشتر، کمتر و برابر. Draft-only؛ نیازمند تطبیق تصویری PDF چاپ ۱۴۰۵، تأیید آموزگار و QA مستقل است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-compare-language-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "کدام دسته برگ بیشتری دارد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 3,
+          "rightCount": 4,
+          "assetId": "bead.teal",
+          "leftLabelFa": "سه برگ",
+          "rightLabelFa": "چهار برگ",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-compare-language-001-a1-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-compare-language-001-a1-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-compare-language-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          79
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 79 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. صفحهٔ چاپی ۷۹ مقایسهٔ دسته‌ها و تشخیص مقدار کمتر/بیشتر را آغاز می‌کند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-compare-language-001-a2",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "کدام دسته مهرهٔ بیشتری دارد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 5,
+          "rightCount": 3,
+          "assetId": "bead.teal",
+          "leftLabelFa": "پنج مهره",
+          "rightLabelFa": "سه مهره",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "left_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-compare-language-001-a2-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-compare-language-001-a2-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-compare-language-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          79
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 79 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. چیدمان برعکس شده است تا کودک مقدار را به جای سمت صفحه مبنا قرار دهد. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-compare-language-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "آیا تعداد دو دسته برابر است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 4,
+          "rightCount": 4,
+          "assetId": "bead.teal",
+          "leftLabelFa": "چهار ستاره",
+          "rightLabelFa": "چهار قلب",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-compare-language-001-a3-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-compare-language-001-a3-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-compare-language-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          79
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 79 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. این تمرین واژهٔ برابر را در کنار بیشتر و کمتر تثبیت می‌کند. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-compare-language-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "کدام دسته دکمهٔ بیشتری دارد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 2,
+          "rightCount": 5,
+          "assetId": "bead.teal",
+          "leftLabelFa": "دو دکمه",
+          "rightLabelFa": "پنج دکمه",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "right_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-compare-language-001-a4-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-compare-language-001-a4-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-compare-language-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          79
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 79 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. در تمرین هدایت‌شده پاسخ با شمارش منظم و بازبینی رابطه بررسی می‌شود. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-compare-language-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "PairingBoard",
+        "EqualSetsBoard",
+        "CompareSetsPanel",
+        "QuantityComparison"
+      ],
+      "skillIds": [
+        "MA-G1-CMP-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو دسته را با تناظر یا شمارش منظم مقایسه کن و رابطهٔ مقدارها را تشخیص بده.",
+      "instruction": {
+        "textFa": "کدام ظرف نشان بیشتری دارد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 5,
+          "rightCount": 4,
+          "assetId": "bead.teal",
+          "leftLabelFa": "پنج نشان در سبد",
+          "rightLabelFa": "چهار نشان در جعبه",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "left_more",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-compare-language-001-a5-h1",
+          "level": 1,
+          "textFa": "اعضای دو دسته را روبه‌روی هم جفت کن یا هر دسته را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-compare-language-001-a5-h2",
+          "level": 2,
+          "textFa": "به تعداد باقی‌مانده و جای جفت‌نشده‌ها توجه کن؛ سمت صفحه معیار نیست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "رابطهٔ دو دسته را درست پیدا کردی.",
+        "incorrectTextFa": "دسته‌ها را دوباره بررسی کن؛ هر عضو را فقط یک بار بشمار.",
+        "explanationFa": "تعداد و تناظر یک‌به‌یک نشان می‌دهد کدام دسته بیشتر، کمتر یا برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-compare-language-001-a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی برای مقایسهٔ دو دسته"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          79
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 79 در مرجع نوشتاری پروژه برای این هدف ثبت شده است؛ تطبیق تصویری مستقیم با PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز تأیید نشده است. زمینهٔ تازهٔ ظرف‌ها انتقال نزدیک همان مهارت مقایسه است. مثال‌ها، داده‌ها، پرسش‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و متن یا تمرین کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}
