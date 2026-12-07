@@ -6,6 +6,7 @@ from jsonschema import Draft202012Validator
 R=Path(__file__).resolve().parents[1]
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
 def fail(m): raise SystemExit("FAIL: "+m)
+def normalize_digits(value): return value.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩","01234567890123456789"))
 stage_schema=Draft202012Validator(load(R/"contracts/lesson-stage-map.schema.json"))
 activity_schema=Draft202012Validator(load(R/"contracts/activity.schema.json"))
 cm=load(R/"android/app/src/main/assets/grade1_curriculum_map.v1.json")
@@ -61,7 +62,7 @@ for lesson,allowed,pages,types in specs:
   if errs: fail(aid+": Activity schema "+errs[0].message)
   tr=a.get("sourceTrace",{})
   if tr.get("sectionNumbers")!=[11] or tr.get("printedPages")!=[pages[i]] or tr.get("sourceType")!="original_product_content": fail(aid+": exact page-level original-content Source Trace required")
-  if str(pages[i]) not in tr.get("note",""): fail(aid+": Source Trace note missing printed page")
+  if str(pages[i]) not in normalize_digits(tr.get("note","")): fail(aid+": Source Trace note missing printed page")
   ins=a.get("instruction",{}).get("textFa","")
   if not ins or len(ins)>140 or ins in instructions: fail(aid+": concise unique child instruction required")
   instructions.add(ins)
