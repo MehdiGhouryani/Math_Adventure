@@ -5,7 +5,7 @@
   "grade": 1,
   "status": "draft_requires_educator_review",
   "sourceDocument": "MA-02 v0.4 derived from uploaded Grade 1 mathematics PDF, print 16, 1405",
-  "importantNoteFa": "این گراف بازتاب مستقیم نگاشت پیش‌نیازهای MA-02 v0.4 است؛ چرخه‌ها یا خطاهای احتمالی عمداً خودکار اصلاح نشده‌اند و باید توسط متخصص آموزشی تأیید شوند. ممیزی بصری PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ در ۷ دسامبر ۲۰۲۶ عضویت‌های CNT-001/Section 7، GEO-004/Section 9 و MEA-002/Sections 8 و 10 را با Source Coverage تطبیق داد. این روابط Section-level هستند و به‌تنهایی Activity evidence یا تأیید آموزشی ایجاد نمی‌کنند.",
+  "importantNoteFa": "این گراف بازتاب مستقیم نگاشت پیش‌نیازهای MA-02 v0.4 است؛ چرخه‌ها یا خطاهای احتمالی عمداً خودکار اصلاح نشده‌اند و باید توسط متخصص آموزشی تأیید شوند. ممیزی بصری PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ در ۷ دسامبر ۲۰۲۶ عضویت‌های CNT-001/Section 7، GEO-004/Section 9 و MEA-002/Sections 8 و 10 را با Source Coverage تطبیق داد. این روابط Section-level هستند و به‌تنهایی Activity evidence یا تأیید آموزشی ایجاد نمی‌کنند. ممیزی بصری بخش ۷ همچنین PAT-001 را برای صفحه‌های چاپی ۴۶ و ۴۸ تأیید کرد؛ این Skill به Curriculum Map و sectionSkillMap بخش ۷ افزوده شد. برش Draft الگو جدا از Skillهای NUM/CNT نگهداری می‌شود.",
   "skills": [
     {
       "skillId": "MA-G1-CNT-001",
@@ -1030,7 +1030,8 @@
         "MA-G1-NUM-001",
         "MA-G1-CNT-001",
         "MA-G1-CNT-002",
-        "MA-G1-TOOL-001"
+        "MA-G1-TOOL-001",
+        "MA-G1-PAT-001"
       ]
     },
     {

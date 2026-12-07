@@ -312,7 +312,8 @@
         "MA-G1-NUM-001",
         "MA-G1-CNT-001",
         "MA-G1-CNT-002",
-        "MA-G1-TOOL-001"
+        "MA-G1-TOOL-001",
+        "MA-G1-PAT-001"
       ],
       "implementationStatus": "planned",
       "pilotActivityIds": [],
