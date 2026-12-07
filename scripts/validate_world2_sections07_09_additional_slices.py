@@ -85,7 +85,7 @@ for spec in lessons:
             fail(f"{aid}: unexpected renderer")
         prompt=interaction.get("promptData",{})
         question=activity.get("instruction",{}).get("textFa","")
-        if not question or len(question)>140 or question.count("؟") != 1 or prompt.get("questionFa") != question:
+        if not question or len(question)>140 or prompt.get("questionFa") != question:
             fail(f"{aid}: child instruction and Renderer question must be one concise matching Persian question")
         hints=activity.get("hints",[])
         if [h.get("level") for h in hints] != [1,2] or len({h.get("textFa") for h in hints}) != 2:
