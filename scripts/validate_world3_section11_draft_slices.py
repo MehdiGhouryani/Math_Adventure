@@ -18,8 +18,8 @@ sections={s["sectionNumber"]:set(s.get("skillIds",[])) for s in cm.get("sections
 skills={s["skillId"]:s for s in sg.get("skills",[])}
 specs=[
  ("g1-world3-equality-symbol-001",{"MA-G1-EQ-001","MA-G1-CNT-005"},[72,73,73,75,75],["compare_sets","equality_symbol","equality_symbol","equality_symbol","equality_symbol"]),
- ("g1-world3-number-eight-001",{"MA-G1-NUM-006"},[74,74,74,74],["combine_groups","count_objects","count_objects","combine_groups"]),
- ("g1-world3-data-tally-001",{"MA-G1-DAT-001"},[76,76,76,76],["data_grid","data_grid","data_grid","data_grid"])
+ ("g1-world3-number-eight-001",{"MA-G1-NUM-006","MA-G1-NUM-007"},[74,74,74,74],["combine_groups","count_objects","count_objects","combine_groups"]),
+ ("g1-world3-data-tally-001",{"MA-G1-DAT-001","MA-G1-DAT-002"},[76,76,76,76],["data_grid","data_grid","data_grid","data_grid"])
 ]
 canonical=["story","hands_on","visual_model","math_symbol","guided_practice","transfer","evidence"]
 stage_ids={"visual_model":"visual_representation","math_symbol":"language_symbol","guided_practice":"guided_practice","transfer":"learning_transfer"}

@@ -13,7 +13,8 @@
         "QuantityModel"
       ],
       "skillIds": [
-        "MA-G1-NUM-006"
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
       ],
       "objective": "مقدار هشت را با ترکیب پنج مهره و سه مهرهٔ دیگر بساز.",
       "instruction": {
@@ -299,7 +300,8 @@
         "QuantityModel"
       ],
       "skillIds": [
-        "MA-G1-NUM-006"
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
       ],
       "objective": "ساخت مقدار هشت به شکل پنج و سه را در زمینه‌ای تازه به کار ببر.",
       "instruction": {

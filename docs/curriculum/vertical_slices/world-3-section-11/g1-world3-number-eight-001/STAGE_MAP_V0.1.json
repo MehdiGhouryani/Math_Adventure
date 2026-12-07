@@ -18,7 +18,8 @@
     "noteFa": "هدف ساخت عدد ۸ در صفحهٔ چاپی ۷۴ است و هر Activity به همان صفحه Trace شده است."
   },
   "skillIds": [
-    "MA-G1-NUM-006"
+    "MA-G1-NUM-006",
+    "MA-G1-NUM-007"
   ],
   "objectiveFa": "عدد ۸ را با نمایش‌های عینی متفاوت بسازد، بشمارد و به نماد ۸ پیوند دهد؛ بدون ورود زودهنگام به ارزش مکانی.",
   "constraints": {
@@ -34,7 +35,9 @@
     "primarySkillIds": [
       "MA-G1-NUM-006"
     ],
-    "supportingSkillIds": [],
+    "supportingSkillIds": [
+      "MA-G1-NUM-007"
+    ],
     "independentReviewSkillIds": []
   },
   "stages": [
@@ -117,7 +120,8 @@
         "g1-world3-number-eight-001-a1"
       ],
       "skillIds": [
-        "MA-G1-NUM-006"
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
       ],
       "interaction": {
         "mode": "tap_select"
@@ -126,7 +130,8 @@
         {
           "activityId": "g1-world3-number-eight-001-a1",
           "skillIds": [
-            "MA-G1-NUM-006"
+            "MA-G1-NUM-006",
+            "MA-G1-NUM-007"
           ],
           "role": "ساخت مقدار ۸ با دو گروه ۵ و ۳"
         }
@@ -252,7 +257,8 @@
         "g1-world3-number-eight-001-a4"
       ],
       "skillIds": [
-        "MA-G1-NUM-006"
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
       ],
       "interaction": {
         "mode": "tap_select"
@@ -261,7 +267,8 @@
         {
           "activityId": "g1-world3-number-eight-001-a4",
           "skillIds": [
-            "MA-G1-NUM-006"
+            "MA-G1-NUM-006",
+            "MA-G1-NUM-007"
           ],
           "role": "انتقال ساخت ۵+۳ به زمینهٔ تازه"
         }
@@ -295,7 +302,8 @@
       "audioRequired": false,
       "activityIds": [],
       "skillIds": [
-        "MA-G1-NUM-006"
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
       ],
       "interaction": {
         "mode": "evidence_review"

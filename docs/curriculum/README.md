@@ -80,7 +80,7 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [برش برابری و نماد مساوی](vertical_slices/world-3-section-11/g1-world3-equality-symbol-001/README.md)
 - [برش عدد ۸ و ساخت ۵+۳](vertical_slices/world-3-section-11/g1-world3-number-eight-001/README.md)
 
-این مرحله ۲ درس Draft، ۹ Activity Candidate و ۱۴ Stage دارد؛ هیچ محتوا وارد Runtime یا Release نشده است.
+این مرحله ۳ درس Draft، ۱۳ Activity Candidate و ۲۱ Stage دارد؛ هیچ محتوا وارد Runtime یا Release نشده است.
 
 
 ### ثبت داده با چوب‌خط — Section 11

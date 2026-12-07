@@ -18,7 +18,8 @@
     "noteFa": "صفحهٔ چاپی ۷۶ ثبت تعداد دسته‌ها با چوب‌خط و خواندن مقدار را تمرین می‌دهد؛ چهار Candidate از داده و نام دستهٔ تألیفی استفاده می‌کنند."
   },
   "skillIds": [
-    "MA-G1-DAT-001"
+    "MA-G1-DAT-001",
+    "MA-G1-DAT-002"
   ],
   "objectiveFa": "داده‌های ساده را با چوب‌خط ثبت کند و تعداد دستهٔ خواسته‌شده را از جدول بخواند.",
   "constraints": {
@@ -34,7 +35,9 @@
     "primarySkillIds": [
       "MA-G1-DAT-001"
     ],
-    "supportingSkillIds": [],
+    "supportingSkillIds": [
+      "MA-G1-DAT-002"
+    ],
     "independentReviewSkillIds": []
   },
   "stages": [
@@ -121,7 +124,8 @@
         "g1-world3-data-tally-001-a1"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "interaction": {
         "mode": "tap_select"
@@ -145,7 +149,8 @@
           "activityId": "g1-world3-data-tally-001-a1",
           "role": "ثبت داده با چوب‌خط و خواندن پروانه‌ها",
           "skillIds": [
-            "MA-G1-DAT-001"
+            "MA-G1-DAT-001",
+            "MA-G1-DAT-002"
           ]
         }
       ]
@@ -167,7 +172,8 @@
         "g1-world3-data-tally-001-a2"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "interaction": {
         "mode": "tap_select"
@@ -191,7 +197,8 @@
           "activityId": "g1-world3-data-tally-001-a2",
           "role": "خواندن مقدار سنجاقک‌ها از جدول",
           "skillIds": [
-            "MA-G1-DAT-001"
+            "MA-G1-DAT-001",
+            "MA-G1-DAT-002"
           ]
         }
       ]
@@ -213,7 +220,8 @@
         "g1-world3-data-tally-001-a3"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "interaction": {
         "mode": "tap_select"
@@ -237,7 +245,8 @@
           "activityId": "g1-world3-data-tally-001-a3",
           "role": "تمرین هدایت‌شدهٔ چوب‌خط و خواندن برگ‌ها",
           "skillIds": [
-            "MA-G1-DAT-001"
+            "MA-G1-DAT-001",
+            "MA-G1-DAT-002"
           ]
         }
       ]
@@ -259,7 +268,8 @@
         "g1-world3-data-tally-001-a4"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "interaction": {
         "mode": "tap_select"
@@ -283,7 +293,8 @@
           "activityId": "g1-world3-data-tally-001-a4",
           "role": "انتقال به شمارش وسایل کلاس و پاک‌کن‌ها",
           "skillIds": [
-            "MA-G1-DAT-001"
+            "MA-G1-DAT-001",
+            "MA-G1-DAT-002"
           ]
         }
       ]
@@ -303,7 +314,8 @@
       "audioRequired": false,
       "activityIds": [],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "interaction": {
         "mode": "evidence_review"

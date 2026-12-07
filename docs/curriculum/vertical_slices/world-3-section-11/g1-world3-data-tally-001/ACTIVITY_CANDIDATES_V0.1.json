@@ -15,7 +15,8 @@
         "NumberOptions"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "objective": "دادهٔ چهار دسته را با چوب‌خط ثبت کن و مقدار دستهٔ خواسته‌شده را بخوان.",
       "instruction": {
@@ -129,7 +130,8 @@
         "NumberOptions"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "objective": "نمایش چوب‌خط را به مقدار عددی هر دسته پیوند بده.",
       "instruction": {
@@ -243,7 +245,8 @@
         "NumberOptions"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "objective": "جدول چندردیفی را کامل کن و مقدار دستهٔ خواسته‌شده را بخوان.",
       "instruction": {
@@ -357,7 +360,8 @@
         "NumberOptions"
       ],
       "skillIds": [
-        "MA-G1-DAT-001"
+        "MA-G1-DAT-001",
+        "MA-G1-DAT-002"
       ],
       "objective": "ثبت چوب‌خط و خواندن مقدار یک دسته را در زمینهٔ تازه به کار ببر.",
       "instruction": {
