@@ -173,6 +173,8 @@ object ActivityContentValidator {
         is ActivityPrompt.CombineGroups -> "combine_groups"
         is ActivityPrompt.RemoveObjects -> "remove_objects"
         is ActivityPrompt.DataGrid -> "data_grid"
+        is ActivityPrompt.NumberGridComplete -> "number_grid_complete"
+        is ActivityPrompt.NumberColumns -> "number_columns"
         is ActivityPrompt.ShapeQuestion -> "shape_question"
         is ActivityPrompt.SymmetryComplete -> "symmetry_complete"
         is ActivityPrompt.StoryChoice -> "story_choice"

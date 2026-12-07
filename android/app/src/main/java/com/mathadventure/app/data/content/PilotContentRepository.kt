@@ -293,6 +293,28 @@ class PilotContentRepository(
                 answerOptions = promptData.getJSONArray("answerOptions").intList(),
                 visualMode = promptData.optString("visualMode", "tally"),
             )
+            "number_grid_complete" -> ActivityPrompt.NumberGridComplete(
+                cells = promptData.getJSONArray("cells").intList(),
+                targetCellIndex = promptData.getInt("targetCellIndex"),
+                questionFa = promptData.getString("questionFa"),
+                answerOptions = promptData.getJSONArray("answerOptions").intList(),
+                visualMode = promptData.optString("visualMode", "sudoku_3x3"),
+            )
+            "number_columns" -> ActivityPrompt.NumberColumns(
+                columns = promptData.getJSONArray("columns").let { columns ->
+                    (0 until columns.length()).map { index ->
+                        val item = columns.getJSONObject(index)
+                        ActivityPrompt.NumberColumnItem(
+                            columnId = item.getString("columnId"),
+                            labelFa = item.getString("labelFa"),
+                            value = item.getInt("value"),
+                        )
+                    }
+                },
+                questionFa = promptData.getString("questionFa"),
+                answerOptions = promptData.getJSONArray("answerOptions").intList(),
+                visualMode = promptData.optString("visualMode", "bottom_up_equal_cells"),
+            )
             "shape_question" -> ActivityPrompt.ShapeQuestion(
                 shapeId = promptData.getString("shapeId"),
                 questionMode = promptData.getString("questionMode"),

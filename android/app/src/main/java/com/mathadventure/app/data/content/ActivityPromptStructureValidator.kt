@@ -106,12 +106,12 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.questionFa.isBlank()) errors += "دستور مرتب‌سازی طول $activityId خالی است."
                 }
                 is ActivityPrompt.MeasureLength -> {
-                    if (prompt.measuredUnits !in 1..5) errors += "تعداد واحدهای اندازه‌گیری $activityId باید بین ۱ تا ۵ باشد."
+                    if (prompt.measuredUnits !in 1..9) errors += "تعداد واحدهای اندازه‌گیری $activityId باید بین ۱ تا ۹ باشد."
                     if (prompt.objectLabelFa.isBlank() || prompt.unitLabelFa.isBlank()) errors += "نام شیء و واحد اندازه‌گیری $activityId نباید خالی باشند."
                     if (prompt.unitKind !in ActivityPromptVisualContract.measurementUnitKinds) errors += "نوع واحد اندازه‌گیری ${prompt.unitKind} در $activityId پشتیبانی نمی‌شود."
                     if (prompt.questionFa.isBlank()) errors += "پرسش اندازه‌گیری $activityId خالی است."
                     if (prompt.visualMode != "repeated_equal_units") errors += "روش نمایش اندازه‌گیری $activityId پشتیبانی نمی‌شود."
-                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 1..7 }) {
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 1..9 }) {
                         errors += "گزینه‌های تعداد واحد در $activityId باید ۲ تا ۶ عدد یکتای بین ۱ تا ۷ باشند."
                     }
                 }
@@ -128,6 +128,67 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.totalCount !in 0..20 || prompt.removedCount !in 0..prompt.totalCount) errors += "مقادیر تفریق $activityId نامعتبرند."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های تفریق $activityId نامعتبرند."
+                }
+                is ActivityPrompt.NumberGridComplete -> {
+                    if (prompt.cells.size != 81 || prompt.cells.any { it !in 0..9 }) {
+                        errors += "جدول ۹×۹ در $activityId باید دقیقاً ۸۱ خانه با مقدارهای صفر تا ۹ داشته باشد."
+                    } else {
+                        val rows = prompt.cells.chunked(9)
+                        val columns = (0 until 9).map { col -> (0 until 9).map { row -> prompt.cells[row * 9 + col] } }
+                        if (rows.any { it.count { value -> value == 0 } != 1 }) errors += "هر ردیف جدول $activityId باید دقیقاً یک خانهٔ خالی داشته باشد."
+                        if (columns.any { it.count { value -> value == 0 } != 1 }) errors += "هر ستون جدول $activityId باید دقیقاً یک خانهٔ خالی داشته باشد."
+                        val noRepeatedNonZero: (List<Int>) -> Boolean = { values ->
+                            val visible = values.filter { it != 0 }
+                            visible.distinct().size == visible.size
+                        }
+                        if (rows.any { !noRepeatedNonZero(it) } || columns.any { !noRepeatedNonZero(it) }) {
+                            errors += "عدد تکراری در ردیف یا ستون جدول $activityId وجود دارد."
+                        }
+                        for (boxRow in 0 until 3) for (boxColumn in 0 until 3) {
+                            val box = (0 until 3).flatMap { rowOffset ->
+                                (0 until 3).map { colOffset ->
+                                    prompt.cells[(boxRow * 3 + rowOffset) * 9 + boxColumn * 3 + colOffset]
+                                }
+                            }
+                            if (!noRepeatedNonZero(box)) errors += "عدد تکراری در یکی از مربع‌های ۳×۳ جدول $activityId وجود دارد."
+                        }
+                        if (prompt.targetCellIndex !in 0..80) {
+                            errors += "خانهٔ هدف جدول $activityId خارج از محدوده است."
+                        } else {
+                            if (prompt.cells[prompt.targetCellIndex] != 0) errors += "خانهٔ هدف جدول $activityId باید خالی باشد."
+                            val row = prompt.targetCellIndex / 9
+                            val col = prompt.targetCellIndex % 9
+                            val rowValues = rows[row].filter { it != 0 }.toSet()
+                            val colValues = columns[col].filter { it != 0 }.toSet()
+                            val boxValues = (0 until 3).flatMap { rowOffset ->
+                                (0 until 3).map { colOffset ->
+                                    prompt.cells[((row / 3) * 3 + rowOffset) * 9 + (col / 3) * 3 + colOffset]
+                                }
+                            }.filter { it != 0 }.toSet()
+                            if (((1..9).toSet() - rowValues - colValues - boxValues).size != 1) {
+                                errors += "ردیف، ستون و مربع ۳×۳ در خانهٔ هدف $activityId باید یک پاسخ یکتا را پشتیبانی کنند."
+                            }
+                        }
+                    }
+                    if (prompt.questionFa.isBlank()) errors += "پرسش جدول ۹×۹ در $activityId خالی است."
+                    if (prompt.answerOptions.size != 9 || prompt.answerOptions.toSet() != (1..9).toSet()) {
+                        errors += "گزینه‌های جدول ۹×۹ در $activityId باید عددهای ۱ تا ۹ باشند."
+                    }
+                    if (prompt.visualMode != "sudoku_3x3") errors += "روش نمایش جدول ۹×۹ در $activityId پشتیبانی نمی‌شود."
+                }
+                is ActivityPrompt.NumberColumns -> {
+                    if (prompt.columns.size !in 3..5) errors += "ستون‌های عددی $activityId باید ۳ تا ۵ ستون داشته باشند."
+                    val ids = prompt.columns.map { it.columnId }
+                    if (ids.any(String::isBlank) || ids.distinct().size != ids.size) errors += "شناسه‌های ستون‌های عددی $activityId باید غیرخالی و یکتا باشند."
+                    if (prompt.columns.any { it.labelFa.isBlank() || it.value !in 0..9 }) errors += "برچسب یا مقدار ستون‌های عددی $activityId نامعتبر است."
+                    val values = prompt.columns.map { it.value }
+                    if (values.distinct().size != values.size) errors += "ارتفاع ستون‌ها در $activityId باید متمایز باشد تا پاسخ یکتا باشد."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش ستون‌های عددی $activityId خالی است."
+                    if (prompt.visualMode != "bottom_up_equal_cells") errors += "روش نمایش ستون‌های عددی $activityId پشتیبانی نمی‌شود."
+                    if (prompt.answerOptions.size != values.size ||
+                        prompt.answerOptions.distinct().size != prompt.answerOptions.size ||
+                        prompt.answerOptions.toSet() != values.toSet()
+                    ) errors += "گزینه‌های پاسخ ستون‌های عددی $activityId باید دقیقاً مقدار ستون‌ها باشند."
                 }
                 is ActivityPrompt.DataGrid -> {
                     if (prompt.categories.size !in 2..5) errors += "جدول داده $activityId باید ۲ تا ۵ دسته داشته باشد."

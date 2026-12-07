@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-grid-nine-001",
+  "noteFa": "جدول شگفت‌انگیز ۹×۹. همه داده‌ها و پاسخ‌ها تألیفی‌اند؛ نیازمند PDF رسمی تصویری، QA و تأیید آموزگار.",
+  "activities": [
+    {
+      "activityId": "g1-world3-number-grid-nine-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+      "instruction": {
+        "textFa": "خانهٔ خالیِ مشخص‌شده را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            4,
+            5,
+            0,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            9,
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            0,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            3,
+            4,
+            5,
+            0,
+            7,
+            8,
+            9,
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            1,
+            0,
+            3,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            0,
+            8
+          ],
+          "targetCellIndex": 0,
+          "questionFa": "عدد جاافتادهٔ خانهٔ مشخص‌شده چیست؟",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "sudoku_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 1,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a1-h1",
+          "level": 1,
+          "textFa": "عددهای ۱ تا ۹ را در همان ردیف وارسی کن؛ هرکدام فقط یک بار می‌آید."
+        },
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a1-h2",
+          "level": 2,
+          "textFa": "جواب ردیف را با همان ستون و مربع ۳×۳ هم کنترل کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست پیدا کردی؛ هر سه ناحیه با هم سازگارند.",
+        "incorrectTextFa": "یک بار دیگر ردیف، ستون و مربع پررنگ را بررسی کن.",
+        "explanationFa": "عدد درست نباید در ردیف، ستون یا مربع ۳×۳ تکرار شده باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-nine-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. پازل ۹×۹ با یک خانهٔ خالی در هر ردیف و ستون به‌صورت تألیفی ساخته شده است؛ پاسخ از اشتراک قیود ردیف/ستون/مربع به‌دست می‌آید. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-grid-nine-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+      "instruction": {
+        "textFa": "خانهٔ خالیِ مشخص‌شده را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            2,
+            0,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            5,
+            6,
+            7,
+            0,
+            9,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            1,
+            2,
+            3,
+            0,
+            5,
+            6,
+            7,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            0,
+            2,
+            0,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            4,
+            5,
+            6,
+            7,
+            0,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            0,
+            5,
+            6,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0
+          ],
+          "targetCellIndex": 23,
+          "questionFa": "عدد جاافتادهٔ خانهٔ مشخص‌شده چیست؟",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "sudoku_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a2-h1",
+          "level": 1,
+          "textFa": "عددهای ۱ تا ۹ را در همان ردیف وارسی کن؛ هرکدام فقط یک بار می‌آید."
+        },
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a2-h2",
+          "level": 2,
+          "textFa": "جواب ردیف را با همان ستون و مربع ۳×۳ هم کنترل کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست پیدا کردی؛ هر سه ناحیه با هم سازگارند.",
+        "incorrectTextFa": "یک بار دیگر ردیف، ستون و مربع پررنگ را بررسی کن.",
+        "explanationFa": "عدد درست نباید در ردیف، ستون یا مربع ۳×۳ تکرار شده باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-nine-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. پازل ۹×۹ با یک خانهٔ خالی در هر ردیف و ستون به‌صورت تألیفی ساخته شده است؛ پاسخ از اشتراک قیود ردیف/ستون/مربع به‌دست می‌آید. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-grid-nine-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+      "instruction": {
+        "textFa": "خانهٔ خالیِ مشخص‌شده را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            3,
+            4,
+            0,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            0,
+            2,
+            3,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            0,
+            7,
+            8,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            0,
+            7,
+            0,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            1,
+            2,
+            3,
+            0,
+            5,
+            6,
+            7,
+            8,
+            9,
+            5,
+            6,
+            7,
+            8,
+            9,
+            0,
+            2,
+            3,
+            4,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            0,
+            7,
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1
+          ],
+          "targetCellIndex": 48,
+          "questionFa": "عدد جاافتادهٔ خانهٔ مشخص‌شده چیست؟",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "sudoku_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a3-h1",
+          "level": 1,
+          "textFa": "عددهای ۱ تا ۹ را در همان ردیف وارسی کن؛ هرکدام فقط یک بار می‌آید."
+        },
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a3-h2",
+          "level": 2,
+          "textFa": "جواب ردیف را با همان ستون و مربع ۳×۳ هم کنترل کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست پیدا کردی؛ هر سه ناحیه با هم سازگارند.",
+        "incorrectTextFa": "یک بار دیگر ردیف، ستون و مربع پررنگ را بررسی کن.",
+        "explanationFa": "عدد درست نباید در ردیف، ستون یا مربع ۳×۳ تکرار شده باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-nine-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. پازل ۹×۹ با یک خانهٔ خالی در هر ردیف و ستون به‌صورت تألیفی ساخته شده است؛ پاسخ از اشتراک قیود ردیف/ستون/مربع به‌دست می‌آید. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-grid-nine-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+      "instruction": {
+        "textFa": "خانهٔ خالیِ مشخص‌شده را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            4,
+            5,
+            6,
+            0,
+            8,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            2,
+            0,
+            4,
+            5,
+            6,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            9,
+            0,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            2,
+            3,
+            4,
+            5,
+            0,
+            7,
+            8,
+            9,
+            1,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            0,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            3,
+            0,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2
+          ],
+          "targetCellIndex": 73,
+          "questionFa": "عدد جاافتادهٔ خانهٔ مشخص‌شده چیست؟",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "sudoku_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a4-h1",
+          "level": 1,
+          "textFa": "عددهای ۱ تا ۹ را در همان ردیف وارسی کن؛ هرکدام فقط یک بار می‌آید."
+        },
+        {
+          "hintId": "g1-world3-number-grid-nine-001-a4-h2",
+          "level": 2,
+          "textFa": "جواب ردیف را با همان ستون و مربع ۳×۳ هم کنترل کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست پیدا کردی؛ هر سه ناحیه با هم سازگارند.",
+        "incorrectTextFa": "یک بار دیگر ردیف، ستون و مربع پررنگ را بررسی کن.",
+        "explanationFa": "عدد درست نباید در ردیف، ستون یا مربع ۳×۳ تکرار شده باشد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-nine-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "representation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. پازل ۹×۹ با یک خانهٔ خالی در هر ردیف و ستون به‌صورت تألیفی ساخته شده است؛ پاسخ از اشتراک قیود ردیف/ستون/مربع به‌دست می‌آید. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}

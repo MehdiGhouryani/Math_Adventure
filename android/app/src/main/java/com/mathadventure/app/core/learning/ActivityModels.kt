@@ -118,6 +118,29 @@ sealed interface ActivityPrompt {
         val visualMode: String = "tally",
     ) : ActivityPrompt
 
+    /** A 9x9 number grid with one missing number in each row and column. */
+    data class NumberGridComplete(
+        val cells: List<Int>,
+        val targetCellIndex: Int,
+        val questionFa: String,
+        val answerOptions: List<Int>,
+        val visualMode: String = "sudoku_3x3",
+    ) : ActivityPrompt
+
+    data class NumberColumnItem(
+        val columnId: String,
+        val labelFa: String,
+        val value: Int,
+    )
+
+    /** Vertical number columns use equal-sized cells and a shared bottom baseline. */
+    data class NumberColumns(
+        val columns: List<NumberColumnItem>,
+        val questionFa: String,
+        val answerOptions: List<Int>,
+        val visualMode: String = "bottom_up_equal_cells",
+    ) : ActivityPrompt
+
     /** Shape identification and feature-counting use the same visual model with different questions. */
     data class ShapeQuestion(
         val shapeId: String,

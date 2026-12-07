@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-measure-length-units-001",
+  "noteFa": "اندازه‌گیری یک طول با واحدهای متفاوت. همه داده‌ها و پاسخ‌ها تألیفی‌اند؛ نیازمند PDF رسمی تصویری، QA و تأیید آموزگار.",
+  "activities": [
+    {
+      "activityId": "g1-world3-measure-length-units-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "یک طول ثابت را با واحدهای هم‌اندازه، پشت سر هم و بدون فاصله اندازه بگیر.",
+      "instruction": {
+        "textFa": "طول مداد را با گیره‌های هم‌اندازه اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 4,
+          "objectLabelFa": "مداد",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ بزرگ و هم‌اندازه",
+          "questionFa": "طول مداد را با گیره‌های هم‌اندازه اندازه بگیر.",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-measure-length-units-001-a1-h1",
+          "level": 1,
+          "textFa": "اول واحدها را از یک خط شروع بچین و فاصله‌ای میان آن‌ها نگذار."
+        },
+        {
+          "hintId": "g1-world3-measure-length-units-001-a1-h2",
+          "level": 2,
+          "textFa": "واحدها را یکی‌یکی تا خط پایان بشمار؛ همه باید هم‌اندازه باشند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست اندازه گرفتی؛ هر واحد دقیقاً یک بار شمرده شد.",
+        "incorrectTextFa": "ابتدای واحدها را روی هم‌خط شروع بگذار و فاصله‌ها را حذف کن.",
+        "explanationFa": "وقتی واحد کوچک‌تر باشد، برای پوشاندن همان طول به تعداد بیشتری از آن نیاز داریم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-measure-length-units-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          84
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 84 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. این Activity نمونهٔ تألیفی اندازه‌گیری با واحد غیرمعیار است؛ دو نوع واحد اندازهٔ متفاوت دارند و طول شیء ثابت می‌ماند. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-measure-length-units-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "یک طول ثابت را با واحدهای هم‌اندازه، پشت سر هم و بدون فاصله اندازه بگیر.",
+      "instruction": {
+        "textFa": "همان مداد را با چینه‌های کوچک اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 8,
+          "objectLabelFa": "مداد",
+          "unitKind": "linking_cube",
+          "unitLabelFa": "چینهٔ کوچک و هم‌اندازه",
+          "questionFa": "همان مداد را با چینه‌های کوچک اندازه بگیر.",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-measure-length-units-001-a2-h1",
+          "level": 1,
+          "textFa": "اول واحدها را از یک خط شروع بچین و فاصله‌ای میان آن‌ها نگذار."
+        },
+        {
+          "hintId": "g1-world3-measure-length-units-001-a2-h2",
+          "level": 2,
+          "textFa": "واحدها را یکی‌یکی تا خط پایان بشمار؛ همه باید هم‌اندازه باشند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست اندازه گرفتی؛ هر واحد دقیقاً یک بار شمرده شد.",
+        "incorrectTextFa": "ابتدای واحدها را روی هم‌خط شروع بگذار و فاصله‌ها را حذف کن.",
+        "explanationFa": "وقتی واحد کوچک‌تر باشد، برای پوشاندن همان طول به تعداد بیشتری از آن نیاز داریم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-measure-length-units-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          84
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 84 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. این Activity نمونهٔ تألیفی اندازه‌گیری با واحد غیرمعیار است؛ دو نوع واحد اندازهٔ متفاوت دارند و طول شیء ثابت می‌ماند. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-measure-length-units-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "یک طول ثابت را با واحدهای هم‌اندازه، پشت سر هم و بدون فاصله اندازه بگیر.",
+      "instruction": {
+        "textFa": "طول جامدادی را با گیره‌های هم‌اندازه اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 3,
+          "objectLabelFa": "جامدادی",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیرهٔ بزرگ و هم‌اندازه",
+          "questionFa": "طول جامدادی را با گیره‌های هم‌اندازه اندازه بگیر.",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-measure-length-units-001-a3-h1",
+          "level": 1,
+          "textFa": "اول واحدها را از یک خط شروع بچین و فاصله‌ای میان آن‌ها نگذار."
+        },
+        {
+          "hintId": "g1-world3-measure-length-units-001-a3-h2",
+          "level": 2,
+          "textFa": "واحدها را یکی‌یکی تا خط پایان بشمار؛ همه باید هم‌اندازه باشند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست اندازه گرفتی؛ هر واحد دقیقاً یک بار شمرده شد.",
+        "incorrectTextFa": "ابتدای واحدها را روی هم‌خط شروع بگذار و فاصله‌ها را حذف کن.",
+        "explanationFa": "وقتی واحد کوچک‌تر باشد، برای پوشاندن همان طول به تعداد بیشتری از آن نیاز داریم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-measure-length-units-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          84
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 84 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. این Activity نمونهٔ تألیفی اندازه‌گیری با واحد غیرمعیار است؛ دو نوع واحد اندازهٔ متفاوت دارند و طول شیء ثابت می‌ماند. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-measure-length-units-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "یک طول ثابت را با واحدهای هم‌اندازه، پشت سر هم و بدون فاصله اندازه بگیر.",
+      "instruction": {
+        "textFa": "همان جامدادی را با چینه‌های کوچک اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 6,
+          "objectLabelFa": "جامدادی",
+          "unitKind": "linking_cube",
+          "unitLabelFa": "چینهٔ کوچک و هم‌اندازه",
+          "questionFa": "همان جامدادی را با چینه‌های کوچک اندازه بگیر.",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-measure-length-units-001-a4-h1",
+          "level": 1,
+          "textFa": "اول واحدها را از یک خط شروع بچین و فاصله‌ای میان آن‌ها نگذار."
+        },
+        {
+          "hintId": "g1-world3-measure-length-units-001-a4-h2",
+          "level": 2,
+          "textFa": "واحدها را یکی‌یکی تا خط پایان بشمار؛ همه باید هم‌اندازه باشند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست اندازه گرفتی؛ هر واحد دقیقاً یک بار شمرده شد.",
+        "incorrectTextFa": "ابتدای واحدها را روی هم‌خط شروع بگذار و فاصله‌ها را حذف کن.",
+        "explanationFa": "وقتی واحد کوچک‌تر باشد، برای پوشاندن همان طول به تعداد بیشتری از آن نیاز داریم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-measure-length-units-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "representation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          84
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 84 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. این Activity نمونهٔ تألیفی اندازه‌گیری با واحد غیرمعیار است؛ دو نوع واحد اندازهٔ متفاوت دارند و طول شیء ثابت می‌ماند. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}

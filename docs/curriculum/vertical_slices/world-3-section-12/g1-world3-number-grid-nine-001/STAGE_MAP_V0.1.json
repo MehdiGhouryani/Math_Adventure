@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-grid-nine-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      12
+    ],
+    "printedPages": [
+      78,
+      84
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "بازهٔ منبع Section12 صفحات چاپی ۷۸ تا ۸۴ است. هدف هر Activity به صفحهٔ مربوط پیوند دارد؛ بررسی PDF چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-PAT-002"
+  ],
+  "objectiveFa": "کودک عدد جاافتاده را در ردیفی پیدا می‌کند که عددهای ۱ تا ۹ در آن تکرار نمی‌شوند؛ سپس جواب را با ستون و مربع ۳×۳ کنترل می‌کند.",
+  "constraints": {
+    "maxSetSize": 81,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک با یک موقعیت آشنا و هدف مشاهده‌پذیر روبه‌رو می‌شود.",
+      "experienceFa": "داستان کوتاه توضیح می‌دهد قرار است چه چیزی پیدا یا کامل شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "ماجرای تازه",
+      "narrativeFa": "داستان کوتاه توضیح می‌دهد قرار است چه چیزی پیدا یا کامل شود.",
+      "childPromptFa": "به تصویر نگاه کن و برای شروع آماده شو.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "این مرحله محتوای Draft است و به بازبینی آموزگار نیاز دارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "Tap ساده، RTL، متن خوانا و بدون محدودیت زمانی.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک همان مفهوم را با کاغذ، کارت یا اشیای واقعی تجربه می‌کند.",
+      "experienceFa": "این مرحله بیرون از اپ انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
+      "components": [
+        "PhysicalManipulatives",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با دست‌های خودت امتحان کن",
+      "narrativeFa": "این مرحله بیرون از اپ انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
+      "childPromptFa": "با اشیای واقعی تمرین کن و راهبردت را توضیح بده.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "دست‌ورزی فیزیکی بیرون از اپ انجام می‌شود؛ Attempt و Progress خودکار ندارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "اشیای فیزیکی/کاغذی؛ بدون ذخیرهٔ پاسخ در اپ.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک مدل دیداری را مشاهده می‌کند و یک پاسخ مستقل می‌دهد.",
+      "experienceFa": "اولین Activity دیجیتال با مدل روشن و دادهٔ محدود اجرا می‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-grid-nine-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-grid-nine-001-a1",
+          "role": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "مدل را ببین",
+      "narrativeFa": "اولین Activity دیجیتال با مدل روشن و دادهٔ محدود اجرا می‌شود.",
+      "childPromptFa": "به مدل نگاه کن و پاسخ مناسب را انتخاب کن.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "این مرحله محتوای Draft است و به بازبینی آموزگار نیاز دارد.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "Tap ساده، RTL، متن خوانا و بدون محدودیت زمانی.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "خواندن و بیان قاعده",
+      "status": "draft",
+      "objectiveFa": "کودک رابطه یا قانون دیده‌شده را با زبان ساده توضیح می‌دهد.",
+      "experienceFa": "نماد جدیدی فراتر از اهداف همین صفحه وارد نمی‌شود.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-grid-nine-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-grid-nine-001-a2",
+          "role": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "قاعده را پیدا کن",
+      "narrativeFa": "نماد جدیدی فراتر از اهداف همین صفحه وارد نمی‌شود.",
+      "childPromptFa": "پاسخ را با قاعدهٔ همین مرحله بسنج.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "این مرحله محتوای Draft است و به بازبینی آموزگار نیاز دارد.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "Tap ساده، RTL، متن خوانا و بدون محدودیت زمانی.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک همان راهبرد را با دادهٔ متفاوت تمرین می‌کند.",
+      "experienceFa": "دو سطح راهنما در صورت نیاز قابل استفاده‌اند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-grid-nine-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-grid-nine-001-a3",
+          "role": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "خودت تمرین کن",
+      "narrativeFa": "دو سطح راهنما در صورت نیاز قابل استفاده‌اند.",
+      "childPromptFa": "این بار خودت پاسخ را پیدا کن.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "این مرحله محتوای Draft است و به بازبینی آموزگار نیاز دارد.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "Tap ساده، RTL، متن خوانا و بدون محدودیت زمانی.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد را در داده یا موقعیتی تازه به کار می‌برد.",
+      "experienceFa": "زمینه تغییر می‌کند اما مهارت کانونی ثابت می‌ماند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-grid-nine-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-grid-nine-001-a4",
+          "role": "عدد جاافتاده را با بررسی ردیف، ستون و مربع ۳×۳ پیدا کن.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "در موقعیت تازه امتحان کن",
+      "narrativeFa": "زمینه تغییر می‌کند اما مهارت کانونی ثابت می‌ماند.",
+      "childPromptFa": "همان راهبرد را در این موقعیت تازه به کار ببر.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "این مرحله محتوای Draft است و به بازبینی آموزگار نیاز دارد.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "Tap ساده، RTL، متن خوانا و بدون محدودیت زمانی.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "پاسخ‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "experienceFa": "این مرحله Attempt سنجشی تازه یا Mastery خودکار تولید نمی‌کند.",
+      "components": [
+        "ActivityEvidenceReview"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "آنچه یاد گرفتی مرور کن",
+      "narrativeFa": "این مرحله Attempt سنجشی تازه یا Mastery خودکار تولید نمی‌کند.",
+      "childPromptFa": "با کمک آموزگار پاسخ‌ها را مرور کن.",
+      "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
+      "misconceptionFa": "پاسخ نباید از رنگ، جایگاه یا حدس بدون بررسی قاعده به دست بیاید.",
+      "pedagogyNoteFa": "مرور شواهد جای ارزیابی چندگانه یا قضاوت آموزگار را نمی‌گیرد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "مرور فقط شواهد موجود؛ بدون Activity تازه.",
+      "audioScriptFa": "به مدل نگاه کن، راهبرد را پیدا کن و پاسخ را انتخاب کن.",
+      "accessibilityFa": "RTL، برچسب TalkBack، هدف لمس حداقل ۴۸dp، عدم اتکا به رنگ و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

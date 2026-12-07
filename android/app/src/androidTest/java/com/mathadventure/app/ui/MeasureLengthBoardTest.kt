@@ -69,4 +69,28 @@ class MeasureLengthBoardTest {
         composeRule.onAllNodesWithContentDescription("چینهٔ هم‌اندازه").assertCountEquals(4)
         composeRule.onNodeWithText("۴").assertIsNotEnabled()
     }
+
+    @Test
+    fun eightSmallerUnitsCanRepresentTheSameLongerMeasurement() {
+        var selected: Int? = null
+        val prompt = ActivityPrompt.MeasureLength(
+            measuredUnits = 8,
+            objectLabelFa = "مداد",
+            unitKind = "linking_cube",
+            unitLabelFa = "چینهٔ کوچک و هم‌اندازه",
+            questionFa = "همان مداد را با چینه‌های کوچک اندازه بگیر.",
+            answerOptions = listOf(7, 8, 9),
+        )
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    MeasureLengthBoard(prompt, enabled = true, onSubmitCount = { selected = it })
+                }
+            }
+        }
+        composeRule.onAllNodesWithContentDescription("چینهٔ کوچک و هم‌اندازه").assertCountEquals(8)
+        composeRule.onNodeWithText("۸").performClick()
+        composeRule.runOnIdle { assertEquals(8, selected) }
+    }
+
 }

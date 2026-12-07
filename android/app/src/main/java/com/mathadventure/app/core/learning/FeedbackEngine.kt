@@ -229,6 +229,24 @@ object FeedbackEngine {
                 )
             }
 
+            is ActivityPrompt.NumberGridComplete -> FeedbackPresentation(
+                FeedbackKind.DATA_REVIEW,
+                "سه ناحیه را با هم بررسی کنیم",
+                authoredIncorrectFeedback,
+                "راهنمای جدول",
+                "عددهای ردیف خانهٔ خالی را پیدا کن؛ سپس همان ستون و مربع ۳×۳ را هم بررسی کن. عدد پاسخ نباید در هیچ‌یک از این سه ناحیه تکرار شده باشد.",
+                true,
+            )
+
+            is ActivityPrompt.NumberColumns -> FeedbackPresentation(
+                FeedbackKind.DATA_REVIEW,
+                "بلندی ستون‌ها را مقایسه کنیم",
+                authoredIncorrectFeedback,
+                "راهنمای ستون‌ها",
+                "از خط پایین شروع کن؛ مربع‌های هم‌اندازهٔ هر ستون را بشمار. ستونی که مربع‌های بیشتری دارد بلندتر است.",
+                true,
+            )
+
             is ActivityPrompt.DataGrid -> FeedbackPresentation(
                 FeedbackKind.DATA_REVIEW,
                 if (prompt.visualMode == "combined_tally") "دو گروه را با هم در نظر بگیر" else "جدول را دوباره بخوانیم",

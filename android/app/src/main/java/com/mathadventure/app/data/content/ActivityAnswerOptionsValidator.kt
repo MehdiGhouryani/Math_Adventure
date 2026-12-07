@@ -106,6 +106,38 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "پاسخ مورد انتظار فعالیت $activityId در گزینه‌ها وجود ندارد."
                     }
                 }
+                is ActivityPrompt.NumberGridComplete -> {
+                    if (prompt.cells.size == 81 && prompt.targetCellIndex in 0..80) {
+                        val row = prompt.targetCellIndex / 9
+                        val column = prompt.targetCellIndex % 9
+                        val rowValues = prompt.cells.slice(row * 9 until row * 9 + 9).filter { it != 0 }.toSet()
+                        val columnValues = (0 until 9).map { r -> prompt.cells[r * 9 + column] }.filter { it != 0 }.toSet()
+                        val boxValues = (0 until 3).flatMap { rowOffset ->
+                            (0 until 3).map { colOffset ->
+                                prompt.cells[((row / 3) * 3 + rowOffset) * 9 + (column / 3) * 3 + colOffset]
+                            }
+                        }.filter { it != 0 }.toSet()
+                        val candidates = (1..9).toSet() - rowValues - columnValues - boxValues
+                        val correct = candidates.singleOrNull()
+                        if (correct == null || expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(correct)) {
+                            errors += "پاسخ جدول ۹×۹ در $activityId باید تنها عدد مجاز در ردیف، ستون و مربع ۳×۳ خانهٔ هدف باشد."
+                        }
+                        if (expected is ExpectedAnswer.NumericValue && !prompt.answerOptions.containsAll(expected.acceptedValues)) {
+                            errors += "پاسخ خانهٔ هدف در گزینه‌های جدول ۹×۹ $activityId وجود ندارد."
+                        }
+                    } else {
+                        errors += "جدول ۹×۹ $activityId برای بررسی پاسخ کامل نیست."
+                    }
+                }
+                is ActivityPrompt.NumberColumns -> {
+                    val correct = prompt.columns.maxOfOrNull { it.value }
+                    if (correct == null || expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(correct)) {
+                        errors += "پاسخ ستون عددی $activityId باید مقدار بلندترین ستون باشد."
+                    }
+                    if (expected is ExpectedAnswer.NumericValue && !prompt.answerOptions.containsAll(expected.acceptedValues)) {
+                        errors += "پاسخ بلندترین ستون در گزینه‌های $activityId وجود ندارد."
+                    }
+                }
                 is ActivityPrompt.MeasureLength -> {
                     if (expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(prompt.measuredUnits)) {
                         errors += "پاسخ اندازه‌گیری $activityId باید برابر تعداد واحدهای هم‌اندازهٔ چیده‌شده باشد."

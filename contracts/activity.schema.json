@@ -90,7 +90,9 @@
             "compare_lengths",
             "sort_lengths",
             "symmetry_complete",
-            "measure_length"
+            "measure_length",
+            "number_grid_complete",
+            "number_columns"
           ]
         },
         "promptData": {
@@ -883,7 +885,7 @@
                   "measuredUnits": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 5
+                    "maximum": 9
                   },
                   "objectLabelFa": {
                     "type": "string",
@@ -914,11 +916,151 @@
                     "items": {
                       "type": "integer",
                       "minimum": 1,
-                      "maximum": 7
+                      "maximum": 9
                     }
                   },
                   "visualMode": {
                     "const": "repeated_equal_units"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number_grid_complete"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "cells",
+                  "targetCellIndex",
+                  "questionFa",
+                  "answerOptions",
+                  "visualMode"
+                ],
+                "properties": {
+                  "cells": {
+                    "type": "array",
+                    "minItems": 81,
+                    "maxItems": 81,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9
+                    }
+                  },
+                  "targetCellIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 80
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  },
+                  "answerOptions": {
+                    "type": "array",
+                    "minItems": 9,
+                    "maxItems": 9,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9
+                    }
+                  },
+                  "visualMode": {
+                    "const": "sudoku_3x3"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number_columns"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "columns",
+                  "questionFa",
+                  "answerOptions",
+                  "visualMode"
+                ],
+                "properties": {
+                  "columns": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "columnId",
+                        "labelFa",
+                        "value"
+                      ],
+                      "properties": {
+                        "columnId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "labelFa": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "value": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9
+                        }
+                      }
+                    }
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  },
+                  "answerOptions": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 5,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9
+                    }
+                  },
+                  "visualMode": {
+                    "const": "bottom_up_equal_cells"
                   }
                 }
               }

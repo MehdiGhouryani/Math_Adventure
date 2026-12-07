@@ -376,6 +376,16 @@ internal fun ActivityPromptRenderer(
                     onSubmitCount = onSubmitNumber,
                 )
             }
+            is ActivityPrompt.NumberGridComplete -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "عدد جاافتاده را پیدا کن", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberGridCompleteBoard(prompt = prompt, enabled = !isCurrentCorrect && isInputEnabled, onSubmitNumber = onSubmitNumber)
+            }
+            is ActivityPrompt.NumberColumns -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "ستون بلندتر را پیدا کن", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberColumnsBoard(prompt = prompt, enabled = !isCurrentCorrect && isInputEnabled, onSubmitNumber = onSubmitNumber)
+            }
             is ActivityPrompt.DataGrid -> {
                 if (visualFirst) PromptVisualCue(PromptCueKind.GRID, dataGridPromptCueTitle(prompt), prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)

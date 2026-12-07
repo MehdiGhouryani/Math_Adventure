@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-grid-mirror-001",
+  "noteFa": "دو نیمهٔ آینه‌ای. همه داده‌ها و پاسخ‌ها تألیفی‌اند؛ نیازمند PDF رسمی تصویری، QA و تأیید آموزگار.",
+  "activities": [
+    {
+      "activityId": "g1-world3-number-grid-mirror-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ پایین شکل را نسبت به محور افقی آینه‌ای کامل کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی شکل بالا را در پایین خط انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "horizontal",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c2",
+            "r0c4",
+            "r1c1",
+            "r1c5",
+            "r2c3"
+          ],
+          "selectableCells": [
+            "r6c2",
+            "r6c4",
+            "r5c1",
+            "r5c5",
+            "r4c3",
+            "r4c0",
+            "r5c6",
+            "r6c6",
+            "r4c6"
+          ],
+          "selectionLimit": 5,
+          "questionFa": "پایین خط را طوری کامل کن که دو نیمه روی هم بیفتند."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r6c2",
+          "r6c4",
+          "r5c1",
+          "r5c5",
+          "r4c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a1-h1",
+          "level": 1,
+          "textFa": "برای هر خانه، فاصله‌اش تا خط میانی را ببین."
+        },
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a1-h2",
+          "level": 2,
+          "textFa": "جفت آن در همان ستون و با فاصلهٔ برابر در سوی دیگر قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "دو نیمهٔ شکل با هم قرینه شدند.",
+        "incorrectTextFa": "فاصلهٔ خانه‌ها تا خط را دوباره بررسی کن؛ شکل را همان ترتیب کپی نکن.",
+        "explanationFa": "در بازتاب افقی، فاصله حفظ می‌شود اما ترتیب ردیف‌ها در سوی دیگر برعکس است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-mirror-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. شبکهٔ ۷×۷، محور و شکل نمونه تألیفی‌اند؛ از خانه‌ها و طرح کتاب کپی نشده است. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-grid-mirror-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ پایین شکل را نسبت به محور افقی آینه‌ای کامل کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی شکل بالا را در پایین خط انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "horizontal",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c1",
+            "r1c2",
+            "r1c4",
+            "r2c3"
+          ],
+          "selectableCells": [
+            "r6c1",
+            "r5c2",
+            "r5c4",
+            "r4c3",
+            "r4c0",
+            "r5c6",
+            "r6c6",
+            "r4c6"
+          ],
+          "selectionLimit": 4,
+          "questionFa": "پایین خط را طوری کامل کن که دو نیمه روی هم بیفتند."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r6c1",
+          "r5c2",
+          "r5c4",
+          "r4c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a2-h1",
+          "level": 1,
+          "textFa": "برای هر خانه، فاصله‌اش تا خط میانی را ببین."
+        },
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a2-h2",
+          "level": 2,
+          "textFa": "جفت آن در همان ستون و با فاصلهٔ برابر در سوی دیگر قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "دو نیمهٔ شکل با هم قرینه شدند.",
+        "incorrectTextFa": "فاصلهٔ خانه‌ها تا خط را دوباره بررسی کن؛ شکل را همان ترتیب کپی نکن.",
+        "explanationFa": "در بازتاب افقی، فاصله حفظ می‌شود اما ترتیب ردیف‌ها در سوی دیگر برعکس است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-mirror-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. شبکهٔ ۷×۷، محور و شکل نمونه تألیفی‌اند؛ از خانه‌ها و طرح کتاب کپی نشده است. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-grid-mirror-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ پایین شکل را نسبت به محور افقی آینه‌ای کامل کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی شکل بالا را در پایین خط انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "horizontal",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c3",
+            "r1c1",
+            "r1c5",
+            "r2c2",
+            "r2c4"
+          ],
+          "selectableCells": [
+            "r6c3",
+            "r5c1",
+            "r5c5",
+            "r4c2",
+            "r4c4",
+            "r4c0",
+            "r5c6",
+            "r6c6",
+            "r4c6"
+          ],
+          "selectionLimit": 5,
+          "questionFa": "پایین خط را طوری کامل کن که دو نیمه روی هم بیفتند."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r6c3",
+          "r5c1",
+          "r5c5",
+          "r4c2",
+          "r4c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a3-h1",
+          "level": 1,
+          "textFa": "برای هر خانه، فاصله‌اش تا خط میانی را ببین."
+        },
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a3-h2",
+          "level": 2,
+          "textFa": "جفت آن در همان ستون و با فاصلهٔ برابر در سوی دیگر قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "دو نیمهٔ شکل با هم قرینه شدند.",
+        "incorrectTextFa": "فاصلهٔ خانه‌ها تا خط را دوباره بررسی کن؛ شکل را همان ترتیب کپی نکن.",
+        "explanationFa": "در بازتاب افقی، فاصله حفظ می‌شود اما ترتیب ردیف‌ها در سوی دیگر برعکس است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-mirror-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. شبکهٔ ۷×۷، محور و شکل نمونه تألیفی‌اند؛ از خانه‌ها و طرح کتاب کپی نشده است. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-grid-mirror-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ پایین شکل را نسبت به محور افقی آینه‌ای کامل کن.",
+      "instruction": {
+        "textFa": "خانه‌های روبه‌روی شکل بالا را در پایین خط انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "horizontal",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c1",
+            "r0c5",
+            "r1c2",
+            "r2c3"
+          ],
+          "selectableCells": [
+            "r6c1",
+            "r6c5",
+            "r5c2",
+            "r4c3",
+            "r4c0",
+            "r5c6",
+            "r6c6",
+            "r4c6"
+          ],
+          "selectionLimit": 4,
+          "questionFa": "پایین خط را طوری کامل کن که دو نیمه روی هم بیفتند."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r6c1",
+          "r6c5",
+          "r5c2",
+          "r4c3"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a4-h1",
+          "level": 1,
+          "textFa": "برای هر خانه، فاصله‌اش تا خط میانی را ببین."
+        },
+        {
+          "hintId": "g1-world3-number-grid-mirror-001-a4-h2",
+          "level": 2,
+          "textFa": "جفت آن در همان ستون و با فاصلهٔ برابر در سوی دیگر قرار می‌گیرد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "دو نیمهٔ شکل با هم قرینه شدند.",
+        "incorrectTextFa": "فاصلهٔ خانه‌ها تا خط را دوباره بررسی کن؛ شکل را همان ترتیب کپی نکن.",
+        "explanationFa": "در بازتاب افقی، فاصله حفظ می‌شود اما ترتیب ردیف‌ها در سوی دیگر برعکس است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-grid-mirror-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "representation"
+        ]
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          12
+        ],
+        "printedPages": [
+          83
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی 83 در راهنمای ثانویهٔ صفحه‌به‌صفحهٔ منطبق با چاپ ۱۴۰۵ برای این هدف توصیف شده است؛ PDF رسمی کتاب هنوز مستقیم تصویری تطبیق نشده است. شبکهٔ ۷×۷، محور و شکل نمونه تألیفی‌اند؛ از خانه‌ها و طرح کتاب کپی نشده است. داده‌ها و پاسخ‌های Candidate تألیفی‌اند و متن یا جدول کتاب را بازتولید نمی‌کنند."
+      }
+    }
+  ]
+}
