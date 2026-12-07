@@ -582,3 +582,10 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - Android JUnit run `47931351705` روی کد UI برابری: **PASS**؛ Lint در آخرین poll در حال اجرا بود. APKهای Debug/Release و Emulator instrumentation هنوز نباید PASS فرض شوند تا مرحله‌های آن‌ها صریحاً سبز شوند.
 - تست‌های Compose Board برای RTL، انتخاب = با TalkBack label و گزینهٔ کلامی نابرابر ثبت شده‌اند؛ اجرا روی Emulator pending است.
 - World2 و World3 Candidateها Draft-only هستند؛ Pilot Pack و Room schema v5 تغییر نکرده‌اند.
+
+## افزوده‌شدن برش چوب‌خط — 2026-12-08
+
+- World 3 Section11: ۳ Draft lesson / ۱۳ Candidate Activities / ۲۱ Stages.
+- سومین درس `g1-world3-data-tally-001` از `DataGridBoard` موجود بهره می‌برد؛ ۴ Activity با صفحهٔ چاپی ۷۶ و مهارت‌های DAT-001/DAT-002.
+- مهارت‌های پشتیبان: NUM-007 برای ساخت عدد ۸ با ۵+۳؛ GEO-003 در نقشهٔ Section11 برای تمرین صفحهٔ ۷۷ که فعلاً فیزیکی است.
+- Contracts برای HEAD قبل از به‌روزرسانی مهارت‌های پشتیبان PASS بود؛ اجرای جدید پس از این commit باید نتیجهٔ نهایی را تأیید کند. Android: JUnit و Build/Room Snapshot موفق در اجرای کد قبلی؛ Emulator instrumentation هنوز آخرین مرحلهٔ مستقل است.

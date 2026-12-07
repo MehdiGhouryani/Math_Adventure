@@ -479,3 +479,8 @@
 
 ### Preserved
 - Active World 1 Pilot Pack / v0.37, Progress and Room v5 remain unchanged. No World 2 or World 3 Draft content is released.
+
+### Updated World 3 Section 11
+- Added a page-traced tally chart lesson using existing DataGridBoard: 4 Draft activities, 7 stages, DAT-001 + DAT-002.
+- Number 8 lesson now records NUM-007 as a supporting composition/decomposition skill; Section11 map includes GEO-003 for the printed-page-77 ruler drawing task.
+- Ruler drawing remains physical hands-on until an appropriate digital drawing renderer exists; no unrelated tap renderer is substituted.

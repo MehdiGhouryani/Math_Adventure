@@ -87,3 +87,11 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 
 - [برش چوب‌خط](vertical_slices/world-3-section-11/g1-world3-data-tally-001/README.md) — چهار Activity با Renderer موجود `DataGridBoard`، صفحهٔ چاپی ۷۶، Draft-only.
 - وضعیت آغازین Section 11 اکنون ۳ درس / ۱۳ Activity Candidate / ۲۱ Stage است. صفحهٔ ۷۷ (ترسیم با خط‌کش) فعلاً فقط دست‌ورزی فیزیکی است و Renderer دیجیتال ترسیم ندارد.
+
+## بازبینی تکمیلی Section 11 — 2026-12-08
+
+سه برش Draft این بخش اکنون ثبت شده‌اند: برابری/نماد مساوی (۵ Activity)، ساخت عدد ۸ با ۵+۳ (۴ Activity) و ثبت داده با چوب‌خط (۴ Activity). مجموع ۳ درس، ۱۳ Activity Candidate و ۲۱ Stage است.
+- ساخت ۵+۳ به‌طور صریح مهارت پشتیبان NUM-007 را هم پوشش می‌دهد.
+- جدول چوب‌خط مهارت DAT-001 و خواندن ردیف/جدول DAT-002 را پوشش می‌دهد.
+- صفحهٔ ۷۷ به GEO-003 نگاشت شده، اما تمرین ترسیم با خط‌کش فعلاً فقط در Hands-on فیزیکی باقی می‌ماند؛ هیچ Renderer ترسیم دیجیتال موجود را به‌اشتباه معادل آن قرار نداده‌ایم.
+- همهٔ Candidateها Draft-only هستند و Pilot Pack فعال تغییری نکرده است.
