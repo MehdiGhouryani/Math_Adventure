@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the ordered World 3 Section 12 draft slices and Runtime isolation."""
 from __future__ import annotations
+import csv
 import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
@@ -104,6 +105,13 @@ def main():
      objects=prompt.get("objects",[]); ids=[x["id"] for x in objects]
      if len(ids)!=9 or len(set(ids))!=9 or set(ids)!=set(answer):fail(aid+": exactly nine unique objects required")
    else:fail(aid+": unsupported interaction "+str(typ))
+ trace_path=ROOT/"docs/curriculum/production/data/GRADE1_WORLD3_SECTION12_ACTIVITY_SOURCE_TRACE_CANDIDATES_V0.1.csv"
+ with trace_path.open(encoding="utf-8-sig",newline="") as handle:
+  trace_rows=list(csv.DictReader(handle))
+ if len(trace_rows)!=18:fail(f"expected 18 separate candidate Source Trace rows, got {len(trace_rows)}")
+ if {r["activity_id"] for r in trace_rows}!=all_ids:fail("candidate Source Trace Activity IDs differ from authored Candidate set")
+ if any(r["trace_review_status"]!="page_trace_candidate_unverified" or r["decision_state"]!="review_required_not_approved" for r in trace_rows):
+  fail("candidate Source Trace must remain unverified and not approved")
  if total!=18:fail(f"expected 18 activities, got {total}")
- print("PASS: World3 Section12 | 4 Draft lessons | 18 Activities | 28 Stages | no Runtime leakage.")
+ print("PASS: World3 Section12 | 4 Draft lessons | 18 Activities | 28 Stages | separate unverified trace register | no Runtime leakage.")
 if __name__=="__main__":main()

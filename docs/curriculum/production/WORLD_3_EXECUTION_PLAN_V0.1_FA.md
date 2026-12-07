@@ -99,3 +99,10 @@
 - همهٔ Candidateها خارج از Pilot Pack فعال می‌مانند؛ Room v5، Progress و Release دنیای ۱ تغییر نمی‌کنند.
 
 **محدودیت منبع:** ردیابی صفحه‌ای بالا نامزد طراحی بر پایهٔ مرجع نوشتاری پروژه است؛ PDF چاپ ۱۴۰۵ و راهنمای آموزگار هنوز برای این صفحات تصویری تطبیق نشده‌اند. Source Traceها در وضعیت `page_trace_candidate_unverified` هستند و تأیید نهایی محسوب نمی‌شوند.
+
+
+## جداسازی Source Traceهای Candidate از Runtime
+
+۱۸ ردیف ردیابی Section12 در فایل مستقل
+`docs/curriculum/production/data/GRADE1_WORLD3_SECTION12_ACTIVITY_SOURCE_TRACE_CANDIDATES_V0.1.csv`
+نگهداری می‌شوند. فایل سراسری `GRADE1_ACTIVITY_SOURCE_TRACE_REVIEW_V0.1.csv` فقط ۴۱ رکورد مرتبط با Activityهای Runtime را حفظ می‌کند. تمام ردیف‌های تازه با وضعیت `page_trace_candidate_unverified` و `review_required_not_approved` ثبت شده‌اند.
