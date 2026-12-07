@@ -88,7 +88,8 @@
             "trace_number",
             "compare_lengths",
             "sort_lengths",
-            "symmetry_complete"
+            "symmetry_complete",
+            "measure_length"
           ]
         },
         "promptData": {
@@ -846,6 +847,77 @@
                   },
                   "visualMode": {
                     "const": "equal_unit_bars"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "measure_length"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "measuredUnits",
+                  "objectLabelFa",
+                  "unitKind",
+                  "unitLabelFa",
+                  "questionFa",
+                  "answerOptions",
+                  "visualMode"
+                ],
+                "properties": {
+                  "measuredUnits": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "objectLabelFa": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "unitKind": {
+                    "enum": [
+                      "paper_clip",
+                      "linking_cube"
+                    ]
+                  },
+                  "unitLabelFa": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 40
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  },
+                  "answerOptions": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 6,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    }
+                  },
+                  "visualMode": {
+                    "const": "repeated_equal_units"
                   }
                 }
               }

@@ -168,6 +168,7 @@ object ActivityContentValidator {
         is ActivityPrompt.CompareSets -> prompt.interactionKind
         is ActivityPrompt.CompareLengths -> "compare_lengths"
         is ActivityPrompt.SortLengths -> "sort_lengths"
+        is ActivityPrompt.MeasureLength -> "measure_length"
         is ActivityPrompt.NumberNeighbor -> "number_neighbor"
         is ActivityPrompt.CombineGroups -> "combine_groups"
         is ActivityPrompt.RemoveObjects -> "remove_objects"

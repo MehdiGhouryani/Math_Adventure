@@ -234,6 +234,15 @@ class PilotContentRepository(
                 answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
                 visualMode = promptData.optString("visualMode", "equal_unit_bars"),
             )
+            "measure_length" -> ActivityPrompt.MeasureLength(
+                measuredUnits = promptData.getInt("measuredUnits"),
+                objectLabelFa = promptData.getString("objectLabelFa"),
+                unitKind = promptData.getString("unitKind"),
+                unitLabelFa = promptData.getString("unitLabelFa"),
+                questionFa = promptData.getString("questionFa"),
+                answerOptions = promptData.getJSONArray("answerOptions").intList(),
+                visualMode = promptData.optString("visualMode", "repeated_equal_units"),
+            )
             "sort_lengths" -> ActivityPrompt.SortLengths(
                 items = promptData.getJSONArray("items").let { items ->
                     (0 until items.length()).map { index ->

@@ -104,6 +104,14 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "پاسخ مورد انتظار فعالیت $activityId در گزینه‌ها وجود ندارد."
                     }
                 }
+                is ActivityPrompt.MeasureLength -> {
+                    if (expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(prompt.measuredUnits)) {
+                        errors += "پاسخ اندازه‌گیری $activityId باید برابر تعداد واحدهای هم‌اندازهٔ چیده‌شده باشد."
+                    }
+                    if (expected is ExpectedAnswer.NumericValue && !prompt.answerOptions.containsAll(expected.acceptedValues)) {
+                        errors += "تعداد واحد صحیح در گزینه‌های اندازه‌گیری $activityId وجود ندارد."
+                    }
+                }
                 is ActivityPrompt.DataGrid -> {
                     val expectedCount = if (prompt.visualMode == "combined_tally") {
                         prompt.categories.sumOf { it.count }

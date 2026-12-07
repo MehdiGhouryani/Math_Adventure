@@ -102,6 +102,16 @@ internal object ActivityPromptStructureValidator {
                     if (lengths.size >= 3 && lengths == lengths.sorted()) errors += "اشیای $activityId از ابتدا مرتب‌اند و فعالیت، مرتب‌سازی را واقعاً نمی‌سنجد."
                     if (prompt.questionFa.isBlank()) errors += "دستور مرتب‌سازی طول $activityId خالی است."
                 }
+                is ActivityPrompt.MeasureLength -> {
+                    if (prompt.measuredUnits !in 1..5) errors += "تعداد واحدهای اندازه‌گیری $activityId باید بین ۱ تا ۵ باشد."
+                    if (prompt.objectLabelFa.isBlank() || prompt.unitLabelFa.isBlank()) errors += "نام شیء و واحد اندازه‌گیری $activityId نباید خالی باشند."
+                    if (prompt.unitKind !in ActivityPromptVisualContract.measurementUnitKinds) errors += "نوع واحد اندازه‌گیری ${prompt.unitKind} در $activityId پشتیبانی نمی‌شود."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش اندازه‌گیری $activityId خالی است."
+                    if (prompt.visualMode != "repeated_equal_units") errors += "روش نمایش اندازه‌گیری $activityId پشتیبانی نمی‌شود."
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 1..7 }) {
+                        errors += "گزینه‌های تعداد واحد در $activityId باید ۲ تا ۶ عدد یکتای بین ۱ تا ۷ باشند."
+                    }
+                }
                 is ActivityPrompt.NumberNeighbor -> {
                     if (prompt.shownNumber !in 1..20) errors += "عدد مبنا در $activityId خارج از محدوده Pilot یعنی ۱ تا ۲۰ است."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های عددی $activityId نامعتبرند."

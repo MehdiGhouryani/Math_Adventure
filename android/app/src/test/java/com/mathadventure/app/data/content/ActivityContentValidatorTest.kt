@@ -416,6 +416,22 @@ class ActivityContentValidatorTest {
         assertFalse(validate(wrongAxis, ExpectedAnswer.UniqueIds(setOf("r0c4"))).isEmpty())
     }
 
+    @Test
+    fun measureLengthBindsNumericAnswerToTheRepeatedEqualUnitCount() {
+        val prompt = ActivityPrompt.MeasureLength(
+            measuredUnits = 3,
+            objectLabelFa = "نوار کاغذی",
+            unitKind = "paper_clip",
+            unitLabelFa = "گیرهٔ هم‌اندازه",
+            questionFa = "نوار کاغذی را با گیره‌های هم‌اندازه اندازه بگیر.",
+            answerOptions = listOf(2, 3, 4),
+        )
+        assertTrue(validate(prompt, ExpectedAnswer.NumericValue(setOf(3))).isEmpty())
+        assertFalse(validate(prompt, ExpectedAnswer.NumericValue(setOf(2))).isEmpty())
+        assertFalse(validate(prompt.copy(measuredUnits = 0), ExpectedAnswer.NumericValue(setOf(0))).isEmpty())
+        assertFalse(validate(prompt.copy(unitKind = "mixed_units"), ExpectedAnswer.NumericValue(setOf(3))).isEmpty())
+    }
+
     private fun validate(
         prompt: ActivityPrompt,
         expected: ExpectedAnswer,

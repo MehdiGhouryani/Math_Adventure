@@ -89,7 +89,7 @@ fun learningEngineChecks() {
     val expectedRendererIds = setOf(
         "count_objects", "trace_number", "make_quantity", "match_one_to_one", "shape_classify",
         "continue_pattern", "compare_sets", "number_neighbor", "combine_groups",
-        "remove_objects", "data_grid", "shape_question", "symmetry_complete", "story_choice", "category_sort", "compare_lengths", "sort_lengths",
+        "remove_objects", "data_grid", "shape_question", "symmetry_complete", "story_choice", "category_sort", "compare_lengths", "sort_lengths", "measure_length",
     )
     val actualRendererIds = ActivityRendererRegistry.all().map { it.rendererId }.toSet()
     check(actualRendererIds == expectedRendererIds) {
@@ -101,6 +101,8 @@ fun learningEngineChecks() {
     check(ActivityRendererRegistry.require("compare_lengths").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("sort_lengths").supportedResponseModes == setOf("tap_sequence"))
     check(ActivityRendererRegistry.require("sort_lengths").expectedAnswerTypes == setOf("ordered_sequence"))
+    check(ActivityRendererRegistry.require("measure_length").supportedResponseModes == setOf("tap_select"))
+    check(ActivityRendererRegistry.require("measure_length").expectedAnswerTypes == setOf("numeric_value"))
     check(ActivityRendererRegistry.require("data_grid").expectedAnswerTypes == setOf("numeric_value"))
     check(ActivityRendererRegistry.require("shape_question").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("symmetry_complete").supportedResponseModes == setOf("tap_select"))

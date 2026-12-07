@@ -370,6 +370,21 @@ internal fun ActivityPromptRenderer(
                     onReset = onResetCount,
                 )
             }
+            is ActivityPrompt.MeasureLength -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "با واحد هم‌اندازه اندازه بگیر", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                MeasureLengthBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSubmitCount = onSubmitNumber,
+                )
+            }
             is ActivityPrompt.DataGrid -> {
                 if (visualFirst) PromptVisualCue(PromptCueKind.GRID, dataGridPromptCueTitle(prompt), prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)

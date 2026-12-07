@@ -78,6 +78,17 @@ sealed interface ActivityPrompt {
         val lengthUnits: Int,
     )
 
+    /** Measures one object by iterating equal, gap-free non-standard units end-to-end. */
+    data class MeasureLength(
+        val measuredUnits: Int,
+        val objectLabelFa: String,
+        val unitKind: String,
+        val unitLabelFa: String,
+        val questionFa: String,
+        val answerOptions: List<Int>,
+        val visualMode: String = "repeated_equal_units",
+    ) : ActivityPrompt
+
     data class NumberNeighbor(
         val shownNumber: Int,
         val relation: NumberRelation,
@@ -237,6 +248,7 @@ object ActivityPromptVisualContract {
     val objectAssetIds: Set<String> = setOf("bead.teal", "leaf.token", "token.default", "grid.point")
     val countSequenceLayouts: Set<String> = setOf("grid", "scattered-not-overlapping", "shape-grid-square")
     val countTotalLayouts: Set<String> = setOf("grid", "new-layout", "subitizing-dots", "five-frame", "five-plus", "finger-model")
+    val measurementUnitKinds: Set<String> = setOf("paper_clip", "linking_cube")
 }
 
 enum class NumberRelation { BEFORE, AFTER }

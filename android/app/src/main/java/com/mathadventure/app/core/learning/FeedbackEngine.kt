@@ -12,6 +12,7 @@ enum class FeedbackKind {
     SET_COMPARISON_REVIEW,
     LENGTH_COMPARISON_REVIEW,
     LENGTH_SORT_REVIEW,
+    MEASUREMENT_REVIEW,
     NUMBER_DIRECTION_REVIEW,
     COMBINE_GROUPS_REVIEW,
     REMAINING_OBJECTS_REVIEW,
@@ -174,6 +175,15 @@ object FeedbackEngine {
                     true,
                 )
             }
+
+            is ActivityPrompt.MeasureLength -> FeedbackPresentation(
+                FeedbackKind.MEASUREMENT_REVIEW,
+                "واحدهای هم‌اندازه را بشمار",
+                authoredIncorrectFeedback,
+                "روش پیشنهادی",
+                "از یک سر شیء شروع کن؛ واحدهای هم‌اندازه را بدون فاصله کنار هم قرار بده و تعداد واحدهای پوشیده‌شده را بشمار.",
+                true,
+            )
 
             is ActivityPrompt.NumberNeighbor -> {
                 val selected = (response as? ActivityResponse.NumericValue)?.value
