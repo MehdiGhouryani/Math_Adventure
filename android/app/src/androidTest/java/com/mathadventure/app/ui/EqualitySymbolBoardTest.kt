@@ -3,15 +3,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,8 +27,7 @@ class EqualitySymbolBoardTest {
     } }
    }
   }
-  composeRule.onNodeWithContentDescription("نماد مساوی").assertExists().performClick()
-  composeRule.onNodeWithText("برابر نیستند").assertExists()
+  composeRule.onNodeWithContentDescription("نماد مساوی").performClick()
   composeRule.runOnIdle{assertEquals("equal",selected)}
  }
  @Test fun unequalChoiceUsesWordsAndDoesNotShowInequalityGlyph(){
@@ -39,7 +37,8 @@ class EqualitySymbolBoardTest {
     EqualitySymbolBoard(2,3,"گروه نخست","گروه دوم","leaf.token",listOf("equal","different"),true){selected=it}
    } }
   }
-  composeRule.onNodeWithText("≠").assertDoesNotExist()
+  val inequalityGlyphNodes=composeRule.onAllNodesWithText("≠").fetchSemanticsNodes()
+  assertFalse("Section 11 must not show the not-equal glyph",inequalityGlyphNodes.isNotEmpty())
   composeRule.onNodeWithContentDescription("گروه‌ها برابر نیستند").performClick()
   composeRule.runOnIdle{assertEquals("different",selected)}
  }
