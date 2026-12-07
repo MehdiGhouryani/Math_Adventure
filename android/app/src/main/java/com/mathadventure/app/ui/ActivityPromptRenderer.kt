@@ -316,26 +316,17 @@ internal fun ActivityPromptRenderer(
                 }
             }
             is ActivityPrompt.CompareSets -> {
-                val copy = compareSetsPromptCopy(prompt.leftCount, prompt.rightCount)
-                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, copy.titleFa, copy.instructionFa)
-                else Text(
-                    "${copy.titleFa} ${copy.instructionFa}",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = AdventurePalette.tealDark,
-                    textAlign = TextAlign.Center,
-                )
-                PairingBoard(
-                    leftLabel = prompt.leftLabelFa,
-                    leftCount = prompt.leftCount,
-                    rightLabel = prompt.rightLabelFa,
-                    rightCount = prompt.rightCount,
-                    assetId = prompt.objectAssetId,
-                    enabled = !isCurrentCorrect && isInputEnabled,
-                    initialDraft = interactionDraft,
-                    onDraftChanged = onInteractionDraftChanged,
-                    onComplete = onSubmitChoice,
-                )
+                if (prompt.interactionKind == "equality_symbol") {
+                    val question = "دو گروه را بشمار؛ اگر تعدادشان یکسان است، نماد مساوی را انتخاب کن."
+                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "نماد برابری", question)
+                    else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                    EqualitySymbolBoard(prompt.leftCount,prompt.rightCount,prompt.leftLabelFa,prompt.rightLabelFa,prompt.objectAssetId,prompt.answerOptions,!isCurrentCorrect && isInputEnabled,onSubmitChoice)
+                } else {
+                    val copy = compareSetsPromptCopy(prompt.leftCount, prompt.rightCount)
+                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, copy.titleFa, copy.instructionFa)
+                    else Text("${copy.titleFa} ${copy.instructionFa}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                    PairingBoard(prompt.leftLabelFa,prompt.leftCount,prompt.rightLabelFa,prompt.rightCount,prompt.objectAssetId,!isCurrentCorrect && isInputEnabled,interactionDraft,onInteractionDraftChanged,onSubmitChoice)
+                }
             }
             is ActivityPrompt.CompareLengths -> {
                 if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کدام بلندتر است؟", prompt.questionFa)

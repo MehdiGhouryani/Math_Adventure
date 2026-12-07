@@ -77,6 +77,7 @@
             "continue_pattern",
             "make_quantity",
             "compare_sets",
+            "equality_symbol",
             "shape_classify",
             "number_neighbor",
             "combine_groups",

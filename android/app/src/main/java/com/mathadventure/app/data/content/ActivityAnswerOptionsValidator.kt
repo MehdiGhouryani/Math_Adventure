@@ -92,7 +92,9 @@ internal object ActivityAnswerOptionsValidator {
                     if (prompt.interactionKind !in setOf("compare_sets", "match_one_to_one")) {
                         errors += "نوع تعامل مقایسه فعالیت $activityId پشتیبانی نمی‌شود."
                     }
-                    val correct = when {
+                    val correct = if (prompt.interactionKind == "equality_symbol") {
+                        if (prompt.leftCount == prompt.rightCount) "equal" else "different"
+                    } else when {
                         prompt.leftCount > prompt.rightCount -> "left_more"
                         prompt.rightCount > prompt.leftCount -> "right_more"
                         else -> "equal"

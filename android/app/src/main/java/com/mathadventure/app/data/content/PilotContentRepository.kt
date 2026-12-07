@@ -216,7 +216,7 @@ class PilotContentRepository(
                 constructionTiles = promptData.optJSONArray("constructionTiles")?.toStringList().orEmpty(),
                 revealRepeatingUnit = promptData.optBoolean("revealRepeatingUnit", true),
             )
-            "compare_sets", "match_one_to_one" -> ActivityPrompt.CompareSets(
+            "compare_sets", "match_one_to_one", "equality_symbol" -> ActivityPrompt.CompareSets(
                 leftCount = promptData.getInt("leftCount"),
                 rightCount = promptData.getInt("rightCount"),
                 objectAssetId = promptData.optString("assetId", "token.default"),

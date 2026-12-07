@@ -1,0 +1,382 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-eight-001",
+  "activities": [
+    {
+      "activityId": "g1-world3-number-eight-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "objective": "مقدار هشت را با ترکیب پنج مهره و سه مهرهٔ دیگر بساز.",
+      "instruction": {
+        "textFa": "پنج مهره را با سه مهرهٔ دیگر در یک سینی بگذار؛ روی هم چند مهره می‌شود؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-eight-001-a1-h1",
+          "level": 1,
+          "textFa": "گروه پنج‌تایی و گروه سه‌تایی را جدا ببین."
+        },
+        {
+          "hintId": "g1-world3-number-eight-001-a1-h2",
+          "level": 2,
+          "textFa": "پنج مهره و سه مهرهٔ دیگر را با هم بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "پنج و سه در مجموع هشت می‌شود.",
+        "incorrectTextFa": "هر دو گروه را کامل در سینی مشترک قرار بده و تعداد کل را بشمار.",
+        "explanationFa": "عدد هشت را می‌توان با پنج و سه واحد دیگر ساخت."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-eight-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          74
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 74 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-eight-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "objective": "نماد عدد هشت را با یک مجموعهٔ هشت‌تایی پیوند بده.",
+      "instruction": {
+        "textFa": "همهٔ برگ‌های این گروه را بشمار؛ کدام عدد تعداد آن‌ها را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objectCount": 8,
+          "assetId": "leaf.token",
+          "layoutVariant": "grid",
+          "questionMode": "symbol_match",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-eight-001-a2-h1",
+          "level": 1,
+          "textFa": "هر برگ را فقط یک بار بشمار."
+        },
+        {
+          "hintId": "g1-world3-number-eight-001-a2-h2",
+          "level": 2,
+          "textFa": "پس از شمردن همهٔ برگ‌ها، رقم متناظر را پیدا کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "هشت برگ با نماد ۸ نشان داده می‌شود.",
+        "incorrectTextFa": "برگ‌ها را از یک ردیف شروع کن و هرکدام را یک بار بشمار.",
+        "explanationFa": "پیوند مقدار و نماد یعنی تعداد اشیا با رقم مناسب نمایش داده شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-eight-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          74
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 74 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-eight-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "objective": "یک مجموعهٔ هشت‌عضوی را منظم و بدون دوباره‌شماری بشمار.",
+      "instruction": {
+        "textFa": "نشان‌های این گروه را یکی‌یکی لمس کن تا هر نشان فقط یک بار شمرده شود.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "count_objects",
+        "promptData": {
+          "objects": [
+            {
+              "id": "mark-1",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-2",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-3",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-4",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-5",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-6",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-7",
+              "assetId": "bead.teal"
+            },
+            {
+              "id": "mark-8",
+              "assetId": "bead.teal"
+            }
+          ],
+          "layoutVariant": "grid"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "mark-1",
+          "mark-2",
+          "mark-3",
+          "mark-4",
+          "mark-5",
+          "mark-6",
+          "mark-7",
+          "mark-8"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-eight-001-a3-h1",
+          "level": 1,
+          "textFa": "از یک سمت شروع کن و به ترتیب جلو برو."
+        },
+        {
+          "hintId": "g1-world3-number-eight-001-a3-h2",
+          "level": 2,
+          "textFa": "هر نشان را پس از لمس دوباره انتخاب نکن؛ تا هر هشت مورد ادامه بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "هر هشت نشان دقیقاً یک‌بار شمرده شدند.",
+        "incorrectTextFa": "خانه‌های جاافتاده را پیدا کن؛ هیچ نشان را دوباره نشمار.",
+        "explanationFa": "شمارش منظم مانع جاافتادن یا دوباره‌شماری می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-eight-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "نشان شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          74
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 74 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-eight-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "objective": "ساخت مقدار هشت به شکل پنج و سه را در زمینه‌ای تازه به کار ببر.",
+      "instruction": {
+        "textFa": "پنج نشان در یک جعبه و سه نشان در جعبهٔ دیگر است؛ همه با هم چند نشان‌اند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 3,
+          "assetId": "token.default",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-eight-001-a4-h1",
+          "level": 1,
+          "textFa": "مقدار هر جعبه را جداگانه ببین."
+        },
+        {
+          "hintId": "g1-world3-number-eight-001-a4-h2",
+          "level": 2,
+          "textFa": "پنج نشان و سه نشان را در یک مجموعه کنار هم بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "دو گروه پنج‌تایی و سه‌تایی روی هم هشت نشان دارند.",
+        "incorrectTextFa": "مراقب باش یک نشان را دوبار نشماری یا جا نیندازی.",
+        "explanationFa": "ساخت ۵+۳ در جعبه‌ها نیز همان مقدار هشت را می‌سازد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-number-eight-001-a4",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "نشانگر شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          74
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 74 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    }
+  ]
+}

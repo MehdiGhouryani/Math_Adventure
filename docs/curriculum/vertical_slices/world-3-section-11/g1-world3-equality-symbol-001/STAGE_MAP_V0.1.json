@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-equality-symbol-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      11
+    ],
+    "printedPages": [
+      71,
+      77
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "Activityها به صفحات چاپی ۷۲،۷۳ و ۷۵ Trace شده‌اند."
+  },
+  "skillIds": [
+    "MA-G1-EQ-001",
+    "MA-G1-CNT-005"
+  ],
+  "objectiveFa": "برابری دو طرف را به‌عنوان رابطهٔ هم‌ارزی درک کند و نماد = را برای دو مقدار برابر به کار ببرد، نه فقط به‌عنوان نشانهٔ پایان محاسبه.",
+  "constraints": {
+    "maxSetSize": 7,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-EQ-001"
+    ],
+    "supportingSkillIds": [
+      "MA-G1-CNT-005"
+    ],
+    "independentReviewSkillIds": []
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "experienceFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "components": [
+        "StageSceneIllustration"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "داستان و زمینه‌سازی",
+      "childPromptFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک با اشیای واقعی دو گروه می‌سازد و آن‌ها را می‌شمارد یا جفت می‌کند.",
+      "experienceFa": "کودک با اشیای واقعی دو گروه می‌سازد و آن‌ها را می‌شمارد یا جفت می‌کند.",
+      "components": [
+        "PhysicalCountableObjects"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "تجربهٔ فیزیکی",
+      "childPromptFa": "کودک با اشیای واقعی دو گروه می‌سازد و آن‌ها را می‌شمارد یا جفت می‌کند.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "دست‌ورزی واقعی بیرون از اپ انجام می‌شود.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "جفت‌کردن یک‌به‌یک و مشاهدهٔ عضوهای بدون جفت.",
+      "experienceFa": "جفت‌کردن یک‌به‌یک و مشاهدهٔ عضوهای بدون جفت.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-equality-symbol-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-equality-symbol-001-a1",
+          "skillIds": [
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "hookTitleFa": "بازنمایی دیداری",
+      "childPromptFa": "جفت‌کردن یک‌به‌یک و مشاهدهٔ عضوهای بدون جفت.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "جفت‌کردن یک‌به‌یک و مشاهدهٔ عضوهای بدون جفت.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "معرفی = برای دو مقدار برابر؛ نابرابری فقط کلامی.",
+      "experienceFa": "معرفی = برای دو مقدار برابر؛ نابرابری فقط کلامی.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-equality-symbol-001-a2",
+        "g1-world3-equality-symbol-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-equality-symbol-001-a2",
+          "skillIds": [
+            "MA-G1-EQ-001",
+            "MA-G1-CNT-005"
+          ]
+        },
+        {
+          "activityId": "g1-world3-equality-symbol-001-a3",
+          "skillIds": [
+            "MA-G1-EQ-001",
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "hookTitleFa": "زبان و نماد",
+      "childPromptFa": "معرفی = برای دو مقدار برابر؛ نابرابری فقط کلامی.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "معرفی = برای دو مقدار برابر؛ نابرابری فقط کلامی.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "تمرین نماد مساوی با دو مجموعهٔ پنج‌عضوی.",
+      "experienceFa": "تمرین نماد مساوی با دو مجموعهٔ پنج‌عضوی.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-equality-symbol-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-equality-symbol-001-a4",
+          "skillIds": [
+            "MA-G1-EQ-001",
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "childPromptFa": "تمرین نماد مساوی با دو مجموعهٔ پنج‌عضوی.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "تمرین نماد مساوی با دو مجموعهٔ پنج‌عضوی.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "چهار مداد و چهار پاک‌کن؛ برابری به تعداد وابسته است نه نوع شیء.",
+      "experienceFa": "چهار مداد و چهار پاک‌کن؛ برابری به تعداد وابسته است نه نوع شیء.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-equality-symbol-001-a5"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-equality-symbol-001-a5",
+          "skillIds": [
+            "MA-G1-EQ-001",
+            "MA-G1-CNT-005"
+          ]
+        }
+      ],
+      "hookTitleFa": "انتقال نزدیک",
+      "childPromptFa": "چهار مداد و چهار پاک‌کن؛ برابری به تعداد وابسته است نه نوع شیء.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "چهار مداد و چهار پاک‌کن؛ برابری به تعداد وابسته است نه نوع شیء.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "experienceFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "childPromptFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

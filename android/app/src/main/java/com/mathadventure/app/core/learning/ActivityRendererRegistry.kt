@@ -16,6 +16,7 @@ object ActivityRendererRegistry {
         ActivityRendererDefinition("shape_classify", setOf("tap_select_target"), setOf("category_assignments")),
         ActivityRendererDefinition("continue_pattern", setOf("tap_select"), setOf("exact_choice")),
         ActivityRendererDefinition("compare_sets", setOf("tap_select"), setOf("exact_choice")),
+        ActivityRendererDefinition("equality_symbol", setOf("tap_select"), setOf("exact_choice")),
         ActivityRendererDefinition("compare_lengths", setOf("tap_select"), setOf("exact_choice")),
         ActivityRendererDefinition("sort_lengths", setOf("tap_sequence"), setOf("ordered_sequence")),
         ActivityRendererDefinition("measure_length", setOf("tap_select"), setOf("numeric_value")),

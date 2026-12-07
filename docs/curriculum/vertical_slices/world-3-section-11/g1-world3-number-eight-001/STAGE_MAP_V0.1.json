@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-eight-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      11
+    ],
+    "printedPages": [
+      71,
+      77
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "هدف ساخت عدد ۸ در صفحهٔ چاپی ۷۴ است و هر Activity به همان صفحه Trace شده است."
+  },
+  "skillIds": [
+    "MA-G1-NUM-006"
+  ],
+  "objectiveFa": "عدد ۸ را با نمایش‌های عینی متفاوت بسازد، بشمارد و به نماد ۸ پیوند دهد؛ بدون ورود زودهنگام به ارزش مکانی.",
+  "constraints": {
+    "maxSetSize": 8,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "skillGrouping": {
+    "primarySkillIds": [
+      "MA-G1-NUM-006"
+    ],
+    "supportingSkillIds": [],
+    "independentReviewSkillIds": []
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "experienceFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "components": [
+        "StageSceneIllustration"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "داستان و زمینه‌سازی",
+      "childPromptFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "کودک مسئله را در یک موقعیت روزمره می‌بیند و دربارهٔ دو گروه کنجکاو می‌شود.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک با اشیای واقعی دو گروه می‌سازد و آن‌ها را می‌شمارد یا جفت می‌کند.",
+      "experienceFa": "کودک با اشیای واقعی دو گروه می‌سازد و آن‌ها را می‌شمارد یا جفت می‌کند.",
+      "components": [
+        "PhysicalCountableObjects"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "تجربهٔ فیزیکی",
+      "childPromptFa": "کودک با اشیای واقعی دو گروه می‌سازد و آن‌ها را می‌شمارد یا جفت می‌کند.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "دست‌ورزی واقعی بیرون از اپ انجام می‌شود.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "ساخت هشت با ترکیب دو گروه پنج و سه.",
+      "experienceFa": "ساخت هشت با ترکیب دو گروه پنج و سه.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-eight-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-eight-001-a1",
+          "skillIds": [
+            "MA-G1-NUM-006"
+          ]
+        }
+      ],
+      "hookTitleFa": "بازنمایی دیداری",
+      "childPromptFa": "ساخت هشت با ترکیب دو گروه پنج و سه.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "ساخت هشت با ترکیب دو گروه پنج و سه.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد",
+      "status": "draft",
+      "objectiveFa": "انتخاب رقم ۸ برای مجموعهٔ هشت‌تایی؛ بدون جدول ده‌تایی/یکی.",
+      "experienceFa": "انتخاب رقم ۸ برای مجموعهٔ هشت‌تایی؛ بدون جدول ده‌تایی/یکی.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-eight-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-eight-001-a2",
+          "skillIds": [
+            "MA-G1-NUM-006"
+          ]
+        }
+      ],
+      "hookTitleFa": "زبان و نماد",
+      "childPromptFa": "انتخاب رقم ۸ برای مجموعهٔ هشت‌تایی؛ بدون جدول ده‌تایی/یکی.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "انتخاب رقم ۸ برای مجموعهٔ هشت‌تایی؛ بدون جدول ده‌تایی/یکی.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "شمارش منظم هشت نشان و جلوگیری از دوباره‌شماری.",
+      "experienceFa": "شمارش منظم هشت نشان و جلوگیری از دوباره‌شماری.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-eight-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-eight-001-a3",
+          "skillIds": [
+            "MA-G1-NUM-006"
+          ]
+        }
+      ],
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "childPromptFa": "شمارش منظم هشت نشان و جلوگیری از دوباره‌شماری.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "شمارش منظم هشت نشان و جلوگیری از دوباره‌شماری.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "انتقال ساخت ۵+۳ به دو جعبه با نشانگرهای تازه.",
+      "experienceFa": "انتقال ساخت ۵+۳ به دو جعبه با نشانگرهای تازه.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-eight-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-eight-001-a4",
+          "skillIds": [
+            "MA-G1-NUM-006"
+          ]
+        }
+      ],
+      "hookTitleFa": "انتقال نزدیک",
+      "childPromptFa": "انتقال ساخت ۵+۳ به دو جعبه با نشانگرهای تازه.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "انتقال ساخت ۵+۳ به دو جعبه با نشانگرهای تازه.",
+      "evidencePlanFa": "پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "experienceFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "components": [
+        "ActivityBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "childPromptFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "hintFa": "هر شیء را فقط یک بار بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
+      "gentleCorrectionFa": "از ابتدا آرام بشمار و هر شیء را یک بار حساب کن.",
+      "misconceptionFa": "جاافتادن یا دوباره‌شماری ممکن است رخ دهد.",
+      "pedagogyNoteFa": "شواهد فعالیت‌ها و راهنمایی‌های استفاده‌شده مرور می‌شوند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "بدون محدودیت زمانی، با کنترل ساده و RTL.",
+      "audioScriptFa": "با هم نگاه می‌کنیم و پاسخ را پیدا می‌کنیم.",
+      "accessibilityFa": "RTL، برچسب فارسی TalkBack، هدف لمس ۴۸dp و رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

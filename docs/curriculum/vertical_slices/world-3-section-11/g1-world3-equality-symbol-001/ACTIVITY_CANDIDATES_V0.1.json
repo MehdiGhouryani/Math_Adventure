@@ -1,0 +1,438 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-equality-symbol-001",
+  "activities": [
+    {
+      "activityId": "g1-world3-equality-symbol-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-CNT-005"
+      ],
+      "objective": "دو مجموعهٔ هم‌اندازه را با جفت‌کردن یک‌به‌یک تشخیص بده.",
+      "instruction": {
+        "textFa": "برای هر مهره در گروه اول، یک جفت در گروه دوم پیدا کن؛ آیا عضوی بدون جفت می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "compare_sets",
+        "promptData": {
+          "leftCount": 3,
+          "rightCount": 3,
+          "assetId": "bead.teal",
+          "leftLabelFa": "گروه اول مهره‌ها",
+          "rightLabelFa": "گروه دوم مهره‌ها",
+          "answerOptions": [
+            "left_more",
+            "right_more",
+            "equal"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-equality-symbol-001-a1-h1",
+          "level": 1,
+          "textFa": "برای هر مهره فقط یک جفت پیدا کن."
+        },
+        {
+          "hintId": "g1-world3-equality-symbol-001-a1-h2",
+          "level": 2,
+          "textFa": "وقتی همهٔ مهره‌ها جفت شدند و چیزی اضافه نماند، دو گروه برابرند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ برای هر مهره یک جفت پیدا شد.",
+        "incorrectTextFa": "جفت‌ها را یکی‌یکی بررسی کن؛ ببین عضوی بدون جفت مانده یا نه.",
+        "explanationFa": "برابری دو گروه را می‌توان با تناظر یک‌به‌یک دید."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-equality-symbol-001-a1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ گرد شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          72
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 72 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-equality-symbol-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "نماد = را به‌عنوان رابطهٔ دو مقدار برابر انتخاب کن.",
+      "instruction": {
+        "textFa": "تعداد دو گروه را بشمار؛ اگر مقدارشان یکسان است، نماد مناسب را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "equality_symbol",
+        "promptData": {
+          "leftCount": 4,
+          "rightCount": 4,
+          "assetId": "bead.teal",
+          "leftLabelFa": "گروه چهارمهره‌ای",
+          "rightLabelFa": "گروه چهارچینه‌ای",
+          "answerOptions": [
+            "equal",
+            "different"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-equality-symbol-001-a2-h1",
+          "level": 1,
+          "textFa": "تعداد دو گروه را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-equality-symbol-001-a2-h2",
+          "level": 2,
+          "textFa": "اگر در هر دو گروه چهار عضو است، رابطهٔ برابر بودن را با = نشان بده."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو گروه چهارعضوی با = به هم مربوط می‌شوند.",
+        "incorrectTextFa": "هر گروه را جداگانه بشمار؛ فقط وقتی تعدادها یکسان‌اند = را انتخاب کن.",
+        "explanationFa": "علامت = می‌گوید مقدار دو طرف با هم برابر است؛ فقط نشانهٔ پایان محاسبه نیست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-equality-symbol-001-a2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "مهرهٔ شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          73
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 73 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-equality-symbol-001-a3",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "تشخیص بده که نماد = فقط برای دو مقدار برابر به کار می‌رود.",
+      "instruction": {
+        "textFa": "دو گروه را بشمار؛ آیا تعدادشان یکسان است یا برابر نیستند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "equality_symbol",
+        "promptData": {
+          "leftCount": 2,
+          "rightCount": 3,
+          "assetId": "leaf.token",
+          "leftLabelFa": "گروه برگ‌ها",
+          "rightLabelFa": "گروه چینه‌ها",
+          "answerOptions": [
+            "equal",
+            "different"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "different",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-equality-symbol-001-a3-h1",
+          "level": 1,
+          "textFa": "تعداد اعضای هر گروه را جداگانه پیدا کن."
+        },
+        {
+          "hintId": "g1-world3-equality-symbol-001-a3-h2",
+          "level": 2,
+          "textFa": "دو عضو در یک گروه و سه عضو در گروه دیگر است؛ تعدادها یکسان نیستند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ تعداد دو گروه یکسان نیست.",
+        "incorrectTextFa": "دو گروه را بشمار؛ = فقط زمانی درست است که تعداد دو طرف برابر باشد.",
+        "explanationFa": "در این مرحله نابرابری را فقط کلامی بیان می‌کنیم؛ نماد ≠ معرفی نمی‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-equality-symbol-001-a3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "leaf.token",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "برگ شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          73
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 73 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-equality-symbol-001-a4",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "نماد = را برای دو مجموعهٔ پنج‌عضوی به کار ببر.",
+      "instruction": {
+        "textFa": "گروه‌های دو طرف را بشمار؛ وقتی تعدادها برابرند، علامت مناسب را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "equality_symbol",
+        "promptData": {
+          "leftCount": 5,
+          "rightCount": 5,
+          "assetId": "token.default",
+          "leftLabelFa": "پنج نشان در سینی اول",
+          "rightLabelFa": "پنج نشان در سینی دوم",
+          "answerOptions": [
+            "equal",
+            "different"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-equality-symbol-001-a4-h1",
+          "level": 1,
+          "textFa": "هر سینی را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-equality-symbol-001-a4-h2",
+          "level": 2,
+          "textFa": "در هر دو سینی پنج نشان وجود دارد؛ این دو مقدار برابرند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "دو گروه پنج‌تایی برابرند.",
+        "incorrectTextFa": "تعداد نشان‌های هر سینی را دوباره بشمار.",
+        "explanationFa": "نماد مساوی رابطهٔ برابری دو مقدار را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-equality-symbol-001-a4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [
+        {
+          "assetId": "token.default",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "نشانگر شمارشی"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          75
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 75 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    },
+    {
+      "activityId": "g1-world3-equality-symbol-001-a5",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "QuantityModel"
+      ],
+      "skillIds": [
+        "MA-G1-EQ-001",
+        "MA-G1-CNT-005"
+      ],
+      "objective": "رابطهٔ برابری را در دو گروه از اشیای متفاوت تشخیص بده.",
+      "instruction": {
+        "textFa": "چهار مداد و چهار پاک‌کن را جدا بشمار؛ کدام نشانه برابری تعدادشان را نشان می‌دهد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "equality_symbol",
+        "promptData": {
+          "leftCount": 4,
+          "rightCount": 4,
+          "assetId": "bead.teal",
+          "leftLabelFa": "مدادها",
+          "rightLabelFa": "پاک‌کن‌ها",
+          "answerOptions": [
+            "equal",
+            "different"
+          ]
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "equal",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-equality-symbol-001-a5-h1",
+          "level": 1,
+          "textFa": "مدادها و پاک‌کن‌ها را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-equality-symbol-001-a5-h2",
+          "level": 2,
+          "textFa": "در هر گروه چهار شیء وجود دارد؛ نوع شیء عوض شده اما تعدادها برابر است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "چهار مداد و چهار پاک‌کن از نظر تعداد برابرند.",
+        "incorrectTextFa": "نوع اشیا متفاوت است؛ تعداد هر گروه را بررسی کن.",
+        "explanationFa": "برابری به تعداد مربوط است، نه به یکسان بودن شکل یا نام اشیا."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "g1-world3-equality-symbol-001-a5",
+        "masteryPolicyVersion": null,
+        "transferType": "near",
+        "transferDimensions": [
+          "context",
+          "object_representation"
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "bead.teal",
+          "purpose": "object",
+          "rightsStatus": "owned",
+          "licenseRef": null,
+          "altTextFa": "نشانگر نمایش اشیا"
+        }
+      ],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          11
+        ],
+        "printedPages": [
+          75
+        ],
+        "sourceType": "original_product_content",
+        "note": "این Activity محتوای اصیل Math Adventure است و تمرین کتاب را بازتولید نمی‌کند. صفحهٔ چاپی 75 در کتاب C105 چاپ شانزدهم ۱۴۰۵ با این بازنمایی هم‌راستاست؛ مثال و دادهٔ تمرین مستقل‌اند."
+      }
+    }
+  ]
+}

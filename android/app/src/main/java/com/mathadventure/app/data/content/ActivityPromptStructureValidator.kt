@@ -79,11 +79,14 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.layoutVariant !in ActivityPromptVisualContract.countSequenceLayouts - "shape-grid-square") errors += "چیدمان ساخت تعداد $activityId پشتیبانی نمی‌شود."
                 }
                 is ActivityPrompt.CompareSets -> {
-                    if (prompt.interactionKind !in setOf("compare_sets", "match_one_to_one")) errors += "نوع تعامل مقایسه $activityId پشتیبانی نمی‌شود."
+                    if (prompt.interactionKind !in setOf("compare_sets", "match_one_to_one", "equality_symbol")) errors += "نوع تعامل مقایسه $activityId پشتیبانی نمی‌شود."
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.leftCount !in 0..20 || prompt.rightCount !in 0..20) errors += "اندازه مجموعه‌های $activityId نامعتبر است."
                     if (prompt.answerOptions.size !in 2..3 || prompt.answerOptions.toSet().size != prompt.answerOptions.size) errors += "گزینه‌های مقایسه $activityId باید ۲ یا ۳ مورد یکتا باشند."
-                    if (!prompt.answerOptions.all { it in setOf("left_more", "right_more", "equal") }) errors += "گزینه مقایسه ناشناخته در $activityId."
+                    if (prompt.interactionKind == "equality_symbol") {
+                        if (prompt.leftCount !in 1..7 || prompt.rightCount !in 1..7) errors += "مجموعه‌های نماد برابری $activityId باید بین ۱ تا ۷ عضو داشته باشند."
+                        if (prompt.answerOptions.toSet() != setOf("equal", "different")) errors += "گزینه‌های نماد برابری $activityId باید فقط برابر/برابرنیستند باشند؛ نماد نابرابری وارد این مرحله نمی‌شود."
+                    } else if (!prompt.answerOptions.all { it in setOf("left_more", "right_more", "equal") }) errors += "گزینه مقایسه ناشناخته در $activityId."
                 }
                 is ActivityPrompt.CompareLengths -> {
                     if (prompt.leftLengthUnits !in 1..5 || prompt.rightLengthUnits !in 1..5) errors += "طول‌های $activityId باید بین ۱ تا ۵ واحد باشند."
