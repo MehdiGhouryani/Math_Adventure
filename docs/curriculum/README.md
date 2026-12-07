@@ -71,3 +71,13 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [Section 9 symmetry Draft](vertical_slices/world-2-section-09/g1-world2-symmetry-five-001/LESSON_DESIGN_SPEC_V0.1_FA.md) — چهار Activity مستقل برای GEO-004 با Source Trace دقیق به صفحهٔ ۶۰.
 - Graph membershipهای CNT-001/Section 7، GEO-004/Section 9 و MEA-002/Sections 8 و 10 با شواهد PDF هماهنگ شدند؛ این اصلاح‌ها Activity evidence یا approval ایجاد نمی‌کنند.
 - ممیزی کیفیت کل World 2 اکنون ۱۵ درس Draft، ۶۸ Activity Candidate و ۱۰۵ Stage را کنترل می‌کند. هیچ‌یک به Pilot Pack یا Release فعال اضافه نشده‌اند.
+
+
+## ورود به دنیای ۳ — 2026-12-08
+
+- [برنامهٔ تولید World 3](production/WORLD_3_EXECUTION_PLAN_V0.1_FA.md)
+- [بازبینی صفحه‌به‌صفحهٔ منبع World 3](vertical_slices/WORLD_3_PAGE_LEVEL_SOURCE_REVIEW_SECTIONS_11_15_V0.1_FA.md)
+- [برش برابری و نماد مساوی](vertical_slices/world-3-section-11/g1-world3-equality-symbol-001/README.md)
+- [برش عدد ۸ و ساخت ۵+۳](vertical_slices/world-3-section-11/g1-world3-number-eight-001/README.md)
+
+این مرحله ۲ درس Draft، ۹ Activity Candidate و ۱۴ Stage دارد؛ هیچ محتوا وارد Runtime یا Release نشده است.

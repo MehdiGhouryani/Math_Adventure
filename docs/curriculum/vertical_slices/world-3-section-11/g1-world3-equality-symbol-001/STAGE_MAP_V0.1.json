@@ -130,7 +130,8 @@
           "activityId": "g1-world3-equality-symbol-001-a1",
           "skillIds": [
             "MA-G1-CNT-005"
-          ]
+          ],
+          "role": "Activity مربوط به هدف این مرحله"
         }
       ],
       "hookTitleFa": "بازنمایی دیداری",
@@ -177,14 +178,16 @@
           "skillIds": [
             "MA-G1-EQ-001",
             "MA-G1-CNT-005"
-          ]
+          ],
+          "role": "Activity مربوط به هدف این مرحله"
         },
         {
           "activityId": "g1-world3-equality-symbol-001-a3",
           "skillIds": [
             "MA-G1-EQ-001",
             "MA-G1-CNT-005"
-          ]
+          ],
+          "role": "Activity مربوط به هدف این مرحله"
         }
       ],
       "hookTitleFa": "زبان و نماد",
@@ -230,7 +233,8 @@
           "skillIds": [
             "MA-G1-EQ-001",
             "MA-G1-CNT-005"
-          ]
+          ],
+          "role": "Activity مربوط به هدف این مرحله"
         }
       ],
       "hookTitleFa": "تمرین هدایت‌شده",
@@ -276,7 +280,8 @@
           "skillIds": [
             "MA-G1-EQ-001",
             "MA-G1-CNT-005"
-          ]
+          ],
+          "role": "Activity مربوط به هدف این مرحله"
         }
       ],
       "hookTitleFa": "انتقال نزدیک",
