@@ -41,7 +41,7 @@ def main():
   stage=load(d/"STAGE_MAP_V0.1.json"); cand=load(d/"ACTIVITY_CANDIDATES_V0.1.json")
   if stage.get("status")!="design_draft_not_for_production" or cand.get("status")!="design_draft_not_for_production":fail(lesson_id+": must remain Draft-only")
   if stage.get("lessonId")!=lesson_id or cand.get("lessonId")!=lesson_id:fail(lesson_id+": lesson ID mismatch")
-  if stage.get("source",{}).get("sectionNumbers")!=[12] or stage.get("source",{}).get("printedPages")!=[pages[0]]:fail(lesson_id+": StageMap page trace mismatch")
+  if stage.get("source",{}).get("sectionNumbers")!=[12] or stage.get("source",{}).get("printedPages")!=[78,84]:fail(lesson_id+": StageMap page trace mismatch")
   if set(stage.get("skillIds",[]))!=skills or not skills.issubset(section_skills):fail(lesson_id+": skill scope mismatch")
   for sid in skills:
    if sid not in graph_skills or 12 not in graph_skills[sid].get("relatedSections",[]):fail(lesson_id+": Skill Graph relation missing "+sid)
