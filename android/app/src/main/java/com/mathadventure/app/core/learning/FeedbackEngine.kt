@@ -238,13 +238,18 @@ object FeedbackEngine {
             }
 
             is ActivityPrompt.RemoveObjects -> {
+                val isFingerModel = prompt.visualMode == "finger_subtraction"
                 val objectName = feedbackObjectNameFa(prompt.objectAssetId)
                 FeedbackPresentation(
                     FeedbackKind.REMAINING_OBJECTS_REVIEW,
-                    "آنچه باقی مانده را بشماریم",
+                    if (isFingerModel) "انگشت‌های باز را بشماریم" else "آنچه باقی مانده را بشماریم",
                     authoredIncorrectFeedback,
                     "روش پیشنهادی",
-                    "همهٔ ${objectName}‌ها را در نظر بگیر؛ ${objectName}‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار.",
+                    if (isFingerModel) {
+                        "اول همهٔ انگشت‌های بالا را در نظر بگیر؛ انگشت‌های خم‌شده را کنار بگذار و فقط انگشت‌های باز را بشمار."
+                    } else {
+                        "همهٔ ${objectName}‌ها را در نظر بگیر؛ ${objectName}‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار."
+                    },
                     true,
                 )
             }

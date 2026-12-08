@@ -245,6 +245,21 @@ fun feedbackEngineChecks() {
     )
     check(leafCombine.strategyFa!!.contains("برگ‌های گروه دوم"))
 
+
+    val fingerRemoval = FeedbackEngine.create(
+        task(
+            ActivityPrompt.RemoveObjects(
+                7, 2, "token.default", listOf(4, 5, 6),
+                visualMode = "finger_subtraction",
+                showEquation = true,
+            ),
+            ExpectedAnswer.NumericValue(setOf(5)),
+        ),
+        attempt(ActivityResponse.NumericValue(6)),
+    )
+    check(fingerRemoval.kind == FeedbackKind.REMAINING_OBJECTS_REVIEW)
+    check(fingerRemoval.titleFa.contains("انگشت") && fingerRemoval.strategyFa!!.contains("خم‌شده"))
+
     val pointRemoval = FeedbackEngine.create(
         task(ActivityPrompt.RemoveObjects(4, 1, "grid.point", listOf(2, 3, 4)), ExpectedAnswer.NumericValue(setOf(3))),
         attempt(ActivityResponse.NumericValue(4)),

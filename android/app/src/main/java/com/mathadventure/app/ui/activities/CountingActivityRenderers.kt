@@ -492,6 +492,96 @@ internal fun FingerModelBoard(count: Int) {
 }
 
 @Composable
+internal fun FingerSubtractionBoard(
+    totalCount: Int,
+    removedCount: Int,
+    answerOptions: List<Int>,
+    showEquation: Boolean,
+    enabled: Boolean,
+    onSubmitNumber: (Int) -> Unit,
+) {
+    val firstHandTotal = totalCount.coerceAtMost(5)
+    val secondHandTotal = (totalCount - 5).coerceIn(0, 5)
+    val foldedFromSecond = removedCount.coerceAtMost(secondHandTotal)
+    val foldedFromFirst = (removedCount - foldedFromSecond).coerceAtMost(firstHandTotal)
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FingerAdditionHand(
+                    count = firstHandTotal,
+                    labelFa = "دست اول",
+                    modifier = Modifier.weight(1f),
+                    foldedCount = foldedFromFirst,
+                )
+                if (secondHandTotal > 0) {
+                    FingerAdditionHand(
+                        count = secondHandTotal,
+                        labelFa = "دست دوم",
+                        modifier = Modifier.weight(1f),
+                        foldedCount = foldedFromSecond,
+                    )
+                }
+            }
+            Text(
+                "انگشت‌های خم‌شده را کنار بگذار؛ فقط انگشت‌های باز را بشمار.",
+                color = AdventurePalette.tealDark,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            if (showEquation) {
+                Surface(
+                    color = AdventurePalette.softOrange,
+                    shape = RoundedCornerShape(14.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Text(
+                        "${totalCount.toPersianDigits()} − ${removedCount.toPersianDigits()} = ؟",
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp)
+                            .semantics {
+                                contentDescription = "عبارت تفریق؛ ${totalCount.toPersianDigits()} منهای ${removedCount.toPersianDigits()} برابر با پاسخ نامشخص"
+                            },
+                        color = AdventurePalette.ink,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                answerOptions.forEach { value ->
+                    OutlinedButton(
+                        onClick = { onSubmitNumber(value) },
+                        enabled = enabled,
+                        modifier = Modifier.heightIn(min = 60.dp)
+                            .semantics { contentDescription = "انتخاب عدد ${value.toPersianDigits()} به‌عنوان تعداد باقی‌مانده" },
+                        shape = RoundedCornerShape(16.dp),
+                    ) {
+                        Text(value.toPersianDigits(), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 internal fun FingerAdditionBoard(
     firstCount: Int,
     secondCount: Int,
@@ -574,10 +664,21 @@ internal fun FingerAdditionBoard(
 }
 
 @Composable
-private fun FingerAdditionHand(count: Int, labelFa: String, modifier: Modifier = Modifier) {
+private fun FingerAdditionHand(
+    count: Int,
+    labelFa: String,
+    modifier: Modifier = Modifier,
+    foldedCount: Int = 0,
+) {
+    val folded = foldedCount.coerceIn(0, count)
+    val remainingRaised = count - folded
     Column(
         modifier = modifier.semantics {
-            contentDescription = "$labelFa، ${count.toPersianDigits()} انگشت بالا"
+            contentDescription = if (folded == 0) {
+                "$labelFa، ${count.toPersianDigits()} انگشت بالا"
+            } else {
+                "$labelFa، ${remainingRaised.toPersianDigits()} انگشت باز و ${folded.toPersianDigits()} انگشت خم‌شده"
+            }
         },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -589,19 +690,29 @@ private fun FingerAdditionHand(count: Int, labelFa: String, modifier: Modifier =
         ) {
             val heights = listOf(27, 38, 44, 37, 26)
             repeat(5) { index ->
-                val raised = index < count
+                val raised = index < remainingRaised
+                val isFolded = index in remainingRaised until count
+                val fingerHeight = if (isFolded) 18 else heights[index]
                 Box(
-                    modifier = Modifier.width(16.dp).height((heights[index] + 13).dp),
+                    modifier = Modifier.width(16.dp).height((fingerHeight + 13).dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     Surface(
-                        modifier = Modifier.width(13.dp).height(heights[index].dp),
-                        color = if (raised) AdventurePalette.orange else AdventurePalette.border,
+                        modifier = Modifier.width(13.dp).height(fingerHeight.dp),
+                        color = when {
+                            isFolded -> AdventurePalette.softOrange
+                            raised -> AdventurePalette.orange
+                            else -> AdventurePalette.border
+                        },
                         shape = RoundedCornerShape(topStart = 9.dp, topEnd = 9.dp, bottomStart = 5.dp, bottomEnd = 5.dp),
                     ) {}
                     Surface(
                         modifier = Modifier.size(15.dp),
-                        color = if (raised) AdventurePalette.orange else AdventurePalette.border,
+                        color = when {
+                            isFolded -> AdventurePalette.softOrange
+                            raised -> AdventurePalette.orange
+                            else -> AdventurePalette.border
+                        },
                         shape = CircleShape,
                     ) {}
                 }
@@ -614,7 +725,7 @@ private fun FingerAdditionHand(count: Int, labelFa: String, modifier: Modifier =
             border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
         ) {}
         Text(
-            "${count.toPersianDigits()} انگشت",
+            if (folded == 0) "${count.toPersianDigits()} انگشت" else "${remainingRaised.toPersianDigits()} باز · ${folded.toPersianDigits()} خم‌شده",
             color = AdventurePalette.muted,
             style = MaterialTheme.typography.labelSmall,
         )

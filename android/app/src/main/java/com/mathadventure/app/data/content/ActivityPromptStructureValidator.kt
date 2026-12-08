@@ -156,6 +156,10 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.totalCount !in 0..20 || prompt.removedCount !in 0..prompt.totalCount) errors += "مقادیر تفریق $activityId نامعتبرند."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های تفریق $activityId نامعتبرند."
+                    if (prompt.visualMode !in setOf("objects", "finger_subtraction")) errors += "روش نمایش تفریق $activityId پشتیبانی نمی‌شود."
+                    if (prompt.visualMode == "finger_subtraction" && prompt.totalCount !in 1..10) errors += "مدل انگشتی تفریق $activityId باید بین یک تا ده انگشت داشته باشد."
+                    if (prompt.visualMode == "finger_subtraction" && prompt.answerOptions.any { it !in 0..10 }) errors += "گزینه‌های مدل انگشتی تفریق $activityId باید بین صفر تا ده باشند."
+                    if (prompt.visualMode == "objects" && prompt.showEquation) errors += "نمایش عبارت تفریق برای برد اشیا در $activityId مجاز نیست."
                 }
                 is ActivityPrompt.NumberGridComplete -> {
                     if (prompt.cells.size != 81 || prompt.cells.any { it !in 0..9 }) {

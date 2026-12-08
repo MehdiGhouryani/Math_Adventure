@@ -1245,6 +1245,68 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "remove_objects"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "required": [
+                  "totalCount",
+                  "removedCount",
+                  "answerOptions"
+                ],
+                "properties": {
+                  "totalCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "removedCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "assetId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "answerOptions": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 6,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20
+                    }
+                  },
+                  "visualMode": {
+                    "type": "string",
+                    "enum": [
+                      "objects",
+                      "finger_subtraction"
+                    ]
+                  },
+                  "showEquation": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },

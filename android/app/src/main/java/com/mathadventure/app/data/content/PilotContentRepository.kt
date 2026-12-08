@@ -290,6 +290,8 @@ class PilotContentRepository(
                 removedCount = promptData.getInt("removedCount"),
                 objectAssetId = promptData.optString("assetId", "token.default"),
                 answerOptions = promptData.getJSONArray("answerOptions").intList(),
+                visualMode = promptData.optString("visualMode", "objects"),
+                showEquation = promptData.optBoolean("showEquation", false),
             )
             "data_grid" -> ActivityPrompt.DataGrid(
                 categories = promptData.getJSONArray("categories").let { categories ->

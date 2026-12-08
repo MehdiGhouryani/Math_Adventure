@@ -125,6 +125,8 @@ sealed interface ActivityPrompt {
         val removedCount: Int,
         val objectAssetId: String,
         val answerOptions: List<Int>,
+        val visualMode: String = "objects",
+        val showEquation: Boolean = false,
     ) : ActivityPrompt
 
     /** A small, source-traceable data representation shown as a tally or a row/column grid. */

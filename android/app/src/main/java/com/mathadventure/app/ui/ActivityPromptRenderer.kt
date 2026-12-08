@@ -554,15 +554,26 @@ internal fun ActivityPromptRenderer(
                     color = AdventurePalette.tealDark,
                     textAlign = TextAlign.Center,
                 )
-                RemoveObjectsBoard(
-                    totalCount = prompt.totalCount,
-                    removedCount = prompt.removedCount,
-                    objectAssetId = prompt.objectAssetId,
-                    enabled = !isCurrentCorrect && isInputEnabled,
-                    initialDraft = interactionDraft,
-                    onDraftChanged = onInteractionDraftChanged,
-                    onSubmitNumber = onSubmitNumber,
-                )
+                if (prompt.visualMode == "finger_subtraction") {
+                    FingerSubtractionBoard(
+                        totalCount = prompt.totalCount,
+                        removedCount = prompt.removedCount,
+                        answerOptions = prompt.answerOptions,
+                        showEquation = prompt.showEquation,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                } else {
+                    RemoveObjectsBoard(
+                        totalCount = prompt.totalCount,
+                        removedCount = prompt.removedCount,
+                        objectAssetId = prompt.objectAssetId,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        initialDraft = interactionDraft,
+                        onDraftChanged = onInteractionDraftChanged,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                }
             }
         }
     }

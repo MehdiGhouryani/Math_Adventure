@@ -461,6 +461,35 @@ class ActivityContentValidatorTest {
         assertFalse(validate(prompt.copy(givenRows = listOf(0,1,1,2,2,1)), ExpectedAnswer.ExactChoice(setOf("0,1,1,2,1,1")), responseMode = "tap_sequence").isEmpty())
     }
 
+
+    @Test
+    fun fingerSubtractionModeAcceptsNumbersUpToTen() {
+        val prompt = ActivityPrompt.RemoveObjects(
+            totalCount = 7,
+            removedCount = 2,
+            objectAssetId = "token.default",
+            answerOptions = listOf(4, 5, 6),
+            visualMode = "finger_subtraction",
+            showEquation = true,
+        )
+        val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(5)))
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun fingerSubtractionModeRejectsMoreThanTenFingers() {
+        val prompt = ActivityPrompt.RemoveObjects(
+            totalCount = 11,
+            removedCount = 2,
+            objectAssetId = "token.default",
+            answerOptions = listOf(8, 9, 10),
+            visualMode = "finger_subtraction",
+            showEquation = true,
+        )
+        val errors = validate(prompt, ExpectedAnswer.NumericValue(setOf(9)))
+        assertTrue(errors.toString(), errors.any { it.contains("ده انگشت") })
+    }
+
     private fun validate(
         prompt: ActivityPrompt,
         expected: ExpectedAnswer,
