@@ -492,6 +492,136 @@ internal fun FingerModelBoard(count: Int) {
 }
 
 @Composable
+internal fun FingerAdditionBoard(
+    firstCount: Int,
+    secondCount: Int,
+    questionFa: String,
+    answerOptions: List<Int>,
+    showEquation: Boolean,
+    enabled: Boolean,
+    onSubmitNumber: (Int) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.cream),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                questionFa,
+                color = AdventurePalette.ink,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FingerAdditionHand(count = firstCount, labelFa = "دست اول", modifier = Modifier.weight(1f))
+                if (showEquation) {
+                    Text("+", color = AdventurePalette.orange, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                }
+                FingerAdditionHand(count = secondCount, labelFa = "دست دوم", modifier = Modifier.weight(1f))
+            }
+            if (showEquation) {
+                Surface(
+                    color = AdventurePalette.softOrange,
+                    shape = RoundedCornerShape(14.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Text(
+                        "${firstCount.toPersianDigits()} + ${secondCount.toPersianDigits()} = ؟",
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp)
+                            .semantics { contentDescription = "عبارت جمع؛ ${firstCount.toPersianDigits()} به‌علاوهٔ ${secondCount.toPersianDigits()} برابر با پاسخ نامشخص" },
+                        color = AdventurePalette.ink,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else {
+                Text(
+                    "هر دو دست را با هم بشمار.",
+                    color = AdventurePalette.tealDark,
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                answerOptions.forEach { value ->
+                    OutlinedButton(
+                        onClick = { onSubmitNumber(value) },
+                        enabled = enabled,
+                        modifier = Modifier.heightIn(min = 60.dp),
+                        shape = RoundedCornerShape(16.dp),
+                    ) {
+                        Text(value.toPersianDigits(), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FingerAdditionHand(count: Int, labelFa: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.semantics {
+            contentDescription = "$labelFa، ${count.toPersianDigits()} انگشت بالا"
+        },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Text(labelFa, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            val heights = listOf(27, 38, 44, 37, 26)
+            repeat(5) { index ->
+                val raised = index < count
+                Box(
+                    modifier = Modifier.width(16.dp).height((heights[index] + 13).dp),
+                    contentAlignment = Alignment.BottomCenter,
+                ) {
+                    Surface(
+                        modifier = Modifier.width(13.dp).height(heights[index].dp),
+                        color = if (raised) AdventurePalette.orange else AdventurePalette.border,
+                        shape = RoundedCornerShape(topStart = 9.dp, topEnd = 9.dp, bottomStart = 5.dp, bottomEnd = 5.dp),
+                    ) {}
+                    Surface(
+                        modifier = Modifier.size(15.dp),
+                        color = if (raised) AdventurePalette.orange else AdventurePalette.border,
+                        shape = CircleShape,
+                    ) {}
+                }
+            }
+        }
+        Surface(
+            modifier = Modifier.width(94.dp).height(15.dp),
+            color = AdventurePalette.softOrange,
+            shape = RoundedCornerShape(50),
+            border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
+        ) {}
+        Text(
+            "${count.toPersianDigits()} انگشت",
+            color = AdventurePalette.muted,
+            style = MaterialTheme.typography.labelSmall,
+        )
+    }
+}
+
+@Composable
 internal fun DataGridBoard(
     categories: List<DataCategory>,
     visualMode: String,

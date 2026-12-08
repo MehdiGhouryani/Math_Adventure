@@ -487,17 +487,29 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.CombineGroups -> {
-                if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
-                else Text("دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                CombineGroupsBoard(
-                    firstCount = prompt.firstCount,
-                    secondCount = prompt.secondCount,
-                    objectAssetId = prompt.objectAssetId,
-                    enabled = !isCurrentCorrect && isInputEnabled,
-                    initialDraft = interactionDraft,
-                    onDraftChanged = onInteractionDraftChanged,
-                    onSubmitNumber = onSubmitNumber,
-                )
+                if (prompt.visualMode in setOf("finger_model", "finger_equation")) {
+                    FingerAdditionBoard(
+                        firstCount = prompt.firstCount,
+                        secondCount = prompt.secondCount,
+                        questionFa = prompt.questionFa,
+                        answerOptions = prompt.answerOptions,
+                        showEquation = prompt.visualMode == "finger_equation",
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                } else {
+                    if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
+                    else Text("دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                    CombineGroupsBoard(
+                        firstCount = prompt.firstCount,
+                        secondCount = prompt.secondCount,
+                        objectAssetId = prompt.objectAssetId,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        initialDraft = interactionDraft,
+                        onDraftChanged = onInteractionDraftChanged,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                }
             }
             is ActivityPrompt.RemoveObjects -> {
                 val removeQuestion = "${ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)} چندتا می‌ماند؟"

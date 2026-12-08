@@ -270,6 +270,8 @@ class PilotContentRepository(
                 secondCount = promptData.getInt("secondCount"),
                 objectAssetId = promptData.optString("assetId", "token.default"),
                 answerOptions = promptData.getJSONArray("answerOptions").intList(),
+                visualMode = promptData.optString("visualMode", "object_groups"),
+                questionFa = promptData.optString("questionFa", "دو دست را ببین و تعداد انگشتان را با هم بشمار."),
             )
             "remove_objects" -> ActivityPrompt.RemoveObjects(
                 totalCount = promptData.getInt("totalCount"),

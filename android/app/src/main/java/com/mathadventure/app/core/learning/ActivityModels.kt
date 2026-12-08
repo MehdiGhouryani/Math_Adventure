@@ -100,6 +100,8 @@ sealed interface ActivityPrompt {
         val secondCount: Int,
         val objectAssetId: String,
         val answerOptions: List<Int>,
+        val visualMode: String = "object_groups",
+        val questionFa: String = "دو دست را ببین و تعداد انگشتان را با هم بشمار.",
     ) : ActivityPrompt
 
     data class RemoveObjects(

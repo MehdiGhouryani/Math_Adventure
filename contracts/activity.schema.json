@@ -1066,6 +1066,72 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "combine_groups"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "required": [
+                  "firstCount",
+                  "secondCount",
+                  "answerOptions"
+                ],
+                "properties": {
+                  "firstCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "secondCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "assetId": {
+                    "enum": [
+                      "bead.teal",
+                      "leaf.token",
+                      "token.default"
+                    ]
+                  },
+                  "answerOptions": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 6,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20
+                    }
+                  },
+                  "visualMode": {
+                    "enum": [
+                      "object_groups",
+                      "finger_model",
+                      "finger_equation"
+                    ]
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },

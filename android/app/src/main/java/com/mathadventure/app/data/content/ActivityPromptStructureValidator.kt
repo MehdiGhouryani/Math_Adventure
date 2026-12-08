@@ -123,6 +123,11 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.firstCount !in 0..20 || prompt.secondCount !in 0..20 || prompt.firstCount + prompt.secondCount > 20) errors += "اندازه گروه‌های $activityId نامعتبر است."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..20 }) errors += "گزینه‌های جمع $activityId نامعتبرند."
+                    if (prompt.visualMode !in setOf("object_groups", "finger_model", "finger_equation")) errors += "روش نمایش ترکیب گروه‌ها در $activityId پشتیبانی نمی‌شود."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش ترکیب گروه‌ها در $activityId خالی است."
+                    if (prompt.visualMode in setOf("finger_model", "finger_equation") &&
+                        (prompt.firstCount !in 1..5 || prompt.secondCount !in 1..5 || prompt.firstCount + prompt.secondCount !in 2..10)
+                    ) errors += "مدل دو دست در $activityId باید هر دست را با ۱ تا ۵ انگشت و مجموع ۲ تا ۱۰ نشان دهد."
                 }
                 is ActivityPrompt.RemoveObjects -> {
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
