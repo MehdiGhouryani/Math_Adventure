@@ -22,7 +22,7 @@
   ],
   "objectiveFa": "کودک عدد جاافتاده را در ردیفی پیدا می‌کند که عددهای ۱ تا ۹ در آن تکرار نمی‌شوند؛ سپس جواب را با ستون و مربع ۳×۳ کنترل می‌کند.",
   "constraints": {
-    "maxSetSize": 81,
+    "maxSetSize": 10,
     "tapOrderMatters": false,
     "rejectDuplicates": true,
     "rejectUnknownIds": true,

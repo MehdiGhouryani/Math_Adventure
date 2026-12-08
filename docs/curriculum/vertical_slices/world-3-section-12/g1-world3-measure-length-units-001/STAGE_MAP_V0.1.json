@@ -22,7 +22,7 @@
   ],
   "objectiveFa": "کودک یک شیء ثابت را با واحدهای غیرمعیار مختلف اندازه می‌گیرد. هر واحد باید هم‌اندازه با واحدهای همان نوبت، از خط شروع و بدون فاصله چیده شود. واحد کوچک‌تر برای پوشاندن همان طول، تعداد بیشتری لازم دارد.",
   "constraints": {
-    "maxSetSize": 81,
+    "maxSetSize": 10,
     "tapOrderMatters": false,
     "rejectDuplicates": true,
     "rejectUnknownIds": true,

@@ -22,7 +22,7 @@
   ],
   "objectiveFa": "کودک نیمهٔ پایین شکل را نسبت به یک محور افقی در شبکه کامل می‌کند؛ فاصله از محور و ستون هر خانه حفظ می‌شود.",
   "constraints": {
-    "maxSetSize": 81,
+    "maxSetSize": 10,
     "tapOrderMatters": false,
     "rejectDuplicates": true,
     "rejectUnknownIds": true,

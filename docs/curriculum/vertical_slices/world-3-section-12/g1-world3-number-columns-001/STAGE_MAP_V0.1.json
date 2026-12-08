@@ -22,7 +22,7 @@
   ],
   "objectiveFa": "برای هر عدد ستونی از مربع‌های هم‌اندازه از خط پایه ساخته می‌شود. کودک تعداد مربع‌ها را می‌شمارد و از ارتفاع ستون‌ها، مقدار بزرگ‌تر را تشخیص می‌دهد.",
   "constraints": {
-    "maxSetSize": 81,
+    "maxSetSize": 10,
     "tapOrderMatters": false,
     "rejectDuplicates": true,
     "rejectUnknownIds": true,
