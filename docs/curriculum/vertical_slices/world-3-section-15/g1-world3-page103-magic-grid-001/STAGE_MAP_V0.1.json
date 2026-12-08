@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page103-magic-grid-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      103,
+      103
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی 103، PDF فیزیکی 110؛ شرح جدول ۶×۶ و راهبرد حدس‌وآزمایش در حال حاضر از راهنمای ثانویهٔ منطبق با چاپ ۱۴۰۵ به دست آمده است. PDF رسمی در مخزن موجود نیست و جزئیات دقیق شبکه/ناحیه‌ها پیش از تولید برگهٔ نهایی باید تصویری بررسی شوند. این یادداشت تأیید رسمی منبع محسوب نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-PAT-002",
+    "MA-G1-DAT-002"
+  ],
+  "objectiveFa": "کودک جدول شش‌در‌شش را با توجه به قانون تکرارنشدن عددهای ۱ تا ۶ در هر ردیف، ستون و ناحیهٔ مشخص‌شده بررسی می‌کند و برای یافتن خانهٔ خالی از حدس، کنترل و اصلاح استفاده می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک یک جدول عددی با خانه‌های خالی را می‌بیند و مسئلهٔ یافتن عدد جاافتاده را درک می‌کند.",
+      "experienceFa": "جدولی کاغذی روی میز است؛ بعضی خانه‌ها پر و بعضی خالی‌اند. قرار است با بررسی منظم، خانه‌ها را کامل کنیم.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "جدولی کاغذی روی میز است؛ بعضی خانه‌ها پر و بعضی خالی‌اند. قرار است با بررسی منظم، خانه‌ها را کامل کنیم.",
+      "childPromptFa": "برای پیدا کردن عدد گمشده از کجا شروع می‌کنی؟",
+      "hintFa": "از یک ردیف شروع کن و عددهایی را که می‌بینی آرام بخوان.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک یک خانه را تصادفی پر کند یا فقط به خانهٔ کنار آن توجه کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "برای پیدا کردن عدد گمشده از کجا شروع می‌کنی؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک عددهای ۱ تا ۶ را با کارت روی یک ردیف تمرینی مرتب می‌کند و خانهٔ خالی را با حذف گزینه‌های دیده‌شده می‌یابد.",
+      "experienceFa": "کارت‌ها را کنار یک ردیف کاغذی بچین؛ هر عدد را پس از استفاده کنار بگذار و سپس ردیف را دوباره بررسی کن.",
+      "components": [
+        "PaperWorkSample",
+        "PhysicalManipulative",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "کارت‌ها را کنار یک ردیف کاغذی بچین؛ هر عدد را پس از استفاده کنار بگذار و سپس ردیف را دوباره بررسی کن.",
+      "childPromptFa": "کدام عدد در این ردیف هنوز دیده نشده است؟",
+      "hintFa": "عددهای حاضر را یکی‌یکی علامت بزن؛ عدد باقی‌مانده را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک کارتی را دوبار استفاده کند یا عددی را جا بیندازد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "کدام عدد در این ردیف هنوز دیده نشده است؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک رابطهٔ ردیف، ستون و ناحیهٔ پررنگ را روی شبکهٔ کاغذی دنبال می‌کند.",
+      "experienceFa": "مربی یک نمونهٔ خنثی و مستقل از جدول کتاب را روی کاغذ رسم می‌کند و مسیر بررسی ردیف، ستون و ناحیه را با نشانه‌های ساده نشان می‌دهد.",
+      "components": [
+        "PhysicalWorksheet",
+        "VisualModel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "مربی یک نمونهٔ خنثی و مستقل از جدول کتاب را روی کاغذ رسم می‌کند و مسیر بررسی ردیف، ستون و ناحیه را با نشانه‌های ساده نشان می‌دهد.",
+      "childPromptFa": "آیا عدد پیشنهادی با ردیف و ستون و ناحیهٔ خودش سازگار است؟",
+      "hintFa": "هر سه قید را بررسی کن، نه فقط یک جهت را.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک ردیف را درست بررسی کند اما تکرار در ستون یا ناحیه را نبیند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "آیا عدد پیشنهادی با ردیف و ستون و ناحیهٔ خودش سازگار است؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و قاعدهٔ ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک قانون جدول را با واژه‌های ردیف، ستون، خانه و ناحیه توضیح می‌دهد.",
+      "experienceFa": "کودک با زبان خودش می‌گوید چرا یک عدد در یک خانه ممکن است یا نمی‌تواند قرار بگیرد؛ نماد یا قانون تازه‌ای فراتر از جدول معرفی نمی‌شود.",
+      "components": [
+        "ConceptCard",
+        "PhysicalWorksheet",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_conversation"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "کودک با زبان خودش می‌گوید چرا یک عدد در یک خانه ممکن است یا نمی‌تواند قرار بگیرد؛ نماد یا قانون تازه‌ای فراتر از جدول معرفی نمی‌شود.",
+      "childPromptFa": "برای این خانه چه عددهایی ممکن‌اند و چرا؟",
+      "hintFa": "عددهای تکراری در ردیف، ستون و ناحیه را حذف کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک قانون را فقط به ردیف محدود کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "برای این خانه چه عددهایی ممکن‌اند و چرا؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک خانه‌ای تازه را با ترتیب حدس، کنترل و اصلاح کامل می‌کند.",
+      "experienceFa": "مربی یک شبکهٔ تمرینی تألیفی و ساده با قانون روشن ارائه می‌کند؛ کودک پیشنهادش را با سه کنترل می‌آزماید و در صورت ناسازگاری پاک می‌کند.",
+      "components": [
+        "PhysicalWorksheet",
+        "HintPanel",
+        "FeedbackPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "مربی یک شبکهٔ تمرینی تألیفی و ساده با قانون روشن ارائه می‌کند؛ کودک پیشنهادش را با سه کنترل می‌آزماید و در صورت ناسازگاری پاک می‌کند.",
+      "childPromptFa": "اول حدس بزن؛ بعد هر سه راه را برای کنترل پاسخ به کار ببر.",
+      "hintFa": "اگر تکرار دیدی، پاسخ را پاک کن و گزینهٔ دیگری را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک اولین حدس را قطعی بداند و حاضر به اصلاح نباشد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "اول حدس بزن؛ بعد هر سه راه را برای کنترل پاسخ به کار ببر.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک همین راهبرد را در یک شبکهٔ کاغذی مستقل با خانهٔ خالی متفاوت به‌کار می‌برد.",
+      "experienceFa": "شبکه‌ای تازه با اعداد و جای خالی متفاوت داده می‌شود؛ مربی قانون را تکرار نمی‌کند و فقط برگهٔ کنترل ردیف/ستون/ناحیه در دسترس است.",
+      "components": [
+        "NewPhysicalWorksheet",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "شبکه‌ای تازه با اعداد و جای خالی متفاوت داده می‌شود؛ مربی قانون را تکرار نمی‌کند و فقط برگهٔ کنترل ردیف/ستون/ناحیه در دسترس است.",
+      "childPromptFa": "این بار خودت از یک مسیر منظم شروع کن و جواب را کنترل کن.",
+      "hintFa": "قبل از نوشتن پاسخ نهایی، سه بررسی را کامل کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک با تغییر جای خانهٔ خالی، راهبرد را فراموش کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این بار خودت از یک مسیر منظم شروع کن و جواب را کنترل کن.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار توانایی بررسی منظم و اصلاح حدس را به‌صورت کیفی مشاهده می‌کند.",
+      "experienceFa": "کودک یک پاسخ را توضیح می‌دهد و نشان می‌دهد چگونه ردیف، ستون و ناحیه را کنترل کرده است؛ سرعت و تعداد حدس‌ها معیار موفقیت نیست.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "جدول منطقی شش‌در‌شش",
+      "narrativeFa": "کودک یک پاسخ را توضیح می‌دهد و نشان می‌دهد چگونه ردیف، ستون و ناحیه را کنترل کرده است؛ سرعت و تعداد حدس‌ها معیار موفقیت نیست.",
+      "childPromptFa": "به آموزگار نشان بده چطور مطمئن شدی پاسخ درست است؟",
+      "hintFa": "اگر یک جا تکرار شده، با هم همان بخش را دوباره بررسی کنید.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "پاسخ درست تصادفی به‌تنهایی دلیل فهم قانون نیست.",
+      "pedagogyNoteFa": "این مرحله فقط مرور کیفی شواهد است و Attempt دیجیتال یا Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار از مشاهدهٔ مستقیم و نمونهٔ کار کاغذی استفاده می‌کند؛ بدون نمرهٔ خودکار، آستانه یا Mastery.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "به آموزگار نشان بده چطور مطمئن شدی پاسخ درست است؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

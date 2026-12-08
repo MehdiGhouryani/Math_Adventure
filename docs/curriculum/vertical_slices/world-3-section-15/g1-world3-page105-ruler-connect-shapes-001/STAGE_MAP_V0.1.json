@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page105-ruler-connect-shapes-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      105,
+      105
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی 105، PDF فیزیکی 112؛ راهنمای ثانویهٔ منطبق با چاپ ۱۴۰۵ اتصال عددهای برابر با خط‌کش و یادآوری نام شکل‌ها، ضلع و گوشه را گزارش می‌کند؛ توالی نقاط، عددها و شکل نهایی هنوز با PDF رسمی تطبیق نشده است. این یادداشت تأیید رسمی منبع محسوب نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-GEO-003",
+    "MA-G1-GEO-001",
+    "MA-G1-GEO-002",
+    "MA-G1-TOOL-002"
+  ],
+  "objectiveFa": "کودک نقطه‌ها یا کارت‌های هم‌عدد را با استفادهٔ درست از خط‌کش به یکدیگر وصل می‌کند، شکل حاصل را تشخیص می‌دهد و ضلع‌ها و گوشه‌های شکل‌های ساده را می‌شمارد.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک می‌بیند که چند نقطه یا عدد باید به هم وصل شوند تا شکل‌ها آشکار شوند.",
+      "experienceFa": "برگهٔ نقطه‌ای و کارت‌های عددی روی میز قرار دارد؛ کودک باید نقطه‌های هم‌عدد را پیدا کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "برگهٔ نقطه‌ای و کارت‌های عددی روی میز قرار دارد؛ کودک باید نقطه‌های هم‌عدد را پیدا کند.",
+      "childPromptFa": "کدام دو نقطه هم‌عدد هستند؟",
+      "hintFa": "عددها را با دقت بخوان و جفت‌های برابر را پیدا کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک نقطه‌های نزدیک را به‌جای نقطه‌های هم‌عدد انتخاب کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "کدام دو نقطه هم‌عدد هستند؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک خط‌کش را روی دو نقطه قرار می‌دهد و خط مستقیم می‌کشد.",
+      "experienceFa": "پس از پیدا کردن جفت هم‌عدد، خط‌کش را طوری نگه دار که لبهٔ آن از هر دو نقطه بگذرد؛ سپس خط بکش.",
+      "components": [
+        "PaperWorkSample",
+        "PhysicalManipulative",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "پس از پیدا کردن جفت هم‌عدد، خط‌کش را طوری نگه دار که لبهٔ آن از هر دو نقطه بگذرد؛ سپس خط بکش.",
+      "childPromptFa": "چطور خط‌کش را ثابت نگه می‌داری؟",
+      "hintFa": "ابتدا دو نقطه را با لبهٔ خط‌کش هم‌راستا کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است خط‌کش هنگام رسم حرکت کند یا نقطه‌ها به هم وصل نشوند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "چطور خط‌کش را ثابت نگه می‌داری؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک از روی خطوط رسم‌شده شکل بسته را تشخیص می‌دهد.",
+      "experienceFa": "مربی شکل سادهٔ حاصل از اتصال نقطه‌ها را روی کاغذ نشان می‌دهد و مسیر دور شکل را با انگشت دنبال می‌کند.",
+      "components": [
+        "PhysicalWorksheet",
+        "VisualModel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "مربی شکل سادهٔ حاصل از اتصال نقطه‌ها را روی کاغذ نشان می‌دهد و مسیر دور شکل را با انگشت دنبال می‌کند.",
+      "childPromptFa": "آیا خط‌ها به هم رسیده‌اند و شکل بسته شده است؟",
+      "hintFa": "دور شکل را از یک نقطه شروع کن و تا همان نقطه برگرد.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک شکل باز را با شکل بسته اشتباه بگیرد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "آیا خط‌ها به هم رسیده‌اند و شکل بسته شده است؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و قاعدهٔ ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک نام شکل و تعداد ضلع‌ها و گوشه‌های آن را بیان می‌کند.",
+      "experienceFa": "با سه کارت نمونهٔ ساده، مربی ضلع‌ها و گوشه‌ها را جداگانه نشان می‌دهد؛ کودک شکل را نام می‌برد و هر ضلع/گوشه را یک‌بار دنبال می‌کند.",
+      "components": [
+        "ConceptCard",
+        "PhysicalWorksheet",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_conversation"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "با سه کارت نمونهٔ ساده، مربی ضلع‌ها و گوشه‌ها را جداگانه نشان می‌دهد؛ کودک شکل را نام می‌برد و هر ضلع/گوشه را یک‌بار دنبال می‌کند.",
+      "childPromptFa": "این شکل چند ضلع و چند گوشه دارد؟",
+      "hintFa": "هر خط مستقیم یک ضلع و هر محل برخورد دو ضلع یک گوشه است.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک ضلع و گوشه را جابه‌جا بشمارد یا یک بخش را دوبار بشمارد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این شکل چند ضلع و چند گوشه دارد؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک جفت‌های برابر را پیدا می‌کند و با خط‌کش یک شکل ساده را کامل می‌کند.",
+      "experienceFa": "مربی مسیر را روی برگه نشان می‌دهد اما خط‌ها را به جای کودک نمی‌کشد؛ بعد از اتصال، نام شکل و تعداد ضلع/گوشه بررسی می‌شود.",
+      "components": [
+        "PhysicalWorksheet",
+        "HintPanel",
+        "FeedbackPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "مربی مسیر را روی برگه نشان می‌دهد اما خط‌ها را به جای کودک نمی‌کشد؛ بعد از اتصال، نام شکل و تعداد ضلع/گوشه بررسی می‌شود.",
+      "childPromptFa": "نقطه‌های هم‌عدد را وصل کن و شکل را نام ببر.",
+      "hintFa": "پس از هر خط، محل اتصال را کنترل کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک خطوط را با ترتیب نادرست وصل کند و شکل موردنظر بسته نشود.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "نقطه‌های هم‌عدد را وصل کن و شکل را نام ببر.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک روی برگهٔ نقطه‌ای مستقل شکل دیگری می‌سازد و ویژگی‌های آن را شرح می‌دهد.",
+      "experienceFa": "برگه‌ای جدید با نقطه‌ها و کارت‌های تألیفی در اختیار کودک قرار می‌گیرد؛ کودک از خط‌کش بدون الگوی حل‌شده استفاده می‌کند.",
+      "components": [
+        "NewPhysicalWorksheet",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "برگه‌ای جدید با نقطه‌ها و کارت‌های تألیفی در اختیار کودک قرار می‌گیرد؛ کودک از خط‌کش بدون الگوی حل‌شده استفاده می‌کند.",
+      "childPromptFa": "این بار خودت جفت‌ها را پیدا کن؛ سپس شکل و ویژگی‌هایش را بگو.",
+      "hintFa": "عددها را دوباره بخوان و بعد خط بکش.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک با وجود ساخت شکل، نام یا ویژگی‌های آن را با حدس بگوید.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این بار خودت جفت‌ها را پیدا کن؛ سپس شکل و ویژگی‌هایش را بگو.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار استفادهٔ ایمن و مناسب از خط‌کش، تشخیص شکل و شمارش ضلع/گوشه را جداگانه مشاهده می‌کند.",
+      "experienceFa": "کودک جفت عددی را نشان می‌دهد، یک خط را با خط‌کش می‌کشد، شکل را نام می‌برد و ضلع‌ها و گوشه‌ها را با اشاره می‌شمارد.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-003",
+        "MA-G1-GEO-001",
+        "MA-G1-GEO-002",
+        "MA-G1-TOOL-002"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "وصل نقطه‌ها و شناخت شکل‌ها با خط‌کش",
+      "narrativeFa": "کودک جفت عددی را نشان می‌دهد، یک خط را با خط‌کش می‌کشد، شکل را نام می‌برد و ضلع‌ها و گوشه‌ها را با اشاره می‌شمارد.",
+      "childPromptFa": "روش کارت را از پیدا کردن جفت تا شناخت شکل توضیح بده.",
+      "hintFa": "اگر شمارش نامنظم شد، از یک گوشه شروع کن و دور شکل را فقط یک بار دنبال کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ساخت درست خط به‌تنهایی دلیل شناخت نام و ویژگی‌های شکل نیست.",
+      "pedagogyNoteFa": "این مرحله فقط مرور کیفی شواهد است و Attempt دیجیتال یا Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار از مشاهدهٔ مستقیم و نمونهٔ کار کاغذی استفاده می‌کند؛ بدون نمرهٔ خودکار، آستانه یا Mastery.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "روش کارت را از پیدا کردن جفت تا شناخت شکل توضیح بده.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

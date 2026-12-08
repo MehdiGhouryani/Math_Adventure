@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page104-tree-height-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      104,
+      104
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی 104، PDF فیزیکی 111؛ راهنمای ثانویهٔ منطبق با چاپ ۱۴۰۵ اندازه‌گیری بلندی درخت با واحد آدمک را گزارش می‌کند؛ تعداد و چیدمان دقیق واحدها هنوز با PDF رسمی تطبیق نشده است. این یادداشت تأیید رسمی منبع محسوب نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-MEA-001"
+  ],
+  "objectiveFa": "کودک بلندی یک شیء را با تکرار واحدهای تصویری هم‌اندازه مقایسه و اندازه‌گیری می‌کند و توضیح می‌دهد که هر واحد باید بدون فاصله و هم‌پوشانی پشت سر واحد قبلی قرار گیرد.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک می‌خواهد بفهمد درخت چقدر بلند است و با یک واحد تصویری آن را اندازه می‌گیرد.",
+      "experienceFa": "تصویر یک درخت و چند آدمک هم‌اندازه کنار آن دیده می‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "تصویر یک درخت و چند آدمک هم‌اندازه کنار آن دیده می‌شود.",
+      "childPromptFa": "فکر می‌کنی بلندی درخت چند آدمک می‌شود؟",
+      "hintFa": "اول تخمین بزن؛ بعد اندازه بگیر.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک تخمین را با اندازه‌گیری دقیق یکی بداند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "فکر می‌کنی بلندی درخت چند آدمک می‌شود؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک واحدهای آدمک هم‌اندازه را از خط پایه تا بالای درخت پشت‌سرهم می‌چیند.",
+      "experienceFa": "آدمک‌های کاغذی با قد یکسان را در امتداد عمودی کنار هم قرار بده؛ هر آدمک باید دقیقاً پس از قبلی باشد.",
+      "components": [
+        "PaperWorkSample",
+        "PhysicalManipulative",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "آدمک‌های کاغذی با قد یکسان را در امتداد عمودی کنار هم قرار بده؛ هر آدمک باید دقیقاً پس از قبلی باشد.",
+      "childPromptFa": "چند آدمک هم‌اندازه تا بالای درخت جا می‌شود؟",
+      "hintFa": "بین آدمک‌ها فاصله نگذار و آن‌ها را روی هم نینداز.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک فاصله یا هم‌پوشانی ایجاد کند و تعداد را نادرست بخواند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "چند آدمک هم‌اندازه تا بالای درخت جا می‌شود؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک بلندی درخت را با ردیفی از واحدهای مساوی در راستای عمودی بازنمایی می‌کند.",
+      "experienceFa": "خط پایه، ارتفاع درخت و واحدهای یکسان روی یک برگه نشان داده می‌شوند؛ مربی شروع اندازه‌گیری از زمین را مشخص می‌کند.",
+      "components": [
+        "PhysicalWorksheet",
+        "VisualModel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "خط پایه، ارتفاع درخت و واحدهای یکسان روی یک برگه نشان داده می‌شوند؛ مربی شروع اندازه‌گیری از زمین را مشخص می‌کند.",
+      "childPromptFa": "اندازه‌گیری از کدام نقطه شروع می‌شود؟",
+      "hintFa": "پای آدمک اول باید روی خط پایه باشد.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک از نوک درخت شروع کند یا واحد را افقی قرار دهد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "اندازه‌گیری از کدام نقطه شروع می‌شود؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و قاعدهٔ ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک تفاوت تخمین و اندازه‌گیری را بیان می‌کند و واحد یکسان را نام می‌برد.",
+      "experienceFa": "کودک می‌گوید ابتدا حدس زده و سپس با تکرار آدمک‌های هم‌اندازه اندازه گرفته است.",
+      "components": [
+        "ConceptCard",
+        "PhysicalWorksheet",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_conversation"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "کودک می‌گوید ابتدا حدس زده و سپس با تکرار آدمک‌های هم‌اندازه اندازه گرفته است.",
+      "childPromptFa": "اندازه‌گیری با حدس چه تفاوتی دارد؟",
+      "hintFa": "تخمین پیش از اندازه‌گیری است؛ اندازه‌گیری با واحدهای واقعی انجام می‌شود.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک عدد تخمینی را بدون کنترل، مقدار اندازه‌گیری‌شده اعلام کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "اندازه‌گیری با حدس چه تفاوتی دارد؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک بلندی شکل دیگری را با همان واحدهای آدمکی و با راهنمایی مربی می‌سنجد.",
+      "experienceFa": "یک شیء عمودی سادهٔ تألیفی با خط پایه مشخص داده می‌شود و کودک واحدها را کنار آن می‌چیند.",
+      "components": [
+        "PhysicalWorksheet",
+        "HintPanel",
+        "FeedbackPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "یک شیء عمودی سادهٔ تألیفی با خط پایه مشخص داده می‌شود و کودک واحدها را کنار آن می‌چیند.",
+      "childPromptFa": "این بار همان واحد آدمکی را برای شیء دوم به‌کار ببر.",
+      "hintFa": "واحد باید در تمام اندازه‌گیری یکسان بماند.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک اندازهٔ واحد را بین دو اندازه‌گیری عوض کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این بار همان واحد آدمکی را برای شیء دوم به‌کار ببر.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک یک شیء عمودی تازه را مستقل با واحدهای مساوی اندازه می‌گیرد و نتیجه را با تخمین مقایسه می‌کند.",
+      "experienceFa": "تصویر تازه‌ای با واحد آدمک هم‌اندازه ارائه می‌شود؛ کودک ابتدا پیش‌بینی می‌کند و بعد واحدها را می‌چیند.",
+      "components": [
+        "NewPhysicalWorksheet",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "تصویر تازه‌ای با واحد آدمک هم‌اندازه ارائه می‌شود؛ کودک ابتدا پیش‌بینی می‌کند و بعد واحدها را می‌چیند.",
+      "childPromptFa": "تخمینت به نتیجهٔ اندازه‌گیری نزدیک بود؟",
+      "hintFa": "اگر نتیجه فرق داشت، واحدها را دوباره از خط پایه بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک اختلاف تخمین و نتیجه را شکست تلقی کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "تخمینت به نتیجهٔ اندازه‌گیری نزدیک بود؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار رعایت واحد هم‌اندازه، شروع از خط پایه و نبود فاصله/هم‌پوشانی را مشاهده می‌کند.",
+      "experienceFa": "کودک روش اندازه‌گیری را نشان می‌دهد و تعداد واحدها را با اشاره به ردیف آدمک‌ها می‌گوید.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-MEA-001"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "اندازه‌گیری بلندی درخت با واحد آدمک",
+      "narrativeFa": "کودک روش اندازه‌گیری را نشان می‌دهد و تعداد واحدها را با اشاره به ردیف آدمک‌ها می‌گوید.",
+      "childPromptFa": "به آموزگار نشان بده هر واحد را چطور شمردی.",
+      "hintFa": "واحدها را یکی‌یکی از پایین به بالا بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "تعداد درست بدون رعایت واحد یکسان، شاهد کامل این مهارت نیست.",
+      "pedagogyNoteFa": "این مرحله فقط مرور کیفی شواهد است و Attempt دیجیتال یا Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار از مشاهدهٔ مستقیم و نمونهٔ کار کاغذی استفاده می‌کند؛ بدون نمرهٔ خودکار، آستانه یا Mastery.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "به آموزگار نشان بده هر واحد را چطور شمردی.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

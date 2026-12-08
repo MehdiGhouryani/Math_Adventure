@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page104-mirror-symmetry-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      104,
+      104
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی 104، PDF فیزیکی 111؛ راهنمای ثانویهٔ منطبق با چاپ ۱۴۰۵ تمرین تکمیل نیمهٔ آینه‌ای را گزارش می‌کند؛ شکل دقیق و جهت محور هنوز با PDF رسمی تطبیق نشده است. این یادداشت تأیید رسمی منبع محسوب نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-GEO-004"
+  ],
+  "objectiveFa": "کودک نیمهٔ گمشدهٔ یک شکل را نسبت به محور قرینه با حفظ جایگاه و فاصلهٔ اجزای متناظر کامل می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک تصویری را می‌بیند که فقط یک سوی آن کامل است و سوی دیگر باید آینه‌ای شود.",
+      "experienceFa": "یک شکل ساده در کنار خطی که محور آینه است قرار دارد.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "یک شکل ساده در کنار خطی که محور آینه است قرار دارد.",
+      "childPromptFa": "اگر یک آینه روی خط بگذاریم، سوی دیگر چه شکلی می‌شود؟",
+      "hintFa": "به فاصلهٔ هر جزء از خط وسط توجه کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک فقط ظاهر کلی را تقلید کند و جای اجزا را حفظ نکند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "اگر یک آینه روی خط بگذاریم، سوی دیگر چه شکلی می‌شود؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با تا کردن کاغذ یا آینهٔ کوچک، برابری دو سوی شکل را تجربه می‌کند.",
+      "experienceFa": "کاغذ را روی محور تا کن یا آینه را کنار محور قرار بده و جای نقطه‌های متناظر را مشاهده کن.",
+      "components": [
+        "PaperWorkSample",
+        "PhysicalManipulative",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "کاغذ را روی محور تا کن یا آینه را کنار محور قرار بده و جای نقطه‌های متناظر را مشاهده کن.",
+      "childPromptFa": "کدام نقطه در سوی دیگر روبه‌روی این نقطه قرار می‌گیرد؟",
+      "hintFa": "فاصلهٔ دو نقطه از محور باید برابر باشد.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک فاصله را از لبهٔ کاغذ بسنجد نه از محور.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "کدام نقطه در سوی دیگر روبه‌روی این نقطه قرار می‌گیرد؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک نقطه‌ها یا خانه‌های متناظر را در دو سوی محور روی شبکه پیدا می‌کند.",
+      "experienceFa": "شکل تألیفی روی کاغذ نقطه‌ای نشان داده می‌شود؛ چند جفت نقطهٔ متناظر با فاصلهٔ یکسان مشخص می‌شود.",
+      "components": [
+        "PhysicalWorksheet",
+        "VisualModel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "شکل تألیفی روی کاغذ نقطه‌ای نشان داده می‌شود؛ چند جفت نقطهٔ متناظر با فاصلهٔ یکسان مشخص می‌شود.",
+      "childPromptFa": "این نقطه چند خانه از محور فاصله دارد؟",
+      "hintFa": "خانه‌های دو طرف محور را جفت‌به‌جفت مقایسه کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک نقطهٔ متناظر را یک خانه نزدیک‌تر یا دورتر قرار دهد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این نقطه چند خانه از محور فاصله دارد؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و قاعدهٔ ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک می‌گوید هر جزء و تصویر آینه‌ای آن در دو سوی محور فاصلهٔ برابر دارند.",
+      "experienceFa": "کودک با واژه‌های محور، نیمه، روبه‌رو و فاصلهٔ برابر توضیح می‌دهد؛ فرمول یا نماد جدیدی معرفی نمی‌شود.",
+      "components": [
+        "ConceptCard",
+        "PhysicalWorksheet",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_conversation"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "کودک با واژه‌های محور، نیمه، روبه‌رو و فاصلهٔ برابر توضیح می‌دهد؛ فرمول یا نماد جدیدی معرفی نمی‌شود.",
+      "childPromptFa": "چرا این دو نقطه قرینهٔ یکدیگرند؟",
+      "hintFa": "از هر دو نقطه تا محور را جداگانه بشمار.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک تقارن را با یکسان‌بودن رنگ دو طرف اشتباه بگیرد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "چرا این دو نقطه قرینهٔ یکدیگرند؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک چند جزء از نیمهٔ گمشده را با راهنمایی مربی کامل می‌کند.",
+      "experienceFa": "مربی ابتدا یک جفت نقطه را مدل می‌کند و سپس کودک نقطه‌های باقی‌مانده را رسم یا رنگ می‌کند.",
+      "components": [
+        "PhysicalWorksheet",
+        "HintPanel",
+        "FeedbackPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "مربی ابتدا یک جفت نقطه را مدل می‌کند و سپس کودک نقطه‌های باقی‌مانده را رسم یا رنگ می‌کند.",
+      "childPromptFa": "نیمهٔ دیگر را با حفظ فاصله‌ها کامل کن.",
+      "hintFa": "هر بار فقط یک جزء را با همتای آن مقایسه کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک یک بخش را درست و بخش بعدی را نسبت به محور جابه‌جا رسم کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "نیمهٔ دیگر را با حفظ فاصله‌ها کامل کن.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک شکل متفاوتی را نسبت به محور تازه کامل می‌کند.",
+      "experienceFa": "یک شکل تألیفی دیگر با محور عمودی یا افقی متناسب با برگهٔ مرجع پس از بازبینی آموزگار ارائه می‌شود.",
+      "components": [
+        "NewPhysicalWorksheet",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "یک شکل تألیفی دیگر با محور عمودی یا افقی متناسب با برگهٔ مرجع پس از بازبینی آموزگار ارائه می‌شود.",
+      "childPromptFa": "این شکل تازه را هم آینه‌ای کامل کن.",
+      "hintFa": "از نزدیک‌ترین نقطه به محور شروع کن و به‌آرامی ادامه بده.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک جهت بازتاب را با چرخاندن شکل اشتباه بگیرد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این شکل تازه را هم آینه‌ای کامل کن.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار تطابق فاصله و جایگاه اجزای متناظر را در کار کاغذی کودک مشاهده می‌کند.",
+      "experienceFa": "کودک دو جفت نقطه را نشان می‌دهد و توضیح می‌دهد چگونه فاصلهٔ برابر از محور را کنترل کرده است.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "تکمیل نیمهٔ آینه‌ای",
+      "narrativeFa": "کودک دو جفت نقطه را نشان می‌دهد و توضیح می‌دهد چگونه فاصلهٔ برابر از محور را کنترل کرده است.",
+      "childPromptFa": "به آموزگار نشان بده از کجا فهمیدی دو نیمه قرینه‌اند.",
+      "hintFa": "یک جفت نقطه را دوباره از نظر فاصله بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "زیبایی یا دقت هنری رسم معیار اصلی یادگیری نیست.",
+      "pedagogyNoteFa": "این مرحله فقط مرور کیفی شواهد است و Attempt دیجیتال یا Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار از مشاهدهٔ مستقیم و نمونهٔ کار کاغذی استفاده می‌کند؛ بدون نمرهٔ خودکار، آستانه یا Mastery.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "به آموزگار نشان بده از کجا فهمیدی دو نیمه قرینه‌اند.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

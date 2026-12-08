@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page104-border-pattern-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      104,
+      104
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی 104، PDF فیزیکی 111؛ راهنمای ثانویهٔ منطبق با چاپ ۱۴۰۵ وجود الگوی حاشیه‌ای را گزارش می‌کند؛ ترتیب دقیق نقوش هنوز با PDF رسمی تطبیق نشده است. این یادداشت تأیید رسمی منبع محسوب نمی‌شود."
+  },
+  "skillIds": [
+    "MA-G1-PAT-001"
+  ],
+  "objectiveFa": "کودک واحد تکرار یک الگوی دیداری را در نوار یا حاشیه پیدا می‌کند، ترتیب آن را با زبان ساده بیان می‌کند و ادامه می‌دهد.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک یک حاشیهٔ تزئینی را می‌بیند و متوجه تکرار چند شکل می‌شود.",
+      "experienceFa": "نوار کاغذی روی میز قرار دارد و بخشی از آن ادامه ندارد.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "نوار کاغذی روی میز قرار دارد و بخشی از آن ادامه ندارد.",
+      "childPromptFa": "آیا بعضی شکل‌ها دوباره تکرار می‌شوند؟",
+      "hintFa": "از ابتدای نوار به ترتیب نگاه کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک فقط شکل آخر را ببیند و واحد تکرار را پیدا نکند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "آیا بعضی شکل‌ها دوباره تکرار می‌شوند؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با کارت‌های شکل یا رنگ، یک واحد کوتاه می‌سازد و آن را دوباره می‌چیند.",
+      "experienceFa": "کارت‌ها را روی میز بچین؛ پس از ساخت یک تکه، همان ترتیب را دوباره بساز.",
+      "components": [
+        "PaperWorkSample",
+        "PhysicalManipulative",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "کارت‌ها را روی میز بچین؛ پس از ساخت یک تکه، همان ترتیب را دوباره بساز.",
+      "childPromptFa": "کدام تکه را می‌توانی دوباره از اول بچینی؟",
+      "hintFa": "کارت‌ها را یکی‌یکی و به همان ترتیب بخوان.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک ترتیب را در تکرار دوم جابه‌جا کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "کدام تکه را می‌توانی دوباره از اول بچینی؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک مرز واحد تکرار را روی یک نوار دیداری مشخص می‌کند.",
+      "experienceFa": "مربی یک نوار تألیفی کوتاه نشان می‌دهد و دور کوچک‌ترین تکه‌ای که مرتب تکرار می‌شود قاب می‌کشد.",
+      "components": [
+        "PhysicalWorksheet",
+        "VisualModel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "مربی یک نوار تألیفی کوتاه نشان می‌دهد و دور کوچک‌ترین تکه‌ای که مرتب تکرار می‌شود قاب می‌کشد.",
+      "childPromptFa": "کدام قسمت نوار دوباره آمده است؟",
+      "hintFa": "دنبال تکه‌ای باش که با همان ترتیب تکرار می‌شود.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک چند تکهٔ متوالی را به‌جای کوچک‌ترین واحد انتخاب کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "کدام قسمت نوار دوباره آمده است؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و قاعدهٔ ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک واحد تکرار را با واژه‌های ترتیب، قبل و بعد توضیح می‌دهد.",
+      "experienceFa": "کودک ترتیب کارت‌های واحد را با صدای بلند می‌گوید؛ از نام‌گذاری نمادین یا قانون پیچیده‌تر استفاده نمی‌شود.",
+      "components": [
+        "ConceptCard",
+        "PhysicalWorksheet",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_conversation"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "کودک ترتیب کارت‌های واحد را با صدای بلند می‌گوید؛ از نام‌گذاری نمادین یا قانون پیچیده‌تر استفاده نمی‌شود.",
+      "childPromptFa": "اگر این تکه تمام شود، کدام شکل یا کارت می‌آید؟",
+      "hintFa": "از اولین کارت واحد دوباره شروع کن و ترتیب را دنبال کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک به جای بیان ترتیب، فقط رنگ غالب را نام ببرد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "اگر این تکه تمام شود، کدام شکل یا کارت می‌آید؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک ادامهٔ کوتاهی از یک الگوی تکراری را می‌سازد.",
+      "experienceFa": "دو واحد کامل و بخشی از واحد بعدی در اختیار کودک است؛ مربی با پرسش‌های کوتاه راهنمایی می‌کند.",
+      "components": [
+        "PhysicalWorksheet",
+        "HintPanel",
+        "FeedbackPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "دو واحد کامل و بخشی از واحد بعدی در اختیار کودک است؛ مربی با پرسش‌های کوتاه راهنمایی می‌کند.",
+      "childPromptFa": "جای خالی را با ادامهٔ همان واحد کامل کن.",
+      "hintFa": "واحد قاب‌گرفته‌شده را دوباره از ابتدا بخوان.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک در مرز دو واحد اشتباه کند.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "جای خالی را با ادامهٔ همان واحد کامل کن.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک الگوی تکراری را با اشکال تازه و بدون نمونهٔ حل‌شده ادامه می‌دهد.",
+      "experienceFa": "یک نوار جدید با کارت‌های متفاوت داده می‌شود؛ ساختار واحد تکرار ساده و قابل توضیح است.",
+      "components": [
+        "NewPhysicalWorksheet",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "یک نوار جدید با کارت‌های متفاوت داده می‌شود؛ ساختار واحد تکرار ساده و قابل توضیح است.",
+      "childPromptFa": "این نوار تازه چه تکه‌ای را تکرار می‌کند؟",
+      "hintFa": "ابتدا واحد را پیدا کن؛ سپس آن را تکرار کن.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است کودک الگوی تازه را با الگوی قبلی اشتباه بگیرد.",
+      "pedagogyNoteFa": "فعالیت فیزیکی/کاغذی است؛ Activity و Attempt دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "هیچ شاهد سنجشی دیجیتال ثبت نمی‌شود؛ مشاهدهٔ کودک بخشی از آموزش است.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "این نوار تازه چه تکه‌ای را تکرار می‌کند؟",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار تشخیص واحد تکرار و ادامهٔ درست آن را در گفت‌وگو و برگهٔ کودک مشاهده می‌کند.",
+      "experienceFa": "کودک واحد تکرار را قاب می‌گیرد و توضیح می‌دهد چرا ادامهٔ انتخابی با آن سازگار است.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-001"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "الگوی تکراری حاشیه",
+      "narrativeFa": "کودک واحد تکرار را قاب می‌گیرد و توضیح می‌دهد چرا ادامهٔ انتخابی با آن سازگار است.",
+      "childPromptFa": "به آموزگار نشان بده کدام تکه مرتب تکرار می‌شود.",
+      "hintFa": "واحد را یک بار کامل و با ترتیب بخوان.",
+      "successFeedbackFa": "آفرین؛ با دقت پیش رفتی و راه انجام کارت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ یک مرحله به عقب برگرد و با کمک راهنما دوباره بررسی کن.",
+      "misconceptionFa": "ادامهٔ درست بدون توانایی مشخص‌کردن واحد ممکن است حاصل حدس باشد.",
+      "pedagogyNoteFa": "این مرحله فقط مرور کیفی شواهد است و Attempt دیجیتال یا Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار از مشاهدهٔ مستقیم و نمونهٔ کار کاغذی استفاده می‌کند؛ بدون نمرهٔ خودکار، آستانه یا Mastery.",
+      "interactionPlanFa": "اجرای حضوری با کاغذ، مداد/ابزار واقعی و گفت‌وگوی آموزگار؛ بدون Tap، Drag، ذخیرهٔ پاسخ یا ارسال به Runtime.",
+      "audioScriptFa": "به آموزگار نشان بده کدام تکه مرتب تکرار می‌شود.",
+      "accessibilityFa": "دستور کوتاه و روشن فارسی؛ امکان اشاره به‌جای گرفتن دقیق؛ تمایز غیرمتکی به رنگ تنها؛ ابزار بزرگ و ایمن؛ بدون زمان‌سنج، رتبه‌بندی یا انیمیشن ضروری.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
