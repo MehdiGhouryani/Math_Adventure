@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-ten-frame-addition-001",
+  "noteFa": "صفحهٔ ۸۸: جمع با جدول ده‌خانه‌ای، دو قاب پنج‌خانه‌ای و تمرین نوشتن نماد ۱۰. نوشتن رقم‌ها فعلاً دست‌ورزی با مداد است و Attempt دیجیتال مستقل ندارد؛ هیچ مفهوم ده‌تایی/یکی وارد نشده است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-ten-frame-addition-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "TenFrameAdditionBoard",
+        "TenFrameHalf",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "objective": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "خانه‌های آبی را از چپ پر کن؛ سبزها را بی‌فاصله پس از آن‌ها ادامه بده.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 1,
+          "secondCount": 7,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ],
+          "visualMode": "ten_frame_model",
+          "questionFa": "خانه‌های آبی و سبز روی هم چندتا می‌شوند؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a1-h1",
+          "level": 1,
+          "textFa": "اول تعداد خانه‌های آبی را جدا ببین."
+        },
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a1-h2",
+          "level": 2,
+          "textFa": "سبزها درست بعد از آبی‌ها می‌آیند؛ همهٔ خانه‌های رنگی را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو رنگ را درست در جدول نشان دادی.",
+        "incorrectTextFa": "از خانهٔ اول دوباره شروع کن؛ خانه‌های سبز باید بلافاصله بعد از آبی‌ها باشند.",
+        "explanationFa": "هر قاب پنج خانه دارد. خانه‌ها را از چپ و بدون فاصله رنگ می‌کنیم؛ قاب پر را یک‌جا پنج می‌شماریم و ادامه می‌دهیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "ten_frame_model",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          88
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۸ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو قاب پنج‌خانه‌ای، رنگ‌کردن پیوستهٔ دو مقدار و نوشتن نماد ۱۰ بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و مثال‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-ten-frame-addition-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "TenFrameAdditionBoard",
+        "TenFrameHalf",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "دو مقدار را با دو رنگ پشت سر هم نشان بده و حاصل جمع را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "ten_frame_equation",
+          "questionFa": "دو رنگ را در جدول نشان بده و عبارت جمع را بخوان."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a2-h1",
+          "level": 1,
+          "textFa": "دو خانهٔ آبی را از ابتدای جدول پر کن."
+        },
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a2-h2",
+          "level": 2,
+          "textFa": "سه خانهٔ سبز را بعد از آبی‌ها پر کن؛ حاصل تعداد همهٔ خانه‌هاست."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو رنگ را درست در جدول نشان دادی.",
+        "incorrectTextFa": "از خانهٔ اول دوباره شروع کن؛ خانه‌های سبز باید بلافاصله بعد از آبی‌ها باشند.",
+        "explanationFa": "هر قاب پنج خانه دارد. خانه‌ها را از چپ و بدون فاصله رنگ می‌کنیم؛ قاب پر را یک‌جا پنج می‌شماریم و ادامه می‌دهیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "ten_frame_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          88
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۸ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو قاب پنج‌خانه‌ای، رنگ‌کردن پیوستهٔ دو مقدار و نوشتن نماد ۱۰ بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و مثال‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-ten-frame-addition-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "TenFrameAdditionBoard",
+        "TenFrameHalf",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006"
+      ],
+      "objective": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "پنج خانهٔ آبی و پنج خانهٔ سبز را ببین؛ حاصل را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 5,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            9,
+            10,
+            11
+          ],
+          "visualMode": "ten_frame_equation",
+          "questionFa": "وقتی هر دو قاب پنج‌خانه‌ای پر شوند، چند خانه رنگی داریم؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 10,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a3-h1",
+          "level": 1,
+          "textFa": "قاب اول پنج خانه دارد."
+        },
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a3-h2",
+          "level": 2,
+          "textFa": "وقتی قاب دوم هم پر شد، همهٔ خانه‌های جدول را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو رنگ را درست در جدول نشان دادی.",
+        "incorrectTextFa": "از خانهٔ اول دوباره شروع کن؛ خانه‌های سبز باید بلافاصله بعد از آبی‌ها باشند.",
+        "explanationFa": "هر قاب پنج خانه دارد. خانه‌ها را از چپ و بدون فاصله رنگ می‌کنیم؛ قاب پر را یک‌جا پنج می‌شماریم و ادامه می‌دهیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "ten_frame_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          88
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۸ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو قاب پنج‌خانه‌ای، رنگ‌کردن پیوستهٔ دو مقدار و نوشتن نماد ۱۰ بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و مثال‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-ten-frame-addition-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "TenFrameAdditionBoard",
+        "TenFrameHalf",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "این بار با دو مقدار تازه جدول را رنگ کن و عبارت را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 4,
+          "secondCount": 2,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ],
+          "visualMode": "ten_frame_equation",
+          "questionFa": "چهار خانهٔ آبی و دو خانهٔ سبز روی هم چند خانه می‌شوند؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a4-h1",
+          "level": 1,
+          "textFa": "چهار خانهٔ اول آبی هستند."
+        },
+        {
+          "hintId": "g1-world3-ten-frame-addition-001-a4-h2",
+          "level": 2,
+          "textFa": "دو خانهٔ بعدی سبز می‌شوند؛ همهٔ خانه‌های پر را با هم بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو رنگ را درست در جدول نشان دادی.",
+        "incorrectTextFa": "از خانهٔ اول دوباره شروع کن؛ خانه‌های سبز باید بلافاصله بعد از آبی‌ها باشند.",
+        "explanationFa": "هر قاب پنج خانه دارد. خانه‌ها را از چپ و بدون فاصله رنگ می‌کنیم؛ قاب پر را یک‌جا پنج می‌شماریم و ادامه می‌دهیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "ten_frame_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          88
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۸ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو قاب پنج‌خانه‌ای، رنگ‌کردن پیوستهٔ دو مقدار و نوشتن نماد ۱۰ بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و مثال‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}

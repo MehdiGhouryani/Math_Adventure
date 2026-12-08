@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-ten-frame-addition-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      87,
+      88
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۸۷ زمینهٔ چوب‌خط و صفحهٔ چاپی ۸۸ منبع اصلی این درس است. راهنمای آموزشی ثانویهٔ هم‌چاپ، دو قاب پنج‌خانه‌ای، رنگ‌کردن پیوستهٔ دو مقدار، شمردن قاب پر و نوشتن ۱۰ را توصیف می‌کند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-ADD-002",
+    "MA-G1-EQ-001",
+    "MA-G1-NUM-006"
+  ],
+  "objectiveFa": "کودک دو مقدار را بی‌فاصله در دو قاب پنج‌خانه‌ای رنگ می‌کند، قاب پر را پنج می‌شمارد، حاصل جمع را می‌یابد و نماد ۱۰ را با مداد می‌نویسد؛ بدون ورود به مفهوم ده‌تایی و یکی.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک در موقعیتی آشنا با دو گروه از اشیا روبه‌رو می‌شود و می‌خواهد تعداد همه را پیدا کند.",
+      "experienceFa": "داستان کوتاهی از دو رنگ لوبیا یا دو گروه ظرف روی میز نمایش داده می‌شود؛ بدون پرسش سنجشی.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "دو رنگ در یک جدول",
+      "narrativeFa": "دو گروه داریم. می‌خواهیم خانه‌های یک جدول را با دو رنگ پر کنیم و همه را بشماریم.",
+      "childPromptFa": "به دو گروه نگاه کن؛ چطور آن‌ها را در خانه‌ها جا می‌دهیم؟",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "کودک ممکن است بین دو گروه خانهٔ خالی بگذارد یا خانه‌ای را دوبار رنگ کند.",
+      "pedagogyNoteFa": "Story زمینه می‌سازد و Activity سنجشی ندارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "روایت کوتاه با دو رنگ، بدون انتخاب پاسخ.",
+      "audioScriptFa": "دو گروه رنگی داریم. بیایید خانه‌ها را پشت سر هم پر کنیم.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با مهره یا مدادرنگی دو مقدار را پشت سر هم در ده خانه نشان می‌دهد و نوشتن نماد ۱۰ را تمرین می‌کند.",
+      "experienceFa": "کودک یک نوار ده‌خانه‌ای می‌کشد، پنج خانهٔ اول را قاب اول و پنج خانهٔ بعد را قاب دوم می‌بیند؛ مقدار نخست را آبی و مقدار دوم را سبز، از چپ و بی‌فاصله می‌چیند. پس از پر شدن هر ده خانه، عدد ۱۰ را با مداد می‌نویسد: ابتدا ۱ و بعد ۰ در سمت راست.",
+      "components": [
+        "PhysicalTenFrame",
+        "TwoColorCounters",
+        "PencilNumberPractice",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با مهره و مداد بساز",
+      "narrativeFa": "دو رنگ را پشت سر هم در ده خانه بچین. وقتی هر ده خانه پر شد، عدد ده را بنویس.",
+      "childPromptFa": "می‌توانی اول یک و بعد صفر را کنار هم بنویسی؟",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "ممکن است بین دو رنگ خانهٔ خالی بماند یا صفر سمت نادرست عدد قرار گیرد.",
+      "pedagogyNoteFa": "تمرین نوشتن ۱۰ با مداد واقعی انجام می‌شود؛ ابزار NumberWritingBoard فعلی برای مسیر دو رقم ۱۰ اعتبارسنجی نشده است، پس Attempt دیجیتال ساخته نمی‌شود.",
+      "evidencePlanFa": "فقط مشاهدهٔ کیفی آموزگار؛ بدون Attempt دیجیتال.",
+      "interactionPlanFa": "چیدن مهره‌ها یا رنگ‌کردن خانه‌های کاغذی، سپس ردگیری و نوشتن ۱۰؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "خانه‌ها را از چپ پر کن. وقتی ده خانه کامل شد، اول یک را بنویس و بعد صفر را سمت راستش قرار بده.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک دو قاب پنج‌خانه‌ای را می‌بیند و مقدار کل را بدون عبارت نمادین پیدا می‌کند.",
+      "experienceFa": "برد ده‌خانه‌ای را در دو قاب پنج‌خانه‌ای نمایش می‌دهد. مقدار نخست آبی است و مقدار دوم بلافاصله پس از آن سبز می‌شود؛ هیچ خانهٔ خالی میان دو مقدار نیست.",
+      "components": [
+        "TenFrameAdditionBoard",
+        "TenFrameHalf",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-ten-frame-addition-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-ten-frame-addition-001-a1",
+          "role": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "خانه‌ها را رنگ کن",
+      "narrativeFa": "آبی‌ها از خانهٔ اول شروع می‌شوند؛ سبزها بلافاصله بعد از آخرین خانهٔ آبی ادامه پیدا می‌کنند.",
+      "childPromptFa": "همهٔ خانه‌های رنگی چندتا هستند؟",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "ممکن است کودک فقط رنگ دوم را بشمارد و رنگ اول را در حاصل نیاورد.",
+      "pedagogyNoteFa": "این Stage مدل دیداری است؛ عبارت + و = هنوز در Activity نمایش داده نمی‌شود.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "انتخاب عدد با Tap؛ سلول‌ها برچسب دسترس‌پذیر و حداقل هدف لمس ۴۸dp دارند.",
+      "audioScriptFa": "همهٔ خانه‌های آبی و سبز را از اول جدول بشمار.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک مدل ده‌خانه‌ای را به عبارت جمع با + و = پیوند می‌دهد.",
+      "experienceFa": "دو قاب پنج‌خانه‌ای رنگ‌شده می‌مانند و عبارت عددی با جای خالی حاصل نمایش داده می‌شود.",
+      "components": [
+        "TenFrameAdditionBoard",
+        "PlusSymbol",
+        "EqualsSymbol",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-ten-frame-addition-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-ten-frame-addition-001-a2",
+          "role": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "جدول و عبارت جمع",
+      "narrativeFa": "دو عدد در عبارت جمع با همان دو رنگ جدول نشان داده می‌شوند؛ حاصل را پیدا کن.",
+      "childPromptFa": "عدد اول به‌علاوهٔ عدد دوم برابر با چند است؟",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "کودک ممکن است فقط خانه‌های سبز را بشمارد یا علامت مساوی را به‌عنوان پاسخ بنویسد.",
+      "pedagogyNoteFa": "علامت + و = با مدل دیداری هم‌زمان می‌شوند؛ ارزش مکانی یا مفهوم ده‌تایی/یکی آموزش داده نمی‌شود.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شود.",
+      "interactionPlanFa": "انتخاب عدد با Tap؛ عبارت با عدد فارسی و توضیح کوتاه.",
+      "audioScriptFa": "دو مقدار را با هم جمع کن؛ تعداد همهٔ خانه‌ها حاصل است.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک یک قاب پر را یک‌جا پنج می‌شمارد و با قاب دوم به ده می‌رسد.",
+      "experienceFa": "دو قاب پنج‌خانه‌ای کاملاً رنگ می‌شوند؛ کودک همهٔ ده خانه را می‌بیند و حاصل را انتخاب می‌کند.",
+      "components": [
+        "TenFrameAdditionBoard",
+        "AnswerOptions",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-ten-frame-addition-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-ten-frame-addition-001-a3",
+          "role": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001",
+            "MA-G1-NUM-006"
+          ]
+        }
+      ],
+      "hookTitleFa": "دو قاب را کامل کن",
+      "narrativeFa": "وقتی هر دو قاب پر شدند، همهٔ خانه‌های رنگی را به‌عنوان ده می‌شماریم.",
+      "childPromptFa": "دو قاب پر روی هم چند خانه دارند؟",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "ممکن است کودک پنج را فقط برای قاب اول بشمارد و قاب دوم را جا بیندازد.",
+      "pedagogyNoteFa": "عدد ۱۰ به‌عنوان مقدار و نماد نوشتاری عرضه می‌شود، نه ده‌تایی و یکی.",
+      "evidencePlanFa": "صحت و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "انتخاب عدد با Tap، بدون زمان‌سنج و با دو سطح Hint.",
+      "audioScriptFa": "یک قاب پنج‌خانه‌ای و قاب پنج‌خانه‌ای دیگر؛ همه با هم ده خانه هستند.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک یک جمع تازه را در جدول ده‌خانه‌ای رنگ می‌کند و عدد ۱۰ را روی کاغذ می‌نویسد.",
+      "experienceFa": "چهار خانهٔ آبی و دو خانهٔ سبز پشت سر هم رنگ می‌شوند؛ سپس آموزگار از کودک می‌خواهد در یک تمرین کاغذی عدد ده را بنویسد.",
+      "components": [
+        "TenFrameAdditionBoard",
+        "PhysicalTenNumberWriting",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-ten-frame-addition-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-ten-frame-addition-001-a4",
+          "role": "دو مقدار را با دو رنگ در دو قاب پنج‌خانه‌ای نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "یک جمع تازه",
+      "narrativeFa": "با دو مقدار تازه جدول را پر کن؛ بعد عدد ده را با مداد یک بار دیگر بنویس.",
+      "childPromptFa": "خانه‌ها را درست و بی‌فاصله رنگ کن؛ بعد ۱۰ را بنویس.",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "کودک ممکن است مقدارهای جدید را با تمرین قبلی اشتباه بگیرد یا ترتیب نوشتن ۱۰ را فراموش کند.",
+      "pedagogyNoteFa": "Activity دیجیتال فقط جمع شش‌تایی را ارزیابی می‌کند؛ نوشتن ۱۰ تجربهٔ فیزیکی جداگانه است.",
+      "evidencePlanFa": "درستی Activity و Hint دیجیتال؛ نوشتن ۱۰ با مشاهدهٔ آموزگار، بدون Attempt دیجیتال.",
+      "interactionPlanFa": "Tap روی گزینهٔ عددی و سپس مداد و کاغذ خارج از اپ.",
+      "audioScriptFa": "چهار خانهٔ آبی و دو خانهٔ سبز را با هم بشمار. حالا با مداد عدد ده را بنویس.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد جمع با قاب ده‌خانه‌ای، خواندن + و = و نوشتن نماد ۱۰ مرور می‌شود.",
+      "experienceFa": "آموزگار می‌سنجد آیا کودک دو مقدار را بی‌فاصله رنگ کرده، از قاب پنج‌تایی برای شمارش کمک گرفته و عدد ۱۰ را به ترتیب درست نوشته است.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "آنچه یاد گرفتی مرور کن",
+      "narrativeFa": "امروز با دو قاب پنج‌خانه‌ای جمع کردی و عدد ده را نوشتی.",
+      "childPromptFa": "با کمک آموزگار جدول و عدد ده را مرور کن.",
+      "hintFa": "از خانهٔ اول شروع کن و بعد از پر شدن قاب اول، پنج را یک‌جا بشمار.",
+      "successFeedbackFa": "آفرین؛ خانه‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ خانه‌ها را دوباره از اول بشمار.",
+      "misconceptionFa": "یک پاسخ درست، به‌تنهایی تسلط بر نوشتن عدد یا رابطهٔ جمع را ثابت نمی‌کند.",
+      "pedagogyNoteFa": "NUM-006 در نوشتن ۱۰ مشاهدهٔ حضوری است؛ هیچ آستانه یا Mastery خودکار ایجاد نمی‌شود.",
+      "evidencePlanFa": "Activityهای دیجیتال و مشاهدهٔ نوشتن عدد جدا مرور می‌شوند.",
+      "interactionPlanFa": "بازبینی شواهد ثبت‌شده و مشاهدهٔ معلم، بدون Activity جدید.",
+      "audioScriptFa": "با هم نگاه کنیم چطور دو قاب را پر کردی و عدد ده را نوشتی.",
+      "accessibilityFa": "RTL، عددهای فارسی، سلول‌های دارای برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

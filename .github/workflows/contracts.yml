@@ -56,6 +56,8 @@ jobs:
         run: python scripts/validate_world3_section13_page86_finger_addition.py
       - name: Validate World 3 Section 13 page 87 tally addition draft slice
         run: python scripts/validate_world3_section13_page87_tally_addition.py
+      - name: Validate World 3 Section 13 page 88 ten-frame addition draft slice
+        run: python scripts/validate_world3_section13_page88_ten_frame_addition.py
       - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema
