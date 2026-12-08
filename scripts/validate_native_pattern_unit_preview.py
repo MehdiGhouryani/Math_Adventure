@@ -43,7 +43,6 @@ def main() -> None:
     }
     assert activity["activityId"] not in active_ids
     assert len(pack["lessons"]) == 7
-    assert sum(len(lesson["activities"]) for lesson in lesson["activities"]) == 41 if False else True
     assert sum(len(lesson["activities"]) for lesson in pack["lessons"]) == 41
 
     for symbol in (
