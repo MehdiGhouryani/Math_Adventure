@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-bonds-7-10-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      87,
+      90
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۸۷ زمینهٔ پیشین ترکیب عددهای کوچک‌تر و صفحهٔ چاپی ۹۰ منبع اصلی ترکیب‌های ۷ تا ۱۰ است. راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، شروع از همهٔ مهره‌ها در سمت راست، انتقال یکی‌یکی به چپ، افزایش یک واحدی سمت چپ و کاهش یک واحدی سمت راست، و حفظ ردیف‌های صفر را شرح می‌دهد؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-ADD-002",
+    "MA-G1-NUM-007",
+    "MA-G1-EQ-001"
+  ],
+  "objectiveFa": "کودک برای عددهای ۷، ۸، ۹ و ۱۰ تمام جفت‌عددهای سازنده را به ترتیب از (۰، عدد هدف) تا (عدد هدف، ۰) می‌سازد و هیچ ردیفی را حذف یا تکرار نمی‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": true,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک می‌فهمد یک تعداد ثابت را می‌توان به دو گروه با اندازه‌های متفاوت تقسیم کرد.",
+      "experienceFa": "داستانی کوتاه از تقسیم چند مهره میان دو بشقاب نمایش داده می‌شود؛ هنوز پاسخ سنجشی ثبت نمی‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "مهره‌ها را میان دو بشقاب تقسیم کن",
+      "narrativeFa": "تعداد مهره‌ها ثابت است؛ می‌توانیم هر بار یکی را از بشقاب راست به بشقاب چپ ببریم.",
+      "childPromptFa": "چطور می‌توانیم همهٔ حالت‌های تقسیم را پیدا کنیم؟",
+      "hintFa": "از یک حالت ساده شروع کن و هر بار فقط یک مهره جابه‌جا کن.",
+      "successFeedbackFa": "آفرین؛ ایدهٔ جابه‌جایی را فهمیدی.",
+      "gentleCorrectionFa": "آرام پیش برو؛ هر بار فقط یک مهره را جابه‌جا کن.",
+      "misconceptionFa": "کودک ممکن است یک جفت‌عدد را جا بیندازد یا جفت‌های قبلی را تکرار کند.",
+      "pedagogyNoteFa": "داستان تنها زمینه‌سازی است و Activity سنجشی ندارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "روایت کوتاه با دو ظرف و مهره؛ بدون انتخاب عدد.",
+      "audioScriptFa": "همهٔ مهره‌ها را در یک ظرف بگذار. بعد یکی‌یکی آن‌ها را به ظرف دیگر منتقل کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با مهرهٔ واقعی همهٔ ترکیب‌های یک عدد را به ترتیب و با جابه‌جایی یک مهره می‌سازد.",
+      "experienceFa": "دانش‌آموز همهٔ مهره‌ها را در ظرف راست می‌گذارد؛ هر بار یک مهره به ظرف چپ می‌برد و دو عدد را روی برگه ثبت می‌کند. ردیف شروع و پایان که یکی از عددها صفر است نیز نوشته می‌شود.",
+      "components": [
+        "PhysicalCounters",
+        "TwoPlates",
+        "PencilNumberPairs",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با مهره‌ها همهٔ حالت‌ها را بساز",
+      "narrativeFa": "از صفر در ظرف چپ شروع کن؛ هر بار یک مهره از راست به چپ ببر تا ظرف راست خالی شود.",
+      "childPromptFa": "آیا همهٔ جفت‌ها را پیدا کردی؟ از کجا می‌فهمی چیزی جا نمانده؟",
+      "hintFa": "عدد چپ یکی‌یکی زیاد و عدد راست یکی‌یکی کم می‌شود.",
+      "successFeedbackFa": "خوب است؛ ترکیب‌ها را مرتب ساختی.",
+      "gentleCorrectionFa": "ردیف صفر را هم نگه دار و جابه‌جایی را یکی‌یکی ادامه بده.",
+      "misconceptionFa": "ممکن است ردیف‌های دارای صفر حذف شوند یا دو ردیف جابه‌جا/تکراری نوشته شوند.",
+      "pedagogyNoteFa": "این مرحله با مهره و مداد واقعی انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "مشاهدهٔ آموزگار کیفی است؛ با پاسخ دیجیتال یکی نیست.",
+      "interactionPlanFa": "مهره، دو ظرف و برگهٔ کاغذی؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "هر بار یک مهره را از ظرف راست به چپ منتقل کن و دو عدد را بنویس.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک تمام جفت‌های سازندهٔ ۷ را از (۰،۷) تا (۷،۰) به ترتیب می‌سازد.",
+      "experienceFa": "برد دو ظرف تعداد مهره‌ها را نشان می‌دهد و هر انتقال، یک ردیف تازه به جدول ترکیب‌ها اضافه می‌کند.",
+      "components": [
+        "NumberBondsBoard",
+        "NumberBondPlate",
+        "OrderedBondRows"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-bonds-7-10-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-bonds-7-10-001-a1",
+          "role": "تمام جفت‌عددهای سازندهٔ 7 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-NUM-007",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "جدول عدد ۷ را کامل کن",
+      "narrativeFa": "ابتدا همهٔ مهره‌ها سمت راست هستند؛ با هر انتقال، عدد سمت چپ یکی زیاد می‌شود.",
+      "childPromptFa": "همهٔ جفت‌هایی را بساز که با هم ۷ می‌شوند.",
+      "hintFa": "از (۰،۷) شروع کن و تا (۷،۰) ادامه بده.",
+      "successFeedbackFa": "همهٔ حالت‌های عدد ۷ را پیدا کردی.",
+      "gentleCorrectionFa": "ردیف‌ها را یکی‌یکی جلو ببر؛ صفر اول و آخر را حذف نکن.",
+      "misconceptionFa": "جا انداختن ردیف صفر یا جهش دو‌تایی در مقدار یکی از ظرف‌ها.",
+      "pedagogyNoteFa": "برد به‌صورت مرحله‌ای و ترتیبی ساخته می‌شود؛ هر انتقال یک گام و یک ردیف تازه است.",
+      "evidencePlanFa": "دنبالهٔ کامل جفت‌ها، درستی پاسخ و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "Tap روی انتقال یک مهره، امکان Undo/Reset و ثبت دنبالهٔ مرتب.",
+      "audioScriptFa": "عدد چپ را یکی زیاد کن و عدد راست را یکی کم کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "خواندن و نوشتن رابطهٔ جمع",
+      "status": "draft",
+      "objectiveFa": "کودک جفت‌عددهای سازندهٔ ۸ را می‌خواند و می‌فهمد حاصل هر ردیف ثابت می‌ماند.",
+      "experienceFa": "همان برد دو ظرف و جدول جفت‌ها برای عدد ۸ نمایش داده می‌شود؛ هر ردیف به‌صورت جمع دو مقدار خوانده می‌شود.",
+      "components": [
+        "NumberBondsBoard",
+        "PlusSymbol",
+        "EqualsSymbol",
+        "OrderedBondRows"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-bonds-7-10-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-bonds-7-10-001-a2",
+          "role": "تمام جفت‌عددهای سازندهٔ 8 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-NUM-007",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "جمع‌های سازندهٔ ۸",
+      "narrativeFa": "دو عدد هر ردیف با هم ۸ می‌شوند؛ با انتقال یک مهره، حاصل عوض نمی‌شود.",
+      "childPromptFa": "جفت‌ها را به ترتیب کامل کن و حاصل ثابت را بخوان.",
+      "hintFa": "همیشه یک مهره از راست به چپ منتقل می‌شود.",
+      "successFeedbackFa": "رابطهٔ دو عدد و حاصل ثابت را درست دیدی.",
+      "gentleCorrectionFa": "هر ردیف باید همان حاصل را بسازد؛ اگر یکی زیاد شد، دیگری یکی کم می‌شود.",
+      "misconceptionFa": "ممکن است کودک یکی از عددها را زیاد کند اما عدد دوم را کم نکند.",
+      "pedagogyNoteFa": "نماد جمع در صفحات پیشین معرفی شده؛ در این مرحله فقط در نوشتن نظام‌دار جفت‌ها به کار می‌رود.",
+      "evidencePlanFa": "پوشش کامل همهٔ جفت‌ها، ترتیب و Hint ثبت می‌شود.",
+      "interactionPlanFa": "Tap مرحله‌ای؛ بازبینی ردیف‌ها و ثبت دنباله.",
+      "audioScriptFa": "هر ردیف یک جمع تازه است، اما حاصل همیشه هشت می‌ماند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک با همان راهبرد همهٔ جفت‌عددهای سازندهٔ ۹ را پیدا می‌کند.",
+      "experienceFa": "عدد هدف به ۹ تغییر می‌کند؛ کودک با راهنمایی تدریجی ردیف‌ها را می‌سازد.",
+      "components": [
+        "NumberBondsBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-bonds-7-10-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-bonds-7-10-001-a3",
+          "role": "تمام جفت‌عددهای سازندهٔ 9 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-NUM-007",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "حالا همهٔ جفت‌های ۹ را بساز",
+      "narrativeFa": "تعداد مهره‌ها بیشتر شده، ولی روش همان است: از صفر شروع کن و یکی‌یکی منتقل کن.",
+      "childPromptFa": "چند ردیف لازم داری تا ظرف راست خالی شود؟",
+      "hintFa": "ردیف‌های صفر تا عدد هدف را یکی‌یکی ادامه بده.",
+      "successFeedbackFa": "همهٔ ترکیب‌های ۹ را مرتب پیدا کردی.",
+      "gentleCorrectionFa": "ردیف جاافتاده را از روی گام یکی‌یکی پیدا کن.",
+      "misconceptionFa": "جا افتادن ردیف میانی یا حذف انتهای صفر.",
+      "pedagogyNoteFa": "تمرین از عدد ۷ به ۹ منتقل می‌شود؛ راهبرد ثابت و مقدار هدف تازه است.",
+      "evidencePlanFa": "درستی، ترتیب ردیف‌ها و Hint ثبت می‌شود.",
+      "interactionPlanFa": "Tap برای هر انتقال؛ بدون زمان‌سنج و با Undo/Reset.",
+      "audioScriptFa": "هر بار فقط یک مهره جابه‌جا کن تا به ردیف آخر برسی.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک جفت‌عددهای سازندهٔ ۱۰ را کامل می‌کند و صفر ابتدا و انتها را نیز نگه می‌دارد.",
+      "experienceFa": "عدد هدف ۱۰ نمایش داده می‌شود؛ کودک همهٔ ۱۱ حالت را با انتقال مرحله‌ای مهره می‌سازد.",
+      "components": [
+        "NumberBondsBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-number-bonds-7-10-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-number-bonds-7-10-001-a4",
+          "role": "تمام جفت‌عددهای سازندهٔ 10 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-NUM-007",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "همهٔ جفت‌های ۱۰ را پیدا کن",
+      "narrativeFa": "این بار ده مهره داریم؛ با همان روش همهٔ حالت‌ها را به ترتیب ثبت کن.",
+      "childPromptFa": "از صفر شروع کن و تا ده و صفر جلو برو.",
+      "hintFa": "تعداد ردیف‌ها یکی بیشتر از عدد هدف است.",
+      "successFeedbackFa": "همهٔ ترکیب‌های ۱۰ را بدون جاافتادگی ساختی.",
+      "gentleCorrectionFa": "جدول را از ابتدا مرور کن؛ ردیف صفر هم پاسخ است.",
+      "misconceptionFa": "تکیه بر چند جفت معروف و حذف جفت‌های دیگر.",
+      "pedagogyNoteFa": "تعداد حالت‌ها بیشتر است اما راهبرد تغییر نکرده؛ تمرکز بر نظم و کامل‌بودن است.",
+      "evidencePlanFa": "دنبالهٔ ۱۱ ردیفی، پاسخ صحیح و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "Tap مرحله‌ای؛ جدول در صورت نیاز پیمایش عمودی دارد.",
+      "audioScriptFa": "تا وقتی ظرف راست خالی نشده، ترکیب تازه‌ای باقی مانده است.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "کودک توضیح می‌دهد چرا هر بار یک جفت تازه ساخته می‌شود و چرا دو ردیف صفر هم لازم‌اند.",
+      "experienceFa": "آموزگار ردیف‌های ساخته‌شده را مرور می‌کند و می‌پرسد چطور از جاافتادگی یا تکرار جلوگیری شد.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "نظم جدول را مرور کن",
+      "narrativeFa": "عدد چپ یکی زیاد و عدد راست یکی کم شد؛ حاصل در همهٔ ردیف‌ها ثابت ماند.",
+      "childPromptFa": "با آموزگار توضیح بده چرا ردیف صفر را هم می‌نویسیم.",
+      "hintFa": "از حالت همه در راست تا حالت همه در چپ.",
+      "successFeedbackFa": "روش منظم ساختن جفت‌ها را توضیح دادی.",
+      "gentleCorrectionFa": "ردیف نخست و آخر را با هم مرور کن.",
+      "misconceptionFa": "یک پاسخ درست ممکن است ناشی از حدس باشد و کامل‌بودن مجموعه را ثابت نمی‌کند.",
+      "pedagogyNoteFa": "Mastery عددی یا آستانه‌ای ایجاد نمی‌شود.",
+      "evidencePlanFa": "چهار Activity مرور می‌شوند؛ مشاهدهٔ دست‌ورزی جدا از Attempt دیجیتال نگه داشته می‌شود.",
+      "interactionPlanFa": "مرور پاسخ‌های ذخیره‌شده و گفت‌وگو با آموزگار.",
+      "audioScriptFa": "به ردیف اول و آخر نگاه کن؛ هر دو باید در جدول باشند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

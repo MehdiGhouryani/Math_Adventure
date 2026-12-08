@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-green-grid-pattern-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      89,
+      90
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۸۹ زمینهٔ الگوهای شبکه‌ای و صفحهٔ چاپی ۹۰ منبع اصلی نوار شطرنجی سه‌ردیفه است. راهنمای آموزشی ثانویهٔ هم‌چاپ، توالی شش‌ستونی بالا، وسط، وسط، پایین، وسط، وسط و ادامهٔ همان واحد را توصیف می‌کند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-PAT-002"
+  ],
+  "objectiveFa": "کودک نوار سه‌ردیفه را از چپ به راست می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و ستون‌های بعدی را بدون جابه‌جایی ترتیب تکمیل می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": true,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک نوار سه‌ردیفه‌ای از خانه‌های سبز را می‌بیند و متوجه تکرار جایگاه خانه‌ها می‌شود.",
+      "experienceFa": "یک نوار شطرنجی سبز روی کاغذ یا صفحه نمایش داده می‌شود؛ کودک آن را از چپ به راست دنبال می‌کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "خانهٔ سبز بعدی کجاست؟",
+      "narrativeFa": "خانهٔ سبز در هر ستون جابه‌جا می‌شود، اما پس از چند ستون دوباره همان ترتیب برمی‌گردد.",
+      "childPromptFa": "از چپ نگاه کن؛ جای خانهٔ سبز را دنبال می‌کنی؟",
+      "hintFa": "به ترتیب بالا، وسط و پایین نگاه کن.",
+      "successFeedbackFa": "آفرین؛ نوار را از چپ دنبال کردی.",
+      "gentleCorrectionFa": "از اولین ستون شروع کن و یکی‌یکی جلو برو.",
+      "misconceptionFa": "کودک ممکن است فقط ستون آخر را ببیند و تکهٔ تکراری را پیدا نکند.",
+      "pedagogyNoteFa": "Story زمینه می‌سازد و Activity سنجشی ندارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "نمایش نوار و گفت‌وگوی کوتاه، بدون ورودی سنجشی.",
+      "audioScriptFa": "از چپ بخوان؛ ببین خانهٔ سبز در هر ستون کجا قرار گرفته است.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با مداد و کاغذ یک نوار سه‌ردیفه می‌سازد و واحد تکرار شش‌ستونی را قاب می‌گیرد.",
+      "experienceFa": "دانش‌آموز روی کاغذ شطرنجی سه ردیف می‌کشد، در هر ستون یک خانه را سبز می‌کند و شش ستون اول را به‌عنوان یک تکهٔ تکراری قاب می‌گیرد.",
+      "components": [
+        "PhysicalGridPaper",
+        "GreenPencil",
+        "PatternUnitFrame",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "الگو را روی کاغذ بساز",
+      "narrativeFa": "شش ستون را یکی‌یکی رنگ کن؛ بعد دور این تکهٔ تکراری قاب بکش.",
+      "childPromptFa": "آیا می‌توانی همین شش ستون را دوباره از اول بسازی؟",
+      "hintFa": "ترتیب خانه‌ها بالا، وسط، وسط، پایین، وسط، وسط است.",
+      "successFeedbackFa": "تکهٔ تکراری را پیدا کردی.",
+      "gentleCorrectionFa": "ستون‌ها را یکی‌یکی بخوان تا ترتیب جا نیفتد.",
+      "misconceptionFa": "ممکن است کودک دو خانهٔ وسط را با یک خانه اشتباه بگیرد یا ترتیب ستون‌ها را برعکس کند.",
+      "pedagogyNoteFa": "این مرحله با مداد و کاغذ اجرا می‌شود و Attempt دیجیتال ندارد.",
+      "evidencePlanFa": "مشاهدهٔ آموزگار کیفی و جدا از پاسخ دیجیتال است.",
+      "interactionPlanFa": "کاغذ شطرنجی و مدادرنگی؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "شش ستون را به ترتیب بساز و دور آن‌ها قاب بکش.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک یک تکهٔ شش‌ستونی را می‌بیند و جای خانهٔ سبز ستون بعدی را تشخیص می‌دهد.",
+      "experienceFa": "برد سه‌ردیفه یک واحد کامل را نشان می‌دهد و یک ستون خالی در ادامه دارد.",
+      "components": [
+        "GridPatternContinueBoard",
+        "ThreeRowGridStrip",
+        "PatternCell"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-green-grid-pattern-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-green-grid-pattern-001-a1",
+          "role": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 1 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "ستون بعدی را پیدا کن",
+      "narrativeFa": "واحد شش‌ستونی را از چپ ببین و فقط ستون بعدی را کامل کن.",
+      "childPromptFa": "خانهٔ سبز ستون بعدی در کدام ردیف است؟",
+      "hintFa": "پس از دو خانهٔ وسط، خانهٔ سبز دوباره بالا می‌آید.",
+      "successFeedbackFa": "جای خانهٔ سبز را درست پیدا کردی.",
+      "gentleCorrectionFa": "ترتیب شش ستون اول را دوباره بخوان.",
+      "misconceptionFa": "انتخاب ردیف پایین به‌جای ردیف بالا در آغاز تکرار.",
+      "pedagogyNoteFa": "Activity نخست فقط یک ستون را هدف می‌گیرد؛ واحد تکرار آشکارا حل نمی‌شود و کودک باید آن را از نوار کشف کند.",
+      "evidencePlanFa": "انتخاب ردیف هدف، ترتیب و Hint ثبت می‌شود.",
+      "interactionPlanFa": "Tap در یکی از سه خانهٔ ستون خالی؛ امکان اصلاح پیش از ثبت.",
+      "audioScriptFa": "ستون بعدی همان آغاز تکهٔ شش‌ستونی است.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "بیان قاعدهٔ تکرار",
+      "status": "draft",
+      "objectiveFa": "کودک ترتیب شش‌ستونی را به زبان ساده بیان می‌کند و سه ستون بعدی را می‌سازد.",
+      "experienceFa": "یک تکهٔ شش‌ستونی نشان داده می‌شود؛ کودک سه ستون نخست تکرار بعدی را انتخاب می‌کند.",
+      "components": [
+        "GridPatternContinueBoard",
+        "PatternRuleCue",
+        "HintPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-green-grid-pattern-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-green-grid-pattern-001-a2",
+          "role": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 3 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "تکهٔ تکراری را بگو",
+      "narrativeFa": "شش ستون به همین ترتیب تکرار می‌شوند؛ بعد از شش، دوباره از بالا شروع می‌کنیم.",
+      "childPromptFa": "سه ستون اولِ تکهٔ بعدی کجا قرار می‌گیرند؟",
+      "hintFa": "شش ستون را به ترتیب بالا، وسط، وسط، پایین، وسط، وسط بخوان.",
+      "successFeedbackFa": "قاعدهٔ تکرار را درست ادامه دادی.",
+      "gentleCorrectionFa": "از ابتدای تکه شروع کن؛ ستون‌ها را جابه‌جا نکن.",
+      "misconceptionFa": "در نظر نگرفتن مرز پایان شش ستون و شروع واحد بعدی.",
+      "pedagogyNoteFa": "این Stage بیان قاعده با واژگان مکانی ساده است؛ نماد یا فرمول تازه‌ای معرفی نمی‌شود.",
+      "evidencePlanFa": "درستی سه انتخاب و Hint ثبت می‌شود.",
+      "interactionPlanFa": "سه ستون به ترتیب انتخاب می‌شوند؛ امکان اصلاح هر ستون.",
+      "audioScriptFa": "بعد از شش ستون، تکهٔ تکراری دوباره از بالا آغاز می‌شود.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک پس از یک تکهٔ کامل و سه ستون بعدی، سه ستون دیگر را مطابق چرخه کامل می‌کند.",
+      "experienceFa": "نه ستون آغازین داده می‌شود و سه ستون باقی‌مانده از تکهٔ دوم خالی هستند.",
+      "components": [
+        "GridPatternContinueBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-green-grid-pattern-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-green-grid-pattern-001-a3",
+          "role": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 3 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "چرخه را ادامه بده",
+      "narrativeFa": "اکنون باید پایان تکهٔ شش‌ستونی را پیدا کنی؛ بعد از خانهٔ پایین، دو خانهٔ وسط می‌آیند.",
+      "childPromptFa": "سه ستون بعدی را به ترتیب کامل کن.",
+      "hintFa": "پس از خانهٔ پایین، دو ستون وسط باقی می‌مانند.",
+      "successFeedbackFa": "ترتیب ستون‌های بعدی را درست ساختی.",
+      "gentleCorrectionFa": "پس از پایین، دو بار وسط را انتخاب کن.",
+      "misconceptionFa": "فراموش‌کردن دو ستون وسط در انتهای واحد.",
+      "pedagogyNoteFa": "تمرین هدایت‌شده بر ادامهٔ چرخه در نیمهٔ دوم واحد تمرکز دارد.",
+      "evidencePlanFa": "درستی توالی سه‌ستونی و Hint ثبت می‌شود.",
+      "interactionPlanFa": "Tap در سه ستون خالی با امکان Undo و Reset.",
+      "audioScriptFa": "بعد از پایین، دو خانهٔ وسط می‌آیند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک با دیدن دو واحد کامل، واحد سوم را به‌طور مستقل و در شش ستون می‌سازد.",
+      "experienceFa": "دوازده ستون داده‌شده دو بار تکرار واحد را نشان می‌دهند؛ شش ستون پایانی خالی‌اند.",
+      "components": [
+        "GridPatternContinueBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-green-grid-pattern-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-green-grid-pattern-001-a4",
+          "role": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 6 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-PAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "واحد سوم را کامل کن",
+      "narrativeFa": "دو تکهٔ کامل را ببین؛ حالا یک تکهٔ کامل دیگر را به همان ترتیب بساز.",
+      "childPromptFa": "شش ستون بعدی را بدون جا انداختن خانه‌ها کامل کن.",
+      "hintFa": "واحد از بالا شروع می‌شود و شش ستون دارد.",
+      "successFeedbackFa": "یک تکهٔ کامل دیگر را درست ساختی.",
+      "gentleCorrectionFa": "شش ستون را به ترتیب از اول واحد مرور کن.",
+      "misconceptionFa": "شروع واحد سوم از ردیف وسط به‌جای ردیف بالا.",
+      "pedagogyNoteFa": "انتقال مستقل با دو بار مشاهدهٔ تکرار و ساخت واحد سوم است.",
+      "evidencePlanFa": "شش انتخاب، ترتیب و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "Tap ترتیبی در شش ستون خالی؛ Undo/Reset.",
+      "audioScriptFa": "همان تکهٔ شش‌ستونی را دوباره بساز.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "کودک واحد شش‌ستونی را توضیح می‌دهد و نشان می‌دهد از کدام ستون تکرار آغاز می‌شود.",
+      "experienceFa": "آموزگار پاسخ‌های چهار Activity را مرور می‌کند و از کودک می‌خواهد تکهٔ شش‌ستونی را با صدای بلند بخواند.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "قاعدهٔ نوار را مرور کن",
+      "narrativeFa": "امروز خانهٔ سبز را در سه ردیف دنبال کردی و تکهٔ شش‌ستونی را تکرار کردی.",
+      "childPromptFa": "برای آموزگار بگو از کجا واحد بعدی را شروع می‌کنی.",
+      "hintFa": "هر واحد با خانهٔ بالا شروع می‌شود.",
+      "successFeedbackFa": "قاعدهٔ تکرار را با دقت توضیح دادی.",
+      "gentleCorrectionFa": "شش ستون را از چپ دوباره بخوان.",
+      "misconceptionFa": "یک پاسخ درست ممکن است ناشی از حدس باشد و شناخت واحد تکرار را ثابت نکند.",
+      "pedagogyNoteFa": "مرور شواهد جای ارزیابی کیفی آموزگار را نمی‌گیرد.",
+      "evidencePlanFa": "چهار Activity مرور می‌شوند؛ بدون آستانه یا Mastery خودکار.",
+      "interactionPlanFa": "مرور شواهد ثبت‌شده و گفت‌وگوی آموزگار.",
+      "audioScriptFa": "تکهٔ تکراری را از چپ بخوان و جای شروع واحد بعدی را بگو.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ ترتیب خود نوار از چپ به راست؛ خانه‌های قابل انتخاب با برچسب TalkBack، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

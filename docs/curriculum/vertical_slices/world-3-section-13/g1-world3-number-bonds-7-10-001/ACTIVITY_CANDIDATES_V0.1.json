@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-number-bonds-7-10-001",
+  "noteFa": "صفحهٔ ۹۰، چهار جدول نظام‌دار برای مجموع‌های ۷ تا ۱۰. کودک از (۰، عدد هدف) آغاز می‌کند، هر بار یک مهره را از راست به چپ می‌برد و تا (عدد هدف، ۰) ادامه می‌دهد؛ هیچ ردیف صفر حذف نمی‌شود.",
+  "activities": [
+    {
+      "activityId": "g1-world3-number-bonds-7-10-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "NumberBondsBoard",
+        "NumberBondPlate",
+        "OrderedBondRows"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "تمام جفت‌عددهای سازندهٔ 7 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+      "instruction": {
+        "textFa": "همهٔ مهره‌ها را در ظرف راست بگذار. هر بار فقط یک مهره را به ظرف چپ منتقل کن و ردیف تازه را نگه دار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_bonds",
+        "promptData": {
+          "targetNumber": 7,
+          "questionFa": "همهٔ جفت‌عددهایی را پیدا کن که با هم ۷ می‌شوند.",
+          "leftLabelFa": "بشقاب چپ",
+          "rightLabelFa": "بشقاب راست"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0:7|1:6|2:5|3:4|4:3|5:2|6:1|7:0",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a1-h1",
+          "level": 1,
+          "textFa": "از ردیف صفر شروع کن؛ همهٔ مهره‌ها اول در ظرف راست هستند."
+        },
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a1-h2",
+          "level": 2,
+          "textFa": "هر بار یکی را به چپ ببر؛ وقتی ظرف راست خالی شد، آخرین ردیف صفر و عدد هدف است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ همهٔ جفت‌ها را مرتب و کامل پیدا کردی.",
+        "incorrectTextFa": "یک ردیف جا افتاده یا جابه‌جا شده است؛ از صفر شروع کن و هر بار فقط یک مهره منتقل کن.",
+        "explanationFa": "در هر ردیف عدد سمت چپ یکی زیاد و عدد سمت راست یکی کم می‌شود؛ جمع دو عدد همیشه ثابت می‌ماند. ردیف صفر آغاز و پایان هم جزو پاسخ‌هاست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "number_bonds_total_7",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، نوشتن نظام‌دار جفت‌عددهای ۷ تا ۱۰، انتقال یک مهره در هر ردیف و حفظ ردیف‌های صفر را شرح می‌دهد. سناریو و داده‌های این Activity تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-bonds-7-10-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "NumberBondsBoard",
+        "NumberBondPlate",
+        "OrderedBondRows"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "تمام جفت‌عددهای سازندهٔ 8 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+      "instruction": {
+        "textFa": "همهٔ مهره‌ها را در ظرف راست بگذار. هر بار فقط یک مهره را به ظرف چپ منتقل کن و ردیف تازه را نگه دار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_bonds",
+        "promptData": {
+          "targetNumber": 8,
+          "questionFa": "همهٔ جفت‌عددهایی را پیدا کن که با هم ۸ می‌شوند.",
+          "leftLabelFa": "بشقاب چپ",
+          "rightLabelFa": "بشقاب راست"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0:8|1:7|2:6|3:5|4:4|5:3|6:2|7:1|8:0",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a2-h1",
+          "level": 1,
+          "textFa": "از ردیف صفر شروع کن؛ همهٔ مهره‌ها اول در ظرف راست هستند."
+        },
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a2-h2",
+          "level": 2,
+          "textFa": "هر بار یکی را به چپ ببر؛ وقتی ظرف راست خالی شد، آخرین ردیف صفر و عدد هدف است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ همهٔ جفت‌ها را مرتب و کامل پیدا کردی.",
+        "incorrectTextFa": "یک ردیف جا افتاده یا جابه‌جا شده است؛ از صفر شروع کن و هر بار فقط یک مهره منتقل کن.",
+        "explanationFa": "در هر ردیف عدد سمت چپ یکی زیاد و عدد سمت راست یکی کم می‌شود؛ جمع دو عدد همیشه ثابت می‌ماند. ردیف صفر آغاز و پایان هم جزو پاسخ‌هاست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "number_bonds_total_8",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، نوشتن نظام‌دار جفت‌عددهای ۷ تا ۱۰، انتقال یک مهره در هر ردیف و حفظ ردیف‌های صفر را شرح می‌دهد. سناریو و داده‌های این Activity تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-bonds-7-10-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "NumberBondsBoard",
+        "NumberBondPlate",
+        "OrderedBondRows"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "تمام جفت‌عددهای سازندهٔ 9 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+      "instruction": {
+        "textFa": "همهٔ مهره‌ها را در ظرف راست بگذار. هر بار فقط یک مهره را به ظرف چپ منتقل کن و ردیف تازه را نگه دار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_bonds",
+        "promptData": {
+          "targetNumber": 9,
+          "questionFa": "همهٔ جفت‌عددهایی را پیدا کن که با هم ۹ می‌شوند.",
+          "leftLabelFa": "بشقاب چپ",
+          "rightLabelFa": "بشقاب راست"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0:9|1:8|2:7|3:6|4:5|5:4|6:3|7:2|8:1|9:0",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a3-h1",
+          "level": 1,
+          "textFa": "از ردیف صفر شروع کن؛ همهٔ مهره‌ها اول در ظرف راست هستند."
+        },
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a3-h2",
+          "level": 2,
+          "textFa": "هر بار یکی را به چپ ببر؛ وقتی ظرف راست خالی شد، آخرین ردیف صفر و عدد هدف است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ همهٔ جفت‌ها را مرتب و کامل پیدا کردی.",
+        "incorrectTextFa": "یک ردیف جا افتاده یا جابه‌جا شده است؛ از صفر شروع کن و هر بار فقط یک مهره منتقل کن.",
+        "explanationFa": "در هر ردیف عدد سمت چپ یکی زیاد و عدد سمت راست یکی کم می‌شود؛ جمع دو عدد همیشه ثابت می‌ماند. ردیف صفر آغاز و پایان هم جزو پاسخ‌هاست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "number_bonds_total_9",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، نوشتن نظام‌دار جفت‌عددهای ۷ تا ۱۰، انتقال یک مهره در هر ردیف و حفظ ردیف‌های صفر را شرح می‌دهد. سناریو و داده‌های این Activity تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-number-bonds-7-10-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "NumberBondsBoard",
+        "NumberBondPlate",
+        "OrderedBondRows"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-NUM-007",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "تمام جفت‌عددهای سازندهٔ 10 را به ترتیب و بدون جاافتادگی می‌سازد؛ از صفر در یک سمت آغاز می‌کند و تا صفر شدن سمت دیگر ادامه می‌دهد.",
+      "instruction": {
+        "textFa": "همهٔ مهره‌ها را در ظرف راست بگذار. هر بار فقط یک مهره را به ظرف چپ منتقل کن و ردیف تازه را نگه دار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_bonds",
+        "promptData": {
+          "targetNumber": 10,
+          "questionFa": "همهٔ جفت‌عددهایی را پیدا کن که با هم ۱۰ می‌شوند.",
+          "leftLabelFa": "بشقاب چپ",
+          "rightLabelFa": "بشقاب راست"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0:10|1:9|2:8|3:7|4:6|5:5|6:4|7:3|8:2|9:1|10:0",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a4-h1",
+          "level": 1,
+          "textFa": "از ردیف صفر شروع کن؛ همهٔ مهره‌ها اول در ظرف راست هستند."
+        },
+        {
+          "hintId": "g1-world3-number-bonds-7-10-001-a4-h2",
+          "level": 2,
+          "textFa": "هر بار یکی را به چپ ببر؛ وقتی ظرف راست خالی شد، آخرین ردیف صفر و عدد هدف است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ همهٔ جفت‌ها را مرتب و کامل پیدا کردی.",
+        "incorrectTextFa": "یک ردیف جا افتاده یا جابه‌جا شده است؛ از صفر شروع کن و هر بار فقط یک مهره منتقل کن.",
+        "explanationFa": "در هر ردیف عدد سمت چپ یکی زیاد و عدد سمت راست یکی کم می‌شود؛ جمع دو عدد همیشه ثابت می‌ماند. ردیف صفر آغاز و پایان هم جزو پاسخ‌هاست."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "number_bonds_total_10",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، نوشتن نظام‌دار جفت‌عددهای ۷ تا ۱۰، انتقال یک مهره در هر ردیف و حفظ ردیف‌های صفر را شرح می‌دهد. سناریو و داده‌های این Activity تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}

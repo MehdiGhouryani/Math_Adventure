@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-green-grid-pattern-001",
+  "noteFa": "صفحهٔ ۹۰، ادامه‌دادن نوار شطرنجی سه‌ردیفه. واحد تکرار شش ستون است: بالا، وسط، وسط، پایین، وسط، وسط. چهار Activity از یک تا شش ستون خالی را به‌تدریج کامل می‌کنند.",
+  "activities": [
+    {
+      "activityId": "g1-world3-green-grid-pattern-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "GridPatternContinueBoard",
+        "ThreeRowGridStrip",
+        "PatternCell"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 1 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+      "instruction": {
+        "textFa": "شش ستون اول را از چپ بخوان و جای خانهٔ سبز در ستون بعدی را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "grid_pattern_continue",
+        "promptData": {
+          "repeatingUnit": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "givenRows": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "targetColumnCount": 1,
+          "questionFa": "ستون سبز بعدی باید در کدام ردیف باشد؟"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a1-h1",
+          "level": 1,
+          "textFa": "در شش ستون اول، خانهٔ سبز یک بار بالا، دو بار وسط و یک بار پایین آمده است."
+        },
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a1-h2",
+          "level": 2,
+          "textFa": "جایگاه شش‌ستونی را از ابتدا دوباره بخوان؛ ستون بعدی باید در ردیف بالا باشد."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تکهٔ تکراری را درست ادامه دادی.",
+        "incorrectTextFa": "خانه‌ها را از چپ دوباره بخوان؛ جایگاه سبزها باید به همان ترتیب تکرار شود.",
+        "explanationFa": "واحد تکرار شش ستون دارد: بالا، وسط، وسط، پایین، وسط، وسط. بعد از ستون ششم دوباره از بالا شروع می‌کنیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "green_grid_pattern_1_columns",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، ادامه‌دادن نوار سه‌ردیفهٔ خانه‌های سبز و تکرار تکهٔ شش‌ستونی را توصیف می‌کند. ترتیب این Activity با بازخوانی تصویر راهنمای صفحه طراحی شده و دادهٔ تمرین تألیفی است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-green-grid-pattern-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "GridPatternContinueBoard",
+        "ThreeRowGridStrip",
+        "PatternCell"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 3 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+      "instruction": {
+        "textFa": "تکهٔ شش‌ستونی را از چپ بخوان و سه خانهٔ سبز بعدی را به ترتیب انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "grid_pattern_continue",
+        "promptData": {
+          "repeatingUnit": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "givenRows": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "targetColumnCount": 3,
+          "questionFa": "سه ستون بعدی را با همان تکهٔ تکراری کامل کن."
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0,1,1",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a2-h1",
+          "level": 1,
+          "textFa": "تکهٔ تکراری شش ستون دارد."
+        },
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a2-h2",
+          "level": 2,
+          "textFa": "ترتیب آن بالا، وسط، وسط، پایین، وسط، وسط است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تکهٔ تکراری را درست ادامه دادی.",
+        "incorrectTextFa": "خانه‌ها را از چپ دوباره بخوان؛ جایگاه سبزها باید به همان ترتیب تکرار شود.",
+        "explanationFa": "واحد تکرار شش ستون دارد: بالا، وسط، وسط، پایین، وسط، وسط. بعد از ستون ششم دوباره از بالا شروع می‌کنیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "green_grid_pattern_3_columns",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، ادامه‌دادن نوار سه‌ردیفهٔ خانه‌های سبز و تکرار تکهٔ شش‌ستونی را توصیف می‌کند. ترتیب این Activity با بازخوانی تصویر راهنمای صفحه طراحی شده و دادهٔ تمرین تألیفی است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-green-grid-pattern-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "GridPatternContinueBoard",
+        "ThreeRowGridStrip",
+        "PatternCell"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 3 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+      "instruction": {
+        "textFa": "از ابتدای نوار، تکرار شش‌ستونی را پیدا کن؛ سه ستون خالی را به ترتیب بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "grid_pattern_continue",
+        "promptData": {
+          "repeatingUnit": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "givenRows": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "targetColumnCount": 3,
+          "questionFa": "پس از دیدن یک تکهٔ کامل و سه ستون بعدی، سه ستون را ادامه بده."
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "2,1,1",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a3-h1",
+          "level": 1,
+          "textFa": "بعد از ستون بالا، وسط و وسط، نوبت خانهٔ پایین است."
+        },
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a3-h2",
+          "level": 2,
+          "textFa": "پس از خانهٔ پایین، دو ستون وسط می‌آیند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تکهٔ تکراری را درست ادامه دادی.",
+        "incorrectTextFa": "خانه‌ها را از چپ دوباره بخوان؛ جایگاه سبزها باید به همان ترتیب تکرار شود.",
+        "explanationFa": "واحد تکرار شش ستون دارد: بالا، وسط، وسط، پایین، وسط، وسط. بعد از ستون ششم دوباره از بالا شروع می‌کنیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "green_grid_pattern_3_columns",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، ادامه‌دادن نوار سه‌ردیفهٔ خانه‌های سبز و تکرار تکهٔ شش‌ستونی را توصیف می‌کند. ترتیب این Activity با بازخوانی تصویر راهنمای صفحه طراحی شده و دادهٔ تمرین تألیفی است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-green-grid-pattern-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "GridPatternContinueBoard",
+        "ThreeRowGridStrip",
+        "PatternCell"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002"
+      ],
+      "objective": "نوار سه‌ردیفه را از چپ می‌خواند، واحد شش‌ستونی را تشخیص می‌دهد و 6 ستون بعدی را با حفظ ترتیب کامل می‌کند.",
+      "instruction": {
+        "textFa": "دو تکهٔ کامل را ببین و شش ستون بعدی را با همان ترتیب خانه‌های سبز تکمیل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "grid_pattern_continue",
+        "promptData": {
+          "repeatingUnit": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "givenRows": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "targetColumnCount": 6,
+          "questionFa": "شش ستون بعدی را تا پایان یک تکهٔ کامل ادامه بده."
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "0,1,1,2,1,1",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a4-h1",
+          "level": 1,
+          "textFa": "هر تکه شش ستون دارد و با خانهٔ سبز بالا شروع می‌شود."
+        },
+        {
+          "hintId": "g1-world3-green-grid-pattern-001-a4-h2",
+          "level": 2,
+          "textFa": "ترتیب کامل را یک بار دیگر تکرار کن: بالا، وسط، وسط، پایین، وسط، وسط."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تکهٔ تکراری را درست ادامه دادی.",
+        "incorrectTextFa": "خانه‌ها را از چپ دوباره بخوان؛ جایگاه سبزها باید به همان ترتیب تکرار شود.",
+        "explanationFa": "واحد تکرار شش ستون دارد: بالا، وسط، وسط، پایین، وسط، وسط. بعد از ستون ششم دوباره از بالا شروع می‌کنیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "green_grid_pattern_6_columns",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          90
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۰ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، ادامه‌دادن نوار سه‌ردیفهٔ خانه‌های سبز و تکرار تکهٔ شش‌ستونی را توصیف می‌کند. ترتیب این Activity با بازخوانی تصویر راهنمای صفحه طراحی شده و دادهٔ تمرین تألیفی است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}

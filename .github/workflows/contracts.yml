@@ -62,6 +62,10 @@ jobs:
         run: python scripts/validate_world3_section13_page89_symmetry.py
       - name: Validate World 3 Section 13 page 89 multi-blank magic grid draft slice
         run: python scripts/validate_world3_section13_page89_magic_grid.py
+      - name: Validate World 3 Section 13 page 90 systematic number bonds draft slice
+        run: python scripts/validate_world3_section13_page90_number_bonds.py
+      - name: Validate World 3 Section 13 page 90 green grid pattern draft slice
+        run: python scripts/validate_world3_section13_page90_green_grid_pattern.py
       - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema
