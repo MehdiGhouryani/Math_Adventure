@@ -101,7 +101,7 @@ class WereWentRemainedBoardTest {
         composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performClick()
         composeRule.onNodeWithContentDescription("ثبت عدد ۲").performClick()
         composeRule.onNodeWithContentDescription("انتخاب قاب ماندند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۵ در قاب ماندند").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performClick()
         composeRule.onNodeWithText("ثبت عبارت تفریق").performClick()
         composeRule.runOnIdle { assertEquals("7|2|5", answer) }
     }
