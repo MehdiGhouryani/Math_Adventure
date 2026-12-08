@@ -1,11 +1,18 @@
 package com.mathadventure.app.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +37,7 @@ internal fun FingerTallyVerticalSliceScreen(onExit: () -> Unit) {
             color = AdventurePalette.ink,
             textAlign = TextAlign.Start,
         )
+        Page33ShapePrompt()
         Surface(
             modifier = Modifier.fillMaxWidth(),
             color = AdventurePalette.softOrange,
@@ -46,5 +54,44 @@ internal fun FingerTallyVerticalSliceScreen(onExit: () -> Unit) {
             targetClosedCount = 3,
             modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
+
+
+/** Three countable, accessible shapes for the authored page-33 QA scenario. */
+@Composable
+internal fun Page33ShapePrompt() {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = "سه شکل را بشمار:",
+            style = MaterialTheme.typography.titleSmall,
+            color = AdventurePalette.tealDark,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            listOf("circle", "triangle", "square").forEach { shapeId ->
+                Surface(
+                    modifier = Modifier.weight(1f).heightIn(min = 76.dp),
+                    color = AdventurePalette.cream,
+                    shape = MaterialTheme.shapes.medium,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
+                ) {
+                    Box(
+                        modifier = Modifier.padding(10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        ShapeGlyph(shapeId, Modifier.size(48.dp))
+                    }
+                }
+            }
+        }
     }
 }

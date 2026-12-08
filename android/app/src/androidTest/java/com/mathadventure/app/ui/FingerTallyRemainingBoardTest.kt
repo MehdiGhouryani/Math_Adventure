@@ -22,6 +22,22 @@ class FingerTallyRemainingBoardTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun page33ShapePromptShowsThreeCountableShapes() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    Page33ShapePrompt()
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("سه شکل را بشمار:").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("دایره").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("مثلث").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("مربع").assertIsDisplayed()
+    }
+
+    @Test
     fun learnerMayCloseAnyThreeFingersThenBuildTheMatchingTally() {
         composeRule.setContent {
             MaterialTheme {

@@ -67,6 +67,8 @@ def main() -> None:
         assert symbol in board, f"Board behavior missing: {symbol}"
 
     assert "FingerTallyVerticalSliceScreen" in screen
+    assert "Page33ShapePrompt()" in screen
+    assert "ShapeGlyph(shapeId" in screen
     assert "بازبینی آموزگار" in screen
     assert "−" not in engine + board + screen
     assert "MathAdventureDatabase" not in board + screen
@@ -80,6 +82,7 @@ def main() -> None:
 
     assert "anyFingerCanBeClosedAndTheRemainingCountIsDerivedFromTheWholeHand" in unit_test
     assert "allClosedFingersAreRepresentedByAnEmptyTallyWithoutAnAddedZeroMark" in unit_test
+    assert "page33ShapePromptShowsThreeCountableShapes" in ui_test
     assert "learnerMayCloseAnyThreeFingersThenBuildTheMatchingTally" in ui_test
     assert "closingAllFingersUsesAnEmptyTallyRatherThanAZeroSymbol" in ui_test
     assert "validate_native_finger_tally_preview.py" in workflow
