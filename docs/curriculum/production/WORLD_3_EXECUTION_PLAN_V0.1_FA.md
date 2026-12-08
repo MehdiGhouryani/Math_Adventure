@@ -153,3 +153,12 @@
 - **صفحهٔ ۹۳:** درس `g1-world3-finger-subtraction-001` با ۴ Activity و ۷ Stage. ابتدا مدل انگشتی بدون نماد، سپس `−` و `=`؛ مجموع حداکثر ۱۰.
 - Renderer موجود `remove_objects` با حالت افزودهٔ `finger_subtraction` استفاده شده است؛ برد قدیمی اشیا تغییری در رفتار ندارد.
 - همهٔ Candidateها Draft-only و خارج از Pilot Pack فعال هستند؛ Source Traceها Candidate/Unverified باقی می‌مانند.
+
+
+## صفحهٔ چاپی ۹۴ — سه قاب بودند، رفتند، ماندند
+
+- درس `g1-world3-were-went-remained-001` با ۴ Activity و ۷ Stage ساخته شد.
+- پاسخ هر Activity دنبالهٔ سه‌مقداری `بودند|رفتند|ماندند` است و قاعدهٔ حفظ تعداد آغازین را بررسی می‌کند.
+- Stageهای Story و Hands-on بیرون از سنجش دیجیتال‌اند؛ چهار Activity از Visual Model تا Transfer اجرا می‌شوند.
+- مهارت‌های SUB-002، PRO-001 و PRO-003 برای این برش پوشش داده شده‌اند.
+- Candidateها Draft-only هستند و وارد Pilot Pack فعال نشده‌اند.

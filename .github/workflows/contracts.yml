@@ -70,6 +70,8 @@ jobs:
         run: python scripts/validate_world3_section13_page91_ruler_tools.py
       - name: Validate World 3 Section 14 page 93 finger subtraction draft slice
         run: python scripts/validate_world3_section14_page93_finger_subtraction.py
+      - name: Validate World 3 Section 14 page 94 were-went-remained story draft slice
+        run: python scripts/validate_world3_section14_page94_were_went_remained.py
       - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema

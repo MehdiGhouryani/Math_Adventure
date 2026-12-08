@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-were-went-remained-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      14
+    ],
+    "printedPages": [
+      93,
+      94
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۹۳ پیش‌نیاز معرفی نماد منهاست و صفحهٔ چاپی ۹۴ منبع اصلی سه قاب «بودند، رفتند، ماندند» است. راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ ترتیب سه قاب از چپ به راست و نوشتن عبارت تفریق را شرح می‌دهد؛ سناریوها و شیءهای این درس تألیفی‌اند. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-PRO-001",
+    "MA-G1-PRO-003",
+    "MA-G1-SUB-002"
+  ],
+  "objectiveFa": "کودک از سه قاب تصویری مقدار «بودند، رفتند، ماندند» را می‌شمارد، هر عدد را به خانهٔ معنایی خودش وصل می‌کند و عبارت تفریق «بودند − رفتند = ماندند» را می‌سازد.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": true,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "قصه و سه قاب",
+      "status": "draft",
+      "objectiveFa": "کودک سه قاب هر قصه را از چپ به راست می‌خواند و معنای «بودند، رفتند، ماندند» را با تصویر می‌فهمد.",
+      "experienceFa": "آموزگار سه قاب را نشان می‌دهد: قاب اول همهٔ چیزهایی را دارد که بودند؛ قاب دوم آن‌هایی را نشان می‌دهد که رفتند؛ قاب سوم آن‌هایی را نشان می‌دهد که ماندند. کودک فقط قصه را با انگشت از چپ به راست دنبال می‌کند.",
+      "components": [
+        "ThreeFrameStoryScene",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "سه قاب را از چپ بخوان",
+      "narrativeFa": "اول ببین چه چیزهایی بودند؛ بعد ببین کدام‌ها رفتند؛ در پایان ببین چه چیزهایی ماندند.",
+      "childPromptFa": "کدام قاب می‌گوید اول چندتا بودند؟",
+      "hintFa": "قاب اول سمت چپ است؛ دو قاب بعدی رفتند و ماندند را نشان می‌دهند.",
+      "successFeedbackFa": "خوب است؛ قصهٔ سه قاب را فهمیدی.",
+      "gentleCorrectionFa": "از قاب سمت چپ شروع کن و ترتیب را عوض نکن.",
+      "misconceptionFa": "کودک ممکن است قاب رفتند و ماندند را جابه‌جا بخواند.",
+      "pedagogyNoteFa": "این مرحله فقط خواندن تصویر و گفت‌وگو است؛ Activity سنجشی ندارد.",
+      "evidencePlanFa": "مشاهدهٔ کیفی آموزگار؛ بدون Attempt دیجیتال.",
+      "interactionPlanFa": "سه قاب تصویری و گفت‌وگوی کلاسی؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "از چپ بخوان: بودند، رفتند، ماندند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی با اشیای واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک سه مقدار «بودند، رفتند، ماندند» را با یک گروه واقعی مدل می‌کند.",
+      "experienceFa": "آموزگار چند مهره یا شیء واقعی می‌چیند. کودک تعداد آغازین را می‌شمارد، تعدادی را به ظرف دوم منتقل می‌کند و آنچه در ظرف اول مانده را می‌شمارد؛ سپس سه عدد را روی کاغذ با برچسب‌های بودند، رفتند و ماندند می‌نویسد.",
+      "components": [
+        "PhysicalCounters",
+        "TwoTrays",
+        "PencilNumberSentence",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با مهره‌ها قصه را بساز",
+      "narrativeFa": "همهٔ مهره‌ها را بشمار؛ چندتا را به ظرف دیگر ببر؛ بعد مهره‌های مانده را بشمار.",
+      "childPromptFa": "آیا می‌توانی سه عدد قصه را به ترتیب بنویسی؟",
+      "hintFa": "عدد اول همهٔ مهره‌هاست؛ عدد دوم منتقل‌شده‌هاست؛ عدد سوم باقی‌مانده‌هاست.",
+      "successFeedbackFa": "آفرین؛ هر سه گروه را با شیء واقعی ساختی.",
+      "gentleCorrectionFa": "مهره‌های منتقل‌شده و باقی‌مانده را در دو ظرف جدا نگه دار.",
+      "misconceptionFa": "کودک ممکن است منتقل‌شده‌ها را با باقی‌مانده‌ها یکی بگیرد.",
+      "pedagogyNoteFa": "این مرحله دست‌ورزی واقعی است و Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "مشاهدهٔ کیفی آموزگار؛ جدا از پاسخ دیجیتال.",
+      "interactionPlanFa": "مهره، دو ظرف و برگهٔ کاغذی؛ بدون Tap یا ذخیره.",
+      "audioScriptFa": "اول همه را بشمار؛ بعد منتقل‌شده‌ها و در پایان باقی‌مانده‌ها را بشمار.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری سه قاب",
+      "status": "draft",
+      "objectiveFa": "کودک تعداد هر سه قاب را از روی تصویر می‌شمارد و در خانهٔ متناظر قرار می‌دهد.",
+      "experienceFa": "سه قاب جدا در برد دیداری نشان داده می‌شوند. عددها پنهان هستند؛ کودک هر قاب را می‌شمارد و مقدار را در خانهٔ مربوط به همان قاب انتخاب می‌کند.",
+      "components": [
+        "WereWentRemainedBoard",
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-were-went-remained-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-were-went-remained-001-a1",
+          "role": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 8 − 3 = 5 را با جای درست هر عدد می‌سازد.",
+          "skillIds": [
+            "MA-G1-PRO-001",
+            "MA-G1-PRO-003",
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "عدد هر قاب را پیدا کن",
+      "narrativeFa": "از قاب بودند شروع کن؛ بعد رفتند و در پایان ماندند را بشمار.",
+      "childPromptFa": "عدد هر قاب را در خانهٔ خودش قرار می‌دهی؟",
+      "hintFa": "قاب‌ها از چپ به راست همان ترتیب قصه را دارند.",
+      "successFeedbackFa": "سه مقدار را در جای درست گذاشتی.",
+      "gentleCorrectionFa": "خانهٔ وسط برای رفتند و خانهٔ آخر برای ماندند است.",
+      "misconceptionFa": "اشتباه گرفتن تعداد رفته‌ها و مانده‌ها یا نوشتن عدد قاب آخر در خانهٔ وسط.",
+      "pedagogyNoteFa": "Activity سه پاسخ مرتبط را جداگانه می‌سنجد؛ فقط مقدار باقی‌مانده سنجیده نمی‌شود.",
+      "evidencePlanFa": "دنبالهٔ سه‌مقداری، درستی و استفاده از Hint ثبت می‌شود.",
+      "interactionPlanFa": "انتخاب خانه و سپس عدد؛ هر سه مقدار باید تکمیل شوند.",
+      "audioScriptFa": "هر قاب یک عدد دارد؛ عددها را از چپ به راست وارد کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "ساخت عبارت تفریق از سه قاب",
+      "status": "draft",
+      "objectiveFa": "کودک جای عددهای «بودند، رفتند، ماندند» را در عبارت تفریق حفظ می‌کند.",
+      "experienceFa": "همان سه قاب و خانه‌های عددی نمایش داده می‌شوند؛ عبارت تفریق پایین آن‌ها به‌تدریج کامل می‌شود. عدد قاب اول قبل از −، عدد قاب دوم بعد از − و عدد قاب سوم بعد از = قرار می‌گیرد.",
+      "components": [
+        "WereWentRemainedBoard",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "EquationSlots"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-were-went-remained-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-were-went-remained-001-a2",
+          "role": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 7 − 2 = 5 را با جای درست هر عدد می‌سازد.",
+          "skillIds": [
+            "MA-G1-PRO-001",
+            "MA-G1-PRO-003",
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "عبارت را از روی سه قاب بساز",
+      "narrativeFa": "عدد اول برای بودند است؛ عدد دوم برای رفتند و عدد سوم برای ماندند.",
+      "childPromptFa": "کدام عدد باید بعد از علامت منها بیاید؟",
+      "hintFa": "عدد قاب وسط را بعد از − بگذار؛ عدد قاب آخر بعد از = می‌آید.",
+      "successFeedbackFa": "عبارت را درست و به ترتیب ساختی.",
+      "gentleCorrectionFa": "جای قاب وسط و آخر را دوباره بررسی کن.",
+      "misconceptionFa": "نوشتن عدد مانده‌ها بعد از − و عدد رفته‌ها بعد از =.",
+      "pedagogyNoteFa": "این مرحله بر نگاشت تصویر به نماد تمرکز دارد؛ نماد − در صفحهٔ ۹۳ معرفی شده است.",
+      "evidencePlanFa": "نگاشت هر سه قاب به جایگاه نمادین و Hint ثبت می‌شود.",
+      "interactionPlanFa": "سه خانهٔ عددی با امکان بازبینی و اصلاح؛ پاسخ نهایی مرتب.",
+      "audioScriptFa": "بودند، منهای رفتند، مساوی ماندند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک برای یک قصهٔ تازه هر سه مقدار را می‌شمارد و عبارت آن را کامل می‌کند.",
+      "experienceFa": "قصه و دارایی تصویری تازه نمایش داده می‌شود. آموزگار ابتدا قاب اول را با کودک می‌شمارد؛ کودک دو قاب دیگر را تکمیل و عددها را در جای خود ثبت می‌کند.",
+      "components": [
+        "WereWentRemainedBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-were-went-remained-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-were-went-remained-001-a3",
+          "role": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 9 − 4 = 5 را با جای درست هر عدد می‌سازد.",
+          "skillIds": [
+            "MA-G1-PRO-001",
+            "MA-G1-PRO-003",
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "قصهٔ تازه را حل کن",
+      "narrativeFa": "این بار خودت از روی سه قاب، عددهای قصه را پیدا کن.",
+      "childPromptFa": "می‌توانی هر سه خانه را کامل کنی؟",
+      "hintFa": "برای جلوگیری از جابه‌جایی، از چپ به راست بخوان.",
+      "successFeedbackFa": "سه عدد را درست در عبارت قرار دادی.",
+      "gentleCorrectionFa": "هر خانه را با قاب هم‌نام خودش مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است فقط عدد آخر را حدس بزند و دو قاب اول را نادیده بگیرد.",
+      "pedagogyNoteFa": "تمرین هدایت‌شده به‌تدریج از شمارش مشترک به پاسخ مستقل می‌رود.",
+      "evidencePlanFa": "درستی سه خانه، پاسخ نهایی و Hint ثبت می‌شود.",
+      "interactionPlanFa": "سه قاب و سه خانهٔ عددی؛ امکان اصلاح پیش از ثبت.",
+      "audioScriptFa": "هر سه قاب را بشمار و عددها را به ترتیب بنویس.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک در قصه‌ای متفاوت، ساختار «بودند − رفتند = ماندند» را مستقل به کار می‌برد.",
+      "experienceFa": "یک چیدمان تازه از شیءهای شمارشی نمایش داده می‌شود. کودک بدون راهنمایی مرحله‌ای، سه قاب را می‌خواند و عبارت تفریق را می‌سازد.",
+      "components": [
+        "WereWentRemainedBoard",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-were-went-remained-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_sequence"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-were-went-remained-001-a4",
+          "role": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 6 − 2 = 4 را با جای درست هر عدد می‌سازد.",
+          "skillIds": [
+            "MA-G1-PRO-001",
+            "MA-G1-PRO-003",
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "قصهٔ آخر را خودت بساز",
+      "narrativeFa": "به تصویر تازه نگاه کن؛ سه عدد را به ترتیب در عبارت قرار بده.",
+      "childPromptFa": "چطور مطمئن می‌شوی عدد رفته‌ها و مانده‌ها جابه‌جا نشده‌اند؟",
+      "hintFa": "عدد اول باید برابر جمع دو مقدار بعدی باشد.",
+      "successFeedbackFa": "عبارت قصه را کامل و درست ساختی.",
+      "gentleCorrectionFa": "سه قاب را یک بار دیگر از چپ بخوان و عددها را مقایسه کن.",
+      "misconceptionFa": "درست بودن مجموع به‌تنهایی جایگاه معنایی رفتند و ماندند را تضمین نمی‌کند.",
+      "pedagogyNoteFa": "انتقال نزدیک، سناریو و دارایی تازه دارد اما ساختار سه قاب ثابت می‌ماند.",
+      "evidencePlanFa": "ترتیب سه عدد، برابری جمع دو مقدار پایانی با مقدار آغازین و Hint ثبت می‌شود.",
+      "interactionPlanFa": "پاسخ سه‌مقداری با ترتیب معنایی ثابت؛ قابل اصلاح تا ثبت.",
+      "audioScriptFa": "بودند، رفتند، ماندند؛ همین ترتیب را نگه دار.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "کودک توضیح می‌دهد هر عدد در عبارت تفریق به کدام قاب تعلق دارد.",
+      "experienceFa": "آموزگار پاسخ‌های چهار Activity را مرور می‌کند و از کودک می‌خواهد با اشاره به قاب‌ها، عبارت را از چپ بلند بخواند.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "عبارت را با قصه بخوان",
+      "narrativeFa": "عدد اول همهٔ چیزهایی است که بودند؛ عدد دوم آن‌هایی است که رفتند؛ عدد سوم آن‌هایی است که ماندند.",
+      "childPromptFa": "برای آموزگار بگو چرا عدد رفتند بعد از منها می‌آید.",
+      "hintFa": "قاب وسط و قاب آخر را با هم مقایسه کن.",
+      "successFeedbackFa": "جای هر عدد را با قصه توضیح دادی.",
+      "gentleCorrectionFa": "هر عدد را به قاب خودش برگردان و دوباره بخوان.",
+      "misconceptionFa": "یک پاسخ درست ممکن است حاصل حدس باشد و فهم رابطهٔ سه قاب را ثابت نکند.",
+      "pedagogyNoteFa": "Evidence Review بازبینی آموزشی است و Mastery خودکار ایجاد نمی‌کند.",
+      "evidencePlanFa": "چهار Activity مرور می‌شوند؛ توان توضیح رابطه به‌صورت کیفی توسط آموزگار بررسی می‌شود.",
+      "interactionPlanFa": "مرور شواهد ثبت‌شده و گفت‌وگو با آموزگار.",
+      "audioScriptFa": "سه قاب را نشان بده و عبارت را از چپ بخوان.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای هر قاب و هر خانه؛ هدف لمس حداقل ۴۸dp؛ انتخاب عدد قابل اصلاح؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

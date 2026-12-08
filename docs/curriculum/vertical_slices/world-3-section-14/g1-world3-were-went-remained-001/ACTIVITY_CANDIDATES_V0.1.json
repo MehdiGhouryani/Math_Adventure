@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-were-went-remained-001",
+  "noteFa": "صفحهٔ ۹۴، چهار قصهٔ تصویری با سه قاب «بودند، رفتند، ماندند». کودک هر سه قاب را می‌شمارد و عددها را به ترتیب در عبارت «بودند − رفتند = ماندند» قرار می‌دهد. قصه‌ها و دارایی‌های بصری محصول تألیفی‌اند و تصویر حیوانات منبع کپی نشده است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-were-went-remained-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "WereWentRemainedBoard",
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "objective": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 8 − 3 = 5 را با جای درست هر عدد می‌سازد.",
+      "instruction": {
+        "textFa": "سه قاب برگ‌های باغچه را از چپ بخوان و عدد هر قاب را در خانهٔ خودش بنویس.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "were_went_remained",
+        "promptData": {
+          "storyTitleFa": "برگ‌های باغچه",
+          "objectNameFa": "برگ",
+          "objectAssetId": "leaf.token",
+          "totalCount": 8,
+          "wentCount": 3,
+          "remainedCount": 5,
+          "numberOptions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "questionFa": "چند برگ بودند، چند برگ رفتند و چند برگ ماندند؟"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "8|3|5",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-were-went-remained-001-a1-h1",
+          "level": 1,
+          "textFa": "از قاب سمت چپ شروع کن؛ آن قاب نشان می‌دهد اول چندتا بودند."
+        },
+        {
+          "hintId": "g1-world3-were-went-remained-001-a1-h2",
+          "level": 2,
+          "textFa": "عدد قاب وسط برای «رفتند» است؛ عدد قاب سمت راست برای «ماندند» است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ هر سه عدد را در جای درست گذاشتی.",
+        "incorrectTextFa": "سه قاب را از چپ دوباره بخوان؛ عدد رفتند باید وسط و عدد ماندند باید آخر باشد.",
+        "explanationFa": "در این قصه، همهٔ چیزهایی که بودند به دو گروه تقسیم می‌شوند: آن‌هایی که رفتند و آن‌هایی که ماندند. پس عدد قاب اول برابر مجموع دو قاب بعدی است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "were_went_remained_8_3_5",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          94
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۴ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ سه قاب «بودند، رفتند، ماندند» را از چپ به راست و نوشتن عبارت تفریق را شرح می‌دهد. سناریوها، اشیای قابل‌شمارش و مقدارهای این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-were-went-remained-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "WereWentRemainedBoard",
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "objective": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 7 − 2 = 5 را با جای درست هر عدد می‌سازد.",
+      "instruction": {
+        "textFa": "سه قاب مهره‌های بازی را از چپ بخوان و عدد هر قاب را در خانهٔ خودش بنویس.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "were_went_remained",
+        "promptData": {
+          "storyTitleFa": "مهره‌های بازی",
+          "objectNameFa": "مهره",
+          "objectAssetId": "bead.teal",
+          "totalCount": 7,
+          "wentCount": 2,
+          "remainedCount": 5,
+          "numberOptions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "questionFa": "چند مهره بودند، چند مهره رفتند و چند مهره ماندند؟"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "7|2|5",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-were-went-remained-001-a2-h1",
+          "level": 1,
+          "textFa": "از قاب سمت چپ شروع کن؛ آن قاب نشان می‌دهد اول چندتا بودند."
+        },
+        {
+          "hintId": "g1-world3-were-went-remained-001-a2-h2",
+          "level": 2,
+          "textFa": "عدد قاب وسط برای «رفتند» است؛ عدد قاب سمت راست برای «ماندند» است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ هر سه عدد را در جای درست گذاشتی.",
+        "incorrectTextFa": "سه قاب را از چپ دوباره بخوان؛ عدد رفتند باید وسط و عدد ماندند باید آخر باشد.",
+        "explanationFa": "در این قصه، همهٔ چیزهایی که بودند به دو گروه تقسیم می‌شوند: آن‌هایی که رفتند و آن‌هایی که ماندند. پس عدد قاب اول برابر مجموع دو قاب بعدی است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "were_went_remained_7_2_5",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          94
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۴ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ سه قاب «بودند، رفتند، ماندند» را از چپ به راست و نوشتن عبارت تفریق را شرح می‌دهد. سناریوها، اشیای قابل‌شمارش و مقدارهای این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-were-went-remained-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "WereWentRemainedBoard",
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "objective": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 9 − 4 = 5 را با جای درست هر عدد می‌سازد.",
+      "instruction": {
+        "textFa": "سه قاب نشان‌های روی میز را از چپ بخوان و عدد هر قاب را در خانهٔ خودش بنویس.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "were_went_remained",
+        "promptData": {
+          "storyTitleFa": "نشان‌های روی میز",
+          "objectNameFa": "نشان",
+          "objectAssetId": "token.default",
+          "totalCount": 9,
+          "wentCount": 4,
+          "remainedCount": 5,
+          "numberOptions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "questionFa": "چند نشان بودند، چند نشان رفتند و چند نشان ماندند؟"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "9|4|5",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-were-went-remained-001-a3-h1",
+          "level": 1,
+          "textFa": "از قاب سمت چپ شروع کن؛ آن قاب نشان می‌دهد اول چندتا بودند."
+        },
+        {
+          "hintId": "g1-world3-were-went-remained-001-a3-h2",
+          "level": 2,
+          "textFa": "عدد قاب وسط برای «رفتند» است؛ عدد قاب سمت راست برای «ماندند» است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ هر سه عدد را در جای درست گذاشتی.",
+        "incorrectTextFa": "سه قاب را از چپ دوباره بخوان؛ عدد رفتند باید وسط و عدد ماندند باید آخر باشد.",
+        "explanationFa": "در این قصه، همهٔ چیزهایی که بودند به دو گروه تقسیم می‌شوند: آن‌هایی که رفتند و آن‌هایی که ماندند. پس عدد قاب اول برابر مجموع دو قاب بعدی است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "were_went_remained_9_4_5",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          94
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۴ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ سه قاب «بودند، رفتند، ماندند» را از چپ به راست و نوشتن عبارت تفریق را شرح می‌دهد. سناریوها، اشیای قابل‌شمارش و مقدارهای این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-were-went-remained-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "WereWentRemainedBoard",
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions"
+      ],
+      "skillIds": [
+        "MA-G1-PRO-001",
+        "MA-G1-PRO-003",
+        "MA-G1-SUB-002"
+      ],
+      "objective": "سه قاب «بودند، رفتند، ماندند» را به ترتیب می‌شمارد و عبارت 6 − 2 = 4 را با جای درست هر عدد می‌سازد.",
+      "instruction": {
+        "textFa": "سه قاب نقطه‌های روی برگه را از چپ بخوان و عدد هر قاب را در خانهٔ خودش بنویس.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "were_went_remained",
+        "promptData": {
+          "storyTitleFa": "نقطه‌های روی برگه",
+          "objectNameFa": "نقطه",
+          "objectAssetId": "grid.point",
+          "totalCount": 6,
+          "wentCount": 2,
+          "remainedCount": 4,
+          "numberOptions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "questionFa": "چند نقطه بودند، چند نقطه رفتند و چند نقطه ماندند؟"
+        },
+        "responseMode": "tap_sequence",
+        "fallbackResponseMode": "tap_sequence"
+      },
+      "answerKey": {
+        "evaluationType": "exact_choice",
+        "expected": "6|2|4",
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-were-went-remained-001-a4-h1",
+          "level": 1,
+          "textFa": "از قاب سمت چپ شروع کن؛ آن قاب نشان می‌دهد اول چندتا بودند."
+        },
+        {
+          "hintId": "g1-world3-were-went-remained-001-a4-h2",
+          "level": 2,
+          "textFa": "عدد قاب وسط برای «رفتند» است؛ عدد قاب سمت راست برای «ماندند» است."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ هر سه عدد را در جای درست گذاشتی.",
+        "incorrectTextFa": "سه قاب را از چپ دوباره بخوان؛ عدد رفتند باید وسط و عدد ماندند باید آخر باشد.",
+        "explanationFa": "در این قصه، همهٔ چیزهایی که بودند به دو گروه تقسیم می‌شوند: آن‌هایی که رفتند و آن‌هایی که ماندند. پس عدد قاب اول برابر مجموع دو قاب بعدی است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "were_went_remained_6_2_4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          94
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۴ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ سه قاب «بودند، رفتند، ماندند» را از چپ به راست و نوشتن عبارت تفریق را شرح می‌دهد. سناریوها، اشیای قابل‌شمارش و مقدارهای این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}
