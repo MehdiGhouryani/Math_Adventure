@@ -543,6 +543,23 @@ internal fun ActivityPromptRenderer(
                     )
                 }
             }
+            is ActivityPrompt.WereWentRemained -> {
+                Text(
+                    prompt.questionFa,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                WereWentRemainedBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitChoice = onSubmitChoice,
+                )
+            }
             is ActivityPrompt.RemoveObjects -> {
                 val removeDescription = if (prompt.visualMode == "finger_subtraction") {
                     ActivityAccessibilityText.removedFingers(prompt.totalCount, prompt.removedCount)
