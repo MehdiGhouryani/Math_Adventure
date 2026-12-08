@@ -316,7 +316,7 @@ internal fun PromptCueGlyph(kind: PromptCueKind, modifier: Modifier = Modifier.s
 }
 
 
-/** Reusable scene mapping avoids duplicating a bitmap for every World 2 stage. */
+/** Reusable scene mapping shares world identity art without duplicating lesson-specific bitmaps. */
 internal data class LessonSceneArtwork(
     val resourceId: Int,
     val descriptionFa: String,
