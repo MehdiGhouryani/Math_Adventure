@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-finger-addition-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      86
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "مرجع آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ برای صفحهٔ ۸۶ بررسی شده و PDF آرشیوی رسمی قدیمی‌تر نیز به‌صورت تصویری با الگوی انتقال انگشت و معرفی + تطبیق داده شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-ADD-002",
+    "MA-G1-EQ-001",
+    "MA-G1-NUM-006",
+    "MA-G1-NUM-007"
+  ],
+  "objectiveFa": "کودک ابتدا دو مقدار را با انگشت‌های دو دست می‌بیند و می‌شمارد؛ سپس با نمادهای + و = رابطهٔ جمع ساده را می‌سازد و حاصل را پیدا می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک در یک موقعیت آشنا با دو گروه اشیا روبه‌رو می‌شود و آمادهٔ دیدن دو مقدار است.",
+      "experienceFa": "صحنهٔ کوتاهی از آماده‌کردن میز یا جمع‌کردن چند شیء نمایش داده می‌شود؛ هنوز نماد جمع آموزش داده نمی‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "دو گروه را ببین",
+      "narrativeFa": "دو گروه از اشیا داریم و می‌خواهیم ببینیم وقتی با هم باشند چندتا می‌شوند.",
+      "childPromptFa": "به دو گروه نگاه کن؛ آماده‌ای با انگشت‌ها بشماریم؟",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "در این مرحله فقط زمینه‌سازی است؛ ورود زودهنگام به نماد نباید جای مشاهدهٔ مقدار را بگیرد.",
+      "pedagogyNoteFa": "صفحهٔ ۸۵ زمینه‌ساز بخش است؛ Story سنجشی یا پاسخ ریاضی ثبت نمی‌کند.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "روایت کوتاه و CTA ساده، بدون انتخاب پاسخ ریاضی.",
+      "audioScriptFa": "دو گروه داریم. با هم ببینیم وقتی کنار هم قرار می‌گیرند چندتا می‌شوند.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک دو مقدار را با انگشت‌های واقعی دو دست نشان می‌دهد و انتقال/شمارش را تجربه می‌کند.",
+      "experienceFa": "آموزگار یک تعداد انگشت را روی یک دست و تعداد دیگر را روی دست دوم می‌خواهد؛ کودک دست‌ها را روبه‌رو می‌گیرد و همه را می‌شمارد.",
+      "components": [
+        "PhysicalFingerManipulation",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با انگشت‌ها نشان بده",
+      "narrativeFa": "یک مقدار را با یک دست و مقدار دوم را با دست دیگر نشان بده؛ بعد همه را با هم بشمار.",
+      "childPromptFa": "می‌توانی دو مقدار را با دو دستت نشان بدهی؟",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "ممکن است کودک انگشت‌های یک دست را دوبار بشمارد یا مقدار دست دوم را فراموش کند.",
+      "pedagogyNoteFa": "این تجربهٔ فیزیکی بیرون از اپ انجام می‌شود و جایگزین تعامل دیجیتال یا Attempt نیست.",
+      "evidencePlanFa": "مشاهدهٔ آموزگار کیفی است؛ Attempt دیجیتال ثبت نمی‌شود.",
+      "interactionPlanFa": "استفاده از دست‌های واقعی، بدون Tap، Drag یا ثبت پاسخ.",
+      "audioScriptFa": "عدد اول را با یک دست و عدد دوم را با دست دیگر نشان بده. حالا همه را با هم بشمار.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک مقدار هر دست را جدا می‌بیند و مجموع را بدون اتکای اولیه به نماد جمع می‌شمارد.",
+      "experienceFa": "برد اختصاصی دو دست را نمایش می‌دهد؛ هر دست دقیقاً ۵ انگشت دارد و انگشت‌های بالا با تفاوت دیداری و برچسب دسترس‌پذیر مشخص‌اند.",
+      "components": [
+        "FingerAdditionBoard",
+        "FingerAdditionHand",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-addition-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-007"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-addition-001-a1",
+          "role": "با مدل دو دست، مقدارهای جدا را می‌شمارد و مقدار کل را پیدا می‌کند.",
+          "skillIds": [
+            "MA-G1-NUM-007"
+          ]
+        }
+      ],
+      "hookTitleFa": "دو دست را با هم بشمار",
+      "narrativeFa": "ابتدا دو مجموعهٔ انگشت جداگانه دیده می‌شوند؛ کودک تعداد کل را از گزینه‌ها انتخاب می‌کند.",
+      "childPromptFa": "هر دو دست چند انگشت را نشان می‌دهند؟",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "نباید یکی از دو دست جا بیفتد یا انگشت تکراری در شمارش وارد شود.",
+      "pedagogyNoteFa": "این Stage مدل دیداری پیش از نماد است؛ + و = هنوز در Activity این مرحله نمایش داده نمی‌شوند.",
+      "evidencePlanFa": "صحت پاسخ و تعداد Hint ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "انتخاب عدد با Tap؛ نمایش دو دست با semantics مجزا، RTL و حداقل هدف لمسی ۴۸dp.",
+      "audioScriptFa": "به هر دو دست نگاه کن. انگشت‌های هر دو دست را با هم بشمار.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک علامت + را به ترکیب دو مقدار و = را به رابطهٔ برابری پیوند می‌دهد.",
+      "experienceFa": "همان مدل دو دست باقی می‌ماند؛ بین دو مقدار + و سپس = و جایگاه پاسخ نمایش داده می‌شود.",
+      "components": [
+        "FingerAdditionBoard",
+        "PlusSymbol",
+        "EqualsSymbol",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-addition-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-addition-001-a2",
+          "role": "دو مقدار را با + ترکیب می‌کند و حاصل را در رابطهٔ جمع با = تشخیص می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "علامت جمع را بشناس",
+      "narrativeFa": "کودک عبارت جمع ساده را کنار مدل انگشتی می‌بیند و حاصل را انتخاب می‌کند.",
+      "childPromptFa": "علامت + می‌گوید دو مقدار را با هم ترکیب کن؛ حاصل چند است؟",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "علامت + نباید با علامت = اشتباه شود؛ = فقط علامت پاسخ نیست، رابطهٔ دو طرف را نشان می‌دهد.",
+      "pedagogyNoteFa": "ورود نماد پس از مدل انگشتی است؛ تمرین هنوز فقط جمع یک‌مرحله‌ای با هر دست حداکثر پنج انگشت است.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شود؛ شواهد ADD-002 و EQ-001 جدا از هم نگهداری می‌شوند.",
+      "interactionPlanFa": "عبارت با Persian digits، گزینه‌های بزرگ، توضیح کلامی و TalkBack.",
+      "audioScriptFa": "عدد دست اول، به‌علاوهٔ عدد دست دوم، برابر با حاصل جمع است.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک عبارت جمع تازه را با دو مدل انگشتی و نمادهای + و = حل می‌کند.",
+      "experienceFa": "دو مقدار جدید روی دو دست نمایش داده می‌شوند و گزینه‌های نزدیک به حاصل ارائه می‌شوند.",
+      "components": [
+        "FingerAdditionBoard",
+        "AnswerOptions",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-addition-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-addition-001-a3",
+          "role": "دو مقدار را با + ترکیب می‌کند و حاصل را در رابطهٔ جمع با = تشخیص می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "خودت یک جمع تازه حل کن",
+      "narrativeFa": "مقدارها تغییر کرده‌اند؛ کودک همان روش را برای حاصل تازه به کار می‌برد.",
+      "childPromptFa": "چهار انگشت و دو انگشت دیگر با هم چند می‌شوند؟",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "ممکن است کودک فقط یکی از مقدارها را پاسخ دهد یا از مقدار قبلی استفاده کند.",
+      "pedagogyNoteFa": "تمرین بدون زمان‌سنج، جان یا جریمه است و دو سطح Hint دارد.",
+      "evidencePlanFa": "درستی پاسخ و استفاده از راهنما ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "Tap روی گزینهٔ عددی، بازخورد اصلاحی مهربان و امکان بازبینی.",
+      "audioScriptFa": "چهار انگشت را ببین و دو انگشت دیگر را هم به آن اضافه کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک در یک ترکیب تازه، پنج انگشت یک دست را با سه انگشت دست دیگر جمع می‌کند.",
+      "experienceFa": "یک دست کامل و بخشی از دست دوم نشان داده می‌شود؛ کودک عبارت ۵+۳ را می‌خواند و حاصل را انتخاب می‌کند.",
+      "components": [
+        "FingerAdditionBoard",
+        "AnswerOptions",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-addition-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-addition-001-a4",
+          "role": "دو مقدار را با + ترکیب می‌کند و حاصل را در رابطهٔ جمع با = تشخیص می‌دهد.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001",
+            "MA-G1-NUM-006"
+          ]
+        }
+      ],
+      "hookTitleFa": "با یک دست کامل امتحان کن",
+      "narrativeFa": "زمینه ثابت می‌ماند، اما داده‌ها عوض می‌شوند تا راهبرد انتقال پیدا کند.",
+      "childPromptFa": "یک دست کامل و سه انگشت دیگر چند انگشت می‌شوند؟",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "عدد ۵ به‌معنی ده‌تایی نیست؛ فعلاً فقط پنج انگشت یک دست و سه انگشت دست دیگر را می‌شماریم.",
+      "pedagogyNoteFa": "این انتقال نزدیک به جمع تا ۱۰ محدود است و هیچ مفهوم ده‌تایی/یکی وارد نمی‌شود.",
+      "evidencePlanFa": "صحت پاسخ، Hint و حالت پاسخ ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "انتخاب عدد با Tap؛ بدون محدودیت زمانی و با امکان مرور عبارت.",
+      "audioScriptFa": "یک دست کامل پنج انگشت دارد. سه انگشت دیگر را هم بشمار.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد مشاهدهٔ مدل انگشتی، خواندن نماد جمع و انتخاب حاصل به‌صورت جداگانه مرور می‌شوند.",
+      "experienceFa": "آموزگار بررسی می‌کند کودک دو مقدار را می‌شمارد و سپس + و = را در عبارت جمع ساده به کار می‌برد.",
+      "components": [
+        "ActivityEvidenceReview"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006",
+        "MA-G1-NUM-007"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "آنچه یاد گرفتی مرور کن",
+      "narrativeFa": "امروز دو مقدار را با انگشت‌ها نشان دادی و با علامت جمع، حاصل را پیدا کردی.",
+      "childPromptFa": "با کمک آموزگار پاسخ‌ها و روش شمردنت را مرور کن.",
+      "hintFa": "اول دو مقدار را جداگانه ببین، بعد رابطهٔ آن‌ها را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت مقدارها را بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره می‌شماریم.",
+      "misconceptionFa": "یک پاسخ درست یا نیاز به Hint به‌تنهایی معیار تسلط نیست؛ شواهد هر مهارت جدا بررسی می‌شود.",
+      "pedagogyNoteFa": "این مرور هیچ آستانهٔ عددی یا Mastery خودکار ایجاد نمی‌کند.",
+      "evidencePlanFa": "Activityهای A1 تا A4 مرور می‌شوند؛ تجربهٔ دست‌ورزی حضوری Attempt اپ نیست.",
+      "interactionPlanFa": "فقط مرور شواهد ثبت‌شده، بدون Activity سنجشی جدید.",
+      "audioScriptFa": "با هم نگاه کنیم چطور دو مقدار را جمع کردی.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای هر دست و عبارت، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

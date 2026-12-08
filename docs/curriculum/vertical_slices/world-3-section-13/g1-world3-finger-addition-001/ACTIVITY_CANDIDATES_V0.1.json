@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-finger-addition-001",
+  "noteFa": "آغاز Section 13 با صفحهٔ چاپی ۸۶: مدل دو دست، معرفی علامت + و نوشتن رابطهٔ جمع. این Candidateها Draft-only هستند؛ به تطبیق تصویری PDF رسمی چاپ ۱۴۰۵، تأیید آموزگار و QA مستقل نیاز دارند.",
+  "activities": [
+    {
+      "activityId": "g1-world3-finger-addition-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerAdditionBoard",
+        "FingerAdditionHand",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-NUM-007"
+      ],
+      "objective": "با مدل دو دست، مقدارهای جدا را می‌شمارد و مقدار کل را پیدا می‌کند.",
+      "instruction": {
+        "textFa": "به هر دو دست نگاه کن و همهٔ انگشت‌های بالا را با هم بشمار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 1,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "finger_model",
+          "questionFa": "دو دست چند انگشت را نشان می‌دهند؟ همه را با هم بشمار."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-addition-001-a1-h1",
+          "level": 1,
+          "textFa": "اول انگشت‌های دست اول را بشمار."
+        },
+        {
+          "hintId": "g1-world3-finger-addition-001-a1-h2",
+          "level": 2,
+          "textFa": "حالا انگشت‌های دست دوم را هم بشمار؛ هر انگشت را فقط یک بار حساب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو مقدار را درست با هم ترکیب کردی.",
+        "incorrectTextFa": "هر دو دست را دوباره ببین و انگشت‌ها را یکی‌یکی بشمار.",
+        "explanationFa": "ابتدا مقدار هر دست جداگانه دیده می‌شود؛ سپس انگشت‌های هر دو دست در یک شمارش کل قرار می‌گیرند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_model",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          86
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۶ در مرجع آموزشی هم‌چاپ، انتقال انگشت‌ها میان دو دست و ثبت دو مقدار، علامت جمع و حاصل را مطرح می‌کند. برای طراحی، تصویر آرشیوی رسمی قدیمی‌تر نیز بررسی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است. سناریو، داده‌ها، متن‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و بازتولید عین تصویر یا مثال کتاب نیستند."
+      }
+    },
+    {
+      "activityId": "g1-world3-finger-addition-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerAdditionBoard",
+        "FingerAdditionHand",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو مقدار را با + ترکیب می‌کند و حاصل را در رابطهٔ جمع با = تشخیص می‌دهد.",
+      "instruction": {
+        "textFa": "دو دست را ببین؛ عبارت جمع را بخوان و حاصل را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "finger_equation",
+          "questionFa": "دو مقدار را با علامت + به هم وصل کن و حاصل را پیدا کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-addition-001-a2-h1",
+          "level": 1,
+          "textFa": "عدد دست اول و عدد دست دوم را جداگانه بخوان."
+        },
+        {
+          "hintId": "g1-world3-finger-addition-001-a2-h2",
+          "level": 2,
+          "textFa": "علامت + یعنی دو مقدار را با هم ترکیب کن؛ حاصل را با انگشت‌ها بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو مقدار را درست با هم ترکیب کردی.",
+        "incorrectTextFa": "هر دو دست را دوباره ببین و انگشت‌ها را یکی‌یکی بشمار.",
+        "explanationFa": "علامت + نشان می‌دهد دو مقدار با هم ترکیب می‌شوند و علامت = رابطهٔ مقدارهای دو طرف را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          86
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۶ در مرجع آموزشی هم‌چاپ، انتقال انگشت‌ها میان دو دست و ثبت دو مقدار، علامت جمع و حاصل را مطرح می‌کند. برای طراحی، تصویر آرشیوی رسمی قدیمی‌تر نیز بررسی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است. سناریو، داده‌ها، متن‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و بازتولید عین تصویر یا مثال کتاب نیستند."
+      }
+    },
+    {
+      "activityId": "g1-world3-finger-addition-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerAdditionBoard",
+        "FingerAdditionHand",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو مقدار را با + ترکیب می‌کند و حاصل را در رابطهٔ جمع با = تشخیص می‌دهد.",
+      "instruction": {
+        "textFa": "عبارت جمع را ببین و حاصل را با انگشت‌ها بررسی کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 4,
+          "secondCount": 2,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ],
+          "visualMode": "finger_equation",
+          "questionFa": "چهار انگشت و دو انگشت دیگر با هم چند می‌شوند؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-addition-001-a3-h1",
+          "level": 1,
+          "textFa": "از چهار انگشت شروع کن."
+        },
+        {
+          "hintId": "g1-world3-finger-addition-001-a3-h2",
+          "level": 2,
+          "textFa": "دو انگشت دیگر را هم اضافه کن و همه را با هم بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو مقدار را درست با هم ترکیب کردی.",
+        "incorrectTextFa": "هر دو دست را دوباره ببین و انگشت‌ها را یکی‌یکی بشمار.",
+        "explanationFa": "علامت + نشان می‌دهد دو مقدار با هم ترکیب می‌شوند و علامت = رابطهٔ مقدارهای دو طرف را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          86
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۶ در مرجع آموزشی هم‌چاپ، انتقال انگشت‌ها میان دو دست و ثبت دو مقدار، علامت جمع و حاصل را مطرح می‌کند. برای طراحی، تصویر آرشیوی رسمی قدیمی‌تر نیز بررسی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است. سناریو، داده‌ها، متن‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و بازتولید عین تصویر یا مثال کتاب نیستند."
+      }
+    },
+    {
+      "activityId": "g1-world3-finger-addition-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerAdditionBoard",
+        "FingerAdditionHand",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-006"
+      ],
+      "objective": "دو مقدار را با + ترکیب می‌کند و حاصل را در رابطهٔ جمع با = تشخیص می‌دهد.",
+      "instruction": {
+        "textFa": "این بار با عددهای تازه عبارت جمع را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ],
+          "visualMode": "finger_equation",
+          "questionFa": "یک دست کامل و سه انگشت دیگر چند انگشت می‌شوند؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-addition-001-a4-h1",
+          "level": 1,
+          "textFa": "یک دست کامل پنج انگشت دارد."
+        },
+        {
+          "hintId": "g1-world3-finger-addition-001-a4-h2",
+          "level": 2,
+          "textFa": "سه انگشت دیگر را به پنج انگشت اضافه کن و حاصل را انتخاب کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو مقدار را درست با هم ترکیب کردی.",
+        "incorrectTextFa": "هر دو دست را دوباره ببین و انگشت‌ها را یکی‌یکی بشمار.",
+        "explanationFa": "علامت + نشان می‌دهد دو مقدار با هم ترکیب می‌شوند و علامت = رابطهٔ مقدارهای دو طرف را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          86
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۶ در مرجع آموزشی هم‌چاپ، انتقال انگشت‌ها میان دو دست و ثبت دو مقدار، علامت جمع و حاصل را مطرح می‌کند. برای طراحی، تصویر آرشیوی رسمی قدیمی‌تر نیز بررسی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است. سناریو، داده‌ها، متن‌ها و گزینه‌های این Activity تألیفی Math Adventure هستند و بازتولید عین تصویر یا مثال کتاب نیستند."
+      }
+    }
+  ]
+}
