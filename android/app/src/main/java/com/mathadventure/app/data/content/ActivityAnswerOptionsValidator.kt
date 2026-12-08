@@ -221,6 +221,27 @@ internal object ActivityAnswerOptionsValidator {
                         }
                     }
                 }
+                is ActivityPrompt.NumberBonds -> {
+                    val expectedPairs = (0..prompt.targetNumber).joinToString("|") { left ->
+                        "$left:${prompt.targetNumber - left}"
+                    }
+                    if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(expectedPairs)) {
+                        errors += "پاسخ ترکیب‌های عددی $activityId باید همهٔ جفت‌ها را از صفر تا عدد هدف و به ترتیب شامل شود."
+                    }
+                }
+                is ActivityPrompt.GridPatternContinue -> {
+                    val unit = prompt.repeatingUnit
+                    val expectedRows = if (unit.size == 6 && prompt.targetColumnCount in 1..6) {
+                        List(prompt.targetColumnCount) { offset ->
+                            unit[(prompt.givenRows.size + offset) % unit.size]
+                        }.joinToString(",")
+                    } else null
+                    if (expectedRows == null || expected !is ExpectedAnswer.ExactChoice ||
+                        expected.acceptedValues != setOf(expectedRows)
+                    ) {
+                        errors += "پاسخ ادامهٔ نوار شطرنجی $activityId باید دقیقاً ترتیب خانه‌های تکرارشونده را حفظ کند."
+                    }
+                }
                 is ActivityPrompt.ContinuePattern -> {
                     if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues.isEmpty()) {
                         errors += "پاسخ مورد انتظار فعالیت $activityId برای الگو نامعتبر است."

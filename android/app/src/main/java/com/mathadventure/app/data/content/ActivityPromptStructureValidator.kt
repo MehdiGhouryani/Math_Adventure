@@ -34,6 +34,26 @@ internal object ActivityPromptStructureValidator {
                         errors += "گزینه‌های عددی $activityId باید ۲ تا ۶ عدد یکتای بین ۰ تا ۲۰ باشند."
                     }
                 }
+                is ActivityPrompt.NumberBonds -> {
+                    if (prompt.targetNumber !in 7..10) errors += "عدد هدف ترکیب‌های $activityId باید بین ۷ تا ۱۰ باشد."
+                    if (prompt.questionFa.isBlank() || prompt.leftLabelFa.isBlank() || prompt.rightLabelFa.isBlank()) {
+                        errors += "پرسش و برچسب دو ظرف در $activityId نباید خالی باشند."
+                    }
+                }
+                is ActivityPrompt.GridPatternContinue -> {
+                    if (prompt.repeatingUnit.size != 6 || prompt.repeatingUnit.any { it !in 0..2 }) {
+                        errors += "واحد الگوی شطرنجی $activityId باید دقیقاً شش ستون از ردیف‌های بالا، وسط یا پایین داشته باشد."
+                    }
+                    if (prompt.givenRows.size !in 6..12 || prompt.givenRows.any { it !in 0..2 }) {
+                        errors += "ستون‌های داده‌شدهٔ الگوی $activityId باید بین ۶ تا ۱۲ ستون معتبر باشند."
+                    } else if (prompt.repeatingUnit.size == 6 &&
+                        prompt.givenRows.indices.any { prompt.givenRows[it] != prompt.repeatingUnit[it % 6] }
+                    ) {
+                        errors += "ستون‌های آغازین الگوی $activityId با واحد تکرار سازگار نیستند."
+                    }
+                    if (prompt.targetColumnCount !in 1..6) errors += "تعداد ستون‌های خالی الگوی $activityId باید بین ۱ تا ۶ باشد."
+                    if (prompt.questionFa.isBlank()) errors += "پرسش الگوی شطرنجی $activityId خالی است."
+                }
                 is ActivityPrompt.ContinuePattern -> {
                     if (prompt.sequence.size !in 2..8 || prompt.sequence.any(String::isBlank)) errors += "تعداد/مقدار شکل‌های الگوی $activityId نامعتبر است."
                     if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any(String::isBlank)) {

@@ -92,7 +92,9 @@
             "symmetry_complete",
             "measure_length",
             "number_grid_complete",
-            "number_columns"
+            "number_columns",
+            "number_bonds",
+            "grid_pattern_continue"
           ]
         },
         "promptData": {
@@ -1129,6 +1131,110 @@
                       "ten_frame_model",
                       "ten_frame_equation"
                     ]
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number_bonds"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "required": [
+                  "targetNumber",
+                  "questionFa",
+                  "leftLabelFa",
+                  "rightLabelFa"
+                ],
+                "properties": {
+                  "targetNumber": {
+                    "type": "integer",
+                    "minimum": 7,
+                    "maximum": 10
+                  },
+                  "questionFa": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 140
+                  },
+                  "leftLabelFa": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "rightLabelFa": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "grid_pattern_continue"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "promptData": {
+                "type": "object",
+                "required": [
+                  "repeatingUnit",
+                  "givenRows",
+                  "targetColumnCount",
+                  "questionFa"
+                ],
+                "properties": {
+                  "repeatingUnit": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2
+                    }
+                  },
+                  "givenRows": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2
+                    }
+                  },
+                  "targetColumnCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
                   },
                   "questionFa": {
                     "type": "string",

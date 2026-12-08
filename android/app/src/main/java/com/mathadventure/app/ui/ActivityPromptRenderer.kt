@@ -291,6 +291,28 @@ internal fun ActivityPromptRenderer(
                 }
                 NumberOptions(prompt.answerOptions, !isCurrentCorrect && isInputEnabled, onSubmitNumber)
             }
+            is ActivityPrompt.NumberBonds -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "جفت‌عددها را کامل کن", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberBondsBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitChoice = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.GridPatternContinue -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, "نوار سبز را ادامه بده", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                GridPatternContinueBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitChoice = onSubmitChoice,
+                )
+            }
             is ActivityPrompt.ContinuePattern -> {
                 if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, patternPromptCueTitle(prompt), prompt.questionFa)
                 else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)

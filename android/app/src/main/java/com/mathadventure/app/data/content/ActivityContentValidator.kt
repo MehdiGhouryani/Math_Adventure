@@ -164,6 +164,8 @@ object ActivityContentValidator {
         is ActivityPrompt.TraceNumber -> "trace_number"
         is ActivityPrompt.CountSequence, is ActivityPrompt.CountTotal -> "count_objects"
         is ActivityPrompt.MakeQuantity -> "make_quantity"
+        is ActivityPrompt.NumberBonds -> "number_bonds"
+        is ActivityPrompt.GridPatternContinue -> "grid_pattern_continue"
         is ActivityPrompt.ContinuePattern -> "continue_pattern"
         is ActivityPrompt.CompareSets -> prompt.interactionKind
         is ActivityPrompt.CompareLengths -> "compare_lengths"

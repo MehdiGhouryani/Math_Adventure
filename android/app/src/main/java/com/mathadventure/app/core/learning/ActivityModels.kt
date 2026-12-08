@@ -29,6 +29,22 @@ sealed interface ActivityPrompt {
         val number: Int,
         val templateVersion: String = "fa-grade1-v1",
     ) : ActivityPrompt
+    /** Build all ordered two-part compositions of a fixed total by moving one counter at a time. */
+    data class NumberBonds(
+        val targetNumber: Int,
+        val questionFa: String,
+        val leftLabelFa: String = "بشقاب چپ",
+        val rightLabelFa: String = "بشقاب راست",
+    ) : ActivityPrompt
+
+    /** Continue the vertical position pattern of green cells in a three-row grid strip. */
+    data class GridPatternContinue(
+        val repeatingUnit: List<Int>,
+        val givenRows: List<Int>,
+        val targetColumnCount: Int,
+        val questionFa: String,
+    ) : ActivityPrompt
+
     data class ContinuePattern(
         val sequence: List<String>,
         val answerOptions: List<String>,

@@ -14,6 +14,8 @@ object ActivityRendererRegistry {
         ActivityRendererDefinition("make_quantity", setOf("tap_sequence"), setOf("quantity_selection")),
         ActivityRendererDefinition("match_one_to_one", setOf("pair_select"), setOf("exact_choice")),
         ActivityRendererDefinition("shape_classify", setOf("tap_select_target"), setOf("category_assignments")),
+        ActivityRendererDefinition("number_bonds", setOf("tap_sequence"), setOf("exact_choice")),
+        ActivityRendererDefinition("grid_pattern_continue", setOf("tap_sequence"), setOf("exact_choice")),
         ActivityRendererDefinition("continue_pattern", setOf("tap_select"), setOf("exact_choice")),
         ActivityRendererDefinition("compare_sets", setOf("tap_select"), setOf("exact_choice")),
         ActivityRendererDefinition("equality_symbol", setOf("tap_select"), setOf("exact_choice")),

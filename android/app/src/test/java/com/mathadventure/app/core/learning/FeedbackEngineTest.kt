@@ -38,6 +38,27 @@ fun feedbackEngineChecks() {
     val pattern = task(ActivityPrompt.ContinuePattern(listOf("leaf.token", "star", "leaf.token"), listOf("star", "heart")), ExpectedAnswer.ExactChoice(setOf("star")))
     check(FeedbackEngine.create(pattern, attempt(ActivityResponse.ExactChoice("heart"))).kind == FeedbackKind.PATTERN_REVIEW)
 
+    val bonds = task(
+        ActivityPrompt.NumberBonds(7, "همهٔ جفت‌های هفت را پیدا کن."),
+        ExpectedAnswer.ExactChoice(setOf("0:7|1:6|2:5|3:4|4:3|5:2|6:1|7:0")),
+    )
+    val bondsFeedback = FeedbackEngine.create(bonds, attempt(ActivityResponse.ExactChoice("1:6|2:5")))
+    check(bondsFeedback.kind == FeedbackKind.NUMBER_BONDS_REVIEW)
+    check(bondsFeedback.strategyFa!!.contains("صفر") && bondsFeedback.strategyFa!!.contains("ظرف راست"))
+
+    val gridPattern = task(
+        ActivityPrompt.GridPatternContinue(
+            repeatingUnit = listOf(0, 1, 1, 2, 1, 1),
+            givenRows = listOf(0, 1, 1, 2, 1, 1),
+            targetColumnCount = 3,
+            questionFa = "نوار را ادامه بده.",
+        ),
+        ExpectedAnswer.ExactChoice(setOf("0,1,1")),
+    )
+    val gridPatternFeedback = FeedbackEngine.create(gridPattern, attempt(ActivityResponse.ExactChoice("1,1,2")))
+    check(gridPatternFeedback.kind == FeedbackKind.GRID_PATTERN_REVIEW)
+    check(gridPatternFeedback.strategyFa!!.contains("از چپ"))
+
     val compare = task(
         ActivityPrompt.CompareSets(3, 3, "bead.teal", "گروه اول", "گروه دوم", listOf("left_more", "right_more", "equal")),
         ExpectedAnswer.ExactChoice(setOf("equal")),

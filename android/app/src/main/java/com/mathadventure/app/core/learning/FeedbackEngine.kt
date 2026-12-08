@@ -9,6 +9,8 @@ enum class FeedbackKind {
     COUNT_SEQUENCE_REVIEW,
     COUNT_TOTAL_REVIEW,
     PATTERN_REVIEW,
+    NUMBER_BONDS_REVIEW,
+    GRID_PATTERN_REVIEW,
     SET_COMPARISON_REVIEW,
     LENGTH_COMPARISON_REVIEW,
     LENGTH_SORT_REVIEW,
@@ -111,6 +113,24 @@ object FeedbackEngine {
                 authoredIncorrectFeedback,
                 "راهنمای مسیر",
                 "از نقطهٔ سبز شروع کن، مسیر کم‌رنگ را با یک حرکت آرام دنبال کن و به نقطهٔ نارنجی برس.",
+                true,
+            )
+
+            is ActivityPrompt.NumberBonds -> FeedbackPresentation(
+                FeedbackKind.NUMBER_BONDS_REVIEW,
+                "همهٔ جفت‌ها را منظم پیدا کنیم",
+                authoredIncorrectFeedback,
+                "از کجا شروع کنیم؟",
+                "همهٔ مهره‌ها را اول در ظرف راست بگذار. هر بار فقط یکی را به ظرف چپ منتقل کن؛ ردیف صفر را هم بنویس و تا خالی شدن ظرف راست ادامه بده.",
+                true,
+            )
+
+            is ActivityPrompt.GridPatternContinue -> FeedbackPresentation(
+                FeedbackKind.GRID_PATTERN_REVIEW,
+                "تکهٔ تکراری را دوباره پیدا کنیم",
+                authoredIncorrectFeedback,
+                "به کجا نگاه کنیم؟",
+                "نوار را از چپ بخوان. جای خانهٔ سبز در هر ستون را دنبال کن؛ بعد همان ترتیب بالا، وسط و پایین را ادامه بده.",
                 true,
             )
 

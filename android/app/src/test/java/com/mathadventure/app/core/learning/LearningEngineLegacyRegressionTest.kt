@@ -89,7 +89,7 @@ fun learningEngineChecks() {
     val expectedRendererIds = setOf(
         "count_objects", "trace_number", "make_quantity", "match_one_to_one", "shape_classify",
         "continue_pattern", "compare_sets", "number_neighbor", "combine_groups",
-        "remove_objects", "data_grid", "number_grid_complete", "number_columns", "shape_question", "symmetry_complete", "story_choice", "category_sort", "compare_lengths", "sort_lengths", "measure_length", "equality_symbol",
+        "remove_objects", "data_grid", "number_grid_complete", "number_columns", "number_bonds", "grid_pattern_continue", "shape_question", "symmetry_complete", "story_choice", "category_sort", "compare_lengths", "sort_lengths", "measure_length", "equality_symbol",
     )
     val actualRendererIds = ActivityRendererRegistry.all().map { it.rendererId }.toSet()
     check(actualRendererIds == expectedRendererIds) {
@@ -108,6 +108,10 @@ fun learningEngineChecks() {
     check(ActivityRendererRegistry.require("data_grid").expectedAnswerTypes == setOf("numeric_value"))
     check(ActivityRendererRegistry.require("number_grid_complete").expectedAnswerTypes == setOf("numeric_value"))
     check(ActivityRendererRegistry.require("number_columns").expectedAnswerTypes == setOf("numeric_value"))
+    check(ActivityRendererRegistry.require("number_bonds").supportedResponseModes == setOf("tap_sequence"))
+    check(ActivityRendererRegistry.require("number_bonds").expectedAnswerTypes == setOf("exact_choice"))
+    check(ActivityRendererRegistry.require("grid_pattern_continue").supportedResponseModes == setOf("tap_sequence"))
+    check(ActivityRendererRegistry.require("grid_pattern_continue").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("shape_question").expectedAnswerTypes == setOf("exact_choice"))
     check(ActivityRendererRegistry.require("symmetry_complete").supportedResponseModes == setOf("tap_select"))
     check(ActivityRendererRegistry.require("symmetry_complete").expectedAnswerTypes == setOf("unique_selection"))

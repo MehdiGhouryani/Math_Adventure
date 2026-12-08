@@ -432,6 +432,35 @@ class ActivityContentValidatorTest {
         assertFalse(validate(prompt.copy(unitKind = "mixed_units"), ExpectedAnswer.NumericValue(setOf(3))).isEmpty())
     }
 
+
+    @Test
+    fun numberBondsRequiresTheCompleteZeroInclusiveSequence() {
+        val prompt = ActivityPrompt.NumberBonds(
+            targetNumber = 7,
+            questionFa = "همهٔ جفت‌عددهایی را بساز که با هم هفت می‌شوند.",
+            leftLabelFa = "بشقاب چپ",
+            rightLabelFa = "بشقاب راست",
+        )
+        val expected = (0..7).joinToString("|") { left -> "$left:${7 - left}" }
+        assertTrue(validate(prompt, ExpectedAnswer.ExactChoice(setOf(expected)), responseMode = "tap_sequence").isEmpty())
+        assertFalse(validate(prompt, ExpectedAnswer.ExactChoice(setOf("1:6|2:5|3:4|4:3|5:2|6:1")), responseMode = "tap_sequence").isEmpty())
+        assertFalse(validate(prompt.copy(targetNumber = 6), ExpectedAnswer.ExactChoice(setOf(expected)), responseMode = "tap_sequence").isEmpty())
+    }
+
+    @Test
+    fun gridPatternRequiresTheExactNextColumnsOfTheRepeatingUnit() {
+        val unit = listOf(0, 1, 1, 2, 1, 1)
+        val prompt = ActivityPrompt.GridPatternContinue(
+            repeatingUnit = unit,
+            givenRows = unit + unit,
+            targetColumnCount = 6,
+            questionFa = "نوار شطرنجی را با همان ترتیب خانه‌های سبز ادامه بده.",
+        )
+        assertTrue(validate(prompt, ExpectedAnswer.ExactChoice(setOf("0,1,1,2,1,1")), responseMode = "tap_sequence").isEmpty())
+        assertFalse(validate(prompt, ExpectedAnswer.ExactChoice(setOf("0,1,2,1,1,2")), responseMode = "tap_sequence").isEmpty())
+        assertFalse(validate(prompt.copy(givenRows = listOf(0,1,1,2,2,1)), ExpectedAnswer.ExactChoice(setOf("0,1,1,2,1,1")), responseMode = "tap_sequence").isEmpty())
+    }
+
     private fun validate(
         prompt: ActivityPrompt,
         expected: ExpectedAnswer,

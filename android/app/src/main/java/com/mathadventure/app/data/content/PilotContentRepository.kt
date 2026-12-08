@@ -198,6 +198,18 @@ class PilotContentRepository(
                     )
                 }
             }
+            "number_bonds" -> ActivityPrompt.NumberBonds(
+                targetNumber = promptData.getInt("targetNumber"),
+                questionFa = promptData.getString("questionFa"),
+                leftLabelFa = promptData.optString("leftLabelFa", "بشقاب چپ"),
+                rightLabelFa = promptData.optString("rightLabelFa", "بشقاب راست"),
+            )
+            "grid_pattern_continue" -> ActivityPrompt.GridPatternContinue(
+                repeatingUnit = promptData.getJSONArray("repeatingUnit").intList(),
+                givenRows = promptData.getJSONArray("givenRows").intList(),
+                targetColumnCount = promptData.getInt("targetColumnCount"),
+                questionFa = promptData.getString("questionFa"),
+            )
             "continue_pattern" -> ActivityPrompt.ContinuePattern(
                 sequence = promptData.getJSONArray("sequence").toStringList(),
                 answerOptions = promptData.getJSONArray("answerOptions").toStringList(),
