@@ -32,17 +32,17 @@ class SubtractionVerticalSliceScreenTest {
         }
 
         composeRule.onNodeWithText("مأموریت سبد مهره‌ها").assertIsDisplayed()
-        composeRule.onNodeWithText("−").assertCountEquals(0)
+        composeRule.onAllNodesWithText("−").assertCountEquals(0)
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").assertIsNotEnabled()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performClick()
-        composeRule.onNodeWithText("۱ از ۱ مهره برداشته شده · ۲ مهره مانده").assertExists()
+        composeRule.onNodeWithText("۱ از ۱ مهره برداشته شده · ۲ مهره مانده").assertIsDisplayed()
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").assertIsEnabled()
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performClick()
 
-        composeRule.onNodeWithText("درست است؛ از سه مهره، یکی برداشته شد و دو مهره ماند.").assertExists()
+        composeRule.onNodeWithText("درست است؛ از سه مهره، یکی برداشته شد و دو مهره ماند.").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
     }
 
@@ -61,14 +61,14 @@ class SubtractionVerticalSliceScreenTest {
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
-        composeRule.onNodeWithText("چند مهره در سینی مانده است؟").assertExists()
+        composeRule.onNodeWithText("چند مهره در سینی مانده است؟").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithContentDescription("عدد ۱").performClick()
-        composeRule.onNodeWithText("فقط مهره‌های بخش «باقی‌مانده» را بشمار.").assertExists()
+        composeRule.onNodeWithText("فقط مهره‌های بخش «باقی‌مانده» را بشمار.").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithContentDescription("عدد ۲").performClick()
-        composeRule.onNodeWithText("دو مهره در سینی باقی مانده است.").assertExists()
-        composeRule.onNodeWithText("−").assertDoesNotExist()
+        composeRule.onNodeWithText("دو مهره در سینی باقی مانده است.").assertIsDisplayed()
+        composeRule.onAllNodesWithText("−").assertCountEquals(0)
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
     }
 
@@ -90,29 +90,29 @@ class SubtractionVerticalSliceScreenTest {
         composeRule.onNodeWithContentDescription("عدد ۲").performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
-        composeRule.onNodeWithText("برداشته شد").assertExists()
-        composeRule.onNodeWithText("باقی ماند").assertExists()
+        composeRule.onNodeWithText("برداشته شد").assertIsDisplayed()
+        composeRule.onNodeWithText("باقی ماند").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
-        composeRule.onNodeWithText("−").assertDoesNotExist()
+        composeRule.onAllNodesWithText("−").assertCountEquals(0)
 
         composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performClick()
         composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۲").performClick()
-        composeRule.onNodeWithText("۲ از ۲ مهره برداشته شده · ۳ مهره مانده").assertExists()
+        composeRule.onNodeWithText("۲ از ۲ مهره برداشته شده · ۳ مهره مانده").assertIsDisplayed()
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
-        composeRule.onNodeWithText("چهار مهره روی میز بود. دو مهره برداشته شد؛ چند مهره روی میز باقی می‌ماند؟").assertExists()
+        composeRule.onNodeWithText("چهار مهره روی میز بود. دو مهره برداشته شد؛ چند مهره روی میز باقی می‌ماند؟").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performClick()
         composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۲").performClick()
-        composeRule.onNodeWithText("۲ از ۲ مهره برداشته شده · ۲ مهره مانده").assertExists()
+        composeRule.onNodeWithText("۲ از ۲ مهره برداشته شده · ۲ مهره مانده").assertIsDisplayed()
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
-        composeRule.onNodeWithText("تجربهٔ عینی · برداشتن یک مهره از سه مهره").assertExists()
-        composeRule.onNodeWithText("بازنمایی دیداری · تشخیص دو مهرهٔ باقی‌مانده").assertExists()
-        composeRule.onNodeWithText("تمرین هدایت‌شده · برداشتن دو مهره از پنج مهره").assertExists()
-        composeRule.onNodeWithText("انتقال · برداشتن دو مهره از چهار مهره در موقعیت تازه").assertExists()
+        composeRule.onNodeWithText("تجربهٔ عینی · برداشتن یک مهره از سه مهره").assertIsDisplayed()
+        composeRule.onNodeWithText("بازنمایی دیداری · تشخیص دو مهرهٔ باقی‌مانده").assertIsDisplayed()
+        composeRule.onNodeWithText("تمرین هدایت‌شده · برداشتن دو مهره از پنج مهره").assertIsDisplayed()
+        composeRule.onNodeWithText("انتقال · برداشتن دو مهره از چهار مهره در موقعیت تازه").assertIsDisplayed()
     }
 }
