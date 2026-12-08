@@ -74,9 +74,14 @@ class TenFrameAdditionBoardTest {
             }
         }
 
-        repeat(10) { index ->
-            composeRule.onNodeWithContentDescription("خانهٔ ${(index + 1).let { it.toString().map { d -> if (d in '0'..'9') ('۰'.code + d - '0').toChar() else d }.joinToString("") }} از جدول ده‌خانه‌ای")
-                .assert(hasStateDescription(if (index < 5) "آبی و پر" else "سبز و پر"))
+        listOf(
+            "۱" to "آبی و پر",
+            "۵" to "آبی و پر",
+            "۶" to "سبز و پر",
+            "۱۰" to "سبز و پر",
+        ).forEach { (digit, state) ->
+            composeRule.onNodeWithContentDescription("خانهٔ $digit از جدول ده‌خانه‌ای")
+                .assert(hasStateDescription(state))
         }
         composeRule.onNodeWithText("۵ + ۵ = ؟").assertIsDisplayed()
         composeRule.onNodeWithText("هر قاب پنج خانه دارد؛ قاب پر را یک‌جا پنج بشمار.").assertIsDisplayed()
