@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.mathadventure.app.ui
 
 import androidx.compose.foundation.BorderStroke
