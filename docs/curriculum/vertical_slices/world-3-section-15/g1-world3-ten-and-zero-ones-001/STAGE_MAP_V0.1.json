@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-ten-and-zero-ones-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      102,
+      102
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۱۰۲، PDF فیزیکی ۱۰۹؛ منبع نوشتاری ۱۰=یک ده‌تایی و صفر یکی را مشخص می‌کند. PDF رسمی هنوز تصویری تطبیق نشده است."
+  },
+  "skillIds": [
+    "MA-G1-NUM-007",
+    "MA-G1-CNT-006"
+  ],
+  "objectiveFa": "کودک ده شیء را به‌صورت یک دستهٔ کامل ده‌تایی بازنمایی می‌کند و در جدول ده‌تایی/یکی نشان می‌دهد که ۱۰ برابر با یک ده‌تایی و صفر یکی است.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک مسئلهٔ گروه‌بندی را در موقعیتی آشنا می‌بیند و هدف کار را بیان می‌کند.",
+      "experienceFa": "یک بستهٔ کامل ده‌تایی آماده شده است. می‌خواهیم آن را در جدول ده‌تایی و یکی ثبت کنیم و ببینیم آیا شیء جداگانه‌ای باقی مانده است یا نه.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "یک بستهٔ کامل ده‌تایی آماده شده است. می‌خواهیم آن را در جدول ده‌تایی و یکی ثبت کنیم و ببینیم آیا شیء جداگانه‌ای باقی مانده است یا نه.",
+      "childPromptFa": "به تصویر نگاه کن و بگو قرار است چه چیزی را مرتب کنیم.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به تصویر نگاه کن و بگو قرار است چه چیزی را مرتب کنیم.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک با اشیای واقعی گروه‌بندی یا ساخت دسته را انجام می‌دهد.",
+      "experienceFa": "یک دستهٔ ده‌تایی واقعی، چند چینهٔ جدا برای نشان‌دادن صفر باقی‌مانده، جدول کاغذی دو ستونی و کارت عدد ۱۰.",
+      "components": [
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "یک دستهٔ ده‌تایی واقعی، چند چینهٔ جدا برای نشان‌دادن صفر باقی‌مانده، جدول کاغذی دو ستونی و کارت عدد ۱۰.",
+      "childPromptFa": "یک دستهٔ ده‌تایی واقعی، چند چینهٔ جدا برای نشان‌دادن صفر باقی‌مانده، جدول کاغذی دو ستونی و کارت عدد ۱۰.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "یک دستهٔ ده‌تایی واقعی، چند چینهٔ جدا برای نشان‌دادن صفر باقی‌مانده، جدول کاغذی دو ستونی و کارت عدد ۱۰.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک رابطهٔ تعداد و دسته را با یک مدل دیداری ساده بازنمایی می‌کند.",
+      "experienceFa": "یک دستهٔ بسته‌شده در ستون ده‌تایی قرار می‌گیرد؛ ستون یکی خالی می‌ماند و با نشانهٔ صفر نمایش داده می‌شود. مربی تفاوت ستون خالی و فراموش‌کردن ثبت را روشن می‌کند.",
+      "components": [
+        "PhysicalGroupBoard",
+        "NumberCards",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "یک دستهٔ بسته‌شده در ستون ده‌تایی قرار می‌گیرد؛ ستون یکی خالی می‌ماند و با نشانهٔ صفر نمایش داده می‌شود. مربی تفاوت ستون خالی و فراموش‌کردن ثبت را روشن می‌کند.",
+      "childPromptFa": "به دسته‌ها نگاه کن و هر کدام را با شمارش کنترل کن.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به دسته‌ها نگاه کن و هر کدام را با شمارش کنترل کن.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک واژه‌ها و نمایش عددی متناسب با همین صفحه را با راهنمایی مربی به کار می‌برد.",
+      "experienceFa": "فقط نمایش ۱۰ = یک ده‌تایی + صفر یکی معرفی می‌شود؛ عددهای ۱۱ تا ۱۹ و افزودن یکی به ده‌تایی وارد این درس نمی‌شوند.",
+      "components": [
+        "PersianNumberCard",
+        "WordCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "فقط نمایش ۱۰ = یک ده‌تایی + صفر یکی معرفی می‌شود؛ عددهای ۱۱ تا ۱۹ و افزودن یکی به ده‌تایی وارد این درس نمی‌شوند.",
+      "childPromptFa": "فقط نمایش ۱۰ = یک ده‌تایی + صفر یکی معرفی می‌شود؛ عددهای ۱۱ تا ۱۹ و افزودن یکی به ده‌تایی وارد این درس نمی‌شوند.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "فقط نمایش ۱۰ = یک ده‌تایی + صفر یکی معرفی می‌شود؛ عددهای ۱۱ تا ۱۹ و افزودن یکی به ده‌تایی وارد این درس نمی‌شوند.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد آموخته‌شده را با نمونه‌های تازه و راهنمایی تدریجی تمرین می‌کند.",
+      "experienceFa": "یک دستهٔ ده‌تایی را در جدول قرار بده؛ تعداد دسته‌ها و یکی‌های باقی‌مانده را جداگانه بیان کن و کارت ۱۰ را کنار جدول بگذار.",
+      "components": [
+        "PhysicalCountableObjects",
+        "SortingTrays",
+        "HintCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "یک دستهٔ ده‌تایی را در جدول قرار بده؛ تعداد دسته‌ها و یکی‌های باقی‌مانده را جداگانه بیان کن و کارت ۱۰ را کنار جدول بگذار.",
+      "childPromptFa": "این بار خودت انجام بده؛ اگر لازم شد از راهنمای مربی کمک بگیر.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "این بار خودت انجام بده؛ اگر لازم شد از راهنمای مربی کمک بگیر.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک همان مفهوم را در زمینه‌ای تازه و بدون تقلید از چیدمان قبلی به کار می‌برد.",
+      "experienceFa": "با ده شیء هم‌اندازهٔ دیگر یک دسته بساز و همان نمایش را در جدول کاغذی تازه ثبت کن؛ از ساخت ۱۱ یا بیشتر خودداری کن.",
+      "components": [
+        "TransferObjectSet",
+        "PaperWorkSample",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "با ده شیء هم‌اندازهٔ دیگر یک دسته بساز و همان نمایش را در جدول کاغذی تازه ثبت کن؛ از ساخت ۱۱ یا بیشتر خودداری کن.",
+      "childPromptFa": "با وسایل تازه همین کار را انجام بده و راهبردت را توضیح بده.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "با وسایل تازه همین کار را انجام بده و راهبردت را توضیح بده.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار شواهد مشاهده‌پذیر را مرور می‌کند و خطاهای کودک را توصیفی ثبت می‌کند.",
+      "experienceFa": "آموزگار بررسی می‌کند کودک یک دسته را در ستون ده‌تایی، صفر را در ستون یکی قرار می‌دهد و توضیح می‌دهد چرا صفر به معنی صفر بودن کل مجموعه نیست. این شاهد کیفی و بدون Attempt دیجیتال است.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-007",
+        "MA-G1-CNT-006"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "یک ده‌تایی و صفر یکی",
+      "narrativeFa": "آموزگار بررسی می‌کند کودک یک دسته را در ستون ده‌تایی، صفر را در ستون یکی قرار می‌دهد و توضیح می‌دهد چرا صفر به معنی صفر بودن کل مجموعه نیست. این شاهد کیفی و بدون Attempt دیجیتال است.",
+      "childPromptFa": "به مربی نشان بده چطور مطمئن شدی کارت درست انجام شده است.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است صفر را به‌معنای نبود کل مقدار بداند، دستهٔ ده‌تایی را در ستون یکی بگذارد یا صفر را از نمایش ۱۰ حذف کند.",
+      "pedagogyNoteFa": "یک ده‌تایی و صفر یکی؛ شاهد کیفی است و Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار بررسی می‌کند کودک یک دسته را در ستون ده‌تایی، صفر را در ستون یکی قرار می‌دهد و توضیح می‌دهد چرا صفر به معنی صفر بودن کل مجموعه نیست. این شاهد کیفی و بدون Attempt دیجیتال است.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به مربی نشان بده چطور مطمئن شدی کارت درست انجام شده است.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

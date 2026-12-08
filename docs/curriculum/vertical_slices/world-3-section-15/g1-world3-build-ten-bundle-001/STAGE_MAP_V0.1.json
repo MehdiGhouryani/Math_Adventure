@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-build-ten-bundle-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      101,
+      101
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۱۰۱، PDF فیزیکی ۱۰۸؛ منبع نوشتاری ساخت دسته‌های ده‌تایی با اشیای واقعی را ثبت می‌کند. PDF رسمی هنوز تصویری تطبیق نشده است."
+  },
+  "skillIds": [
+    "MA-G1-CNT-006",
+    "MA-G1-NUM-007"
+  ],
+  "objectiveFa": "کودک ده شیء را با شمارش منظم جدا می‌کند، آن‌ها را به‌صورت یک دستهٔ قابل مشاهده می‌بندد و تفاوت دستهٔ کامل با اشیای باقی‌مانده را بیان می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک مسئلهٔ گروه‌بندی را در موقعیتی آشنا می‌بیند و هدف کار را بیان می‌کند.",
+      "experienceFa": "برای آماده‌کردن بسته‌های بازی، باید هر بار ده چینه را کنار هم بگذاریم و با یک بست نگه داریم.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "برای آماده‌کردن بسته‌های بازی، باید هر بار ده چینه را کنار هم بگذاریم و با یک بست نگه داریم.",
+      "childPromptFa": "به تصویر نگاه کن و بگو قرار است چه چیزی را مرتب کنیم.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به تصویر نگاه کن و بگو قرار است چه چیزی را مرتب کنیم.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک با اشیای واقعی گروه‌بندی یا ساخت دسته را انجام می‌دهد.",
+      "experienceFa": "چینه یا چوب بستنی هم‌اندازه، حلقهٔ اتصال ایمن، سینی، کارت شمارش و سطح کار.",
+      "components": [
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "چینه یا چوب بستنی هم‌اندازه، حلقهٔ اتصال ایمن، سینی، کارت شمارش و سطح کار.",
+      "childPromptFa": "چینه یا چوب بستنی هم‌اندازه، حلقهٔ اتصال ایمن، سینی، کارت شمارش و سطح کار.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "چینه یا چوب بستنی هم‌اندازه، حلقهٔ اتصال ایمن، سینی، کارت شمارش و سطح کار.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک رابطهٔ تعداد و دسته را با یک مدل دیداری ساده بازنمایی می‌کند.",
+      "experienceFa": "ده شیء در یک ردیف یا قاب شمارش قرار می‌گیرند؛ پس از کنترل شمارش، همه با هم به یک دستهٔ بسته‌شده تبدیل می‌شوند.",
+      "components": [
+        "PhysicalGroupBoard",
+        "NumberCards",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "ده شیء در یک ردیف یا قاب شمارش قرار می‌گیرند؛ پس از کنترل شمارش، همه با هم به یک دستهٔ بسته‌شده تبدیل می‌شوند.",
+      "childPromptFa": "به دسته‌ها نگاه کن و هر کدام را با شمارش کنترل کن.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به دسته‌ها نگاه کن و هر کدام را با شمارش کنترل کن.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک واژه‌ها و نمایش عددی متناسب با همین صفحه را با راهنمایی مربی به کار می‌برد.",
+      "experienceFa": "در این درس فقط واژهٔ ده‌تایی به‌عنوان نام یک دستهٔ ده‌تایی به کار می‌رود؛ جدول ده‌تایی/یکی و عددهای ۱۱ تا ۱۹ هنوز معرفی نمی‌شوند.",
+      "components": [
+        "PersianNumberCard",
+        "WordCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "در این درس فقط واژهٔ ده‌تایی به‌عنوان نام یک دستهٔ ده‌تایی به کار می‌رود؛ جدول ده‌تایی/یکی و عددهای ۱۱ تا ۱۹ هنوز معرفی نمی‌شوند.",
+      "childPromptFa": "در این درس فقط واژهٔ ده‌تایی به‌عنوان نام یک دستهٔ ده‌تایی به کار می‌رود؛ جدول ده‌تایی/یکی و عددهای ۱۱ تا ۱۹ هنوز معرفی نمی‌شوند.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "در این درس فقط واژهٔ ده‌تایی به‌عنوان نام یک دستهٔ ده‌تایی به کار می‌رود؛ جدول ده‌تایی/یکی و عددهای ۱۱ تا ۱۹ هنوز معرفی نمی‌شوند.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد آموخته‌شده را با نمونه‌های تازه و راهنمایی تدریجی تمرین می‌کند.",
+      "experienceFa": "سه بار دستهٔ ده‌تایی بساز؛ هر بار شمارش را از یک سر آغاز کن و پس از بستن دسته، آن را بازبینی کن. اگر شیء اضافه ماند، بیرون دسته نگه دار.",
+      "components": [
+        "PhysicalCountableObjects",
+        "SortingTrays",
+        "HintCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "سه بار دستهٔ ده‌تایی بساز؛ هر بار شمارش را از یک سر آغاز کن و پس از بستن دسته، آن را بازبینی کن. اگر شیء اضافه ماند، بیرون دسته نگه دار.",
+      "childPromptFa": "این بار خودت انجام بده؛ اگر لازم شد از راهنمای مربی کمک بگیر.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "این بار خودت انجام بده؛ اگر لازم شد از راهنمای مربی کمک بگیر.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک همان مفهوم را در زمینه‌ای تازه و بدون تقلید از چیدمان قبلی به کار می‌برد.",
+      "experienceFa": "با اشیای هم‌اندازهٔ تازه یک بستهٔ ده‌تایی بساز و نشان بده چگونه تعداد آن را کنترل می‌کنی.",
+      "components": [
+        "TransferObjectSet",
+        "PaperWorkSample",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "با اشیای هم‌اندازهٔ تازه یک بستهٔ ده‌تایی بساز و نشان بده چگونه تعداد آن را کنترل می‌کنی.",
+      "childPromptFa": "با وسایل تازه همین کار را انجام بده و راهبردت را توضیح بده.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "با وسایل تازه همین کار را انجام بده و راهبردت را توضیح بده.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار شواهد مشاهده‌پذیر را مرور می‌کند و خطاهای کودک را توصیفی ثبت می‌کند.",
+      "experienceFa": "آموزگار مشاهده می‌کند کودک ده شیء را دقیقاً می‌شمارد، دسته را بدون افزودن یا حذف می‌بندد و باقی‌مانده را جدا نگه می‌دارد. این مشاهده شاهد تسلط بر ارزش مکانی یا عددهای ۱۱ تا ۱۹ نیست.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-CNT-006",
+        "MA-G1-NUM-007"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "ساخت یک دستهٔ ده‌تایی",
+      "narrativeFa": "آموزگار مشاهده می‌کند کودک ده شیء را دقیقاً می‌شمارد، دسته را بدون افزودن یا حذف می‌بندد و باقی‌مانده را جدا نگه می‌دارد. این مشاهده شاهد تسلط بر ارزش مکانی یا عددهای ۱۱ تا ۱۹ نیست.",
+      "childPromptFa": "به مربی نشان بده چطور مطمئن شدی کارت درست انجام شده است.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است پیش از رسیدن به ده دسته را ببندد، شیء یازدهم را وارد بسته کند یا تصور کند بسته‌شدن ظاهری به‌تنهایی تعداد را ثابت می‌کند.",
+      "pedagogyNoteFa": "ساخت یک دستهٔ ده‌تایی؛ شاهد کیفی است و Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار مشاهده می‌کند کودک ده شیء را دقیقاً می‌شمارد، دسته را بدون افزودن یا حذف می‌بندد و باقی‌مانده را جدا نگه می‌دارد. این مشاهده شاهد تسلط بر ارزش مکانی یا عددهای ۱۱ تا ۱۹ نیست.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به مربی نشان بده چطور مطمئن شدی کارت درست انجام شده است.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-group-sets-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      100,
+      100
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۱۰۰، PDF فیزیکی ۱۰۷؛ منبع نوشتاری پروژه گروه‌بندی شکل‌ها بر اساس تعداد مشخص را ثبت کرده است. PDF رسمی هنوز تصویری تطبیق نشده است."
+  },
+  "skillIds": [
+    "MA-G1-NUM-007",
+    "MA-G1-CNT-006"
+  ],
+  "objectiveFa": "کودک مجموعه‌ای از اشیای قابل شمارش را بر اساس تعداد هدف دسته‌بندی می‌کند، تعداد هر دسته را کنترل می‌کند و راهبرد جلوگیری از دوباره‌شماری را توضیح می‌دهد.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک مسئلهٔ گروه‌بندی را در موقعیتی آشنا می‌بیند و هدف کار را بیان می‌کند.",
+      "experienceFa": "در کارگاه، شکل‌های گوناگون روی میز پخش شده‌اند. قرار است آن‌ها را در دسته‌هایی با تعداد مشخص مرتب کنیم تا هیچ شکلی جا نماند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "در کارگاه، شکل‌های گوناگون روی میز پخش شده‌اند. قرار است آن‌ها را در دسته‌هایی با تعداد مشخص مرتب کنیم تا هیچ شکلی جا نماند.",
+      "childPromptFa": "به تصویر نگاه کن و بگو قرار است چه چیزی را مرتب کنیم.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به تصویر نگاه کن و بگو قرار است چه چیزی را مرتب کنیم.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "تجربهٔ فیزیکی",
+      "status": "draft",
+      "objectiveFa": "کودک با اشیای واقعی گروه‌بندی یا ساخت دسته را انجام می‌دهد.",
+      "experienceFa": "کارت‌های شکل، سینی‌های خالی، کارت عدد هدف ۲ تا ۱۰، کاغذ و مداد.",
+      "components": [
+        "PhysicalCountableObjects",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "کارت‌های شکل، سینی‌های خالی، کارت عدد هدف ۲ تا ۱۰، کاغذ و مداد.",
+      "childPromptFa": "کارت‌های شکل، سینی‌های خالی، کارت عدد هدف ۲ تا ۱۰، کاغذ و مداد.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "کارت‌های شکل، سینی‌های خالی، کارت عدد هدف ۲ تا ۱۰، کاغذ و مداد.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک رابطهٔ تعداد و دسته را با یک مدل دیداری ساده بازنمایی می‌کند.",
+      "experienceFa": "کارت‌ها ابتدا پراکنده‌اند؛ سپس هر دسته در یک قاب جدا قرار می‌گیرد و شمارش از یک نقطهٔ ثابت آغاز می‌شود.",
+      "components": [
+        "PhysicalGroupBoard",
+        "NumberCards",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "کارت‌ها ابتدا پراکنده‌اند؛ سپس هر دسته در یک قاب جدا قرار می‌گیرد و شمارش از یک نقطهٔ ثابت آغاز می‌شود.",
+      "childPromptFa": "به دسته‌ها نگاه کن و هر کدام را با شمارش کنترل کن.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به دسته‌ها نگاه کن و هر کدام را با شمارش کنترل کن.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک واژه‌ها و نمایش عددی متناسب با همین صفحه را با راهنمایی مربی به کار می‌برد.",
+      "experienceFa": "مربی فقط واژه‌های تعداد، دسته و گروه را به کار می‌برد؛ نماد ارزش مکانی یا عددهای دورقمی معرفی نمی‌شوند.",
+      "components": [
+        "PersianNumberCard",
+        "WordCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "مربی فقط واژه‌های تعداد، دسته و گروه را به کار می‌برد؛ نماد ارزش مکانی یا عددهای دورقمی معرفی نمی‌شوند.",
+      "childPromptFa": "مربی فقط واژه‌های تعداد، دسته و گروه را به کار می‌برد؛ نماد ارزش مکانی یا عددهای دورقمی معرفی نمی‌شوند.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "مربی فقط واژه‌های تعداد، دسته و گروه را به کار می‌برد؛ نماد ارزش مکانی یا عددهای دورقمی معرفی نمی‌شوند.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد آموخته‌شده را با نمونه‌های تازه و راهنمایی تدریجی تمرین می‌کند.",
+      "experienceFa": "با تعداد هدف‌های متفاوت دسته بساز؛ پس از هر دسته، اشیای شمرده‌شده را جدا کن تا دوباره شمرده نشوند.",
+      "components": [
+        "PhysicalCountableObjects",
+        "SortingTrays",
+        "HintCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "با تعداد هدف‌های متفاوت دسته بساز؛ پس از هر دسته، اشیای شمرده‌شده را جدا کن تا دوباره شمرده نشوند.",
+      "childPromptFa": "این بار خودت انجام بده؛ اگر لازم شد از راهنمای مربی کمک بگیر.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "این بار خودت انجام بده؛ اگر لازم شد از راهنمای مربی کمک بگیر.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک همان مفهوم را در زمینه‌ای تازه و بدون تقلید از چیدمان قبلی به کار می‌برد.",
+      "experienceFa": "همان راهبرد را با مداد، درپوش یا چینه اجرا کن؛ ظاهر اشیا را عوض کن اما هدف تعداد را ثابت نگه دار.",
+      "components": [
+        "TransferObjectSet",
+        "PaperWorkSample",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "همان راهبرد را با مداد، درپوش یا چینه اجرا کن؛ ظاهر اشیا را عوض کن اما هدف تعداد را ثابت نگه دار.",
+      "childPromptFa": "با وسایل تازه همین کار را انجام بده و راهبردت را توضیح بده.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ این مرحله Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "این مرحله برای یادگیری و بازخورد است و Attempt یا Progress دیجیتال تولید نمی‌کند.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "با وسایل تازه همین کار را انجام بده و راهبردت را توضیح بده.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار شواهد مشاهده‌پذیر را مرور می‌کند و خطاهای کودک را توصیفی ثبت می‌کند.",
+      "experienceFa": "آموزگار بررسی می‌کند آیا کودک تعداد هدف را رعایت می‌کند، همهٔ اشیا را دقیقاً یک‌بار می‌شمارد و راهبرد خود را توضیح می‌دهد؛ این شاهد کیفی است و امتیاز یا Mastery خودکار ندارد.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-007",
+        "MA-G1-CNT-006"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "دسته‌بندی مجموعه‌ها",
+      "narrativeFa": "آموزگار بررسی می‌کند آیا کودک تعداد هدف را رعایت می‌کند، همهٔ اشیا را دقیقاً یک‌بار می‌شمارد و راهبرد خود را توضیح می‌دهد؛ این شاهد کیفی است و امتیاز یا Mastery خودکار ندارد.",
+      "childPromptFa": "به مربی نشان بده چطور مطمئن شدی کارت درست انجام شده است.",
+      "hintFa": "اگر مطمئن نیستی، از ابتدا و با یک روش منظم دوباره بررسی کن.",
+      "successFeedbackFa": "آفرین؛ با دقت ساختی و راهت را توضیح دادی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ دسته‌ها را دوباره بررسی کن و با کمک مربی از ابتدا پیش برو.",
+      "misconceptionFa": "کودک ممکن است دسته‌ها را بر اساس رنگ یا شکل بسازد نه تعداد؛ یا یک شیء را دوبار بشمارد و شیء دیگری را جا بیندازد.",
+      "pedagogyNoteFa": "دسته‌بندی مجموعه‌ها؛ شاهد کیفی است و Mastery خودکار نمی‌سازد.",
+      "evidencePlanFa": "آموزگار بررسی می‌کند آیا کودک تعداد هدف را رعایت می‌کند، همهٔ اشیا را دقیقاً یک‌بار می‌شمارد و راهبرد خود را توضیح می‌دهد؛ این شاهد کیفی است و امتیاز یا Mastery خودکار ندارد.",
+      "interactionPlanFa": "دست‌ورزی فیزیکی با اشیای واقعی؛ هیچ پاسخ سنجشی به Runtime ارسال نمی‌شود.",
+      "audioScriptFa": "به مربی نشان بده چطور مطمئن شدی کارت درست انجام شده است.",
+      "accessibilityFa": "اشیای درشت و قابل گرفتن، امکان اشاره به‌جای گرفتن دقیق، دستور کوتاه فارسی، تمایز مستقل از رنگ، بدون زمان‌سنج و با امکان کمک مربی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
