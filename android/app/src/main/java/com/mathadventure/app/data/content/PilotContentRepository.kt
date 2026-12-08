@@ -285,6 +285,16 @@ class PilotContentRepository(
                 visualMode = promptData.optString("visualMode", "object_groups"),
                 questionFa = promptData.optString("questionFa", "دو دست را ببین و تعداد انگشتان را با هم بشمار."),
             )
+            "were_went_remained" -> ActivityPrompt.WereWentRemained(
+                storyTitleFa = promptData.getString("storyTitleFa"),
+                objectNameFa = promptData.getString("objectNameFa"),
+                objectAssetId = promptData.getString("objectAssetId"),
+                totalCount = promptData.getInt("totalCount"),
+                wentCount = promptData.getInt("wentCount"),
+                remainedCount = promptData.getInt("remainedCount"),
+                numberOptions = promptData.getJSONArray("numberOptions").intList(),
+                questionFa = promptData.getString("questionFa"),
+            )
             "remove_objects" -> ActivityPrompt.RemoveObjects(
                 totalCount = promptData.getInt("totalCount"),
                 removedCount = promptData.getInt("removedCount"),

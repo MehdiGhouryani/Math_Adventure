@@ -89,7 +89,7 @@ fun learningEngineChecks() {
     val expectedRendererIds = setOf(
         "count_objects", "trace_number", "make_quantity", "match_one_to_one", "shape_classify",
         "continue_pattern", "compare_sets", "number_neighbor", "combine_groups",
-        "remove_objects", "data_grid", "number_grid_complete", "number_columns", "number_bonds", "grid_pattern_continue", "shape_question", "symmetry_complete", "story_choice", "category_sort", "compare_lengths", "sort_lengths", "measure_length", "equality_symbol",
+        "were_went_remained", "remove_objects", "data_grid", "number_grid_complete", "number_columns", "number_bonds", "grid_pattern_continue", "shape_question", "symmetry_complete", "story_choice", "category_sort", "compare_lengths", "sort_lengths", "measure_length", "equality_symbol",
     )
     val actualRendererIds = ActivityRendererRegistry.all().map { it.rendererId }.toSet()
     check(actualRendererIds == expectedRendererIds) {

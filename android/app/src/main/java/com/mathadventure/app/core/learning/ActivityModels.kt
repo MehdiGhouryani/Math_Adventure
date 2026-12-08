@@ -120,6 +120,18 @@ sealed interface ActivityPrompt {
         val questionFa: String = "دو دست را ببین و تعداد انگشتان را با هم بشمار.",
     ) : ActivityPrompt
 
+    /** Three-frame subtraction story: were, went, remained; all three counts form one ordered answer. */
+    data class WereWentRemained(
+        val storyTitleFa: String,
+        val objectNameFa: String,
+        val objectAssetId: String,
+        val totalCount: Int,
+        val wentCount: Int,
+        val remainedCount: Int,
+        val numberOptions: List<Int>,
+        val questionFa: String,
+    ) : ActivityPrompt
+
     data class RemoveObjects(
         val totalCount: Int,
         val removedCount: Int,

@@ -260,6 +260,25 @@ fun feedbackEngineChecks() {
     check(fingerRemoval.kind == FeedbackKind.REMAINING_OBJECTS_REVIEW)
     check(fingerRemoval.titleFa.contains("انگشت") && fingerRemoval.strategyFa!!.contains("خم‌شده"))
 
+    val storySubtraction = FeedbackEngine.create(
+        task(
+            ActivityPrompt.WereWentRemained(
+                storyTitleFa = "برگ‌های باغچه",
+                objectNameFa = "برگ",
+                objectAssetId = "leaf.token",
+                totalCount = 8,
+                wentCount = 3,
+                remainedCount = 5,
+                numberOptions = (0..10).toList(),
+                questionFa = "چند برگ بودند، چند برگ رفتند و چند برگ ماندند؟",
+            ),
+            ExpectedAnswer.ExactChoice(setOf("8|3|5")),
+        ),
+        attempt(ActivityResponse.ExactChoice("8|5|3")),
+    )
+    check(storySubtraction.kind == FeedbackKind.STORY_SUBTRACTION_REVIEW)
+    check(storySubtraction.strategyFa!!.contains("رفتند") && storySubtraction.strategyFa!!.contains("ماندند"))
+
     val pointRemoval = FeedbackEngine.create(
         task(ActivityPrompt.RemoveObjects(4, 1, "grid.point", listOf(2, 3, 4)), ExpectedAnswer.NumericValue(setOf(3))),
         attempt(ActivityResponse.NumericValue(4)),

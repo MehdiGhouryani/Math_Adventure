@@ -490,6 +490,70 @@ class ActivityContentValidatorTest {
         assertTrue(errors.toString(), errors.any { it.contains("ده انگشت") })
     }
 
+
+    @Test
+    fun wereWentRemainedAcceptsTheThreeFrameEquationInStoryOrder() {
+        val prompt = ActivityPrompt.WereWentRemained(
+            storyTitleFa = "برگ‌های باغچه",
+            objectNameFa = "برگ",
+            objectAssetId = "leaf.token",
+            totalCount = 8,
+            wentCount = 3,
+            remainedCount = 5,
+            numberOptions = (0..10).toList(),
+            questionFa = "چند برگ بودند، چند برگ رفتند و چند برگ ماندند؟",
+        )
+        val errors = validate(
+            prompt,
+            ExpectedAnswer.ExactChoice(setOf("8|3|5")),
+            responseMode = "tap_sequence",
+            activitySections = listOf(14),
+        )
+        assertTrue(errors.toString(), errors.isEmpty())
+    }
+
+    @Test
+    fun wereWentRemainedRejectsSwappedWentAndRemainedValues() {
+        val prompt = ActivityPrompt.WereWentRemained(
+            storyTitleFa = "برگ‌های باغچه",
+            objectNameFa = "برگ",
+            objectAssetId = "leaf.token",
+            totalCount = 8,
+            wentCount = 3,
+            remainedCount = 5,
+            numberOptions = (0..10).toList(),
+            questionFa = "چند برگ بودند، چند برگ رفتند و چند برگ ماندند؟",
+        )
+        val errors = validate(
+            prompt,
+            ExpectedAnswer.ExactChoice(setOf("8|5|3")),
+            responseMode = "tap_sequence",
+            activitySections = listOf(14),
+        )
+        assertFalse(errors.isEmpty())
+    }
+
+    @Test
+    fun wereWentRemainedRejectsAStoryThatDoesNotConserveTheInitialCount() {
+        val prompt = ActivityPrompt.WereWentRemained(
+            storyTitleFa = "برگ‌های باغچه",
+            objectNameFa = "برگ",
+            objectAssetId = "leaf.token",
+            totalCount = 8,
+            wentCount = 3,
+            remainedCount = 4,
+            numberOptions = (0..10).toList(),
+            questionFa = "چند برگ بودند، چند برگ رفتند و چند برگ ماندند؟",
+        )
+        val errors = validate(
+            prompt,
+            ExpectedAnswer.ExactChoice(setOf("8|3|4")),
+            responseMode = "tap_sequence",
+            activitySections = listOf(14),
+        )
+        assertFalse(errors.isEmpty())
+    }
+
     private fun validate(
         prompt: ActivityPrompt,
         expected: ExpectedAnswer,

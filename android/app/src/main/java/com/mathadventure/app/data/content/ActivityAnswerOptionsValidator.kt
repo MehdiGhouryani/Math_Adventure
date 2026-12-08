@@ -79,6 +79,18 @@ internal object ActivityAnswerOptionsValidator {
                         errors += "پاسخ مورد انتظار فعالیت $activityId در گزینه‌ها وجود ندارد."
                     }
                 }
+                is ActivityPrompt.WereWentRemained -> {
+                    val orderedStory = "${prompt.totalCount}|${prompt.wentCount}|${prompt.remainedCount}"
+                    if (expected !is ExpectedAnswer.ExactChoice || expected.acceptedValues != setOf(orderedStory)) {
+                        errors += "پاسخ سه‌قاب $activityId باید به ترتیب «بودند، رفتند، ماندند» باشد."
+                    }
+                    if (expected is ExpectedAnswer.ExactChoice) {
+                        val values = expected.acceptedValues.flatMap { it.split("|").mapNotNull(String::toIntOrNull) }
+                        if (values.size != 3 || values.any { it !in prompt.numberOptions }) {
+                            errors += "هر سه مقدار قصهٔ $activityId باید در گزینه‌های عددی موجود باشند."
+                        }
+                    }
+                }
                 is ActivityPrompt.RemoveObjects -> {
                     val correct = prompt.totalCount - prompt.removedCount
                     if (expected !is ExpectedAnswer.NumericValue || expected.acceptedValues != setOf(correct)) {

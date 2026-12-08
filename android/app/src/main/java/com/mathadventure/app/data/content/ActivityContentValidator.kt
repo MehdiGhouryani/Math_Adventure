@@ -173,6 +173,7 @@ object ActivityContentValidator {
         is ActivityPrompt.MeasureLength -> "measure_length"
         is ActivityPrompt.NumberNeighbor -> "number_neighbor"
         is ActivityPrompt.CombineGroups -> "combine_groups"
+        is ActivityPrompt.WereWentRemained -> "were_went_remained"
         is ActivityPrompt.RemoveObjects -> "remove_objects"
         is ActivityPrompt.DataGrid -> "data_grid"
         is ActivityPrompt.NumberGridComplete -> "number_grid_complete"

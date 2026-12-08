@@ -152,6 +152,24 @@ internal object ActivityPromptStructureValidator {
                         (prompt.firstCount !in 1..9 || prompt.secondCount !in 1..9 || prompt.firstCount + prompt.secondCount !in 1..10)
                     ) errors += "مدل ده‌خانه‌ای در $activityId باید دو مقدار مثبت با مجموع حداکثر ۱۰ داشته باشد."
                 }
+                is ActivityPrompt.WereWentRemained -> {
+                    if (prompt.storyTitleFa.isBlank() || prompt.objectNameFa.isBlank() || prompt.questionFa.isBlank()) {
+                        errors += "عنوان قصه، نام شیء و پرسش سه‌قاب در $activityId نباید خالی باشند."
+                    }
+                    if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds) {
+                        errors += "دارایی شیء سه‌قاب $activityId پشتیبانی نمی‌شود."
+                    }
+                    if (prompt.totalCount !in 1..10 || prompt.wentCount !in 0..prompt.totalCount ||
+                        prompt.remainedCount !in 0..prompt.totalCount
+                    ) {
+                        errors += "تعدادهای سه‌قاب $activityId باید بین صفر تا ده و در محدودهٔ مقدار آغازین باشند."
+                    } else if (prompt.wentCount + prompt.remainedCount != prompt.totalCount) {
+                        errors += "در قصهٔ $activityId مجموع رفته‌ها و مانده‌ها باید برابر تعداد آغازین باشد."
+                    }
+                    if (prompt.numberOptions.size != 11 || prompt.numberOptions.toSet() != (0..10).toSet()) {
+                        errors += "گزینه‌های سه‌قاب $activityId باید دقیقاً عددهای صفر تا ده باشند."
+                    }
+                }
                 is ActivityPrompt.RemoveObjects -> {
                     if (prompt.objectAssetId !in ActivityPromptVisualContract.objectAssetIds - "grid.point") errors += "دارایی شیء ${prompt.objectAssetId} برای $activityId پشتیبانی نمی‌شود."
                     if (prompt.totalCount !in 0..20 || prompt.removedCount !in 0..prompt.totalCount) errors += "مقادیر تفریق $activityId نامعتبرند."

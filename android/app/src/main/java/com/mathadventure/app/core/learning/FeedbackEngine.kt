@@ -18,6 +18,7 @@ enum class FeedbackKind {
     NUMBER_DIRECTION_REVIEW,
     COMBINE_GROUPS_REVIEW,
     REMAINING_OBJECTS_REVIEW,
+    STORY_SUBTRACTION_REVIEW,
     DATA_REVIEW,
     SHAPE_REVIEW,
     STORY_MODEL_REVIEW,
@@ -236,6 +237,15 @@ object FeedbackEngine {
                     true,
                 )
             }
+
+            is ActivityPrompt.WereWentRemained -> FeedbackPresentation(
+                FeedbackKind.STORY_SUBTRACTION_REVIEW,
+                "سه قاب را به ترتیب بخوانیم",
+                authoredIncorrectFeedback,
+                "از کجا شروع کنیم؟",
+                "اول قاب «بودند» را بشمار؛ بعد قاب «رفتند» را پیدا کن و در پایان قاب «ماندند» را بشمار. عددها را به همین ترتیب در عبارت بنویس.",
+                true,
+            )
 
             is ActivityPrompt.RemoveObjects -> {
                 val isFingerModel = prompt.visualMode == "finger_subtraction"

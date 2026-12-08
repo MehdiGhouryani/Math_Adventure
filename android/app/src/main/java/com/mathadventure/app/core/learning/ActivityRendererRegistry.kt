@@ -24,6 +24,7 @@ object ActivityRendererRegistry {
         ActivityRendererDefinition("measure_length", setOf("tap_select"), setOf("numeric_value")),
         ActivityRendererDefinition("number_neighbor", setOf("tap_select"), setOf("numeric_value")),
         ActivityRendererDefinition("combine_groups", setOf("tap_select"), setOf("numeric_value")),
+        ActivityRendererDefinition("were_went_remained", setOf("tap_sequence"), setOf("exact_choice")),
         ActivityRendererDefinition("remove_objects", setOf("tap_select"), setOf("numeric_value")),
         ActivityRendererDefinition("data_grid", setOf("tap_select"), setOf("numeric_value")),
         ActivityRendererDefinition("number_grid_complete", setOf("tap_select"), setOf("numeric_value")),
