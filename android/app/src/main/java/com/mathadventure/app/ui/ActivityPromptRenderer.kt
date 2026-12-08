@@ -544,7 +544,16 @@ internal fun ActivityPromptRenderer(
                 }
             }
             is ActivityPrompt.RemoveObjects -> {
-                val removeQuestion = "${ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)} چندتا می‌ماند؟"
+                val removeDescription = if (prompt.visualMode == "finger_subtraction") {
+                    ActivityAccessibilityText.removedFingers(prompt.totalCount, prompt.removedCount)
+                } else {
+                    ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)
+                }
+                val removeQuestion = if (prompt.visualMode == "finger_subtraction") {
+                    "$removeDescription چند انگشت باز مانده؟"
+                } else {
+                    "$removeDescription چندتا می‌ماند؟"
+                }
                 if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "چندتا ماند؟", removeQuestion)
                 else Text(
                     removeQuestion,

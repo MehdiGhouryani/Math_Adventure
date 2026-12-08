@@ -40,6 +40,12 @@ object ActivityAccessibilityText {
         return "از ${totalCount.toPersianDigits()} مهره، ${removedCount.toPersianDigits()} مهره برداشته شده‌اند."
     }
 
+    /** Describes folded fingers without announcing how many remain (the answer). */
+    fun removedFingers(totalCount: Int, foldedCount: Int): String {
+        require(totalCount in 1..10 && foldedCount in 0..totalCount)
+        return "از ${totalCount.toPersianDigits()} انگشت، ${foldedCount.toPersianDigits()} انگشت خم شده‌اند."
+    }
+
     private fun Int.toPersianDigits(): String = toString().map { digit ->
         if (digit in '0'..'9') ('۰'.code + (digit - '0')).toChar() else digit
     }.joinToString(separator = "")

@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-finger-subtraction-001",
+  "noteFa": "صفحهٔ ۹۲ فقط آغاز بخش ۱۴ است و Activity سنجشی مستقلی برای آن ساخته نشده؛ چهار Activity صفحهٔ ۹۳ ابتدا مدل انگشتی بدون نماد و سپس نمایش با − و = را تمرین می‌کنند.",
+  "activities": [
+    {
+      "activityId": "g1-world3-finger-subtraction-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerSubtractionBoard",
+        "FingerAdditionHand",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "مدل 5 انگشت را می‌بیند، 2 انگشت خم‌شده را کنار می‌گذارد و تعداد انگشت‌های باز را بدون نماد تفریق می‌شمارد.",
+      "instruction": {
+        "textFa": "انگشت‌های خم‌شده را کنار بگذار و فقط انگشت‌های باز را بشمار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 5,
+          "removedCount": 2,
+          "assetId": "token.default",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "finger_subtraction",
+          "showEquation": false
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a1-h1",
+          "level": 1,
+          "textFa": "اول همهٔ انگشت‌های بالا را ببین."
+        },
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a1-h2",
+          "level": 2,
+          "textFa": "دو انگشت خم‌شده را نشمار؛ بقیه را یکی‌یکی بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تعداد انگشت‌های باز را درست شمردی.",
+        "incorrectTextFa": "انگشت‌های خم‌شده را کنار بگذار و دوباره انگشت‌های باز را بشمار.",
+        "explanationFa": "مدل انگشتی نشان می‌دهد چه تعداد از انگشت‌های بالا خم شده‌اند؛ فقط انگشت‌های باز باقی می‌مانند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_subtraction_visual_model",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          93
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۳ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، خم‌کردن انگشت‌ها و سپس معرفی نماد تفریق را نشان می‌دهد. سناریوها و اعداد این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-finger-subtraction-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerSubtractionBoard",
+        "FingerAdditionHand",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "مدل 5 انگشت را می‌بیند، 1 انگشت خم‌شده را کنار می‌گذارد و رابطهٔ تفریق را با نمادهای − و = می‌خواند.",
+      "instruction": {
+        "textFa": "علامت − را بخوان؛ یک انگشت را از پنج انگشت کم کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 5,
+          "removedCount": 1,
+          "assetId": "token.default",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "finger_subtraction",
+          "showEquation": true
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a2-h1",
+          "level": 1,
+          "textFa": "عدد اول تعداد انگشت‌های آغازین است."
+        },
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a2-h2",
+          "level": 2,
+          "textFa": "عدد دوم تعداد انگشت‌های خم‌شده است؛ فقط انگشت‌های باز را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تعداد انگشت‌های باز را درست شمردی.",
+        "incorrectTextFa": "انگشت‌های خم‌شده را کنار بگذار و دوباره انگشت‌های باز را بشمار.",
+        "explanationFa": "علامت − نشان می‌دهد تعدادی را از مقدار آغازین برمی‌داریم؛ جواب تعداد باقی‌مانده است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_subtraction_with_symbol",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          93
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۳ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، خم‌کردن انگشت‌ها و سپس معرفی نماد تفریق را نشان می‌دهد. سناریوها و اعداد این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-finger-subtraction-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerSubtractionBoard",
+        "FingerAdditionHand",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "مدل 7 انگشت را می‌بیند، 3 انگشت خم‌شده را کنار می‌گذارد و رابطهٔ تفریق را با نمادهای − و = می‌خواند.",
+      "instruction": {
+        "textFa": "هفت انگشت را ببین، سه انگشت خم‌شده را کنار بگذار و پاسخ را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 7,
+          "removedCount": 3,
+          "assetId": "token.default",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "finger_subtraction",
+          "showEquation": true
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a3-h1",
+          "level": 1,
+          "textFa": "ابتدا پنج انگشت دست اول را بشمار؛ سپس دست دوم را هم ببین."
+        },
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a3-h2",
+          "level": 2,
+          "textFa": "سه انگشت خم‌شده را کنار بگذار؛ انگشت‌های باز باقی می‌مانند."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تعداد انگشت‌های باز را درست شمردی.",
+        "incorrectTextFa": "انگشت‌های خم‌شده را کنار بگذار و دوباره انگشت‌های باز را بشمار.",
+        "explanationFa": "می‌توانی تعداد انگشت‌های باز را بشماری و با عبارت تفریق کنترل کنی."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_subtraction_with_symbol",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          93
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۳ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، خم‌کردن انگشت‌ها و سپس معرفی نماد تفریق را نشان می‌دهد. سناریوها و اعداد این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-finger-subtraction-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "FingerSubtractionBoard",
+        "FingerAdditionHand",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "مدل 8 انگشت را می‌بیند، 4 انگشت خم‌شده را کنار می‌گذارد و رابطهٔ تفریق را با نمادهای − و = می‌خواند.",
+      "instruction": {
+        "textFa": "هر دو دست را بررسی کن؛ چهار انگشت خم‌شده را نشمار و تعداد بازها را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 8,
+          "removedCount": 4,
+          "assetId": "token.default",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "finger_subtraction",
+          "showEquation": true
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a4-h1",
+          "level": 1,
+          "textFa": "هشت انگشت روی دو دست پخش شده‌اند."
+        },
+        {
+          "hintId": "g1-world3-finger-subtraction-001-a4-h2",
+          "level": 2,
+          "textFa": "چهار انگشت خم‌شده را کنار بگذار و فقط بقیه را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ تعداد انگشت‌های باز را درست شمردی.",
+        "incorrectTextFa": "انگشت‌های خم‌شده را کنار بگذار و دوباره انگشت‌های باز را بشمار.",
+        "explanationFa": "دو دست با هم هشت انگشت دارند؛ پس از خم‌کردن چهار انگشت، تعداد انگشت‌های باز را می‌خوانیم."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "finger_subtraction_with_symbol",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          93
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۳ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، خم‌کردن انگشت‌ها و سپس معرفی نماد تفریق را نشان می‌دهد. سناریوها و اعداد این Activityها تألیفی محصول‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}

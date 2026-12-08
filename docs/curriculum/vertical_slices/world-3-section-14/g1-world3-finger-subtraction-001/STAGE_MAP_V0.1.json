@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-finger-subtraction-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      14
+    ],
+    "printedPages": [
+      92,
+      93
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۹۲ آغاز بخش ۱۴ است و به‌تنهایی Activity سنجشی تازه‌ای نمی‌سازد. صفحهٔ چاپی ۹۳ مدل خم‌کردن انگشت‌ها و معرفی نماد تفریق را پوشش می‌دهد؛ راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ برای طراحی اولیه بررسی شده است. PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-SUB-002"
+  ],
+  "objectiveFa": "کودک تعداد انگشت‌های آغازین را می‌بیند، انگشت‌های خم‌شده را کنار می‌گذارد و ابتدا باقی‌مانده را با مدل دیداری می‌شمارد؛ سپس همان رابطه را با نمادهای − و = بازنمایی می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "آغاز بخش و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک با موضوع کم‌شدن آشنا می‌شود، بدون آنکه نماد تفریق پیش از تجربهٔ عینی معرفی شود.",
+      "experienceFa": "صفحهٔ ۹۲ به‌عنوان صفحهٔ آغاز بخش ۱۴ دیده می‌شود؛ آموزگار دربارهٔ کم‌شدن تعداد و آنچه باقی می‌ماند گفت‌وگو می‌کند. داستان «بود/رفت/ماند» تا صفحهٔ ۹۴ نگه داشته می‌شود.",
+      "components": [
+        "SectionOpeningScene",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "وقتی چندتا را کنار می‌گذاریم چه می‌ماند؟",
+      "narrativeFa": "گاهی چند چیز را برمی‌داریم یا کنار می‌گذاریم؛ بعد می‌توانیم ببینیم چه تعداد باقی مانده است.",
+      "childPromptFa": "چطور می‌توانیم تعداد باقی‌مانده را پیدا کنیم؟",
+      "hintFa": "اول تعداد آغازین را ببین و بعد مقدار برداشته‌شده را مشخص کن.",
+      "successFeedbackFa": "خوب است؛ پرسش دربارهٔ مقدار باقی‌مانده را فهمیدی.",
+      "gentleCorrectionFa": "هنوز لازم نیست علامتی بنویسی؛ اول با انگشت‌ها تجربه کن.",
+      "misconceptionFa": "کودک ممکن است نماد تفریق را پیش از درک عمل برداشتن حفظ کند.",
+      "pedagogyNoteFa": "صفحهٔ ۹۲ صرفاً آغاز بخش است؛ Story تازهٔ «بود/رفت/ماند» به صفحهٔ ۹۴ تعلق دارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "گفت‌وگوی کوتاه و نگاه به عنوان/تصویر آغاز بخش؛ بدون انتخاب عدد.",
+      "audioScriptFa": "امروز می‌خواهیم ببینیم وقتی چندتا را کنار می‌گذاریم، چندتا باقی می‌ماند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی با انگشت‌های واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با بالا نگه‌داشتن و خم‌کردن انگشت‌ها، مقدار آغازین و مقدار برداشته‌شده را از هم جدا می‌کند.",
+      "experienceFa": "دانش‌آموز چند انگشت را بالا می‌گیرد؛ سپس به تعداد گفته‌شده انگشت‌ها را خم می‌کند و انگشت‌های باز را می‌شمارد. این تجربه واقعی با دست کودک انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
+      "components": [
+        "PhysicalHands",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "انگشت‌ها را بالا ببر و چندتا را خم کن",
+      "narrativeFa": "اول همهٔ انگشت‌های آغازین را ببین؛ بعد به تعداد خواسته‌شده آن‌ها را خم کن.",
+      "childPromptFa": "چند انگشت هنوز باز هستند؟",
+      "hintFa": "انگشت‌های خم‌شده را کنار بگذار و فقط بازها را بشمار.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دست خودت پیدا کردی.",
+      "gentleCorrectionFa": "از ابتدا بشمار و هر انگشت را فقط یک بار حساب کن.",
+      "misconceptionFa": "کودک ممکن است انگشت‌های خم‌شده را هم دوباره بشمارد.",
+      "pedagogyNoteFa": "دست‌ورزی واقعی پیش از نمایش نمادها انجام می‌شود؛ پاسخ فیزیکی جدا از Attempt دیجیتال است.",
+      "evidencePlanFa": "مشاهدهٔ کیفی آموزگار؛ بدون ثبت Attempt.",
+      "interactionPlanFa": "بالا بردن و خم‌کردن انگشت‌های واقعی؛ بدون Tap یا ذخیره.",
+      "audioScriptFa": "انگشت‌ها را بالا ببر؛ چندتا را خم کن؛ حالا فقط بازها را بشمار.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری بدون نماد",
+      "status": "draft",
+      "objectiveFa": "کودک در مدل پنج‌انگشتی، دو انگشت خم‌شده را کنار می‌گذارد و سه انگشت باز را می‌شمارد.",
+      "experienceFa": "برد دیداری یک دست را با پنج انگشت آغازین نشان می‌دهد؛ انگشت‌های خم‌شده کوتاه و کم‌رنگ می‌شوند. در این Activity هنوز عبارت یا نماد تفریق نمایش داده نمی‌شود.",
+      "components": [
+        "FingerSubtractionBoard",
+        "FingerAdditionHand",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-subtraction-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-subtraction-001-a1",
+          "role": "مدل 5 انگشت را می‌بیند، 2 انگشت خم‌شده را کنار می‌گذارد و تعداد انگشت‌های باز را بدون نماد تفریق می‌شمارد.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "فقط انگشت‌های باز را بشمار",
+      "narrativeFa": "دو انگشت خم شده‌اند؛ آن‌ها را نشمار و بقیه را یکی‌یکی بشمار.",
+      "childPromptFa": "چند انگشت باز مانده است؟",
+      "hintFa": "به رنگ و بلندی انگشت‌ها نگاه کن.",
+      "successFeedbackFa": "تعداد انگشت‌های باز را درست شمردی.",
+      "gentleCorrectionFa": "خم‌شده‌ها را کنار بگذار و فقط بازها را بشمار.",
+      "misconceptionFa": "اشتباه گرفتن تعداد خم‌شده با تعداد باقی‌مانده.",
+      "pedagogyNoteFa": "نماد − و = در این مرحله پنهان است؛ فقط مدل انگشتی و شمارش باقی‌مانده دیده می‌شود.",
+      "evidencePlanFa": "انتخاب عدد باقی‌مانده و استفاده از راهنمایی ثبت می‌شود.",
+      "interactionPlanFa": "برد انگشتی؛ بدون نمایش عبارت تفریق.",
+      "audioScriptFa": "دو انگشت خم شده‌اند؛ چند انگشت باز مانده است؟",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "معرفی علامت منها",
+      "status": "draft",
+      "objectiveFa": "کودک مدل انگشتی را به عبارت ۵ − ۱ = ؟ پیوند می‌دهد و معنی علامت منها را در عمل برداشتن می‌بیند.",
+      "experienceFa": "همان برد انگشتی نمایش داده می‌شود؛ این‌بار عبارت تفریق با علامت − و = نیز کنار مدل دیده می‌شود.",
+      "components": [
+        "FingerSubtractionBoard",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-subtraction-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-subtraction-001-a2",
+          "role": "مدل 5 انگشت را می‌بیند، 1 انگشت خم‌شده را کنار می‌گذارد و رابطهٔ تفریق را با نمادهای − و = می‌خواند.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "علامت − یعنی چندتا را کم کنیم",
+      "narrativeFa": "پنج انگشت بالا بود؛ یک انگشت را خم کردیم. علامت − نشان می‌دهد یک انگشت را از پنج تا کم می‌کنیم.",
+      "childPromptFa": "۵ − ۱ چند می‌شود؟",
+      "hintFa": "علامت − را «منهای» بخوان؛ انگشت خم‌شده را از شمارش بیرون بگذار.",
+      "successFeedbackFa": "رابطهٔ مدل انگشتی و عبارت تفریق را درست دیدی.",
+      "gentleCorrectionFa": "اول پنج انگشت را بشمار، بعد یکی را کنار بگذار.",
+      "misconceptionFa": "ممکن است کودک عدد برداشته‌شده را به‌عنوان باقی‌مانده انتخاب کند.",
+      "pedagogyNoteFa": "نماد − فقط پس از تجربهٔ انگشتی وارد می‌شود؛ هیچ مسئلهٔ داستانی چندمرحله‌ای در اینجا اضافه نمی‌شود.",
+      "evidencePlanFa": "پاسخ عددی به عبارت ۵ − ۱، به‌همراه استفاده از Hint ثبت می‌شود.",
+      "interactionPlanFa": "مدل انگشتی به‌همراه عبارت نمادین؛ پاسخ عددی.",
+      "audioScriptFa": "پنج منهای یک؛ یعنی یک انگشت را از پنج انگشت کنار می‌گذاریم.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک با دو دست و مدل انگشتی، ۷ − ۳ را به کمک تدریجی حل می‌کند.",
+      "experienceFa": "دو دست هفت انگشت را نشان می‌دهند؛ سه انگشت خم شده‌اند و کودک انگشت‌های باز را می‌شمارد.",
+      "components": [
+        "FingerSubtractionBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-subtraction-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-subtraction-001-a3",
+          "role": "مدل 7 انگشت را می‌بیند، 3 انگشت خم‌شده را کنار می‌گذارد و رابطهٔ تفریق را با نمادهای − و = می‌خواند.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "حالا هفت منهای سه را حل کن",
+      "narrativeFa": "عدد آغازین روی دو دست پخش شده است؛ سه انگشت را خم کن و بقیه را بشمار.",
+      "childPromptFa": "چند انگشت باز مانده است؟",
+      "hintFa": "دست اول پنج انگشت دارد؛ سپس انگشت‌های دست دوم را هم ببین.",
+      "successFeedbackFa": "خوب است؛ هر دو دست را درست شمردی.",
+      "gentleCorrectionFa": "سه انگشت خم‌شده را کنار بگذار؛ بازها را دوباره بشمار.",
+      "misconceptionFa": "نادیده‌گرفتن دست دوم یا شمردن انگشت‌های خم‌شده.",
+      "pedagogyNoteFa": "تمرین از یک دست به دو دست گسترش پیدا می‌کند اما مجموع از ده بیشتر نمی‌شود.",
+      "evidencePlanFa": "پاسخ عددی، درستی و Hint ثبت می‌شود.",
+      "interactionPlanFa": "دو دست، انگشت‌های خم‌شده و عبارت ۷ − ۳ = ؟.",
+      "audioScriptFa": "هفت انگشت را ببین؛ سه انگشت را خم کن؛ چندتا باز می‌ماند؟",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک با همان راهبرد، ۸ − ۴ را با دو دست حل می‌کند و عبارت تفریق را می‌خواند.",
+      "experienceFa": "هشت انگشت آغازین روی دو دست نشان داده می‌شوند؛ چهار انگشت خم شده‌اند و کودک تعداد بازها را مستقل‌تر می‌شمارد.",
+      "components": [
+        "FingerSubtractionBoard",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-finger-subtraction-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-finger-subtraction-001-a4",
+          "role": "مدل 8 انگشت را می‌بیند، 4 انگشت خم‌شده را کنار می‌گذارد و رابطهٔ تفریق را با نمادهای − و = می‌خواند.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "هشت منهای چهار را کامل کن",
+      "narrativeFa": "این‌بار چهار انگشت خم شده‌اند؛ فقط انگشت‌های باز را بشمار.",
+      "childPromptFa": "۸ − ۴ چند می‌شود؟",
+      "hintFa": "هر دو دست را ببین؛ ممکن است انگشت‌های خم‌شده در هر دو دست باشند.",
+      "successFeedbackFa": "آفرین؛ مدل دو دست و عبارت تفریق را با هم به کار بردی.",
+      "gentleCorrectionFa": "از دست اول شروع کن و بعد سراغ دست دوم برو.",
+      "misconceptionFa": "ممکن است مقدار انگشت‌های خم‌شده در دو دست با یکدیگر اشتباه شود.",
+      "pedagogyNoteFa": "مجموع از ده بیشتر نمی‌شود؛ ارزش مکانی یا تفریق چندمرحله‌ای وارد نشده است.",
+      "evidencePlanFa": "پاسخ نهایی و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "مدل انگشتی دو دست به همراه ۸ − ۴ = ؟.",
+      "audioScriptFa": "هشت منهای چهار؛ تعداد انگشت‌های باز را پیدا کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "کودک توضیح می‌دهد علامت منها چه عملی را نشان می‌دهد و چرا انگشت‌های خم‌شده از شمارش بیرون می‌آیند.",
+      "experienceFa": "آموزگار مدل انگشتی و عبارت تفریق را کنار هم مرور می‌کند و از کودک می‌خواهد توضیح دهد کدام انگشت‌ها شمرده می‌شوند.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "مدل انگشتی و علامت منها را مرور کن",
+      "narrativeFa": "ابتدا انگشت‌ها بالا بودند؛ چندتا خم شدند و بقیه باز ماندند.",
+      "childPromptFa": "علامت − چه چیزی را از تعداد آغازین کم می‌کند؟",
+      "hintFa": "به انگشت‌های خم‌شده و عبارت ۵ − ۱ نگاه کن.",
+      "successFeedbackFa": "معنی کم‌کردن را با مدل انگشتی توضیح دادی.",
+      "gentleCorrectionFa": "مدل دست را دوباره ببین و بازها را از خم‌شده‌ها جدا کن.",
+      "misconceptionFa": "یک پاسخ عددی درست به‌تنهایی معنی نماد − را ثابت نمی‌کند.",
+      "pedagogyNoteFa": "مرور شواهد جای مشاهدهٔ آموزگار را نمی‌گیرد و Mastery خودکار ایجاد نمی‌کند.",
+      "evidencePlanFa": "چهار Activity مرور می‌شوند؛ توانایی پیوند مدل دیداری و نماد به‌صورت کیفی بررسی می‌شود.",
+      "interactionPlanFa": "مرور پاسخ‌های ذخیره‌شده و گفت‌وگوی کوتاه با آموزگار.",
+      "audioScriptFa": "بگو کدام انگشت‌ها را کنار گذاشتیم و کدام انگشت‌ها باقی ماندند.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برچسب TalkBack برای دو دست و تعداد انگشت‌های باز/خم‌شده؛ هدف لمس حداقل ۴۸dp؛ بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
