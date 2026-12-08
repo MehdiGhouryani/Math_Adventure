@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page103-ten-and-some-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      15
+    ],
+    "printedPages": [
+      103,
+      103
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ چاپی ۱۰۳، PDF فیزیکی ۱۱۰؛ منبع ثانویهٔ صفحه‌به‌صفحه، جدول ده‌تایی/یکی با میله و چینه و تمرین «ده و چند» برای ۱۱ تا ۱۹ را گزارش می‌کند. PDF رسمی و راهنمای معلم هنوز تصویری تطبیق نشده‌اند؛ این Slice صرفاً Candidate است."
+  },
+  "skillIds": [
+    "MA-G1-NUM-008"
+  ],
+  "objectiveFa": "کودک عددهای ۱۱ تا ۱۹ را با یک ده‌تایی و چند یکی می‌سازد، در جدول ده‌تایی/یکی قرار می‌دهد و با توضیح رابطهٔ مدل و عدد می‌خواند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک تفاوت یک دستهٔ ده‌تایی کامل و چند شیء باقی‌مانده را می‌بیند و می‌فهمد که مقدار می‌تواند «ده و چند» باشد.",
+      "experienceFa": "یک بستهٔ ده‌تایی و تعدادی چینهٔ تکی روی میز است؛ کودک ابتدا یک ده‌تایی کامل را تشخیص می‌دهد و سپس یکی‌ها را مشاهده می‌کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "یک بستهٔ ده‌تایی و تعدادی چینهٔ تکی روی میز است؛ کودک ابتدا یک ده‌تایی کامل را تشخیص می‌دهد و سپس یکی‌ها را مشاهده می‌کند.",
+      "childPromptFa": "چه چیزی یک دستهٔ ده‌تایی است و چه چیزهایی یکی‌های اضافه‌اند؟",
+      "hintFa": "اول بستهٔ ده‌تایی را پیدا کن؛ سپس فقط چینه‌های تکی را بشمار.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "ممکن است کودک ده شیء بسته را دوباره یکی‌یکی بشمارد و مقدار را دوبار حساب کند.",
+      "pedagogyNoteFa": "دست‌ورزی و ثبت کاغذی است؛ Activity یا Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "تمرین فیزیکی است و هیچ شاهد دیجیتال برای مهارت ایجاد نمی‌کند.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "چه چیزی یک دستهٔ ده‌تایی است و چه چیزهایی یکی‌های اضافه‌اند؟",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک یک ده‌تایی کامل را کنار ۱ تا ۹ چینهٔ تکی قرار می‌دهد و مقدار را می‌سازد.",
+      "experienceFa": "یک دستهٔ بسته‌شدهٔ ده‌تایی و کارت‌های چینهٔ تکی در اختیار کودک است؛ در هر بار ساخت فقط یک ده‌تایی و چند یکی استفاده می‌شود.",
+      "components": [
+        "PhysicalManipulative",
+        "PaperWorkSample",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "یک دستهٔ بسته‌شدهٔ ده‌تایی و کارت‌های چینهٔ تکی در اختیار کودک است؛ در هر بار ساخت فقط یک ده‌تایی و چند یکی استفاده می‌شود.",
+      "childPromptFa": "یک ده‌تایی بساز و چند یکی به کنار آن اضافه کن.",
+      "hintFa": "بستهٔ ده‌تایی را باز نکن؛ چینه‌های تکی را جداگانه بشمار.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "ممکن است کودک چینه‌های تکی را داخل بستهٔ ده‌تایی حساب کند یا دو بسته بسازد.",
+      "pedagogyNoteFa": "دست‌ورزی و ثبت کاغذی است؛ Activity یا Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "تمرین فیزیکی است و هیچ شاهد دیجیتال برای مهارت ایجاد نمی‌کند.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "یک ده‌تایی بساز و چند یکی به کنار آن اضافه کن.",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک میلهٔ ده‌تایی و چینه‌های تکی را در دو ستون جدول ارزش مکانی بازنمایی می‌کند.",
+      "experienceFa": "مربی جدول کاغذی دو ستونی «ده‌تایی» و «یکی» را نشان می‌دهد؛ یک میله در ستون ده‌تایی و چینه‌های مجزا در ستون یکی قرار می‌گیرند.",
+      "components": [
+        "PhysicalWorksheet",
+        "VisualModel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "مربی جدول کاغذی دو ستونی «ده‌تایی» و «یکی» را نشان می‌دهد؛ یک میله در ستون ده‌تایی و چینه‌های مجزا در ستون یکی قرار می‌گیرند.",
+      "childPromptFa": "میله در کدام ستون قرار می‌گیرد؟ چینه‌های تکی را کجا می‌گذاریم؟",
+      "hintFa": "هر میله یک ده‌تایی است؛ هر چینهٔ تنها یک یکی است.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "ممکن است کودک میله را یک یکی حساب کند یا چینه‌های تکی را در ستون ده‌تایی بگذارد.",
+      "pedagogyNoteFa": "دست‌ورزی و ثبت کاغذی است؛ Activity یا Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "تمرین فیزیکی است و هیچ شاهد دیجیتال برای مهارت ایجاد نمی‌کند.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "میله در کدام ستون قرار می‌گیرد؟ چینه‌های تکی را کجا می‌گذاریم؟",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و قاعدهٔ ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک مقدار ساخته‌شده را به زبان «ده و چند» می‌خواند و ارتباط آن را با جدول بیان می‌کند.",
+      "experienceFa": "کودک ابتدا می‌گوید یک ده‌تایی و چند یکی دارد، سپس نام عدد متناظر را با راهنمایی آموزگار بیان می‌کند؛ دامنه فقط ۱۱ تا ۱۹ است.",
+      "components": [
+        "ConceptCard",
+        "PlaceValueChartPaper",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_conversation"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "کودک ابتدا می‌گوید یک ده‌تایی و چند یکی دارد، سپس نام عدد متناظر را با راهنمایی آموزگار بیان می‌کند؛ دامنه فقط ۱۱ تا ۱۹ است.",
+      "childPromptFa": "این مقدار «ده و چند» است؟ چند یکی کنار ده‌تایی داریم؟",
+      "hintFa": "ده‌تایی را جدا بگو و بعد تعداد یکی‌ها را اضافه کن.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "ممکن است کودک نام عدد را با تعداد یکی‌ها اشتباه بگیرد یا ترتیب واژه‌ها را عوض کند.",
+      "pedagogyNoteFa": "دست‌ورزی و ثبت کاغذی است؛ Activity یا Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "تمرین فیزیکی است و هیچ شاهد دیجیتال برای مهارت ایجاد نمی‌کند.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "این مقدار «ده و چند» است؟ چند یکی کنار ده‌تایی داریم؟",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک چند نمایش فیزیکی در بازهٔ ۱۱ تا ۱۹ را به جدول ده‌تایی/یکی و نام عدد پیوند می‌دهد.",
+      "experienceFa": "آموزگار کارت‌های عدد و مدل‌های میله/چینه را یکی‌یکی ارائه می‌کند؛ کودک با شمارش چینه‌های تنها، ستون‌ها را کامل می‌کند.",
+      "components": [
+        "PhysicalWorksheet",
+        "HintPanel",
+        "FeedbackPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "آموزگار کارت‌های عدد و مدل‌های میله/چینه را یکی‌یکی ارائه می‌کند؛ کودک با شمارش چینه‌های تنها، ستون‌ها را کامل می‌کند.",
+      "childPromptFa": "برای این مدل، یک ده‌تایی و چند یکی را در جدول نشان بده.",
+      "hintFa": "قبل از انتخاب نام عدد، تعداد چینه‌های تنها را دوباره کنترل کن.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "ممکن است کودک عدد را از حفظ انتخاب کند بدون آنکه مقدار یکی‌ها را بشمارد.",
+      "pedagogyNoteFa": "دست‌ورزی و ثبت کاغذی است؛ Activity یا Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "تمرین فیزیکی است و هیچ شاهد دیجیتال برای مهارت ایجاد نمی‌کند.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "برای این مدل، یک ده‌تایی و چند یکی را در جدول نشان بده.",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک با مدل تازه و بدون راهنمایی مرحله‌به‌مرحله، تعداد یکی‌ها را می‌شمارد و عدد ۱۱ تا ۱۹ را می‌خواند.",
+      "experienceFa": "یک نمایش تازه با یک میلهٔ ده‌تایی و تعداد متفاوتی چینه ارائه می‌شود؛ کودک جدول و نام عدد را مستقل کامل می‌کند.",
+      "components": [
+        "NewPhysicalWorksheet",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "یک نمایش تازه با یک میلهٔ ده‌تایی و تعداد متفاوتی چینه ارائه می‌شود؛ کودک جدول و نام عدد را مستقل کامل می‌کند.",
+      "childPromptFa": "این مدل تازه چه عددی را نشان می‌دهد؟ توضیح بده از کجا فهمیدی.",
+      "hintFa": "یک ده‌تایی ثابت است؛ تعداد چینه‌های تنها را دوباره بشمار.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "ممکن است کودک فقط شکل ظاهری مدل قبلی را به خاطر بسپارد و تعداد جدید را نبیند.",
+      "pedagogyNoteFa": "دست‌ورزی و ثبت کاغذی است؛ Activity یا Attempt دیجیتال تولید نمی‌کند.",
+      "evidencePlanFa": "تمرین فیزیکی است و هیچ شاهد دیجیتال برای مهارت ایجاد نمی‌کند.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "این مدل تازه چه عددی را نشان می‌دهد؟ توضیح بده از کجا فهمیدی.",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "شاهد یادگیری و مرور آموزگار",
+      "status": "draft",
+      "objectiveFa": "آموزگار می‌سنجد آیا کودک یک ده‌تایی را از یکی‌ها جدا می‌کند، مقدارهای ۱۱ تا ۱۹ را می‌خواند و دلیل خود را توضیح می‌دهد.",
+      "experienceFa": "کودک یک مدل را می‌سازد، جدول را کامل می‌کند و عدد را با عبارت «یک ده‌تایی و ... یکی» توضیح می‌دهد؛ این شاهد کیفی و Draft است.",
+      "components": [
+        "EducatorObservationNote",
+        "PaperWorkSample"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-008"
+      ],
+      "activityRoles": [],
+      "interaction": {
+        "mode": "educator_observation"
+      },
+      "hookTitleFa": "ده و چند با یک ده‌تایی",
+      "narrativeFa": "کودک یک مدل را می‌سازد، جدول را کامل می‌کند و عدد را با عبارت «یک ده‌تایی و ... یکی» توضیح می‌دهد؛ این شاهد کیفی و Draft است.",
+      "childPromptFa": "به آموزگار نشان بده عدد از کدام ده‌تایی و چند یکی ساخته شده است.",
+      "hintFa": "اگر پاسخ اشتباه شد، به مدل برگرد و ده‌تایی و یکی‌ها را جداگانه بشمار.",
+      "successFeedbackFa": "آفرین؛ یک ده‌تایی را جدا کردی و یکی‌ها را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ به میلهٔ ده‌تایی و چینه‌های تنها برگرد و هر بخش را جداگانه بررسی کن.",
+      "misconceptionFa": "پاسخ عددی درست بدون تفکیک ده‌تایی و یکی‌ها، شاهد کافی برای درک ارزش مکانی نیست.",
+      "pedagogyNoteFa": "این مرحله مرور کیفی است؛ Attempt، Progress یا Mastery دیجیتال ایجاد نمی‌کند.",
+      "evidencePlanFa": "آموزگار از ساخت مدل، تکمیل جدول و توضیح شفاهی شاهد کیفی می‌گیرد؛ هیچ امتیاز یا آستانهٔ خودکار ندارد.",
+      "interactionPlanFa": "اجرای حضوری با میلهٔ ده‌تایی/بستهٔ ده‌تایی، چینهٔ تکی و جدول کاغذی؛ بدون Tap/Drag یا ارسال به Runtime.",
+      "audioScriptFa": "به آموزگار نشان بده عدد از کدام ده‌تایی و چند یکی ساخته شده است.",
+      "accessibilityFa": "مواد درشت و قابل لمس؛ امکان اشاره به‌جای گرفتن دقیق؛ جدول با عنوان متنی و نماد بصری هم‌زمان؛ تمایز غیرمتکی به رنگ تنها؛ بدون زمان‌سنج.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
