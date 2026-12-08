@@ -73,8 +73,11 @@ def main() -> None:
         fail("Number-bond StageMap must cap totals at ten and preserve sequence order")
     if "(۰، عدد هدف)" not in stages[2].get("experienceFa", "") or "(عدد هدف، ۰)" not in stages[2].get("experienceFa", ""):
         fail("Visual Model must explicitly retain both zero-start and zero-end rows")
-    if "صفر" not in stages[1].get("experienceFa", "") or "Attempt دیجیتال" not in stages[1].get("experienceFa", ""):
+    hands_on = stages[1]
+    if "صفر" not in hands_on.get("experienceFa", "") or "Attempt دیجیتال ثبت نمی‌شود" not in hands_on.get("experienceFa", ""):
         fail("Hands-on bead manipulation must stay separate from digital attempts")
+    if hands_on.get("interaction", {}).get("mode") != "offline_manipulative" or hands_on.get("activityIds"):
+        fail("Hands-on must remain offline and must not map to a scored Activity")
 
     activities = candidate.get("activities", [])
     by_id = {x.get("activityId"): x for x in activities}
