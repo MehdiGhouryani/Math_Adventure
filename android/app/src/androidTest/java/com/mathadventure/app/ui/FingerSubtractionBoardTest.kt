@@ -2,7 +2,6 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -62,6 +61,6 @@ class FingerSubtractionBoardTest {
 
         composeRule.onNodeWithContentDescription("دست اول، ۵ انگشت بالا").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("دست دوم، ۰ انگشت باز و ۳ انگشت خم‌شده").assertIsDisplayed()
-        composeRule.onNodeWithText("۸ − ۳ = ؟").assertDoesNotExist()
+        composeRule.onNodeWithText("انگشت‌های خم‌شده را کنار بگذار؛ فقط انگشت‌های باز را بشمار.").assertIsDisplayed()
     }
 }
