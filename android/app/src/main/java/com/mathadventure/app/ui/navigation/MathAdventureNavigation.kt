@@ -92,6 +92,7 @@ internal object AppRoute {
     const val LESSON_INTRO = "lesson-intro"
     const val LESSON_COMPLETE = "lesson-complete"
     const val COUNTING_VERTICAL_SLICE = "counting-vertical-slice-preview"
+    const val SUBTRACTION_VERTICAL_SLICE = "subtraction-vertical-slice-preview"
 }
 
 @Composable
@@ -264,6 +265,9 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.COUNTING_VERTICAL_SLICE) {
             CountingVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.SUBTRACTION_VERTICAL_SLICE) {
+            SubtractionVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.PILOT) {
             val session = uiState.latestSession
