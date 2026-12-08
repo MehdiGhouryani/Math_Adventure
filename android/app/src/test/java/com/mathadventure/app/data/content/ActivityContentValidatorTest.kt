@@ -507,7 +507,6 @@ class ActivityContentValidatorTest {
             prompt,
             ExpectedAnswer.ExactChoice(setOf("8|3|5")),
             responseMode = "tap_sequence",
-            activitySections = listOf(14),
         )
         assertTrue(errors.toString(), errors.isEmpty())
     }
@@ -528,7 +527,6 @@ class ActivityContentValidatorTest {
             prompt,
             ExpectedAnswer.ExactChoice(setOf("8|5|3")),
             responseMode = "tap_sequence",
-            activitySections = listOf(14),
         )
         assertFalse(errors.isEmpty())
     }
@@ -549,7 +547,6 @@ class ActivityContentValidatorTest {
             prompt,
             ExpectedAnswer.ExactChoice(setOf("8|3|4")),
             responseMode = "tap_sequence",
-            activitySections = listOf(14),
         )
         assertFalse(errors.isEmpty())
     }
