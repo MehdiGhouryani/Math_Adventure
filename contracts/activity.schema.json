@@ -985,7 +985,10 @@
                     }
                   },
                   "visualMode": {
-                    "const": "sudoku_3x3"
+                    "enum": [
+                      "sudoku_3x3",
+                      "magic_grid_3x3"
+                    ]
                   }
                 }
               }

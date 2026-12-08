@@ -50,4 +50,39 @@ class NumberGridCompleteBoardTest {
         composeRule.onNodeWithContentDescription("پاسخ عدد ۱").performClick()
         composeRule.runOnIdle { assertEquals(1, selected) }
     }
+    @Test
+    fun magicGridSupportsSeveralMissingCellsAndHighlightsTheUniqueBoxTarget() {
+        val blankIndices = setOf(1, 7, 55, 80)
+        val cells = buildList {
+            for (row in 0..8) {
+                for (column in 0..8) {
+                    val index = row * 9 + column
+                    val value = ((row * 3 + row / 3 + column) % 9) + 1
+                    add(if (index in blankIndices) 0 else value)
+                }
+            }
+        }
+        var selected: Int? = null
+        val prompt = ActivityPrompt.NumberGridComplete(
+            cells = cells,
+            targetCellIndex = 1,
+            questionFa = "در مربع پررنگِ بالا و چپ، عدد جاافتاده را پیدا کن.",
+            answerOptions = (1..9).toList(),
+            visualMode = "magic_grid_3x3",
+        )
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    NumberGridCompleteBoard(prompt, enabled = true, onSubmitNumber = { selected = it })
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("ردیف ۱، ستون ۲، خانهٔ خالیِ هدف").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ردیف ۱، ستون ۸، خانهٔ خالی").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ردیف ۷، ستون ۲، خانهٔ خالی").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("پاسخ عدد ۲").performClick()
+        composeRule.runOnIdle { assertEquals(2, selected) }
+    }
+
 }

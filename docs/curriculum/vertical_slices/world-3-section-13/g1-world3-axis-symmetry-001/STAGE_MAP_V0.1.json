@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-axis-symmetry-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      88,
+      89
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۸۸ زمینهٔ قبلی و صفحهٔ چاپی ۸۹ منبع تمرین است. راهنمای آموزشی ثانویهٔ هم‌چاپ، نیمهٔ راست را با حفظ فاصلهٔ خانه‌ها از محور عمودی توصیف می‌کند؛ Renderer فعلی این Draft تک‌رنگ است و PDF رسمی چاپ ۱۴۰۵ و بازبینی آموزگار هنوز لازم است."
+  },
+  "skillIds": [
+    "MA-G1-GEO-004"
+  ],
+  "objectiveFa": "کودک خانه‌های متناظر را در نیمهٔ راست شبکه و در همان ردیف، با فاصلهٔ برابر از محور عمودی انتخاب می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک در تصویر دو نیمهٔ یک شکل و خط میانی را می‌بیند.",
+      "experienceFa": "داستان کوتاه آینه و یک شکل نیمه‌کاره روی کاغذ شطرنجی؛ بدون پاسخ سنجشی.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "نیمهٔ دیگر کجاست؟",
+      "narrativeFa": "یک شکل در این سوی خط هست؛ می‌خواهیم نیمهٔ روبه‌رویش را پیدا کنیم.",
+      "childPromptFa": "اگر کاغذ را روی خط تا کنیم، خانه‌ها کجا می‌افتند؟",
+      "hintFa": "به خط میانی شکل توجه کن.",
+      "successFeedbackFa": "آفرین؛ خط وسط را پیدا کردی.",
+      "gentleCorrectionFa": "یک بار دیگر به خط وسط نگاه کن.",
+      "misconceptionFa": "کودک ممکن است شکل را به همان ترتیب جابه‌جا کند، نه اینکه آن را برگرداند.",
+      "pedagogyNoteFa": "این مرحله فقط زمینه‌سازی است.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "روایت و مشاهده؛ بدون انتخاب پاسخ.",
+      "audioScriptFa": "خط وسط را پیدا کن. می‌خواهیم خانه‌های روبه‌رو را در طرف دیگر بسازیم.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با تا کردن کاغذ، جای خانهٔ متناظر را با حفظ فاصله تجربه می‌کند.",
+      "experienceFa": "یک شبکهٔ کاغذی را روی خط عمودی تا می‌کند؛ کودک با مداد چند خانهٔ چپ را رنگ می‌کند و اثر آن را در سمت راست می‌بیند.",
+      "components": [
+        "PhysicalGridFold",
+        "MirrorPaper",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "کاغذ را از وسط تا کن",
+      "narrativeFa": "کاغذ را روی خط عمودی تا کن؛ خانه‌های رنگی باید روی خانه‌های روبه‌رو قرار بگیرند.",
+      "childPromptFa": "هر خانه چند خانه از خط فاصله دارد؟",
+      "hintFa": "خط وسط مثل آینه است.",
+      "successFeedbackFa": "آفرین؛ فاصله از خط را درست پیدا کردی.",
+      "gentleCorrectionFa": "این بار از خود خط بشمار، نه از لبهٔ کاغذ.",
+      "misconceptionFa": "شمردن فاصله از لبهٔ کاغذ به‌جای خط وسط.",
+      "pedagogyNoteFa": "دست‌ورزی واقعی پیش از تعامل دیجیتال انجام می‌شود و Attempt تولید نمی‌کند.",
+      "evidencePlanFa": "مشاهدهٔ آموزگار کیفی است؛ Attempt ثبت نمی‌شود.",
+      "interactionPlanFa": "کاغذ و مداد بیرون از اپ؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "از خط تا خانهٔ رنگی بشمار؛ آن طرف خط همان فاصله را پیدا کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک نیمهٔ راست را با خانه‌های آینه‌ای و فاصلهٔ برابر کامل می‌کند.",
+      "experienceFa": "برد ۷×۷ محور عمودی مرکزی و چند خانهٔ نیمهٔ چپ را نمایش می‌دهد.",
+      "components": [
+        "SymmetryBoard",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-axis-symmetry-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-axis-symmetry-001-a1",
+          "role": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "hookTitleFa": "خانه‌های روبه‌رو را پیدا کن",
+      "narrativeFa": "در همان ردیف، از خط به همان اندازه به سمت راست برو.",
+      "childPromptFa": "کدام خانه‌ها باید آن طرف خط پر شوند؟",
+      "hintFa": "ردیف ثابت می‌ماند؛ فاصله از محور برابر است.",
+      "successFeedbackFa": "دو نیمه با فاصلهٔ برابر روبه‌روی هم قرار گرفتند.",
+      "gentleCorrectionFa": "جای خانه را از روی خط دوباره حساب کن.",
+      "misconceptionFa": "انتخاب خانهٔ هم‌شماره از لبه، نه خانهٔ هم‌فاصله از محور.",
+      "pedagogyNoteFa": "نمونهٔ نخست یک شکل تک‌رنگ و انتزاعی است؛ رنگ‌های مختلف تصویر کتاب در این Renderer فعلی تفکیک نشده‌اند.",
+      "evidencePlanFa": "درستی انتخاب‌ها و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "Tap روی خانه‌های سوی راست؛ امکان Undo و Reset.",
+      "audioScriptFa": "برای هر خانه، فاصله‌اش تا خط میانی را پیدا کن و همان فاصله را در سمت راست بساز.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "خواندن و بیان قاعده",
+      "status": "draft",
+      "objectiveFa": "کودک قاعدهٔ بازتاب عمودی را با زبان ساده بیان و اجرا می‌کند.",
+      "experienceFa": "خانه‌ها در ردیف یکسان و فاصلهٔ برابر از محور قرار می‌گیرند؛ جهت محور این بار به‌روشنی عمودی است.",
+      "components": [
+        "SymmetryBoard",
+        "AxisCue",
+        "HintPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-axis-symmetry-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-axis-symmetry-001-a2",
+          "role": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "hookTitleFa": "قاعدهٔ آینه را بگو",
+      "narrativeFa": "خانه از خط فاصله می‌گیرد؛ جفتش در همان ردیف و همان فاصله در سمت دیگر است.",
+      "childPromptFa": "اگر خانه دو خانه از خط دور باشد، جفتش کجا می‌آید؟",
+      "hintFa": "از خط عمودی به سمت چپ و راست فاصله‌ها را مقایسه کن.",
+      "successFeedbackFa": "قاعده را درست به کار بردی.",
+      "gentleCorrectionFa": "همان ردیف را نگه دار و فاصله را دوباره بشمار.",
+      "misconceptionFa": "برعکس‌کردن ردیف یا تغییر دادن فاصله از محور.",
+      "pedagogyNoteFa": "قاعده بدون نماد یا فرمول رسمی و با واژگان مکانی ساده بیان می‌شود.",
+      "evidencePlanFa": "شواهد GEO-004 با انتخاب چند خانه بررسی می‌شود.",
+      "interactionPlanFa": "Tap چندگانه دقیقاً به تعداد خانه‌های متناظر.",
+      "audioScriptFa": "ردیف را عوض نکن؛ فقط طرف خط را عوض کن و فاصله را نگه دار.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک یک شکل پله‌ای تازه را در سوی دیگر محور کامل می‌کند.",
+      "experienceFa": "الگوی نیمهٔ چپ تغییر می‌کند و کودک با دو سطح Hint آن را بازتاب می‌دهد.",
+      "components": [
+        "SymmetryBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-axis-symmetry-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-axis-symmetry-001-a3",
+          "role": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "hookTitleFa": "حالا خودت کامل کن",
+      "narrativeFa": "خانه‌های شکل تازه را با حفظ ردیف و فاصله برگردان.",
+      "childPromptFa": "کدام خانه‌ها در طرف دیگر روبه‌روی این شکل‌اند؟",
+      "hintFa": "فاصلهٔ خانه‌ها از خط را با هم مقایسه کن.",
+      "successFeedbackFa": "شکل تازه هم آینه‌ای شد.",
+      "gentleCorrectionFa": "با یک خانه شروع کن و بعد سراغ بقیه برو.",
+      "misconceptionFa": "انتخاب خانه‌های نزدیک محور برای خانه‌های دورتر.",
+      "pedagogyNoteFa": "تعداد خانه‌ها و شکل تغییر می‌کند ولی قاعده ثابت است.",
+      "evidencePlanFa": "درستی و Hint ثبت می‌شود؛ بدون آستانهٔ Mastery.",
+      "interactionPlanFa": "Tap و امکان Undo/Reset.",
+      "audioScriptFa": "برای هر خانه از خط وسط بشمار و خانهٔ روبه‌رو را پیدا کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک یک الگوی متراکم‌تر را با همان قاعدهٔ تقارن عمودی تکمیل می‌کند.",
+      "experienceFa": "تعداد خانه‌های نیمهٔ چپ بیشتر می‌شود؛ انتخاب‌ها در سمت راست پخش شده‌اند.",
+      "components": [
+        "SymmetryBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-axis-symmetry-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-axis-symmetry-001-a4",
+          "role": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "hookTitleFa": "در شکل شلوغ‌تر امتحان کن",
+      "narrativeFa": "این بار خانه‌های بیشتری داریم؛ یکی‌یکی فاصلهٔ هرکدام را از خط بسنج.",
+      "childPromptFa": "همهٔ خانه‌های روبه‌رو را پیدا کن.",
+      "hintFa": "تعداد انتخاب لازم با تعداد خانه‌های سمت چپ برابر است.",
+      "successFeedbackFa": "همهٔ خانه‌های متناظر را پیدا کردی.",
+      "gentleCorrectionFa": "یک بار دیگر تعداد انتخاب‌ها و فاصله‌ها را بررسی کن.",
+      "misconceptionFa": "جا انداختن یک خانه یا انتخاب خانهٔ اضافه.",
+      "pedagogyNoteFa": "انتقال نزدیک است و فقط پیچیدگی تصویر افزایش می‌یابد.",
+      "evidencePlanFa": "شواهد انتقال و تعداد Hintها ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "انتخاب چندگانه با محدودیت تعداد پاسخ.",
+      "audioScriptFa": "هر خانه را با جفتش در همان ردیف و فاصلهٔ برابر پیدا کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "توانایی حفظ ردیف و فاصله از محور در انتخاب خانه‌های آینه‌ای مرور می‌شود.",
+      "experienceFa": "آموزگار می‌بیند آیا کودک هنگام بازتاب شکل، جهت و فاصله را درست حفظ می‌کند.",
+      "components": [
+        "ActivityEvidenceReview"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "قاعدهٔ آینه را مرور کن",
+      "narrativeFa": "امروز خانه‌های روبه‌رو را با حفظ فاصله از خط پیدا کردی.",
+      "childPromptFa": "با آموزگار توضیح بده چطور خانهٔ جفت را پیدا می‌کنی.",
+      "hintFa": "خط میانی را به‌عنوان آینه در نظر بگیر.",
+      "successFeedbackFa": "قاعده را با دقت مرور کردی.",
+      "gentleCorrectionFa": "با یک خانهٔ نمونه دوباره فاصله را بشمار.",
+      "misconceptionFa": "یک پاسخ درست ممکن است ناشی از حدس باشد و تسلط پایدار را ثابت نمی‌کند.",
+      "pedagogyNoteFa": "بازبینی شواهد جای ارزیابی کیفی آموزگار را نمی‌گیرد.",
+      "evidencePlanFa": "چهار Activity مرور می‌شوند؛ بدون Activity تازه یا Mastery خودکار.",
+      "interactionPlanFa": "مرور شواهد ثبت‌شده، بدون ورودی سنجشی تازه.",
+      "audioScriptFa": "برای پیدا کردن جفت هر خانه، فاصله از خط را بشمار.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

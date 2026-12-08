@@ -143,8 +143,16 @@ internal object ActivityPromptStructureValidator {
                     } else {
                         val rows = prompt.cells.chunked(9)
                         val columns = (0 until 9).map { col -> (0 until 9).map { row -> prompt.cells[row * 9 + col] } }
-                        if (rows.any { it.count { value -> value == 0 } != 1 }) errors += "هر ردیف جدول $activityId باید دقیقاً یک خانهٔ خالی داشته باشد."
-                        if (columns.any { it.count { value -> value == 0 } != 1 }) errors += "هر ستون جدول $activityId باید دقیقاً یک خانهٔ خالی داشته باشد."
+                        val blankCount = prompt.cells.count { it == 0 }
+                        val magicMode = prompt.visualMode == "magic_grid_3x3"
+                        if (magicMode) {
+                            if (blankCount !in 1..6) errors += "جدول شگفت‌انگیز $activityId باید یک تا شش خانهٔ خالی داشته باشد."
+                            if (rows.any { row -> row.count { it == 0 } > 2 }) errors += "در هر ردیف جدول شگفت‌انگیز $activityId حداکثر دو خانهٔ خالی مجاز است."
+                            if (columns.any { column -> column.count { it == 0 } > 2 }) errors += "در هر ستون جدول شگفت‌انگیز $activityId حداکثر دو خانهٔ خالی مجاز است."
+                        } else {
+                            if (rows.any { it.count { value -> value == 0 } != 1 }) errors += "هر ردیف جدول $activityId باید دقیقاً یک خانهٔ خالی داشته باشد."
+                            if (columns.any { it.count { value -> value == 0 } != 1 }) errors += "هر ستون جدول $activityId باید دقیقاً یک خانهٔ خالی داشته باشد."
+                        }
                         val noRepeatedNonZero: (List<Int>) -> Boolean = { values ->
                             val visible = values.filter { it != 0 }
                             visible.distinct().size == visible.size
@@ -159,6 +167,9 @@ internal object ActivityPromptStructureValidator {
                                 }
                             }
                             if (!noRepeatedNonZero(box)) errors += "عدد تکراری در یکی از مربع‌های ۳×۳ جدول $activityId وجود دارد."
+                            if (magicMode && box.count { it == 0 } > 2) {
+                                errors += "در هر مربع ۳×۳ جدول شگفت‌انگیز $activityId حداکثر دو خانهٔ خالی مجاز است."
+                            }
                         }
                         if (prompt.targetCellIndex !in 0..80) {
                             errors += "خانهٔ هدف جدول $activityId خارج از محدوده است."
@@ -182,7 +193,7 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.answerOptions.size != 9 || prompt.answerOptions.toSet() != (1..9).toSet()) {
                         errors += "گزینه‌های جدول ۹×۹ در $activityId باید عددهای ۱ تا ۹ باشند."
                     }
-                    if (prompt.visualMode != "sudoku_3x3") errors += "روش نمایش جدول ۹×۹ در $activityId پشتیبانی نمی‌شود."
+                    if (prompt.visualMode !in setOf("sudoku_3x3", "magic_grid_3x3")) errors += "روش نمایش جدول ۹×۹ در $activityId پشتیبانی نمی‌شود."
                 }
                 is ActivityPrompt.NumberColumns -> {
                     if (prompt.columns.size !in 3..5) errors += "ستون‌های عددی $activityId باید ۳ تا ۵ ستون داشته باشند."

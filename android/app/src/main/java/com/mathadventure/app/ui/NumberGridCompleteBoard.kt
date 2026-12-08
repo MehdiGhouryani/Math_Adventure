@@ -36,7 +36,11 @@ internal fun NumberGridCompleteBoard(
 ) {
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            "عددهای ۱ تا ۹ در هر ردیف و ستون تکرار نمی‌شوند.",
+            if (prompt.visualMode == "magic_grid_3x3") {
+                "اگر ردیف یا ستونی فقط یک خانهٔ خالی دارد، از همان شروع کن؛ در غیر این صورت مربع ۳×۳ را بررسی کن."
+            } else {
+                "عددهای ۱ تا ۹ در هر ردیف و ستون تکرار نمی‌شوند."
+            },
             modifier = Modifier.fillMaxWidth(),
             color = AdventurePalette.muted,
             fontSize = 12.sp,

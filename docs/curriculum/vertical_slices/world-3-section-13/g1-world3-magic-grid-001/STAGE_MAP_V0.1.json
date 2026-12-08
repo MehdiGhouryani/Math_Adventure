@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-magic-grid-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      88,
+      89
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۸۸ پیش‌نیاز نمایش ده‌خانه‌ای و صفحهٔ چاپی ۸۹ منبع اصلی این درس است. راهنمای آموزشی ثانویهٔ هم‌چاپ، جدول ۹×۹ چندخانه‌خالی را با قانون عدم تکرار در ردیف، ستون و مربع ۳×۳ توصیف می‌کند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-PAT-002",
+    "MA-G1-DAT-002"
+  ],
+  "objectiveFa": "کودک جدول شگفت‌انگیز ۹×۹ را با بررسی ردیف، ستون و مربع ۳×۳ کامل می‌کند و در صورت چندخانه‌خالی مسیر حل مناسب را انتخاب می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک با یک جدول شگفت‌انگیز آشنا می‌شود و قانون تکرارنشدن عددها را می‌شنود.",
+      "experienceFa": "جدول ۹×۹ و یک مربع پررنگ نشان داده می‌شود؛ کودک می‌فهمد قرار است خانه‌های خالی را پیدا کند.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "راز جدول شگفت‌انگیز",
+      "narrativeFa": "در هر ردیف، ستون و مربع پررنگ، عددهای ۱ تا ۹ هرکدام یک‌بار می‌آیند.",
+      "childPromptFa": "از کدام بخش می‌توانی شروع کنی؟",
+      "hintFa": "ردیف، ستون و مربع پررنگ.",
+      "successFeedbackFa": "آفرین؛ قانون جدول را شنیدی.",
+      "gentleCorrectionFa": "سه بخش را با هم به خاطر بسپار.",
+      "misconceptionFa": "کودک ممکن است تنها به ردیف نگاه کند و ستون یا مربع را فراموش کند.",
+      "pedagogyNoteFa": "Story فقط قانون کلی را آماده می‌کند و Activity سنجشی نیست.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "نمایش داستان و قانون، بدون انتخاب پاسخ.",
+      "audioScriptFa": "هر عدد در هر ردیف، ستون و مربع پررنگ فقط یک‌بار می‌آید.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک روی کاغذ ردیف، ستون و مربع ۳×۳ را با رنگ یا کارت عددی بررسی می‌کند.",
+      "experienceFa": "کارت‌های عدد ۱ تا ۹ را روی یک مربع ۳×۳ می‌چیند و سپس روی برگهٔ ۹×۹ خانه‌های خالی را با مداد علامت می‌زند.",
+      "components": [
+        "PhysicalNumberCards",
+        "PrintedNineGrid",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با کارت‌های عدد تمرین کن",
+      "narrativeFa": "کارت‌های یک تا نه را در یک مربع مرتب کن؛ هر عدد باید فقط یک‌بار بیاید.",
+      "childPromptFa": "می‌توانی عددی را پیدا کنی که در این مربع جا افتاده؟",
+      "hintFa": "هر مربع ۳×۳ هم باید عددهای ۱ تا ۹ را یک بار داشته باشد.",
+      "successFeedbackFa": "خوب است؛ قانون هر سه بخش را بررسی کردی.",
+      "gentleCorrectionFa": "خانه‌های یک مربع کوچک را جداگانه بشمار.",
+      "misconceptionFa": "ممکن است کودک از کل جدول نتیجه بگیرد اما خانه‌های یک مربع ۳×۳ را جداگانه بررسی نکند.",
+      "pedagogyNoteFa": "این تجربهٔ فیزیکی بیرون اپ انجام می‌شود و Attempt دیجیتال ندارد.",
+      "evidencePlanFa": "مشاهدهٔ آموزگار کیفی و جدا از پاسخ دیجیتال است.",
+      "interactionPlanFa": "کارت عددی و برگهٔ کاغذی؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "اول مربع کوچک را نگاه کن؛ بعد ردیف و ستونش را بررسی کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک از مربع پررنگ برای یافتن عدد یکتای خانهٔ هدف استفاده می‌کند، با وجود چند خانهٔ خالی دیگر.",
+      "experienceFa": "جدول ۹×۹ با چهار خانهٔ خالی نمایش داده می‌شود؛ خانهٔ هدف در مربع بالا و چپ است که فقط یک خانهٔ خالی دارد.",
+      "components": [
+        "NumberGridCompleteBoard",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-magic-grid-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-magic-grid-001-a1",
+          "role": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+          "skillIds": [
+            "MA-G1-PAT-002",
+            "MA-G1-DAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "از مربع پررنگ شروع کن",
+      "narrativeFa": "در ردیف بالا و ستون دوم دو خانهٔ خالی وجود دارد؛ مربع بالا و چپ فقط یک خانهٔ خالی دارد.",
+      "childPromptFa": "کدام عدد در مربع بالا و چپ جا افتاده است؟",
+      "hintFa": "در مربع پررنگ فقط یک خانه خالی است.",
+      "successFeedbackFa": "آفرین؛ مربع پررنگ پاسخ یکتا را نشان داد.",
+      "gentleCorrectionFa": "به‌جای حدس، هر سه بخش را بررسی کن.",
+      "misconceptionFa": "اصرار بر حل فقط از ردیف یا ستون، درحالی‌که هر دو چند خانهٔ خالی دارند.",
+      "pedagogyNoteFa": "این برد چندخانه‌خالی را پشتیبانی می‌کند و پاسخ خانهٔ هدف با اشتراک ردیف، ستون و مربع یکتا است.",
+      "evidencePlanFa": "درستی پاسخ و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "انتخاب عدد با Tap؛ خانهٔ هدف و سایر خانه‌های خالی دارای برچسب جدا هستند.",
+      "audioScriptFa": "اگر ردیف و ستون چند جای خالی دارند، مربع پررنگ را بررسی کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "خواندن و بیان قانون",
+      "status": "draft",
+      "objectiveFa": "کودک تشخیص می‌دهد عدد باید در ردیف، ستون و مربع ۳×۳ تکرار نشود.",
+      "experienceFa": "در ردیف بالای جدول فقط یک خانه باقی می‌ماند؛ کودک با قانون ردیف مقدار را مشخص می‌کند.",
+      "components": [
+        "NumberGridCompleteBoard",
+        "RuleCue",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-magic-grid-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-magic-grid-001-a2",
+          "role": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+          "skillIds": [
+            "MA-G1-PAT-002",
+            "MA-G1-DAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "ردیف را بخوان",
+      "narrativeFa": "حالا ردیف بالا فقط یک خانهٔ خالی دارد؛ عدد تکرارنشده را انتخاب کن.",
+      "childPromptFa": "چه عددی در این ردیف وجود ندارد؟",
+      "hintFa": "هر عدد از یک تا نه فقط یک‌بار در ردیف می‌آید.",
+      "successFeedbackFa": "درست است؛ عدد جاافتاده را از روی ردیف پیدا کردی.",
+      "gentleCorrectionFa": "عددهای ردیف را یکی‌یکی مرور کن.",
+      "misconceptionFa": "نادیده گرفتن عددهای موجود یا انتخاب عدد تکراری.",
+      "pedagogyNoteFa": "قانون با زبان ساده بیان می‌شود؛ نماد یا مفهوم جدیدی خارج از صفحه وارد نمی‌شود.",
+      "evidencePlanFa": "شواهد PAT-002 و DAT-002 ثبت می‌شوند.",
+      "interactionPlanFa": "Tap روی عدد، با حفظ امکان بررسی ستون و مربع.",
+      "audioScriptFa": "عددهای ردیف را نگاه کن و تنها عددی را که وجود ندارد پیدا کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک از ستون دوم برای یافتن خانهٔ هدف استفاده می‌کند.",
+      "experienceFa": "خانهٔ هدف در ستونی است که بعد از تکمیل قبلی، فقط یک خانهٔ خالی دارد.",
+      "components": [
+        "NumberGridCompleteBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-magic-grid-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-magic-grid-001-a3",
+          "role": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+          "skillIds": [
+            "MA-G1-PAT-002",
+            "MA-G1-DAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "این بار ستون را بررسی کن",
+      "narrativeFa": "عددهای ستون دوم را از بالا تا پایین بخوان؛ عددی که نیست را پیدا کن.",
+      "childPromptFa": "کدام عدد در ستون دوم از چپ جا افتاده است؟",
+      "hintFa": "فقط عددی را انتخاب کن که در ستون نیست.",
+      "successFeedbackFa": "آفرین؛ ستون را درست بررسی کردی.",
+      "gentleCorrectionFa": "خانه‌ها را از بالا به پایین مرور کن.",
+      "misconceptionFa": "خواندن ردیف به‌جای ستون یا شمردن اشتباه جایگاه.",
+      "pedagogyNoteFa": "تمرین از مربع به ستون منتقل می‌شود تا کودک هر دو راهبرد را بشناسد.",
+      "evidencePlanFa": "درستی پاسخ و Hint ثبت می‌شود؛ بدون آستانهٔ Mastery.",
+      "interactionPlanFa": "Tap روی عدد و امکان بازبینی.",
+      "audioScriptFa": "از بالای ستون دوم شروع کن و تا پایین برو.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک آخرین خانهٔ خالی را با بررسی هم‌زمان ردیف، ستون و مربع کامل می‌کند.",
+      "experienceFa": "در جدول تنها یک خانهٔ خالی باقی مانده و کودک آن را با هر سه قانون بررسی می‌کند.",
+      "components": [
+        "NumberGridCompleteBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-magic-grid-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "interaction": {
+        "mode": "tap_select"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-magic-grid-001-a4",
+          "role": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+          "skillIds": [
+            "MA-G1-PAT-002",
+            "MA-G1-DAT-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "خانهٔ آخر را پیدا کن",
+      "narrativeFa": "این بار خانهٔ آخر را با سه راه بررسی کن: ردیف، ستون و مربع.",
+      "childPromptFa": "چه عددی در هر سه بخش جا افتاده است؟",
+      "hintFa": "پاسخ باید با هر سه بخش سازگار باشد.",
+      "successFeedbackFa": "آفرین؛ هر سه قانون را هماهنگ بررسی کردی.",
+      "gentleCorrectionFa": "یک بار دیگر ردیف، ستون و مربع را با هم نگاه کن.",
+      "misconceptionFa": "تکیه بر فقط یکی از بخش‌ها بدون بررسی سازگاری سه قانون.",
+      "pedagogyNoteFa": "انتقال نزدیک؛ پیچیدگی کم می‌شود اما بررسی سه قانون هم‌زمان لازم است.",
+      "evidencePlanFa": "درستی پاسخ و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "Tap روی عدد؛ خانهٔ هدف با TalkBack به‌صورت مشخص اعلام می‌شود.",
+      "audioScriptFa": "ردیف، ستون و مربع را با هم بررسی کن؛ یک عدد باید با هر سه سازگار باشد.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد انتخاب خانهٔ خالی از ردیف، ستون یا مربع پررنگ را توضیح می‌دهد.",
+      "experienceFa": "آموزگار می‌بیند آیا کودک قانون تکرارنشدن را در هر سه بخش به کار می‌برد و هنگام چندخانه‌خالی مسیر حل را عوض می‌کند.",
+      "components": [
+        "ActivityEvidenceReview"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "راه حل خودت را مرور کن",
+      "narrativeFa": "امروز یاد گرفتی گاهی مربع پررنگ جواب را نشان می‌دهد، حتی اگر ردیف و ستون چند خانهٔ خالی داشته باشند.",
+      "childPromptFa": "برای آموزگار توضیح بده از کدام بخش شروع کردی.",
+      "hintFa": "همهٔ عددهای هر ردیف، ستون و مربع باید یکتا باشند.",
+      "successFeedbackFa": "آفرین؛ راهبردت را توضیح دادی.",
+      "gentleCorrectionFa": "به سه قانون جدول دوباره نگاه کن.",
+      "misconceptionFa": "یک پاسخ درست به‌تنهایی نشان نمی‌دهد کودک منطق انتخاب مسیر حل را فهمیده است.",
+      "pedagogyNoteFa": "شواهد پاسخ و توضیح راهبرد جداگانه بررسی می‌شوند؛ بدون Mastery خودکار.",
+      "evidencePlanFa": "چهار Activity مرور می‌شوند؛ بدون Activity تازه.",
+      "interactionPlanFa": "مرور شواهد و گفت‌وگوی کوتاه با آموزگار.",
+      "audioScriptFa": "بگو چرا از مربع، ردیف یا ستون شروع کردی.",
+      "accessibilityFa": "RTL، عددهای فارسی، برچسب TalkBack برای خانه‌ها، هدف لمس حداقل ۴۸dp، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

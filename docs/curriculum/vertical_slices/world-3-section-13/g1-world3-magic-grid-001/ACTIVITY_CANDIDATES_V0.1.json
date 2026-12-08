@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-magic-grid-001",
+  "noteFa": "صفحهٔ ۸۹، جدول شگفت‌انگیز ۹×۹: چند خانهٔ خالی در ابتدا، سپس تکمیل تدریجی با کمک ردیف، ستون و مربع ۳×۳. جدول و پاسخ‌ها تألیفی‌اند.",
+  "activities": [
+    {
+      "activityId": "g1-world3-magic-grid-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "objective": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+      "instruction": {
+        "textFa": "از مربع پررنگ بالا و چپ شروع کن؛ همان یک خانهٔ خالی را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            3,
+            0,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ],
+          "targetCellIndex": 1,
+          "questionFa": "در مربع پررنگِ بالا و چپ، عدد جاافتاده را پیدا کن.",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "magic_grid_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-magic-grid-001-a1-h1",
+          "level": 1,
+          "textFa": "اول ردیف یا ستونی را پیدا کن که فقط یک خانهٔ خالی دارد."
+        },
+        {
+          "hintId": "g1-world3-magic-grid-001-a1-h2",
+          "level": 2,
+          "textFa": "اگر ردیف و ستون کافی نبودند، مربع پررنگ ۳×۳ را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ قانون ردیف، ستون و مربع را رعایت کردی.",
+        "incorrectTextFa": "عددهای هر ردیف، ستون و مربع باید بدون تکرار باشند؛ یک بخش دیگر را بررسی کن.",
+        "explanationFa": "در هر ردیف، ستون و مربع ۳×۳ عددهای ۱ تا ۹ یک‌بار می‌آیند؛ گاهی مربع پررنگ پاسخ یکتا را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "magic_grid_multiple_blanks_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، جدول شگفت‌انگیز ۹×۹ را توصیف می‌کند؛ در نمونهٔ توضیحی ردیف بالا و ستون دوم هرکدام دو خانهٔ خالی دارند و مربع پررنگ بالا و چپ یک پاسخ یکتا می‌دهد. جدول کامل و اعداد این Activity تألیفی‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-magic-grid-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "objective": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+      "instruction": {
+        "textFa": "در ردیف اول فقط یک خانه خالی مانده؛ عدد جاافتاده را انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            3,
+            0,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ],
+          "targetCellIndex": 7,
+          "questionFa": "حالا خانهٔ خالی ردیف بالا را با کمک همان ردیف کامل کن.",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "magic_grid_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-magic-grid-001-a2-h1",
+          "level": 1,
+          "textFa": "اول ردیف یا ستونی را پیدا کن که فقط یک خانهٔ خالی دارد."
+        },
+        {
+          "hintId": "g1-world3-magic-grid-001-a2-h2",
+          "level": 2,
+          "textFa": "اگر ردیف و ستون کافی نبودند، مربع پررنگ ۳×۳ را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ قانون ردیف، ستون و مربع را رعایت کردی.",
+        "incorrectTextFa": "عددهای هر ردیف، ستون و مربع باید بدون تکرار باشند؛ یک بخش دیگر را بررسی کن.",
+        "explanationFa": "در هر ردیف، ستون و مربع ۳×۳ عددهای ۱ تا ۹ یک‌بار می‌آیند؛ گاهی مربع پررنگ پاسخ یکتا را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "magic_grid_multiple_blanks_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، جدول شگفت‌انگیز ۹×۹ را توصیف می‌کند؛ در نمونهٔ توضیحی ردیف بالا و ستون دوم هرکدام دو خانهٔ خالی دارند و مربع پررنگ بالا و چپ یک پاسخ یکتا می‌دهد. جدول کامل و اعداد این Activity تألیفی‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-magic-grid-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "objective": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+      "instruction": {
+        "textFa": "از بالا تا پایین ستون دوم را بررسی کن و عدد تکرارنشده را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            3,
+            0,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ],
+          "targetCellIndex": 55,
+          "questionFa": "در ستون دوم از چپ چه عددی کم است؟",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "magic_grid_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-magic-grid-001-a3-h1",
+          "level": 1,
+          "textFa": "اول ردیف یا ستونی را پیدا کن که فقط یک خانهٔ خالی دارد."
+        },
+        {
+          "hintId": "g1-world3-magic-grid-001-a3-h2",
+          "level": 2,
+          "textFa": "اگر ردیف و ستون کافی نبودند، مربع پررنگ ۳×۳ را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ قانون ردیف، ستون و مربع را رعایت کردی.",
+        "incorrectTextFa": "عددهای هر ردیف، ستون و مربع باید بدون تکرار باشند؛ یک بخش دیگر را بررسی کن.",
+        "explanationFa": "در هر ردیف، ستون و مربع ۳×۳ عددهای ۱ تا ۹ یک‌بار می‌آیند؛ گاهی مربع پررنگ پاسخ یکتا را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "magic_grid_multiple_blanks_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، جدول شگفت‌انگیز ۹×۹ را توصیف می‌کند؛ در نمونهٔ توضیحی ردیف بالا و ستون دوم هرکدام دو خانهٔ خالی دارند و مربع پررنگ بالا و چپ یک پاسخ یکتا می‌دهد. جدول کامل و اعداد این Activity تألیفی‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-magic-grid-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-PAT-002",
+        "MA-G1-DAT-002"
+      ],
+      "objective": "جدول ۹×۹ را با رعایت قانون تکرارنشدن عددها در هر ردیف، ستون و مربع ۳×۳ کامل کن.",
+      "instruction": {
+        "textFa": "این بار خانهٔ پایین راست را از هر سه راه بررسی کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "number_grid_complete",
+        "promptData": {
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ],
+          "targetCellIndex": 80,
+          "questionFa": "خانهٔ خالی پایینِ سمت راست را با کمک ردیف، ستون و مربع پیدا کن.",
+          "answerOptions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visualMode": "magic_grid_3x3"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-magic-grid-001-a4-h1",
+          "level": 1,
+          "textFa": "اول ردیف یا ستونی را پیدا کن که فقط یک خانهٔ خالی دارد."
+        },
+        {
+          "hintId": "g1-world3-magic-grid-001-a4-h2",
+          "level": 2,
+          "textFa": "اگر ردیف و ستون کافی نبودند، مربع پررنگ ۳×۳ را بررسی کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ قانون ردیف، ستون و مربع را رعایت کردی.",
+        "incorrectTextFa": "عددهای هر ردیف، ستون و مربع باید بدون تکرار باشند؛ یک بخش دیگر را بررسی کن.",
+        "explanationFa": "در هر ردیف، ستون و مربع ۳×۳ عددهای ۱ تا ۹ یک‌بار می‌آیند؛ گاهی مربع پررنگ پاسخ یکتا را نشان می‌دهد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "magic_grid_multiple_blanks_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، جدول شگفت‌انگیز ۹×۹ را توصیف می‌کند؛ در نمونهٔ توضیحی ردیف بالا و ستون دوم هرکدام دو خانهٔ خالی دارند و مربع پررنگ بالا و چپ یک پاسخ یکتا می‌دهد. جدول کامل و اعداد این Activity تألیفی‌اند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}

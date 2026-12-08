@@ -451,7 +451,8 @@
         "MA-G1-NUM-007",
         "MA-G1-EQ-001",
         "MA-G1-DAT-002",
-        "MA-G1-GEO-004"
+        "MA-G1-GEO-004",
+        "MA-G1-PAT-002"
       ],
       "implementationStatus": "planned",
       "pilotActivityIds": [],

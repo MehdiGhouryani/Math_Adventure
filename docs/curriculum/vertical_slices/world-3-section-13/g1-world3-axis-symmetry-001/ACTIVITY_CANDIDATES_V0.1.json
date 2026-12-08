@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-axis-symmetry-001",
+  "noteFa": "صفحهٔ ۸۹، تمرین بالای صفحه: تقارن عمودی و تکمیل نیمهٔ راست. چهار Activity تدریجی با شکل‌های تک‌رنگ و انتزاعی؛ رنگ‌های متفاوت تصویر کتاب در نسخهٔ نخست این برد بازنمایی نمی‌شوند.",
+  "activities": [
+    {
+      "activityId": "g1-world3-axis-symmetry-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+      "instruction": {
+        "textFa": "نیمهٔ راست را مثل آینه، روبه‌روی خانه‌های آبی کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c2",
+            "r1c1",
+            "r2c2",
+            "r3c0",
+            "r4c1"
+          ],
+          "selectableCells": [
+            "r0c4",
+            "r1c5",
+            "r2c4",
+            "r3c6",
+            "r4c5",
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r3c3",
+            "r4c3"
+          ],
+          "selectionLimit": 5,
+          "questionFa": "نیمهٔ راست را مثل آینه، روبه‌روی خانه‌های آبی کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c5",
+          "r2c4",
+          "r3c6",
+          "r4c5"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a1-h1",
+          "level": 1,
+          "textFa": "از خط میانی تا هر خانه چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a1-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از خط به سمت راست برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ درست در طرف دیگر محور گذاشتی.",
+        "incorrectTextFa": "فقط جای خانه را عوض نکن؛ باید آن را از خط میانی برگردانی.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصلهٔ خانه از محور در طرف دیگر هم برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "vertical_axis_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، کامل‌کردن نیمهٔ راست با حفظ فاصلهٔ هر خانه تا محور عمودی را توصیف می‌کند. شبکه و الگوی تک‌رنگ این Activity تألیفی و انتزاعی است؛ رنگ‌های چندگانهٔ تصویر کتاب در این برد فعلی تفکیک نشده‌اند. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-axis-symmetry-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+      "instruction": {
+        "textFa": "در هر ردیف، خانهٔ روبه‌رو را با همان فاصله از خط پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c0",
+            "r0c2",
+            "r1c1",
+            "r2c0",
+            "r3c2",
+            "r4c0"
+          ],
+          "selectableCells": [
+            "r0c6",
+            "r0c4",
+            "r1c5",
+            "r2c6",
+            "r3c4",
+            "r4c6",
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r3c3"
+          ],
+          "selectionLimit": 6,
+          "questionFa": "در هر ردیف، خانهٔ روبه‌رو را با همان فاصله از خط پیدا کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c6",
+          "r0c4",
+          "r1c5",
+          "r2c6",
+          "r3c4",
+          "r4c6"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a2-h1",
+          "level": 1,
+          "textFa": "از خط میانی تا هر خانه چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a2-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از خط به سمت راست برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ درست در طرف دیگر محور گذاشتی.",
+        "incorrectTextFa": "فقط جای خانه را عوض نکن؛ باید آن را از خط میانی برگردانی.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصلهٔ خانه از محور در طرف دیگر هم برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "vertical_axis_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، کامل‌کردن نیمهٔ راست با حفظ فاصلهٔ هر خانه تا محور عمودی را توصیف می‌کند. شبکه و الگوی تک‌رنگ این Activity تألیفی و انتزاعی است؛ رنگ‌های چندگانهٔ تصویر کتاب در این برد فعلی تفکیک نشده‌اند. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-axis-symmetry-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+      "instruction": {
+        "textFa": "این شکل پله‌ای را در سوی دیگر محور قرینه کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c1",
+            "r1c0",
+            "r1c2",
+            "r2c1",
+            "r3c0",
+            "r3c2",
+            "r4c1"
+          ],
+          "selectableCells": [
+            "r0c5",
+            "r1c6",
+            "r1c4",
+            "r2c5",
+            "r3c6",
+            "r3c4",
+            "r4c5",
+            "r0c3",
+            "r1c3",
+            "r2c3"
+          ],
+          "selectionLimit": 7,
+          "questionFa": "این شکل پله‌ای را در سوی دیگر محور قرینه کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c5",
+          "r1c6",
+          "r1c4",
+          "r2c5",
+          "r3c6",
+          "r3c4",
+          "r4c5"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a3-h1",
+          "level": 1,
+          "textFa": "از خط میانی تا هر خانه چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a3-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از خط به سمت راست برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ درست در طرف دیگر محور گذاشتی.",
+        "incorrectTextFa": "فقط جای خانه را عوض نکن؛ باید آن را از خط میانی برگردانی.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصلهٔ خانه از محور در طرف دیگر هم برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "vertical_axis_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، کامل‌کردن نیمهٔ راست با حفظ فاصلهٔ هر خانه تا محور عمودی را توصیف می‌کند. شبکه و الگوی تک‌رنگ این Activity تألیفی و انتزاعی است؛ رنگ‌های چندگانهٔ تصویر کتاب در این برد فعلی تفکیک نشده‌اند. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-axis-symmetry-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "خانه‌های نیمهٔ راست را در همان ردیف و با فاصلهٔ برابر از محور عمودی انتخاب کن.",
+      "instruction": {
+        "textFa": "الگوی کامل را با حفظ فاصلهٔ همهٔ خانه‌ها از محور بساز.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c0",
+            "r0c2",
+            "r1c1",
+            "r2c0",
+            "r2c2",
+            "r3c1",
+            "r4c0",
+            "r4c2"
+          ],
+          "selectableCells": [
+            "r0c6",
+            "r0c4",
+            "r1c5",
+            "r2c6",
+            "r2c4",
+            "r3c5",
+            "r4c6",
+            "r4c4",
+            "r0c3",
+            "r1c3",
+            "r2c3"
+          ],
+          "selectionLimit": 8,
+          "questionFa": "الگوی کامل را با حفظ فاصلهٔ همهٔ خانه‌ها از محور بساز."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c6",
+          "r0c4",
+          "r1c5",
+          "r2c6",
+          "r2c4",
+          "r3c5",
+          "r4c6",
+          "r4c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a4-h1",
+          "level": 1,
+          "textFa": "از خط میانی تا هر خانه چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-axis-symmetry-001-a4-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از خط به سمت راست برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ درست در طرف دیگر محور گذاشتی.",
+        "incorrectTextFa": "فقط جای خانه را عوض نکن؛ باید آن را از خط میانی برگردانی.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصلهٔ خانه از محور در طرف دیگر هم برابر است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "vertical_axis_page89",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          89
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۹ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵، کامل‌کردن نیمهٔ راست با حفظ فاصلهٔ هر خانه تا محور عمودی را توصیف می‌کند. شبکه و الگوی تک‌رنگ این Activity تألیفی و انتزاعی است؛ رنگ‌های چندگانهٔ تصویر کتاب در این برد فعلی تفکیک نشده‌اند. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}
