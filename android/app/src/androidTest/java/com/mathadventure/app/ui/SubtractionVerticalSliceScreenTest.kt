@@ -2,11 +2,12 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -30,8 +31,8 @@ class SubtractionVerticalSliceScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("مأموریت سبد مهره‌ها").assertExists()
-        composeRule.onNodeWithText("−").assertDoesNotExist()
+        composeRule.onNodeWithText("مأموریت سبد مهره‌ها").assertIsDisplayed()
+        composeRule.onNodeWithText("−").assertCountEquals(0)
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").assertIsNotEnabled()
