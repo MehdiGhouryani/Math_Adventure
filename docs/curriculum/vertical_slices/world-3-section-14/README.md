@@ -24,4 +24,4 @@
 - [اندازه‌گیری واحدهای کوچک — صفحهٔ ۹۶](g1-world3-page96-measure-small-units-001/LESSON_DESIGN_SPEC_V0.1_FA.md)
 - [تقارن با شابلون — صفحهٔ ۹۸](g1-world3-page98-stencil-symmetry-001/LESSON_DESIGN_SPEC_V0.1_FA.md)
 
-نگاشت `MEA-002` با وجود درج در Map، در Skill Graph برای Section 14 کامل نیست؛ Candidate اندازه‌گیری تا رفع این اختلاف Draft باقی می‌ماند.
+نگاشت `MEA-002` در ۸ دسامبر ۲۰۲۶ میان Curriculum Map، Skill Graph و Crosswalk هم‌تراز شد؛ این اصلاح فقط ارتباط منبعی Section 14 را ثبت می‌کند. Candidate اندازه‌گیری صفحهٔ ۹۶ همچنان Draft و نیازمند تطبیق تصویری PDF رسمی و تأیید آموزگار است.
