@@ -58,6 +58,8 @@ def main():
     for marker in ("خط‌کش واقعی","نقطه‌های هم‌عدد","Attempt دیجیتال ثبت نمی‌شود"):
         if marker not in experience:
             fail("Hands-on stage must explicitly retain: "+marker)
+    if hands.get("interaction",{}).get("mode") != "offline_manipulative" or hands.get("activityIds"):
+        fail("Physical ruler practice must remain offline with no scored Activity")
     if "بدون اتصال ضربدری" not in stage_map["objectiveFa"] and "ضربدری" not in experience:
         fail("Lesson must preserve the no-crossing connection rule")
     if "قرینه" not in stages[5].get("experienceFa",""):
