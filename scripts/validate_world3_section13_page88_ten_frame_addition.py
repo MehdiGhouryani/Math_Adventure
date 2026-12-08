@@ -67,8 +67,9 @@ def main() -> None:
     if [x.get("key") for x in stages] != CANONICAL or [x.get("step") for x in stages] != list(range(1, 8)):
         fail("Canonical seven-stage order mismatch")
     hands_on = stages[1]
-    if "اول ۱" not in hands_on.get("experienceFa", "") or "۰" not in hands_on.get("experienceFa", ""):
-        fail("Physical numeral-writing sequence must remain first 1, then 0")
+    experience = hands_on.get("experienceFa", "")
+    if "ابتدا ۱" not in experience or "بعد ۰" not in experience or "سمت راست" not in experience:
+        fail("Physical numeral-writing sequence must remain first 1, then 0 on its right")
     if "MA-G1-NUM-006" not in hands_on.get("skillIds", []) or "offline_manipulative" not in str(hands_on.get("interaction", {})):
         fail("Numeral 10 writing must remain a hands-on skill, not a digital trace attempt")
 
