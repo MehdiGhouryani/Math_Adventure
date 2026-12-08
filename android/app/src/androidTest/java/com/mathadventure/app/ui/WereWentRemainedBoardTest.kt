@@ -47,9 +47,9 @@ class WereWentRemainedBoardTest {
             }
         }
 
-        composeRule.onNodeWithText("بودند").assertIsDisplayed()
-        composeRule.onNodeWithText("رفتند").assertIsDisplayed()
-        composeRule.onNodeWithText("ماندند").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("قاب بودند؛ اشیای قابل‌شمارش").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("قاب رفتند؛ اشیای قابل‌شمارش").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("قاب ماندند؛ اشیای قابل‌شمارش").assertIsDisplayed()
         composeRule.onNodeWithText("؟ − ؟ = ؟").assertIsDisplayed()
 
         composeRule.onNodeWithContentDescription("ثبت عدد ۸ در قاب بودند").performClick()

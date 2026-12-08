@@ -54,7 +54,6 @@ internal fun WereWentRemainedBoard(
         mutableIntStateOf(0)
     }
     val selections = decodeWereWentRemainedDraft(encodedDraft)
-    val values = listOf(prompt.totalCount, prompt.wentCount, prompt.remainedCount)
     val completedCount = selections.count { it != null }
     val equationText = "${selections[0]?.toPersianStoryDigits() ?: "؟"} − ${selections[1]?.toPersianStoryDigits() ?: "؟"} = ${selections[2]?.toPersianStoryDigits() ?: "؟"}"
 
@@ -242,7 +241,7 @@ private fun StoryCountFrame(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth().semantics {
-            contentDescription = "قاب $labelFa، $count $objectNameFa"
+            contentDescription = "قاب $labelFa؛ اشیای قابل‌شمارش"
         },
         color = tint,
         shape = RoundedCornerShape(14.dp),
