@@ -1122,7 +1122,9 @@
                     "enum": [
                       "object_groups",
                       "finger_model",
-                      "finger_equation"
+                      "finger_equation",
+                      "ten_frame_model",
+                      "ten_frame_equation"
                     ]
                   },
                   "questionFa": {

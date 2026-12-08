@@ -487,7 +487,17 @@ internal fun ActivityPromptRenderer(
                 )
             }
             is ActivityPrompt.CombineGroups -> {
-                if (prompt.visualMode in setOf("finger_model", "finger_equation")) {
+                if (prompt.visualMode in setOf("ten_frame_model", "ten_frame_equation")) {
+                    TenFrameAdditionBoard(
+                        firstCount = prompt.firstCount,
+                        secondCount = prompt.secondCount,
+                        questionFa = prompt.questionFa,
+                        answerOptions = prompt.answerOptions,
+                        showEquation = prompt.visualMode == "ten_frame_equation",
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                } else if (prompt.visualMode in setOf("finger_model", "finger_equation")) {
                     FingerAdditionBoard(
                         firstCount = prompt.firstCount,
                         secondCount = prompt.secondCount,
