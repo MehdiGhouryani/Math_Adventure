@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = ROOT / "docs/curriculum/vertical_slices/world-1-section-05/g1-combine-remove-sub-001/TALLY_SUM_CANDIDATES_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CombinedTallyVerticalSliceScreen.kt"
+BOARD_RENDERER = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/activities/CountingActivityRenderers.kt"
 NAV = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt"
 TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/CombinedTallyVerticalSliceScreenTest.kt"
 WORKFLOW = ROOT / ".github/workflows/contracts.yml"
@@ -18,6 +19,7 @@ def main() -> None:
     candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))
     pack = json.loads(PACK.read_text(encoding="utf-8"))
     screen = SCREEN.read_text(encoding="utf-8")
+    board_renderer = BOARD_RENDERER.read_text(encoding="utf-8")
     nav = NAV.read_text(encoding="utf-8")
     test = TEST.read_text(encoding="utf-8")
     workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -52,9 +54,9 @@ def main() -> None:
         'DataCategory("left_group", "سمت چپ", 2)',
         'DataCategory("right_group", "سمت راست", 3)',
         'targetCategoryId = "combined"',
-        "ثبت مجموع دو گروه",
     ):
         assert symbol in screen, f"Preview implementation missing {symbol}"
+    assert "ثبت مجموع دو گروه" in board_renderer
 
     assert "MathAdventureDatabase" not in screen
     assert "PilotProgressRepository" not in screen
