@@ -66,6 +66,8 @@ jobs:
         run: python scripts/validate_world3_section13_page90_number_bonds.py
       - name: Validate World 3 Section 13 page 90 green grid pattern draft slice
         run: python scripts/validate_world3_section13_page90_green_grid_pattern.py
+      - name: Validate World 3 Section 13 page 91 physical ruler tool-use draft
+        run: python scripts/validate_world3_section13_page91_ruler_tools.py
       - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema

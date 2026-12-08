@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-ruler-connect-points-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      90,
+      91
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۹۰ زمینهٔ هندسه/الگو و صفحهٔ چاپی ۹۱ منبع اصلی تمرین خط‌کش است. راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ توضیح می‌دهد که نقطه‌های هم‌عدد با خط‌کش دورتادور وصل می‌شوند، نباید ضربدری وصل شوند و شکل کامل دو نیمهٔ قرینه دارد؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-GEO-003",
+    "MA-G1-GEO-004"
+  ],
+  "objectiveFa": "کودک نمونه را با انگشت دنبال می‌کند، نقطه‌های هم‌عدد را پیدا می‌کند، با خط‌کش فیزیکی و بدون اتصال ضربدری شکل را کامل می‌کند و دو نیمهٔ آن را از نظر قرینگی مقایسه می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک نمونهٔ شکل را نگاه می‌کند و پیش از کشیدن، مسیر هر شکل را با انگشت دنبال می‌کند.",
+      "experienceFa": "نمونهٔ کوچک از شکل‌های هندسی رنگی و نقطه‌های شماره‌گذاری‌شده نمایش داده می‌شود. کودک دور شکل‌ها را با انگشت دنبال می‌کند و رنگ یا شمارهٔ هر بخش را می‌گوید.",
+      "components": [
+        "ReferenceShapeIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "نمونه را با چشم و انگشت دنبال کن",
+      "narrativeFa": "پیش از استفاده از خط‌کش، اول باید بفهمیم هر شکل از کجا می‌گذرد و نقطه‌های هم‌عدد کجا هستند.",
+      "childPromptFa": "می‌توانی دور هر شکل را با انگشت دنبال کنی؟",
+      "hintFa": "از یک شکل شروع کن و مسیرش را تا بسته‌شدن دنبال کن.",
+      "successFeedbackFa": "آفرین؛ مسیر نمونه را با دقت دنبال کردی.",
+      "gentleCorrectionFa": "آرام دور شکل برو؛ لازم نیست هنوز خطی بکشی.",
+      "misconceptionFa": "کودک ممکن است پیش از فهمیدن مسیر، نقطه‌ها را تصادفی وصل کند.",
+      "pedagogyNoteFa": "این مرحله مشاهده و زبان شفاهی است؛ هیچ Attempt سنجشی ندارد.",
+      "evidencePlanFa": "مشاهدهٔ کیفی آموزگار؛ بدون پاسخ دیجیتال.",
+      "interactionPlanFa": "تصویر نمونه و اشاره با انگشت؛ بدون انتخاب یا ثبت عدد.",
+      "audioScriptFa": "اول شکل را نگاه کن و با انگشت دور آن راه برو.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی با خط‌کش واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک نقطه‌های هم‌عدد را پیدا می‌کند، خط‌کش را ثابت می‌گیرد و خط مستقیم بین نقطه‌ها می‌کشد.",
+      "experienceFa": "کودک روی برگهٔ چاپی، ابتدا همهٔ نقطه‌های یک شماره را با انگشت پیدا می‌کند؛ سپس لبهٔ خط‌کش کوتاه و پهن را زیر دو نقطه می‌گذارد، وسط خط‌کش را با کف دست ثابت می‌کند و فقط همان دو نقطه را به هم وصل می‌کند. ترتیب اتصال دور تا دور شکل است، نه ضربدری. این تمرین با خط‌کش و مداد واقعی، بیرون از اپ انجام می‌شود و Attempt دیجیتال ثبت نمی‌شود.",
+      "components": [
+        "PrintedNumberedDotSheet",
+        "PhysicalRuler",
+        "Pencil",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-003",
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "خط‌کش را محکم نگه دار",
+      "narrativeFa": "هر بار فقط نقطه‌های یک شماره را پیدا کن؛ خط را از همان نقطه شروع کن و روی نقطهٔ بعدی تمام کن.",
+      "childPromptFa": "می‌توانی خط‌ها را دور شکل وصل کنی، نه از وسط آن؟",
+      "hintFa": "لبهٔ خط‌کش باید درست زیر دو نقطه باشد؛ خط‌کش را با کف دست ثابت کن.",
+      "successFeedbackFa": "خوب است؛ خط مستقیم را از نقطه تا نقطه کشیدی.",
+      "gentleCorrectionFa": "اگر خط ضربدری شد، مکث کن و نقطهٔ کنار آن را پیدا کن.",
+      "misconceptionFa": "اتصال ضربدری دو گوشه به‌جای رفتن دور شکل؛ یا حرکت‌کردن خط‌کش هنگام کشیدن.",
+      "pedagogyNoteFa": "این فعالیت هدف «کار با ابزار» دارد؛ شبیه‌سازی لمس نقطه‌ها معادل استفادهٔ واقعی از خط‌کش نیست.",
+      "evidencePlanFa": "مشاهدهٔ مستقیم آموزگار: ثبات خط‌کش، شروع/پایان روی نقطه، مسیر دورانی و پرهیز از اتصال ضربدری؛ بدون Attempt دیجیتال و بدون نمرهٔ خودکار.",
+      "interactionPlanFa": "مداد و خط‌کش واقعی؛ در صورت نیاز کاغذ با چسب ثابت و خط‌کش کوتاه و پهن؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "نقطه‌های هم‌عدد را پیدا کن، خط‌کش را ثابت نگه دار و از نقطه تا نقطه بکش.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک نمونه و شکل نقطه‌دار را کنار هم مقایسه می‌کند و مسیر خط‌های کامل‌شده را می‌بیند.",
+      "experienceFa": "نمونهٔ کوچک و برگهٔ بزرگ نقطه‌دار کنار هم قرار می‌گیرند؛ آموزگار یک مسیر را با خط رنگی نشان می‌دهد و کودک همان رنگ/شماره را در نمونه پیدا می‌کند. برد دیجیتال سنجشی وجود ندارد.",
+      "components": [
+        "ReferenceShapeIllustration",
+        "PrintedNumberedDotSheet",
+        "TeacherDemonstration"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-003",
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "teacher_demonstration"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "نمونه را کنار شکل بزرگ بگذار",
+      "narrativeFa": "هر شماره یک مسیر جدا دارد؛ پس از وصل‌شدن همان نقطه‌ها باید شکل موردنظر بسته شود.",
+      "childPromptFa": "این خط در نمونه دور کدام شکل می‌چرخد؟",
+      "hintFa": "رنگ و شماره را در هر دو تصویر دنبال کن.",
+      "successFeedbackFa": "آفرین؛ مسیر را با نمونه تطبیق دادی.",
+      "gentleCorrectionFa": "یک شماره را انتخاب کن و فقط همان مسیر را مقایسه کن.",
+      "misconceptionFa": "کودک ممکن است خط‌ها را از روی تصویر نمونه حدس بزند، بدون اینکه نقطه‌های هم‌عدد را پیدا کند.",
+      "pedagogyNoteFa": "این مرحله نمایش و مقایسهٔ دیداری است؛ پاسخ ثبت‌شده یا Attempt ندارد.",
+      "evidencePlanFa": "مشاهدهٔ گفتاری کودک هنگام تطبیق مسیرها.",
+      "interactionPlanFa": "نمایش کنارهم نمونه و برگه؛ بدون کنترل دیجیتال و بدون ذخیره.",
+      "audioScriptFa": "رنگ و شمارهٔ یک شکل را در نمونه و تصویر بزرگ پیدا کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "قاعدهٔ نقطه‌های هم‌عدد",
+      "status": "draft",
+      "objectiveFa": "کودک قاعدهٔ سادهٔ اتصال را بیان می‌کند: نقطه‌های هم‌عدد را پیدا کن و فقط آن‌ها را دور شکل وصل کن.",
+      "experienceFa": "آموزگار یک شماره را انتخاب می‌کند؛ دانش‌آموز نقطه‌های همان شماره را نشان می‌دهد و می‌گوید کدام نقطه به نقطهٔ بعدی وصل می‌شود. نماد ریاضی تازه‌ای آموزش داده نمی‌شود.",
+      "components": [
+        "NumberColorRuleCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-003"
+      ],
+      "interaction": {
+        "mode": "oral_rule_rehearsal"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "اول شماره، بعد مسیر",
+      "narrativeFa": "هر شماره یک مسیر دارد؛ شماره‌های متفاوت را با هم ضربدری وصل نکن.",
+      "childPromptFa": "اگر نقطه‌ها شمارهٔ ۳ دارند، کدام نقطه‌ها را به هم وصل می‌کنی؟",
+      "hintFa": "فقط نقطه‌های دارای همان شماره را دنبال کن.",
+      "successFeedbackFa": "درست است؛ شمارهٔ یکسان مسیر را مشخص می‌کند.",
+      "gentleCorrectionFa": "شماره‌ها را دوباره بخوان و فقط هم‌عددها را انتخاب کن.",
+      "misconceptionFa": "وصل‌کردن نقطه‌های نزدیک ولی دارای شمارهٔ متفاوت.",
+      "pedagogyNoteFa": "این مرحله بیان قاعده با زبان ساده است؛ نه فرمول و نه نماد تازه.",
+      "evidencePlanFa": "گفت‌وگوی شفاهی و اشارهٔ آموزگار؛ بدون Attempt دیجیتال.",
+      "interactionPlanFa": "کارت قاعده و پاسخ شفاهی؛ بدون سنجش خودکار.",
+      "audioScriptFa": "شماره‌ها را یکی‌یکی بخوان و هم‌عددها را به هم وصل کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک با کمک آموزگار یک شکل ساده را بدون خط ضربدری کامل می‌کند.",
+      "experienceFa": "برگهٔ تمرینی تألیفی با تعداد کمی نقطه و دو شمارهٔ متفاوت داده می‌شود؛ آموزگار ابتدا یک مسیر را نمونه‌سازی می‌کند و کودک مسیر دوم را با خط‌کش واقعی می‌کشد.",
+      "components": [
+        "OriginalPhysicalDotWorksheet",
+        "PhysicalRuler",
+        "HintPanel",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "یک شکل ساده را کامل کن",
+      "narrativeFa": "از نقطهٔ آغاز شمارهٔ انتخابی شروع کن؛ مسیر را دور شکل ادامه بده تا بسته شود.",
+      "childPromptFa": "آیا می‌توانی شکل را بدون عبور از وسط کامل کنی؟",
+      "hintFa": "برای هر خط، دو نقطهٔ هم‌عدد را پیدا کن.",
+      "successFeedbackFa": "خوب پیش رفتی؛ مسیر شکل بسته شد.",
+      "gentleCorrectionFa": "به نقطهٔ بعدی همان شماره نگاه کن؛ از روی قطر عبور نکن.",
+      "misconceptionFa": "قطع مسیر در یک گوشه یا اتصال مورب که شکل را عوض می‌کند.",
+      "pedagogyNoteFa": "برگه و دادهٔ شکل تألیفی‌اند؛ کار با خط‌کش واقعی سنجیده می‌شود.",
+      "evidencePlanFa": "چک‌لیست کیفی آموزگار؛ بدون Attempt دیجیتال.",
+      "interactionPlanFa": "خط‌کش فیزیکی، مداد و کمک تدریجی آموزگار.",
+      "audioScriptFa": "از نقطه به نقطه برو و دور شکل را کامل کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک و تقارن",
+      "status": "draft",
+      "objectiveFa": "کودک شکل کامل را با نمونه مقایسه می‌کند و دو نیمهٔ آن را از نظر قرینه‌بودن بررسی می‌کند.",
+      "experienceFa": "پس از کامل‌شدن شکل، کودک خط میانی فرضی را پیدا می‌کند، شکل را از دو طرف مقایسه می‌کند و می‌گوید کدام بخش‌ها روبه‌روی هم قرار گرفته‌اند.",
+      "components": [
+        "CompletedPhysicalShape",
+        "MirrorLineReference",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-003",
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "دو نیمه را با هم مقایسه کن",
+      "narrativeFa": "شکل کامل را کنار نمونه بگذار؛ از خط وسط نگاه کن و ببین دو طرف چقدر شبیه هم‌اند.",
+      "childPromptFa": "اگر از وسط شکل نگاه کنی، دو طرف آن چه شباهتی دارند؟",
+      "hintFa": "لبه‌ها و چشم/بخش‌های دو طرف را روبه‌روی هم مقایسه کن.",
+      "successFeedbackFa": "آفرین؛ دو نیمه را با دقت مقایسه کردی.",
+      "gentleCorrectionFa": "از خط وسط شروع کن و یک بخش را با بخش روبه‌رو بسنج.",
+      "misconceptionFa": "کودک ممکن است بسته‌شدن شکل را با قرینه‌بودن کامل یکی بداند.",
+      "pedagogyNoteFa": "GEO-004 در این مرحله پشتیبان است؛ مهارت کانونی ساخت شکل با ابزار GEO-003 باقی می‌ماند.",
+      "evidencePlanFa": "آموزگار جداگانه مشاهده می‌کند: شکل بسته شده؟ خطوط ضربدری نیستند؟ دو نیمهٔ روبه‌رو مقایسه شده‌اند؟",
+      "interactionPlanFa": "مقایسهٔ نمونه و شکل روی کاغذ؛ بدون پاسخ دیجیتال.",
+      "audioScriptFa": "از وسط شکل نگاه کن؛ دو طرف را با هم مقایسه کن.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "آموزگار تسلط روی کار با خط‌کش و قاعدهٔ نقطه‌های هم‌عدد را با مشاهدهٔ واقعی مرور می‌کند.",
+      "experienceFa": "دانش‌آموز یک برگهٔ تازه را انتخاب می‌کند، شماره‌ها را پیدا می‌کند، خط‌کش را ثابت نگه می‌دارد، دور تا دور وصل می‌کند و در پایان دو نیمه را مقایسه می‌کند.",
+      "components": [
+        "EducatorObservationChecklist",
+        "PhysicalRuler",
+        "OriginalPhysicalDotWorksheet"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-003",
+        "MA-G1-GEO-004"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "روش کارت را مرور کن",
+      "narrativeFa": "امروز با خط‌کش شکل ساختی، نقطه‌های هم‌عدد را پیدا کردی و دو نیمه را با هم مقایسه کردی.",
+      "childPromptFa": "برای آموزگار توضیح بده چطور مطمئن شدی نقطه‌ها هم‌عددند.",
+      "hintFa": "نقطه‌های هم‌عدد، خط مستقیم، مسیر دور شکل، و مقایسهٔ دو نیمه.",
+      "successFeedbackFa": "روش کار با ابزار را با دقت مرور کردی.",
+      "gentleCorrectionFa": "هر مرحله را جدا بررسی کن؛ لازم نیست همه را یک‌باره انجام بدهی.",
+      "misconceptionFa": "یک شکل درست ممکن است با کمک زیاد ساخته شده باشد و استقلال کودک را نشان ندهد.",
+      "pedagogyNoteFa": "Evidence فقط مشاهده و بازخورد آموزگار است؛ این Stage و کل درس Attempt دیجیتال یا Mastery خودکار ندارد.",
+      "evidencePlanFa": "ثبت توصیفی و کیفی چهار معیار: دنبال‌کردن نمونه؛ یافتن نقطه‌های هم‌عدد؛ تثبیت خط‌کش و اتصال بدون ضربدر؛ مقایسهٔ دو نیمه.",
+      "interactionPlanFa": "برگهٔ کاغذی، خط‌کش، مشاهدهٔ آموزگار؛ بدون ذخیره در Progress دیجیتال.",
+      "audioScriptFa": "روش کارت را مرور کن: شماره، خط‌کش، مسیر و دو نیمه.",
+      "accessibilityFa": "RTL در متن و برچسب‌ها؛ برگهٔ فیزیکی با کنتراست کافی؛ خط‌کش کوتاه و پهن، کاغذ ثابت، هدف‌های نقطه‌ای واضح؛ بدون زمان‌سنج، بدون حرکت اجباری و با جایگزین کمک آموزگار برای محدودیت حرکتی.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}
