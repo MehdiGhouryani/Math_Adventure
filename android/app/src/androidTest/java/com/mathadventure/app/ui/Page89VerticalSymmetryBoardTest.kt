@@ -31,7 +31,7 @@ class Page89VerticalSymmetryBoardTest {
                         givenCells = listOf("r0c2", "r1c1"),
                         selectableCells = listOf("r0c4", "r1c5", "r0c5", "r2c6"),
                         selectionLimit = 2,
-                        selectedCellIds = emptyList(),
+                        selectedCellIds = emptySet(),
                         enabled = true,
                         onSelectCell = { lastSelected = it },
                         onUndo = {},
