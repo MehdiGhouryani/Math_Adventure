@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-tally-addition-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      13
+    ],
+    "printedPages": [
+      86,
+      87
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "صفحهٔ ۸۶ پیش‌نیاز انگشتی و صفحهٔ چاپی ۸۷ منبع اصلی این درس است. راهنمای آموزشی ثانویهٔ هم‌چاپ، چوب‌خط دو گروه، خط پنجم خوابیده، عبارت جمع و جدول‌های تجزیه با مهره را توصیف می‌کند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+  },
+  "skillIds": [
+    "MA-G1-ADD-002",
+    "MA-G1-EQ-001",
+    "MA-G1-NUM-007"
+  ],
+  "objectiveFa": "کودک دو گروه را با چوب‌خط پنج‌تایی نمایش می‌دهد، از پنج جلو می‌شمارد و عبارت جمع را می‌نویسد؛ در دست‌ورزی جداگانه، یک عدد را به دو بخش متفاوت تجزیه می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "داستان و زمینه‌سازی",
+      "status": "draft",
+      "objectiveFa": "کودک دو گروه از اشیای یک موقعیت روزمره را می‌بیند و مسئلهٔ تعداد کل را درک می‌کند.",
+      "experienceFa": "صحنهٔ چیدن قاشق و چنگال روی میز یا جاقاشقی نمایش داده می‌شود؛ پاسخ سنجشی ثبت نمی‌شود.",
+      "components": [
+        "StageSceneIllustration",
+        "MascotGuide"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "interaction": {
+        "mode": "story_acknowledgement"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "دو گروه روی میز",
+      "narrativeFa": "دو گروه از وسایل داریم؛ می‌خواهیم بدانیم همهٔ آن‌ها روی هم چندتا هستند.",
+      "childPromptFa": "به دو گروه نگاه کن؛ چطور می‌توانیم تعدادشان را مرتب بشماریم؟",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "کودک ممکن است اشیا را نامنظم بشمارد یا یکی را دوبار حساب کند.",
+      "pedagogyNoteFa": "Story زمینه می‌سازد و Activity سنجشی ندارد.",
+      "evidencePlanFa": "Attempt سنجشی ثبت نمی‌شود.",
+      "interactionPlanFa": "روایت کوتاه، بدون گزینه یا پاسخ ریاضی.",
+      "audioScriptFa": "دو گروه از وسایل روی میز داریم. بیایید تعدادشان را با چوب‌خط پیدا کنیم.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک برای دو گروه چوب‌خط واقعی می‌کشد و با مهره دو بخش سازندهٔ یک عدد را پیدا می‌کند.",
+      "experienceFa": "دانش‌آموز برای هر شیء یک خط می‌کشد؛ خط پنجم را خوابیده می‌گذارد. برای جدول‌های پایین صفحه با مهره‌های دو رنگ یک عدد هدف می‌سازد و هر بار یک مهره را جابه‌جا می‌کند.",
+      "components": [
+        "PhysicalTallyMarks",
+        "TwoColorCounters",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-NUM-007"
+      ],
+      "interaction": {
+        "mode": "offline_manipulative"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "با مهره و مداد امتحان کن",
+      "narrativeFa": "برای هر شیء یک خط بکش. برای ساخت عدد هدف، مهره‌های دو رنگ را جابه‌جا کن تا دو بخش تازه پیدا کنی.",
+      "childPromptFa": "می‌توانی یک عدد را به دو گروه مختلف تقسیم کنی؟",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "خط پنجم ممکن است شمرده نشود یا کودک جفت‌های تکراری یا جاافتاده برای عدد هدف بسازد.",
+      "pedagogyNoteFa": "این بخش از صفحه با مهرهٔ واقعی و راهنمایی آموزگار اجرا می‌شود؛ برد دیجیتال مستقل برای نوشتن جفت اعداد هنوز طراحی نشده است.",
+      "evidencePlanFa": "مشاهدهٔ آموزگار کیفی است و Attempt دیجیتال ثبت نمی‌شود.",
+      "interactionPlanFa": "دست‌ورزی بیرون از اپ؛ چوب‌خط فیزیکی و مهره‌های دو رنگ؛ بدون Tap و بدون ذخیره.",
+      "audioScriptFa": "برای هر وسیله یک خط بکش. هر پنج خط را یک دسته کن. با مهره‌ها هم راه‌های تازهٔ ساختن عدد را پیدا کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری",
+      "status": "draft",
+      "objectiveFa": "کودک دو گروه را با چوب‌خط مرتب می‌کند و مجموع را پیش از نمایش عبارت نمادین پیدا می‌کند.",
+      "experienceFa": "برد دو گروه را نشان می‌دهد؛ کودک چوب‌خط مجموع را با دسته‌های پنج‌تایی می‌سازد و پاسخ را ثبت می‌کند.",
+      "components": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-tally-addition-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "interaction": {
+        "mode": "stepper"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-tally-addition-001-a1",
+          "role": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002"
+          ]
+        }
+      ],
+      "hookTitleFa": "چوب‌خط‌ها را بساز",
+      "narrativeFa": "دو گروه را جداگانه ببین؛ بعد یک چوب‌خط برای مجموعشان بساز.",
+      "childPromptFa": "همهٔ نشانه‌ها روی هم چندتا می‌شوند؟",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "ممکن است خط پنجمِ خوابیده نادیده گرفته شود یا کودک دو گروه را جداگانه بشمارد اما مجموع نگیرد.",
+      "pedagogyNoteFa": "در این Stage برد دیداری چوب‌خط و مجموع نمایش داده می‌شود؛ عبارت + و = هنوز ظاهر نمی‌شود.",
+      "evidencePlanFa": "صحت و Hint ثبت می‌شود؛ یک پاسخ به‌تنهایی Mastery نیست.",
+      "interactionPlanFa": "Stepper با هدف لمس حداقل ۴۸dp، TalkBack فارسی و نمایش ۵تایی‌ها.",
+      "audioScriptFa": "برای دو گروه چوب‌خط بکش. هر پنج خط یک دسته است. حالا تعداد کل را پیدا کن.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "زبان و نماد ریاضی",
+      "status": "draft",
+      "objectiveFa": "کودک چوب‌خط را به عبارت عددی با علامت + و = پیوند می‌دهد.",
+      "experienceFa": "همان دو گروه و دستهٔ پنج‌تایی باقی می‌مانند؛ عبارت جمع با جای خالی حاصل نمایش داده می‌شود.",
+      "components": [
+        "DataGridBoard",
+        "PlusSymbol",
+        "EqualsSymbol",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-tally-addition-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "stepper"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-tally-addition-001-a2",
+          "role": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "چوب‌خط و عبارت جمع",
+      "narrativeFa": "عدد گروه اول، سپس +، عدد گروه دوم و بعد = می‌آید؛ حاصل با چوب‌خط ساخته می‌شود.",
+      "childPromptFa": "عبارت جمع را ببین و تعداد کل را پیدا کن.",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "کودک ممکن است علامت + و = را جابه‌جا کند یا چوب‌خط پنج‌تایی را ناقص بشمارد.",
+      "pedagogyNoteFa": "علامت + پس از مدل چوب‌خط و مطابق توالی صفحهٔ ۸۶ معرفی شده است.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شود؛ پاسخ درست به‌تنهایی تسلط کامل نیست.",
+      "interactionPlanFa": "نمایش عبارت با عدد فارسی، Tally stepper و بازخورد اصلاحی.",
+      "audioScriptFa": "عدد گروه اول، به‌علاوهٔ عدد گروه دوم، برابر با تعداد کل است.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک با ترکیب‌های تازه از دستهٔ پنج‌تایی برای رسیدن به حاصل استفاده می‌کند.",
+      "experienceFa": "ترکیب ۵ و ۲ با دو دستهٔ چوب‌خط نمایش داده می‌شود؛ کودک از پنج جلو می‌شمارد.",
+      "components": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-tally-addition-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "interaction": {
+        "mode": "stepper"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-tally-addition-001-a3",
+          "role": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "از پنج جلو بشمار",
+      "narrativeFa": "یک دستهٔ کامل پنج‌تایی داریم؛ دو نشانهٔ دیگر را به آن اضافه کن.",
+      "childPromptFa": "پنج، شش، هفت؛ حاصل چند است؟",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "ممکن است کودک پنج‌تایی را دوباره یک‌به‌یک بشمارد یا دو نشانهٔ اضافه را جا بیندازد.",
+      "pedagogyNoteFa": "راهبرد شمارش از پنج به‌جای شمارش دوبارهٔ همهٔ خط‌ها تمرین می‌شود.",
+      "evidencePlanFa": "صحت پاسخ و Hint ثبت می‌شود؛ بدون Mastery خودکار.",
+      "interactionPlanFa": "Stepper با سقف ده، بدون زمان‌سنج و با دو سطح Hint.",
+      "audioScriptFa": "پنج را یک‌جا بشمار؛ بعد با دو نشانه جلو برو: شش، هفت.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال نزدیک",
+      "status": "draft",
+      "objectiveFa": "کودک یک ترکیب تازه را با چوب‌خط و عبارت جمع حل می‌کند و در صورت امکان ساخت عدد با مهره را توضیح می‌دهد.",
+      "experienceFa": "سه نشانه و پنج‌تایی جدید می‌آیند؛ پس از Activity دیجیتال، آموزگار یک عدد هدف از جدول‌های پایین صفحه را با مهره‌های دو رنگ به کودک می‌دهد.",
+      "components": [
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput",
+        "PhysicalTwoColorCounters",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-tally-addition-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-007"
+      ],
+      "interaction": {
+        "mode": "stepper"
+      },
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-tally-addition-001-a4",
+          "role": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+          "skillIds": [
+            "MA-G1-ADD-002",
+            "MA-G1-EQ-001"
+          ]
+        }
+      ],
+      "hookTitleFa": "این بار خودت ترکیب کن",
+      "narrativeFa": "سه نشانه با یک دستهٔ پنج‌تایی ترکیب می‌شوند؛ بعد می‌توانی یک عدد دیگر را با مهره‌ها به دو بخش تازه تقسیم کنی.",
+      "childPromptFa": "سه و پنج روی هم چند می‌شوند؟ بعد با مهره‌ها راه دیگری برای ساختن یک عدد پیدا کن.",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "کودک ممکن است تنها شمارش چوب‌خط را انجام دهد و رابطهٔ بخش‌ها و کل را در فعالیت مهره‌ای نبیند.",
+      "pedagogyNoteFa": "Activity دیجیتال فقط جمع با چوب‌خط را ارزیابی می‌کند؛ تجزیهٔ عدد پایین صفحه به‌صورت تجربهٔ فیزیکی و مشاهدهٔ آموزگار است.",
+      "evidencePlanFa": "درستی Activity و Hint دیجیتال ثبت می‌شود؛ NUM-007 فقط از مشاهدهٔ دست‌ورزی گزارش می‌شود و Mastery خودکار ندارد.",
+      "interactionPlanFa": "تعامل دیجیتال Stepper و سپس دست‌ورزی مهره‌ای خارج از اپ؛ بدون نمره یا Attempt برای تجربهٔ فیزیکی.",
+      "audioScriptFa": "سه و پنج را با چوب‌خط جمع کن. حالا با مهره‌ها یک عدد دیگر را به دو گروه متفاوت بساز.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "شواهد جمع با چوب‌خط، کاربرد + و = و مشاهدهٔ تجزیهٔ عدد با مهره مرور می‌شود.",
+      "experienceFa": "آموزگار می‌بیند آیا کودک دو دسته را منظم شمرده، پنج‌تایی را شناخته، عبارت را خوانده و در دست‌ورزی جفت‌های عددی را پیدا کرده است.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001",
+        "MA-G1-NUM-007"
+      ],
+      "interaction": {
+        "mode": "evidence_review"
+      },
+      "activityRoles": [],
+      "hookTitleFa": "آنچه یاد گرفتی مرور کن",
+      "narrativeFa": "امروز دو گروه را با چوب‌خط جمع کردی و با مهره‌ها راه‌های مختلف ساختن یک عدد را دیدی.",
+      "childPromptFa": "با کمک آموزگار روش شمردن و ساختن عدد را مرور کن.",
+      "hintFa": "اول هر گروه را جدا ببین؛ بعد مقدار کل یا رابطهٔ دو بخش را بررسی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت بررسی کردی.",
+      "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ دوباره با هم می‌شماریم.",
+      "misconceptionFa": "یک پاسخ عددی به‌تنهایی تسلط بر چوب‌خط یا تجزیهٔ عدد را ثابت نمی‌کند.",
+      "pedagogyNoteFa": "شواهد NUM-007 مشاهدهٔ کیفی آموزگار است؛ سنجش دیجیتال جدا از آن نگه داشته می‌شود.",
+      "evidencePlanFa": "Activityهای دیجیتال و مشاهدهٔ حضوری جدا ثبت/مرور می‌شوند؛ بدون آستانه و Mastery خودکار.",
+      "interactionPlanFa": "مرور شواهد موجود و یادداشت مشاهده؛ بدون Activity جدید.",
+      "audioScriptFa": "با هم نگاه کنیم چطور چوب‌خط را ساختی و عدد را به دو گروه تقسیم کردی.",
+      "accessibilityFa": "RTL، عددهای فارسی، چوب‌خط قابل‌خواندن، هدف لمس حداقل ۴۸dp، برچسب TalkBack، بدون زمان‌سنج و با رعایت Reduce Motion.",
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review"
+    }
+  ]
+}

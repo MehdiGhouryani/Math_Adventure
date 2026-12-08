@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-tally-addition-001",
+  "noteFa": "صفحهٔ ۸۷: جمع با چوب‌خط، دستهٔ پنج‌تایی، + و =. چهار Activity به‌صورت Draft؛ جدول‌های پایین صفحه با مهره در دست‌ورزی واقعی نگه داشته شده‌اند و فعلاً Attempt دیجیتال مستقل ندارند.",
+  "activities": [
+    {
+      "activityId": "g1-world3-tally-addition-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "objective": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "برای هر گروه چوب‌خط بساز؛ خط پنجم را خوابیده بگذار و کل را بشمار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "first",
+              "labelFa": "گروه اول",
+              "count": 4
+            },
+            {
+              "categoryId": "second",
+              "labelFa": "گروه دوم",
+              "count": 5
+            }
+          ],
+          "questionFa": "دو گروه را با چوب‌خط نشان بده و تعداد کل را پیدا کن.",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            8,
+            9,
+            10
+          ],
+          "visualMode": "combined_tally_model"
+        },
+        "responseMode": "stepper",
+        "fallbackResponseMode": "stepper"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 9,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-tally-addition-001-a1-h1",
+          "level": 1,
+          "textFa": "چوب‌خط‌های هر دو گروه را جداگانه بساز."
+        },
+        {
+          "hintId": "g1-world3-tally-addition-001-a1-h2",
+          "level": 2,
+          "textFa": "پنج‌تایی را یک‌جا بشمار و سپس خط‌های باقی‌مانده را اضافه کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو گروه را درست با چوب‌خط جمع کردی.",
+        "incorrectTextFa": "هر دو گروه را دوباره بشمار و پنج‌تایی را یک‌جا در نظر بگیر.",
+        "explanationFa": "چهار خط عمودی و خط پنجم خوابیده یک دستهٔ پنج‌تایی می‌سازند؛ سپس می‌توان از پنج جلو شمرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "combined_tally_model",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          87
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۷ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو گروه، چوب‌خط، خط پنجم خوابیده و عبارت جمع بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و تمرین یا پاسخ‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-tally-addition-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "چوب‌خط مجموع را بساز؛ عبارت جمع را بخوان و حاصل را ثبت کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "first",
+              "labelFa": "گروه اول",
+              "count": 3
+            },
+            {
+              "categoryId": "second",
+              "labelFa": "گروه دوم",
+              "count": 4
+            }
+          ],
+          "questionFa": "دو گروه را با چوب‌خط بساز و عبارت جمع را کامل کن.",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            6,
+            7,
+            8
+          ],
+          "visualMode": "combined_tally_equation"
+        },
+        "responseMode": "stepper",
+        "fallbackResponseMode": "stepper"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 7,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-tally-addition-001-a2-h1",
+          "level": 1,
+          "textFa": "اول سه نشانه و چهار نشانه را جداگانه ببین."
+        },
+        {
+          "hintId": "g1-world3-tally-addition-001-a2-h2",
+          "level": 2,
+          "textFa": "دو گروه را با هم ترکیب کن؛ تعداد کل بعد از علامت مساوی می‌آید."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو گروه را درست با چوب‌خط جمع کردی.",
+        "incorrectTextFa": "هر دو گروه را دوباره بشمار و پنج‌تایی را یک‌جا در نظر بگیر.",
+        "explanationFa": "چهار خط عمودی و خط پنجم خوابیده یک دستهٔ پنج‌تایی می‌سازند؛ سپس می‌توان از پنج جلو شمرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "combined_tally_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          87
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۷ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو گروه، چوب‌خط، خط پنجم خوابیده و عبارت جمع بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و تمرین یا پاسخ‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-tally-addition-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "برای هر گروه چوب‌خط بساز و حاصل جمع را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "first",
+              "labelFa": "گروه اول",
+              "count": 5
+            },
+            {
+              "categoryId": "second",
+              "labelFa": "گروه دوم",
+              "count": 2
+            }
+          ],
+          "questionFa": "پنج نشانه و دو نشانهٔ دیگر با هم چند می‌شوند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            6,
+            7,
+            8
+          ],
+          "visualMode": "combined_tally_equation"
+        },
+        "responseMode": "stepper",
+        "fallbackResponseMode": "stepper"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 7,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-tally-addition-001-a3-h1",
+          "level": 1,
+          "textFa": "گروه اول یک دستهٔ کامل پنج‌تایی است."
+        },
+        {
+          "hintId": "g1-world3-tally-addition-001-a3-h2",
+          "level": 2,
+          "textFa": "دو نشانهٔ دیگر را به پنج‌تایی اضافه کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو گروه را درست با چوب‌خط جمع کردی.",
+        "incorrectTextFa": "هر دو گروه را دوباره بشمار و پنج‌تایی را یک‌جا در نظر بگیر.",
+        "explanationFa": "چهار خط عمودی و خط پنجم خوابیده یک دستهٔ پنج‌تایی می‌سازند؛ سپس می‌توان از پنج جلو شمرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "combined_tally_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          87
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۷ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو گروه، چوب‌خط، خط پنجم خوابیده و عبارت جمع بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و تمرین یا پاسخ‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    },
+    {
+      "activityId": "g1-world3-tally-addition-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "DataGridBoard",
+        "TallyGroup",
+        "TallyInput"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002",
+        "MA-G1-EQ-001"
+      ],
+      "objective": "دو گروه را با چوب‌خط پنج‌تایی نمایش بده و حاصل جمع را پیدا کن.",
+      "instruction": {
+        "textFa": "با دو مقدار تازه چوب‌خط و عبارت جمع را کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "data_grid",
+        "promptData": {
+          "categories": [
+            {
+              "categoryId": "first",
+              "labelFa": "گروه اول",
+              "count": 3
+            },
+            {
+              "categoryId": "second",
+              "labelFa": "گروه دوم",
+              "count": 5
+            }
+          ],
+          "questionFa": "سه نشانه و یک دستهٔ پنج‌تایی چند نشانه می‌شوند؟",
+          "targetCategoryId": "combined",
+          "answerOptions": [
+            7,
+            8,
+            9
+          ],
+          "visualMode": "combined_tally_equation"
+        },
+        "responseMode": "stepper",
+        "fallbackResponseMode": "stepper"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 8,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-tally-addition-001-a4-h1",
+          "level": 1,
+          "textFa": "دستهٔ پنج‌تایی را یک‌جا پنج بشمار."
+        },
+        {
+          "hintId": "g1-world3-tally-addition-001-a4-h2",
+          "level": 2,
+          "textFa": "سه نشانهٔ دیگر را هم اضافه کن و کل را ثبت کن."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ دو گروه را درست با چوب‌خط جمع کردی.",
+        "incorrectTextFa": "هر دو گروه را دوباره بشمار و پنج‌تایی را یک‌جا در نظر بگیر.",
+        "explanationFa": "چهار خط عمودی و خط پنجم خوابیده یک دستهٔ پنج‌تایی می‌سازند؛ سپس می‌توان از پنج جلو شمرد."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "combined_tally_equation",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          13
+        ],
+        "printedPages": [
+          87
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۸۷ در راهنمای آموزشی ثانویهٔ منطبق با چاپ ۱۴۰۵ با دو گروه، چوب‌خط، خط پنجم خوابیده و عبارت جمع بررسی شده است. این Activityها داده و متن تألیفی محصول‌اند و تمرین یا پاسخ‌های کتاب را بازتولید نمی‌کنند؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز باز است."
+      }
+    }
+  ]
+}
