@@ -52,9 +52,11 @@ class WereWentRemainedBoardTest {
         composeRule.onNodeWithContentDescription("قاب ماندند؛ اشیای قابل‌شمارش").assertIsDisplayed()
         composeRule.onNodeWithText("؟ − ؟ = ؟").assertIsDisplayed()
 
-        composeRule.onNodeWithContentDescription("ثبت عدد ۸ در قاب بودند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۳ در قاب رفتند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۵ در قاب ماندند").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۸").performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: رفتند").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۳").performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: ماندند").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performClick()
         composeRule.onNodeWithText("۸ − ۳ = ۵").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performClick()
         composeRule.onNodeWithContentDescription("ثبت عبارت تفریق").assertIsEnabled()
@@ -92,11 +94,12 @@ class WereWentRemainedBoardTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("ثبت عدد ۷ در قاب بودند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۵ در قاب رفتند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۲ در قاب ماندند").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۷").performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: رفتند").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۲").performClick()
         composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۲ در قاب رفتند").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۲").performClick()
         composeRule.onNodeWithContentDescription("انتخاب قاب ماندند").performClick()
         composeRule.onNodeWithContentDescription("ثبت عدد ۵ در قاب ماندند").performClick()
         composeRule.onNodeWithText("ثبت عبارت تفریق").performClick()
