@@ -183,7 +183,7 @@ internal fun WereWentRemainedBoard(
                         enabled = enabled,
                         modifier = Modifier.size(48.dp)
                             .semantics {
-                                contentDescription = "ثبت عدد ${number.toPersianStoryDigits()} در قاب $activeSlotLabel"
+                                contentDescription = "ثبت عدد ${number.toPersianStoryDigits()}"
                             },
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AdventurePalette.border),
