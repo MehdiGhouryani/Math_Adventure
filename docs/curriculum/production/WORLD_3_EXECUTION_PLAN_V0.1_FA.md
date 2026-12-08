@@ -187,3 +187,8 @@
 
 ### یادداشت ممیزی Skill Graph بخش ۱۴
 Crosswalk برای `MA-G1-MEA-002` شمارهٔ بخش ۱۴ را در Map ثبت می‌کند اما `relatedSections` مهارت در Skill Graph شامل ۱۴ نیست و پرچم `MAP_HAS_GRAPH_MISSING_SECTION` باقی است. Candidate اندازه‌گیری صفحهٔ ۹۶ عمداً Draft است؛ پیش از هر تأیید یا استفاده در Progress باید نگاشت Map/Graph منبع‌محور و با آموزگار حل شود.
+
+
+## اصلاح هم‌ترازی نگاشت Section14 — 2026-12-08
+
+اختلاف `MA-G1-MEA-002` که در ممیزی Crosswalk دیده می‌شد، با افزودن Section 14 به `relatedSections` در Skill Graph و به‌روزرسانی ستون‌های متناظر Crosswalk رفع شد. Curriculum Map و Source Coverage از قبل Section 14 را برای این Skill ثبت کرده بودند. این تغییر صرفاً نگاشت منبع را اصلاح می‌کند؛ چهار Activity اندازه‌گیری صفحهٔ ۹۶ همچنان Draft/Unverified هستند و هیچ تأیید آموزشی، Source Trace نهایی یا مجوز Runtime ایجاد نمی‌شود.
