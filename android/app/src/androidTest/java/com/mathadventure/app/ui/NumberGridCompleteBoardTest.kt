@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
@@ -46,7 +46,7 @@ class NumberGridCompleteBoardTest {
                 }
             }
         }
-        composeRule.onNodeWithContentDescription("ردیف ۱، ستون ۱، خانهٔ خالیِ هدف").assertExists()
+        composeRule.onNodeWithContentDescription("ردیف ۱، ستون ۱، خانهٔ خالیِ هدف").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("پاسخ عدد ۱").performClick()
         composeRule.runOnIdle { assertEquals(1, selected) }
     }
