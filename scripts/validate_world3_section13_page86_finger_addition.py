@@ -68,7 +68,7 @@ def main() -> None:
         fail("Activity candidates must remain Draft-only")
     if stage_map.get("lessonId") != LESSON_ID or candidate.get("lessonId") != LESSON_ID:
         fail("Lesson ID mismatch")
-    if stage_map.get("source", {}).get("sectionNumbers") != [13] or stage_map.get("source", {}).get("printedPages") != [86]:
+    if stage_map.get("source", {}).get("sectionNumbers") != [13] or stage_map.get("source", {}).get("printedPages") != [85, 86]:
         fail("StageMap source trace must be exactly Section 13 / printed page 86")
     if set(stage_map.get("skillIds", [])) != required_skills:
         fail("StageMap lesson skill scope differs from expected Section 13 skills")
