@@ -330,6 +330,18 @@ internal fun lessonSceneArtwork(lessonId: String): LessonSceneArtwork = when (le
     "g1-number-build-001" -> LessonSceneArtwork(R.drawable.stage_scene_five_frame, "سنجاب و قاب پنج‌خانه با دانه‌ها")
     "g1-shapes-data-001" -> LessonSceneArtwork(R.drawable.stage_scene_shapes_data, "جغد کنار صفحه‌ای از شکل‌های رنگی")
     "g1-combine-remove-001" -> LessonSceneArtwork(R.drawable.stage_scene_combine_remove, "روباه و پرنده‌های آبی در باغ")
+    "g1-world3-group-sets-001",
+    "g1-world3-build-ten-bundle-001",
+    "g1-world3-ten-and-zero-ones-001",
+    "g1-world3-page103-ten-and-some-001",
+    "g1-world3-page103-magic-grid-001",
+    "g1-world3-page104-border-pattern-001",
+    "g1-world3-page104-mirror-symmetry-001",
+    "g1-world3-page104-tree-height-001",
+    "g1-world3-page105-ruler-connect-shapes-001" -> LessonSceneArtwork(
+        R.drawable.world_symbol_city,
+        "صحنهٔ مشترک شهر نشانه‌ها برای درس‌های بخش پانزدهم؛ ابزار و هدف هر تمرین در برگهٔ آموزشی جداگانه نمایش داده می‌شود",
+    )
     "g1-world2-combine-001",
     "g1-world2-remove-001",
     "g1-world2-repeat-pattern-001",

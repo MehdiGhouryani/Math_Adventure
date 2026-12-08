@@ -87,6 +87,20 @@ expected_world2={'g1-world2-combine-001','g1-world2-remove-001','g1-world2-repea
 mapped_world2={lesson_id for lesson_id in expected_world2 if f'"{lesson_id}"' in scene_mapper}
 if mapped_world2!=expected_world2 or 'R.drawable.world_number_camp' not in scene_mapper:
     errors.append(f'World 2 camp illustration mapping mismatch: {sorted(expected_world2-mapped_world2)}')
+expected_world3={
+    'g1-world3-group-sets-001',
+    'g1-world3-build-ten-bundle-001',
+    'g1-world3-ten-and-zero-ones-001',
+    'g1-world3-page103-ten-and-some-001',
+    'g1-world3-page103-magic-grid-001',
+    'g1-world3-page104-border-pattern-001',
+    'g1-world3-page104-mirror-symmetry-001',
+    'g1-world3-page104-tree-height-001',
+    'g1-world3-page105-ruler-connect-shapes-001',
+}
+mapped_world3={lesson_id for lesson_id in expected_world3 if f'"{lesson_id}"' in scene_mapper}
+if mapped_world3!=expected_world3 or 'R.drawable.world_symbol_city' not in scene_mapper:
+    errors.append(f'World 3 Section 15 scene mapping mismatch: {sorted(expected_world3-mapped_world3)}')
 scene_test=ROOT/'android/app/src/androidTest/java/com/mathadventure/app/ui/LessonSceneArtworkTest.kt'
 if not scene_test.is_file() or 'everyWorldTwoDraftLessonUsesTheCampWorldArtwork' not in scene_test.read_text(encoding='utf-8'):
     errors.append('World 2 lesson scene mapping Instrumentation test is missing')
@@ -94,6 +108,7 @@ assets=ROOT/'android/app/src/main/res/drawable-nodpi'
 for name in ('counting','pattern','compare','number_path','five_frame','shapes_data','combine_remove','celebration'):
     if not (assets/f'stage_scene_{name}.webp').is_file(): errors.append(f'missing packaged scene asset: {name}')
 if not (assets/'world_number_camp.webp').is_file(): errors.append('missing packaged World 2 camp identity asset')
+if not (assets/'world_symbol_city.webp').is_file(): errors.append('missing packaged World 3 symbol-city identity asset')
 # A zero-count prompt must show an empty collection, not the numeral the child is being asked to choose.
 empty_set=ui/'EmptySetBoard.kt'
 if not empty_set.is_file() or 'گروه خالی' not in empty_set.read_text(encoding='utf-8'):

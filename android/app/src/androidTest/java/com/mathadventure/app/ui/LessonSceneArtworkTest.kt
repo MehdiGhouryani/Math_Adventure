@@ -39,6 +39,32 @@ class LessonSceneArtworkTest {
         }
     }
 
+
+    @Test
+    fun everyWorldThreeSection15DraftLessonUsesTheSymbolCityWorldArtwork() {
+        val section15Lessons = listOf(
+            "g1-world3-group-sets-001",
+            "g1-world3-build-ten-bundle-001",
+            "g1-world3-ten-and-zero-ones-001",
+            "g1-world3-page103-ten-and-some-001",
+            "g1-world3-page103-magic-grid-001",
+            "g1-world3-page104-border-pattern-001",
+            "g1-world3-page104-mirror-symmetry-001",
+            "g1-world3-page104-tree-height-001",
+            "g1-world3-page105-ruler-connect-shapes-001",
+        )
+
+        section15Lessons.forEach { lessonId ->
+            val artwork = lessonSceneArtwork(lessonId)
+            assertEquals(lessonId, R.drawable.world_symbol_city, artwork.resourceId)
+            assertEquals(
+                lessonId,
+                "صحنهٔ مشترک شهر نشانه‌ها برای درس‌های بخش پانزدهم؛ ابزار و هدف هر تمرین در برگهٔ آموزشی جداگانه نمایش داده می‌شود",
+                artwork.descriptionFa,
+            )
+        }
+    }
+
     @Test
     fun existingWorldOneSceneMappingAndUnknownFallbackRemainStable() {
         assertEquals(
