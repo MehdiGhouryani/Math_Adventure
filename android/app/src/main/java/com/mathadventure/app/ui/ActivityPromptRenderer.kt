@@ -57,7 +57,7 @@ internal data class CompareSetsPromptCopy(
 )
 
 internal fun dataGridPromptCueTitle(prompt: ActivityPrompt.DataGrid): String =
-    if (prompt.visualMode == "combined_tally") "دو گروه را یکی کن" else "بشمار و بچین"
+    if (prompt.visualMode in setOf("combined_tally", "combined_tally_model", "combined_tally_equation")) "دو گروه را با چوب‌خط جمع کن" else "بشمار و بچین"
 
 internal fun shapeQuestionTextFa(questionMode: String): String = when (questionMode) {
     "sides" -> "این شکل چند ضلع دارد؟"

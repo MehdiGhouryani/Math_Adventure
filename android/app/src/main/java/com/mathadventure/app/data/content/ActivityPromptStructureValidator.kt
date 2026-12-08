@@ -199,19 +199,23 @@ internal object ActivityPromptStructureValidator {
                     if (prompt.categories.size !in 2..5) errors += "جدول داده $activityId باید ۲ تا ۵ دسته داشته باشد."
                     if (prompt.categories.map { it.categoryId }.distinct().size != prompt.categories.size) errors += "شناسه دسته‌های جدول $activityId تکراری است."
                     if (prompt.categories.any { it.categoryId.isBlank() || it.labelFa.isBlank() || it.count !in 0..5 }) errors += "مقادیر دسته‌های جدول $activityId نامعتبرند."
-                    if (prompt.visualMode == "combined_tally") {
+                    val combinedModes = setOf("combined_tally", "combined_tally_model", "combined_tally_equation")
+                    val extendedCombinedModes = setOf("combined_tally_model", "combined_tally_equation")
+                    if (prompt.visualMode in combinedModes) {
                         if (prompt.categories.size != 2 || prompt.targetCategoryId != "combined") {
                             errors += "نمایش چوب‌خطِ مجموع در $activityId باید دقیقاً دو گروه و هدف combined داشته باشد."
                         }
-                        if (prompt.categories.sumOf { it.count } !in 0..5) {
-                            errors += "مجموع دو گروه در $activityId باید تا پنج باشد."
+                        val maximumCombinedCount = if (prompt.visualMode in extendedCombinedModes) 10 else 5
+                        if (prompt.categories.sumOf { it.count } !in 0..maximumCombinedCount) {
+                            errors += "مجموع دو گروه در $activityId از محدودهٔ چوب‌خط مجاز بیشتر است."
                         }
                     } else if (prompt.categories.none { it.categoryId == prompt.targetCategoryId }) {
                         errors += "دسته هدف جدول $activityId وجود ندارد."
                     }
                     if (prompt.questionFa.isBlank()) errors += "پرسش جدول $activityId خالی است."
-                    if (prompt.visualMode !in setOf("tally", "grid", "combined_tally")) errors += "روش نمایش جدول $activityId پشتیبانی نمی‌شود."
-                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..5 }) errors += "گزینه‌های جدول $activityId نامعتبرند."
+                    if (prompt.visualMode !in setOf("tally", "grid", "combined_tally", "combined_tally_model", "combined_tally_equation")) errors += "روش نمایش جدول $activityId پشتیبانی نمی‌شود."
+                    val maximumAnswer = if (prompt.visualMode in extendedCombinedModes) 10 else 5
+                    if (prompt.answerOptions.size !in 2..6 || prompt.answerOptions.distinct().size != prompt.answerOptions.size || prompt.answerOptions.any { it !in 0..maximumAnswer }) errors += "گزینه‌های جدول $activityId نامعتبرند."
                 }
                 is ActivityPrompt.SymmetryComplete -> {
                     val axisIsVertical = prompt.axisOrientation == "vertical"

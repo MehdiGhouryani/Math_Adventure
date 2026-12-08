@@ -147,7 +147,7 @@ internal object ActivityAnswerOptionsValidator {
                     }
                 }
                 is ActivityPrompt.DataGrid -> {
-                    val expectedCount = if (prompt.visualMode == "combined_tally") {
+                    val expectedCount = if (prompt.visualMode in setOf("combined_tally", "combined_tally_model", "combined_tally_equation")) {
                         prompt.categories.sumOf { it.count }
                     } else {
                         prompt.categories.firstOrNull { it.categoryId == prompt.targetCategoryId }?.count

@@ -632,16 +632,17 @@ internal fun DataGridBoard(
     onSubmitCount: (Int) -> Unit,
     showPromptText: Boolean = true,
 ) {
-    val isCombinedTally = visualMode == "combined_tally"
+    val isCombinedTally = visualMode in setOf("combined_tally", "combined_tally_model", "combined_tally_equation")
+    val maxTallyCount = if (visualMode in setOf("combined_tally_model", "combined_tally_equation")) 10 else 5
     val draftSlotCount = if (isCombinedTally) 1 else categories.size
     val key = categories.joinToString("|") { it.categoryId + ":" + it.count.toString() } + visualMode
     val initialCounts = initialDraft?.takeIf { encoded -> encoded.split(',').size == draftSlotCount }
         ?: List(draftSlotCount) { 0 }.joinToString(",")
     var encodedCounts by rememberSaveable(key, initialDraft) { mutableStateOf(initialCounts) }
     val counts = encodedCounts.split(',').mapNotNull(String::toIntOrNull).let { values ->
-        if (values.size == draftSlotCount && values.all { it in 0..5 }) values else List(draftSlotCount) { 0 }
+        if (values.size == draftSlotCount && values.all { it in 0..maxTallyCount }) values else List(draftSlotCount) { 0 }
     }
-    val state = TallyBoardState(counts, maxPerCategory = 5)
+    val state = TallyBoardState(counts, maxPerCategory = maxTallyCount)
     val expectedCounts = if (isCombinedTally) listOf(categories.sumOf { it.count }) else categories.map { it.count }
     val isComplete = TallyEngine.isMatching(state, expectedCounts)
     val targetIndex = categories.indexOfFirst { it.categoryId == targetCategoryId }.coerceAtLeast(0)
@@ -726,6 +727,20 @@ internal fun DataGridBoard(
             }
             if (isCombinedTally) {
                 Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    if (visualMode == "combined_tally_equation") {
+                        val firstCount = categories.getOrNull(0)?.count ?: 0
+                        val secondCount = categories.getOrNull(1)?.count ?: 0
+                        Text(
+                            "${firstCount.toPersianDigits()} + ${secondCount.toPersianDigits()} = ؟",
+                            modifier = Modifier.fillMaxWidth().semantics {
+                                contentDescription = "عبارت جمع؛ ${firstCount.toPersianDigits()} به‌علاوهٔ ${secondCount.toPersianDigits()} برابر با پاسخ نامشخص"
+                            },
+                            color = AdventurePalette.ink,
+                            fontSize = 25.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                     Text("چوب‌خطِ تعداد کل", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
                     TallyGroup(responseValue)
                     TallyInput(
@@ -740,6 +755,7 @@ internal fun DataGridBoard(
                             encodedCounts = TallyEngine.add(state, 0).counts.joinToString(",")
                             onDraftChanged(encodedCounts)
                         },
+                        maxValue = maxTallyCount,
                     )
                 }
             }
@@ -791,7 +807,7 @@ private fun TallyGroup(count: Int) {
 }
 
 @Composable
-private fun TallyInput(rowLabelFa: String, value: Int, enabled: Boolean, onDecrease: () -> Unit, onIncrease: () -> Unit) {
+private fun TallyInput(rowLabelFa: String, value: Int, enabled: Boolean, onDecrease: () -> Unit, onIncrease: () -> Unit, maxValue: Int = 5) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(
             onClick = onDecrease,
@@ -802,7 +818,7 @@ private fun TallyInput(rowLabelFa: String, value: Int, enabled: Boolean, onDecre
         Text("${value.toPersianDigits()} نشانه", modifier = Modifier.padding(horizontal = 16.dp), color = AdventurePalette.ink, fontWeight = FontWeight.SemiBold)
         OutlinedButton(
             onClick = onIncrease,
-            enabled = enabled && value < 5,
+            enabled = enabled && value < maxValue,
             modifier = Modifier.size(48.dp).semantics { contentDescription = ActivityAccessibilityText.tallyIncreaseAction(rowLabelFa) },
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
         ) { Text("+", fontSize = 22.sp) }

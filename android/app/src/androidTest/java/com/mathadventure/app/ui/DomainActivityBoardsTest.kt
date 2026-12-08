@@ -383,6 +383,61 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun extendedTallyModelCanRepresentNineBeforeTheEquationIsIntroduced() {
+        var answer: Int? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    DataGridBoard(
+                        categories = listOf(
+                            DataCategory("first", "دستهٔ اول", 4),
+                            DataCategory("second", "دستهٔ دوم", 5),
+                        ),
+                        visualMode = "combined_tally_model",
+                        targetCategoryId = "combined",
+                        enabled = true,
+                        initialDraft = null,
+                        onDraftChanged = {},
+                        onSubmitCount = { answer = it },
+                    )
+                }
+            }
+        }
+
+        repeat(9) { composeRule.onAllNodesWithText("+")[0].performClick() }
+        composeRule.onNodeWithText("ثبت مجموع دو گروه").performClick()
+        composeRule.runOnIdle { assertEquals(9, answer) }
+    }
+
+    @Test
+    fun extendedTallyEquationDisplaysAddendsAndSubmitsAResultUpToTen() {
+        var answer: Int? = null
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    DataGridBoard(
+                        categories = listOf(
+                            DataCategory("first", "دستهٔ اول", 4),
+                            DataCategory("second", "دستهٔ دوم", 5),
+                        ),
+                        visualMode = "combined_tally_equation",
+                        targetCategoryId = "combined",
+                        enabled = true,
+                        initialDraft = "9",
+                        onDraftChanged = {},
+                        onSubmitCount = { answer = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("۴ + ۵ = ؟").assertExists()
+        composeRule.onNodeWithText("ثبت مجموع دو گروه").performClick()
+        composeRule.runOnIdle { assertEquals(9, answer) }
+    }
+
+
+    @Test
     fun positiveSymbolMatchPromptDoesNotRepeatTheExpectedCountInItsQuestion() {
         composeRule.setContent {
             MaterialTheme {
