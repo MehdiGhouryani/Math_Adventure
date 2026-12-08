@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page96-subtraction-001",
+  "noteFa": "صفحهٔ چاپی ۹۶؛ چهار Activity تألیفی با برداشتن عینی. تجربهٔ نخست بدون نمایش معادله است؛ نماد − در مرحلهٔ بعد وارد می‌شود.",
+  "activities": [
+    {
+      "activityId": "g1-world3-page96-subtraction-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "RemoveObjectsBoard",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "از 6 مهره، 2 مهره برمی‌دارد و 4 مهرهٔ باقی‌مانده را می‌یابد.",
+      "instruction": {
+        "textFa": "همهٔ مهره‌ها را ببین؛ دو مهره را بردار و باقی‌مانده را بشمار.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 6,
+          "removedCount": 2,
+          "assetId": "token.default",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "objects",
+          "showEquation": false
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a1-h1",
+          "level": 1,
+          "textFa": "اول تعداد همهٔ مهره‌ها را بشمار."
+        },
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a1-h2",
+          "level": 2,
+          "textFa": "مهره‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ تعداد باقی‌مانده را شمردی.",
+        "incorrectTextFa": "مهره‌های برداشته‌شده را از مهره‌های باقی‌مانده جدا کن و دوباره بشمار.",
+        "explanationFa": "برد حذف مهره‌ها را مدل می‌کند؛ نماد − پس از تجربهٔ دیداری عمل برداشتن وارد می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_subtraction_1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ برداشتن و یافتن باقی‌مانده به کار رفته است. این برش فقط تفریق تصویری را تمرین می‌کند؛ جمع، اندازه‌گیری و تقارن اهداف مستقل همین بخش‌اند. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page96-subtraction-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "RemoveObjectsBoard",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "از 8 مهره، 3 مهره برمی‌دارد و 5 مهرهٔ باقی‌مانده را می‌یابد.",
+      "instruction": {
+        "textFa": "عبارت ۸ − ۳ را بخوان؛ چند مهره باقی می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 8,
+          "removedCount": 3,
+          "assetId": "token.default",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "objects",
+          "showEquation": true
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a2-h1",
+          "level": 1,
+          "textFa": "اول تعداد همهٔ مهره‌ها را بشمار."
+        },
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a2-h2",
+          "level": 2,
+          "textFa": "مهره‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ تعداد باقی‌مانده را شمردی.",
+        "incorrectTextFa": "مهره‌های برداشته‌شده را از مهره‌های باقی‌مانده جدا کن و دوباره بشمار.",
+        "explanationFa": "برد حذف مهره‌ها را مدل می‌کند؛ نماد − پس از تجربهٔ دیداری عمل برداشتن وارد می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_subtraction_2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ برداشتن و یافتن باقی‌مانده به کار رفته است. این برش فقط تفریق تصویری را تمرین می‌کند؛ جمع، اندازه‌گیری و تقارن اهداف مستقل همین بخش‌اند. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page96-subtraction-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "RemoveObjectsBoard",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "از 7 مهره، 2 مهره برمی‌دارد و 5 مهرهٔ باقی‌مانده را می‌یابد.",
+      "instruction": {
+        "textFa": "از هفت مهره، دو مهره را کنار بگذار و باقی‌مانده را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 7,
+          "removedCount": 2,
+          "assetId": "token.default",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "objects",
+          "showEquation": true
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a3-h1",
+          "level": 1,
+          "textFa": "اول تعداد همهٔ مهره‌ها را بشمار."
+        },
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a3-h2",
+          "level": 2,
+          "textFa": "مهره‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ تعداد باقی‌مانده را شمردی.",
+        "incorrectTextFa": "مهره‌های برداشته‌شده را از مهره‌های باقی‌مانده جدا کن و دوباره بشمار.",
+        "explanationFa": "برد حذف مهره‌ها را مدل می‌کند؛ نماد − پس از تجربهٔ دیداری عمل برداشتن وارد می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_subtraction_3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ برداشتن و یافتن باقی‌مانده به کار رفته است. این برش فقط تفریق تصویری را تمرین می‌کند؛ جمع، اندازه‌گیری و تقارن اهداف مستقل همین بخش‌اند. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page96-subtraction-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "RemoveObjectsBoard",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "objective": "از 9 مهره، 4 مهره برمی‌دارد و 5 مهرهٔ باقی‌مانده را می‌یابد.",
+      "instruction": {
+        "textFa": "از نه مهره، چهار مهره بردار؛ چندتا می‌ماند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "remove_objects",
+        "promptData": {
+          "totalCount": 9,
+          "removedCount": 4,
+          "assetId": "token.default",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "objects",
+          "showEquation": true
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a4-h1",
+          "level": 1,
+          "textFa": "اول تعداد همهٔ مهره‌ها را بشمار."
+        },
+        {
+          "hintId": "g1-world3-page96-subtraction-001-a4-h2",
+          "level": 2,
+          "textFa": "مهره‌های برداشته‌شده را کنار بگذار و فقط باقی‌مانده‌ها را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ تعداد باقی‌مانده را شمردی.",
+        "incorrectTextFa": "مهره‌های برداشته‌شده را از مهره‌های باقی‌مانده جدا کن و دوباره بشمار.",
+        "explanationFa": "برد حذف مهره‌ها را مدل می‌کند؛ نماد − پس از تجربهٔ دیداری عمل برداشتن وارد می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_subtraction_4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ برداشتن و یافتن باقی‌مانده به کار رفته است. این برش فقط تفریق تصویری را تمرین می‌کند؛ جمع، اندازه‌گیری و تقارن اهداف مستقل همین بخش‌اند. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    }
+  ]
+}

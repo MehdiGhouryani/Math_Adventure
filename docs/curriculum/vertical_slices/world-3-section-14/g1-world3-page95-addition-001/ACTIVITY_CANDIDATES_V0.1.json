@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page95-addition-001",
+  "noteFa": "صفحهٔ چاپی ۹۵؛ چهار فعالیت تألیفی برای ترکیب دو گروه با سقف مجموع ده. این برش جایگزین جدول شگفت‌انگیز صفحه نیست.",
+  "activities": [
+    {
+      "activityId": "g1-world3-page95-addition-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "CombineGroupsBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "objective": "دو مقدار 2 و 3 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+      "instruction": {
+        "textFa": "دو گروه مهره را یکی کن؛ همهٔ مهره‌ها چندتا می‌شوند؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 2,
+          "secondCount": 3,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "object_groups",
+          "questionFa": "دو گروه مهره را یکی کن؛ همهٔ مهره‌ها چندتا می‌شوند؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page95-addition-001-a1-h1",
+          "level": 1,
+          "textFa": "هر گروه را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-page95-addition-001-a1-h2",
+          "level": 2,
+          "textFa": "همهٔ مهره‌های دو گروه را در سینی مشترک جمع کن و دوباره بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو گروه را یکی کردی و کل را شمردی.",
+        "incorrectTextFa": "هر گروه را جداگانه بشمار و سپس مهره‌ها را در سینی مشترک یکی کن.",
+        "explanationFa": "برد ترکیب دو گروه را مدل می‌کند؛ پاسخ فقط پس از تکمیل انتقال همهٔ مهره‌ها ثبت می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page95_addition_1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          95
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۵ در مرجع تحلیلی پروژه برای طراحی اولیهٔ جمع دو گروه استفاده شده است. این برش فقط جمع دو گروه را تمرین می‌کند؛ جدول شگفت‌انگیز تا روشن‌شدن قانون دقیق آن از PDF تصویری عمداً دیجیتالی نشده است. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page95-addition-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "CombineGroupsBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "objective": "دو مقدار 4 و 2 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+      "instruction": {
+        "textFa": "عبارت ۴ + ۲ را بخوان؛ تعداد کل را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 4,
+          "secondCount": 2,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            5,
+            6,
+            7
+          ],
+          "visualMode": "object_groups",
+          "questionFa": "عبارت ۴ + ۲ را بخوان؛ تعداد کل را پیدا کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 6,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page95-addition-001-a2-h1",
+          "level": 1,
+          "textFa": "هر گروه را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-page95-addition-001-a2-h2",
+          "level": 2,
+          "textFa": "همهٔ مهره‌های دو گروه را در سینی مشترک جمع کن و دوباره بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو گروه را یکی کردی و کل را شمردی.",
+        "incorrectTextFa": "هر گروه را جداگانه بشمار و سپس مهره‌ها را در سینی مشترک یکی کن.",
+        "explanationFa": "برد ترکیب دو گروه را مدل می‌کند؛ پاسخ فقط پس از تکمیل انتقال همهٔ مهره‌ها ثبت می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page95_addition_2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          95
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۵ در مرجع تحلیلی پروژه برای طراحی اولیهٔ جمع دو گروه استفاده شده است. این برش فقط جمع دو گروه را تمرین می‌کند؛ جدول شگفت‌انگیز تا روشن‌شدن قانون دقیق آن از PDF تصویری عمداً دیجیتالی نشده است. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page95-addition-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "CombineGroupsBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "objective": "دو مقدار 3 و 4 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+      "instruction": {
+        "textFa": "سه مهره و چهار مهره را ترکیب کن؛ حاصل چند است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 3,
+          "secondCount": 4,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            6,
+            7,
+            8
+          ],
+          "visualMode": "object_groups",
+          "questionFa": "سه مهره و چهار مهره را ترکیب کن؛ حاصل چند است؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 7,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page95-addition-001-a3-h1",
+          "level": 1,
+          "textFa": "هر گروه را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-page95-addition-001-a3-h2",
+          "level": 2,
+          "textFa": "همهٔ مهره‌های دو گروه را در سینی مشترک جمع کن و دوباره بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو گروه را یکی کردی و کل را شمردی.",
+        "incorrectTextFa": "هر گروه را جداگانه بشمار و سپس مهره‌ها را در سینی مشترک یکی کن.",
+        "explanationFa": "برد ترکیب دو گروه را مدل می‌کند؛ پاسخ فقط پس از تکمیل انتقال همهٔ مهره‌ها ثبت می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page95_addition_3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          95
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۵ در مرجع تحلیلی پروژه برای طراحی اولیهٔ جمع دو گروه استفاده شده است. این برش فقط جمع دو گروه را تمرین می‌کند؛ جدول شگفت‌انگیز تا روشن‌شدن قانون دقیق آن از PDF تصویری عمداً دیجیتالی نشده است. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page95-addition-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "CombineGroupsBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "objective": "دو مقدار 5 و 2 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+      "instruction": {
+        "textFa": "در دو سبد تازه ۵ و ۲ مهره هست؛ پس از ترکیب چند مهره داریم؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "combine_groups",
+        "promptData": {
+          "firstCount": 5,
+          "secondCount": 2,
+          "assetId": "bead.teal",
+          "answerOptions": [
+            6,
+            7,
+            8
+          ],
+          "visualMode": "object_groups",
+          "questionFa": "در دو سبد تازه ۵ و ۲ مهره هست؛ پس از ترکیب چند مهره داریم؟"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 7,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page95-addition-001-a4-h1",
+          "level": 1,
+          "textFa": "هر گروه را جداگانه بشمار."
+        },
+        {
+          "hintId": "g1-world3-page95-addition-001-a4-h2",
+          "level": 2,
+          "textFa": "همهٔ مهره‌های دو گروه را در سینی مشترک جمع کن و دوباره بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ دو گروه را یکی کردی و کل را شمردی.",
+        "incorrectTextFa": "هر گروه را جداگانه بشمار و سپس مهره‌ها را در سینی مشترک یکی کن.",
+        "explanationFa": "برد ترکیب دو گروه را مدل می‌کند؛ پاسخ فقط پس از تکمیل انتقال همهٔ مهره‌ها ثبت می‌شود."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page95_addition_4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          95
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۵ در مرجع تحلیلی پروژه برای طراحی اولیهٔ جمع دو گروه استفاده شده است. این برش فقط جمع دو گروه را تمرین می‌کند؛ جدول شگفت‌انگیز تا روشن‌شدن قانون دقیق آن از PDF تصویری عمداً دیجیتالی نشده است. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page98-stencil-symmetry-001",
+  "noteFa": "صفحهٔ چاپی ۹۸؛ چهار Activity تألیفی تقارن روی شبکه. محور عمودی فقط فرض طراحی اولیه و نیازمند تطبیق با تصویر رسمی است.",
+  "activities": [
+    {
+      "activityId": "g1-world3-page98-stencil-symmetry-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "SymmetryBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+      "instruction": {
+        "textFa": "خانه‌های آینه‌ای را در طرف دیگر محور انتخاب کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c0",
+            "r1c1",
+            "r3c2"
+          ],
+          "selectableCells": [
+            "r0c6",
+            "r1c5",
+            "r3c4",
+            "r2c5",
+            "r4c1",
+            "r5c6"
+          ],
+          "selectionLimit": 3,
+          "questionFa": "خانه‌های آینه‌ای را در طرف دیگر محور انتخاب کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c6",
+          "r1c5",
+          "r3c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a1-h1",
+          "level": 1,
+          "textFa": "از محور تا خانهٔ پر چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a1-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از محور به طرف دیگر برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.",
+        "incorrectTextFa": "جای خانه باید در همان ردیف باشد و فاصله‌اش از محور تغییر نکند.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصله از محور در دو طرف برابر است. جهت محور این Candidate فرض طراحی اولیه و نیازمند تطبیق با تصویر صفحه است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page98_vertical_symmetry_1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          98
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۸ در مرجع تحلیلی پروژه برای طراحی اولیهٔ تقارن و کار با شابلون استفاده شده است. شبکه و محور عمودی تألیف محصول و فرض طراحی اولیه‌اند؛ تا مشاهدهٔ PDF رسمی، جهت محور قطعی نیست. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page98-stencil-symmetry-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "SymmetryBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+      "instruction": {
+        "textFa": "در هر ردیف، خانهٔ آینه‌ای را با همان فاصله از محور پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c1",
+            "r2c0",
+            "r4c1",
+            "r5c2"
+          ],
+          "selectableCells": [
+            "r0c5",
+            "r2c6",
+            "r4c5",
+            "r5c4",
+            "r1c4",
+            "r3c5",
+            "r6c4"
+          ],
+          "selectionLimit": 4,
+          "questionFa": "در هر ردیف، خانهٔ آینه‌ای را با همان فاصله از محور پیدا کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c5",
+          "r2c6",
+          "r4c5",
+          "r5c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a2-h1",
+          "level": 1,
+          "textFa": "از محور تا خانهٔ پر چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a2-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از محور به طرف دیگر برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.",
+        "incorrectTextFa": "جای خانه باید در همان ردیف باشد و فاصله‌اش از محور تغییر نکند.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصله از محور در دو طرف برابر است. جهت محور این Candidate فرض طراحی اولیه و نیازمند تطبیق با تصویر صفحه است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page98_vertical_symmetry_2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          98
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۸ در مرجع تحلیلی پروژه برای طراحی اولیهٔ تقارن و کار با شابلون استفاده شده است. شبکه و محور عمودی تألیف محصول و فرض طراحی اولیه‌اند؛ تا مشاهدهٔ PDF رسمی، جهت محور قطعی نیست. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page98-stencil-symmetry-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "SymmetryBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+      "instruction": {
+        "textFa": "نیمهٔ راست شکل را با حفظ فاصله از محور کامل کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c2",
+            "r1c0",
+            "r2c1",
+            "r3c2",
+            "r5c0"
+          ],
+          "selectableCells": [
+            "r0c4",
+            "r1c6",
+            "r2c5",
+            "r3c4",
+            "r5c6",
+            "r4c4",
+            "r6c5"
+          ],
+          "selectionLimit": 5,
+          "questionFa": "نیمهٔ راست شکل را با حفظ فاصله از محور کامل کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c4",
+          "r1c6",
+          "r2c5",
+          "r3c4",
+          "r5c6"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a3-h1",
+          "level": 1,
+          "textFa": "از محور تا خانهٔ پر چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a3-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از محور به طرف دیگر برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.",
+        "incorrectTextFa": "جای خانه باید در همان ردیف باشد و فاصله‌اش از محور تغییر نکند.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصله از محور در دو طرف برابر است. جهت محور این Candidate فرض طراحی اولیه و نیازمند تطبیق با تصویر صفحه است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page98_vertical_symmetry_3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          98
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۸ در مرجع تحلیلی پروژه برای طراحی اولیهٔ تقارن و کار با شابلون استفاده شده است. شبکه و محور عمودی تألیف محصول و فرض طراحی اولیه‌اند؛ تا مشاهدهٔ PDF رسمی، جهت محور قطعی نیست. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page98-stencil-symmetry-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "SymmetryBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "objective": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+      "instruction": {
+        "textFa": "در نقش تازه جای آینه‌ای هر خانه را در طرف دیگر محور پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "symmetry_complete",
+        "promptData": {
+          "rows": 7,
+          "columns": 7,
+          "axisOrientation": "vertical",
+          "axisIndex": 3,
+          "givenCells": [
+            "r0c0",
+            "r1c2",
+            "r3c1",
+            "r4c0",
+            "r5c2"
+          ],
+          "selectableCells": [
+            "r0c6",
+            "r1c4",
+            "r3c5",
+            "r4c6",
+            "r5c4",
+            "r2c4",
+            "r6c4"
+          ],
+          "selectionLimit": 5,
+          "questionFa": "در نقش تازه جای آینه‌ای هر خانه را در طرف دیگر محور پیدا کن."
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "unique_selection",
+        "expected": [
+          "r0c6",
+          "r1c4",
+          "r3c5",
+          "r4c6",
+          "r5c4"
+        ],
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a4-h1",
+          "level": 1,
+          "textFa": "از محور تا خانهٔ پر چند خانه فاصله است؟"
+        },
+        {
+          "hintId": "g1-world3-page98-stencil-symmetry-001-a4-h2",
+          "level": 2,
+          "textFa": "در همان ردیف، به همان اندازه از محور به طرف دیگر برو."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.",
+        "incorrectTextFa": "جای خانه باید در همان ردیف باشد و فاصله‌اش از محور تغییر نکند.",
+        "explanationFa": "در تقارن عمودی، ردیف حفظ می‌شود و فاصله از محور در دو طرف برابر است. جهت محور این Candidate فرض طراحی اولیه و نیازمند تطبیق با تصویر صفحه است."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page98_vertical_symmetry_4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          98
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۸ در مرجع تحلیلی پروژه برای طراحی اولیهٔ تقارن و کار با شابلون استفاده شده است. شبکه و محور عمودی تألیف محصول و فرض طراحی اولیه‌اند؛ تا مشاهدهٔ PDF رسمی، جهت محور قطعی نیست. داده‌ها و متن Activity تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page98-stencil-symmetry-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      14
+    ],
+    "printedPages": [
+      98,
+      98
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "StageMap صفحهٔ چاپی ۹۸ بر اساس مرجع تحلیلی پروژه طراحی شده است. محور عمودی صرفاً فرض اولیه است و تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+  },
+  "skillIds": [
+    "MA-G1-GEO-004"
+  ],
+  "objectiveFa": "کودک خانه‌های متناظر دو سوی محور تقارن را با حفظ ردیف و فاصلهٔ برابر پیدا می‌کند و نیمهٔ شکل را کامل می‌سازد.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "قصه و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک شکل نیمه‌کاره‌ای را می‌بیند که باید مانند تصویر آینه کامل شود.",
+      "experienceFa": "نیمی از نقش شهر روی کاغذ است؛ کودک با کمک آموزگار جای متناظر را پیدا می‌کند.",
+      "components": [
+        "StoryScene",
+        "MirrorCard",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "قصه و موقعیت",
+      "narrativeFa": "نیمی از نقش شهر روی کاغذ است؛ کودک با کمک آموزگار جای متناظر را پیدا می‌کند.",
+      "childPromptFa": "کودک شکل نیمه‌کاره‌ای را می‌بیند که باید مانند تصویر آینه کامل شود.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "ابتدا تجربهٔ تا کردن/شابلون، سپس بازنمایی دیداری شبکه و محور.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با تا کردن کاغذ یا شابلون، دو نیمهٔ متناظر را می‌سازد.",
+      "experienceFa": "یک شکل ساده را روی کاغذ تا کن یا با شابلون بازتاب بده؛ جای متناظر هر نقطه را نشان بده.",
+      "components": [
+        "PaperStencil",
+        "FoldedPaper",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "دست‌ورزی واقعی",
+      "narrativeFa": "یک شکل ساده را روی کاغذ تا کن یا با شابلون بازتاب بده؛ جای متناظر هر نقطه را نشان بده.",
+      "childPromptFa": "کودک با تا کردن کاغذ یا شابلون، دو نیمهٔ متناظر را می‌سازد.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "ابتدا تجربهٔ تا کردن/شابلون، سپس بازنمایی دیداری شبکه و محور.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "دست‌ورزی واقعی و خارج از اپ؛ هیچ Attempt یا Progress دیجیتال ساخته نمی‌شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp.",
+      "interaction": {
+        "mode": "offline_manipulative"
+      }
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "بازنمایی دیداری دو نیمه",
+      "status": "draft",
+      "objectiveFa": "کودک خانهٔ روبه‌روی هر خانهٔ پر را در سوی دیگر محور پیدا می‌کند.",
+      "experienceFa": "شبکهٔ هفت‌درهفت با محور میانی نمایش داده می‌شود؛ کودک خانه‌های همان ردیف را انتخاب می‌کند.",
+      "components": [
+        "SymmetryBoard",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page98-stencil-symmetry-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page98-stencil-symmetry-001-a1",
+          "role": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "بازنمایی دیداری دو نیمه",
+      "narrativeFa": "شبکهٔ هفت‌درهفت با محور میانی نمایش داده می‌شود؛ کودک خانه‌های همان ردیف را انتخاب می‌کند.",
+      "childPromptFa": "کودک خانهٔ روبه‌روی هر خانهٔ پر را در سوی دیگر محور پیدا می‌کند.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "ابتدا تجربهٔ تا کردن/شابلون، سپس بازنمایی دیداری شبکه و محور.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "قاعدهٔ آینه‌ای",
+      "status": "draft",
+      "objectiveFa": "کودک قانون تقارن را با واژه‌های همان ردیف و فاصلهٔ برابر بیان می‌کند.",
+      "experienceFa": "نماد قراردادی تازه معرفی نمی‌شود؛ کودک رابطهٔ آینه‌ای را توضیح می‌دهد. محور عمودی در این نسخه فرض اولیه است.",
+      "components": [
+        "SymmetryBoard",
+        "AxisGuide",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page98-stencil-symmetry-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page98-stencil-symmetry-001-a2",
+          "role": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "قاعدهٔ آینه‌ای",
+      "narrativeFa": "نماد قراردادی تازه معرفی نمی‌شود؛ کودک رابطهٔ آینه‌ای را توضیح می‌دهد. محور عمودی در این نسخه فرض اولیه است.",
+      "childPromptFa": "کودک قانون تقارن را با واژه‌های همان ردیف و فاصلهٔ برابر بیان می‌کند.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "در این درس نماد قراردادی تازه‌ای آموزش داده نمی‌شود؛ قانون آینه‌ای با زبان ساده و شابلون توضیح داده می‌شود.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک شکل پله‌ای تازه را در طرف دیگر محور کامل می‌کند.",
+      "experienceFa": "خانه‌های پر در یک سمت قرار می‌گیرند؛ کودک خانه‌های متناظر را انتخاب می‌کند.",
+      "components": [
+        "SymmetryBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page98-stencil-symmetry-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page98-stencil-symmetry-001-a3",
+          "role": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "narrativeFa": "خانه‌های پر در یک سمت قرار می‌گیرند؛ کودک خانه‌های متناظر را انتخاب می‌کند.",
+      "childPromptFa": "کودک شکل پله‌ای تازه را در طرف دیگر محور کامل می‌کند.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "ابتدا تجربهٔ تا کردن/شابلون، سپس بازنمایی دیداری شبکه و محور.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به نقش تازه",
+      "status": "draft",
+      "objectiveFa": "کودک قانون آینه‌ای را در چیدمان جدید به کار می‌برد.",
+      "experienceFa": "شکل تازه نمایش داده می‌شود؛ کودک خانه‌های روبه‌رو را انتخاب می‌کند.",
+      "components": [
+        "SymmetryBoard",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page98-stencil-symmetry-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page98-stencil-symmetry-001-a4",
+          "role": "نیمهٔ ناتمام شکل را نسبت به محور عمودی با حفظ ردیف و فاصلهٔ برابر کامل می‌کند.",
+          "skillIds": [
+            "MA-G1-GEO-004"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "انتقال به نقش تازه",
+      "narrativeFa": "شکل تازه نمایش داده می‌شود؛ کودک خانه‌های روبه‌رو را انتخاب می‌کند.",
+      "childPromptFa": "کودک قانون آینه‌ای را در چیدمان جدید به کار می‌برد.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "ابتدا تجربهٔ تا کردن/شابلون، سپس بازنمایی دیداری شبکه و محور.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "آموزگار بازتاب و فاصله از محور را مرور می‌کند.",
+      "experienceFa": "پاسخ Activityها مرور می‌شوند؛ جهت محور تا تطبیق تصویری PDF قطعی نیست.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-GEO-004"
+      ],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "narrativeFa": "پاسخ Activityها مرور می‌شوند؛ جهت محور تا تطبیق تصویری PDF قطعی نیست.",
+      "childPromptFa": "آموزگار بازتاب و فاصله از محور را مرور می‌کند.",
+      "hintFa": "از محور تا خانهٔ پر فاصله را بشمار و همان فاصله را در طرف دیگر پیدا کن.",
+      "successFeedbackFa": "آفرین؛ دو خانه را با فاصلهٔ برابر نسبت به محور پیدا کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ردیف و فاصله از محور را دوباره بررسی کن.",
+      "misconceptionFa": "ممکن است جهت را درست انتخاب کنی اما ردیف یا فاصله را تغییر بدهی.",
+      "pedagogyNoteFa": "ابتدا تجربهٔ تا کردن/شابلون، سپس بازنمایی دیداری شبکه و محور.",
+      "evidencePlanFa": "مرور آموزگار است؛ این Stage خودش Activity یا حکم Mastery تولید نمی‌کند.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به محور نگاه کن؛ خانهٔ روبه‌رو را با همان فاصله پیدا کن.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، توصیف معنایی خانه‌ها برای TalkBack و هدف لمس حداقل ۴۸dp."
+    }
+  ]
+}

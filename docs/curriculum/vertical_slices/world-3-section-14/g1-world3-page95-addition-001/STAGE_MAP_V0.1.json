@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page95-addition-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      14
+    ],
+    "printedPages": [
+      95,
+      95
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "StageMap صفحهٔ چاپی ۹۵ بر اساس مرجع تحلیلی پروژه طراحی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+  },
+  "skillIds": [
+    "MA-G1-ADD-002"
+  ],
+  "objectiveFa": "کودک دو مقدار کوچک را با اشیای دیداری ترکیب می‌کند، نماد + را در دستور می‌خواند و کل را پیدا می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "قصه و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک دو گروه را در موقعیتی روزمره می‌بیند.",
+      "experienceFa": "دو سبد مهره به شهر رسیده‌اند؛ ابتدا هر سبد جدا دیده می‌شود و سپس آن‌ها یکی می‌شوند.",
+      "components": [
+        "StoryScene",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "قصه و موقعیت",
+      "narrativeFa": "دو سبد مهره به شهر رسیده‌اند؛ ابتدا هر سبد جدا دیده می‌شود و سپس آن‌ها یکی می‌شوند.",
+      "childPromptFa": "کودک دو گروه را در موقعیتی روزمره می‌بیند.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک دو گروه واقعی از مهره‌ها را ترکیب می‌کند.",
+      "experienceFa": "با مهره یا چینه دو گروه بساز؛ هرکدام را بشمار و همه را در یک سینی بریز. مجموع حداکثر ده است.",
+      "components": [
+        "PhysicalCounters",
+        "TwoTrays",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "دست‌ورزی واقعی",
+      "narrativeFa": "با مهره یا چینه دو گروه بساز؛ هرکدام را بشمار و همه را در یک سینی بریز. مجموع حداکثر ده است.",
+      "childPromptFa": "کودک دو گروه واقعی از مهره‌ها را ترکیب می‌کند.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "دست‌ورزی واقعی و خارج از اپ؛ هیچ Attempt یا Progress دیجیتال ساخته نمی‌شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت.",
+      "interaction": {
+        "mode": "offline_manipulative"
+      }
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "مدل دیداری دو گروه",
+      "status": "draft",
+      "objectiveFa": "کودک با انتقال مهره‌ها به سینی مشترک، کل را می‌سازد.",
+      "experienceFa": "برد دو گروه را جدا نشان می‌دهد؛ کودک مهره‌ها را به سینی مشترک منتقل می‌کند و تعداد کل را ثبت می‌کند.",
+      "components": [
+        "CombineGroupsBoard",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page95-addition-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page95-addition-001-a1",
+          "role": "دو مقدار 2 و 3 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+          "skillIds": [
+            "MA-G1-ADD-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مدل دیداری دو گروه",
+      "narrativeFa": "برد دو گروه را جدا نشان می‌دهد؛ کودک مهره‌ها را به سینی مشترک منتقل می‌کند و تعداد کل را ثبت می‌کند.",
+      "childPromptFa": "کودک با انتقال مهره‌ها به سینی مشترک، کل را می‌سازد.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "خواندن نماد جمع",
+      "status": "draft",
+      "objectiveFa": "کودک نماد + را در پرسش می‌خواند.",
+      "experienceFa": "پرسش Activity نماد + را نشان می‌دهد؛ برد فقط مدل عینی ترکیب دو گروه است و معادله را مستقل رسم نمی‌کند.",
+      "components": [
+        "CombineGroupsBoard",
+        "MathPromptText",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page95-addition-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page95-addition-001-a2",
+          "role": "دو مقدار 4 و 2 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+          "skillIds": [
+            "MA-G1-ADD-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "خواندن نماد جمع",
+      "narrativeFa": "پرسش Activity نماد + را نشان می‌دهد؛ برد فقط مدل عینی ترکیب دو گروه است و معادله را مستقل رسم نمی‌کند.",
+      "childPromptFa": "کودک نماد + را در پرسش می‌خواند.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "نماد جمع در پرسش متنی می‌آید؛ برد فقط مدل عینی ترکیب دو گروه را نشان می‌دهد.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک دو گروه تازه را ترکیب می‌کند.",
+      "experienceFa": "مقادیر تازه نمایش داده می‌شوند؛ کودک هر دو گروه را در سینی مشترک جمع می‌کند.",
+      "components": [
+        "CombineGroupsBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page95-addition-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page95-addition-001-a3",
+          "role": "دو مقدار 3 و 4 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+          "skillIds": [
+            "MA-G1-ADD-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "narrativeFa": "مقادیر تازه نمایش داده می‌شوند؛ کودک هر دو گروه را در سینی مشترک جمع می‌کند.",
+      "childPromptFa": "کودک دو گروه تازه را ترکیب می‌کند.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به موقعیت تازه",
+      "status": "draft",
+      "objectiveFa": "کودک ترکیب دو گروه را در زمینه‌ای متفاوت به کار می‌برد.",
+      "experienceFa": "دو سبد جدید نمایش داده می‌شوند؛ کودک کل را مستقل می‌یابد.",
+      "components": [
+        "CombineGroupsBoard",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page95-addition-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page95-addition-001-a4",
+          "role": "دو مقدار 5 و 2 را با هم ترکیب می‌کند و تعداد کل را می‌یابد.",
+          "skillIds": [
+            "MA-G1-ADD-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "انتقال به موقعیت تازه",
+      "narrativeFa": "دو سبد جدید نمایش داده می‌شوند؛ کودک کل را مستقل می‌یابد.",
+      "childPromptFa": "کودک ترکیب دو گروه را در زمینه‌ای متفاوت به کار می‌برد.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "آموزگار راهبرد شمارش دو گروه را مرور می‌کند.",
+      "experienceFa": "پاسخ Activityها و استفاده از راهنما مرور می‌شود؛ آستانهٔ عددی Mastery تعیین نمی‌شود.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-ADD-002"
+      ],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "narrativeFa": "پاسخ Activityها و استفاده از راهنما مرور می‌شود؛ آستانهٔ عددی Mastery تعیین نمی‌شود.",
+      "childPromptFa": "آموزگار راهبرد شمارش دو گروه را مرور می‌کند.",
+      "hintFa": "هر گروه را جدا ببین و سپس آن‌ها را با هم یکی کن.",
+      "successFeedbackFa": "آفرین؛ دو گروه را با دقت ترکیب کردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ هر گروه را جداگانه بشمار و دوباره تلاش کن.",
+      "misconceptionFa": "ممکن است تعداد یکی از گروه‌ها جا بماند؛ انتقال همهٔ مهره‌ها را کنترل کن.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "مرور آموزگار است؛ این Stage خودش Activity یا حکم Mastery تولید نمی‌کند.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "به تصویر نگاه کن و هر مرحله را یکی‌یکی انجام بده.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page96-measure-small-units-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      14
+    ],
+    "printedPages": [
+      96,
+      96
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "StageMap صفحهٔ چاپی ۹۶ بر اساس مرجع تحلیلی پروژه طراحی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+  },
+  "skillIds": [
+    "MA-G1-MEA-002"
+  ],
+  "objectiveFa": "کودک یک طول را با واحدهای غیرقراردادی هم‌اندازه و بدون فاصله اندازه می‌گیرد و تعداد واحدها را بیان می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "قصه و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک می‌خواهد طول چند مسیر کوتاه را با یک واحد ثابت اندازه بگیرد.",
+      "experienceFa": "برای اندازه‌گیری نوارها از گیره‌های هم‌اندازه استفاده می‌کنیم؛ هر گیره کنار گیرهٔ قبلی قرار می‌گیرد.",
+      "components": [
+        "StoryScene",
+        "PaperClipUnit",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "قصه و موقعیت",
+      "narrativeFa": "برای اندازه‌گیری نوارها از گیره‌های هم‌اندازه استفاده می‌کنیم؛ هر گیره کنار گیرهٔ قبلی قرار می‌گیرد.",
+      "childPromptFa": "کودک می‌خواهد طول چند مسیر کوتاه را با یک واحد ثابت اندازه بگیرد.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "از تجربهٔ واقعی به بازنمایی دیداری و سپس بیان عددی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک طول یک نوار واقعی را با واحدهای یکسان می‌سنجد.",
+      "experienceFa": "از یک سر نوار شروع کن؛ گیره‌ها را بدون فاصله کنار هم بگذار و تعدادشان را بشمار.",
+      "components": [
+        "PhysicalPaperClips",
+        "MeasurementStrip",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "دست‌ورزی واقعی",
+      "narrativeFa": "از یک سر نوار شروع کن؛ گیره‌ها را بدون فاصله کنار هم بگذار و تعدادشان را بشمار.",
+      "childPromptFa": "کودک طول یک نوار واقعی را با واحدهای یکسان می‌سنجد.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "از تجربهٔ واقعی به بازنمایی دیداری و سپس بیان عددی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "دست‌ورزی واقعی و خارج از اپ؛ هیچ Attempt یا Progress دیجیتال ساخته نمی‌شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp.",
+      "interaction": {
+        "mode": "offline_manipulative"
+      }
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "مدل دیداری واحدهای هم‌اندازه",
+      "status": "draft",
+      "objectiveFa": "کودک رابطهٔ یک طول ثابت با ردیف واحدهای هم‌اندازه را می‌بیند.",
+      "experienceFa": "برد طول یک شیء و واحدهای گیره را هم‌راستا نمایش می‌دهد؛ عدد اندازه در گزینه‌ها انتخاب می‌شود.",
+      "components": [
+        "MeasureLengthBoard",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-measure-small-units-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-measure-small-units-001-a1",
+          "role": "طول «نوار شکل اول» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مدل دیداری واحدهای هم‌اندازه",
+      "narrativeFa": "برد طول یک شیء و واحدهای گیره را هم‌راستا نمایش می‌دهد؛ عدد اندازه در گزینه‌ها انتخاب می‌شود.",
+      "childPromptFa": "کودک رابطهٔ یک طول ثابت با ردیف واحدهای هم‌اندازه را می‌بیند.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "از تجربهٔ واقعی به بازنمایی دیداری و سپس بیان عددی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "ثبت تعداد واحدها",
+      "status": "draft",
+      "objectiveFa": "کودک تعداد واحدهای تکرارشده را به‌عنوان اندازهٔ طول بیان می‌کند.",
+      "experienceFa": "در این مرحله سانتی‌متر یا خط‌کش استاندارد معرفی نمی‌شود؛ فقط تعداد گیره‌های هم‌اندازه ثبت می‌شود.",
+      "components": [
+        "MeasureLengthBoard",
+        "NumberOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-measure-small-units-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-measure-small-units-001-a2",
+          "role": "طول «مسیر شکل دوم» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "ثبت تعداد واحدها",
+      "narrativeFa": "در این مرحله سانتی‌متر یا خط‌کش استاندارد معرفی نمی‌شود؛ فقط تعداد گیره‌های هم‌اندازه ثبت می‌شود.",
+      "childPromptFa": "کودک تعداد واحدهای تکرارشده را به‌عنوان اندازهٔ طول بیان می‌کند.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "در این مرحله فقط تعداد واحدهای غیرقراردادی ثبت می‌شود؛ سانتی‌متر یا خط‌کش استاندارد معرفی نمی‌شود.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین اندازه‌گیری هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک یک طول تازه را با گیره‌های هم‌اندازه می‌سنجد.",
+      "experienceFa": "نوار تازه نمایش داده می‌شود؛ کودک تعداد گیره‌ها را می‌شمارد.",
+      "components": [
+        "MeasureLengthBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-measure-small-units-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-measure-small-units-001-a3",
+          "role": "طول «لبهٔ شکل سوم» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "تمرین اندازه‌گیری هدایت‌شده",
+      "narrativeFa": "نوار تازه نمایش داده می‌شود؛ کودک تعداد گیره‌ها را می‌شمارد.",
+      "childPromptFa": "کودک یک طول تازه را با گیره‌های هم‌اندازه می‌سنجد.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "از تجربهٔ واقعی به بازنمایی دیداری و سپس بیان عددی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به شکل تازه",
+      "status": "draft",
+      "objectiveFa": "کودک راهبرد اندازه‌گیری را برای خطی تازه به کار می‌برد.",
+      "experienceFa": "طول دیگری نمایش داده می‌شود؛ آموزگار پس از دو اندازه‌گیری می‌تواند مقایسهٔ شفاهی کند، اما این گفت‌وگو Attempt مجزا نیست.",
+      "components": [
+        "MeasureLengthBoard",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-measure-small-units-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-measure-small-units-001-a4",
+          "role": "طول «خط شکل تازه» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+          "skillIds": [
+            "MA-G1-MEA-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "انتقال به شکل تازه",
+      "narrativeFa": "طول دیگری نمایش داده می‌شود؛ آموزگار پس از دو اندازه‌گیری می‌تواند مقایسهٔ شفاهی کند، اما این گفت‌وگو Attempt مجزا نیست.",
+      "childPromptFa": "کودک راهبرد اندازه‌گیری را برای خطی تازه به کار می‌برد.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "از تجربهٔ واقعی به بازنمایی دیداری و سپس بیان عددی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp."
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "آموزگار پیوستگی و شمارش واحدهای هم‌اندازه را مرور می‌کند.",
+      "experienceFa": "پاسخ Activityها مرور می‌شوند؛ مقایسهٔ شفاهی دو طول از پاسخ عددی یک Activity جدا نگه داشته می‌شود.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "narrativeFa": "پاسخ Activityها مرور می‌شوند؛ مقایسهٔ شفاهی دو طول از پاسخ عددی یک Activity جدا نگه داشته می‌شود.",
+      "childPromptFa": "آموزگار پیوستگی و شمارش واحدهای هم‌اندازه را مرور می‌کند.",
+      "hintFa": "از یک سر شکل شروع کن و واحدهای هم‌اندازه را پشت سر هم بگذار.",
+      "successFeedbackFa": "آفرین؛ واحدها را بدون فاصله شمردی.",
+      "gentleCorrectionFa": "واحدها را دوباره از ابتدای شکل بشمار.",
+      "misconceptionFa": "ممکن است فاصله‌ها را به جای خود واحدها بشماری یا واحدهای ناهم‌اندازه به کار ببری.",
+      "pedagogyNoteFa": "از تجربهٔ واقعی به بازنمایی دیداری و سپس بیان عددی حرکت کن.",
+      "evidencePlanFa": "مرور آموزگار است؛ این Stage خودش Activity یا حکم Mastery تولید نمی‌کند.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "از ابتدای شکل شروع کن؛ واحدهای هم‌اندازه را پشت سر هم بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، متن روشن، نام‌گذاری معنایی برای TalkBack و هدف لمس حداقل ۴۸dp."
+    }
+  ]
+}

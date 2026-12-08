@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "lesson_stage_design_spec",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page96-subtraction-001",
+  "grade": 1,
+  "source": {
+    "curriculumVersion": "IR-G1-1405-105-P16-SOURCEFILE",
+    "sectionNumbers": [
+      14
+    ],
+    "printedPages": [
+      96,
+      96
+    ],
+    "bookCode": "105",
+    "printEdition": 16,
+    "noteFa": "StageMap صفحهٔ چاپی ۹۶ بر اساس مرجع تحلیلی پروژه طراحی شده است؛ تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+  },
+  "skillIds": [
+    "MA-G1-SUB-002"
+  ],
+  "objectiveFa": "کودک پس از تجربهٔ برداشتن، تعداد باقی‌مانده را می‌یابد و آن را با نماد − بازنمایی می‌کند.",
+  "constraints": {
+    "maxSetSize": 10,
+    "tapOrderMatters": false,
+    "rejectDuplicates": true,
+    "rejectUnknownIds": true,
+    "noTimePressure": true,
+    "noNumericMasteryThreshold": true,
+    "keepRoomVersion": 5
+  },
+  "stages": [
+    {
+      "step": 1,
+      "key": "story",
+      "titleFa": "قصه و موقعیت",
+      "status": "draft",
+      "objectiveFa": "کودک در یک قصه می‌بیند بخشی از یک گروه برداشته می‌شود.",
+      "experienceFa": "چند مهره روی میز هستند؛ چند مهره برداشته می‌شوند و کودک می‌خواهد بفهمد چند مهره مانده است.",
+      "components": [
+        "StoryScene",
+        "MascotGuide",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "قصه و موقعیت",
+      "narrativeFa": "چند مهره روی میز هستند؛ چند مهره برداشته می‌شوند و کودک می‌خواهد بفهمد چند مهره مانده است.",
+      "childPromptFa": "کودک در یک قصه می‌بیند بخشی از یک گروه برداشته می‌شود.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 2,
+      "key": "hands_on",
+      "titleFa": "دست‌ورزی واقعی",
+      "status": "draft",
+      "objectiveFa": "کودک با مهره‌های واقعی عمل برداشتن را تجربه می‌کند.",
+      "experienceFa": "تعداد آغازین را بساز؛ چند مهره را به ظرف دیگری منتقل کن و باقی‌مانده را بشمار. ابتدا بدون نماد انجام بده.",
+      "components": [
+        "PhysicalCounters",
+        "TwoTrays",
+        "EducatorPrompt"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "دست‌ورزی واقعی",
+      "narrativeFa": "تعداد آغازین را بساز؛ چند مهره را به ظرف دیگری منتقل کن و باقی‌مانده را بشمار. ابتدا بدون نماد انجام بده.",
+      "childPromptFa": "کودک با مهره‌های واقعی عمل برداشتن را تجربه می‌کند.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "دست‌ورزی واقعی و خارج از اپ؛ هیچ Attempt یا Progress دیجیتال ساخته نمی‌شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت.",
+      "interaction": {
+        "mode": "offline_manipulative"
+      }
+    },
+    {
+      "step": 3,
+      "key": "visual_model",
+      "titleFa": "مدل دیداری برداشتن",
+      "status": "draft",
+      "objectiveFa": "کودک با دیدن تعداد آغازین و برداشته‌شده، باقی‌مانده را پیدا می‌کند.",
+      "experienceFa": "برد گروه کامل و مهره‌های برداشته‌شده را نشان می‌دهد؛ کودک باقی‌مانده را می‌شمارد.",
+      "components": [
+        "RemoveObjectsBoard",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-subtraction-001-a1"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-subtraction-001-a1",
+          "role": "از 6 مهره، 2 مهره برمی‌دارد و 4 مهرهٔ باقی‌مانده را می‌یابد.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مدل دیداری برداشتن",
+      "narrativeFa": "برد گروه کامل و مهره‌های برداشته‌شده را نشان می‌دهد؛ کودک باقی‌مانده را می‌شمارد.",
+      "childPromptFa": "کودک با دیدن تعداد آغازین و برداشته‌شده، باقی‌مانده را پیدا می‌کند.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 4,
+      "key": "math_symbol",
+      "titleFa": "جایگاه نماد تفریق",
+      "status": "draft",
+      "objectiveFa": "کودک نماد − را پس از دیدن عمل برداشتن در عبارت می‌خواند.",
+      "experienceFa": "Activity نخست معادله را نشان نمی‌دهد؛ در Activity بعد پرسش با عبارت تفریق نمایش داده می‌شود.",
+      "components": [
+        "RemoveObjectsBoard",
+        "SubtractionEquation",
+        "AnswerOptions"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-subtraction-001-a2"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-subtraction-001-a2",
+          "role": "از 8 مهره، 3 مهره برمی‌دارد و 5 مهرهٔ باقی‌مانده را می‌یابد.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "جایگاه نماد تفریق",
+      "narrativeFa": "Activity نخست معادله را نشان نمی‌دهد؛ در Activity بعد پرسش با عبارت تفریق نمایش داده می‌شود.",
+      "childPromptFa": "کودک نماد − را پس از دیدن عمل برداشتن در عبارت می‌خواند.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "نماد − پس از مدل دیداری برداشتن معرفی می‌شود؛ نمادگذاری نباید جای تجربهٔ عینی را بگیرد.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 5,
+      "key": "guided_practice",
+      "titleFa": "تمرین هدایت‌شده",
+      "status": "draft",
+      "objectiveFa": "کودک مقدار برداشته‌شده و باقی‌مانده را از هم جدا می‌کند.",
+      "experienceFa": "چیدمان جدیدی نمایش داده می‌شود؛ کودک باقی‌مانده را می‌شمارد.",
+      "components": [
+        "RemoveObjectsBoard",
+        "HintPanel",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-subtraction-001-a3"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-subtraction-001-a3",
+          "role": "از 7 مهره، 2 مهره برمی‌دارد و 5 مهرهٔ باقی‌مانده را می‌یابد.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "تمرین هدایت‌شده",
+      "narrativeFa": "چیدمان جدیدی نمایش داده می‌شود؛ کودک باقی‌مانده را می‌شمارد.",
+      "childPromptFa": "کودک مقدار برداشته‌شده و باقی‌مانده را از هم جدا می‌کند.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 6,
+      "key": "transfer",
+      "titleFa": "انتقال به چیدمان تازه",
+      "status": "draft",
+      "objectiveFa": "کودک مدل تفریق را مستقل به موقعیت تازه منتقل می‌کند.",
+      "experienceFa": "تعداد آغازین و مقدار برداشته‌شده تغییر می‌کنند؛ کودک نتیجه را می‌یابد.",
+      "components": [
+        "RemoveObjectsBoard",
+        "FeedbackPanel"
+      ],
+      "audioRequired": false,
+      "activityIds": [
+        "g1-world3-page96-subtraction-001-a4"
+      ],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "activityRoles": [
+        {
+          "activityId": "g1-world3-page96-subtraction-001-a4",
+          "role": "از 9 مهره، 4 مهره برمی‌دارد و 5 مهرهٔ باقی‌مانده را می‌یابد.",
+          "skillIds": [
+            "MA-G1-SUB-002"
+          ]
+        }
+      ],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "انتقال به چیدمان تازه",
+      "narrativeFa": "تعداد آغازین و مقدار برداشته‌شده تغییر می‌کنند؛ کودک نتیجه را می‌یابد.",
+      "childPromptFa": "کودک مدل تفریق را مستقل به موقعیت تازه منتقل می‌کند.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "این مرحله به‌تنهایی نشان‌دهندهٔ تسلط نیست.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    },
+    {
+      "step": 7,
+      "key": "evidence",
+      "titleFa": "مرور شواهد یادگیری",
+      "status": "draft",
+      "objectiveFa": "آموزگار تفاوت آغازین، برداشته‌شده و باقی‌مانده را مرور می‌کند.",
+      "experienceFa": "چهار پاسخ و توضیح کودک مرور می‌شوند؛ پاسخ منفرد Mastery را ثابت نمی‌کند.",
+      "components": [
+        "ActivityEvidenceReview",
+        "EducatorObservationNote"
+      ],
+      "audioRequired": false,
+      "activityIds": [],
+      "skillIds": [
+        "MA-G1-SUB-002"
+      ],
+      "activityRoles": [],
+      "contentReadiness": "activity_content_draft_requires_educator_review",
+      "educationalReviewStatus": "draft_requires_educator_review",
+      "hookTitleFa": "مرور شواهد یادگیری",
+      "narrativeFa": "چهار پاسخ و توضیح کودک مرور می‌شوند؛ پاسخ منفرد Mastery را ثابت نمی‌کند.",
+      "childPromptFa": "آموزگار تفاوت آغازین، برداشته‌شده و باقی‌مانده را مرور می‌کند.",
+      "hintFa": "مهره‌های برداشته‌شده را از مهره‌هایی که مانده‌اند جدا کن.",
+      "successFeedbackFa": "آفرین؛ مقدار باقی‌مانده را با دقت شمردی.",
+      "gentleCorrectionFa": "اشکالی ندارد؛ ابتدا همه را ببین و سپس مهره‌های برداشته‌شده را کنار بگذار.",
+      "misconceptionFa": "ممکن است مقدار برداشته‌شده را با مقدار باقی‌مانده اشتباه بگیری.",
+      "pedagogyNoteFa": "از تجربهٔ عینی به نمایش دیداری و سپس بیان ریاضی حرکت کن.",
+      "evidencePlanFa": "مرور آموزگار است؛ این Stage خودش Activity یا حکم Mastery تولید نمی‌کند.",
+      "interactionPlanFa": "بدون فشار زمانی و با امکان اصلاح پاسخ اجرا شود.",
+      "audioScriptFa": "همهٔ مهره‌ها را ببین؛ مهره‌های برداشته‌شده را کنار بگذار و باقی‌مانده را بشمار.",
+      "accessibilityFa": "راست‌به‌چپ، نام‌گذاری معنایی برای TalkBack، هدف لمس حداقل ۴۸dp و رعایت کاهش حرکت."
+    }
+  ]
+}

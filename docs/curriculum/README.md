@@ -101,3 +101,15 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 
 - [برش الگوی شابلونی](vertical_slices/world-3-section-11/g1-world3-stencil-pattern-001/README.md) — چهار Activity با Renderer موجود `continue_pattern`، مهارت PAT-001، Draft-only.
 - وضعیت آغازین Section11 اکنون ۴ درس / ۱۷ Activity Candidate / ۲۸ Stage است. صفحهٔ ۷۷ (ترسیم با خط‌کش) همچنان دست‌ورزی فیزیکی است.
+
+
+## ادامهٔ World 3 — Section 14 صفحات ۹۵ تا ۹۸
+
+- [نمایهٔ Section 14](vertical_slices/world-3-section-14/README.md)
+- [جمع دو گروه، صفحهٔ ۹۵](vertical_slices/world-3-section-14/g1-world3-page95-addition-001/ACTIVITY_CANDIDATES_V0.1.json)
+- [تفریق تصویری، صفحهٔ ۹۶](vertical_slices/world-3-section-14/g1-world3-page96-subtraction-001/ACTIVITY_CANDIDATES_V0.1.json)
+- [اندازه‌گیری واحدهای کوچک، صفحهٔ ۹۶](vertical_slices/world-3-section-14/g1-world3-page96-measure-small-units-001/ACTIVITY_CANDIDATES_V0.1.json)
+- [جمع سه‌جزئی physical-only، صفحهٔ ۹۷](vertical_slices/world-3-section-14/g1-world3-page97-three-addends-physical-001/STAGE_MAP_V0.1.json)
+- [تقارن با شابلون، صفحهٔ ۹۸](vertical_slices/world-3-section-14/g1-world3-page98-stencil-symmetry-001/ACTIVITY_CANDIDATES_V0.1.json)
+
+تمام Candidateهای جدید Draft-only و خارج از Pilot Pack فعال هستند.

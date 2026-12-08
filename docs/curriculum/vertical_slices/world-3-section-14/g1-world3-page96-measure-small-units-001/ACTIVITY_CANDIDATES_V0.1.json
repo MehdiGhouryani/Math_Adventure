@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0-draft",
+  "documentType": "lesson_activity_candidate_set",
+  "status": "design_draft_not_for_production",
+  "lessonId": "g1-world3-page96-measure-small-units-001",
+  "noteFa": "صفحهٔ چاپی ۹۶؛ چهار Activity برای اندازه‌گیری یک طول با گیره‌های هم‌اندازه. مقایسهٔ دو طول با این Renderer مستقیماً سنجیده نمی‌شود.",
+  "activities": [
+    {
+      "activityId": "g1-world3-page96-measure-small-units-001-a1",
+      "version": 1,
+      "stageId": "visual_representation",
+      "componentIds": [
+        "ActivityBoard",
+        "MeasureLengthBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "طول «نوار شکل اول» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+      "instruction": {
+        "textFa": "نوار شکل اول را با گیره‌های هم‌اندازه اندازه بگیر؛ چند واحد شد؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 2,
+          "objectLabelFa": "نوار شکل اول",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیره‌های هم‌اندازه",
+          "questionFa": "نوار شکل اول را با گیره‌های هم‌اندازه اندازه بگیر؛ چند واحد شد؟",
+          "answerOptions": [
+            1,
+            2,
+            3
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 2,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a1-h1",
+          "level": 1,
+          "textFa": "از یک سر شکل شروع کن."
+        },
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a1-h2",
+          "level": 2,
+          "textFa": "گیره‌ها را هم‌اندازه و بدون فاصله، پشت سر هم قرار بده و تعدادشان را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ واحدها را پیوسته شمردی.",
+        "incorrectTextFa": "واحدها باید هم‌اندازه باشند و فاصله یا هم‌پوشانی نداشته باشند.",
+        "explanationFa": "این برد یک طول را با واحدهای تکراری می‌سنجد؛ مقایسهٔ دو طول در گفت‌وگوی آموزگار جدا می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_measurement_1",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ اندازه‌گیری با واحدهای کوچک استفاده شده است. این درس مستقل از تفریق است و فقط اندازه‌گیری یک طول را با گیره‌های هم‌اندازه مدل می‌کند؛ مقایسهٔ دو طول در این Renderer سنجش مستقل ندارد. متن و داده‌ها تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page96-measure-small-units-001-a2",
+      "version": 1,
+      "stageId": "language_symbol",
+      "componentIds": [
+        "ActivityBoard",
+        "MeasureLengthBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "طول «مسیر شکل دوم» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+      "instruction": {
+        "textFa": "طول مسیر شکل دوم چند گیرهٔ هم‌اندازه است؟",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 4,
+          "objectLabelFa": "مسیر شکل دوم",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیره‌های هم‌اندازه",
+          "questionFa": "طول مسیر شکل دوم چند گیرهٔ هم‌اندازه است؟",
+          "answerOptions": [
+            3,
+            4,
+            5
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 4,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a2-h1",
+          "level": 1,
+          "textFa": "از یک سر شکل شروع کن."
+        },
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a2-h2",
+          "level": 2,
+          "textFa": "گیره‌ها را هم‌اندازه و بدون فاصله، پشت سر هم قرار بده و تعدادشان را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ واحدها را پیوسته شمردی.",
+        "incorrectTextFa": "واحدها باید هم‌اندازه باشند و فاصله یا هم‌پوشانی نداشته باشند.",
+        "explanationFa": "این برد یک طول را با واحدهای تکراری می‌سنجد؛ مقایسهٔ دو طول در گفت‌وگوی آموزگار جدا می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_measurement_2",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ اندازه‌گیری با واحدهای کوچک استفاده شده است. این درس مستقل از تفریق است و فقط اندازه‌گیری یک طول را با گیره‌های هم‌اندازه مدل می‌کند؛ مقایسهٔ دو طول در این Renderer سنجش مستقل ندارد. متن و داده‌ها تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page96-measure-small-units-001-a3",
+      "version": 1,
+      "stageId": "guided_practice",
+      "componentIds": [
+        "ActivityBoard",
+        "MeasureLengthBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "طول «لبهٔ شکل سوم» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+      "instruction": {
+        "textFa": "لبهٔ شکل سوم را با همان گیره‌ها اندازه بگیر.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 3,
+          "objectLabelFa": "لبهٔ شکل سوم",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیره‌های هم‌اندازه",
+          "questionFa": "لبهٔ شکل سوم را با همان گیره‌ها اندازه بگیر.",
+          "answerOptions": [
+            2,
+            3,
+            4
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 3,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a3-h1",
+          "level": 1,
+          "textFa": "از یک سر شکل شروع کن."
+        },
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a3-h2",
+          "level": 2,
+          "textFa": "گیره‌ها را هم‌اندازه و بدون فاصله، پشت سر هم قرار بده و تعدادشان را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ واحدها را پیوسته شمردی.",
+        "incorrectTextFa": "واحدها باید هم‌اندازه باشند و فاصله یا هم‌پوشانی نداشته باشند.",
+        "explanationFa": "این برد یک طول را با واحدهای تکراری می‌سنجد؛ مقایسهٔ دو طول در گفت‌وگوی آموزگار جدا می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_measurement_3",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ اندازه‌گیری با واحدهای کوچک استفاده شده است. این درس مستقل از تفریق است و فقط اندازه‌گیری یک طول را با گیره‌های هم‌اندازه مدل می‌کند؛ مقایسهٔ دو طول در این Renderer سنجش مستقل ندارد. متن و داده‌ها تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    },
+    {
+      "activityId": "g1-world3-page96-measure-small-units-001-a4",
+      "version": 1,
+      "stageId": "learning_transfer",
+      "componentIds": [
+        "ActivityBoard",
+        "MeasureLengthBoard",
+        "AnswerOptions"
+      ],
+      "skillIds": [
+        "MA-G1-MEA-002"
+      ],
+      "objective": "طول «خط شکل تازه» را با واحدهای هم‌اندازه می‌سنجد و تعداد واحدها را می‌یابد.",
+      "instruction": {
+        "textFa": "واحدهای هم‌اندازه را بدون فاصله کنار هم بگذار و تعدادشان را پیدا کن.",
+        "audioAssetId": null
+      },
+      "interaction": {
+        "type": "measure_length",
+        "promptData": {
+          "measuredUnits": 5,
+          "objectLabelFa": "خط شکل تازه",
+          "unitKind": "paper_clip",
+          "unitLabelFa": "گیره‌های هم‌اندازه",
+          "questionFa": "واحدهای هم‌اندازه را بدون فاصله کنار هم بگذار و تعدادشان را پیدا کن.",
+          "answerOptions": [
+            4,
+            5,
+            6
+          ],
+          "visualMode": "repeated_equal_units"
+        },
+        "responseMode": "tap_select",
+        "fallbackResponseMode": "tap_select"
+      },
+      "answerKey": {
+        "evaluationType": "numeric_value",
+        "expected": 5,
+        "acceptedAlternatives": []
+      },
+      "hints": [
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a4-h1",
+          "level": 1,
+          "textFa": "از یک سر شکل شروع کن."
+        },
+        {
+          "hintId": "g1-world3-page96-measure-small-units-001-a4-h2",
+          "level": 2,
+          "textFa": "گیره‌ها را هم‌اندازه و بدون فاصله، پشت سر هم قرار بده و تعدادشان را بشمار."
+        }
+      ],
+      "feedback": {
+        "correctTextFa": "درست است؛ واحدها را پیوسته شمردی.",
+        "incorrectTextFa": "واحدها باید هم‌اندازه باشند و فاصله یا هم‌پوشانی نداشته باشند.",
+        "explanationFa": "این برد یک طول را با واحدهای تکراری می‌سنجد؛ مقایسهٔ دو طول در گفت‌وگوی آموزگار جدا می‌ماند."
+      },
+      "evidence": {
+        "captureCorrectness": true,
+        "captureHintUse": true,
+        "captureResponseMode": true,
+        "contextVariant": "section14_page96_measurement_4",
+        "masteryPolicyVersion": null
+      },
+      "assets": [],
+      "sourceTrace": {
+        "curriculumVersionId": "IR-G1-1405-105-P16-SOURCEFILE",
+        "bookCode": "105",
+        "printEdition": 16,
+        "sectionNumbers": [
+          14
+        ],
+        "printedPages": [
+          96
+        ],
+        "sourceType": "original_product_content",
+        "note": "صفحهٔ چاپی ۹۶ در مرجع تحلیلی پروژه برای طراحی اولیهٔ اندازه‌گیری با واحدهای کوچک استفاده شده است. این درس مستقل از تفریق است و فقط اندازه‌گیری یک طول را با گیره‌های هم‌اندازه مدل می‌کند؛ مقایسهٔ دو طول در این Renderer سنجش مستقل ندارد. متن و داده‌ها تألیفی‌اند و کتاب بازتولید نشده است. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار هنوز انجام نشده است."
+      }
+    }
+  ]
+}
