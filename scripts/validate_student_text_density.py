@@ -102,8 +102,12 @@ mapped_world3={lesson_id for lesson_id in expected_world3 if f'"{lesson_id}"' in
 if mapped_world3!=expected_world3 or 'R.drawable.world_symbol_city' not in scene_mapper:
     errors.append(f'World 3 Section 15 scene mapping mismatch: {sorted(expected_world3-mapped_world3)}')
 scene_test=ROOT/'android/app/src/androidTest/java/com/mathadventure/app/ui/LessonSceneArtworkTest.kt'
-if not scene_test.is_file() or 'everyWorldTwoDraftLessonUsesTheCampWorldArtwork' not in scene_test.read_text(encoding='utf-8'):
-    errors.append('World 2 lesson scene mapping Instrumentation test is missing')
+if (
+    not scene_test.is_file()
+    or 'everyWorldTwoDraftLessonUsesTheCampWorldArtwork' not in scene_test.read_text(encoding='utf-8')
+    or 'everyWorldThreeSection15DraftLessonUsesTheSymbolCityWorldArtwork' not in scene_test.read_text(encoding='utf-8')
+):
+    errors.append('World 2/World 3 lesson scene mapping Instrumentation tests are missing')
 assets=ROOT/'android/app/src/main/res/drawable-nodpi'
 for name in ('counting','pattern','compare','number_path','five_frame','shapes_data','combine_remove','celebration'):
     if not (assets/f'stage_scene_{name}.webp').is_file(): errors.append(f'missing packaged scene asset: {name}')
