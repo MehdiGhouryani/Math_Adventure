@@ -71,8 +71,8 @@ def main() -> None:
         fail("Canonical seven-stage order mismatch")
     if stage_map.get("constraints", {}).get("maxSetSize") != 10 or stage_map["constraints"].get("tapOrderMatters") is not True:
         fail("Number-bond StageMap must cap totals at ten and preserve sequence order")
-    if "zero" not in stages[2].get("experienceFa", "").lower() and "صفر" not in stages[2].get("experienceFa", ""):
-        fail("Visual Model must explicitly retain the zero-start/zero-end rule")
+    if "(۰، عدد هدف)" not in stages[2].get("experienceFa", "") or "(عدد هدف، ۰)" not in stages[2].get("experienceFa", ""):
+        fail("Visual Model must explicitly retain both zero-start and zero-end rows")
     if "صفر" not in stages[1].get("experienceFa", "") or "Attempt دیجیتال" not in stages[1].get("experienceFa", ""):
         fail("Hands-on bead manipulation must stay separate from digital attempts")
 
