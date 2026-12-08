@@ -108,6 +108,8 @@ jobs:
         run: python scripts/validate_native_subtraction_preview.py
       - name: Validate native Section 5 finger and tally QA preview
         run: python scripts/validate_native_finger_tally_preview.py
+      - name: Validate native Section 5 page 30 combined tally QA preview
+        run: python scripts/validate_native_combined_tally_preview.py
       - name: Validate native splash screen and startup theme wiring
         run: python scripts/test_native_splash.py
       - name: Validate RTL-aware navigation and reduced-motion transitions
