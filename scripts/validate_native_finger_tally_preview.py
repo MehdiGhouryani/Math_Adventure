@@ -85,7 +85,7 @@ def main() -> None:
     assert "validate_native_finger_tally_preview.py" in workflow
 
     assert "هیچ Candidate، Activity، StageMap یا Skill Evidence جدیدی" in doc
-    assert "فقط مسیر QA داخلی" in doc
+    assert "فقط در مسیر QA داخلی" in doc
     print("NATIVE PAGE 33 FINGER/TALLY QA PREVIEW VALIDATION: PASS")
     print("- Any finger can be closed; the remaining open fingers determine the expected tally.")
     print("- An all-closed hand is represented by an empty tally, with no printed zero symbol.")
