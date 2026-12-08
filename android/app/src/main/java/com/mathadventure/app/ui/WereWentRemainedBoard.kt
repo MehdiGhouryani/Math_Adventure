@@ -55,6 +55,8 @@ internal fun WereWentRemainedBoard(
     }
     val selections = decodeWereWentRemainedDraft(encodedDraft)
     val completedCount = selections.count { it != null }
+    // Read state during composition; the semantics lambda captures this stable value.
+    val activeSlotLabel = wereWentRemainedLabels[activeSlot]
     val equationText = "${selections[0]?.toPersianStoryDigits() ?: "؟"} − ${selections[1]?.toPersianStoryDigits() ?: "؟"} = ${selections[2]?.toPersianStoryDigits() ?: "؟"}"
 
     fun update(next: List<Int?>, nextActiveSlot: Int = activeSlot) {
@@ -122,7 +124,7 @@ internal fun WereWentRemainedBoard(
             }
 
             Text(
-                "خانهٔ فعال: ${wereWentRemainedLabels[activeSlot]}",
+                "خانهٔ فعال: $activeSlotLabel",
                 color = AdventurePalette.tealDark,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
@@ -181,7 +183,7 @@ internal fun WereWentRemainedBoard(
                         enabled = enabled,
                         modifier = Modifier.size(48.dp)
                             .semantics {
-                                contentDescription = "ثبت عدد ${number.toPersianStoryDigits()} در قاب ${wereWentRemainedLabels[activeSlot]}"
+                                contentDescription = "ثبت عدد ${number.toPersianStoryDigits()} در قاب $activeSlotLabel"
                             },
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AdventurePalette.border),
