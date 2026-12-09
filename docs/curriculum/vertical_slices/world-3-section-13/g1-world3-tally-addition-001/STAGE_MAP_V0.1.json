@@ -113,7 +113,7 @@
         "DataGridBoard",
         "TallyGroup",
         "TallyInput",
-        "FeedbackPanel"
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -210,8 +210,8 @@
         "DataGridBoard",
         "TallyGroup",
         "TallyInput",
-        "HintPanel",
-        "FeedbackPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
