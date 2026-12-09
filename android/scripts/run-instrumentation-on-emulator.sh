@@ -175,7 +175,8 @@ install_apk_with_retry "AndroidTest" -r -t "$TEST_APK"
 
 echo "Running AndroidJUnitRunner component $TEST_COMPONENT ..." | tee -a "$REPORT_FILE"
 set +e
-timeout 1800s "$ADB" -s "$DEVICE" shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" >> "$REPORT_FILE" 2>&1
+# The Compose/Room suite currently contains 193 tests; 30 minutes ended mid-suite.
+timeout 2400s "$ADB" -s "$DEVICE" shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" >> "$REPORT_FILE" 2>&1
 INSTRUMENTATION_STATUS=$?
 set -e
 cat "$REPORT_FILE"
