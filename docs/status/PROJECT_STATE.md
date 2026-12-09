@@ -1,16 +1,17 @@
 # وضعیت جاری پروژه — ۹ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
-**HEAD کد مبنای Native QA:** `50f85e4e6c01ec4ccfe599a3b178640575fafc42`  
+**HEAD مستندات:** `2c89757f1dc2558e94212789e0353ff5d8d39fe5` · **SHA کد پیاده‌سازی:** `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
 **دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.
 
 ## آخرین وضعیت اجرایی — ۹ دسامبر ۲۰۲۶
 
-- کد UI مبنا: `50f85e4e6c01ec4ccfe599a3b178640575fafc42`.
-- Contracts #1006 روی Run `48373681349`: **PASS**.
-- Android #1006 روی Run `48373681385`: در آخرین بررسی job اصلی در مرحلهٔ Build بود؛ نتیجهٔ نهایی Emulator هنوز ثبت نشده است.
+- کد UI مبنا: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`.
+- Contracts #1007 روی Run `48375906149`: **PASS**.
+- Android #1007 روی Run `48375905833`: job اصلی **PASS**؛ JUnit، Lint، compile تست‌ها، Debug/Release APK، Checksum، Artifact و Room schema registration موفق.
+- job مستقل `room-instrumentation` با شناسهٔ `148561622045` در آخرین بررسی همچنان **In progress** بود؛ هیچ نتیجهٔ نهایی PASS/FAIL برای Emulator ثبت نشده است.
 - Native QA بخش ۱۴: p93 تفریق انگشتی و p94 سه‌قاب از قبل پیاده‌سازی شده بودند؛ p95 جمع دو گروه، p96 تفریق، p96 اندازه‌گیری و p98 تقارن شابلونی اکنون چهار مسیر Compose QA مستقل دارند.
 - جمع‌آوری Candidateهای جدید: ۱۶ Activity Draft؛ چهار مسیر هرکدام هفت Stage. p95 جدول شگفت‌انگیز دیجیتالی نشده؛ p97 بدون Activity و Physical-only است؛ محور عمودی p98 فرض اولیه باقی می‌ماند.
 - Pilot Pack فعال ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Room v5 و Progress/Resume بدون تغییرند. محتوای تأییدشدهٔ آموزشی همچنان صفر است.
@@ -27,16 +28,16 @@
 - همهٔ Candidate/StageMapها Draft و خارج از Pilot Pack فعال‌اند؛ هیچ مسیر QA به Home یا Runtime وصل نیست.
 - Source Trace تصویری مستقیم PDF چاپ ۱۴۰۵ و تأیید آموزگار برای این Sliceها همچنان باز است.
 
-### CI روی SHA کد مبنا
+### سابقهٔ CI
 
-- [Contracts #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495739): **PASS**.
-- [Android #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495533): job اصلی **PASS** شامل JUnit، Lint، compile Android tests، Debug/Release APK، Checksum و Room schema registration؛ job مستقل Room/Compose/Accessibility instrumentation هنگام ثبت گزارش هنوز **In progress** بود.
-- نتیجهٔ نهایی Emulator را تا پایان job جداگانه PASS فرض نکن.
+Run #1000 و #1006 فقط شواهد تاریخی برای SHAهای خودشان هستند و وضعیت HEAD فعلی را تعیین نمی‌کنند. مرجع جاری، Run #1007 و وضعیت job مستقل Emulator در بالا است.
 
-### کارهای طراحی‌شده اما هنوز Native نشده
+### وضعیت Native QA و محتوای بعدی
 
-- صفحات ۹۳ و ۹۴: Candidate و StageMap وجود دارند، اما در SHA مبنای بالا Native QA preview آن‌ها هنوز اضافه نشده است.
-- صفحات ۹۵ تا ۹۸ و Section 15 نیز Draftهای محتوایی دارند و به بازبینی منبع/آموزگار نیاز دارند.
+- صفحات ۹۳ و ۹۴: Candidate/StageMap موجودند؛ وضعیت Native بودن آن‌ها باید با فایل‌های واقعی Compose در HEAD جداگانه ممیزی شود و از روی گزارش‌های قدیمی نتیجه‌گیری نشود.
+- صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن: چهار پیش‌نمایش Native QA در کد `957b9ff` پیاده‌سازی شده‌اند؛ ۱۶ Activity Candidate و ۲۸ Stage همچنان Draft و QA-only هستند.
+- صفحهٔ ۹۷ و ابزارهای فیزیکی بخش ۱۵ دیجیتالی نمی‌شوند مگر اینکه منبع رسمی و هدف آموزشی ضرورت یک Renderer را ثابت کند.
+- Section 15 صفحات ۹۹ تا ۱۰۵ دارای ۹ درس/برش فیزیکی Draft و StageMap هستند؛ اینها به‌معنی Native Activity نیستند و باید با مواد واقعی، برگه‌های چاپی و مشاهدهٔ آموزگار پیش بروند.
 
 **حفظ Runtime:** Pilot Pack فعال، ۴۱ Activity، Release v0.37، Progress، Resume و Room v5 بدون تغییرند. همهٔ صفحات جدید تا بسته‌شدن Gateهای منبع و آموزشی Draft می‌مانند.
 
