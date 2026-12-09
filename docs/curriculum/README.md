@@ -132,3 +132,5 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [کاربرگ مستقل p107: چوب‌خط تا ده‌تایی و یکی](vertical_slices/world-4-section-16/printables/draft-independent/p107-tally-to-ten-independent.html) — ابزار تألیفی Draft؛ صفحهٔ کتاب را بازسازی نمی‌کند.
 
 تطبیق PDF رسمی چاپ ۱۴۰۵، تصمیم متخصص دربارهٔ چرخهٔ CNT-006/NUM-008 و رفع اختلاف Curriculum Map/Skill Graph پیش از ایجاد Lesson Candidate/StageMap لازم است. هیچ محتوای Section16 به Pilot/Runtime متصل نشده است.
+
+- [کاربرگ مستقل p108: محور ۰ تا ۱۹](vertical_slices/world-4-section-16/printables/draft-independent/p108-number-line-0-19-independent.html) — تمرین تألیفی گام‌های یکی‌یکی؛ جدا از Slice چوب‌خط/ده‌تایی p107.
