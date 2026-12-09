@@ -10,10 +10,9 @@
       "version": 1,
       "stageId": "visual_representation",
       "componentIds": [
-        "ActivityBoard",
         "FingerAdditionBoard",
         "FingerAdditionHand",
-        "AnswerOptions"
+        "OutlinedButton"
       ],
       "skillIds": [
         "MA-G1-NUM-007"
@@ -89,10 +88,9 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "ActivityBoard",
         "FingerAdditionBoard",
         "FingerAdditionHand",
-        "AnswerOptions"
+        "OutlinedButton"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -169,10 +167,9 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "ActivityBoard",
         "FingerAdditionBoard",
         "FingerAdditionHand",
-        "AnswerOptions"
+        "OutlinedButton"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -249,10 +246,9 @@
       "version": 1,
       "stageId": "learning_transfer",
       "componentIds": [
-        "ActivityBoard",
         "FingerAdditionBoard",
         "FingerAdditionHand",
-        "AnswerOptions"
+        "OutlinedButton"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
