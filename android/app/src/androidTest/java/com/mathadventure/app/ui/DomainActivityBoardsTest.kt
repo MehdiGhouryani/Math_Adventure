@@ -2286,6 +2286,70 @@ class DomainActivityBoardsTest {
 
 
     @Test
+    fun homeNavigationActionsRemainReachableAt320RtlAndDoubleFontScale() {
+        var startedNewLesson = false
+        var openedCurriculum = false
+        var openedReview = false
+        val activity = ActivityTask(
+            activityId = "home-accessibility-activity",
+            lessonTitleFa = "باغ شمارش",
+            lessonId = "home-accessibility-lesson",
+            skillIds = listOf("MA-G1-CNT-001"),
+            instructionFa = "تعداد را پیدا کن",
+            prompt = ActivityPrompt.CountTotal(1, "token.default", listOf(1)),
+            expectedAnswer = ExpectedAnswer.NumericValue(setOf(1)),
+            hintsFa = emptyList(),
+            correctFeedbackFa = "آفرین",
+            incorrectFeedbackFa = "دوباره تلاش کن",
+            explanationFa = null,
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 2f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(320.dp)) {
+                        HomeScreen(
+                            state = PilotAppUiState(isLoading = false, activities = listOf(activity)),
+                            onStartOrResume = {},
+                            onStartNew = { startedNewLesson = true },
+                            onOpenReview = { openedReview = true },
+                            onOpenCurriculum = { openedCurriculum = true },
+                            onRetryLoad = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("شروع ماجراجویی")
+            .performScrollTo()
+            .assertIsEnabled()
+            .assert(hasClickAction())
+            .performClick()
+        composeRule.runOnIdle { assertTrue(startedNewLesson) }
+
+        composeRule.onNodeWithText("نقشه یادگیری")
+            .performScrollTo()
+            .assertIsEnabled()
+            .assertHeightIsAtLeast(48.dp)
+            .assert(hasClickAction())
+            .performClick()
+        composeRule.runOnIdle { assertTrue(openedCurriculum) }
+
+        composeRule.onNodeWithText("انتخاب تمرین")
+            .performScrollTo()
+            .assertIsEnabled()
+            .assertHeightIsAtLeast(48.dp)
+            .assert(hasClickAction())
+            .performClick()
+        composeRule.runOnIdle { assertTrue(openedReview) }
+    }
+
+
+    @Test
     fun greaterAndLessComparisonSymbolsExposeReadableAccessibleChoices() {
         var answer: String? = null
         composeRule.setContent {

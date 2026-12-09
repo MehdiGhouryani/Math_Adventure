@@ -175,7 +175,7 @@ install_apk_with_retry "AndroidTest" -r -t "$TEST_APK"
 
 echo "Running AndroidJUnitRunner component $TEST_COMPONENT ..." | tee -a "$REPORT_FILE"
 set +e
-# The Compose/Room suite currently contains 193 tests; 30 minutes ended mid-suite.
+# The Compose/Room suite contains 194 tests after adding 320dp/2.0x Home accessibility coverage; the earlier 1800s run ended at test 175 of 193.
 timeout 2400s "$ADB" -s "$DEVICE" shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" 2>&1 | tee -a "$REPORT_FILE"
 INSTRUMENTATION_STATUS="${PIPESTATUS[0]}"
 set -e
@@ -203,7 +203,7 @@ if [[ ! "$TEST_COUNT" =~ ^[1-9][0-9]*$ ]]; then
   exit 1
 fi
 
-EXPECTED_TEST_COUNT=193
+EXPECTED_TEST_COUNT=194
 if [[ "$TEST_COUNT" != "$EXPECTED_TEST_COUNT" ]]; then
   echo "FAIL: expected exactly $EXPECTED_TEST_COUNT instrumentation tests; got $TEST_COUNT." >&2
   exit 1
