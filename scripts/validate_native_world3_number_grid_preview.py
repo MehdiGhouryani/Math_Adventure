@@ -125,8 +125,8 @@ def main() -> None:
             fail(activity_id + ": Stage/Skill mapping mismatch")
         if activity.get("interaction", {}).get("type") != "number_grid_complete":
             fail(activity_id + ": expected number_grid_complete interaction")
-        if activity.get("answerKey", {}).get("evaluationType") != "exact_number" or activity["answerKey"].get("expected") != expected_answer:
-            fail(activity_id + ": authored answer key mismatch")
+        if activity.get("answerKey", {}).get("evaluationType") != "numeric_value" or activity["answerKey"].get("expected") != expected_answer:
+            fail(activity_id + ": numeric_value answer key or expected value mismatch")
         if activity["interaction"].get("responseMode") != "tap_select":
             fail(activity_id + ": response mode mismatch")
         source = activity.get("sourceTrace", {})
