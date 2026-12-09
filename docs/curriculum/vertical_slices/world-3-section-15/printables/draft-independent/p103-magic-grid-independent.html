@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تمرین مستقل جدول منطقی ۶×۶</title>
+<style>
+@page{size:A4;margin:11mm}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.55;margin:0}
+header{border:2px solid #444;border-radius:10px;padding:8px 13px;margin-bottom:8px}
+h1{font-size:19px;margin:0 0 3px}
+.sub{font-size:10px}
+.note{border:1px solid #888;border-radius:8px;padding:7px 9px;font-size:11px;margin:7px 0}
+.rule{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.rule span{border:1px solid #555;border-radius:6px;padding:4px 8px;font-size:11px}
+.puzzle{border:1px solid #888;border-radius:8px;padding:7px 9px;margin:8px 0;break-inside:avoid}
+.puzzlehead{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(6,11mm);grid-auto-rows:10.5mm;direction:ltr;justify-content:center;border:2px solid #222}
+.cell{display:flex;align-items:center;justify-content:center;border:1px solid #888;font-size:17px}
+.cell.given{font-weight:bold;background:#f0f0f0}
+.cell.blank{background:#fff}
+.cell:nth-child(6n+3){border-right:3px solid #222}
+.cell:nth-child(n+7):nth-child(-n+12),.cell:nth-child(n+19):nth-child(-n+24){border-bottom:3px solid #222}
+.cards{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.numcard{border:1.5px dashed #555;width:12mm;height:12mm;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold}
+.footerbox{border:1px solid #777;border-radius:8px;padding:7px 9px;font-size:10px;margin-top:8px}
+.name{display:inline-block;min-width:100px;border-bottom:1px solid #555}
+footer{font-size:9px;border-top:1px solid #aaa;margin-top:7px;padding-top:5px}
+@media print{.note{background:#fff}.puzzle{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>جدول منطقی ۶×۶ — تمرین مستقل</h1>
+<div class="sub">نمونهٔ تألیفی برای تمرین ردیف، ستون، ناحیه و راهبرد حدس و بررسی · خارج از کتاب و Runtime</div>
+<div class="sub">نام کودک: <span class="name"></span>　 تاریخ: <span class="name"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> این دو جدول به‌طور مستقل ساخته شده‌اند و بازسازی جدول‌های صفحهٔ کتاب نیستند. قانون و مرزبندی این برگه فقط برای همین تمرین تعریف شده؛ تطبیق PDF رسمی چاپ ۱۴۰۵ و بازبینی آموزگار همچنان لازم است.</div>
+<div class="rule">
+<span>در هر ردیف، ۱ تا ۶ تکرار نشود.</span>
+<span>در هر ستون، ۱ تا ۶ تکرار نشود.</span>
+<span>در هر کادر پررنگ ۲×۳، ۱ تا ۶ تکرار نشود.</span>
+</div>
+<div class="cards" aria-label="کارت‌های عدد برای کمک در دست‌ورزی"><span class="numcard">۱</span><span class="numcard">۲</span><span class="numcard">۳</span><span class="numcard">۴</span><span class="numcard">۵</span><span class="numcard">۶</span></div>
+<section class="puzzle">
+<div class="puzzlehead"><strong>جدول A — شروع با راهنمایی</strong><span>۶ خانهٔ خالی</span></div>
+<div class="grid"><span class="cell blank"></span><span class="cell given">۲</span><span class="cell given">۳</span><span class="cell given">۴</span><span class="cell given">۵</span><span class="cell given">۶</span><span class="cell given">۴</span><span class="cell given">۵</span><span class="cell given">۶</span><span class="cell given">۱</span><span class="cell given">۲</span><span class="cell blank"></span><span class="cell given">۲</span><span class="cell given">۳</span><span class="cell given">۴</span><span class="cell given">۵</span><span class="cell given">۶</span><span class="cell blank"></span><span class="cell given">۵</span><span class="cell blank"></span><span class="cell given">۱</span><span class="cell given">۲</span><span class="cell given">۳</span><span class="cell given">۴</span><span class="cell given">۳</span><span class="cell blank"></span><span class="cell given">۵</span><span class="cell given">۶</span><span class="cell given">۱</span><span class="cell given">۲</span><span class="cell given">۶</span><span class="cell given">۱</span><span class="cell given">۲</span><span class="cell given">۳</span><span class="cell blank"></span><span class="cell given">۵</span></div>
+<div class="sub">اول ردیف را بررسی کن؛ سپس ستون و کادر پررنگ را هم کنترل کن.</div>
+</section>
+<section class="puzzle">
+<div class="puzzlehead"><strong>جدول B — تمرین چالشی</strong><span>۱۸ خانهٔ خالی</span></div>
+<div class="grid"><span class="cell blank"></span><span class="cell given">۲</span><span class="cell given">۶</span><span class="cell blank"></span><span class="cell given">۴</span><span class="cell blank"></span><span class="cell given">۵</span><span class="cell blank"></span><span class="cell blank"></span><span class="cell blank"></span><span class="cell given">۲</span><span class="cell given">۶</span><span class="cell given">۶</span><span class="cell blank"></span><span class="cell given">۲</span><span class="cell given">۳</span><span class="cell blank"></span><span class="cell blank"></span><span class="cell given">۳</span><span class="cell blank"></span><span class="cell given">۴</span><span class="cell blank"></span><span class="cell given">۵</span><span class="cell blank"></span><span class="cell given">۴</span><span class="cell blank"></span><span class="cell given">۱</span><span class="cell given">۲</span><span class="cell blank"></span><span class="cell blank"></span><span class="cell blank"></span><span class="cell given">۳</span><span class="cell given">۵</span><span class="cell blank"></span><span class="cell blank"></span><span class="cell given">۱</span></div>
+<div class="sub">می‌توانی با یک بزرگسال یا هم‌کلاسی حل کنی. برای هر حدس، سه جای لازم را وارسی کن.</div>
+</section>
+<div class="footerbox">
+<strong>روش کار:</strong> یک عدد را حدس بزن، ردیف و ستون و کادر پررنگ را کنترل کن. اگر عدد تکراری شد، آن را پاک کن و گزینهٔ دیگری را بررسی کن. حدس اشتباه بخشی از یادگیری است؛ زمان‌سنج و مسابقه‌ای در کار نیست.
+</div>
+<footer>این یک تمرین مستقل با دو جدول اصیل است؛ عددهای آماده و جای خانه‌های خالی از کتاب رونویسی نشده‌اند. آموزگار می‌تواند پیش از ارائه، ابتدا فقط جدول A را با کودک حل کند و جدول B را به‌عنوان انتقال/تمرین اختیاری نگه دارد. هیچ Attempt، امتیاز، Progress یا Mastery دیجیتال تولید نمی‌شود.</footer>
+</body></html>
