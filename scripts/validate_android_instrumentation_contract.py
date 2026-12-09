@@ -24,7 +24,12 @@ def main() -> None:
 
     job_timeout = re.search(r"^    timeout-minutes:\s*(\d+)\s*$", emulator_job, re.MULTILINE)
     boot_timeout = re.search(r"^          emulator-boot-timeout:\s*(\d+)\s*$", emulator_job, re.MULTILINE)
-    runner_timeout = re.search(r"^timeout (\d+)s \"\$ADB\" -s \"\$DEVICE\" shell am instrument", runner, re.MULTILINE)
+    instrumentation_line = next(
+        (line.strip() for line in runner.splitlines()
+         if line.strip().startswith("timeout ") and "shell am instrument" in line),
+        None,
+    )
+    runner_timeout = re.match(r"^timeout (\d+)s ", instrumentation_line or "")
 
     if not job_timeout or not boot_timeout or not runner_timeout:
         fail("job, emulator boot and AndroidJUnitRunner timeouts must be explicit")
@@ -32,26 +37,22 @@ def main() -> None:
     boot_seconds = int(boot_timeout.group(1))
     instrumentation_seconds = int(runner_timeout.group(1))
 
-    # Keep five minutes for setup/reporting after the maximum boot + test budget.
-    required_seconds = boot_seconds + instrumentation_seconds + 300
+    # Preserve twenty minutes for SDK/setup, APK install, report upload and cleanup.
+    required_seconds = boot_seconds + instrumentation_seconds + 1200
     if job_seconds < required_seconds:
         fail(
             f"room-instrumentation timeout is {job_seconds}s; "
-            f"needs at least {required_seconds}s for boot, tests and reporting"
+            f"needs at least {required_seconds}s for boot, tests and setup/reporting"
         )
 
-    live_pipeline = re.search(
-        r"timeout \d+s \"\$ADB\" -s \"\$DEVICE\" shell am instrument[^\n]*"
-        r"\\s+2>&1 \\| tee -a \"\$REPORT_FILE\"",
-        runner,
-    )
-    if live_pipeline is None:
+    if instrumentation_line is None or '2>&1 | tee -a "$REPORT_FILE"' not in instrumentation_line:
         fail("AndroidJUnitRunner output must stream live through tee into the report file")
-
     if 'INSTRUMENTATION_STATUS="${PIPESTATUS[0]}"' not in runner:
         fail("pipeline must preserve the AndroidJUnitRunner exit code, not tee's exit code")
     if 'tail -n 80 "$REPORT_FILE"' not in runner:
         fail("final output should show the last report lines without replaying the full log")
+    if '>> "$REPORT_FILE" 2>&1' in runner:
+        fail("AndroidJUnitRunner output must not be silently redirected away from Actions logs")
 
     print(
         "PASS: Android instrumentation timeout budget and live logging | "

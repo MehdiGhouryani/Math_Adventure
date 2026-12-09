@@ -176,10 +176,11 @@ install_apk_with_retry "AndroidTest" -r -t "$TEST_APK"
 echo "Running AndroidJUnitRunner component $TEST_COMPONENT ..." | tee -a "$REPORT_FILE"
 set +e
 # The Compose/Room suite currently contains 193 tests; 30 minutes ended mid-suite.
-timeout 2400s "$ADB" -s "$DEVICE" shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" >> "$REPORT_FILE" 2>&1
-INSTRUMENTATION_STATUS=$?
+timeout 2400s "$ADB" -s "$DEVICE" shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" 2>&1 | tee -a "$REPORT_FILE"
+INSTRUMENTATION_STATUS="${PIPESTATUS[0]}"
 set -e
-cat "$REPORT_FILE"
+echo "--- Last 80 lines of instrumentation report ---"
+tail -n 80 "$REPORT_FILE"
 
 if [[ "$INSTRUMENTATION_STATUS" -ne 0 ]]; then
   echo "FAIL: adb instrumentation returned exit code $INSTRUMENTATION_STATUS." >&2
