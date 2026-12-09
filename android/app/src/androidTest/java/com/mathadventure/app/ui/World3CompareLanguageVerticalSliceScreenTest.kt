@@ -54,15 +54,15 @@ class World3CompareLanguageVerticalSliceScreenTest {
 
         enterFirstDigitalComparison()
         pairGroups("گروه چپ", "گروه راست", 3)
-        composeRule.onNodeWithText("گروه چپ بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه چپ بیشتر و گروه راست کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("یک بار دیگر جفت‌ها را نگاه کن؛ کدام واژه با مهره‌های بدون جفت هماهنگ است؟")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsNotEnabled()
-        composeRule.onNodeWithText("گروه راست بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه راست بیشتر و گروه چپ کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsEnabled().performClick()
 
         pairGroups("گروه چپ", "گروه راست", 3)
-        composeRule.onNodeWithText("گروه چپ بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه چپ بیشتر و گروه راست کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         pairGroups("گروه چپ", "گروه راست", 4)
@@ -70,11 +70,11 @@ class World3CompareLanguageVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         pairGroups("سبد مهره‌ها", "جعبهٔ مهره‌ها", 2)
-        composeRule.onNodeWithText("گروه راست بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه راست بیشتر و گروه چپ کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         pairGroups("مهره‌های روی میز", "مهره‌های در جعبه", 4)
-        composeRule.onNodeWithText("گروه چپ بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه چپ بیشتر و گروه راست کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
@@ -115,7 +115,7 @@ class World3CompareLanguageVerticalSliceScreenTest {
         composeRule.onNodeWithContentDescription("گروه چپ، $thirdOrdinal").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("گروه راست، $thirdOrdinal").performScrollTo().performClick()
         composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsEnabled().performClick()
-        composeRule.onNodeWithText("گروه راست بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه راست بیشتر و گروه چپ کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsEnabled()
     }
 
