@@ -3,8 +3,8 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶، ۰۱:۰۵ UTC  
-> آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main`: `31e893ed678fa0699d62516f4265adee85da2136` (تست Home در ۳۲۰dp/RTL/Font Scale=2؛ Suite=194)؛ آخرین تغییر فنی: تست Compose و guard شمارش ۱۹۴؛ CI در حال اجرا  
+> آخرین commit کد/تست: `31e893ed678fa0699d62516f4265adee85da2136` (فقط افزودن تست دسترس‌پذیری Home و الزام Suite=194؛ بدون تغییر Runtime)  
+> HEAD شاخهٔ `main`: `dcf4905b0d9dfcce0c81c5d0eb0606f1e9213df5` (snapshot مستنداتی)؛ آخرین SHA فنی: `31e893ed678fa0699d62516f4265adee85da2136` (تست Home در ۳۲۰dp/RTL/Font Scale=2؛ Suite=194؛ CI در حال اجرا)  
 > خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -44,14 +44,15 @@
 
 ## 3. وضعیت CI — snapshot دقیق ۱۰ دسامبر ۲۰۲۶، ۰۱:۰۵ UTC
 
-**HEAD فعلی:** `31e893ed678fa0699d62516f4265adee85da2136`. آخرین تغییر اجرایی فقط یک تست Compose دسترس‌پذیری برای Home است؛ Runtime/behavior و محتوای Pilot تغییر نکرده‌اند.
+**HEAD فعلی:** `dcf4905b0d9dfcce0c81c5d0eb0606f1e9213df5` (مستندات). آخرین SHA فنی `31e893ed678fa0699d62516f4265adee85da2136` است و فقط یک تست Compose دسترس‌پذیری Home و guard تعداد تست را اضافه می‌کند؛ Runtime/behavior و محتوای Pilot تغییر نکرده‌اند.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
-| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **PASS**؛ شامل کنترل timeout، live logs و الزام دقیق ۱۹۴ تست | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **PASS**؛ شامل کنترل timeout، live logs و الزام دقیق ۱۹۳ تست در همان SHA | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
 | `d5ba1092f0620b00b71887add09bcb249487e7d8` | Contracts / repository checks | **PASS** | [Run 48415323575](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415323575) |
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Android main job | **PASS**؛ lint، regression suites، compile/assemble، APKها و Snapshotهای Room | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
 | `31e893ed678fa0699d62516f4265adee85da2136` | Android pilot build | **In progress**؛ شامل تست جدید Home 320dp / RTL / 2.0x و suite دقیق ۱۹۴ تست | [Run 48417010913](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417010913) |
+| `dcf4905b0d9dfcce0c81c5d0eb0606f1e9213df5` | Contracts / repository checks | **Queued**؛ commit مستنداتی بعدی | [GitHub Actions](https://github.com/MehdiGhouryani/Math_Adventure/actions) |
 | `31e893ed678fa0699d62516f4265adee85da2136` | Contracts / repository checks | **Queued/In progress**؛ شامل guard جدید ۱۹۴ تست | [Run 48417010968](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417010968) |
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | room-instrumentation | **In progress**؛ Emulator در مرحلهٔ نصب packages؛ AndroidJUnitRunner هنوز آغاز نشده | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
 | `fc71e234609048bde92086c8d642a0ec868902ba` | Contracts / repository checks | **PASS** | [Run 48415439505](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415439505) |
@@ -64,7 +65,7 @@
 
 - کل job مستقل `room-instrumentation` از ۵۵ به **۹۰ دقیقه** افزایش یافته است؛ سقف داخلی Emulator boot برابر ۱۸۰۰ ثانیه و سقف AndroidJUnitRunner برابر ۲۴۰۰ ثانیه باقی مانده است. ۲۰ دقیقه نیز برای setup، نصب APK، upload گزارش و cleanup در نظر گرفته شده است.
 - stdout/stderr مربوط به AndroidJUnitRunner با `tee` هم‌زمان در لاگ زندهٔ Actions و فایل `android/app/build/reports/androidTests/manual/room-instrumentation.log` ثبت می‌شود. کد خروجی process از `PIPESTATUS[0]` گرفته می‌شود تا موفقیت `tee` شکست Runner را پنهان نکند.
-- Runner اکنون دقیقاً **۱۹۴ تست** را لازم می‌داند؛ تست اضافه‌شده Home را در ۳۲۰dp/RTL/Font Scale=2 پوشش می‌دهد. خلاصهٔ `OK (194 tests)` شرط بستن گیت است؛ تعداد کمتر یا بیشتر، خروجی موفق محسوب نمی‌شود و باید عمدی با تغییر Validator به‌روزرسانی شود.
+- در SHA `52083a6...` Runner دقیقاً **۱۹۳ تست** را لازم می‌دانست. از SHA `31e893e...` به بعد، تست Home در ۳۲۰dp/RTL/Font Scale=2 اضافه شد و Runner دقیقاً **۱۹۴ تست** را مطالبه می‌کند. خلاصهٔ `OK (194 tests)` شرط بستن گیت جدید است؛ تعداد کمتر یا بیشتر، خروجی موفق محسوب نمی‌شود و باید عمدی با تغییر Validator به‌روزرسانی شود.
 - کنترل ثابت این قرارداد در `scripts/validate_android_instrumentation_contract.py` و Workflow Contracts متصل شده است. اجرای Contracts روی SHA `52083a6...` با Success کامل شد؛ گام Validator، بودجهٔ زمانی و guard دقیق ۱۹۳ تست را پوشش داد.
 - Run `48414815468` روی SHA `4f293...` به‌علت رشتهٔ اشتباه در خود Validator pipeline شکست خورد، نه به‌علت تست Android. شرط در commitهای بعدی اصلاح شد و اجرای Contracts روی `fbdfd84...` موفق شد.
 - هیچ تستی حذف، skip یا کوتاه نشده است. اجرای قبلی روی SHA `207212...` با سقف ۱۸۰۰ ثانیه پس از ۱۷۴ تست از ۱۹۳ تست timeout شد؛ آن رخداد شکست assertion نبود.
