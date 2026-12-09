@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل — ترتیب عددهای صفحهٔ ساعت</title>
+<style>
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.55;margin:0}
+header{border:2px solid #444;border-radius:10px;padding:9px 13px;margin-bottom:8px}
+h1{font-size:19px;margin:0 0 3px}.sub{font-size:10px}
+.note{border:1px solid #888;border-radius:8px;padding:7px 9px;font-size:10px;margin:7px 0}
+h2{font-size:14px;margin:10px 0 5px}
+.face{display:flex;justify-content:center;align-items:center;margin:8px auto;width:90mm}
+svg{width:88mm;height:88mm;max-width:100%}
+.outer{fill:none;stroke:#222;stroke-width:2.5}
+.slot{fill:#fff;stroke:#222;stroke-width:1.6;stroke-dasharray:3 2}
+.given{font-family:Tahoma,Arial,sans-serif;font-size:18px;font-weight:bold;text-anchor:middle;dominant-baseline:middle;fill:#222}
+.cards{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.card{width:15mm;height:12mm;border:1.5px dashed #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.numberline{display:grid;grid-template-columns:repeat(12,1fr);direction:ltr;gap:2px;margin:9px 0}
+.linecell{min-width:0;border-bottom:1.5px solid #333;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:4px;font-size:10px}
+.linecell small{height:13px;width:100%;border:1px dashed #888;border-radius:3px}
+.write{display:inline-block;min-width:95px;height:18px;border-bottom:1px solid #555;vertical-align:bottom}
+.teacher{border:1px solid #777;border-radius:8px;padding:7px 9px;font-size:10px;margin-top:8px}
+footer{font-size:9px;border-top:1px solid #aaa;margin-top:8px;padding-top:5px}
+@media print{.note{background:#fff}.teacher{break-inside:avoid}}
+</style></head>
+<body>
+<header>
+<h1>عددها را دور صفحهٔ ساعت مرتب کن</h1>
+<div class="sub">کاربرگ مستقل و تألیفی برای ترتیب عددهای ۱ تا ۱۲؛ بدون آموزش ساعت‌خوانی</div>
+<div class="sub">نام کودک: <span class="write"></span>　 تاریخ: <span class="write" style="min-width:65px"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> Draft مستقل؛ شکل ساعت و کارت‌های این برگه از نو ساخته شده‌اند و بازسازی صفحهٔ ۱۱۲ کتاب نیستند. هدف فقط دیدن و دنبال‌کردن ترتیب عددهاست، نه خواندن زمان.</div>
+<p style="font-size:11px">۱۲ را بالای صفحه پیدا کن. کارت‌های عدد را ببُر و از ۱۲ به سمت راست دور صفحه بچین: ۱، بعد ۲ و همین‌طور تا ۱۱.</p>
+<section class="face">
+<svg viewBox="0 0 300 300" role="img" aria-label="صفحهٔ گرد بدون عقربه؛ عدد دوازده در بالا و یازده جای خالی در پیرامون">
+<circle class="outer" cx="150" cy="150" r="127"/>
+<text class="given" x="150.0" y="46.0">۱۲</text>
+<circle class="slot" cx="202.0" cy="59.9" r="18"/>
+<circle class="slot" cx="240.1" cy="98.0" r="18"/>
+<circle class="slot" cx="254.0" cy="150.0" r="18"/>
+<circle class="slot" cx="240.1" cy="202.0" r="18"/>
+<circle class="slot" cx="202.0" cy="240.1" r="18"/>
+<circle class="slot" cx="150.0" cy="254.0" r="18"/>
+<circle class="slot" cx="98.0" cy="240.1" r="18"/>
+<circle class="slot" cx="59.9" cy="202.0" r="18"/>
+<circle class="slot" cx="46.0" cy="150.0" r="18"/>
+<circle class="slot" cx="59.9" cy="98.0" r="18"/>
+<circle class="slot" cx="98.0" cy="59.9" r="18"/>
+</svg>
+</section>
+<h2>کارت‌های عدد برای چیدن</h2>
+<div class="cards"><span class="card">۵</span><span class="card">۱۰</span><span class="card">۲</span><span class="card">۸</span><span class="card">۱</span><span class="card">۱۱</span><span class="card">۴</span><span class="card">۹</span><span class="card">۳</span><span class="card">۷</span><span class="card">۶</span></div>
+<h2>همین ترتیب را روی محور نشان بده</h2>
+<p style="font-size:11px">عددها را از ۱ تا ۱۲ روی محور بنویس. محور از چپ به راست جلو می‌رود.</p>
+<div class="numberline"><span class="linecell"><b>۱</b><small></small></span><span class="linecell"><b>۲</b><small></small></span><span class="linecell"><b>۳</b><small></small></span><span class="linecell"><b>۴</b><small></small></span><span class="linecell"><b>۵</b><small></small></span><span class="linecell"><b>۶</b><small></small></span><span class="linecell"><b>۷</b><small></small></span><span class="linecell"><b>۸</b><small></small></span><span class="linecell"><b>۹</b><small></small></span><span class="linecell"><b>۱۰</b><small></small></span><span class="linecell"><b>۱۱</b><small></small></span><span class="linecell"><b>۱۲</b><small></small></span></div>
+<p style="font-size:11px">کدام عدد بالای صفحه است؟ <span class="write"></span>　بعد از ۱۲ در صفحهٔ گرد، دوباره از کدام عدد شروع می‌کنیم؟ <span class="write"></span></p>
+<div class="teacher">
+<strong>چک‌لیست کیفی آموزگار</strong><br>
+□ ۱۲ را در بالا پیدا کرد.　□ عددها را در جهت حرکت ساعت و یکی‌یکی چید.　□ ترتیب ۱ تا ۱۲ را روی محور بازشناخت.<br>
+□ از کودک خواسته نشد ساعت یا دقیقه را بخواند.
+</div>
+<footer>این صفحه فقط ترتیب عددهای ۱ تا ۱۲ را در دو چیدمان متفاوت مقایسه می‌کند. هیچ عقربه، ساعت، دقیقه یا زمان روز آموزش داده نمی‌شود. کارت‌ها و شکل ساعت مستقل‌اند و از صفحهٔ کتاب کپی نشده‌اند. برای بررسی جهت چرخش از اشاره و گفتار استفاده کنید؛ این برگه هیچ Attempt، Progress یا Mastery دیجیتال تولید نمی‌کند.</footer>
+</body></html>
