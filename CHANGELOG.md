@@ -663,3 +663,11 @@
 - Recorded the secondary rule candidate for p109-B: each row, column and bold region contains 1–9 once. Exact bold-region geometry and givens remain unverified; no 9×9 puzzle or answer key was created.
 - Added and wired `scripts/validate_world4_section16_printables.py` into Contracts CI to check p107–p112 structural/math invariants while preserving Draft-only status.
 - All p106–p112 secondary notes remain provisional; official C105 PDF/teacher-guide visual trace and educator review remain open. No Runtime/Pilot/Room/Progress/Release content changed.
+
+
+## 2026-12-09 — Official guidance on Section 16 opening visual page
+
+- Added the official Roshd Grade 1 mathematics teaching-guidance page to the Source Register. It describes the 25 section-opening visual boards as recurring context for the other six pages of each section and recommends concrete tools/objects before returning to textbook pages.
+- Refined p106 as the Section16 context-only opening board according to the official book-level teaching framework. The specific schoolyard queue scene remains a secondary description and is not treated as visually verified C105 1405 content.
+- The publicly linked 126.Roshd archive was not used for p106–p112 source trace: the accessible first-part PDF identifies a second printing from 1391, and the linked 106–135 file could not be retrieved in this review.
+- No p106 printable, Activity, StageMap, Runtime, Pilot Pack or Release content was created or changed.

@@ -2,9 +2,9 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۰:۳۳ UTC  
+> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۰:۳۴ UTC  
 > آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main` پیش از این commit CI: `4c74914a781c5a6e49880c125616b369b4375cea` (بازبینی منبع ثانویه و Validator کاربرگ‌های مستقل)  
+> HEAD شاخهٔ `main` پیش از این اصلاح مستنداتی: `44a505623fec0fd447fbaba6a16b5084a27c3b02` (Validator Section16 به Contracts متصل شده است)  
 > خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -54,6 +54,8 @@
 | `35e0703389e3c7d4a2106c3ca47e5b46202dccad` | Contracts / repository checks | **PASS** | [Run 48396961591](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48396961591) |
 | `4c74914a781c5a6e49880c125616b369b4375cea` | Contracts / repository checks | **Queued** در آخرین بررسی | [Run 48398938979](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48398938979) |
 | `4c74914a781c5a6e49880c125616b369b4375cea` | Android pilot build | **Queued** در آخرین بررسی | [Run 48398938897](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48398938897) |
+| `44a505623fec0fd447fbaba6a16b5084a27c3b02` | Contracts / repository checks | **Queued** در آخرین بررسی | [Run 48399250110](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250110) |
+| `44a505623fec0fd447fbaba6a16b5084a27c3b02` | Android pilot build | **Queued** در آخرین بررسی | [Run 48399250048](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250048) |
 
 ### تشخیص دقیق شکست instrumentation
 
@@ -61,7 +63,7 @@
 - در Run مربوط به SHA `207212...`، Emulator بالا آمد و APKهای Debug و AndroidTest نصب شدند؛ سپس دستور instrumentation با exit code **124** از timeout برگشت.
 - آخرین وضعیت Runner هنگام قطع، تست **175 از 193** بود؛ 174 تست پیش از آن وضعیت تکمیل داشتند. نام تستِ در حال اجرا هنگام قطع `numberColumnsHintsDoNotUnlockAnUnansweredTask` بود، اما این شاهد به‌تنهایی ثابت نمی‌کند که خود این تست معیوب است.
 - در خروجی این Run عبارت `FAILURES!!!` دیده نشد و خلاصهٔ موفق `OK (193 tests)` نیز تولید نشد؛ بنابراین این Run نه PASS تست‌هاست و نه شکست assertion.
-- سقف اجرای AndroidJUnitRunner اکنون ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است. Android Run `48398938897` روی SHA `4c74914...` شامل این تنظیم‌هاست و در آخرین بررسی Queued بود؛ نتیجهٔ جدید instrumentation در دست نیست.
+- سقف اجرای AndroidJUnitRunner اکنون ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است. Android Run `48399250048` روی SHA `44a5056...` شامل این تنظیم‌هاست و در آخرین بررسی Queued بود؛ نتیجهٔ جدید instrumentation در دست نیست.
 - path filter نیز تأیید عملی شده است: commit صرفاً مستنداتی `fc4494...` فقط Contracts را به صف فرستاد و Android را اجرا نکرد.
 
 **قاعدهٔ گزارش:** Contracts PASS یا Android main PASS به معنی PASS شدن instrumentation نیست. گیت Android فقط با موفقیت job مستقل Emulator و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود. افزایش timeout، تعداد/محتوای تست‌ها را کاهش نمی‌دهد.
@@ -273,16 +275,17 @@
 
 ### آخرین CI checkpoint
 
-- HEAD بررسی‌شده پیش از مستندسازی تحویل نهایی این دور: `0807039d19670942ce14f0f9394d7b971c973a26`؛ Contracts Run `48389300648` و Android Run `48389300521` هر دو queued بودند.
-- آخرین Contracts PASS: Run `48386569808`. آخرین Android main success: Run `48386569707`؛ Emulator job `148600016875` در آخرین بررسی In progress بود. روی commit اصلاح تست pairing `207212cc4af79c45bb4313f05fa9224cc5642089` Contracts `48385611394` و Android main `48385611504` موفق شدند؛ Emulator `148597189604` نتیجهٔ نهایی ندارد.
-- Run #1007 Emulator با failure بسته شد: ADB daemon روی port 5037 در اتصال مشکل داشت و سناریوی Compose pairing پس از حذف جفت اول، جفت سوم را اشتباهاً برای بازسازی لمس می‌کرد. تست در commit `207212cc4af79c45bb4313f05fa9224cc5642089` اصلاح شد، اما PASS صریح instrumentation پس از اصلاح هنوز ثبت نشده است.
+- آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است؛ این commit فقط سناریوی تست Pairing را اصلاح کرد و Runtime را تغییر نداد.
+- آخرین Contracts PASS ثبت‌شده روی commit `35e0703389e3c7d4a2106c3ca47e5b46202dccad`، Run `48396961591` است.
+- روی HEAD `44a505623fec0fd447fbaba6a16b5084a27c3b02` هر دو Workflow در آخرین بررسی Queued بودند: Contracts Run `48399250110` و Android Run `48399250048`. Android Run شامل سقف ۲۴۰۰ ثانیه و timeout job برابر ۵۵ دقیقه است؛ نتیجهٔ instrumentation و خلاصهٔ `OK (193 tests)` هنوز ثبت نشده است.
+- شکست قبلی Run `48385611504` از نوع timeout اجرایی پس از ۱۷۴ تست از ۱۹۳ تست بود؛ این Run شاهد شکست assertion نیست. خطای ADB و خطای سناریوی Pairing در Run #1007 سابقهٔ جداگانه‌اند.
 - در این دور هیچ کد Android، Renderer، Pilot Pack، Activity فعال، Attempt، Progress، Room v5 یا Release تغییر نکرده است.
 
 ## 14. World 4 / Section 16 — وضعیت صفحات ۱۰۶ تا ۱۱۲
 
 - مرور صفحه‌به‌صفحه در `docs/curriculum/vertical_slices/world-4-section-16/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md` و نمایه، Asset Plan و Manifest ثبت شده‌اند.
 - هشت Slice نامزد از صفحات ۱۰۷ تا ۱۱۲ تفکیک شده‌اند: p107 چوب‌خط/گروه‌های پنج‌تایی تا ده‌تایی؛ p108 خط اعداد ۰–۱۹؛ p109-A تقارن و p109-B جدول ۹×۹؛ p110 جمع با روش «پنج روی شانه»؛ p111 تطبیق عددهای ۱۰–۱۹ با مدل ده‌تایی/یکی؛ p112-A ترتیب عددهای صفحهٔ ساعت و p112-B مقایسهٔ طول.
-- p106 اکنون Candidate زمینه‌سازی آغاز تم است: راهنمای ثانویه صف‌های کودکان در حیاط مدرسه و گفت‌وگو/شمردن بیش از ده را توصیف می‌کند. هنوز Slice مستقل، کاربرگ یا Activity ندارد و تصویر باید با PDF رسمی تطبیق داده شود.
+- p106 طبق راهنمای رسمی عمومی رشد نقش لوحهٔ تصویری آغازین Section16 را دارد که در آموزش صفحات ۱۰۷–۱۱۲ به آن بازمی‌گردند؛ بنابراین context-only و بدون Activity مستقل است. توصیف صف‌های حیاط مدرسه از راهنمای ثانویه می‌آید و جزئیات تصویر تا مشاهدهٔ PDF رسمی ۱۴۰۵ تأیید نشده است.
 - کاربرگ مستقل p107 دو گروه پنج‌تایی و جایگاه یکی‌ها دارد. مثال کارشدهٔ ۱۵ و تمرین‌های ۱۱–۱۴ در راهنمای ثانویه جداگانه آمده‌اند و لزوماً تناقض ندارند؛ کاربرگ ۱۱–۱۹ یک تمرین مستقل است و صفحهٔ رسمی را بازسازی نمی‌کند.
 - کاربرگ مستقل p108 محور ۰ تا ۱۹ با گام‌های یکی‌یکی دارد؛ عدد هدف را آموزگار انتخاب می‌کند.
 - کاربرگ مستقل p109-A تقارن از شبکهٔ ۱۱×۱۰ و نیمهٔ مرجع تألیفی استفاده می‌کند. برای p109-B راهنمای ثانویه قاعدهٔ ردیف/ستون/مربع پررنگ را گزارش می‌کند؛ مرز دقیق ناحیه‌ها و خانه‌های آغازین هنوز با PDF رسمی تأیید نشده‌اند، بنابراین جدول و پاسخ‌نامه‌ای ساخته نشده و Sudoku متعارف فرض نمی‌شود.
@@ -307,7 +310,7 @@
 ### 15.2 اولویت‌های اجرایی
 
 1. نتیجهٔ Contracts، Android main و به‌ویژه `room-instrumentation` را روی SHA دقیق commit نگهداری بررسی کن. اگر همچنان timeout رخ داد، نام آخرین تست، مدت زمان اجرای آن و گزارش instrumentation را قبل از تغییر منطق تست تحلیل کن.
-2. PDF رسمی C105 چاپ ۱۴۰۵ و راهنمای معلم را دریافت و تصاویر p106–p112 را به Page Locator دقیق متصل کن؛ p106 فقط context-candidate ثانویه است و همهٔ Candidateهای p107–p112 تا Source Trace/تأیید آموزشی Draft بمانند.
+2. PDF رسمی C105 چاپ ۱۴۰۵ و راهنمای معلم را دریافت و تصاویر p106–p112 را به Page Locator دقیق متصل کن؛ نقش عمومی p106 به‌عنوان لوحهٔ آغازین از راهنمای رشد پشتیبانی می‌شود، اما تصویر دقیق و توصیف صف‌ها هنوز Source Trace نشده‌اند؛ p107–p112 نیز تا تأیید منبع/آموزگار Draft بمانند.
 3. Source Trace و کاربرگ‌های مستقل p107–p112 را با آموزگار از نظر انطباق هدف، دقت ریاضی، بار شناختی، خوانایی چاپ و نیاز به ابزار فیزیکی بازبینی کن؛ اختلاف‌های Skill Graph را خودکار حل نکن.
 4. فقط پس از Source Trace و تأیید آموزگار، برای Sliceهای تأییدشده Lesson Spec و StageMap بساز. هیچ Candidate وارد Pilot Pack، Home، Runtime یا Release نشود.
 5. بستهٔ MVP پایهٔ اول را تثبیت کن؛ توسعهٔ هم‌زمان پایه‌های ۲ تا ۶، Backend و تغییر Schema خارج از این اولویت است.

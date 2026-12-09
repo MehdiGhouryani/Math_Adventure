@@ -127,7 +127,7 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 ## ورود به جهان ۴ — بخش ۱۶ — 2026-12-09
 
 - [نمایهٔ بخش ۱۶: عددهای ۱۱ تا ۱۹ و محور اعداد](vertical_slices/world-4-section-16/README.md) — صفحات چاپی ۱۰۶ تا ۱۱۲؛ مرز Sliceهای نامزد، وضعیت منبع و اختلاف Map/Graph.
-- [ممیزی صفحه‌به‌صفحهٔ منبع بخش ۱۶](vertical_slices/world-4-section-16/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — ۸ Slice نامزد در صفحات ۱۰۷ تا ۱۱۲؛ p106 به‌عنوان زمینهٔ آغاز تم (صف‌های حیاط مدرسه) فقط از منبع ثانویه Candidate شده و هنوز تأیید رسمی نیست.
+- [ممیزی صفحه‌به‌صفحهٔ منبع بخش ۱۶](vertical_slices/world-4-section-16/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — ۸ Slice نامزد در صفحات ۱۰۷ تا ۱۱۲؛ p106 طبق راهنمای رسمی عمومی رشد لوحهٔ تصویری آغازین/context-only است و جزئیات صف‌های حیاط فقط از منبع ثانویه می‌آید.
 - Validator کاربرگ‌های مستقل بخش ۱۶ در `scripts/validate_world4_section16_printables.py`، تحت اجرای Contracts؛ کنترل ساختار/حساب و نه Source Trace/approval.
 - [برنامهٔ دارایی و کامپوننت بخش ۱۶](vertical_slices/world-4-section-16/ASSET_AND_COMPONENT_PLAN_V0.1_FA.md) — مرز بازاستفاده/چاپ و گیت‌های پیش از تولید.
 - [کاربرگ مستقل p107: چوب‌خط تا ده‌تایی و یکی](vertical_slices/world-4-section-16/printables/draft-independent/p107-tally-to-ten-independent.html) — ابزار تألیفی Draft؛ صفحهٔ کتاب را بازسازی نمی‌کند.
