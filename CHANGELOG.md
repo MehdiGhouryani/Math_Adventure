@@ -586,3 +586,15 @@
 - The point locations and labels are independently authored and not copied from the textbook. Official 1405 PDF/teacher-guide verification remains open; the secondary page guide is not treated as an official source.
 - The ruler remains a physical tool; no digital drag/tap simulation replaces its use.
 - No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed.
+
+## 2026-12-09 — World 4 / Section 16 source review opened
+
+### Added
+- Added the Section 16 overview and page-level source review for printed pages 106–112, recording eight tentative content slices across pages 107–112 and leaving page 106 unassigned until direct PDF inspection.
+- Added a Section 16 asset/component plan and an asset manifest.
+- Added one original independent printable Draft for page-107-style practice: tally capture in two five-groups, a separate remainder-ones area and neutral A/B place-value slots. The teacher chooses a real set; no fixed textbook quantity or page layout is reconstructed.
+- Linked the new Section 16 material from the curriculum index.
+
+### Preserved
+- Secondary source notes are treated as clues only; official C105 1405 PDF/teacher-guide visual review remains open. The reported discrepancy in secondary descriptions of page 107 is explicitly recorded.
+- No Section 16 Activity, StageMap, Runtime renderer, Attempt or Progress has been created. Pilot Pack, Room v5 and active release remain unchanged.
