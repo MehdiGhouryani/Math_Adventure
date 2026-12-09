@@ -690,3 +690,11 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - Added four page-traced Draft Activities in `g1-world3-stencil-pattern-001`; uses existing `continue_pattern` renderer, no Kotlin/runtime changes.
 - Section11 total now 4 Draft lessons, 17 Activities, 28 Stages; Curriculum Map and Crosswalk include PAT-001.
 - Contracts and World3 validator must be re-run against this commit; Android UI behavior itself is unchanged.
+
+## تحویل Draft مستقل بخش ۱۵ — ۹ دسامبر ۲۰۲۶
+
+- دو کاربرگ چاپ‌پذیر A4 به‌صورت HTML در مسیر `docs/curriculum/vertical_slices/world-3-section-15/printables/draft-independent/` افزوده شدند: گروه‌بندی با ۱۷ مهره و هدف‌های ۴/۵ در صفحهٔ ۱۰۰؛ قاب ساخت بسته‌های ده‌تایی و ثبت باقی‌مانده در صفحهٔ ۱۰۱.
+- این دو فایل مستقل و Draft هستند؛ بازسازی کتاب نیستند و برای استفادهٔ رسمی/کلاسی تأیید نشده‌اند. PDF رسمی چاپ ۱۴۰۵ و بازبینی آموزگار همچنان Gate باز است.
+- Manifest، Asset/Component Plan و README بخش ۱۵ به‌روزرسانی شدند. هیچ کد Android، Pilot Pack، Activity، Attempt، Progress، Renderer، Room v5 یا Release تغییر نکرده است.
+- این تغییرات مستنداتی پس از اجرای Android #1007 ایجاد شده‌اند؛ بنابراین Run #1007 فقط برای کد اجرایی `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a` شاهد است و این مستندات جدید هنوز CI مستقل ندارند.
+- در آخرین بررسی مجدد، job `room-instrumentation` شناسهٔ `148561622045` همچنان `in_progress` بود. دانلود لاگ این job از GitHub با پاسخ 404 مواجه شد؛ هیچ PASS/FAIL یا تعداد تستی برای Emulator ادعا نمی‌شود.
