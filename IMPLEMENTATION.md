@@ -278,3 +278,11 @@
 2. چرخهٔ CNT-006/NUM-008 و Map/Graph discrepancies را با مالک برنامهٔ درسی تصمیم‌گیری کن.
 3. کاربرگ p107 را با آموزگار از نظر دسته‌بندی چوب‌خط، درک دو پنج‌تایی = یک ده‌تایی، خوانایی چاپ و تعامل با اشیای واقعی بازبینی کن.
 4. فقط پس از Source Trace/تأیید آموزشی، Lesson Specs و StageMaps بساز؛ هیچ Candidate وارد Pilot/Runtime/Release نشود.
+
+### تکمیل کاربرگ مستقل p108 در Section16
+
+- کاربرگ مستقل A4 محور ۰ تا ۱۹ با گام‌های یکی‌یکی اضافه شد: `docs/curriculum/vertical_slices/world-4-section-16/printables/draft-independent/p108-number-line-0-19-independent.html`.
+- آموزگار عدد هدف را شفاهی انتخاب می‌کند؛ برگه محور و تمرین خاص کتاب را بازسازی نمی‌کند. این Slice از کاربرگ p107 چوب‌خط/ده‌تایی مستقل است.
+- هر دو کاربرگ p107 و p108 در Asset Manifest، Asset/Component Plan، Section16 README و نمایهٔ Curriculum ثبت شده‌اند. Draft و خارج از Pilot/Runtime/Release.
+- Source review صفحات ۱۰۶–۱۱۲ و Map/Graph conflicts در Section16 مستند است؛ PDF رسمی/راهنمای معلم و تأیید آموزگار همچنان Gate باز هستند. صفحهٔ ۱۰۶ تا مشاهدهٔ مستقیم PDF نامعلوم باقی می‌ماند.
+- هیچ Android code، Activity، StageMap، Renderer، Attempt، Progress، Room v5 یا Release در این دور تغییر نکرده است.
