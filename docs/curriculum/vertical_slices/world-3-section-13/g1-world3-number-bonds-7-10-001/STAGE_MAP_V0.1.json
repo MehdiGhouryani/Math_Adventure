@@ -115,7 +115,9 @@
       "components": [
         "NumberBondsBoard",
         "NumberBondPlate",
-        "OrderedBondRows"
+        "OrderedBondRows",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -164,9 +166,10 @@
       "experienceFa": "همان برد دو ظرف و جدول جفت‌ها برای عدد ۸ نمایش داده می‌شود؛ هر ردیف به‌صورت جمع دو مقدار خوانده می‌شود.",
       "components": [
         "NumberBondsBoard",
-        "PlusSymbol",
-        "EqualsSymbol",
-        "OrderedBondRows"
+        "NumberBondPlate",
+        "OrderedBondRows",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -215,8 +218,10 @@
       "experienceFa": "عدد هدف به ۹ تغییر می‌کند؛ کودک با راهنمایی تدریجی ردیف‌ها را می‌سازد.",
       "components": [
         "NumberBondsBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "NumberBondPlate",
+        "OrderedBondRows",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -265,8 +270,10 @@
       "experienceFa": "عدد هدف ۱۰ نمایش داده می‌شود؛ کودک همهٔ ۱۱ حالت را با انتقال مرحله‌ای مهره می‌سازد.",
       "components": [
         "NumberBondsBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "NumberBondPlate",
+        "OrderedBondRows",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -314,8 +321,8 @@
       "objectiveFa": "کودک توضیح می‌دهد چرا هر بار یک جفت تازه ساخته می‌شود و چرا دو ردیف صفر هم لازم‌اند.",
       "experienceFa": "آموزگار ردیف‌های ساخته‌شده را مرور می‌کند و می‌پرسد چطور از جاافتادگی یا تکرار جلوگیری شد.",
       "components": [
-        "ActivityEvidenceReview",
-        "EducatorObservationNote"
+        "NumberBondsEvidenceStage",
+        "NumberBondsInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [],

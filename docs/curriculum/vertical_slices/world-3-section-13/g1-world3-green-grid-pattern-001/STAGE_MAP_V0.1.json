@@ -111,7 +111,9 @@
       "components": [
         "GridPatternContinueBoard",
         "ThreeRowGridStrip",
-        "PatternCell"
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -156,8 +158,10 @@
       "experienceFa": "یک تکهٔ شش‌ستونی نشان داده می‌شود؛ کودک سه ستون نخست تکرار بعدی را انتخاب می‌کند.",
       "components": [
         "GridPatternContinueBoard",
-        "PatternRuleCue",
-        "HintPanel"
+        "ThreeRowGridStrip",
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -202,8 +206,10 @@
       "experienceFa": "نه ستون آغازین داده می‌شود و سه ستون باقی‌مانده از تکهٔ دوم خالی هستند.",
       "components": [
         "GridPatternContinueBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "ThreeRowGridStrip",
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -248,8 +254,10 @@
       "experienceFa": "دوازده ستون داده‌شده دو بار تکرار واحد را نشان می‌دهند؛ شش ستون پایانی خالی‌اند.",
       "components": [
         "GridPatternContinueBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "ThreeRowGridStrip",
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -293,8 +301,8 @@
       "objectiveFa": "کودک واحد شش‌ستونی را توضیح می‌دهد و نشان می‌دهد از کدام ستون تکرار آغاز می‌شود.",
       "experienceFa": "آموزگار پاسخ‌های چهار Activity را مرور می‌کند و از کودک می‌خواهد تکهٔ شش‌ستونی را با صدای بلند بخواند.",
       "components": [
-        "ActivityEvidenceReview",
-        "EducatorObservationNote"
+        "GreenGridEvidenceStage",
+        "GreenGridInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [],

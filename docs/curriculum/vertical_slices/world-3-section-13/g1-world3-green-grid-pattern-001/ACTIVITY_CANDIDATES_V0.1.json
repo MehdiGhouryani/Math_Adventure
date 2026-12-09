@@ -10,10 +10,11 @@
       "version": 1,
       "stageId": "visual_representation",
       "componentIds": [
-        "ActivityBoard",
         "GridPatternContinueBoard",
         "ThreeRowGridStrip",
-        "PatternCell"
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PAT-002"
@@ -97,10 +98,11 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "ActivityBoard",
         "GridPatternContinueBoard",
         "ThreeRowGridStrip",
-        "PatternCell"
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PAT-002"
@@ -184,10 +186,11 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "ActivityBoard",
         "GridPatternContinueBoard",
         "ThreeRowGridStrip",
-        "PatternCell"
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PAT-002"
@@ -274,10 +277,11 @@
       "version": 1,
       "stageId": "learning_transfer",
       "componentIds": [
-        "ActivityBoard",
         "GridPatternContinueBoard",
         "ThreeRowGridStrip",
-        "PatternCell"
+        "PatternCell",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PAT-002"
