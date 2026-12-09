@@ -140,3 +140,6 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [کاربرگ مستقل p110: جمع با پنج روی شانه](vertical_slices/world-4-section-16/printables/draft-independent/p110-five-on-shoulder-independent.html) — دو تکیه‌گاه پنج‌تایی و انگشت‌های باقی‌مانده؛ تمرین تألیفی Draft با زوج‌های منتخب آموزگار.
 
 - [کاربرگ مستقل p111: اتصال عدد ۱۰–۱۹ به مدل ده‌تایی/یکی](vertical_slices/world-4-section-16/printables/draft-independent/p111-tens-ones-ruler-match-independent.html) — مدل‌ها درهم‌آمیخته؛ اتصال با خط‌کش واقعی و محدودهٔ بستهٔ ۱۰ تا ۱۹.
+
+- [کاربرگ مستقل p112-A: ترتیب عددهای صفحهٔ ساعت](vertical_slices/world-4-section-16/printables/draft-independent/p112-clock-numeral-sequence-independent.html) — فقط ترتیب اعداد ۱–۱۲؛ بدون ساعت‌خوانی.
+- [کاربرگ مستقل p112-B: کوتاه‌تر از چند واحد](vertical_slices/world-4-section-16/printables/draft-independent/p112-shorter-than-units-independent.html) — دو مدل طول با واحدهای هم‌اندازه و شمردن واحد انتهایی نیمه‌پوشیده.
