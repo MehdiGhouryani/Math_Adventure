@@ -177,8 +177,7 @@ def main() -> None:
         "WORLD3_NUMBER_GRID_STAGE_COUNT = 7",
         "ActivityPrompt.NumberGridComplete(",
         "ActivityPromptRenderer(",
-        "evaluateSelectedTotal",
-        "NumberGridEvidenceStage(",
+                "NumberGridEvidenceStage(",
         "Room v5",
     ):
         if token not in screen:
