@@ -1,12 +1,12 @@
 # آخرین QA و گزارش Build — ۹ دسامبر ۲۰۲۶
 
-**کد مبنای QA فعلی:** `50f85e4e6c01ec4ccfe599a3b178640575fafc42`
+**کد مبنای QA فعلی:** `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a` · **آخرین Commit مستندات:** `2c89757f1dc2558e94212789e0353ff5d8d39fe5`
 
 | Workflow | نتیجه |
 |---|---|
-| [Contracts #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495739) | **PASS** |
-| [Android #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495533) — job اصلی | **PASS** |
-| Android #1000 — Room/Compose/Accessibility instrumentation | **در حال اجرا در زمان ثبت این گزارش** |
+| [Contracts #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375906149) | **PASS** |
+| [Android #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375905833) — job اصلی | **PASS** |
+| Android #1007 — Room/Compose/Accessibility instrumentation | **در حال اجرا در آخرین بررسی** |
 
 Android main job شامل JUnit، Lint، کامپایل Android tests، Debug APK، minified unsigned Release APK، SHA-256، Artifact upload و KSP Room schema registration موفق شده است. فقط پس از تکمیل job مستقل Emulator می‌توان نتیجهٔ کل Android workflow را نهایی اعلام کرد.
 
@@ -21,7 +21,7 @@ Android main job شامل JUnit، Lint، کامپایل Android tests، Debug AP
 - چهار Native QA screen برای صفحات چاپی ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن با شابلون روی main ثبت شده‌اند؛ Candidateها و StageMapها Draft-only هستند.
 - ۱۶ Activity Candidate و ۲۸ Stage (چهار مسیر هفت‌مرحله‌ای) در این چهار پیش‌نمایش نمایش داده می‌شوند؛ صفحهٔ ۹۷ Physical-only و جدول شگفت‌انگیز p95 بدون دیجیتالی‌سازی باقی مانده است.
 - بردهای CombineGroupsBoard، RemoveObjectsBoard، MeasureLengthBoard و SymmetryBoard بازاستفاده شده‌اند. Room v5، Pilot v0.37، ۴۱ Activity فعال، Progress و Resume تغییر نکرده‌اند.
-- Contracts #1006، Run `48373681349`: **PASS**. Android #1006، Run `48373681385`: در آخرین poll در حال اجرای Build بود؛ Emulator هنوز PASS فرض نمی‌شود.
+- Contracts #1007، Run `48375906149`: **PASS**. Android #1007، Run `48375905833`: job اصلی **PASS**؛ job مستقل Emulator با شناسهٔ `148561622045` هنوز در حال اجراست و نتیجهٔ آن باز است.
 - گیت آموزشی باز: PDF رسمی چاپ ۱۴۰۵ باید تصویری تطبیق شود؛ محور عمودی p98 فرض اولیه است؛ هیچ Candidate جدیدی تأیید یا Released نشده است.
 
 ## برش‌های Native QA صفحات ۸۴ تا ۹۱
