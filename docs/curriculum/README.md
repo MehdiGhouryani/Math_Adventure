@@ -143,3 +143,5 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 
 - [کاربرگ مستقل p112-A: ترتیب عددهای صفحهٔ ساعت](vertical_slices/world-4-section-16/printables/draft-independent/p112-clock-numeral-sequence-independent.html) — فقط ترتیب اعداد ۱–۱۲؛ بدون ساعت‌خوانی.
 - [کاربرگ مستقل p112-B: کوتاه‌تر از چند واحد](vertical_slices/world-4-section-16/printables/draft-independent/p112-shorter-than-units-independent.html) — دو مدل طول با واحدهای هم‌اندازه و شمردن واحد انتهایی نیمه‌پوشیده.
+
+- [پاسخ‌نامهٔ آموزگار p111](vertical_slices/world-4-section-16/printables/draft-independent/p111-tens-ones-ruler-match-teacher-key.html) — کلید جداگانهٔ مدل‌های تألیفی؛ برای کودک نمایش داده نشود.
