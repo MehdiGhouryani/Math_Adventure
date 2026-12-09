@@ -114,6 +114,10 @@ internal object AppRoute {
     const val WORLD3_NUMBER_GRID_MIRROR_VERTICAL_SLICE = "world3-number-grid-mirror-page83-preview"
     const val WORLD3_NUMBER_COLUMNS_VERTICAL_SLICE = "world3-number-columns-page84-preview"
     const val WORLD3_MEASURE_LENGTH_VERTICAL_SLICE = "world3-measure-length-page84-preview"
+    const val WORLD3_PAGE95_ADDITION_VERTICAL_SLICE = "world3-page95-addition-preview"
+    const val WORLD3_PAGE96_SUBTRACTION_VERTICAL_SLICE = "world3-page96-subtraction-preview"
+    const val WORLD3_PAGE96_MEASUREMENT_VERTICAL_SLICE = "world3-page96-measurement-preview"
+    const val WORLD3_PAGE98_STENCIL_SYMMETRY_VERTICAL_SLICE = "world3-page98-stencil-symmetry-preview"
 }
 
 @Composable
@@ -352,6 +356,18 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.WORLD3_MEASURE_LENGTH_VERTICAL_SLICE) {
             World3MeasureLengthVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_PAGE95_ADDITION_VERTICAL_SLICE) {
+            World3Page95AdditionVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_PAGE96_SUBTRACTION_VERTICAL_SLICE) {
+            World3Page96SubtractionVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_PAGE96_MEASUREMENT_VERTICAL_SLICE) {
+            World3Page96MeasurementVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_PAGE98_STENCIL_SYMMETRY_VERTICAL_SLICE) {
+            World3Page98StencilSymmetryVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.PILOT) {
             val session = uiState.latestSession
