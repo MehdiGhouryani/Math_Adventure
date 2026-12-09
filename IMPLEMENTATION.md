@@ -42,31 +42,31 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۱:۳۷ UTC
+## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۱:۵۹ UTC
 
-**HEAD فعلی:** `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` است و فقط `IMPLEMENTATION.md` را به‌روزرسانی می‌کند. آخرین SHA فنی بررسی‌شده `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` است؛ آن commit فقط هندسهٔ کاربرگ مستقل p109 و کنترل Validator آن را اصلاح کرد. آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است.
+**HEAD فعلی:** `52083a6048b0fbee0ebd8b5ec5ee30d98d209068`. آخرین تغییر کد اپ/رفتار Runtime همچنان خارج از این دور و در خط مبنای قبلی است؛ commitهای این دور فقط روی کاربرگ Draft p109 و زیرساخت CI/Validator اثر گذاشته‌اند.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
-| `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Contracts / repository checks | **PASS**؛ شامل Validator صفحات p107–p112 و شرط محور مرکزی p109 | [Run 48410473728](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473728) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **In progress**؛ گام Validator timeout/live logs و الزام ۱۹۳ تست موفق شده، job کلی هنوز پایان نیافته | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Android pilot build | **In progress**؛ job ساخت Android در حال اجرای regression suite است؛ Emulator هنوز آغاز نشده | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `fbdfd84df6efe9cb6cb51af9fb9fb5d629ea3be7` | Contracts / repository checks | **PASS**؛ کنترل timeout/live logging موفق شد؛ این SHA پیش از الزام صریح ۱۹۳ تست بود | [Run 48414939926](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48414939926) |
+| `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Contracts / repository checks | **PASS**؛ Validator صفحات p107–p112 و محور مرکزی p109 | [Run 48410473728](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473728) |
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Android main job | **PASS**؛ lint، compile/assemble، APKها و ثبت Snapshotهای Room | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
-| `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | room-instrumentation | **In progress**؛ Emulator و AndroidJUnitRunner در مرحلهٔ اجرای مجموعهٔ تست‌ها هستند؛ PASS نهایی هنوز ثبت نشده | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
-| `44a505623fec0fd447fbaba6a16b5084a27c3b02` | room-instrumentation در اجرای قدیمی‌تر | **In progress** در آخرین بررسی؛ این SHA کد اپ یکسان دارد اما اصلاح Draft p109 را شامل نمی‌شود | [Android Run 48399250048](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250048) |
-| `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` | Contracts / repository checks | **In progress**؛ commit مستنداتی بعد از snapshot فنی | [Run 48411493637](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48411493637) |
 
-### جزئیات Android روی HEAD فعلی
+### اصلاح زیرساخت instrumentation
 
-- Job ساخت Android در Run `48410473752` موفق شده است؛ Android lint، کامپایل تست‌ها، ساخت APKهای Debug و unsigned Release و مرحلهٔ `Register KSP-generated Room schema snapshots on main` همگی Success هستند.
-- Artifact با نام `math-adventure-android-apks` تولید شده است؛ شامل APK و SHA-256 هر دو نوع Debug و unsigned Release. فایل Artifact در GitHub Actions همان Run قابل دریافت است.
-- Job مستقل `room-instrumentation` با شناسهٔ `148685578947` به Emulator متصل شده و گام `Run Room, Compose and accessibility instrumentation suite on Android Emulator` در آخرین بررسی در حال اجرا بوده است. گزارش نهایی هنوز برای دریافت آماده نیست.
-- موفقیت نهایی فقط با conclusion برابر Success برای job Emulator و خلاصهٔ صریح `OK (193 tests)` ثبت می‌شود. timeout یا نبود خلاصه، PASS محسوب نمی‌شود.
-- سقف AndroidJUnitRunner اکنون ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است؛ هیچ تستی حذف، skip یا تضعیف نشده است.
-- اجرای قبلی روی SHA `207212...` با timeout سی‌دقیقه‌ای پس از ۱۷۴ تست از ۱۹۳ تست متوقف شد؛ exit code برابر 124 بود، عبارت `FAILURES!!!` وجود نداشت و `OK (193 tests)` تولید نشد. این شاهد شکست assertion نیست.
+- کل job مستقل `room-instrumentation` از ۵۵ به **۹۰ دقیقه** افزایش یافته است؛ سقف داخلی Emulator boot برابر ۱۸۰۰ ثانیه و سقف AndroidJUnitRunner برابر ۲۴۰۰ ثانیه باقی مانده است. ۲۰ دقیقه نیز برای setup، نصب APK، upload گزارش و cleanup در نظر گرفته شده است.
+- stdout/stderr مربوط به AndroidJUnitRunner با `tee` هم‌زمان در لاگ زندهٔ Actions و فایل `android/app/build/reports/androidTests/manual/room-instrumentation.log` ثبت می‌شود. کد خروجی process از `PIPESTATUS[0]` گرفته می‌شود تا موفقیت `tee` شکست Runner را پنهان نکند.
+- Runner اکنون دقیقاً **۱۹۳ تست** را لازم می‌داند. خلاصهٔ `OK (193 tests)` شرط بستن گیت است؛ تعداد کمتر یا بیشتر، خروجی موفق محسوب نمی‌شود و باید عمدی با تغییر Validator به‌روزرسانی شود.
+- کنترل ثابت این قرارداد در `scripts/validate_android_instrumentation_contract.py` و Workflow Contracts متصل شده است. گام Validator روی SHA `52083a6...` موفق شده؛ نتیجهٔ کل Contracts هنوز در حال اجراست.
+- Run `48414815468` روی SHA `4f293...` به‌علت رشتهٔ اشتباه در خود Validator pipeline شکست خورد، نه به‌علت تست Android. شرط در commitهای بعدی اصلاح شد و اجرای Contracts روی `fbdfd84...` موفق شد.
+- هیچ تستی حذف، skip یا کوتاه نشده است. اجرای قبلی روی SHA `207212...` با سقف ۱۸۰۰ ثانیه پس از ۱۷۴ تست از ۱۹۳ تست timeout شد؛ آن رخداد شکست assertion نبود.
 
-**قاعدهٔ گزارش:** Contracts PASS، Android main PASS یا تولید APK به‌تنهایی به معنی PASS شدن instrumentation نیست. گیت Emulator تا ثبت نتیجهٔ صریح همهٔ ۱۹۳ تست باز می‌ماند.
- 
+**قاعدهٔ گزارش:** Contracts PASS، Android main PASS یا تولید APK به‌تنهایی PASS instrumentation نیست. این گیت فقط با Success در job مستقل Emulator و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود.
+
 ---
- 
+
 ## 4. پیاده‌سازی‌های Native QA فعلی
 
 صفحات ۸۴ تا ۹۱ در مجموع **۱۰ مسیر QA بومی** دارند: ۹ مسیر با Activity Candidate و یک مسیر فیزیکی بدون Activity دیجیتال. علاوه بر آن، مسیرهای مستقل صفحات ۹۳ و ۹۴ و چهار مسیر Native QA صفحات ۹۵، ۹۶ (دو درس) و ۹۸ نیز اضافه شده‌اند. همهٔ این مسیرها QA-only، Draft و خارج از Pilot/Runtime هستند.
@@ -301,13 +301,11 @@
 
 ### 15.1 وضعیت فعلی اجرای Emulator
 
-- آخرین SHA فنی `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c`، Contracts Run `48410473728` را با **PASS** گرفته است. HEAD فعلی `c486e27...` فقط مستندات را به‌روز کرده و Contracts Run `48411493637` برای آن در حال اجراست.
-- Android Run `48410473752` روی همین SHA دو job مستقل دارد. Job `android` با Success تمام شده است: lint، compile/assemble تست‌ها و APKهای Debug/unsigned Release و تولید/ثبت Snapshotهای Room همگی موفق بوده‌اند.
-- Artifact `math-adventure-android-apks` برای همان Run موجود است. این بسته، APKهای Debug و unsigned Release و فایل‌های SHA-256 آن‌ها را نگه می‌دارد؛ unsigned Release به معنی نسخهٔ امضاشده/انتشارشده نیست.
-- Job `room-instrumentation` با شناسهٔ `148685578947` در آخرین بررسی در حال اجرای تست‌های Room، Compose و accessibility روی Emulator بوده است. گام اجرای AndroidJUnitRunner هنوز پایان نیافته و گزارش نهایی/خلاصهٔ `OK (193 tests)` وجود ندارد.
-- timeout اجرای AndroidJUnitRunner برابر ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است. اجرای قبلی روی SHA `207212...` در سقف ۱۸۰۰ ثانیه پس از ۱۷۴ تست از ۱۹۳ تست متوقف شد؛ exit code 124، بدون `FAILURES!!!` و بدون خلاصهٔ موفق. این رویداد را شکست assertion ثبت نکن.
-- اجرای قدیمی‌تر Run `48399250048` روی SHA `44a5056...` نیز در آخرین بررسی هنوز در job Emulator در حال اجرا بود؛ برای نتیجه‌گیری، Run جدیدتر روی HEAD فعلی مرجع اصلی است.
-- گیت Emulator فقط با conclusion برابر Success و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود. موفقیت Android main یا تولید APK به‌تنهایی کافی نیست.
+- Runner با live logging، حفظ exit code واقعی process و الزام دقیق `OK (193 tests)` آماده است؛ قرارداد این تنظیم‌ها در Contracts کنترل می‌شود.
+- روی HEAD فعلی `52083a6048b0fbee0ebd8b5ec5ee30d98d209068`، Contracts Run `48415144308` در آخرین بررسی In progress بود؛ دو گامِ مربوط به timeout/live logging و کنترل ساختاری Section16 Success داشتند و کل job هنوز پایان نیافته بود.
+- Android Run `48415144377` روی همین SHA در مرحلهٔ regression suite قرار داشت؛ job مستقل Emulator هنوز در این snapshot آغاز نشده بود.
+- آخرین Android main کامل‌شدهٔ قابل اتکا Run `48410473752` روی SHA فنی `cf497422...` است؛ lint، compile/assemble و تولید/ثبت Snapshotهای Room موفق بودند. آن Run پیش از live logging و guard دقیق تعداد تست‌ها بود و نتیجهٔ Emulator آن هنوز In progress باقی مانده بود.
+- اجرای instrumentation فقط زمانی موفق محسوب می‌شود که job مستقل Emulator Success شود و گزارش `OK (193 tests)` را نشان دهد. نبود گزارش یا timeout به معنی PASS نیست.
 
 ### 15.2 اولویت‌های اجرایی
 
