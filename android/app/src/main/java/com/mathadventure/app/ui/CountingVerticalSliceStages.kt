@@ -46,6 +46,7 @@ internal fun LessonStageScaffold(
     stageIndex: Int,
     stageCount: Int,
     stageTitle: String,
+    scrollResetKey: Int = stageIndex,
     continueLabel: String,
     canContinue: Boolean,
     onExit: () -> Unit,
@@ -54,7 +55,7 @@ internal fun LessonStageScaffold(
 ) {
     require(stageCount > 0 && stageIndex in 1..stageCount)
     val scrollState = rememberScrollState()
-    LaunchedEffect(stageIndex) {
+    LaunchedEffect(stageIndex, scrollResetKey) {
         scrollState.scrollTo(0)
     }
     Scaffold(
