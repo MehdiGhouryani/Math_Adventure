@@ -281,7 +281,7 @@ private fun SymmetryMiniFoldDemo() {
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-            repeat(3) { index ->
+            repeat(3) {
                 Surface(
                     modifier = Modifier.size(42.dp),
                     color = AdventurePalette.softBlue,
