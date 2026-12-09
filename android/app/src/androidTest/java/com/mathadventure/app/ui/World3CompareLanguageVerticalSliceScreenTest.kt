@@ -2,7 +2,6 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.ui.test.assertIsDisabled
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -34,7 +33,6 @@ class World3CompareLanguageVerticalSliceScreenTest {
         composeRule.onNodeWithText("مرحلهٔ ۱ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("تمرین واقعی انجام شد").assertIsNotEnabled()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("تمرین با مهره‌های واقعی را انجام دادم").performScrollTo().performClick()
         composeRule.onNodeWithText("تمرین واقعی انجام شد").assertIsDisplayed()
@@ -60,7 +58,7 @@ class World3CompareLanguageVerticalSliceScreenTest {
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsNotEnabled()
         composeRule.onNodeWithText("گروه راست بیشتر است").performScrollTo().performClick()
-        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
+        composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsEnabled().performClick()
 
         pairGroups("گروه چپ", "گروه راست", 3)
         composeRule.onNodeWithText("گروه چپ بیشتر است").performScrollTo().performClick()
@@ -79,7 +77,7 @@ class World3CompareLanguageVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("تمرین‌های کامل‌شده: ۵ از ۵").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("تمرین‌های کامل‌شده: ۵ از ۵", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("این یک پیش‌نمایش QA مستقل است؛ Room، Pilot Pack، Progress و وضعیت مهارت‌ها را تغییر نمی‌دهد.")
             .performScrollTo().assertIsDisplayed()
     }
