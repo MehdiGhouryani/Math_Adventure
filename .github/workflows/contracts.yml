@@ -114,6 +114,8 @@ jobs:
         run: python scripts/validate_native_pattern_unit_preview.py
       - name: Validate native World 3 page 79 verbal comparison QA preview
         run: python scripts/validate_native_world3_compare_language_preview.py
+      - name: Validate native World 3 page 80 greater-than QA preview
+        run: python scripts/validate_native_world3_greater_than_preview.py
       - name: Validate native splash screen and startup theme wiring
         run: python scripts/test_native_splash.py
       - name: Validate RTL-aware navigation and reduced-motion transitions
