@@ -9,7 +9,11 @@
       "activityId": "g1-world3-magic-grid-001-a1",
       "version": 1,
       "stageId": "visual_representation",
-      "componentIds": [],
+      "componentIds": [
+        "NumberGridCompleteBoard",
+        "OutlinedButton",
+        "FeedbackNotice"
+      ],
       "skillIds": [
         "MA-G1-PAT-002",
         "MA-G1-DAT-002"
@@ -171,7 +175,11 @@
       "activityId": "g1-world3-magic-grid-001-a2",
       "version": 1,
       "stageId": "language_symbol",
-      "componentIds": [],
+      "componentIds": [
+        "NumberGridCompleteBoard",
+        "OutlinedButton",
+        "FeedbackNotice"
+      ],
       "skillIds": [
         "MA-G1-PAT-002",
         "MA-G1-DAT-002"
@@ -333,7 +341,11 @@
       "activityId": "g1-world3-magic-grid-001-a3",
       "version": 1,
       "stageId": "guided_practice",
-      "componentIds": [],
+      "componentIds": [
+        "NumberGridCompleteBoard",
+        "OutlinedButton",
+        "FeedbackNotice"
+      ],
       "skillIds": [
         "MA-G1-PAT-002",
         "MA-G1-DAT-002"
@@ -495,7 +507,11 @@
       "activityId": "g1-world3-magic-grid-001-a4",
       "version": 1,
       "stageId": "learning_transfer",
-      "componentIds": [],
+      "componentIds": [
+        "NumberGridCompleteBoard",
+        "OutlinedButton",
+        "FeedbackNotice"
+      ],
       "skillIds": [
         "MA-G1-PAT-002",
         "MA-G1-DAT-002"
