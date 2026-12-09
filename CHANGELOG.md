@@ -1,6 +1,8 @@
 ## 2026-12-09
 
 ### Added
+- Native QA-only seven-stage physical ruler walkthrough for page 91, deliberately without digital Activities, drawing simulation, Attempts or scores.
+- Teacher-only qualitative evidence checklist for numbered-point matching, steady ruler use, no-crossing construction and symmetry review.
 - Native QA-only seven-stage previews for Grade 1 printed page 84: number-column comparison (CMP-001) and non-standard length measurement (MEA-002).
 - Native QA-only seven-stage preview for page 86 finger addition: 2+1 visual model first, then +/=, guided practice 4+2 and transfer 5+3; existing FingerAdditionBoard reused.
 - Native QA-only seven-stage preview for page 87 tally addition: one shared tally across two groups, progressive tasks 4+5, 3+4, 5+2 and 3+5; existing DataGridBoard combined-tally modes reused.
@@ -8,6 +10,7 @@
 - Page 86/87 QA documentation and current Grade 1 status/backlog updates.
 
 ### Fixed
+- Kept the page-91 physical-tool lesson outside Runtime rather than creating a misleading tap-to-draw activity.
 - Page 83 validator uses the schema's numeric_value answer contract and checks board wiring at the renderer boundary.
 - Page 84 Candidate component traces match the native boards and Stage 4 rules are shown before guided tasks.
 - Page 86 Candidate/StageMap component traces reflect actual UI controls.

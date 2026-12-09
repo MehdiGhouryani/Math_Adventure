@@ -106,6 +106,7 @@ internal object AppRoute {
     const val WORLD3_MAGIC_GRID_VERTICAL_SLICE = "world3-magic-grid-page89-preview"
     const val WORLD3_NUMBER_BONDS_VERTICAL_SLICE = "world3-number-bonds-page90-preview"
     const val WORLD3_GREEN_GRID_PATTERN_VERTICAL_SLICE = "world3-green-grid-pattern-page90-preview"
+    const val WORLD3_RULER_TOOLS_VERTICAL_SLICE = "world3-ruler-tools-page91-preview"
     const val WORLD3_LESS_THAN_VERTICAL_SLICE = "world3-less-than-page82-preview"
     const val WORLD3_NUMBER_GRID_NINE_VERTICAL_SLICE = "world3-number-grid-nine-page83-preview"
     const val WORLD3_NUMBER_GRID_MIRROR_VERTICAL_SLICE = "world3-number-grid-mirror-page83-preview"
@@ -325,6 +326,9 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.WORLD3_GREEN_GRID_PATTERN_VERTICAL_SLICE) {
             World3GreenGridPatternVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_RULER_TOOLS_VERTICAL_SLICE) {
+            World3RulerToolsVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.WORLD3_LESS_THAN_VERTICAL_SLICE) {
             World3LessThanVerticalSliceScreen(onExit = { navController.popBackStack() })

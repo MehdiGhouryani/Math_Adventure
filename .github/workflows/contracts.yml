@@ -82,6 +82,8 @@ jobs:
         run: python scripts/validate_native_world3_page90_previews.py --lesson green-grid
       - name: Validate World 3 Section 13 page 91 physical ruler tool-use draft
         run: python scripts/validate_world3_section13_page91_ruler_tools.py
+      - name: Validate native World 3 page 91 physical ruler QA preview
+        run: python scripts/validate_native_world3_page91_ruler_tools_preview.py
       - name: Validate World 3 Section 14 page 93 finger subtraction draft slice
         run: python scripts/validate_world3_section14_page93_finger_subtraction.py
       - name: Validate World 3 Section 14 page 94 were-went-remained story draft slice
