@@ -2,9 +2,9 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۲:۰۰ UTC  
+> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۲:۰۲ UTC  
 > آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main`: `d5ba1092f0620b00b71887add09bcb249487e7d8` (snapshot مستنداتی وضعیت)؛ آخرین SHA فنی: `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` (live instrumentation logs، timeout برابر ۹۰ دقیقه و guard دقیق ۱۹۳ تست؛ Contracts PASS)  
+> HEAD شاخهٔ `main`: `f49936b91d091af04c18f532fbd380eb5be1f6ef` (snapshot مستنداتی وضعیت)؛ آخرین SHA فنی: `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` (Contracts و Android main PASS؛ Emulator در حال اجرا)  
 > خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -42,17 +42,18 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۱:۵۹ UTC
+## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۲:۰۲ UTC
 
-**HEAD فعلی:** `fc71e234609048bde92086c8d642a0ec868902ba` (commit مستنداتی). آخرین SHA فنی آزموده‌شده `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` است. آخرین تغییر کد Android app/runtime همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است؛ تغییرات جدید فقط CI/Validator و کاربرگ Draft p109 هستند.
+**HEAD فعلی:** `f49936b91d091af04c18f532fbd380eb5be1f6ef` (commit مستنداتی). آخرین SHA فنی آزموده‌شده `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` است. آخرین تغییر کد Android app/runtime همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است؛ تغییرات جدید فقط CI/Validator و کاربرگ Draft p109 هستند.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **PASS**؛ شامل کنترل timeout، live logs و الزام دقیق ۱۹۳ تست | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
-| `d5ba1092f0620b00b71887add09bcb249487e7d8` | Contracts / repository checks | **In progress**؛ commit مستنداتی بعدی | [Run 48415323575](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415323575) |
+| `d5ba1092f0620b00b71887add09bcb249487e7d8` | Contracts / repository checks | **PASS** | [Run 48415323575](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415323575) |
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Android main job | **PASS**؛ lint، regression suites، compile/assemble، APKها و Snapshotهای Room | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
-| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | room-instrumentation | **Queued**؛ آمادهٔ اجرای Emulator و مجموعهٔ ۱۹۳ تست | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
-| `fc71e234609048bde92086c8d642a0ec868902ba` | Contracts / repository checks | **Queued**؛ commit مستنداتی جدید | [Run 48415439505](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415439505) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | room-instrumentation | **In progress**؛ Emulator در مرحلهٔ نصب packages؛ AndroidJUnitRunner هنوز آغاز نشده | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `fc71e234609048bde92086c8d642a0ec868902ba` | Contracts / repository checks | **PASS** | [Run 48415439505](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415439505) |
+| `f49936b91d091af04c18f532fbd380eb5be1f6ef` | Contracts / repository checks | **In progress**؛ commit مستنداتی جاری | [Run 48415544719](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415544719) |
 | `fbdfd84df6efe9cb6cb51af9fb9fb5d629ea3be7` | Contracts / repository checks | **PASS**؛ کنترل timeout/live logging موفق شد؛ این SHA پیش از الزام صریح ۱۹۳ تست بود | [Run 48414939926](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48414939926) |
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Contracts / repository checks | **PASS**؛ Validator صفحات p107–p112 و محور مرکزی p109 | [Run 48410473728](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473728) |
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Android main job | **PASS**؛ lint، compile/assemble، APKها و ثبت Snapshotهای Room | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
@@ -306,8 +307,8 @@
 
 - Runner با live logging، حفظ exit code واقعی process و الزام دقیق `OK (193 tests)` آماده است؛ قرارداد این تنظیم‌ها در Contracts کنترل می‌شود.
 - روی SHA فنی `52083a6048b0fbee0ebd8b5ec5ee30d98d209068`، Contracts Run `48415144308` با Success کامل شد؛ Validator timeout/live logging، الزام دقیق ۱۹۳ تست و Validator Section16 همگی در آن اجرا شدند.
-- Android Run `48415144377` روی همین SHA، job ساخت را با Success تکمیل کرد: regression suite، lint، compile/assemble، تولید APK و ثبت Snapshotهای Room موفق‌اند. job جداگانهٔ `room-instrumentation` با شناسهٔ `148702253523` در آخرین بررسی Queued بود.
-- آخرین Android main کامل‌شده Run `48415144377` روی SHA `52083a6...` است؛ lint، regression suites، compile/assemble، APKها و ثبت Snapshotهای Room موفق شدند. Artifact APKها نیز در همان Run قرار دارد. job Emulator برای همان SHA هنوز اجرا نشده و نتیجهٔ ۱۹۳ تست در دست نیست.
+- Android Run `48415144377` روی SHA `52083a6...`، job ساخت را با Success تکمیل کرد: regression suite، lint، compile/assemble، تولید APK و ثبت Snapshotهای Room موفق‌اند. Artifact APKها نیز در همان Run موجود است.
+- job مستقل `room-instrumentation` با شناسهٔ `148702253523` در آخرین بررسی In progress بود و مرحلهٔ نصب packages را اجرا می‌کرد؛ AndroidJUnitRunner هنوز شروع نشده و نتیجهٔ ۱۹۳ تست در دست نیست.
 - اجرای instrumentation فقط زمانی موفق محسوب می‌شود که job مستقل Emulator Success شود و گزارش `OK (193 tests)` را نشان دهد. نبود گزارش یا timeout به معنی PASS نیست.
 
 ### 15.2 اولویت‌های اجرایی
