@@ -654,3 +654,12 @@
 
 - Corrected the independent symmetry worksheet from an asymmetric 10-column layout to 11 columns × 10 rows: five matching columns on each side and one center-axis column. Added one empty column before the existing reference pattern; no source-book layout was copied.
 - Updated the printable, curriculum index, Section16 README, asset plan, asset manifest and implementation control center. The printable remains Draft-only pending official PDF/teacher-guide verification and educator review.
+
+
+## 2026-12-09 — Section 16 secondary-source refinement and printable contract checks
+
+- Reclassified p106 from unknown to a context-only candidate: the secondary page guide describes the theme-opening schoolyard queue scene and guided counting/comparison prompts. No separate printable, Activity or digital assessment was created.
+- Clarified p107: the secondary guide's worked example 15 and the reported 11–14 exercise range can coexist; removed the earlier claim that this is necessarily a contradiction.
+- Recorded the secondary rule candidate for p109-B: each row, column and bold region contains 1–9 once. Exact bold-region geometry and givens remain unverified; no 9×9 puzzle or answer key was created.
+- Added and wired `scripts/validate_world4_section16_printables.py` into Contracts CI to check p107–p112 structural/math invariants while preserving Draft-only status.
+- All p106–p112 secondary notes remain provisional; official C105 PDF/teacher-guide visual trace and educator review remain open. No Runtime/Pilot/Room/Progress/Release content changed.

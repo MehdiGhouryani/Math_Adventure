@@ -94,6 +94,8 @@ jobs:
         run: python scripts/validate_native_world3_section14_subtraction_previews.py --lesson were-went-remained
       - name: Validate World 3 Section 14 pages 95-98 Draft slices
         run: python scripts/validate_world3_section14_pages95_98.py
+      - name: Validate World 4 Section 16 independent printable drafts
+        run: python scripts/validate_world4_section16_printables.py
       - name: Audit pedagogical specificity across all eighteen World 2 draft lessons
         run: python scripts/audit_world2_stage_quality.py
       - name: Validate lesson-stage authoring maps against the active schema
