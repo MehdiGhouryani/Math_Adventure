@@ -326,6 +326,9 @@ internal fun lessonSceneArtwork(lessonId: String): LessonSceneArtwork = when (le
     "g1-counting-001" -> LessonSceneArtwork(R.drawable.stage_scene_counting, "قطب‌نما در باغچه کنار مهره‌ها و برگ‌ها")
     "g1-pattern-001" -> LessonSceneArtwork(R.drawable.stage_scene_pattern, "پرنده کنار ردیف تکرارشوندهٔ برگ و ستاره")
     "g1-compare-sets-001" -> LessonSceneArtwork(R.drawable.stage_scene_compare, "خرگوش و دو سبد سیب با تعداد متفاوت")
+    "g1-world3-compare-language-001",
+    "g1-world3-greater-than-001",
+    "g1-world3-less-than-001" -> LessonSceneArtwork(R.drawable.stage_scene_compare, "دو گروه مهره برای مقایسهٔ مقدارها و نشانه‌های رابطه")
     "g1-number-neighbor-001" -> LessonSceneArtwork(R.drawable.stage_scene_number_path, "قورباغه روی مسیر سنگ‌چین شماره‌ها")
     "g1-number-build-001" -> LessonSceneArtwork(R.drawable.stage_scene_five_frame, "سنجاب و قاب پنج‌خانه با دانه‌ها")
     "g1-shapes-data-001" -> LessonSceneArtwork(R.drawable.stage_scene_shapes_data, "جغد کنار صفحه‌ای از شکل‌های رنگی")
