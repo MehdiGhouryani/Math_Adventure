@@ -285,7 +285,7 @@ internal fun World3GreaterThanVerticalSliceScreen(onExit: () -> Unit) {
 @Composable
 private fun GreaterThanStoryStage() {
     StageSceneIllustration(
-        lessonId = "g1-world3-greater-than-001",
+        lessonId = "g1-compare-sets-001",
         modifier = Modifier.fillMaxWidth().height(176.dp),
         description = "دو گروه مهره در صحنهٔ مقایسه؛ آماده برای کشف نشانهٔ بزرگ‌تر از",
     )
