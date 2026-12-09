@@ -100,6 +100,7 @@ internal object AppRoute {
     const val WORLD3_GREATER_THAN_VERTICAL_SLICE = "world3-greater-than-page80-preview"
     const val WORLD3_NUMBER_NINE_VERTICAL_SLICE = "world3-number-nine-page81-preview"
     const val WORLD3_LESS_THAN_VERTICAL_SLICE = "world3-less-than-page82-preview"
+    const val WORLD3_NUMBER_GRID_NINE_VERTICAL_SLICE = "world3-number-grid-nine-page83-preview"
 }
 
 @Composable
@@ -296,6 +297,9 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.WORLD3_LESS_THAN_VERTICAL_SLICE) {
             World3LessThanVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_NUMBER_GRID_NINE_VERTICAL_SLICE) {
+            World3NumberGridNineVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.PILOT) {
             val session = uiState.latestSession
