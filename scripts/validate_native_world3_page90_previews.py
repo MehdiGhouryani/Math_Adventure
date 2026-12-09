@@ -70,7 +70,7 @@ def number_bonds() -> None:
         if trace.get("printedPages") != [90] or trace.get("sectionNumbers") != [13]: fail(aid+" Source Trace must target page 90")
         if "PDF رسمی چاپ ۱۴۰۵" not in trace.get("note","") or "هنوز" not in trace.get("note",""): fail(aid+" official source review gate missing")
         if aid in ids: fail(aid+" Draft content leaked into Pilot Pack")
-        match = re.search(r'NumberBondsTask\\("'+re.escape(aid)+r'",\\s*(\\d+),\\s*"([^"]+)",\\s*"([^"]+)"',screen)
+        match = re.search(r'NumberBondsTask\("'+re.escape(aid)+r'",\s*(\d+),\s*"([^"]+)",\s*"([^"]+)"',screen)
         if not match or int(match.group(1)) != total or match.group(3) != expected: fail(aid+" native task differs from Candidate")
         if match.group(2) != a["interaction"]["promptData"]["questionFa"]: fail(aid+" native question differs")
     if "NumberBondsBoard(" not in renderer or "onSubmitChoice(encodedAnswer)" not in board: fail("Existing NumberBondsBoard integration changed")
@@ -138,11 +138,11 @@ def green_grid() -> None:
         if trace.get("printedPages") != [90] or trace.get("sectionNumbers") != [13]: fail(aid+" Source Trace must target page 90")
         if "PDF رسمی چاپ ۱۴۰۵" not in trace.get("note","") or "هنوز" not in trace.get("note",""): fail(aid+" official source review gate missing")
         if aid in ids: fail(aid+" Draft content leaked into Pilot Pack")
-        pattern = re.compile(r'GreenGridTask\\("'+re.escape(aid)+r'",\\s*listOf\\(([^)]*)\\),\\s*listOf\\(([^)]*)\\),\\s*(\\d+),\\s*"([^"]+)",\\s*"([^"]+)"')
+        pattern = re.compile(r'GreenGridTask\("'+re.escape(aid)+r'",\s*listOf\(([^)]*)\),\s*listOf\(([^)]*)\),\s*(\d+),\s*"([^"]+)",\s*"([^"]+)"')
         match = pattern.search(screen)
         if not match: fail(aid+" native green-grid task missing")
-        native_unit = [int(x) for x in re.findall(r"\\d+",match.group(1))]
-        native_given = [int(x) for x in re.findall(r"\\d+",match.group(2))]
+        native_unit = [int(x) for x in re.findall(r"\d+",match.group(1))]
+        native_given = [int(x) for x in re.findall(r"\d+",match.group(2))]
         if native_unit != unit or native_given != given or int(match.group(3)) != target or match.group(5) != expected_answer: fail(aid+" native task data differs from Candidate")
         if match.group(4) != p["questionFa"]: fail(aid+" native question differs")
     if "GridPatternContinueBoard(" not in renderer or "onSubmitChoice(selectedRows.joinToString" not in board: fail("Existing GridPatternContinueBoard integration changed")
