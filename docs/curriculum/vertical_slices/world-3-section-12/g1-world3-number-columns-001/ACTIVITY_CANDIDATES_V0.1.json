@@ -9,7 +9,7 @@
       "activityId": "g1-world3-number-columns-001-a1",
       "version": 1,
       "stageId": "visual_representation",
-      "componentIds": ["NumberColumnsBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["NumberColumnsBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-CMP-001"
       ],
@@ -97,7 +97,7 @@
       "activityId": "g1-world3-number-columns-001-a2",
       "version": 1,
       "stageId": "language_symbol",
-      "componentIds": ["NumberColumnsBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["NumberColumnsBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-CMP-001"
       ],
@@ -185,7 +185,7 @@
       "activityId": "g1-world3-number-columns-001-a3",
       "version": 1,
       "stageId": "guided_practice",
-      "componentIds": ["NumberColumnsBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["NumberColumnsBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-CMP-001"
       ],
@@ -273,7 +273,7 @@
       "activityId": "g1-world3-number-columns-001-a4",
       "version": 1,
       "stageId": "learning_transfer",
-      "componentIds": ["NumberColumnsBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["NumberColumnsBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-CMP-001"
       ],
