@@ -203,4 +203,10 @@ if [[ ! "$TEST_COUNT" =~ ^[1-9][0-9]*$ ]]; then
   exit 1
 fi
 
+EXPECTED_TEST_COUNT=193
+if [[ "$TEST_COUNT" != "$EXPECTED_TEST_COUNT" ]]; then
+  echo "FAIL: expected exactly $EXPECTED_TEST_COUNT instrumentation tests; got $TEST_COUNT." >&2
+  exit 1
+fi
+
 echo "ANDROID INSTRUMENTATION SUMMARY: $TEST_SUMMARY" | tee -a "$REPORT_FILE"
