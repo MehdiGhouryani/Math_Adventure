@@ -305,7 +305,7 @@ private fun SymmetryMiniFoldDemo() {
                     shape = RoundedCornerShape(8.dp),
                 ) {
                     Text(
-                        "○",
+                        "●",
                         modifier = Modifier.padding(9.dp),
                         color = AdventurePalette.tealDark,
                         textAlign = TextAlign.Center,
