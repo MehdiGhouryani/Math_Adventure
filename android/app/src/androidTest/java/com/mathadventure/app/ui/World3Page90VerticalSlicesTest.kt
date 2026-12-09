@@ -113,7 +113,7 @@ class World3GreenGridPatternVerticalSliceScreenTest {
     private fun enterRows(rows: List<Int>, firstColumn: Int) {
         val labels = listOf("بالا","وسط","پایین")
         rows.forEachIndexed { index,row ->
-            val column = (firstColumn + index).toString().map { if (it in '0'..'9') ('۰'.code + it - '0').toChar() else it }.joinToString("")
+            val column = (firstColumn + index).toString().map { if (it in '0'..'9') ('۰'.code + (it - '0')).toChar() else it }.joinToString("")
             composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف " + labels[row] + "، ستون " + column)
                 .performScrollTo().performClick()
         }

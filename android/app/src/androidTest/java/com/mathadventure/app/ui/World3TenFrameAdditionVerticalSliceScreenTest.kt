@@ -6,10 +6,9 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.and
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasStateDescription
-import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -84,18 +83,10 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
         }
 
         enterFirstVisualStage()
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۱ از جدول ده‌خانه‌ای") and hasStateDescription("آبی و پر")
-        ).assertIsDisplayed()
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۲ از جدول ده‌خانه‌ای") and hasStateDescription("سبز و پر")
-        ).assertIsDisplayed()
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۸ از جدول ده‌خانه‌ای") and hasStateDescription("سبز و پر")
-        ).assertIsDisplayed()
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۹ از جدول ده‌خانه‌ای") and hasStateDescription("خالی")
-        ).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("خانهٔ ۱ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("آبی و پر"))
+        composeRule.onNodeWithContentDescription("خانهٔ ۲ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("سبز و پر"))
+        composeRule.onNodeWithContentDescription("خانهٔ ۸ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("سبز و پر"))
+        composeRule.onNodeWithContentDescription("خانهٔ ۹ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("خالی"))
         composeRule.onAllNodesWithText("۱ + ۷ = ؟").assertCountEquals(0)
 
         composeRule.onNodeWithText("۷").performScrollTo().performClick()
@@ -148,15 +139,9 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
             }
         }
 
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۵ از جدول ده‌خانه‌ای") and hasStateDescription("آبی و پر")
-        ).assertIsDisplayed()
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۶ از جدول ده‌خانه‌ای") and hasStateDescription("سبز و پر")
-        ).assertIsDisplayed()
-        composeRule.onNode(
-            hasContentDescription("خانهٔ ۱۰ از جدول ده‌خانه‌ای") and hasStateDescription("سبز و پر")
-        ).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("خانهٔ ۵ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("آبی و پر"))
+        composeRule.onNodeWithContentDescription("خانهٔ ۶ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("سبز و پر"))
+        composeRule.onNodeWithContentDescription("خانهٔ ۱۰ از جدول ده‌خانه‌ای").assertIsDisplayed().assert(hasStateDescription("سبز و پر"))
         composeRule.onNodeWithText("۵ + ۵ = ؟").assertIsDisplayed()
         composeRule.onAllNodesWithText("ده‌تایی").assertCountEquals(0)
         composeRule.onAllNodesWithText("یکی").assertCountEquals(0)
