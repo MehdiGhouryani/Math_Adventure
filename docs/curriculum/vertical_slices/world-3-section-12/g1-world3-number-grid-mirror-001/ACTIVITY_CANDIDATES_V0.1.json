@@ -9,7 +9,14 @@
       "activityId": "g1-world3-number-grid-mirror-001-a1",
       "version": 1,
       "stageId": "visual_representation",
-      "componentIds": [],
+      "componentIds": [
+        "SymmetryBoard",
+        "SymmetryCell",
+        "AxisLine",
+        "UndoResetControls",
+        "ProgressiveHintPanel",
+        "FeedbackPanel"
+      ],
       "skillIds": [
         "MA-G1-GEO-004"
       ],
@@ -103,7 +110,14 @@
       "activityId": "g1-world3-number-grid-mirror-001-a2",
       "version": 1,
       "stageId": "language_symbol",
-      "componentIds": [],
+      "componentIds": [
+        "SymmetryBoard",
+        "SymmetryCell",
+        "AxisLine",
+        "UndoResetControls",
+        "ProgressiveHintPanel",
+        "FeedbackPanel"
+      ],
       "skillIds": [
         "MA-G1-GEO-004"
       ],
@@ -194,7 +208,14 @@
       "activityId": "g1-world3-number-grid-mirror-001-a3",
       "version": 1,
       "stageId": "guided_practice",
-      "componentIds": [],
+      "componentIds": [
+        "SymmetryBoard",
+        "SymmetryCell",
+        "AxisLine",
+        "UndoResetControls",
+        "ProgressiveHintPanel",
+        "FeedbackPanel"
+      ],
       "skillIds": [
         "MA-G1-GEO-004"
       ],
@@ -288,7 +309,14 @@
       "activityId": "g1-world3-number-grid-mirror-001-a4",
       "version": 1,
       "stageId": "learning_transfer",
-      "componentIds": [],
+      "componentIds": [
+        "SymmetryBoard",
+        "SymmetryCell",
+        "AxisLine",
+        "UndoResetControls",
+        "ProgressiveHintPanel",
+        "FeedbackPanel"
+      ],
       "skillIds": [
         "MA-G1-GEO-004"
       ],
