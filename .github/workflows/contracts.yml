@@ -58,6 +58,8 @@ jobs:
         run: python scripts/validate_native_world3_page86_finger_addition_preview.py
       - name: Validate World 3 Section 13 page 87 tally addition draft slice
         run: python scripts/validate_world3_section13_page87_tally_addition.py
+      - name: Validate native World 3 page 87 tally addition QA preview
+        run: python scripts/validate_native_world3_page87_tally_addition_preview.py
       - name: Validate World 3 Section 13 page 88 ten-frame addition draft slice
         run: python scripts/validate_world3_section13_page88_ten_frame_addition.py
       - name: Validate World 3 Section 13 page 89 vertical symmetry draft slice
