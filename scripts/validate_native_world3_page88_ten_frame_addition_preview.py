@@ -245,8 +245,8 @@ def main() -> None:
     ):
         if token not in screen:
             fail("Native page 88 preview missing " + token)
-    if "total" not in board or "دو قاب پنج خانه" not in board:
-        fail("Native TenFrameAdditionBoard implementation has changed")
+    if "internal fun TenFrameAdditionBoard(" not in board or "repeat(2)" not in board or "repeat(5)" not in board or "globalIndex" not in board:
+        fail("Native TenFrameAdditionBoard must preserve two five-cell frames with one continuous index")
     if "ده‌تایی و یکی" not in screen:
         fail("Page 88 preview must explicitly guard against premature place-value teaching")
     if any(token in screen for token in ("NumberWritingBoard(", "MathAdventureDatabase", "PilotProgressRepository", "androidx.room")):
