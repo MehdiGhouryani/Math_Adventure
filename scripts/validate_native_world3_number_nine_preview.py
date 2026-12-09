@@ -58,7 +58,11 @@ def main() -> None:
         assert activity["stageId"] == stage_id, activity_id
         assert activity["interaction"]["type"] == interaction_type, activity_id
         assert activity["interaction"]["responseMode"] == "tap_select", activity_id
-        assert activity["answerKey"]["expected"] == answer, activity_id
+        if activity_id == "g1-world3-number-nine-001-a3":
+            assert activity["answerKey"]["evaluationType"] == "unique_selection", activity_id
+            assert len(activity["answerKey"]["expected"]) == 9, activity_id
+        else:
+            assert activity["answerKey"]["expected"] == answer, activity_id
         assert activity["sourceTrace"]["sectionNumbers"] == [12], activity_id
         assert activity["sourceTrace"]["printedPages"] == [81], activity_id
         assert "هنوز" in activity["sourceTrace"]["note"], activity_id
