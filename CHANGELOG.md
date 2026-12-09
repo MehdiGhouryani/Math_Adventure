@@ -528,3 +528,13 @@
 
 ### Added — World 3 Section 11 pattern review
 - Added four Candidate Activities for the printed-page-75 stencil/repeating-pattern objective using existing `continue_pattern`, skill PAT-001; all remain Draft-only.
+
+## 2026-12-09 — Section 15 independent printable drafts
+
+### Added
+- Added two original, browser-printable A4 HTML worksheets under `docs/curriculum/vertical_slices/world-3-section-15/printables/draft-independent/`: page 100 grouping with 17 equal counters and target-size comparison; page 101 ten-unit bundle recording with a separate remainder area and teacher observation checklist.
+- Registered both files in the Section 15 asset manifest and documented their use in the asset/component plan and Section 15 README.
+
+### Preserved
+- Both worksheets are independent Draft prototypes, not reproductions of textbook pages and not approved instructional content. Official 1405 PDF visual matching and educator review remain release gates.
+- No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5, renderer or release content changed.
