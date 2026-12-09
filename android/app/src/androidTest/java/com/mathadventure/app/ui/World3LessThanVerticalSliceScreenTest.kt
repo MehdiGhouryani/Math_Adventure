@@ -103,7 +103,7 @@ class World3LessThanVerticalSliceScreenTest {
         enterStageThree()
         pairThreeMembers()
         composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().performClick()
-        composeRule.onNodeWithText("گروه چپ بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("گروه سه‌تایی بیشتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onAllNodesWithText("<").assertCountEquals(0)
         composeRule.onNodeWithText("گروه شش‌تایی بیشتر است").performScrollTo().performClick()
