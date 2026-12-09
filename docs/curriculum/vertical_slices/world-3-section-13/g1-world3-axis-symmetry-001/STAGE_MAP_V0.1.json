@@ -109,7 +109,7 @@
       "experienceFa": "برد ۷×۷ محور عمودی مرکزی و چند خانهٔ نیمهٔ چپ را نمایش می‌دهد.",
       "components": [
         "SymmetryBoard",
-        "AnswerOptions"
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -154,8 +154,8 @@
       "experienceFa": "خانه‌ها در ردیف یکسان و فاصلهٔ برابر از محور قرار می‌گیرند؛ جهت محور این بار به‌روشنی عمودی است.",
       "components": [
         "SymmetryBoard",
-        "AxisCue",
-        "HintPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -200,8 +200,8 @@
       "experienceFa": "الگوی نیمهٔ چپ تغییر می‌کند و کودک با دو سطح Hint آن را بازتاب می‌دهد.",
       "components": [
         "SymmetryBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -246,8 +246,8 @@
       "experienceFa": "تعداد خانه‌های نیمهٔ چپ بیشتر می‌شود؛ انتخاب‌ها در سمت راست پخش شده‌اند.",
       "components": [
         "SymmetryBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
