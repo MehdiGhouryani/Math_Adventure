@@ -1,8 +1,25 @@
 ## وضعیت جاری تکمیل پایهٔ اول — 2026-12-09
 
-**HEAD کد:** `921093966a4ce8ef0ac529aca6f6aa72426ff04f`  
+**HEAD کد:** `416bc10a905e442dd30023f3e2564f3370ec9bc5`  
 **دامنهٔ هدف:** تکمیل پنج جهان، ۲۵ بخش و ۵۲ مهارت ریاضی پایهٔ اول.  
 **خط مبنای Runtime:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace؛ Release `world-1-0.37.0-draft-001` و Room v5.
+
+### برش QA صفحهٔ چاپی ۸۷ — World 3 / Section 13
+
+- پیش‌نمایش بومی هفت‌مرحله‌ای برای جمع با چوب‌خط ساخته شد؛ چهار Candidate صفحهٔ ۸۷ به مسیر دیداری، معرفی نماد، تمرین هدایت‌شده و انتقال متصل‌اند.
+- هر تمرین دو گروه را نشان می‌دهد اما فقط یک چوب‌خط مشترک برای مجموع دارد. Stage اول مدل بدون نماد است؛ + و = از Activity بعدی وارد می‌شوند.
+- برد موجود `DataGridBoard` در حالت‌های `combined_tally_model` و `combined_tally_equation` بازاستفاده شده؛ برد/Renderer موازی ساخته نشده است.
+- دست‌ورزی چوب‌خط و تجزیهٔ عدد با مهره‌های دو رنگ در Hands-on و Transfer فیزیکی باقی می‌ماند. مشاهدهٔ NUM-007 از پاسخ دیجیتال ADD-002/EQ-001 جداست و Attempt/Progress دیجیتال جدا تولید نمی‌کند.
+- صفحهٔ QA در Navigation داخلی است و از Home/Pilot Pack قابل شروع نیست. هیچ داده‌ای در Room، Progress، Resume یا Skill Mastery نوشته نمی‌شود.
+- تست‌های Compose برای چهار مجموع، چوب‌خط مشترک، ورود مرحله‌ای نمادها، دو سطح Hint و الزام تأیید دست‌ورزی حضوری اضافه شده‌اند.
+- Validator اختصاصی Candidate، StageMap، دادهٔ Compose، پاسخ، Source Trace، Navigation، تست‌ها و عدم نشت به Pack فعال را کنترل می‌کند.
+
+### برش QA صفحهٔ چاپی ۸۶ — World 3 / Section 13
+
+- پیش‌نمایش بومی هفت‌مرحله‌ای جمع با دو دست و چهار Activity ساخته شد: ۲+۱، ۲+۳، ۴+۲ و ۵+۳.
+- `FingerAdditionBoard` و `FingerAdditionHand` موجود استفاده شده‌اند. ابتدا مدل انگشتی بدون نماد است؛ نمایش + و = از مرحلهٔ بعد آغاز می‌شود.
+- دست‌ورزی فیزیکی قبل از ادامه تأیید می‌شود و Attempt دیجیتال ایجاد نمی‌کند. دو سطح Hint، Feedback و مرور شواهد محلی وجود دارند.
+- Route فقط QA است؛ Candidateها خارج از Pilot Pack و Runtime باقی مانده‌اند.
 
 ### برش QA صفحهٔ چاپی ۸۴ — World 3 / Section 12
 
@@ -10,15 +27,15 @@
 - هر مسیر چهار Activity Candidate، هفت Stage، تمرین دست‌ورزی تأییدشونده، بازنمایی دیداری، توضیح قاعده، Hint تدریجی، Feedback و مرور شواهد محلی دارد.
 - بردهای موجود `NumberColumnsBoard` و `MeasureLengthBoard` بازاستفاده شده‌اند؛ Candidate component IDs با UI واقعی تطبیق داده شده‌اند.
 - دو Route صرفاً QA هستند و از Home/Pilot Pack قابل شروع نیستند. هیچ Room، Attempt، Skill Mastery یا Progress پایدار نوشته نمی‌شود.
-- چهار تست Compose برای مسیر کامل، قفل پاسخ تا زمان درست، دست‌ورزی و دو سطح Hint اضافه شده‌اند.
-- Validator اختصاصی، Candidate/StageMap، محاسبهٔ پاسخ، دادهٔ Board، هفت Stage، Navigation، تست‌ها و عدم نشت به Pack فعال را کنترل می‌کند.
 
-### شواهد CI روی SHA کد
+### شواهد CI روی SHA کد فعلی
 
-- [Contracts #937](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48322228381) — **PASS**؛ شامل Validator صفحهٔ ۸۴.
-- [Android #937](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48322228449) — JUnit و preflight موفق؛ Android Lint هنگام ثبت این گزارش در حال اجراست. Build/APK و Emulator تا تکمیل Job تأیید نشده‌اند.
+- [Contracts #957](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48325118394) — **PASS**؛ شامل Validatorهای صفحات ۸۴، ۸۶ و ۸۷ و کنترل عدم نشت Draft به Runtime.
+- [Android #957](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48325118401) — در حال اجرا؛ آخرین مرحلهٔ مشاهده‌شده JUnit است. Lint، ساخت APKها، checksumها و instrumentation هنوز روی همین SHA تأیید نشده‌اند.
 
-**محدودیت انتشار:** محتوای صفحهٔ ۸۴ هنوز `design_draft_not_for_production` است. بازبینی تصویری مستقیم نسخهٔ رسمی PDF همین صفحه و تأیید آموزگار در این اجرا انجام نشده‌اند. تا بسته‌شدن این گیت‌ها هیچ Candidate وارد Release نمی‌شود.
+**محدودیت انتشار:** Candidateهای صفحات ۸۴، ۸۶ و ۸۷ همچنان `design_draft_not_for_production` هستند. Source Traceهای صفحه‌ای این برش‌ها هنوز نیازمند تطبیق تصویری مستقیم PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگارند. PASS فنی، پذیرش آموزشی یا مجوز Release نیست.
+
+**حفظ Runtime:** Pilot Pack فعال v0.37، هفت درس/۴۱ Activity/۴۹ Stage، Progress، Resume و Room v5 بدون تغییر مانده‌اند. همهٔ تغییرات مستقیم روی `main` هستند.
 
 ---
 
