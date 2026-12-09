@@ -72,7 +72,7 @@
       "objectiveFa": "کودک همان مفهوم را با کاغذ، کارت یا اشیای واقعی تجربه می‌کند.",
       "experienceFa": "این مرحله بیرون از اپ انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
       "components": [
-        "PhysicalManipulatives",
+        "PhysicalNumberCards",
         "EducatorPrompt"
       ],
       "audioRequired": false,
@@ -105,8 +105,10 @@
       "objectiveFa": "کودک مدل دیداری را مشاهده می‌کند و یک پاسخ مستقل می‌دهد.",
       "experienceFa": "اولین Activity دیجیتال با مدل روشن و دادهٔ محدود اجرا می‌شود.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
+        "ActivityPromptRenderer",
+        "NumberGridCompleteBoard",
+        "NumberOptions",
+        "ProgressiveHintPanel",
         "FeedbackPanel"
       ],
       "audioRequired": false,
@@ -130,7 +132,7 @@
       ],
       "hookTitleFa": "مدل را ببین",
       "narrativeFa": "اولین Activity دیجیتال با مدل روشن و دادهٔ محدود اجرا می‌شود.",
-      "childPromptFa": "به مدل نگاه کن و پاسخ مناسب را انتخاب کن.",
+      "childPromptFa": "خانهٔ خالی جدول ۹×۹ را با بررسی ردیف، ستون و مربع ۳×۳ کامل کن.",
       "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
@@ -151,8 +153,10 @@
       "objectiveFa": "کودک رابطه یا قانون دیده‌شده را با زبان ساده توضیح می‌دهد.",
       "experienceFa": "نماد جدیدی فراتر از اهداف همین صفحه وارد نمی‌شود.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
+        "ActivityPromptRenderer",
+        "NumberGridCompleteBoard",
+        "NumberOptions",
+        "ProgressiveHintPanel",
         "FeedbackPanel"
       ],
       "audioRequired": false,
@@ -176,7 +180,7 @@
       ],
       "hookTitleFa": "قاعده را پیدا کن",
       "narrativeFa": "نماد جدیدی فراتر از اهداف همین صفحه وارد نمی‌شود.",
-      "childPromptFa": "پاسخ را با قاعدهٔ همین مرحله بسنج.",
+      "childPromptFa": "پاسخ عددی را پس از بررسی هر سه قاعده بیان کن.",
       "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
@@ -197,8 +201,10 @@
       "objectiveFa": "کودک همان راهبرد را با دادهٔ متفاوت تمرین می‌کند.",
       "experienceFa": "دو سطح راهنما در صورت نیاز قابل استفاده‌اند.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
+        "ActivityPromptRenderer",
+        "NumberGridCompleteBoard",
+        "NumberOptions",
+        "ProgressiveHintPanel",
         "FeedbackPanel"
       ],
       "audioRequired": false,
@@ -222,7 +228,7 @@
       ],
       "hookTitleFa": "خودت تمرین کن",
       "narrativeFa": "دو سطح راهنما در صورت نیاز قابل استفاده‌اند.",
-      "childPromptFa": "این بار خودت پاسخ را پیدا کن.",
+      "childPromptFa": "این بار خودت خانهٔ خالی را پیدا کن؛ عجله نکن.",
       "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
@@ -243,8 +249,10 @@
       "objectiveFa": "کودک راهبرد را در داده یا موقعیتی تازه به کار می‌برد.",
       "experienceFa": "زمینه تغییر می‌کند اما مهارت کانونی ثابت می‌ماند.",
       "components": [
-        "ActivityBoard",
-        "HintPanel",
+        "ActivityPromptRenderer",
+        "NumberGridCompleteBoard",
+        "NumberOptions",
+        "ProgressiveHintPanel",
         "FeedbackPanel"
       ],
       "audioRequired": false,
@@ -268,7 +276,7 @@
       ],
       "hookTitleFa": "در موقعیت تازه امتحان کن",
       "narrativeFa": "زمینه تغییر می‌کند اما مهارت کانونی ثابت می‌ماند.",
-      "childPromptFa": "همان راهبرد را در این موقعیت تازه به کار ببر.",
+      "childPromptFa": "همان راهبرد را برای یک جدول تازه به کار ببر.",
       "hintFa": "به بخش مرتبط مدل نگاه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت و راهبرد درست پاسخ دادی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
