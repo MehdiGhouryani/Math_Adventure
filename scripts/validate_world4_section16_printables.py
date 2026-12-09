@@ -73,6 +73,8 @@ def validate_p109() -> None:
     require_draft(name, html)
     if "grid-template-columns:repeat(11,11mm)" not in html:
         fail("p109 must use the corrected eleven-column grid")
+    if "background:linear-gradient(90deg,transparent calc(50% - 1.5px)" not in html:
+        fail("p109 symmetry axis must run through the center of the sixth grid column")
     match = re.search(r'<div class="grid">(.*?)</div>', html, re.DOTALL)
     if match is None:
         fail("p109 grid container not found")
