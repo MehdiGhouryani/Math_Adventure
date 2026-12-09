@@ -136,7 +136,7 @@ def main() -> None:
     ):
         assert token in test, f"Compose QA test missing {token}"
     assert "validate_native_world3_greater_than_preview.py" in workflow
-    assert "Draft-only" in doc and "Room v5" in doc
+    assert "design_draft_not_for_production" in doc and "Room v5" in doc
 
     print("NATIVE WORLD 3 PAGE 80 GREATER-THAN QA PREVIEW: PASS")
     print("- Five page-traced Draft Activities remain outside the active Pilot Pack.")
