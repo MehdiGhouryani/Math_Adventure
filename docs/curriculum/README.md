@@ -138,3 +138,5 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [کاربرگ مستقل p109-A: تقارن](vertical_slices/world-4-section-16/printables/draft-independent/p109-mirror-symmetry-independent.html) — شبکهٔ ۱۰×۱۰ تألیفی؛ جدول منطقی ۹×۹ بخش ۱۰۹-B تا تأیید قانون در PDF رسمی ساخته نمی‌شود.
 
 - [کاربرگ مستقل p110: جمع با پنج روی شانه](vertical_slices/world-4-section-16/printables/draft-independent/p110-five-on-shoulder-independent.html) — دو تکیه‌گاه پنج‌تایی و انگشت‌های باقی‌مانده؛ تمرین تألیفی Draft با زوج‌های منتخب آموزگار.
+
+- [کاربرگ مستقل p111: اتصال عدد ۱۰–۱۹ به مدل ده‌تایی/یکی](vertical_slices/world-4-section-16/printables/draft-independent/p111-tens-ones-ruler-match-independent.html) — مدل‌ها درهم‌آمیخته؛ اتصال با خط‌کش واقعی و محدودهٔ بستهٔ ۱۰ تا ۱۹.
