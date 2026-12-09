@@ -2,9 +2,9 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۰:۳۴ UTC  
+> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۱:۳۷ UTC  
 > آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main` پیش از این اصلاح مستنداتی: `44a505623fec0fd447fbaba6a16b5084a27c3b02` (Validator Section16 به Contracts متصل شده است)  
+> HEAD شاخهٔ `main`: `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` (محور p109 در مرکز ستون ششم؛ Validator آن به Contracts متصل و PASS شده است)  
 > خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -42,32 +42,30 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — snapshot دقیق ممیزی ۹ دسامبر ۲۰۲۶، ۲۰:۳۳ UTC
+## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۱:۳۷ UTC
 
-**HEAD پیش از این commit:** `4c74914a781c5a6e49880c125616b369b4375cea`؛ آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است. در HEAD قبلی، Validator ساختاری Section16 اضافه شده بود؛ این commit آن را به Workflow مستقل Contracts متصل می‌کند.
+**HEAD فعلی:** `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c`؛ آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است. commit فعلی فقط هندسهٔ کاربرگ مستقل p109 و کنترل Validator آن را اصلاح می‌کند؛ Runtime تغییر نکرده است.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
-| `207212cc4af79c45bb4313f05fa9224cc5642089` | Contracts / repository checks | **PASS** | [Run 48385611394](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48385611394) |
-| `207212cc4af79c45bb4313f05fa9224cc5642089` | Android main job | **PASS** — build، lint و assemble | [Android Run 48385611504](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48385611504) |
-| `207212cc4af79c45bb4313f05fa9224cc5642089` | room-instrumentation | **FAIL — timeout اجرایی** | [Android Run 48385611504](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48385611504)، job مستقل room-instrumentation |
-| `35e0703389e3c7d4a2106c3ca47e5b46202dccad` | Contracts / repository checks | **PASS** | [Run 48396961591](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48396961591) |
-| `4c74914a781c5a6e49880c125616b369b4375cea` | Contracts / repository checks | **Queued** در آخرین بررسی | [Run 48398938979](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48398938979) |
-| `4c74914a781c5a6e49880c125616b369b4375cea` | Android pilot build | **Queued** در آخرین بررسی | [Run 48398938897](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48398938897) |
-| `44a505623fec0fd447fbaba6a16b5084a27c3b02` | Contracts / repository checks | **Queued** در آخرین بررسی | [Run 48399250110](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250110) |
-| `44a505623fec0fd447fbaba6a16b5084a27c3b02` | Android pilot build | **Queued** در آخرین بررسی | [Run 48399250048](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250048) |
+| `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Contracts / repository checks | **PASS**؛ شامل Validator صفحات p107–p112 و شرط محور مرکزی p109 | [Run 48410473728](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473728) |
+| `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Android main job | **PASS**؛ lint، compile/assemble، APKها و ثبت Snapshotهای Room | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
+| `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | room-instrumentation | **In progress**؛ Emulator و AndroidJUnitRunner در مرحلهٔ اجرای مجموعهٔ تست‌ها هستند؛ PASS نهایی هنوز ثبت نشده | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
+| `44a505623fec0fd447fbaba6a16b5084a27c3b02` | room-instrumentation در اجرای قدیمی‌تر | **In progress** در آخرین بررسی؛ این SHA کد اپ یکسان دارد اما اصلاح Draft p109 را شامل نمی‌شود | [Android Run 48399250048](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250048) |
 
-### تشخیص دقیق شکست instrumentation
+### جزئیات Android روی HEAD فعلی
 
-- اسکریپت `android/scripts/run-instrumentation-on-emulator.sh` در اجرای قبلی AndroidJUnitRunner را با `timeout 1800s` محدود کرده بود.
-- در Run مربوط به SHA `207212...`، Emulator بالا آمد و APKهای Debug و AndroidTest نصب شدند؛ سپس دستور instrumentation با exit code **124** از timeout برگشت.
-- آخرین وضعیت Runner هنگام قطع، تست **175 از 193** بود؛ 174 تست پیش از آن وضعیت تکمیل داشتند. نام تستِ در حال اجرا هنگام قطع `numberColumnsHintsDoNotUnlockAnUnansweredTask` بود، اما این شاهد به‌تنهایی ثابت نمی‌کند که خود این تست معیوب است.
-- در خروجی این Run عبارت `FAILURES!!!` دیده نشد و خلاصهٔ موفق `OK (193 tests)` نیز تولید نشد؛ بنابراین این Run نه PASS تست‌هاست و نه شکست assertion.
-- سقف اجرای AndroidJUnitRunner اکنون ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است. Android Run `48399250048` روی SHA `44a5056...` شامل این تنظیم‌هاست و در آخرین بررسی Queued بود؛ نتیجهٔ جدید instrumentation در دست نیست.
-- path filter نیز تأیید عملی شده است: commit صرفاً مستنداتی `fc4494...` فقط Contracts را به صف فرستاد و Android را اجرا نکرد.
+- Job ساخت Android در Run `48410473752` موفق شده است؛ Android lint، کامپایل تست‌ها، ساخت APKهای Debug و unsigned Release و مرحلهٔ `Register KSP-generated Room schema snapshots on main` همگی Success هستند.
+- Artifact با نام `math-adventure-android-apks` تولید شده است؛ شامل APK و SHA-256 هر دو نوع Debug و unsigned Release. فایل Artifact در GitHub Actions همان Run قابل دریافت است.
+- Job مستقل `room-instrumentation` با شناسهٔ `148685578947` به Emulator متصل شده و گام `Run Room, Compose and accessibility instrumentation suite on Android Emulator` در آخرین بررسی در حال اجرا بوده است. گزارش نهایی هنوز برای دریافت آماده نیست.
+- موفقیت نهایی فقط با conclusion برابر Success برای job Emulator و خلاصهٔ صریح `OK (193 tests)` ثبت می‌شود. timeout یا نبود خلاصه، PASS محسوب نمی‌شود.
+- سقف AndroidJUnitRunner اکنون ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است؛ هیچ تستی حذف، skip یا تضعیف نشده است.
+- اجرای قبلی روی SHA `207212...` با timeout سی‌دقیقه‌ای پس از ۱۷۴ تست از ۱۹۳ تست متوقف شد؛ exit code برابر 124 بود، عبارت `FAILURES!!!` وجود نداشت و `OK (193 tests)` تولید نشد. این شاهد شکست assertion نیست.
 
-**قاعدهٔ گزارش:** Contracts PASS یا Android main PASS به معنی PASS شدن instrumentation نیست. گیت Android فقط با موفقیت job مستقل Emulator و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود. افزایش timeout، تعداد/محتوای تست‌ها را کاهش نمی‌دهد.
-
+**قاعدهٔ گزارش:** Contracts PASS، Android main PASS یا تولید APK به‌تنهایی به معنی PASS شدن instrumentation نیست. گیت Emulator تا ثبت نتیجهٔ صریح همهٔ ۱۹۳ تست باز می‌ماند.
+ 
+---
+ 
 ## 4. پیاده‌سازی‌های Native QA فعلی
 
 صفحات ۸۴ تا ۹۱ در مجموع **۱۰ مسیر QA بومی** دارند: ۹ مسیر با Activity Candidate و یک مسیر فیزیکی بدون Activity دیجیتال. علاوه بر آن، مسیرهای مستقل صفحات ۹۳ و ۹۴ و چهار مسیر Native QA صفحات ۹۵، ۹۶ (دو درس) و ۹۸ نیز اضافه شده‌اند. همهٔ این مسیرها QA-only، Draft و خارج از Pilot/Runtime هستند.
@@ -288,7 +286,7 @@
 - p106 طبق راهنمای رسمی عمومی رشد نقش لوحهٔ تصویری آغازین Section16 را دارد که در آموزش صفحات ۱۰۷–۱۱۲ به آن بازمی‌گردند؛ بنابراین context-only و بدون Activity مستقل است. توصیف صف‌های حیاط مدرسه از راهنمای ثانویه می‌آید و جزئیات تصویر تا مشاهدهٔ PDF رسمی ۱۴۰۵ تأیید نشده است.
 - کاربرگ مستقل p107 دو گروه پنج‌تایی و جایگاه یکی‌ها دارد. مثال کارشدهٔ ۱۵ و تمرین‌های ۱۱–۱۴ در راهنمای ثانویه جداگانه آمده‌اند و لزوماً تناقض ندارند؛ کاربرگ ۱۱–۱۹ یک تمرین مستقل است و صفحهٔ رسمی را بازسازی نمی‌کند.
 - کاربرگ مستقل p108 محور ۰ تا ۱۹ با گام‌های یکی‌یکی دارد؛ عدد هدف را آموزگار انتخاب می‌کند.
-- کاربرگ مستقل p109-A تقارن از شبکهٔ ۱۱×۱۰ و نیمهٔ مرجع تألیفی استفاده می‌کند. برای p109-B راهنمای ثانویه قاعدهٔ ردیف/ستون/مربع پررنگ را گزارش می‌کند؛ مرز دقیق ناحیه‌ها و خانه‌های آغازین هنوز با PDF رسمی تأیید نشده‌اند، بنابراین جدول و پاسخ‌نامه‌ای ساخته نشده و Sudoku متعارف فرض نمی‌شود.
+- کاربرگ مستقل p109-A تقارن از شبکهٔ ۱۱×۱۰ و نیمهٔ مرجع تألیفی استفاده می‌کند؛ خط محور اکنون از مرکز خانهٔ ستون ششم می‌گذرد و پنج ستون در هر سوی آن قرار دارد. Validator این هندسه را کنترل می‌کند. برای p109-B راهنمای ثانویه قاعدهٔ ردیف/ستون/مربع پررنگ را گزارش می‌کند؛ مرز دقیق ناحیه‌ها و خانه‌های آغازین هنوز با PDF رسمی تأیید نشده‌اند، بنابراین جدول و پاسخ‌نامه‌ای ساخته نشده و Sudoku متعارف فرض نمی‌شود.
 - کاربرگ مستقل p110 روش «پنج روی شانه» را با دو تکیه‌گاه پنج‌تایی و ۰ تا ۴ انگشت باقی‌مانده برای هر جمع‌شونده تمرین می‌دهد؛ ابتدا شمارش انگشتی و سپس محاسبه با ساختن ده، برای جمع‌های انتخاب‌شدهٔ آموزگار در بازهٔ ۱۱ تا ۱۴. این تفسیر هنوز به PDF رسمی متصل نشده است.
 - کاربرگ مستقل p111 کارت‌های عدد ۱۰ تا ۱۹ را با مدل‌های به‌هم‌ریختهٔ «یک ده‌تایی + صفر تا ۹ یکی» تطبیق می‌دهد؛ پاسخ‌نامهٔ آموزگار فایل جداگانه دارد.
 - کاربرگ p112-A توالی عددها روی صفحهٔ ساعت را با ۱۲ در بالا و ۱ تا ۱۱ پیرامون صفحه بررسی می‌کند و آن را با محور خطی ۰ تا ۱۲ مقایسه می‌کند؛ این فعالیت آموزش ساعت‌خوانی یا نمایش زمان نیست.
@@ -300,12 +298,15 @@
 
 ## 15. گیت جاری و ترتیب اجرای بعدی
 
-### 15.1 اصلاح زمان اجرای Emulator
+### 15.1 وضعیت فعلی اجرای Emulator
 
-- آخرین اجرای کامل‌شده روی commit دارای تغییر کد `207212cc4af79c45bb4313f05fa9224cc5642089` بود: Contracts موفق، Android main موفق، اما `room-instrumentation` به علت سقف ۱۸۰۰ ثانیه با exit code 124 متوقف شد؛ ۱۷۴ تست از ۱۹۳ تست تکمیل شده بودند و تست ۱۷۵ هنگام قطع در حال اجرا بود.
-- اصلاح نگهداری CI: سقف فرمان AndroidJUnitRunner از ۱۸۰۰ به **۲۴۰۰ ثانیه** افزایش یافته و timeout کل job از ۵۰ به **۵۵ دقیقه** تنظیم شده است تا زمان راه‌اندازی Emulator و جمع‌آوری گزارش نیز باقی بماند. هیچ تستی حذف، skip یا تضعیف نشده است.
-- فیلتر اجرای Android CI: برای `push` و `pull_request` فقط تغییرات مستنداتیِ `docs/**` و فایل‌های Markdown از build/emulator Android عبور داده می‌شوند؛ Workflow مستقل Contracts بدون path filter باقی می‌ماند تا اعتبارسنجی محتوای مستندات ادامه پیدا کند. اجرای دستی Android از طریق `workflow_dispatch` همچنان در دسترس است.
-- Android Run `48396008615` روی SHA `6cac4daea22de08c626ae4e1a69fbefe63cc92c1` شامل سقف ۲۴۰۰ ثانیه و job ۵۵ دقیقه‌ای است و در آخرین بررسی Queued بود. commit مستنداتی جاری `fc4494...` طبق path filter Android را اجرا نکرد؛ Contracts Run `48396530799` برای همان HEAD نیز Queued بود. تا دریافت success صریح همراه با `OK (193 tests)`، گیت Emulator باز محسوب می‌شود.
+- روی HEAD فعلی `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c`، Contracts Run `48410473728` با **PASS** بسته شده است.
+- Android Run `48410473752` روی همین SHA دو job مستقل دارد. Job `android` با Success تمام شده است: lint، compile/assemble تست‌ها و APKهای Debug/unsigned Release و تولید/ثبت Snapshotهای Room همگی موفق بوده‌اند.
+- Artifact `math-adventure-android-apks` برای همان Run موجود است. این بسته، APKهای Debug و unsigned Release و فایل‌های SHA-256 آن‌ها را نگه می‌دارد؛ unsigned Release به معنی نسخهٔ امضاشده/انتشارشده نیست.
+- Job `room-instrumentation` با شناسهٔ `148685578947` در آخرین بررسی در حال اجرای تست‌های Room، Compose و accessibility روی Emulator بوده است. گام اجرای AndroidJUnitRunner هنوز پایان نیافته و گزارش نهایی/خلاصهٔ `OK (193 tests)` وجود ندارد.
+- timeout اجرای AndroidJUnitRunner برابر ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است. اجرای قبلی روی SHA `207212...` در سقف ۱۸۰۰ ثانیه پس از ۱۷۴ تست از ۱۹۳ تست متوقف شد؛ exit code 124، بدون `FAILURES!!!` و بدون خلاصهٔ موفق. این رویداد را شکست assertion ثبت نکن.
+- اجرای قدیمی‌تر Run `48399250048` روی SHA `44a5056...` نیز در آخرین بررسی هنوز در job Emulator در حال اجرا بود؛ برای نتیجه‌گیری، Run جدیدتر روی HEAD فعلی مرجع اصلی است.
+- گیت Emulator فقط با conclusion برابر Success و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود. موفقیت Android main یا تولید APK به‌تنهایی کافی نیست.
 
 ### 15.2 اولویت‌های اجرایی
 
@@ -317,7 +318,7 @@
 
 ### 15.3 مرز تغییر این commit
 
-- سقف زمانی اجرای تست Emulator، فیلتر اجرای Android CI برای تغییرات صرفاً مستنداتی، اصلاح هندسی Draft p109، اصلاح Source Notes و اتصال Validator مستقل Section16 به Contracts ثبت شده‌اند.
+- سقف زمانی اجرای تست Emulator، فیلتر اجرای Android CI برای تغییرات صرفاً مستنداتی، اصلاح هندسی Draft p109، اصلاح Source Notes و اتصال Validator مستقل Section16 به Contracts ثبت شده‌اند. آخرین HEAD در ۹ دسامبر ۲۰۲۶، commit `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` است؛ Contracts PASS و Android main PASS هستند، اما Emulator در آخرین بررسی هنوز In progress بوده است.
 - منطق اپ، Activityهای فعال، Rendererها، Pilot Pack، Room v5، Progress، Resume، دادهٔ کودک و محتوای Released تغییر نکرده‌اند؛ اصلاح p109 صرفاً در یک کاربرگ مستقل Draft و اسناد آن است.
-- بازبینی ساختاری مستقل (بدون ادعای Source Trace رسمی): p107 دارای دو گروه پنج‌تایی و ۹ جایگاه یکی؛ p108 دو توالی ۰ تا ۱۹؛ p109 شبکهٔ ۱۱×۱۰ با محور مرکزی و پنج ستون در هر سو؛ p110 دو تکیه‌گاه پنج‌تایی و چهار جایگاه انگشت برای هر جمع‌شونده؛ p111 ده مدل یک‌ده‌تایی+۰ تا ۹ یکی که با پاسخ‌نامهٔ آموزگار تطبیق داده شد؛ p112-A یازده کارت/جایگاه دور صفحه و محور ۰ تا ۱۲؛ p112-B دو میله با انتهای نیمه‌پوشیده و واحدهای هم‌اندازه. این کنترل ساختار/حساب است، نه تأیید منبع یا کیفیت چاپ.
+- بازبینی ساختاری مستقل (بدون ادعای Source Trace رسمی): p107 دارای دو گروه پنج‌تایی و ۹ جایگاه یکی؛ p108 دو توالی ۰ تا ۱۹؛ p109 شبکهٔ ۱۱×۱۰ با محور دقیقاً مرکزی در ستون ششم و پنج ستون در هر سو؛ p110 دو تکیه‌گاه پنج‌تایی و چهار جایگاه انگشت برای هر جمع‌شونده؛ p111 ده مدل یک‌ده‌تایی+۰ تا ۹ یکی که با پاسخ‌نامهٔ آموزگار تطبیق داده شد؛ p112-A یازده کارت/جایگاه دور صفحه و محور ۰ تا ۱۲؛ p112-B دو میله با انتهای نیمه‌پوشیده و واحدهای هم‌اندازه. این کنترل ساختار/حساب است، نه تأیید منبع یا کیفیت چاپ.
 - Validator ساختاری `scripts/validate_world4_section16_printables.py` اکنون به Workflow Contracts متصل شده است تا ظرفیت چوب‌خط، محور ۰–۱۹، محور تقارن، مدل‌های ده‌تایی/یکی، کلید پاسخ، صفحهٔ ساعت و واحد نیمه‌پوشیده را در هر تغییر کنترل کند. نتیجهٔ آن فقط کنترل داخلی است و جای Source Trace/تأیید آموزگار را نمی‌گیرد.
