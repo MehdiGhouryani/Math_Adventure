@@ -15,6 +15,12 @@
 - جمع‌آوری Candidateهای جدید: ۱۶ Activity Draft؛ چهار مسیر هرکدام هفت Stage. p95 جدول شگفت‌انگیز دیجیتالی نشده؛ p97 بدون Activity و Physical-only است؛ محور عمودی p98 فرض اولیه باقی می‌ماند.
 - Pilot Pack فعال ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Room v5 و Progress/Resume بدون تغییرند. محتوای تأییدشدهٔ آموزشی همچنان صفر است.
 
+### وضعیت CI روی کد اجرایی `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`
+
+- [Contracts #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375906149): **PASS**، شامل Validator بومی Section 14.
+- [Android #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375905833): job اصلی **PASS** شامل JUnit، Lint، کامپایل تست‌ها، Debug/Release APK، Checksum و Room schema registration.
+- job جداگانهٔ Room/Compose/Accessibility instrumentation در آخرین بررسی **In progress** است؛ PASS فرض نشود.
+
 ### وضعیت پیاده‌سازی Native QA صفحات ۸۴ تا ۹۱
 
 - ۱۰ مسیر QA بومی ثبت شده‌اند: ۹ مسیر Activity-based (۳۶ Candidate Activity) و یک مسیر فیزیکی صفحهٔ ۹۱ بدون Activity دیجیتال.

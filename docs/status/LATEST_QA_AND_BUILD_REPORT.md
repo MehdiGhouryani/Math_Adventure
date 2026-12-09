@@ -10,6 +10,12 @@
 
 Android main job شامل JUnit، Lint، کامپایل Android tests، Debug APK، minified unsigned Release APK، SHA-256، Artifact upload و KSP Room schema registration موفق شده است. فقط پس از تکمیل job مستقل Emulator می‌توان نتیجهٔ کل Android workflow را نهایی اعلام کرد.
 
+## CI روی SHA فعلی — Run #1007
+
+- Contracts / repository checks: **PASS** — [Run #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375906149)، شامل Section 14 native preview validator.
+- Android main job: **PASS** — [Run #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375905833)، شامل JUnit، Lint، Assemble APKها، SHA-256، Artifact و Room schema.
+- Android room-instrumentation: در آخرین بررسی **In progress**؛ نتیجهٔ نهایی Emulator هنوز منتشر نشده است.
+
 ## به‌روزرسانی Native QA بخش ۱۴ — ۹ دسامبر ۲۰۲۶
 
 - چهار Native QA screen برای صفحات چاپی ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن با شابلون روی main ثبت شده‌اند؛ Candidateها و StageMapها Draft-only هستند.

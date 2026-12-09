@@ -3,7 +3,7 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی: ۹ دسامبر ۲۰۲۶  
-> کد مبنای آخرین پیاده‌سازی Native QA: `50f85e4e6c01ec4ccfe599a3b178640575fafc42`  
+> کد مبنای آخرین پیاده‌سازی Native QA: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
 این فایل مرجع اجرایی روزانه است. برای دانستن «الان کجاییم؟»، «چه چیزی مهم‌تر است؟»، «چه چیزی ممنوع است؟» و «کار بعدی چیست؟» ابتدا همین فایل را بخوان. اسناد فنی/آموزشی پایین‌دست جزئیات تخصصی را نگه می‌دارند؛ وضعیت جاری و اولویت اجرا را از این فایل بگیر.
@@ -40,15 +40,15 @@
 
 ## 3. وضعیت CI — آخرین شاهد ثبت‌شده
 
-**کد مبنای پیاده‌سازی UI:** `50f85e4e6c01ec4ccfe599a3b178640575fafc42`
+**کد مبنای پیاده‌سازی UI:** `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`
 
 | بررسی | نتیجه | شاهد |
 |---|---|---|
-| Contracts / repository checks | **PASS** | [Run #1006](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48373681349) |
-| Android main job | در حال اجرا در آخرین بررسی؛ JUnit، Lint و Build هنوز باید روی همین SHA نهایی شوند | [Android Run #1006](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48373681385) |
-| Room/Compose/Accessibility instrumentation | پس از موفقیت Android main job باید مستقل PASS شود | همان Android Run #1006، job مستقل room-instrumentation |
+| Contracts / repository checks | **PASS** | [Run #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375906149) |
+| Android main job | **PASS** — JUnit، Lint، compile تست‌ها، Debug/Release APK، SHA-256، Artifact و Room schema registration | [Android Run #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375905833) |
+| Room/Compose/Accessibility instrumentation | **در حال اجرا؛ هنوز PASS/FAIL نهایی ندارد** | همان Android Run #1007، job مستقل room-instrumentation |
 
-**قاعدهٔ گزارش:** Contracts PASS به معنی PASS شدن Android نیست. تا پایان JUnit، Lint، APK/Room schema و Emulator instrumentation روی SHA واحد، Android را سبز کامل اعلام نکن. Runهای تاریخی #1000 و #1003 فقط برای SHA خودشان معتبرند و گواهی وضعیت HEAD فعلی نیستند.
+**قاعدهٔ گزارش:** Contracts PASS به معنی PASS شدن Android نیست. تا پایان JUnit، Lint، APK/Room schema و Emulator instrumentation روی SHA واحد، Android را سبز کامل اعلام نکن. این Runها برای SHA کد `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a` اجرا شده‌اند. تا تکمیل job مستقل Emulator، وضعیت کل Android را سبز کامل اعلام نکن.
 
 ## 4. پیاده‌سازی‌های Native QA فعلی
 
@@ -91,7 +91,7 @@
 
 | اولویت | ریسک/مانع | شرط بستن |
 |---|---|---|
-| P0 | نتیجهٔ Room/Compose/Accessibility instrumentation در Run #1000 | نتیجهٔ نهایی job Emulator، گزارش تست و SHA دقیق ثبت شود |
+| P0 | نتیجهٔ Room/Compose/Accessibility instrumentation در Android Run #1007 | نتیجهٔ نهایی job Emulator، گزارش تست و SHA دقیق ثبت شود |
 | P0 | Source Trace صفحه‌ای و تأیید آموزشی Draftها | مشاهدهٔ مستقیم صفحهٔ PDF چاپ ۱۴۰۵، ثبت Page Locator و تأیید آموزگار |
 | P0 | حفاظت Release/Room | هیچ Candidate وارد Pack v0.37 نشود؛ Migration و Progress بدون تست دست‌کاری نشوند |
 | P1 | چرخهٔ CNT-006/NUM-008 | تصمیم مکتوب متخصص آموزش؛ تا آن زمان هشدار حفظ شود |
@@ -101,7 +101,7 @@
 
 ## 7. ترتیب اجرایی بعدی
 
-1. Run #1006 و سپس CI روی HEAD به‌روز را تا PASS شدن Contracts، JUnit، Lint، APK و Emulator دنبال کن؛ تست ناموفق را حذف یا تضعیف نکن.
+1. Android Run #1007 را تا پایان Emulator instrumentation دنبال کن؛ اگر failure ثبت شد، تست/رفتار واقعی را اصلاح کن و هیچ تستی را حذف یا تضعیف نکن.
 2. چهار پیش‌نمایش Native QA صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ را با Validator اختصاصی و تست‌های کامل Compose نگه دار؛ p97 Physical-only و جدول شگفت‌انگیز p95 بدون منبع تصویری دیجیتالی نشوند.
 3. Source Trace تصویری مستقیم PDF چاپ ۱۴۰۵ و راهنمای معلم را برای صفحات ۹۳ تا ۹۸ تکمیل کن؛ محور p98 تا آن زمان فرض اولیه بماند.
 4. بخش ۱۵ (صفحات ۹۹ تا ۱۰۵) را منبع‌محور و صفحه‌به‌صفحه ادامه بده؛ هر مهارت و هر برش Candidate باید مهارت، انتقال، بازخورد و Evidence مستقل داشته باشد.
@@ -124,7 +124,7 @@
 
 | تاریخ | تغییر/تصمیم | شاهد | وضعیت |
 |---|---|---|---|
-| 2026-12-09 | ممیزی وضعیت مخزن و تثبیت این Control Center؛ مرزهای Release، Room، Privacy و Draft isolation مستند شدند | HEAD ممیزی: `4b903094`; Contracts #1000 PASS؛ Android main job #1000 PASS؛ Emulator job در زمان ثبت In progress | ادامه با بستن Emulator و سپس Native QA صفحات ۹۳/۹۴ |
+| 2026-12-09 | پیاده‌سازی چهار Native QA preview برای صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن؛ Validator و مستندات تحویل به‌روز شدند | کد اجراشده: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`; Contracts #1007 PASS؛ Android main #1007 PASS؛ Emulator instrumentation در حال اجرا | بستن Emulator و سپس Source Trace رسمی/تأیید آموزگار برای صفحات ۹۳–۹۸ و ادامه Section15 |
 
 **قانون نگهداری:** هر تغییر مهم باید در همین فایل ثبت شود. فایل‌های `PROJECT_STATE.md` و `LATEST_QA_AND_BUILD_REPORT.md` فقط snapshot/شواهد تکمیلی‌اند؛ `CURRENT_BACKLOG.md` فایل راهنمای سازگاری به همین مرجع است. فهرست‌های CSV مفصل یا گزارش‌های قدیمی، وضعیت جاری یا اولویت نهایی را تعیین نمی‌کنند.
 
