@@ -498,8 +498,11 @@ internal fun World3Page98StencilSymmetryVerticalSliceScreen(onExit: () -> Unit) 
                     }
                 }
                 when {
-                    solved -> FeedbackNotice("درست است؛ خانه‌ها در همان ردیف و با فاصلهٔ برابر در سوی دیگر محور قرار گرفتند.", success = true)
-                    selectedCells.size == current.expectedCells.size -> FeedbackNotice("همهٔ خانه‌ها انتخاب شده‌اند، اما هنوز قرینه نیستند؛ یک انتخاب را برگردان یا از نو شروع کن.", success = false)
+                    solved -> {
+                        FeedbackNotice(current.correctFeedbackFa, success = true)
+                        Section14InfoCard(current.explanationFa)
+                    }
+                    selectedCells.size == current.expectedCells.size -> FeedbackNotice(current.incorrectFeedbackFa, success = false)
                 }
                 OutlinedButton(
                     onClick = { if (hintLevel < 2) { hintLevel += 1; hintCount += 1 } },
@@ -539,6 +542,9 @@ private data class Page98SymmetryTask(
     val questionFa: String,
     val hintOneFa: String,
     val hintTwoFa: String,
+    val correctFeedbackFa: String = "آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.",
+    val incorrectFeedbackFa: String = "جای خانه باید در همان ردیف باشد و فاصله‌اش از محور تغییر نکند.",
+    val explanationFa: String = "در تقارن عمودی، ردیف حفظ می‌شود و فاصله از محور در دو طرف برابر است. جهت محور این Candidate فرض طراحی اولیه و نیازمند تطبیق با تصویر صفحه است.",
 )
 
 private val page98SymmetryTasks = listOf(

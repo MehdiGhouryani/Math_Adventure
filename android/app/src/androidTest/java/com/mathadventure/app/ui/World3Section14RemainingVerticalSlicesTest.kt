@@ -46,6 +46,29 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
     }
 
+
+    @Test
+    fun page95CompletesAllFourAdditionCandidatesInTheirOwnStages() {
+        composeRule.setContent { MaterialTheme { Surface { World3Page95AdditionVerticalSliceScreen(onExit = {}) } } }
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
+        composeRule.onNodeWithText("تمرین ترکیب دو گروه با مهرهٔ واقعی را انجام دادم").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
+
+        repeat(4) { index ->
+            val stage = index + 3
+            composeRule.onNodeWithText("مرحلهٔ ${stage.toPersianDigits()} از ۷").assertIsDisplayed()
+            composeRule.onNodeWithText("ترکیب همه").performScrollTo().performClick()
+            composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performScrollTo().performClick()
+            composeRule.onNodeWithText("درست است؛ دو گروه را یکی کردی و کل را شمردی.").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
+        }
+
+        composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("فعالیت‌های تکمیل‌شده: ۴ از ۴", substring = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("این صفحه فقط پیش‌نمایش QA است؛ Pilot Pack، Release v0.37، Room v5، Progress، Resume و وضعیت مهارت‌ها را تغییر نمی‌دهد.")
+            .performScrollTo().assertIsDisplayed()
+    }
+
     @Test
     fun page96SubtractionIntroducesMinusAfterTheRemovalModel() {
         composeRule.setContent { MaterialTheme { Surface { World3Page96SubtractionVerticalSliceScreen(onExit = {}) } } }
@@ -64,6 +87,28 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("۸ − ۳ = ؟").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
+    }
+
+
+    @Test
+    fun page96CompletesAllFourSubtractionCandidatesBeforeEvidenceReview() {
+        composeRule.setContent { MaterialTheme { Surface { World3Page96SubtractionVerticalSliceScreen(onExit = {}) } } }
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
+        composeRule.onNodeWithText("تمرین برداشتن مهره‌های واقعی را انجام دادم").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
+
+        val removedCounts = listOf(2, 3, 2, 4)
+        repeat(4) { index ->
+            repeat(removedCounts[index]) {
+                composeRule.onNodeWithContentDescription("برداشتن مهرهٔ شماره ۱").performScrollTo().performClick()
+            }
+            composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
+            composeRule.onNodeWithText("درست است؛ تعداد باقی‌مانده را شمردی.").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
+        }
+
+        composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("فعالیت‌های تکمیل‌شده: ۴ از ۴", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -115,7 +160,34 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۷").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۲ ستون ۶").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۴ ستون ۵").performScrollTo().performClick()
-        composeRule.onNodeWithText("درست است؛ خانه‌ها در همان ردیف و با فاصلهٔ برابر در سوی دیگر محور قرار گرفتند.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
+
+    @Test
+    fun page98CompletesAllFourCandidateReflectionsAndReviewsEvidence() {
+        composeRule.setContent { MaterialTheme { Surface { World3Page98StencilSymmetryVerticalSliceScreen(onExit = {}) } } }
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
+        composeRule.onNodeWithText("تمرین تا کردن کاغذ و شابلون را انجام دادم").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
+
+        val expectedByTask = listOf(
+            listOf("سطر ۱ ستون ۷", "سطر ۲ ستون ۶", "سطر ۴ ستون ۵"),
+            listOf("سطر ۱ ستون ۶", "سطر ۳ ستون ۷", "سطر ۵ ستون ۶", "سطر ۶ ستون ۵"),
+            listOf("سطر ۱ ستون ۵", "سطر ۲ ستون ۷", "سطر ۳ ستون ۶", "سطر ۴ ستون ۵", "سطر ۶ ستون ۷"),
+            listOf("سطر ۱ ستون ۷", "سطر ۲ ستون ۵", "سطر ۴ ستون ۶", "سطر ۵ ستون ۷", "سطر ۶ ستون ۵"),
+        )
+        expectedByTask.forEachIndexed { index, cells ->
+            composeRule.onNodeWithText("مرحلهٔ ${(index + 3).toPersianDigits()} از ۷").assertIsDisplayed()
+            cells.forEach { coordinates ->
+                composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، $coordinates").performScrollTo().performClick()
+            }
+            composeRule.onNodeWithText("آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
+        }
+        composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("نقش‌های تکمیل‌شده: ۴ از ۴", substring = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("محور عمودی همچنان فرض طراحی اولیه است؛ پیش از تأیید محتوا باید با PDF رسمی و آموزگار تطبیق شود.")
+            .performScrollTo().assertIsDisplayed()
+    }
     }
 }
