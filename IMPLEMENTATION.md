@@ -139,3 +139,20 @@
 - منبع، چاپ و Page Locator: `docs/product/MA-02-Source-Coverage-Register-FA-v0.4.md` و `docs/product/references/SOURCE_REGISTER_FA.md`
 - قرارداد Activity/StageMap: `contracts/activity.schema.json` و `contracts/lesson-stage-map.schema.json`
 - Pilot Pack تنها: `android/app/src/main/assets/pilot_pack_01.sample.json`
+
+## 8. آخرین تحویل Section 15 — ۹ دسامبر ۲۰۲۶
+
+- دو کاربرگ مستقل چاپ‌پذیر A4 برای صفحه‌های ۱۰۰ و ۱۰۱ در `docs/curriculum/vertical_slices/world-3-section-15/printables/draft-independent/` اضافه شده‌اند.
+- p100: مجموعهٔ ۱۷تایی برای مقایسهٔ دسته‌بندی با هدف ۴ و ۵، با قاب جدا برای دسته‌های کامل و باقی‌مانده.
+- p101: قاب سه بستهٔ ده‌واحدی، ناحیهٔ مستقل باقی‌مانده و چک‌لیست مشاهدهٔ کیفی آموزگار؛ مواد واقعی چینه/چوب‌بستنی همچنان اصل تجربه‌اند.
+- این فایل‌ها مستقل، Draft و غیرمرتبط با بازسازی صفحهٔ کتاب‌اند. PDF رسمی چاپ ۱۴۰۵ و تأیید آموزگار پیش‌نیاز استفاده/انتشار است.
+- هیچ کد Android، Pilot Pack، Activity، Attempt، Progress، Renderer، Room v5 یا Release تغییر نکرده است.
+- آخرین بررسی Run #1007: Contracts PASS؛ Android main job PASS؛ job مستقل Emulator هنوز In progress و لاگ آن از GitHub با 404 قابل دریافت نبود. هیچ نتیجهٔ نهایی Emulator ادعا نمی‌شود.
+
+### Next actions
+
+1. نتیجهٔ نهایی job `room-instrumentation` در Run #1007 را از GitHub Actions بررسی کن؛ تا خروجی صریح موفقیت، PASS اعلام نکن.
+2. PDF رسمی چاپ ۱۴۰۵ را بازیابی و تصاویر صفحات ۹۹ تا ۱۰۵ را با StageMapها تطبیق بده؛ اگر فایل در دسترس نیست، این گیت را باز نگه دار.
+3. دو کاربرگ مستقل p100/p101 را با آموزگار از نظر صحت آموزشی، زمان اجرا، خوانایی چاپ و دسترس‌پذیری بازبینی کن؛ پس از اصلاح، آزمون کاربردپذیری با کودک و ثبت شواهد کیفی انجام شود.
+4. تنها پس از Source Trace و تأیید آموزگار، نسخهٔ منطبق و نهایی را بساز؛ Candidateها همچنان خارج از Pilot/Runtime بمانند.
+5. سپس سراغ صفحهٔ ۱۰۲ (جدول ده‌تایی/یکی) برو؛ جهت ستون‌ها و بازنمایی‌ها را از تصویر رسمی بخوان، نه حدس RTL.
