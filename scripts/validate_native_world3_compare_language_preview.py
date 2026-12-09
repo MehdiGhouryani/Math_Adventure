@@ -106,6 +106,7 @@ def main() -> None:
     for token in (
         "offlineHandsOnStageMustBeAcknowledgedBeforeDigitalComparison",
         "page79ComparesBothDirectionsAndEqualityWithVerbalChoicesOnly",
+        "incompletePairingCannotBeSubmittedAndAnUndonePairCanBeRebuilt",
         "progressiveHintsAppearOnRequestAndDoNotUnlockAnUnfinishedComparison",
     ):
         assert token in test, f"Compose QA test missing {token}"
