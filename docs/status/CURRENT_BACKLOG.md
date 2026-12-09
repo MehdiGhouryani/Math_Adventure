@@ -481,3 +481,13 @@ scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم 
 
 **گام بعدی صفحه‌محور:** پس از PASS دستگاهی صفحهٔ ۸۰، به صفحهٔ ۸۱ «ساخت عدد ۹ با ۵+۴ و اتصال مقدار به رقم ۹» می‌رویم؛ سپس صفحهٔ ۸۲ نماد `<` را پس از تجربه و > تمرین می‌کند. ترتیب چاپی حفظ می‌شود و هیچ Activity Draft وارد Pilot Pack نمی‌شود.
 
+## Section 12 — پیش‌نمایش هفت‌مرحله‌ای صفحهٔ ۸۱ و ساخت عدد ۹ — ۹ دسامبر ۲۰۲۶
+
+- برش `g1-world3-number-nine-001` در Candidate و StageMap حفظ شد؛ چهار Activity موجود به صفحهٔ ۸۱ وصل‌اند و هر چهار مورد همچنان `design_draft_not_for_production` هستند.
+- پیش‌نمایش Compose QA از Rendererهای بومی استفاده می‌کند: `CombineGroupsBoard` برای ۵+۴، `CountTotal` و `NumberOptions` برای شبکهٔ نه‌برگی و رقم ۹، و `CountSequence` برای لمس یکتای نه برگ.
+- تمرین شمارش نه‌شیء، Undo و شروع دوباره را تا پیش از تکمیل فراهم می‌کند؛ انتقال نزدیک با ۴+۵ انجام می‌شود. هیچ کامپوننت موازی یا مسیر Runtime جدیدی برای ذخیرهٔ Attempt اضافه نشده است.
+- مسیر ناوبری صرفاً QA است؛ Home/Pilot/Release، Pack فعال، Room v5، ۷ درس/۴۱ Activity/۴۹ Stage، Progress و Resume ثابت‌اند.
+- تطبیق تصویری PDF چاپ ۱۴۰۵/راهنمای آموزگار برای p81 هنوز باز است؛ StageMap و Candidate تأیید آموزشی نشده‌اند. Validator اختصاصی به Contracts افزوده شده؛ Compose/Emulator روی آخرین SHA باید PASS شود.
+
+**گام بعدی صفحه‌محور:** پس از PASS دستگاهی صفحهٔ ۸۱، صفحهٔ ۸۲ معرفی `<` را پس از تجربهٔ واژگانی و نماد `>` تکمیل می‌کند. ترتیب چاپی حفظ می‌شود و هیچ Activity Draft وارد Pilot Pack نمی‌شود.
+
