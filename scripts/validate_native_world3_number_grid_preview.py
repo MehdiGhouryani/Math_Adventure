@@ -12,6 +12,7 @@ CANDIDATES = LESSON / "ACTIVITY_CANDIDATES_V0.1.json"
 STAGE_MAP = LESSON / "STAGE_MAP_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/World3NumberGridNineVerticalSliceScreen.kt"
+RENDERER = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/ActivityPromptRenderer.kt"
 NAV = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt"
 TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/World3NumberGridNineVerticalSliceScreenTest.kt"
 WORKFLOW = ROOT / ".github/workflows/contracts.yml"
@@ -87,6 +88,7 @@ def main() -> None:
     stage_map = load(STAGE_MAP)
     pack = load(PACK)
     screen = SCREEN.read_text(encoding="utf-8")
+    renderer = RENDERER.read_text(encoding="utf-8")
     nav = NAV.read_text(encoding="utf-8")
     test = TEST.read_text(encoding="utf-8")
     workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -175,13 +177,14 @@ def main() -> None:
         "WORLD3_NUMBER_GRID_STAGE_COUNT = 7",
         "ActivityPrompt.NumberGridComplete(",
         "ActivityPromptRenderer(",
-        "NumberGridCompleteBoard",
         "evaluateSelectedTotal",
         "NumberGridEvidenceStage(",
         "Room v5",
     ):
         if token not in screen:
             fail("native page 83 screen missing " + token)
+    if "NumberGridCompleteBoard(" not in renderer:
+        fail("native ActivityPromptRenderer is not wired to NumberGridCompleteBoard")
     if any(token in screen for token in ("MathAdventureDatabase", "PilotProgressRepository", "androidx.room")):
         fail("QA preview must not write Room or Pilot Progress")
 
