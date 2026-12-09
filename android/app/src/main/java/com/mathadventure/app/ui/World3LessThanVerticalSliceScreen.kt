@@ -111,7 +111,7 @@ internal fun World3LessThanVerticalSliceScreen(onExit: () -> Unit) {
     }
 
     LessonStageScaffold(
-        lessonTitle = "نشانهٔ کوچک‌تر از را کشف کن",
+        lessonTitle = "مقایسهٔ مقدارها از چپ به راست",
         stageIndex = stageIndex,
         stageCount = WORLD3_LESS_THAN_STAGE_COUNT,
         stageTitle = stageTitle,
