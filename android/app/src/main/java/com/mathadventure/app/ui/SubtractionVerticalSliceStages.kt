@@ -111,7 +111,7 @@ internal fun SubtractionVisualModelStageContent(
         onChoose = onChoose,
     )
     when {
-        answer == 2 -> FeedbackNotice("آفرین؛ دو مهره در سینی باقی مانده است.", success = true)
+        answer == 2 -> FeedbackNotice("دو مهره در سینی باقی مانده است.", success = true)
         answer > 0 -> FeedbackNotice("فقط مهره‌های بخش «باقی‌مانده» را بشمار.", success = false)
     }
     if (wrongAttempts > 0) {

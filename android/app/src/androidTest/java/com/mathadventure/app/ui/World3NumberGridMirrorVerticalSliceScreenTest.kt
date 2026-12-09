@@ -37,7 +37,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
         composeRule.onNodeWithText("تمرین تا کردن کاغذ را انجام دادم").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۱")
+        composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۳")
             .performScrollTo().assertIsDisplayed()
     }
 
@@ -141,10 +141,10 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
         enterFirstMirrorTask()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
-        composeRule.onNodeWithText("هر خانه را در همان ستون و در فاصلهٔ برابر از خط افقی پیدا کن.")
+        composeRule.onNodeWithText("برای هر خانه، فاصله‌اش تا خط میانی را ببین.")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
-        composeRule.onNodeWithText("ردیف متناظر به همان اندازه در سوی دیگر محور قرار دارد؛ خانه‌های کناری را با محور اشتباه نگیر.")
+        composeRule.onNodeWithText("جفت آن در همان ستون و با فاصلهٔ برابر در سوی دیگر قرار می‌گیرد.")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
     }

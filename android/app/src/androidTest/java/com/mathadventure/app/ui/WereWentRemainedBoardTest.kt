@@ -67,7 +67,7 @@ class WereWentRemainedBoardTest {
         composeRule.onNodeWithContentDescription("ثبت عدد ۵").performScrollTo().performClick()
         composeRule.onNodeWithText("۸ − ۳ = ۵").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription("ثبت عبارت تفریق").performScrollTo().assertIsEnabled()
+        composeRule.onNodeWithText("ثبت عبارت تفریق").performScrollTo().assertIsEnabled()
         composeRule.onNodeWithText("ثبت عبارت تفریق").performScrollTo().performClick()
 
         composeRule.runOnIdle {

@@ -131,8 +131,7 @@ internal fun World3NumberGridMirrorVerticalSliceScreen(onExit: () -> Unit) {
     val currentTask = world3SymmetryTasks.getOrNull(stageIndex - 3)
     val currentResult = currentTask?.let { evaluateUniqueTouchSet(it.expectedCells, selectedCellIds) }
     val currentTaskComplete = currentTask != null &&
-        currentResult == EvaluationResult.CORRECT &&
-        currentTask.activityId in completedIds
+        currentResult == EvaluationResult.CORRECT
 
     val stageTitle = when (stageIndex) {
         1 -> "داستان و زمینه‌سازی"

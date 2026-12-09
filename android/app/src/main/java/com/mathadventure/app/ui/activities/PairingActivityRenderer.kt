@@ -63,8 +63,8 @@ internal fun PairingBoard(
 ) {
     val key = "$leftCount:$rightCount"
     val restoredParts = initialDraft.orEmpty().split('#', limit = 2)
-    var encodedPairs by rememberSaveable(key, initialDraft) { mutableStateOf(restoredParts.getOrNull(1).orEmpty()) }
-    var selectedLeft by rememberSaveable(key, initialDraft) { mutableStateOf(restoredParts.firstOrNull()?.toIntOrNull() ?: -1) }
+    var encodedPairs by rememberSaveable(key) { mutableStateOf(restoredParts.getOrNull(1).orEmpty()) }
+    var selectedLeft by rememberSaveable(key) { mutableStateOf(restoredParts.firstOrNull()?.toIntOrNull() ?: -1) }
     val usedLeft = mutableSetOf<Int>()
     val usedRight = mutableSetOf<Int>()
     val pairs = encodedPairs.split(';').mapNotNull { token ->

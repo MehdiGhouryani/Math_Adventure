@@ -290,7 +290,7 @@ private fun GreenGridActivityStage(
         onInteractionDraftChanged = onDraftChanged,
         visualFirst = visualFirst,
     )
-    if (answer == task.expected) FeedbackNotice("آفرین؛ جای خانه‌های سبز را به همان ترتیب ادامه دادی.", success = true)
+    if (answer == task.expected) FeedbackNotice("درست است؛ جای خانه‌های سبز را به همان ترتیب ادامه دادی.", success = true)
     else if (answer != null) FeedbackNotice("ترتیب را از ستون اول دوباره بخوان؛ انتخاب‌ها باید از چپ به راست باشند.", success = false)
     OutlinedButton(onClick = onHint, enabled = answer != task.expected && hintLevel < 2, modifier = Modifier.fillMaxWidth().height(48.dp)) {
         Text(if (hintLevel == 0) "راهنمایی می‌خواهم" else if (hintLevel == 1) "راهنمایی بیشتر" else "همهٔ راهنماها نمایش داده شد")
