@@ -286,3 +286,10 @@
 - هر دو کاربرگ p107 و p108 در Asset Manifest، Asset/Component Plan، Section16 README و نمایهٔ Curriculum ثبت شده‌اند. Draft و خارج از Pilot/Runtime/Release.
 - Source review صفحات ۱۰۶–۱۱۲ و Map/Graph conflicts در Section16 مستند است؛ PDF رسمی/راهنمای معلم و تأیید آموزگار همچنان Gate باز هستند. صفحهٔ ۱۰۶ تا مشاهدهٔ مستقیم PDF نامعلوم باقی می‌ماند.
 - هیچ Android code، Activity، StageMap، Renderer، Attempt، Progress، Room v5 یا Release در این دور تغییر نکرده است.
+
+### تکمیل مستقل p109-A در Section16
+
+- کاربرگ مستقل A4 تقارن محوری با شبکهٔ ۱۰×۱۰ و نیمهٔ مرجع تألیفی اضافه شده است: `docs/curriculum/vertical_slices/world-4-section-16/printables/draft-independent/p109-mirror-symmetry-independent.html`.
+- کودک خانه‌های متناظر را با فاصلهٔ افقی برابر از محور میانی کامل می‌کند. این تمرین بازسازی صفحهٔ کتاب نیست و در Manifest/README/Asset Plan ثبت شده است.
+- p109-B (جدول منطقی ۹×۹) هنوز بدون قانون یا پاسخ‌نامه باقی می‌ماند؛ قانون Sudoku/ناحیه‌بندی متعارف فرض نمی‌شود تا PDF رسمی و راهنمای معلم دیده شوند.
+- کاربرگ‌های p107، p108 و p109-A مستقل و Draft هستند. هیچ Activity، StageMap، Renderer، Pilot/Runtime، Attempt، Progress، Room v5 یا Release تغییر نکرده است.
