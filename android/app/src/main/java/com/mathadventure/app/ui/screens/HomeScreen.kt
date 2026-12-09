@@ -190,7 +190,7 @@ internal fun HomeScreen(
                     Text("یک دنیای تازه برای کشف کردن!", color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
                 }
                 Surface(color = AdventurePalette.surface, shape = CircleShape, border = BorderStroke(1.dp, AdventurePalette.border)) {
-                    Text("✦", modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), color = AdventurePalette.orange, fontSize = 23.sp)
+                    Text("✦", modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp).clearAndSetSemantics { }, color = AdventurePalette.orange, fontSize = 23.sp)
                 }
             }
 

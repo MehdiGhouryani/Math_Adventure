@@ -2324,6 +2324,8 @@ class DomainActivityBoardsTest {
             }
         }
 
+        composeRule.onAllNodesWithText("✦").assertCountEquals(0)
+
         composeRule.onNodeWithText("شروع ماجراجویی")
             .performScrollTo()
             .assertIsEnabled()
