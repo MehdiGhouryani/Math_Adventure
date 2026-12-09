@@ -126,7 +126,7 @@ def main() -> None:
     assert "navController.navigate(AppRoute.WORLD3_GREATER_THAN_VERTICAL_SLICE)" not in nav
     home = nav.split("composable(AppRoute.HOME)", 1)[1].split("composable(AppRoute.LESSON_INTRO)", 1)[0]
     assert "WORLD3_GREATER_THAN_VERTICAL_SLICE" not in home
-    assert '"g1-world3-greater-than-001"' in art
+    assert '"g1-compare-sets-001" -> LessonSceneArtwork' in art
 
     for token in (
         "offlineHandsOnMustBeAcknowledgedBeforeTheVisualModel",
