@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — ۹ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
-**HEAD مستندات:** `f4556a63ca50dc0ff88fdf342877229251143b2c` · **SHA کد پیاده‌سازی:** `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
+**شاخهٔ مستندات:** `main` · **SHA کد پیاده‌سازی:** `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
 **دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.
