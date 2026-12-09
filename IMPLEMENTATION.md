@@ -2,9 +2,9 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۱:۳۷ UTC  
+> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۱:۳۹ UTC  
 > آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main`: `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` (محور p109 در مرکز ستون ششم؛ Validator آن به Contracts متصل و PASS شده است)  
+> HEAD شاخهٔ `main`: `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` (صرفاً مستندسازی وضعیت)؛ آخرین SHA فنی: `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` (اصلاح محور p109؛ Contracts و Android main PASS)  
 > خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -44,7 +44,7 @@
 
 ## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۱:۳۷ UTC
 
-**HEAD فعلی:** `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c`؛ آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است. commit فعلی فقط هندسهٔ کاربرگ مستقل p109 و کنترل Validator آن را اصلاح می‌کند؛ Runtime تغییر نکرده است.
+**HEAD فعلی:** `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` است و فقط `IMPLEMENTATION.md` را به‌روزرسانی می‌کند. آخرین SHA فنی بررسی‌شده `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` است؛ آن commit فقط هندسهٔ کاربرگ مستقل p109 و کنترل Validator آن را اصلاح کرد. آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
@@ -52,6 +52,7 @@
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Android main job | **PASS**؛ lint، compile/assemble، APKها و ثبت Snapshotهای Room | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | room-instrumentation | **In progress**؛ Emulator و AndroidJUnitRunner در مرحلهٔ اجرای مجموعهٔ تست‌ها هستند؛ PASS نهایی هنوز ثبت نشده | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
 | `44a505623fec0fd447fbaba6a16b5084a27c3b02` | room-instrumentation در اجرای قدیمی‌تر | **In progress** در آخرین بررسی؛ این SHA کد اپ یکسان دارد اما اصلاح Draft p109 را شامل نمی‌شود | [Android Run 48399250048](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48399250048) |
+| `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` | Contracts / repository checks | **In progress**؛ commit مستنداتی بعد از snapshot فنی | [Run 48411493637](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48411493637) |
 
 ### جزئیات Android روی HEAD فعلی
 
@@ -300,7 +301,7 @@
 
 ### 15.1 وضعیت فعلی اجرای Emulator
 
-- روی HEAD فعلی `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c`، Contracts Run `48410473728` با **PASS** بسته شده است.
+- آخرین SHA فنی `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c`، Contracts Run `48410473728` را با **PASS** گرفته است. HEAD فعلی `c486e27...` فقط مستندات را به‌روز کرده و Contracts Run `48411493637` برای آن در حال اجراست.
 - Android Run `48410473752` روی همین SHA دو job مستقل دارد. Job `android` با Success تمام شده است: lint، compile/assemble تست‌ها و APKهای Debug/unsigned Release و تولید/ثبت Snapshotهای Room همگی موفق بوده‌اند.
 - Artifact `math-adventure-android-apks` برای همان Run موجود است. این بسته، APKهای Debug و unsigned Release و فایل‌های SHA-256 آن‌ها را نگه می‌دارد؛ unsigned Release به معنی نسخهٔ امضاشده/انتشارشده نیست.
 - Job `room-instrumentation` با شناسهٔ `148685578947` در آخرین بررسی در حال اجرای تست‌های Room، Compose و accessibility روی Emulator بوده است. گام اجرای AndroidJUnitRunner هنوز پایان نیافته و گزارش نهایی/خلاصهٔ `OK (193 tests)` وجود ندارد.
@@ -318,7 +319,7 @@
 
 ### 15.3 مرز تغییر این commit
 
-- سقف زمانی اجرای تست Emulator، فیلتر اجرای Android CI برای تغییرات صرفاً مستنداتی، اصلاح هندسی Draft p109، اصلاح Source Notes و اتصال Validator مستقل Section16 به Contracts ثبت شده‌اند. آخرین HEAD در ۹ دسامبر ۲۰۲۶، commit `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` است؛ Contracts PASS و Android main PASS هستند، اما Emulator در آخرین بررسی هنوز In progress بوده است.
+- سقف زمانی اجرای تست Emulator، فیلتر اجرای Android CI برای تغییرات صرفاً مستنداتی، اصلاح هندسی Draft p109، اصلاح Source Notes و اتصال Validator مستقل Section16 به Contracts ثبت شده‌اند. HEAD مستنداتی فعلی `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` است؛ آخرین SHA فنی `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` در Contracts و Android main موفق بوده، اما Emulator در آخرین بررسی In progress بوده است.
 - منطق اپ، Activityهای فعال، Rendererها، Pilot Pack، Room v5، Progress، Resume، دادهٔ کودک و محتوای Released تغییر نکرده‌اند؛ اصلاح p109 صرفاً در یک کاربرگ مستقل Draft و اسناد آن است.
 - بازبینی ساختاری مستقل (بدون ادعای Source Trace رسمی): p107 دارای دو گروه پنج‌تایی و ۹ جایگاه یکی؛ p108 دو توالی ۰ تا ۱۹؛ p109 شبکهٔ ۱۱×۱۰ با محور دقیقاً مرکزی در ستون ششم و پنج ستون در هر سو؛ p110 دو تکیه‌گاه پنج‌تایی و چهار جایگاه انگشت برای هر جمع‌شونده؛ p111 ده مدل یک‌ده‌تایی+۰ تا ۹ یکی که با پاسخ‌نامهٔ آموزگار تطبیق داده شد؛ p112-A یازده کارت/جایگاه دور صفحه و محور ۰ تا ۱۲؛ p112-B دو میله با انتهای نیمه‌پوشیده و واحدهای هم‌اندازه. این کنترل ساختار/حساب است، نه تأیید منبع یا کیفیت چاپ.
 - Validator ساختاری `scripts/validate_world4_section16_printables.py` اکنون به Workflow Contracts متصل شده است تا ظرفیت چوب‌خط، محور ۰–۱۹، محور تقارن، مدل‌های ده‌تایی/یکی، کلید پاسخ، صفحهٔ ساعت و واحد نیمه‌پوشیده را در هر تغییر کنترل کند. نتیجهٔ آن فقط کنترل داخلی است و جای Source Trace/تأیید آموزگار را نمی‌گیرد.
