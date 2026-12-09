@@ -104,8 +104,8 @@ private val world3CompareTasks = listOf(
 )
 
 private val world3CompareRelations = listOf(
-    "left_more" to "گروه چپ بیشتر است",
-    "right_more" to "گروه راست بیشتر است",
+    "left_more" to "گروه چپ بیشتر و گروه راست کمتر است",
+    "right_more" to "گروه راست بیشتر و گروه چپ کمتر است",
     "equal" to "دو گروه برابرند",
 )
 
