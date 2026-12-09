@@ -123,3 +123,12 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - Section 14 pages 93 and 94 have Candidate/StageMap design records and content validators. Native Compose previews are **not yet implemented** in the reviewed code baseline; do not describe them as completed UI.
 - Candidate/StageMap content for later pages remains design work until native QA, direct source-page review and educator approval are complete.
 - The active Pilot Pack remains 7 lessons / 41 Activities / 49 Stages, Release v0.37, Room v5.
+
+## ورود به جهان ۴ — بخش ۱۶ — 2026-12-09
+
+- [نمایهٔ بخش ۱۶: عددهای ۱۱ تا ۱۹ و محور اعداد](vertical_slices/world-4-section-16/README.md) — صفحات چاپی ۱۰۶ تا ۱۱۲؛ مرز Sliceهای نامزد، وضعیت منبع و اختلاف Map/Graph.
+- [ممیزی صفحه‌به‌صفحهٔ منبع بخش ۱۶](vertical_slices/world-4-section-16/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md) — ۸ Slice نامزد در صفحات ۱۰۷ تا ۱۱۲؛ محتوای p106 تا مشاهدهٔ مستقیم PDF نامعلوم نگه داشته شده است.
+- [برنامهٔ دارایی و کامپوننت بخش ۱۶](vertical_slices/world-4-section-16/ASSET_AND_COMPONENT_PLAN_V0.1_FA.md) — مرز بازاستفاده/چاپ و گیت‌های پیش از تولید.
+- [کاربرگ مستقل p107: چوب‌خط تا ده‌تایی و یکی](vertical_slices/world-4-section-16/printables/draft-independent/p107-tally-to-ten-independent.html) — ابزار تألیفی Draft؛ صفحهٔ کتاب را بازسازی نمی‌کند.
+
+تطبیق PDF رسمی چاپ ۱۴۰۵، تصمیم متخصص دربارهٔ چرخهٔ CNT-006/NUM-008 و رفع اختلاف Curriculum Map/Skill Graph پیش از ایجاد Lesson Candidate/StageMap لازم است. هیچ محتوای Section16 به Pilot/Runtime متصل نشده است.
