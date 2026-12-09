@@ -1,3 +1,13 @@
+## 2026-12-10 — Home accessibility hardening
+
+### Added
+- Compose instrumentation coverage for Home at 320dp, RTL and 2.0x font scale. The test exercises the primary start action, learning map and review entry, and requires navigation touch targets to remain at least 48dp.
+- Android instrumentation suite exact-count guard increased from 193 to 194 to account for the added test; output continues to stream to the live Actions log and report artifact.
+
+### Preserved
+- No Pilot Pack, active Activity, renderer, Room schema, Progress, Resume or Release behavior changed.
+- Section 16 printables remain independent Draft assets; no unverified curriculum content was promoted into the app.
+
 ## 2026-12-09 — Section 14 native QA
 
 ### Added
