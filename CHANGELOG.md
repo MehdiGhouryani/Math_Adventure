@@ -1,17 +1,24 @@
 ## 2026-12-09
 
 ### Added
-- Two native QA-only learning paths for printed page 84: number-column height comparison and non-standard length measurement.
-- Seven-stage flow per path, explicit concept rule, hands-on acknowledgement, progressive hints, feedback and local evidence review.
-- Four Compose tests covering both paths and their completion gates; dedicated Candidate-to-UI/source-isolation validator.
+- Native QA-only seven-stage previews for Grade 1 printed page 84: number-column comparison (CMP-001) and non-standard length measurement (MEA-002).
+- Native QA-only seven-stage preview for page 86 finger addition: 2+1 visual model first, then +/=, guided practice 4+2 and transfer 5+3; existing FingerAdditionBoard reused.
+- Native QA-only seven-stage preview for page 87 tally addition: one shared tally across two groups, progressive tasks 4+5, 3+4, 5+2 and 3+5; existing DataGridBoard combined-tally modes reused.
+- Compose regression tests and dedicated native Candidate/StageMap/Runtime-isolation validators for pages 84, 86 and 87.
+- Page 86/87 QA documentation and current Grade 1 status/backlog updates.
 
 ### Fixed
-- Page 83 validator now checks the schema's `numeric_value` answer contract and the correct renderer boundary; unrelated screen assertions were removed.
-- Page 84 Candidate component traces now reference the actual Compose UI components.
-- Removed an invalid Compose `weight` import before the latest Android build.
+- Page 83 validator uses the schema's numeric_value answer contract and checks board wiring at the renderer boundary.
+- Page 84 Candidate component traces match the native boards and Stage 4 rules are shown before guided tasks.
+- Page 86 Candidate/StageMap component traces reflect actual UI controls.
+- Page 87 Candidate/StageMap component traces reflect DataGridBoard, TallyResult, the native Hint button and FeedbackNotice.
+- Removed an invalid Compose weight import before the page 84 build rerun.
 
 ### Preserved
-- No changes to active Pilot Pack, Release v0.37, 41 runtime Activities, Progress, Resume or Room v5. All page 84 Candidate content remains Draft-only.
+- All new pages are QA-only and remain design_draft_not_for_production; no new Candidate enters Home, Pilot Pack or active Runtime.
+- Physical number-bond practice (NUM-007) on page 87 remains separate from digital addition/equality scoring; it creates no digital Attempt or mastery.
+- Active Pilot Pack v0.37, 7 lessons / 41 Activities / 49 Stages, Room v5, Progress and Resume remain unchanged.
+
 
 ## ردیابی صفحه‌به‌صفحهٔ World 2 Section 6 — 2026-12-06
 
