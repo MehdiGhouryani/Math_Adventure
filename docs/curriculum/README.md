@@ -134,3 +134,5 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 تطبیق PDF رسمی چاپ ۱۴۰۵، تصمیم متخصص دربارهٔ چرخهٔ CNT-006/NUM-008 و رفع اختلاف Curriculum Map/Skill Graph پیش از ایجاد Lesson Candidate/StageMap لازم است. هیچ محتوای Section16 به Pilot/Runtime متصل نشده است.
 
 - [کاربرگ مستقل p108: محور ۰ تا ۱۹](vertical_slices/world-4-section-16/printables/draft-independent/p108-number-line-0-19-independent.html) — تمرین تألیفی گام‌های یکی‌یکی؛ جدا از Slice چوب‌خط/ده‌تایی p107.
+
+- [کاربرگ مستقل p109-A: تقارن](vertical_slices/world-4-section-16/printables/draft-independent/p109-mirror-symmetry-independent.html) — شبکهٔ ۱۰×۱۰ تألیفی؛ جدول منطقی ۹×۹ بخش ۱۰۹-B تا تأیید قانون در PDF رسمی ساخته نمی‌شود.
