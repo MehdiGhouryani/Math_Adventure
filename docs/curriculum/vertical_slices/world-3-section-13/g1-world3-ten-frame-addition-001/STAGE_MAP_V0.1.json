@@ -112,8 +112,7 @@
       "experienceFa": "برد ده‌خانه‌ای را در دو قاب پنج‌خانه‌ای نمایش می‌دهد. مقدار نخست آبی است و مقدار دوم بلافاصله پس از آن سبز می‌شود؛ هیچ خانهٔ خالی میان دو مقدار نیست.",
       "components": [
         "TenFrameAdditionBoard",
-        "TenFrameHalf",
-        "AnswerOptions"
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -158,9 +157,8 @@
       "experienceFa": "دو قاب پنج‌خانه‌ای رنگ‌شده می‌مانند و عبارت عددی با جای خالی حاصل نمایش داده می‌شود.",
       "components": [
         "TenFrameAdditionBoard",
-        "PlusSymbol",
-        "EqualsSymbol",
-        "AnswerOptions"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -207,9 +205,8 @@
       "experienceFa": "دو قاب پنج‌خانه‌ای کاملاً رنگ می‌شوند؛ کودک همهٔ ده خانه را می‌بیند و حاصل را انتخاب می‌کند.",
       "components": [
         "TenFrameAdditionBoard",
-        "AnswerOptions",
-        "HintPanel",
-        "FeedbackPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -259,7 +256,9 @@
       "components": [
         "TenFrameAdditionBoard",
         "PhysicalTenNumberWriting",
-        "EducatorPrompt"
+        "EducatorPrompt",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
