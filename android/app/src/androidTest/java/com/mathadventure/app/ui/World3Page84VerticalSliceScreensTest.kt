@@ -46,6 +46,8 @@ class World3Page84VerticalSliceScreensTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("از یک خط پایین بشمار؛ ستونی که مربع‌های بیشتری دارد بلندتر است.")
+            .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithContentDescription("پاسخ عدد ۷").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
@@ -111,6 +113,8 @@ class World3Page84VerticalSliceScreensTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("واحدها باید هم‌اندازه و چسبیده باشند؛ واحد کوچک‌تر، تعداد بیشتری می‌خواهد.")
+            .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("۸").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
