@@ -613,7 +613,7 @@
 ## 2026-12-09 — Section 16 p109-A independent symmetry worksheet
 
 ### Added
-- Added an independent 10×10 mirror-symmetry worksheet with an original half-pattern and central axis; children complete matching cells at equal horizontal distances.
+- Added an independent 11-column × 10-row mirror-symmetry worksheet with five columns on each side of a central axis; a later geometry audit corrected the grid width to guarantee equal mirror positions.
 - Registered the p109-A worksheet in the Section 16 asset manifest and linked/documented it in the section README, asset/component plan and curriculum index.
 - Kept p109-A symmetry separate from p109-B “magic grid” (9×9).
 

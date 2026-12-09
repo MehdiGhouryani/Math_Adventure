@@ -135,7 +135,7 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 
 - [کاربرگ مستقل p108: محور ۰ تا ۱۹](vertical_slices/world-4-section-16/printables/draft-independent/p108-number-line-0-19-independent.html) — تمرین تألیفی گام‌های یکی‌یکی؛ جدا از Slice چوب‌خط/ده‌تایی p107.
 
-- [کاربرگ مستقل p109-A: تقارن](vertical_slices/world-4-section-16/printables/draft-independent/p109-mirror-symmetry-independent.html) — شبکهٔ ۱۰×۱۰ تألیفی؛ جدول منطقی ۹×۹ بخش ۱۰۹-B تا تأیید قانون در PDF رسمی ساخته نمی‌شود.
+- [کاربرگ مستقل p109-A: تقارن](vertical_slices/world-4-section-16/printables/draft-independent/p109-mirror-symmetry-independent.html) — شبکهٔ ۱۱×۱۰ تألیفی؛ جدول منطقی ۹×۹ بخش ۱۰۹-B تا تأیید قانون در PDF رسمی ساخته نمی‌شود.
 
 - [کاربرگ مستقل p110: جمع با پنج روی شانه](vertical_slices/world-4-section-16/printables/draft-independent/p110-five-on-shoulder-independent.html) — دو تکیه‌گاه پنج‌تایی و انگشت‌های باقی‌مانده؛ تمرین تألیفی Draft با زوج‌های منتخب آموزگار.
 
