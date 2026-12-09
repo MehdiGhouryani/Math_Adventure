@@ -109,6 +109,26 @@ class World3GreaterThanVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
     }
 
+
+    @Test
+    fun changingFromEqualityReviewToGreaterThanResetsTheStageContentScroll() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    World3GreaterThanVerticalSliceScreen(onExit = {})
+                }
+            }
+        }
+
+        enterVisualModelAndIdentifyLargerGroup()
+        composeRule.onNodeWithContentDescription("نماد مساوی").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("حالا نشانهٔ > را بشناس").performClick()
+
+        composeRule.onNodeWithText("۵ مهره در سمت چپ و ۳ مهره در سمت راست قرار دارد.")
+            .assertIsDisplayed()
+    }
+
     @Test
     fun twoProgressiveHintsDoNotUnlockAnUnansweredSymbolChoice() {
         composeRule.setContent {
