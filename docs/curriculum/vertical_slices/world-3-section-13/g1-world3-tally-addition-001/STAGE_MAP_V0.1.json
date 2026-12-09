@@ -158,10 +158,10 @@
       "experienceFa": "همان دو گروه و دستهٔ پنج‌تایی باقی می‌مانند؛ عبارت جمع با جای خالی حاصل نمایش داده می‌شود.",
       "components": [
         "DataGridBoard",
-        "PlusSymbol",
-        "EqualsSymbol",
         "TallyGroup",
-        "TallyInput"
+        "TallyInput",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
