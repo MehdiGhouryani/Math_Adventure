@@ -574,3 +574,15 @@
 - The printables use original content and are independent Draft practice material, not reproductions of the textbook page. The secondary page guide is referenced only to understand the page's broad learning targets; the official 1405 PDF and teacher-guide visual check remain release gates.
 - Tree height is explicitly an approximation with non-standard person units; no exact measurement result is asserted.
 - No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed.
+
+## 2026-12-09 — Section 15 page 105 independent ruler worksheet
+
+### Added
+- Added an independent print-ready worksheet with original equal-number dot groups for a triangle, square and rectangle. The child connects matching-number points with a physical ruler, then separately identifies each shape and records its sides and corners.
+- Added a teacher observation checklist that keeps physical tool use, shape recognition and side/corner counting as separate evidence.
+- Registered the worksheet in the Section 15 asset manifest and linked/documented it in the section README, asset/component plan and page-105 lesson design spec.
+
+### Preserved
+- The point locations and labels are independently authored and not copied from the textbook. Official 1405 PDF/teacher-guide verification remains open; the secondary page guide is not treated as an official source.
+- The ruler remains a physical tool; no digital drag/tap simulation replaces its use.
+- No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed.
