@@ -634,3 +634,17 @@
 - All worksheets are original independent Draft practice, not reproductions of C105 pages. Official PDF/teacher-guide verification and educator review remain release gates.
 - Page 106 remains unassigned; page 109-B (9×9 magic grid) remains unbuilt until its exact rule and regions are verified. No assumed Sudoku rule is introduced.
 - No Section 16 Activity, StageMap, Android Runtime, Renderer, Attempt, Progress, Room v5, Pilot Pack or release content changed.
+
+## 2026-12-09 — Section 16 p110–p112 independent worksheets and source refinement
+
+### Added
+- p110: an independent “five on the shoulder” worksheet with two five-anchors, 0–4 leftover fingers per addend, finger-first then ten calculation, and teacher-selected sums 11–14.
+- p111: a ruler-matching worksheet for number cards 10–19 and shuffled one-ten-plus-ones models; added a separate teacher answer key.
+- p112-A: an independent clock-numeral sequence worksheet (12 at top, 1–11 around the face) compared with a linear 0–12 number line; no clock hands or time-reading task.
+- p112-B: an independent non-standard-unit length worksheet; a partially covered endpoint unit is counted.
+- Refined Section16 page-level source notes with details from the secondary page guides and recorded the p112 line range as 0–12. Registered and linked the assets in the manifest, README, asset plan and curriculum index.
+
+### Preserved
+- Every worksheet is independently authored Draft practice material, not a reconstruction of a printed textbook page. Secondary guides are not treated as official C105 source evidence; PDF 1405/teacher-guide visual verification remains open.
+- Page 106 remains unknown; p109-B (9×9 magic grid) remains unbuilt until the actual rule, regions and givens are verified. No default Sudoku rule is assumed.
+- No Android Runtime, Activity, StageMap, Renderer, Attempt, Progress, Room v5, Pilot Pack or release content changed.
