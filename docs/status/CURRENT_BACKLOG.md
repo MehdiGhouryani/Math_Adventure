@@ -491,3 +491,13 @@ scripts/validate_lesson_stage_maps.py اکنون Stage/Activity/Skill را هم 
 
 **گام بعدی صفحه‌محور:** پس از PASS دستگاهی صفحهٔ ۸۱، صفحهٔ ۸۲ معرفی `<` را پس از تجربهٔ واژگانی و نماد `>` تکمیل می‌کند. ترتیب چاپی حفظ می‌شود و هیچ Activity Draft وارد Pilot Pack نمی‌شود.
 
+## Section 12 — پیش‌نمایش هفت‌مرحله‌ای صفحهٔ ۸۲ و معرفی < — ۹ دسامبر ۲۰۲۶
+
+- برش `g1-world3-less-than-001` در Candidate و StageMap حفظ شد؛ چهار Activity با Source Trace صفحهٔ ۸۲ ثبت شده‌اند و همگی `design_draft_not_for_production` / `page_trace_candidate_unverified` باقی می‌مانند.
+- برش Compose از `PairingBoard` برای سه در برابر شش و از `StoryChoiceBoard` برای تمرین‌های نمادی ۴↔۷، ۲↔۸ و ۳↔۵ استفاده می‌کند.
+- مرز آموزشی صریح است: Story، Hands-on و Visual Model هیچ نماد مقایسه‌ای نمایش نمی‌دهند؛ پس از جفت‌سازی و بیان رابطه با واژه‌ها، مرحلهٔ چهارم `<` را در کنار `>` معرفی می‌کند. `≠` در این برش وجود ندارد.
+- Candidate، StageMap، برچسب‌های مهره و Source Trace هم‌راستا شدند؛ مسیر QA از Home/Pilot جداست و هیچ Activity به Pack فعال وارد نشده است. Release v0.37، ۷ درس/۴۱ Activity/۴۹ Stage، Room v5، Progress و Resume ثابت‌اند.
+- Validator اختصاصی صفحهٔ ۸۲ به Contracts افزوده شده است؛ Compose/Emulator و Android CI روی آخرین SHA باید اجرا و تأیید شوند. تطبیق تصویری PDF چاپ ۱۴۰۵/راهنمای آموزگار هنوز باز است.
+
+**گام بعدی صفحه‌محور:** پس از PASS شدن گیت دستگاهی صفحهٔ ۸۲، صفحهٔ ۸۳ (شبکهٔ عددی و تقارن) بر اساس Rendererهای موجود و محدودیت مهارت/صفحه بررسی می‌شود؛ همهٔ کارها تا بازبینی منبع و آموزگار Draft/QA می‌مانند.
+
