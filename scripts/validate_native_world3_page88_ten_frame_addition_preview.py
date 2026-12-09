@@ -149,7 +149,7 @@ def main() -> None:
     if "offline_manipulative" not in str(hands_on.get("interaction", {})):
         fail("Numeral writing must remain offline, not a digital trace attempt")
     transfer = stages[5]
-    if "نوشتن" not in transfer.get("experienceFa", "") or "MA-G1-NUM-006" not in transfer.get("skillIds", []):
+    if not any(term in transfer.get("experienceFa", "") for term in ("نوشتن", "بنویسد", "می‌نویسد")) or "MA-G1-NUM-006" not in transfer.get("skillIds", []):
         fail("Transfer stage must preserve observed physical numeral-writing evidence")
     if "TenFrameAdditionBoard" not in stages[2].get("components", []):
         fail("Visual model Stage must reuse the native ten-frame board")
