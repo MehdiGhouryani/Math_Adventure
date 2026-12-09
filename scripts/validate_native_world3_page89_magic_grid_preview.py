@@ -131,8 +131,8 @@ def main() -> None:
         fail("Each page-89 Activity must map to exactly one Stage")
 
     hands_on = stages[1]
-    if "کارت" not in hands_on.get("experienceFa", "") or "آموزگار" not in hands_on.get("experienceFa", ""):
-        fail("Physical number-card practice must remain outside digital Attempt")
+    if "کارت" not in hands_on.get("experienceFa", "") or "برگه" not in hands_on.get("experienceFa", "") or "آموزگار" not in hands_on.get("evidencePlanFa", ""):
+        fail("Physical number-card practice and educator observation must remain outside digital Attempt")
     if "offline_manipulative" not in str(hands_on.get("interaction", {})):
         fail("Hands-on stage must remain offline")
 
