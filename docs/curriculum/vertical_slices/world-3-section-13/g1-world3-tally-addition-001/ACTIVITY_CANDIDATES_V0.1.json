@@ -13,7 +13,9 @@
         "DataGridBoard",
         "TallyGroup",
         "TallyInput",
-        "TallyResult"
+        "TallyResult",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002"
@@ -102,7 +104,9 @@
         "DataGridBoard",
         "TallyGroup",
         "TallyInput",
-        "TallyResult"
+        "TallyResult",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -192,7 +196,9 @@
         "DataGridBoard",
         "TallyGroup",
         "TallyInput",
-        "TallyResult"
+        "TallyResult",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -282,7 +288,9 @@
         "DataGridBoard",
         "TallyGroup",
         "TallyInput",
-        "TallyResult"
+        "TallyResult",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
