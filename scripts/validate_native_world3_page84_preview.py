@@ -24,14 +24,14 @@ EXPECTED = {
     "g1-world3-number-columns-001": {
         "skill": "MA-G1-CMP-001",
         "interaction": "number_columns",
-        "component_ids": ["NumberColumnsBoard", "NumberOptions", "ProgressiveHintPanel", "FeedbackPanel"],
+        "component_ids": ["NumberColumnsBoard", "FeedbackNotice", "Page84InfoCard"],
         "expected": [8, 7, 6, 9],
         "screen_function": "World3NumberColumnsVerticalSliceScreen",
     },
     "g1-world3-measure-length-units-001": {
         "skill": "MA-G1-MEA-002",
         "interaction": "measure_length",
-        "component_ids": ["MeasureLengthBoard", "NumberOptions", "ProgressiveHintPanel", "FeedbackPanel"],
+        "component_ids": ["MeasureLengthBoard", "FeedbackNotice", "Page84InfoCard"],
         "expected": [4, 8, 3, 6],
         "screen_function": "World3MeasureLengthVerticalSliceScreen",
     },
