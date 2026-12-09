@@ -66,6 +66,8 @@ jobs:
         run: python scripts/validate_native_world3_page88_ten_frame_addition_preview.py
       - name: Validate World 3 Section 13 page 89 vertical symmetry draft slice
         run: python scripts/validate_world3_section13_page89_symmetry.py
+      - name: Validate native World 3 page 89 vertical symmetry QA preview
+        run: python scripts/validate_native_world3_page89_vertical_symmetry_preview.py
       - name: Validate World 3 Section 13 page 89 multi-blank magic grid draft slice
         run: python scripts/validate_world3_section13_page89_magic_grid.py
       - name: Validate World 3 Section 13 page 90 systematic number bonds draft slice
