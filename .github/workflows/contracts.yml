@@ -72,6 +72,8 @@ jobs:
         run: python scripts/validate_world3_section13_page89_magic_grid.py
       - name: Validate native World 3 page 89 magic-grid QA preview
         run: python scripts/validate_native_world3_page89_magic_grid_preview.py
+      - name: Validate native World 3 page 89 magic-grid QA preview
+        run: python scripts/validate_native_world3_page89_magic_grid_preview.py
       - name: Validate World 3 Section 13 page 90 systematic number bonds draft slice
         run: python scripts/validate_world3_section13_page90_number_bonds.py
       - name: Validate World 3 Section 13 page 90 green grid pattern draft slice
