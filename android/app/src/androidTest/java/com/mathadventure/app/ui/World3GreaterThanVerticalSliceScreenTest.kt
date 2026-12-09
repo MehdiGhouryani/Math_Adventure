@@ -58,7 +58,7 @@ class World3GreaterThanVerticalSliceScreenTest {
         composeRule.onNodeWithText("حالا نشانهٔ > را بشناس").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("۵ مهره در سمت چپ و ۳ مهره در سمت راست قرار دارد.").assertIsDisplayed()
-        composeRule.onNodeWithText("۵ و ۳ برابرند").assertIsDisplayed()
+        composeRule.onNodeWithText("۵ و ۳ برابرند").performScrollTo().assertIsDisplayed()
         composeRule.onAllNodesWithText("<").assertCountEquals(0)
         composeRule.onAllNodesWithText("≠").assertCountEquals(0)
 
