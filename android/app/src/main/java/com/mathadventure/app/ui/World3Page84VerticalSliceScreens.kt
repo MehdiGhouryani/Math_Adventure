@@ -416,7 +416,7 @@ private fun Page84ActivityStage(
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.titleMedium,
     )
-    ruleFa?.let(::Page84InfoCard)
+    if (ruleFa != null) Page84InfoCard(ruleFa)
     when (val prompt = task.prompt) {
         is ActivityPrompt.NumberColumns -> NumberColumnsBoard(
             prompt = prompt,
