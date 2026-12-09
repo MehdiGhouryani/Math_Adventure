@@ -562,3 +562,15 @@
 - These are independent Draft worksheets, not reconstructions of the textbook page and not Approved/Released content. The secondary page guide is not treated as an official source; the accessible secondary PDF identified itself as a 1395 edition and was excluded from 1405 source verification.
 - No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed by the printables.
 - Corrected the Compose regression test to rebuild the pair that its first repair control actually removes, instead of toggling a still-paired item.
+
+## 2026-12-09 — Section 15 page 104 independent printable drafts
+
+### Added
+- Added three distinct independent A4 HTML worksheets: original repeating-border strips, an original half-mirror grid with a central axis, and approximate tree-height estimation with equal person-unit cutouts.
+- Registered the three files in the Section 15 asset manifest and linked/documented them in the section README, asset/component plan and individual page-104 lesson design specs.
+- Kept the three page-104 learning goals separate: repeating pattern, mirror symmetry and non-standard-unit height estimation.
+
+### Preserved
+- The printables use original content and are independent Draft practice material, not reproductions of the textbook page. The secondary page guide is referenced only to understand the page's broad learning targets; the official 1405 PDF and teacher-guide visual check remain release gates.
+- Tree height is explicitly an approximation with non-standard person units; no exact measurement result is asserted.
+- No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed.
