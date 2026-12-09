@@ -160,6 +160,7 @@ internal fun World3GreaterThanVerticalSliceScreen(onExit: () -> Unit) {
         stageIndex = stageIndex,
         stageCount = WORLD3_GREATER_THAN_STAGE_COUNT,
         stageTitle = stageTitle,
+        scrollResetKey = stageIndex * 10 + languageSubStep,
         continueLabel = continueLabel,
         canContinue = canContinue,
         onExit = onExit,
