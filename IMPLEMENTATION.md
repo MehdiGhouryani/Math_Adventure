@@ -2,10 +2,10 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۰:۰۶ UTC  
-> کد مبنای آخرین پیاده‌سازی Native QA: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
-> آخرین commit دارای تغییر کد در زمان ممیزی: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main` پیش از این اصلاح: `680b61e10d94b3c2e409c8c9b5ff6c54607060f8` (مستندات)  
+> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۰:۲۰ UTC  
+> آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
+> HEAD فعلی `main`: `fc4494bb901176fb99410c669b2aa51527798ae8` (اصلاح هندسی Draft p109 و مستندات)  
+> خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
 این فایل مرجع اجرایی روزانه است. برای دانستن «الان کجاییم؟»، «چه چیزی مهم‌تر است؟»، «چه چیزی ممنوع است؟» و «کار بعدی چیست؟» ابتدا همین فایل را بخوان. اسناد فنی/آموزشی پایین‌دست جزئیات تخصصی را نگه می‌دارند؛ وضعیت جاری و اولویت اجرا را از این فایل بگیر.
@@ -42,27 +42,30 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — snapshot دقیق ممیزی ۹ دسامبر ۲۰۲۶
+## 3. وضعیت CI — snapshot دقیق ممیزی ۹ دسامبر ۲۰۲۶، ۲۰:۲۰ UTC
 
-**HEAD شاخهٔ main پیش از اصلاح زمان اجرای تست:** `680b61e10d94b3c2e409c8c9b5ff6c54607060f8`؛ این commit فقط CHANGELOG را به‌روزرسانی کرده است. آخرین commit دارای تغییر کد در آن نقطه `207212cc4af79c45bb4313f05fa9224cc5642089` و صرفاً اصلاح سناریوی تست Pairing بوده است.
+**HEAD فعلی main:** `fc4494bb901176fb99410c669b2aa51527798ae8`؛ تغییرات این commit فقط مستندات و کاربرگ مستقل Draft p109 هستند. آخرین commit دارای تغییر کد اپ/تست همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
 | `207212cc4af79c45bb4313f05fa9224cc5642089` | Contracts / repository checks | **PASS** | [Run 48385611394](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48385611394) |
 | `207212cc4af79c45bb4313f05fa9224cc5642089` | Android main job | **PASS** — build، lint و assemble | [Android Run 48385611504](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48385611504) |
 | `207212cc4af79c45bb4313f05fa9224cc5642089` | room-instrumentation | **FAIL — timeout اجرایی** | [Android Run 48385611504](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48385611504)، job مستقل room-instrumentation |
-| `680b61e10d94b3c2e409c8c9b5ff6c54607060f8` | Android pilot build | **Queued** در زمان ممیزی | [Run 48393830316](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48393830316) |
-| `680b61e10d94b3c2e409c8c9b5ff6c54607060f8` | Contracts / repository checks | **Queued** در زمان ممیزی | [Run 48393830326](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48393830326) |
+| `8ce2ca92a9b0458b4b390e58c5cd74178b4b48ce` | Android pilot build | **Queued** در آخرین بررسی | [Run 48395564774](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48395564774) |
+| `6cac4daea22de08c626ae4e1a69fbefe63cc92c1` | Android pilot build پس از path filter | **Queued** در آخرین بررسی | [Run 48396008615](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48396008615) |
+| `fc4494bb901176fb99410c669b2aa51527798ae8` | Contracts / repository checks | **Queued** در آخرین بررسی | [Run 48396530799](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48396530799) |
+| `fc4494bb901176fb99410c669b2aa51527798ae8` | Android pilot build | **اجرا نشد، طبق انتظار** | این commit فقط `docs/**` و Markdown را تغییر داد و path filter از اجرای build/emulator جلوگیری کرد. |
 
 ### تشخیص دقیق شکست instrumentation
 
-- اسکریپت `android/scripts/run-instrumentation-on-emulator.sh` اجرای AndroidJUnitRunner را با `timeout 1800s` محدود کرده بود.
-- در Run فوق، Emulator بالا آمد و APKهای Debug و AndroidTest نصب شدند؛ سپس دستور instrumentation با exit code **124** از timeout برگشت.
-- آخرین وضعیت Runner هنگام قطع، تست **175 از 193** بود؛ 174 تست پیش از آن وضعیت تکمیل داشتند. نام تستِ در حال اجرا هنگام قطع `numberColumnsHintsDoNotUnlockAnUnansweredTask` بود، اما این شاهد به‌تنهایی ثابت نمی‌کند که خود این تست معیوب است؛ ممکن است فقط نخستین تستِ باقی‌مانده در لحظهٔ پایان سقف ۳۰ دقیقه بوده باشد.
-- در خروجی این Run عبارت `FAILURES!!!` دیده نشد و خلاصهٔ موفق `OK (193 tests)` نیز تولید نشد؛ بنابراین این Run را نه PASS تست‌ها و نه شکست assertion گزارش کن.
-- خطای ADB و خطای سناریوی Pairing در Run #1007، سابقهٔ جداگانه‌اند. اصلاح سناریوی Pairing در commit بالا ثبت شده، اما گیت کامل Emulator هنوز بسته نیست.
+- اسکریپت `android/scripts/run-instrumentation-on-emulator.sh` در اجرای قبلی AndroidJUnitRunner را با `timeout 1800s` محدود کرده بود.
+- در Run مربوط به SHA `207212...`، Emulator بالا آمد و APKهای Debug و AndroidTest نصب شدند؛ سپس دستور instrumentation با exit code **124** از timeout برگشت.
+- آخرین وضعیت Runner هنگام قطع، تست **175 از 193** بود؛ 174 تست پیش از آن وضعیت تکمیل داشتند. نام تستِ در حال اجرا هنگام قطع `numberColumnsHintsDoNotUnlockAnUnansweredTask` بود، اما این شاهد به‌تنهایی ثابت نمی‌کند که خود این تست معیوب است.
+- در خروجی این Run عبارت `FAILURES!!!` دیده نشد و خلاصهٔ موفق `OK (193 tests)` نیز تولید نشد؛ بنابراین این Run نه PASS تست‌هاست و نه شکست assertion.
+- سقف اجرای AndroidJUnitRunner اکنون ۲۴۰۰ ثانیه و timeout کل job برابر ۵۵ دقیقه است. Run مربوط به SHA `6cac4d...` که این تنظیم‌ها را به ارث می‌برد هنوز Queued است؛ نتیجهٔ جدید instrumentation در دست نیست.
+- path filter نیز تأیید عملی شده است: commit صرفاً مستنداتی `fc4494...` فقط Contracts را به صف فرستاد و Android را اجرا نکرد.
 
-**قاعدهٔ گزارش:** Contracts PASS یا Android main PASS به معنی PASS شدن instrumentation نیست. گیت Android فقط وقتی بسته است که job مستقل Emulator موفق شود، کل مجموعه اجرا شود و خلاصهٔ صریح `OK (193 tests)` ثبت گردد. تغییر timeout، تعداد/محتوای تست‌ها را کاهش نمی‌دهد.
+**قاعدهٔ گزارش:** Contracts PASS یا Android main PASS به معنی PASS شدن instrumentation نیست. گیت Android فقط با موفقیت job مستقل Emulator و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود. افزایش timeout، تعداد/محتوای تست‌ها را کاهش نمی‌دهد.
 
 ## 4. پیاده‌سازی‌های Native QA فعلی
 
@@ -300,7 +303,7 @@
 - آخرین اجرای کامل‌شده روی commit دارای تغییر کد `207212cc4af79c45bb4313f05fa9224cc5642089` بود: Contracts موفق، Android main موفق، اما `room-instrumentation` به علت سقف ۱۸۰۰ ثانیه با exit code 124 متوقف شد؛ ۱۷۴ تست از ۱۹۳ تست تکمیل شده بودند و تست ۱۷۵ هنگام قطع در حال اجرا بود.
 - اصلاح نگهداری CI: سقف فرمان AndroidJUnitRunner از ۱۸۰۰ به **۲۴۰۰ ثانیه** افزایش یافته و timeout کل job از ۵۰ به **۵۵ دقیقه** تنظیم شده است تا زمان راه‌اندازی Emulator و جمع‌آوری گزارش نیز باقی بماند. هیچ تستی حذف، skip یا تضعیف نشده است.
 - فیلتر اجرای Android CI: برای `push` و `pull_request` فقط تغییرات مستنداتیِ `docs/**` و فایل‌های Markdown از build/emulator Android عبور داده می‌شوند؛ Workflow مستقل Contracts بدون path filter باقی می‌ماند تا اعتبارسنجی محتوای مستندات ادامه پیدا کند. اجرای دستی Android از طریق `workflow_dispatch` همچنان در دسترس است.
-- CI جدید باید روی commit نگهداری حاضر اجرا شود. تا دریافت success صریح همراه با `OK (193 tests)`، گیت Emulator باز محسوب می‌شود؛ timeout بیشتر به‌تنهایی PASS نیست.
+- Android Run `48396008615` روی SHA `6cac4daea22de08c626ae4e1a69fbefe63cc92c1` شامل سقف ۲۴۰۰ ثانیه و job ۵۵ دقیقه‌ای است و در آخرین بررسی Queued بود. commit مستنداتی جاری `fc4494...` طبق path filter Android را اجرا نکرد؛ Contracts Run `48396530799` برای همان HEAD نیز Queued بود. تا دریافت success صریح همراه با `OK (193 tests)`، گیت Emulator باز محسوب می‌شود.
 
 ### 15.2 اولویت‌های اجرایی
 
@@ -314,3 +317,4 @@
 
 - سقف زمانی اجرای تست Emulator، فیلتر اجرای Android CI برای تغییرات صرفاً مستنداتی، و اصلاح هندسی برگهٔ Draft تقارن p109 ثبت شده‌اند.
 - منطق اپ، Activityهای فعال، Rendererها، Pilot Pack، Room v5، Progress، Resume، دادهٔ کودک و محتوای Released تغییر نکرده‌اند؛ اصلاح p109 صرفاً در یک کاربرگ مستقل Draft و اسناد آن است.
+- بازبینی ساختاری مستقل (بدون ادعای Source Trace رسمی): p107 دارای دو گروه پنج‌تایی و ۹ جایگاه یکی؛ p108 دو توالی ۰ تا ۱۹؛ p109 شبکهٔ ۱۱×۱۰ با محور مرکزی و پنج ستون در هر سو؛ p110 دو تکیه‌گاه پنج‌تایی و چهار جایگاه انگشت برای هر جمع‌شونده؛ p111 ده مدل یک‌ده‌تایی+۰ تا ۹ یکی که با پاسخ‌نامهٔ آموزگار تطبیق داده شد؛ p112-A یازده کارت/جایگاه دور صفحه و محور ۰ تا ۱۲؛ p112-B دو میله با انتهای نیمه‌پوشیده و واحدهای هم‌اندازه. این کنترل ساختار/حساب است، نه تأیید منبع یا کیفیت چاپ.

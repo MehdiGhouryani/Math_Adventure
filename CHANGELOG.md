@@ -648,3 +648,9 @@
 - Every worksheet is independently authored Draft practice material, not a reconstruction of a printed textbook page. Secondary guides are not treated as official C105 source evidence; PDF 1405/teacher-guide visual verification remains open.
 - Page 106 remains unknown; p109-B (9×9 magic grid) remains unbuilt until the actual rule, regions and givens are verified. No default Sudoku rule is assumed.
 - No Android Runtime, Activity, StageMap, Renderer, Attempt, Progress, Room v5, Pilot Pack or release content changed.
+
+
+## 2026-12-09 — p109 mirror worksheet geometry audit
+
+- Corrected the independent symmetry worksheet from an asymmetric 10-column layout to 11 columns × 10 rows: five matching columns on each side and one center-axis column. Added one empty column before the existing reference pattern; no source-book layout was copied.
+- Updated the printable, curriculum index, Section16 README, asset plan, asset manifest and implementation control center. The printable remains Draft-only pending official PDF/teacher-guide verification and educator review.
