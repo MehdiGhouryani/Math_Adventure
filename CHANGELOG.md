@@ -620,3 +620,17 @@
 ### Preserved
 - The symmetry design is original practice, not a reconstruction of textbook page 109. The 9×9 puzzle rule, regions, givens and answer key remain unimplemented until direct official PDF/teacher-guide verification; no assumed Sudoku rule is introduced.
 - No Android runtime, Activity, StageMap, Attempt, Progress, Room v5, Pilot Pack or release content changed.
+
+## 2026-12-09 — Section 16 independent printable drafts expanded
+
+### Added
+- p110: an independent “five on the shoulder” practice mat. Each addend is represented as a mental five plus 0–4 raised fingers; the two mental fives make ten and the raised fingers make the ones. The teacher selects pairs with sums 11–14; the worksheet does not copy a fixed textbook example.
+- p111: a ruler-matching worksheet pairing 10–19 number cards with shuffled models of one ten-rod plus 0–9 loose ones. A physical ruler is required.
+- p112-A: a clock-face numeral-order worksheet with 12 at the top and loose cards 1–11, plus a linear number line 1–12. It explicitly does not teach time-reading.
+- p112-B: a separate non-standard-unit length worksheet; the partially covered final unit is counted. No centimetres or standard ruler measurement are introduced.
+- Registered all new assets in the Section 16 manifest and linked/documented them in the section README, asset/component plan and curriculum index.
+
+### Preserved
+- All worksheets are original independent Draft practice, not reproductions of C105 pages. Official PDF/teacher-guide verification and educator review remain release gates.
+- Page 106 remains unassigned; page 109-B (9×9 magic grid) remains unbuilt until its exact rule and regions are verified. No assumed Sudoku rule is introduced.
+- No Section 16 Activity, StageMap, Android Runtime, Renderer, Attempt, Progress, Room v5, Pilot Pack or release content changed.
