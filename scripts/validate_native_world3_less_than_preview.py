@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,8 +129,12 @@ def main() -> None:
     story = screen.split("private fun LessThanStoryStage()", 1)[1].split("@Composable\nprivate fun LessThanHandsOnStage", 1)[0]
     hands_on = screen.split("private fun LessThanHandsOnStage", 1)[1].split("@Composable\nprivate fun StaticLessThanGroups", 1)[0]
     visual = screen.split("private fun LessThanVisualStage", 1)[1].split("@Composable\nprivate fun LessThanSymbolStage", 1)[0]
-    for stage_name, text in (("story", story), ("hands_on", hands_on), ("visual_model", visual)):
-        assert "<" not in text and ">" not in text, f"Comparison symbol leaked into {stage_name}"
+    for stage_name, source in (("story", story), ("hands_on", hands_on), ("visual_model", visual)):
+        # Check rendered Kotlin string literals, not syntax tokens such as the lambda arrow () -> Unit.
+        rendered_strings = " ".join(re.findall(r'"(?:\\.|[^"\\])*"', source))
+        assert "<" not in rendered_strings and ">" not in rendered_strings, (
+            f"Comparison symbol leaked into rendered {stage_name} copy"
+        )
 
     route = 'const val WORLD3_LESS_THAN_VERTICAL_SLICE = "world3-less-than-page82-preview"'
     assert route in nav
