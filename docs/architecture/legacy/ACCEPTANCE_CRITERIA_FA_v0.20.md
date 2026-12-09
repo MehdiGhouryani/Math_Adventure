@@ -1,3 +1,8 @@
+> **ARCHIVED / SUPERSEDED — 2026-12-09**  
+> Historical acceptance baseline v0.20; use the current architecture and [IMPLEMENTATION.md](../../../IMPLEMENTATION.md). Kept to preserve decision history, not as the current acceptance authority.
+
+---
+
 # معیارهای پذیرش MVP محلی — Math Adventure v0.20
 
 ## ۱) تجربه کودک و مسیر یادگیری

@@ -1,7 +1,7 @@
 # MA-05 — معماری Local-First برای MVP
 
 نسخه: 0.1  
-مبنای محصول: Math Adventure v0.20.0  
+مبنای محصول: Math Adventure v0.37.0 — خط مبنای فعال  
 دامنه: اپلیکیشن کودک، ریاضی پایه اول، Android Native
 
 ## 1. هدف معماری
@@ -13,10 +13,10 @@ MVP باید بدون اتصال اینترنت، حساب کاربری، Backen
 - UI: Kotlin + Jetpack Compose.
 - Navigation: Navigation Compose.
 - State: ViewModel + StateFlow.
-- Data: Room v4 روی SQLite.
+- Data: Room v5 روی SQLite؛ Migrationهای ۱→۲→۳→۴→۵ باید حفظ شوند.
 - Content: JSON نسخه‌دار و data-only در assets.
 - Skill Graph: JSON مستقل با ۵۲ مهارت و ۲۵ بخش.
-- Renderer: Registry whitelist با شناسه‌های ثابت.
+- Renderer: Registry whitelist؛ ۲۴ شناسهٔ پایدار ثبت‌شده، که ۱۰ شناسه در Pilot Pack فعال v0.37 استفاده می‌شوند.
 - Network: در مسیر فعال MVP وجود ندارد.
 
 ## 3. لایه‌ها
@@ -80,13 +80,19 @@ Resume فقط در صورت تطابق `packId`، `contentReleaseId` و `content
 
 ## 8. Activity Engine
 
-Rendererهای فعال:
+۱۰ Renderer ID در Pilot Pack فعال v0.37:
 1. `count_objects`
 2. `continue_pattern`
 3. `compare_sets`
 4. `number_neighbor`
 5. `combine_groups`
 6. `remove_objects`
+7. `data_grid`
+8. `category_sort`
+9. `shape_question`
+10. `story_choice`
+
+Registry دامنهٔ وسیع‌تری با ۲۴ شناسهٔ whitelist شده دارد؛ «شناسهٔ ثبت‌شده در Registry» به معنی «استفاده در Pilot Pack» یا «تأیید آموزشی» نیست. فهرست کد، مرجع دقیق شناسه‌هاست.
 
 هر فعالیت باید به lesson، skill، section، renderer، response mode و expected answer متصل باشد. Validator باید قبل از فعال‌سازی محتوا، سازگاری پاسخ مورد انتظار با گزینه‌های قابل انتخاب را کنترل کند. Renderer ناشناخته fail-closed است.
 
@@ -102,4 +108,4 @@ MVP هویت یا داده شخصی کودک را جمع‌آوری نمی‌ک�
 
 ## 11. موارد خارج از محدوده
 
-NestJS، PostgreSQL، CMS، OTP، JWT، Parent Profile، Child Profile، Outbox، WorkManager و Remote Sync در v0.20 فعال نیستند. کد تاریخی آن‌ها در آرشیو نگهداری می‌شود.
+NestJS، PostgreSQL، CMS، OTP، JWT، Parent Profile، Child Profile، Outbox، WorkManager و Remote Sync در v0.37 فعال نیستند. کد تاریخی آن‌ها در آرشیو نگهداری می‌شود.

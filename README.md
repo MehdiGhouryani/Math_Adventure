@@ -15,15 +15,16 @@ Math Adventure is a local-first, child-first Android learning experience. The MV
 - The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
 - Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. Toolchain resolution is now pinned to the published AGP 9.3.3 / Gradle 9.7.0 combination. The Android GitHub Actions workflow runs JUnit, Android Lint, Debug APK, minified/shrunk unsigned Release APK, and Room/Compose instrumentation on an Android Emulator. A successful build does not imply curriculum approval or Play signing readiness.
 
-See [Project state](docs/status/PROJECT_STATE.md), [Current backlog](docs/status/CURRENT_BACKLOG.md), and [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md).
+Start with the single [Implementation Control Center](IMPLEMENTATION.md) for current status, priorities, decisions and handoff. [Project state](docs/status/PROJECT_STATE.md) is a product-state snapshot; [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md) is commit-specific evidence.
 
 ### Project tracking and phase authority
 
-- `docs/status/CURRENT_BACKLOG.md` is the single prioritized queue for active work.
-- `docs/architecture/implementation/LOCAL_FIRST_ROADMAP.md` tracks technical gates M0–M7.
-- `docs/curriculum/production/GRADE1_EXECUTION_ROADMAP_V0.1_FA.md` tracks curriculum phases 0–8; its section/skill CSVs record authoring status.
-- `docs/status/PROJECT_STATE.md` records implemented product state; `LATEST_QA_AND_BUILD_REPORT.md` records evidence tied to exact commits and CI runs.
-- The architecture implementation CSV is a detailed legacy task catalog; use CURRENT_BACKLOG for current priority and status. Engagement tasks remain a subordinate feature backlog.
+- `IMPLEMENTATION.md` is the **single operational source of truth**: current baseline, priorities, critical decisions, risks, implementation log and next action.
+- `docs/architecture/implementation/LOCAL_FIRST_ROADMAP.md` contains the detailed technical M0–M7 gate model; it does not override the current status in `IMPLEMENTATION.md`.
+- `docs/curriculum/production/GRADE1_EXECUTION_ROADMAP_V0.1_FA.md` retains the high-level curriculum phases; individual World plans and Section/Skill CSVs contain their specialist detail.
+- `docs/status/PROJECT_STATE.md` is a historical/product-state snapshot. `LATEST_QA_AND_BUILD_REPORT.md` records evidence against exact SHAs and CI runs.
+- `docs/status/CURRENT_BACKLOG.md` is retained as a compatibility link. Its previous long-form backlog is archived and is not the active priority queue.
+- CSV backlog/catalog files are supporting detail, not independent sources of current truth.
 
 
 ## Repository layout
@@ -95,4 +96,4 @@ Do not commit machine-specific local.properties, SDK directories, secrets, fabri
 
 ## Contribution and project decisions
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture decision register](docs/architecture/adr/ADR_REGISTER_FA.md), and [technical decision sign-off](docs/architecture/TECHNICAL_DECISION_SIGNOFF_FA.md) before changing product architecture. The [implementation backlog](docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) is the detailed execution source; the short, prioritized view is maintained in [CURRENT_BACKLOG.md](docs/status/CURRENT_BACKLOG.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture decision register](docs/architecture/adr/ADR_REGISTER_FA.md), and [technical decision sign-off](docs/architecture/TECHNICAL_DECISION_SIGNOFF_FA.md) before changing product architecture. The [implementation backlog CSV](docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) is a historical/detail catalog. Current execution priority is maintained only in [IMPLEMENTATION.md](IMPLEMENTATION.md).

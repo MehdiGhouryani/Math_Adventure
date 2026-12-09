@@ -1,3 +1,8 @@
+> **ARCHIVED / SUPERSEDED — 2026-12-09**  
+> Historical v0.1 content-production plan. Current priority is maintained in [IMPLEMENTATION.md](../../../IMPLEMENTATION.md) and current World execution plans.
+
+---
+
 # برنامه اجرایی تولید محتوای ریاضی پایه اول — v0.1
 
 > **یادداشت نسخه:** این سند snapshot تاریخی V0.1 است. ارقام خط مبنا، وضعیت ابزارها و فرض‌های منبع آن لزوماً وضعیت فعلی را نشان نمی‌دهند. مرجع جاری تولید و هویت منبع، [گزارش آمادگی V0.3](GRADE1_COMPLETION_READINESS_V0.3_FA.md) است؛ پیش از تألیف/تغییر Pack، آن گزارش و هویت Release فعال را ملاک قرار دهید.

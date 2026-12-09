@@ -1,8 +1,31 @@
-## وضعیت جاری تکمیل پایهٔ اول — 2026-12-09
+# وضعیت جاری پروژه — ۹ دسامبر ۲۰۲۶
 
-**HEAD کد:** `416bc10a905e442dd30023f3e2564f3370ec9bc5`  
-**دامنهٔ هدف:** تکمیل پنج جهان، ۲۵ بخش و ۵۲ مهارت ریاضی پایهٔ اول.  
-**خط مبنای Runtime:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace؛ Release `world-1-0.37.0-draft-001` و Room v5.
+**مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
+**HEAD کد مبنای ممیزی:** `4b9030949169d6b204cf52fde7f2423c31fbdb1e`  
+**Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
+**Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
+**دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.
+
+### وضعیت پیاده‌سازی Native QA صفحات ۸۴ تا ۹۱
+
+- ۱۰ مسیر QA بومی ثبت شده‌اند: ۹ مسیر Activity-based (۳۶ Candidate Activity) و یک مسیر فیزیکی صفحهٔ ۹۱ بدون Activity دیجیتال.
+- همهٔ Candidate/StageMapها Draft و خارج از Pilot Pack فعال‌اند؛ هیچ مسیر QA به Home یا Runtime وصل نیست.
+- Source Trace تصویری مستقیم PDF چاپ ۱۴۰۵ و تأیید آموزگار برای این Sliceها همچنان باز است.
+
+### CI روی SHA کد مبنا
+
+- [Contracts #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495739): **PASS**.
+- [Android #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495533): job اصلی **PASS** شامل JUnit، Lint، compile Android tests، Debug/Release APK، Checksum و Room schema registration؛ job مستقل Room/Compose/Accessibility instrumentation هنگام ثبت گزارش هنوز **In progress** بود.
+- نتیجهٔ نهایی Emulator را تا پایان job جداگانه PASS فرض نکن.
+
+### کارهای طراحی‌شده اما هنوز Native نشده
+
+- صفحات ۹۳ و ۹۴: Candidate و StageMap وجود دارند، اما در SHA مبنای بالا Native QA preview آن‌ها هنوز اضافه نشده است.
+- صفحات ۹۵ تا ۹۸ و Section 15 نیز Draftهای محتوایی دارند و به بازبینی منبع/آموزگار نیاز دارند.
+
+**حفظ Runtime:** Pilot Pack فعال، ۴۱ Activity، Release v0.37، Progress، Resume و Room v5 بدون تغییرند. همهٔ صفحات جدید تا بسته‌شدن Gateهای منبع و آموزشی Draft می‌مانند.
+
+---
 
 ### برش QA فیزیکی صفحهٔ چاپی ۹۱ — World 3 / Section 13
 

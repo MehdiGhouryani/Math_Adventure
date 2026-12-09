@@ -1,3 +1,8 @@
+> **ARCHIVED / SUPERSEDED — 2026-12-09**  
+> Historical handoff snapshot; it predates the current World 3 production status. Use [IMPLEMENTATION.md](../../../IMPLEMENTATION.md) and current World execution plans for active status.
+
+---
+
 # تحویل اجرایی تکمیل محتوای پایهٔ اول — V0.1
 
 **تاریخ ممیزی:** ۶ دسامبر ۲۰۲۶  

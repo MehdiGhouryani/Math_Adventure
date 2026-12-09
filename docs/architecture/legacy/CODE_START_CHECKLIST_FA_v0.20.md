@@ -1,3 +1,8 @@
+> **ARCHIVED / SUPERSEDED — 2026-12-09**  
+> Historical code-start checklist v0.20; its incomplete Build/Room state is superseded by current CI and [IMPLEMENTATION.md](../../../IMPLEMENTATION.md).
+
+---
+
 # چک‌لیست شروع و تثبیت توسعه — Math Adventure v0.20
 
 ## محدوده فعال

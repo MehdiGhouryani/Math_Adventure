@@ -1,4 +1,8 @@
 ## 2026-12-09
+- Added root `IMPLEMENTATION.md` as the single current source for project state, critical constraints, priorities, CI evidence and handoff.
+- Archived superseded v0.20 checklists and the stale Grade 1 handoff/production snapshot without deleting their history.
+- Reconciled current documentation against code HEAD `4b903094`; clarified the ten active Pilot Pack renderer IDs versus the 24-entry Registry whitelist.
+- Preserved the previous detailed backlog as a historical snapshot and changed `CURRENT_BACKLOG.md` into a compatibility pointer.
 
 ### Added
 - Native QA-only seven-stage physical ruler walkthrough for page 91, deliberately without digital Activities, drawing simulation, Attempts or scores.

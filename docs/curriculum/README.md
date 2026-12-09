@@ -1,5 +1,7 @@
 # Curriculum documentation
 
+> Current production priority and implementation handoff: [IMPLEMENTATION.md](../../IMPLEMENTATION.md). Detailed curriculum design remains in the World execution plans, source-trace registers, Candidate/StageMap files and review reports.
+
 This folder contains the World 1 content book, authoring and production plans, stage maps, asset manifests, educator-review checklists, and curriculum traceability/completion matrices.
 
 ## Current World 1 audit reports
@@ -113,3 +115,11 @@ The active 0.37 activity remains unchanged; the replacement is proposed only for
 - [تقارن با شابلون، صفحهٔ ۹۸](vertical_slices/world-3-section-14/g1-world3-page98-stencil-symmetry-001/ACTIVITY_CANDIDATES_V0.1.json)
 
 تمام Candidateهای جدید Draft-only و خارج از Pilot Pack فعال هستند.
+
+
+## Implementation status sync — 2026-12-09
+
+- Native QA previews for printed pages 84–91 are implemented as ten internal QA routes (nine Activity-based tracks plus the physical-only ruler lesson on page 91). They remain Draft and outside the active Pilot Pack.
+- Section 14 pages 93 and 94 have Candidate/StageMap design records and content validators. Native Compose previews are **not yet implemented** in the reviewed code baseline; do not describe them as completed UI.
+- Candidate/StageMap content for later pages remains design work until native QA, direct source-page review and educator approval are complete.
+- The active Pilot Pack remains 7 lessons / 41 Activities / 49 Stages, Release v0.37, Room v5.

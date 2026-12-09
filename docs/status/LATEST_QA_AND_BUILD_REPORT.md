@@ -1,3 +1,31 @@
+# آخرین QA و گزارش Build — ۹ دسامبر ۲۰۲۶
+
+**کد مبنای ارزیابی:** `4b9030949169d6b204cf52fde7f2423c31fbdb1e`
+
+| Workflow | نتیجه |
+|---|---|
+| [Contracts #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495739) | **PASS** |
+| [Android #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495533) — job اصلی | **PASS** |
+| Android #1000 — Room/Compose/Accessibility instrumentation | **در حال اجرا در زمان ثبت این گزارش** |
+
+Android main job شامل JUnit، Lint، کامپایل Android tests، Debug APK، minified unsigned Release APK، SHA-256، Artifact upload و KSP Room schema registration موفق شده است. فقط پس از تکمیل job مستقل Emulator می‌توان نتیجهٔ کل Android workflow را نهایی اعلام کرد.
+
+## برش‌های Native QA صفحات ۸۴ تا ۹۱
+
+۱۰ مسیر QA بومی ثبت شده‌اند: مقایسهٔ ستون‌ها و اندازه‌گیری صفحهٔ ۸۴ (دو مسیر)، جمع انگشتی صفحهٔ ۸۶، جمع چوب‌خط صفحهٔ ۸۷، جمع ده‌خانه‌ای صفحهٔ ۸۸، تقارن و جدول جادویی صفحهٔ ۸۹، ترکیب عدد و الگوی سبز صفحهٔ ۹۰، و ابزار فیزیکی خط‌کش صفحهٔ ۹۱. ۹ مسیر Activity-based هر کدام چهار Candidate دارند؛ صفحهٔ ۹۱ Physical-only است.
+
+همهٔ مسیرها Draft/QA-only هستند، به Home یا Pilot Pack وصل نشده‌اند و در Room/Progress/Resume/Skill Mastery چیزی ثبت نمی‌کنند. بازبینی تصویری مستقیم PDF چاپ ۱۴۰۵، QA دستگاهی و تأیید آموزگار هنوز گیت‌های بازند.
+
+## طراحی بعدی
+
+Candidate و StageMap صفحات ۹۳ و ۹۴ در مخزن موجود است، اما Native Compose preview آن‌ها در SHA بالا وجود ندارد. این دو مسیر باید مستقل پیاده شوند: تفریق با انگشت (صفحهٔ ۹۳) و داستان سه‌قاب «بودند، رفتند، ماندند» (صفحهٔ ۹۴).
+
+**Runtime حفاظت‌شده:** ۷ درس/۴۱ Activity/۴۹ Stage، Release v0.37 و Room v5 تغییر نکرده‌اند. PASS فنی، تأیید آموزشی یا مجوز Release نیست.
+
+---
+
+## گزارش‌های تاریخی
+
 ## پیش‌نمایش‌های QA بومی صفحات ۸۴، ۸۶ و ۸۷ — 2026-12-09
 
 **SHA کد ارزیابی‌شده:** `416bc10a905e442dd30023f3e2564f3370ec9bc5`  
