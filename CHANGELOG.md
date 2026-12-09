@@ -609,3 +609,14 @@
 ### Preserved
 - The worksheet is an independent Draft practice tool, not a reconstruction of textbook page 108; it does not claim the book's exact number targets or layout.
 - Official 1405 PDF/teacher-guide visual review and educator review remain release gates. No Activity, StageMap, Android Runtime, Pilot Pack, Attempt, Progress, Room v5 or release content changed.
+
+## 2026-12-09 — Section 16 p109-A independent symmetry worksheet
+
+### Added
+- Added an independent 10×10 mirror-symmetry worksheet with an original half-pattern and central axis; children complete matching cells at equal horizontal distances.
+- Registered the p109-A worksheet in the Section 16 asset manifest and linked/documented it in the section README, asset/component plan and curriculum index.
+- Kept p109-A symmetry separate from p109-B “magic grid” (9×9).
+
+### Preserved
+- The symmetry design is original practice, not a reconstruction of textbook page 109. The 9×9 puzzle rule, regions, givens and answer key remain unimplemented until direct official PDF/teacher-guide verification; no assumed Sudoku rule is introduced.
+- No Android runtime, Activity, StageMap, Attempt, Progress, Room v5, Pilot Pack or release content changed.
