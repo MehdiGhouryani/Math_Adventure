@@ -106,7 +106,8 @@
       "objectiveFa": "کودک رابطه یا مقدار هدف را در یک مدل دیداری تشخیص می‌دهد.",
       "experienceFa": "یک یا چند Activity با برد دیداری موجود، رابطه را پیش از نماد رسمی نمایش می‌دهد.",
       "components": [
-        "ActivityBoard",
+        "CombineGroupsBoard",
+        "ObjectGroup",
         "HintPanel",
         "FeedbackPanel"
       ],
@@ -133,7 +134,7 @@
       ],
       "hookTitleFa": "مدل را ببین",
       "narrativeFa": "یک یا چند Activity با برد دیداری موجود، رابطه را پیش از نماد رسمی نمایش می‌دهد.",
-      "childPromptFa": "به مدل نگاه کن و پاسخ مناسب را انتخاب کن.",
+      "childPromptFa": "پنج مهره و چهار مهرهٔ دیگر را در یک سینی مشترک ترکیب کن.",
       "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
@@ -154,7 +155,9 @@
       "objectiveFa": "کودک مفهوم دیداری را به واژه یا نماد ریاضی پیوند می‌دهد.",
       "experienceFa": "نماد تنها پس از مدل دیداری/عینی و مطابق صفحهٔ مجاز کتاب معرفی می‌شود.",
       "components": [
-        "StoryChoiceBoard",
+        "ActivityPromptRenderer",
+        "CountTotal",
+        "NumberOptions",
         "HintPanel",
         "FeedbackPanel"
       ],
@@ -179,7 +182,7 @@
       ],
       "hookTitleFa": "نشانه را بشناس",
       "narrativeFa": "نماد تنها پس از مدل دیداری/عینی و مطابق صفحهٔ مجاز کتاب معرفی می‌شود.",
-      "childPromptFa": "نشانهٔ مناسب را انتخاب کن.",
+      "childPromptFa": "نه برگ را ببین و رقم متناظر با مقدار کل را انتخاب کن.",
       "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
@@ -200,7 +203,10 @@
       "objectiveFa": "کودک راهبرد آموخته‌شده را با داده‌های تازه و دو سطح راهنما تمرین می‌کند.",
       "experienceFa": "Activity تازه همان مهارت را با مقدار یا چینش متفاوت می‌سنجد.",
       "components": [
-        "ActivityBoard",
+        "ActivityPromptRenderer",
+        "CountSequence",
+        "CountSequenceObject",
+        "UndoResetControls",
         "HintPanel",
         "FeedbackPanel"
       ],
@@ -225,7 +231,7 @@
       ],
       "hookTitleFa": "خودت تمرین کن",
       "narrativeFa": "Activity تازه همان مهارت را با مقدار یا چینش متفاوت می‌سنجد.",
-      "childPromptFa": "این بار خودت پاسخ را پیدا کن.",
+      "childPromptFa": "هر یک از نه برگ را فقط یک‌بار لمس کن؛ از هرجا دوست داری شروع کن.",
       "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
@@ -246,7 +252,8 @@
       "objectiveFa": "کودک راهبرد را در یک موقعیت یا چیدمان تازه به کار می‌برد.",
       "experienceFa": "داده و زمینه عوض می‌شوند اما مهارت هدف و سطح دشواری حفظ می‌شود.",
       "components": [
-        "ActivityBoard",
+        "CombineGroupsBoard",
+        "ObjectGroup",
         "HintPanel",
         "FeedbackPanel"
       ],
@@ -273,7 +280,7 @@
       ],
       "hookTitleFa": "در موقعیت تازه امتحان کن",
       "narrativeFa": "داده و زمینه عوض می‌شوند اما مهارت هدف و سطح دشواری حفظ می‌شود.",
-      "childPromptFa": "همان راهبرد را در این موقعیت تازه به کار ببر.",
+      "childPromptFa": "این بار چهار و پنج را در یک سینی مشترک ترکیب کن؛ مقدار کل را پیدا کن.",
       "hintFa": "به رابطهٔ اصلی این مرحله توجه کن و با آرامش دوباره بررسی کن.",
       "successFeedbackFa": "آفرین؛ با دقت بررسی کردی.",
       "gentleCorrectionFa": "اشتباه بخشی از یادگیری است؛ با هم دوباره بررسی می‌کنیم.",
