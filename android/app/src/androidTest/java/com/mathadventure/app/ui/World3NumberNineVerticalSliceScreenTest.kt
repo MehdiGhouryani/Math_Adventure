@@ -59,7 +59,7 @@ class World3NumberNineVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
-        composeRule.onAllNodesWithContentDescription("برگ برای شمارش").assertCountEquals(9)
+        composeRule.onAllNodesWithContentDescription("برگ").assertCountEquals(9)
         composeRule.onNodeWithText("۸").performScrollTo().performClick()
         composeRule.onNodeWithText("برگ‌ها را دوباره بشمار و عددی را انتخاب کن که با تعدادشان برابر است.")
             .performScrollTo().assertIsDisplayed()
