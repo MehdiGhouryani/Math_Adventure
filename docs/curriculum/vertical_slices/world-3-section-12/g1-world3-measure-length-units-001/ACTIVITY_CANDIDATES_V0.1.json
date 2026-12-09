@@ -9,7 +9,7 @@
       "activityId": "g1-world3-measure-length-units-001-a1",
       "version": 1,
       "stageId": "visual_representation",
-      "componentIds": ["MeasureLengthBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["MeasureLengthBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-MEA-002"
       ],
@@ -84,7 +84,7 @@
       "activityId": "g1-world3-measure-length-units-001-a2",
       "version": 1,
       "stageId": "language_symbol",
-      "componentIds": ["MeasureLengthBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["MeasureLengthBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-MEA-002"
       ],
@@ -159,7 +159,7 @@
       "activityId": "g1-world3-measure-length-units-001-a3",
       "version": 1,
       "stageId": "guided_practice",
-      "componentIds": ["MeasureLengthBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["MeasureLengthBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-MEA-002"
       ],
@@ -234,7 +234,7 @@
       "activityId": "g1-world3-measure-length-units-001-a4",
       "version": 1,
       "stageId": "learning_transfer",
-      "componentIds": ["MeasureLengthBoard","NumberOptions","ProgressiveHintPanel","FeedbackPanel"],
+      "componentIds": ["MeasureLengthBoard","FeedbackNotice","Page84InfoCard"],
       "skillIds": [
         "MA-G1-MEA-002"
       ],
