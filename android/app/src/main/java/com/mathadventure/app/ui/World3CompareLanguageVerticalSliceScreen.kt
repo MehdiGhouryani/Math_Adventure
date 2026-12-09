@@ -2,7 +2,6 @@ package com.mathadventure.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -450,10 +449,9 @@ private fun StaticCompareGroup(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(label, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
-            FlowRow(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
             ) {
                 repeat(count) {
                     CountingObjectToken("bead.teal", Modifier.size(23.dp))
