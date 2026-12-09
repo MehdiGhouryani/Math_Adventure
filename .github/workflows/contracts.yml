@@ -146,6 +146,8 @@ jobs:
         run: python scripts/validate_native_world3_symmetry_preview.py
       - name: Validate native World 3 page 84 number columns and length measurement QA previews
         run: python scripts/validate_native_world3_page84_preview.py
+      - name: Validate native World 3 Section 14 pages 95, 96 and 98 QA previews
+        run: python scripts/validate_native_world3_section14_remaining_previews.py
       - name: Validate native splash screen and startup theme wiring
         run: python scripts/test_native_splash.py
       - name: Validate RTL-aware navigation and reduced-motion transitions

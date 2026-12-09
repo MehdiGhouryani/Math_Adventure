@@ -3,7 +3,7 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی: ۹ دسامبر ۲۰۲۶  
-> کد مبنای ممیزی: `4b9030949169d6b204cf52fde7f2423c31fbdb1e`  
+> کد مبنای آخرین پیاده‌سازی Native QA: `50f85e4e6c01ec4ccfe599a3b178640575fafc42`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
 این فایل مرجع اجرایی روزانه است. برای دانستن «الان کجاییم؟»، «چه چیزی مهم‌تر است؟»، «چه چیزی ممنوع است؟» و «کار بعدی چیست؟» ابتدا همین فایل را بخوان. اسناد فنی/آموزشی پایین‌دست جزئیات تخصصی را نگه می‌دارند؛ وضعیت جاری و اولویت اجرا را از این فایل بگیر.
@@ -38,21 +38,21 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — آخرین شاهد واقعی
+## 3. وضعیت CI — آخرین شاهد ثبت‌شده
 
-کد مبنا: `4b9030949169d6b204cf52fde7f2423c31fbdb1e`
+**کد مبنای پیاده‌سازی UI:** `50f85e4e6c01ec4ccfe599a3b178640575fafc42`
 
 | بررسی | نتیجه | شاهد |
 |---|---|---|
-| Contracts / repository checks | **PASS** | [Run #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495739) |
-| Android main job | **PASS** | [Android Run #1000](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48334495533) |
-| Room/Compose/Accessibility instrumentation روی Emulator | در زمان ممیزی **In progress** | همان Android Run #1000، job مستقل `room-instrumentation` |
+| Contracts / repository checks | **PASS** | [Run #1006](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48373681349) |
+| Android main job | در حال اجرا در آخرین بررسی؛ JUnit، Lint و Build هنوز باید روی همین SHA نهایی شوند | [Android Run #1006](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48373681385) |
+| Room/Compose/Accessibility instrumentation | پس از موفقیت Android main job باید مستقل PASS شود | همان Android Run #1006، job مستقل room-instrumentation |
 
-Android main job روی همین SHA شامل JUnit، Android Lint، کامپایل تست‌های Android، ساخت Debug و minified unsigned Release APK، تولید SHA-256، بارگذاری Artifact و ثبت Room schema با KSP بوده و موفق شده است. **تا PASS شدن job جداگانهٔ Emulator، کل Android workflow را سبز/کامل اعلام نکن.**
+**قاعدهٔ گزارش:** Contracts PASS به معنی PASS شدن Android نیست. تا پایان JUnit، Lint، APK/Room schema و Emulator instrumentation روی SHA واحد، Android را سبز کامل اعلام نکن. Runهای تاریخی #1000 و #1003 فقط برای SHA خودشان معتبرند و گواهی وضعیت HEAD فعلی نیستند.
 
 ## 4. پیاده‌سازی‌های Native QA فعلی
 
-صفحات ۸۴ تا ۹۱ در مجموع **۱۰ مسیر QA بومی** دارند: ۹ مسیر با Activity Candidate و یک مسیر فیزیکی بدون Activity دیجیتال. این‌ها به‌هیچ‌وجه Runtime یا محتوای Released نیستند.
+صفحات ۸۴ تا ۹۱ در مجموع **۱۰ مسیر QA بومی** دارند: ۹ مسیر با Activity Candidate و یک مسیر فیزیکی بدون Activity دیجیتال. علاوه بر آن، مسیرهای مستقل صفحات ۹۳ و ۹۴ و چهار مسیر Native QA صفحات ۹۵، ۹۶ (دو درس) و ۹۸ نیز اضافه شده‌اند. همهٔ این مسیرها QA-only، Draft و خارج از Pilot/Runtime هستند.
 
 | صفحه | مسیر QA | مرز اصلی |
 |---:|---|---|
@@ -68,8 +68,8 @@ Android main job روی همین SHA شامل JUnit، Android Lint، کامپا�
 
 ### کارهای بعدی محتوای World 3
 
-- **صفحات ۹۳ و ۹۴:** Candidate، StageMap و Validator پایه از قبل در مخزن موجودند؛ اما در کد مبنای بالا، Native Compose preview آن‌ها هنوز پیاده‌سازی/ثبت نشده است. صفحهٔ ۹۳ تفریق با انگشت و معرفی تدریجی نماد −/= است. صفحهٔ ۹۴ داستان مستقل سه قاب «بودند، رفتند، ماندند» است. این دو هدف را در یک درس یا Evidence ادغام نکن.
-- **صفحات ۹۵ تا ۹۸:** Candidate/StageMapهای Section 14 موجودند؛ ابتدا منبع و مرز Physical-only را بررسی کن، سپس Native QA لازم را طراحی کن.
+- **صفحات ۹۳ و ۹۴:** هر دو Native QA preview مستقل دارند؛ صفحهٔ ۹۳ مدل انگشتی و معرفی مرحله‌ای −/= را حفظ می‌کند و صفحهٔ ۹۴ برد سه‌قاب «بودند، رفتند، ماندند» دارد. چهار Activity Candidate هر درس و هفت Stage مستقل هستند؛ هر دو خارج از Pilot/Runtime می‌مانند.
+- **صفحات ۹۵ تا ۹۸:** چهار Native QA preview مستقل اکنون در Kotlin/Compose ثبت شده‌اند: جمع دو گروه p95، تفریق p96، اندازه‌گیری با گیره‌های هم‌اندازه p96 و تقارن شابلونی p98. چهار درس هرکدام چهار Activity Candidate و هفت Stage دارند؛ p97 جمع سه‌جزئی همچنان Physical-only است. جدول شگفت‌انگیز p95 دیجیتالی نشده و محور عمودی p98 فرض اولیه است. همه Draft-only هستند.
 - **Section 15، صفحات ۹۹ تا ۱۰۵:** برنامه و Draftهای محتوایی موجودند؛ نسبت‌دادن فعالیت به صفحهٔ خاص تا بازبینی بصری PDF قطعی نیست.
 
 ## 5. تصمیم‌ها و خط قرمزهای حیاتی
@@ -101,13 +101,12 @@ Android main job روی همین SHA شامل JUnit، Android Lint، کامپا�
 
 ## 7. ترتیب اجرایی بعدی
 
-1. نتیجهٔ نهایی Android #1000 را دریافت و فقط خطاهای واقعی همان SHA را رفع کن.
-2. صفحات ۹۳ و ۹۴ را به دو Native QA preview مستقل وصل کن؛ بردهای موجود را reuse کن، نماد −/= را مرحله‌ای معرفی کن و تست‌های Compose/Validator/Runtime isolation را اضافه کن.
-3. صفحات ۹۵ تا ۹۸ را بر اساس ترتیب منبع بررسی کن؛ بخش‌های Physical-only را با Activity دیجیتال جعلی پر نکن.
-4. بازبینی تصویری منبع، Skill Trace و تأیید آموزگار را برای هر Slice جدا ثبت کن.
-5. پس از پوشش محتوایی و Gateهای آموزشی، طرح Release مستقل بعد از v0.37 را بررسی کن؛ پیش از آن Pilot Pack فعال را تغییر نده.
-6. QA دستگاهی Room/Resume، TalkBack، RTL و Font Scale را اجرا و نتیجه را در گزارش QA با SHA ثبت کن.
-7. پس از بستن Gateهای فنی و آموزشی، پایلوت کنترل‌شده با رضایت سرپرست و پروتکل مشاهده برنامه‌ریزی شود.
+1. Run #1006 و سپس CI روی HEAD به‌روز را تا PASS شدن Contracts، JUnit، Lint، APK و Emulator دنبال کن؛ تست ناموفق را حذف یا تضعیف نکن.
+2. چهار پیش‌نمایش Native QA صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ را با Validator اختصاصی و تست‌های کامل Compose نگه دار؛ p97 Physical-only و جدول شگفت‌انگیز p95 بدون منبع تصویری دیجیتالی نشوند.
+3. Source Trace تصویری مستقیم PDF چاپ ۱۴۰۵ و راهنمای معلم را برای صفحات ۹۳ تا ۹۸ تکمیل کن؛ محور p98 تا آن زمان فرض اولیه بماند.
+4. بخش ۱۵ (صفحات ۹۹ تا ۱۰۵) را منبع‌محور و صفحه‌به‌صفحه ادامه بده؛ هر مهارت و هر برش Candidate باید مهارت، انتقال، بازخورد و Evidence مستقل داشته باشد.
+5. آزمون آموزگار/کودک، TalkBack، RTL، Reduce Motion، فونت بزرگ و عرض‌های کوچک را جدا از تست فنی CI ثبت کن.
+6. فقط پس از تکمیل منبع، Gate آموزشی، QA و برنامهٔ حفظ Progress، طرح Release مستقل بعد از v0.37 را بررسی کن؛ Pilot Pack و Room v5 اکنون تغییر نمی‌کنند.
 
 ## 8. شیوهٔ اجرای هر مأموریت
 

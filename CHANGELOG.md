@@ -1,3 +1,14 @@
+## 2026-12-09 — Section 14 native QA
+
+### Added
+- Four isolated Native QA previews for printed pages 95, 96 subtraction, 96 equal-unit measurement and 98 provisional vertical symmetry. They reuse CombineGroupsBoard, RemoveObjectsBoard, MeasureLengthBoard and SymmetryBoard; no new answer contract or Room schema was introduced.
+- Seven-stage Compose regression coverage for Hands-on gating, answer validation, retries/correction, Candidate feedback and four-task evidence review.
+- A dedicated Contracts validator that checks Candidate/StageMap schemas, page/skill/source parity, Kotlin task data, QA-only routes, active Pilot Pack isolation and the page-97 Physical-only boundary.
+
+### Preserved
+- Page 95 magic grid remains unimplemented pending direct source review; page 97 remains Physical-only; page 98 vertical axis remains provisional.
+- Pilot Pack v0.37, 7 active lessons, 41 Activities, 49 Stages, Room v5, Progress and Resume are unchanged. Candidate content remains Draft/unapproved.
+
 ## 2026-12-09
 - Added root `IMPLEMENTATION.md` as the single current source for project state, critical constraints, priorities, CI evidence and handoff.
 - Archived superseded v0.20 checklists and the stale Grade 1 handoff/production snapshot without deleting their history.

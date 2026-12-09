@@ -1,6 +1,6 @@
 # آخرین QA و گزارش Build — ۹ دسامبر ۲۰۲۶
 
-**کد مبنای ارزیابی:** `4b9030949169d6b204cf52fde7f2423c31fbdb1e`
+**کد مبنای QA فعلی:** `50f85e4e6c01ec4ccfe599a3b178640575fafc42`
 
 | Workflow | نتیجه |
 |---|---|
@@ -9,6 +9,14 @@
 | Android #1000 — Room/Compose/Accessibility instrumentation | **در حال اجرا در زمان ثبت این گزارش** |
 
 Android main job شامل JUnit، Lint، کامپایل Android tests، Debug APK، minified unsigned Release APK، SHA-256، Artifact upload و KSP Room schema registration موفق شده است. فقط پس از تکمیل job مستقل Emulator می‌توان نتیجهٔ کل Android workflow را نهایی اعلام کرد.
+
+## به‌روزرسانی Native QA بخش ۱۴ — ۹ دسامبر ۲۰۲۶
+
+- چهار Native QA screen برای صفحات چاپی ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن با شابلون روی main ثبت شده‌اند؛ Candidateها و StageMapها Draft-only هستند.
+- ۱۶ Activity Candidate و ۲۸ Stage (چهار مسیر هفت‌مرحله‌ای) در این چهار پیش‌نمایش نمایش داده می‌شوند؛ صفحهٔ ۹۷ Physical-only و جدول شگفت‌انگیز p95 بدون دیجیتالی‌سازی باقی مانده است.
+- بردهای CombineGroupsBoard، RemoveObjectsBoard، MeasureLengthBoard و SymmetryBoard بازاستفاده شده‌اند. Room v5، Pilot v0.37، ۴۱ Activity فعال، Progress و Resume تغییر نکرده‌اند.
+- Contracts #1006، Run `48373681349`: **PASS**. Android #1006، Run `48373681385`: در آخرین poll در حال اجرای Build بود؛ Emulator هنوز PASS فرض نمی‌شود.
+- گیت آموزشی باز: PDF رسمی چاپ ۱۴۰۵ باید تصویری تطبیق شود؛ محور عمودی p98 فرض اولیه است؛ هیچ Candidate جدیدی تأیید یا Released نشده است.
 
 ## برش‌های Native QA صفحات ۸۴ تا ۹۱
 

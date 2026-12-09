@@ -1,10 +1,19 @@
 # وضعیت جاری پروژه — ۹ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
-**HEAD کد مبنای ممیزی:** `4b9030949169d6b204cf52fde7f2423c31fbdb1e`  
+**HEAD کد مبنای Native QA:** `50f85e4e6c01ec4ccfe599a3b178640575fafc42`  
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
 **دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.
+
+## آخرین وضعیت اجرایی — ۹ دسامبر ۲۰۲۶
+
+- کد UI مبنا: `50f85e4e6c01ec4ccfe599a3b178640575fafc42`.
+- Contracts #1006 روی Run `48373681349`: **PASS**.
+- Android #1006 روی Run `48373681385`: در آخرین بررسی job اصلی در مرحلهٔ Build بود؛ نتیجهٔ نهایی Emulator هنوز ثبت نشده است.
+- Native QA بخش ۱۴: p93 تفریق انگشتی و p94 سه‌قاب از قبل پیاده‌سازی شده بودند؛ p95 جمع دو گروه، p96 تفریق، p96 اندازه‌گیری و p98 تقارن شابلونی اکنون چهار مسیر Compose QA مستقل دارند.
+- جمع‌آوری Candidateهای جدید: ۱۶ Activity Draft؛ چهار مسیر هرکدام هفت Stage. p95 جدول شگفت‌انگیز دیجیتالی نشده؛ p97 بدون Activity و Physical-only است؛ محور عمودی p98 فرض اولیه باقی می‌ماند.
+- Pilot Pack فعال ۷ درس/۴۱ Activity/۴۹ Stage، Content Release v0.37، Room v5 و Progress/Resume بدون تغییرند. محتوای تأییدشدهٔ آموزشی همچنان صفر است.
 
 ### وضعیت پیاده‌سازی Native QA صفحات ۸۴ تا ۹۱
 
