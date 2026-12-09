@@ -2,12 +2,12 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -59,8 +59,8 @@ class World3GreaterThanVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("۵ مهره در سمت چپ و ۳ مهره در سمت راست قرار دارد.").assertIsDisplayed()
         composeRule.onNodeWithText("برابر نیستند").assertExists()
-        composeRule.onNodeWithText("<").assertDoesNotExist()
-        composeRule.onNodeWithText("≠").assertDoesNotExist()
+        composeRule.onAllNodesWithText("<").assertCountEquals(0)
+        composeRule.onAllNodesWithText("≠").assertCountEquals(0)
 
         composeRule.onNodeWithText("۵ و ۳ برابرند").performScrollTo().performClick()
         composeRule.onNodeWithText("دو مقدار را دوباره مقایسه کن؛ جهت دهانهٔ باز نشانه را بررسی کن.")
