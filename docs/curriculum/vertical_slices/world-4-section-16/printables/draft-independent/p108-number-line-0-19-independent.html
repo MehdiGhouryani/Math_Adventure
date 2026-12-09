@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل — محور اعداد تا ۱۹</title>
+<style>
+@page{size:A4;margin:13mm}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.55;margin:0}
+header{border:2px solid #444;border-radius:10px;padding:9px 13px;margin-bottom:8px}
+h1{font-size:19px;margin:0 0 3px}.sub{font-size:10px}
+.note{border:1px solid #888;border-radius:8px;padding:7px 9px;font-size:10px;margin:7px 0}
+h2{font-size:14px;margin:10px 0 5px}
+.task{border:1.5px solid #777;border-radius:8px;padding:8px 9px;margin:8px 0;break-inside:avoid}
+.numberline{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));direction:ltr;align-items:end;gap:0;margin:20px 2px 6px;position:relative}
+.numberline:before{content:"";position:absolute;left:2%;right:2%;bottom:23px;border-top:2px solid #222}
+.tick{display:flex;flex-direction:column;align-items:center;justify-content:end;min-width:0;position:relative;z-index:1}
+.mark{height:13px;border-left:1.5px solid #222;width:1px;background:#fff;margin-bottom:9px}
+.number{font-size:10px;line-height:1.2;background:#fff;padding:0 1px}
+.circlemark{width:7px;height:7px;border:1px solid #222;border-radius:50%;margin-bottom:3px}
+.write{display:inline-block;min-width:65px;height:18px;border-bottom:1px solid #555;vertical-align:bottom}
+.tally{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
+.tallycell{height:26px;border:1px dashed #666;border-radius:4px}
+.stepbox{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
+.stepcell{min-height:26px;border-bottom:1px solid #777;text-align:center;font-size:11px}
+.teacher{border:1px solid #777;border-radius:8px;padding:7px 9px;font-size:10px;margin-top:8px;break-inside:avoid}
+footer{font-size:9px;border-top:1px solid #aaa;margin-top:8px;padding-top:5px}
+@media print{.note{background:#fff}.task,.teacher{break-inside:avoid}}
+</style></head>
+<body>
+<header>
+<h1>روی محور اعداد حرکت کن</h1>
+<div class="sub">کاربرگ مستقل و تألیفی برای دنبال‌کردن عددهای ۰ تا ۱۹، یکی‌یکی</div>
+<div class="sub">نام کودک: <span class="write" style="min-width:100px"></span>　 تاریخ: <span class="write" style="min-width:75px"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> Draft مستقل؛ محور و تمرین‌های این برگه از نو ساخته شده‌اند و بازسازی صفحهٔ ۱۰۸ کتاب نیستند. راهنمای ثانویه به محور ۰ تا ۱۹ اشاره دارد؛ شکل و جایگاه‌های صفحهٔ رسمی باید با PDF چاپ ۱۴۰۵ تطبیق شوند.</div>
+<p style="font-size:12px"><strong>۱) عددی را که آموزگار می‌گوید پیدا کن.</strong> از صفر شروع کن و عددها را یکی‌یکی بخوان تا به آن برسی. روی همان عدد یک دایره بکش.</p>
+<section class="task">
+<div class="numberline">
+<div class="tick">
+  <span class="number">۰</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۲</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۳</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۴</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۵</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۶</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۷</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۸</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۹</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۰</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۱</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۲</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۳</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۴</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۵</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۶</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۷</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۸</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۹</span>
+  <span class="mark"></span>
+</div></div>
+<p style="font-size:11px">عدد گفته‌شده: <span class="write"></span>　عدد را پیدا کردم: □</p>
+</section>
+<h2>۲) قدم‌ها را یکی‌یکی بشمار</h2>
+<p style="font-size:11px">از صفر شروع کن. هر بار فقط به خانهٔ بعدی برو و عدد را با صدای بلند بگو. برای هر پنج قدم، یک خط کوچک در خانهٔ زیر بگذار.</p>
+<section class="task">
+<div class="numberline">
+<div class="tick">
+  <span class="number">۰</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۲</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۳</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۴</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۵</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۶</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۷</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۸</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۹</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۰</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۱</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۲</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۳</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۴</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۵</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۶</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۷</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۸</span>
+  <span class="mark"></span>
+</div>
+<div class="tick">
+  <span class="number">۱۹</span>
+  <span class="mark"></span>
+</div></div>
+<div style="font-size:11px">چند قدم جلو رفتی؟ <span class="write"></span>　آخرین عددی که گفتی: <span class="write"></span></div>
+<div class="stepbox"><div class="stepcell">گروه ۱<br>خط‌ها: ____</div><div class="stepcell">گروه ۲<br>خط‌ها: ____</div><div class="stepcell">گروه ۳<br>خط‌ها: ____</div><div class="stepcell">گروه ۴<br>خط‌ها: ____</div><div class="stepcell">گروه ۵<br>خط‌ها: ____</div></div>
+</section>
+<h2>۳) از یک عدد به عدد بعدی</h2>
+<div class="task">
+<p style="font-size:11px">وقتی یک قدم به جلو می‌روی، عدد بعدی چه می‌شود؟</p>
+<div class="stepbox"><div class="stepcell">عدد آغاز<br><span class="write"></span></div><div class="stepcell">یک قدم جلو<br><span class="write"></span></div><div class="stepcell">یک قدم جلو<br><span class="write"></span></div><div class="stepcell">یک قدم جلو<br><span class="write"></span></div><div class="stepcell">یک قدم جلو<br><span class="write"></span></div></div>
+<p style="font-size:11px">وقتی از صفر به جلو می‌روی، عددها چه تغییری می‌کنند؟</p>
+<div style="height:25px;border-bottom:1px solid #777"></div>
+</div>
+<div class="teacher">
+<strong>چک‌لیست مشاهدهٔ آموزگار (کیفی و بدون Mastery خودکار)</strong><br>
+□ نقطهٔ شروع صفر را پیدا کرد.　□ هر بار فقط یک خانه جلو رفت.　□ عددی را جا نینداخت یا دوباره نشمرد.　□ آخرین عدد گفته‌شده را به‌عنوان جایگاه نهایی تشخیص داد.
+</div>
+<footer>این ابزار مستقل فقط توالی یکی‌یکی روی یک محور ۰ تا ۱۹ را تمرین می‌کند. «قدم» در این برگه به معنی یک فاصلهٔ مساوی بین دو خط مجاور است. هیچ پرش ده‌تایی، ساعت‌خوانی یا تمرین دیگری به آن افزوده نشده است. آموزگار می‌تواند عدد هدف را شفاهی انتخاب کند تا نمونه‌های ثابت صفحهٔ کتاب بازسازی نشوند. هیچ Attempt، Progress یا Mastery دیجیتال تولید نمی‌شود.</footer>
+</body></html>
