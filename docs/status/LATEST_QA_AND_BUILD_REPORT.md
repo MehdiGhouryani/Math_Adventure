@@ -1,3 +1,20 @@
+## برش بومی QA صفحهٔ ۸۴ — 2026-12-09
+
+**HEAD:** `921093966a4ce8ef0ac529aca6f6aa72426ff04f`  
+**Contracts:** [Run #937](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48322228381) — **PASS**  
+**Android:** [Run #937](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48322228449) — JUnit **PASS**؛ Android Lint در حال اجرا هنگام ثبت گزارش.
+
+- دو مسیر مستقل بومی برای CMP-001 و MEA-002 ایجاد شدند؛ هر کدام هفت Stage و چهار Candidate Activity دارند.
+- مرحلهٔ Hands-on نیازمند تأیید انجام تمرین فیزیکی است و Attempt دیجیتال ثبت نمی‌کند.
+- مرحلهٔ Math Language قاعدهٔ مفهومی را پیش از Activity دوم نمایش می‌دهد؛ تست Compose متن هر دو قاعده را assert می‌کند.
+- Boardهای موجود بازاستفاده شدند؛ پاسخ درست/نادرست، دو سطح Hint و صفحهٔ مرور شواهد محلی تست می‌شوند.
+- Validator صفحهٔ ۸۴ اتصال Candidate/StageMap/Compose/Navigation و جدایی از Pilot Pack را کنترل می‌کند.
+- دو Route به Home متصل نیستند و هیچ داده‌ای در Room، Progress، Resume یا Skill Mastery ثبت نمی‌کنند.
+
+**گیت‌های باز:** Android Lint/APK و Emulator روی همین SHA؛ بازبینی تصویری مستقیم PDF چاپ هدف؛ تأیید آموزگار؛ تست دستگاه/RTL/TalkBack/Font Scale. Candidateها Draft می‌مانند. Runtime v0.37، ۴۱ Activity، ۴۹ Stage و Room v5 تغییر نکرده‌اند.
+
+---
+
 ## تست Compose شش‌جایگاهی برای PatternConstructionBoard — 2026-12-05
 
 **HEAD:** `2664800b1e861a5168cb9218b374090c5d4eb6df`  

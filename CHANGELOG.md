@@ -1,3 +1,18 @@
+## 2026-12-09
+
+### Added
+- Two native QA-only learning paths for printed page 84: number-column height comparison and non-standard length measurement.
+- Seven-stage flow per path, explicit concept rule, hands-on acknowledgement, progressive hints, feedback and local evidence review.
+- Four Compose tests covering both paths and their completion gates; dedicated Candidate-to-UI/source-isolation validator.
+
+### Fixed
+- Page 83 validator now checks the schema's `numeric_value` answer contract and the correct renderer boundary; unrelated screen assertions were removed.
+- Page 84 Candidate component traces now reference the actual Compose UI components.
+- Removed an invalid Compose `weight` import before the latest Android build.
+
+### Preserved
+- No changes to active Pilot Pack, Release v0.37, 41 runtime Activities, Progress, Resume or Room v5. All page 84 Candidate content remains Draft-only.
+
 ## ردیابی صفحه‌به‌صفحهٔ World 2 Section 6 — 2026-12-06
 
 - PDF C105 صفحات چاپی ۳۶–۴۲ / فیزیکی ۴۳–۴۹ بصری بررسی و گزارش مستقل ثبت شد.

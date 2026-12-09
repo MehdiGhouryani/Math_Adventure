@@ -1,6 +1,30 @@
+## وضعیت جاری تکمیل پایهٔ اول — 2026-12-09
+
+**HEAD کد:** `921093966a4ce8ef0ac529aca6f6aa72426ff04f`  
+**دامنهٔ هدف:** تکمیل پنج جهان، ۲۵ بخش و ۵۲ مهارت ریاضی پایهٔ اول.  
+**خط مبنای Runtime:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace؛ Release `world-1-0.37.0-draft-001` و Room v5.
+
+### برش QA صفحهٔ چاپی ۸۴ — World 3 / Section 12
+
+- دو مسیر بومی مستقل ساخته شد: مقایسهٔ بلندی ستون‌های عددی (CMP-001) و اندازه‌گیری طول با واحدهای غیرمعیار (MEA-002).
+- هر مسیر چهار Activity Candidate، هفت Stage، تمرین دست‌ورزی تأییدشونده، بازنمایی دیداری، توضیح قاعده، Hint تدریجی، Feedback و مرور شواهد محلی دارد.
+- بردهای موجود `NumberColumnsBoard` و `MeasureLengthBoard` بازاستفاده شده‌اند؛ Candidate component IDs با UI واقعی تطبیق داده شده‌اند.
+- دو Route صرفاً QA هستند و از Home/Pilot Pack قابل شروع نیستند. هیچ Room، Attempt، Skill Mastery یا Progress پایدار نوشته نمی‌شود.
+- چهار تست Compose برای مسیر کامل، قفل پاسخ تا زمان درست، دست‌ورزی و دو سطح Hint اضافه شده‌اند.
+- Validator اختصاصی، Candidate/StageMap، محاسبهٔ پاسخ، دادهٔ Board، هفت Stage، Navigation، تست‌ها و عدم نشت به Pack فعال را کنترل می‌کند.
+
+### شواهد CI روی SHA کد
+
+- [Contracts #937](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48322228381) — **PASS**؛ شامل Validator صفحهٔ ۸۴.
+- [Android #937](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48322228449) — JUnit و preflight موفق؛ Android Lint هنگام ثبت این گزارش در حال اجراست. Build/APK و Emulator تا تکمیل Job تأیید نشده‌اند.
+
+**محدودیت انتشار:** محتوای صفحهٔ ۸۴ هنوز `design_draft_not_for_production` است. بازبینی تصویری مستقیم نسخهٔ رسمی PDF همین صفحه و تأیید آموزگار در این اجرا انجام نشده‌اند. تا بسته‌شدن این گیت‌ها هیچ Candidate وارد Release نمی‌شود.
+
+---
+
 # وضعیت رسمی پروژه — Math Adventure v0.37.0
 
-آخرین به‌روزرسانی: 2026-12-06
+آخرین به‌روزرسانی: 2026-12-09
 
 ### Candidateهای صفحهٔ ۳۰: مجموع دو گروه با یک ردیف چوب‌خط — 2026-12-06
 
