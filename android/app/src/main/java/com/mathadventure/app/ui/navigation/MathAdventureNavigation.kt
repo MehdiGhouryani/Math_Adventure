@@ -96,6 +96,7 @@ internal object AppRoute {
     const val FINGER_TALLY_VERTICAL_SLICE = "finger-tally-page33-preview"
     const val COMBINED_TALLY_VERTICAL_SLICE = "combined-tally-page30-preview"
     const val PATTERN_UNIT_VERTICAL_SLICE = "pattern-unit-page34-preview"
+    const val WORLD3_COMPARE_LANGUAGE_VERTICAL_SLICE = "world3-compare-language-page79-preview"
 }
 
 @Composable
@@ -280,6 +281,9 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.PATTERN_UNIT_VERTICAL_SLICE) {
             PatternUnitVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_COMPARE_LANGUAGE_VERTICAL_SLICE) {
+            World3CompareLanguageVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.PILOT) {
             val session = uiState.latestSession
