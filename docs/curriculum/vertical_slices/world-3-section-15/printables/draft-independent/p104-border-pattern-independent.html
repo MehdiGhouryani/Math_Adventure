@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل — الگوی تکراری حاشیه</title>
+<style>
+@page{size:A4;margin:13mm}*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.6;margin:0}
+header{border:2px solid #444;border-radius:10px;padding:9px 13px;margin-bottom:9px}
+h1{font-size:19px;margin:0 0 4px}.sub{font-size:11px}
+.note{border:1px solid #888;border-radius:8px;padding:8px 10px;font-size:11px;margin:8px 0}
+h2{font-size:15px;margin:12px 0 5px}
+.strip{border:1.5px solid #777;border-radius:9px;padding:9px;margin:9px 0;break-inside:avoid}
+.striphead{display:flex;justify-content:space-between;font-size:12px;font-weight:bold;margin-bottom:7px}
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;direction:ltr}
+.tile{height:42px;border:1.5px solid #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.blank{border-style:dashed;background:#fafafa}
+.symbol{font-size:22px}
+.unitbox{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:11px}
+.unitbox .tile{width:37px;height:34px}
+.cardbank{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.cutcard{width:48px;height:45px;border:1.5px dashed #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:23px}
+.answer{display:inline-block;min-width:120px;border-bottom:1px solid #555;height:18px}
+footer{font-size:10px;border-top:1px solid #aaa;margin-top:12px;padding-top:6px}
+@media print{.note{background:#fff}.strip{break-inside:avoid}}
+</style></head>
+<body>
+<header>
+<h1>الگوی تکراری حاشیه</h1>
+<div class="sub">کاربرگ مستقل و تألیفی برای تمرین پیدا کردن واحد تکرار · مهارت مرتبط: PAT-001</div>
+<div class="sub">نام کودک: <span class="answer"></span>　 تاریخ: <span class="answer"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> Draft مستقل؛ این نوارها از شکل‌ها و ترتیب‌های تازه ساخته شده‌اند و بازسازی حاشیهٔ کتاب نیستند. ترتیب نقوش صفحهٔ رسمی ۱۴۰۵ هنوز تصویری تطبیق نشده است.</div>
+<p>به نوار نگاه کن. تکه‌ای را پیدا کن که دوباره تکرار می‌شود. آن تکه را در کادر «واحد تکرار» بکش و سپس نوار را ادامه بده.</p>
+<h2>۱) واحد سه‌شکلی را پیدا کن</h2>
+<section class="strip">
+<div class="striphead"><span>نوار A</span><span>واحد تکرار چند شکل است؟</span></div>
+<div class="tiles">
+<div class="tile ">○</div><div class="tile ">△</div><div class="tile ">□</div><div class="tile ">○</div><div class="tile ">△</div><div class="tile ">□</div><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div>
+</div>
+<div class="unitbox"><strong>واحد تکرار:</strong><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div></div>
+</section>
+<h2>۲) دو دایره پشت سر هم را هم در نظر بگیر</h2>
+<section class="strip">
+<div class="striphead"><span>نوار B</span><span>تکهٔ تکراری را پیدا کن</span></div>
+<div class="tiles">
+<div class="tile ">◇</div><div class="tile ">○</div><div class="tile ">○</div><div class="tile ">◇</div><div class="tile ">○</div><div class="tile ">○</div><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div>
+</div>
+<div class="unitbox"><strong>واحد تکرار:</strong><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div></div>
+</section>
+<h2>۳) این بار واحد تکرار چهارشکلی است</h2>
+<section class="strip">
+<div class="striphead"><span>نوار C</span><span>چهار شکل بعدی را ادامه بده</span></div>
+<div class="tiles">
+<div class="tile ">★</div><div class="tile ">□</div><div class="tile ">△</div><div class="tile ">△</div><div class="tile ">★</div><div class="tile ">□</div><div class="tile ">△</div><div class="tile ">△</div><div class="tile blank"></div><div class="tile blank"></div>
+</div>
+<div class="unitbox"><strong>واحد تکرار:</strong><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div><div class="tile blank"></div></div>
+</section>
+<h2>کارت‌های شکل برای چیدن روی نوار</h2>
+<div class="cardbank"><div class="cutcard">○</div><div class="cutcard">△</div><div class="cutcard">□</div><div class="cutcard">◇</div><div class="cutcard">★</div></div>
+<p>یک نمونه از الگوی تکراری را کجا دیده‌ای؟ <span class="answer" style="min-width:250px"></span></p>
+<footer>راهنمای آموزگار: از کودک بخواهید ابتدا ترتیب را با صدای بلند بگوید، کوچک‌ترین واحد تکرار را پیدا کند و سپس ادامه دهد. شکل‌ها عمداً بدون رنگ‌اند تا تشخیص فقط به رنگ وابسته نباشد. هیچ پاسخ یا پیشرفت دیجیتال ثبت نمی‌شود.</footer>
+</body></html>
