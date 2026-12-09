@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل آزمایشی — گروه‌بندی بر اساس تعداد</title>
+<style>
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.75;margin:0}
+header{border:2px solid #444;border-radius:12px;padding:10px 16px;margin-bottom:12px}
+h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:12px 0 6px}
+.note{font-size:12px;background:#f1f3f5;border:1px solid #aaa;padding:8px 10px;border-radius:8px}
+.meta{display:flex;gap:24px;margin:8px 0}.line{display:inline-block;min-width:120px;border-bottom:1px solid #555}
+.task{border:1.5px solid #777;border-radius:10px;padding:10px;margin:10px 0;break-inside:avoid}
+.targets{display:flex;gap:12px;flex-wrap:wrap}.target{border:1px solid #555;border-radius:9px;padding:5px 16px;font-weight:bold}
+.tokens{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0}
+.token{height:25px;border:1.6px solid #222;border-radius:50%;display:block}
+.trays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.tray{height:70px;border:1.5px dashed #555;border-radius:8px;text-align:center;padding:3px;font-size:12px}
+.answer{height:28px;border-bottom:1px solid #555;display:inline-block;min-width:55px}
+footer{font-size:10px;border-top:1px solid #aaa;margin-top:12px;padding-top:5px}
+@media print{.task{break-inside:avoid} .note{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<h1>کاربرگ مستقل آزمایشی: دسته‌بندی بر اساس تعداد</h1>
+<div>نام کودک: <span class="line"></span>　 تاریخ: <span class="line"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> نمونهٔ مستقل برای بررسی اولیهٔ آموزگار؛ بازسازی صفحهٔ کتاب نیست. تا تطبیق PDF رسمی چاپ ۱۴۰۵ و بازبینی آموزگار، محتوای تأییدشده یا سنجش رسمی محسوب نمی‌شود.</div>
+<h2>۱) مهره‌ها را جابه‌جا کن</h2>
+<p>مهره‌های هم‌اندازه را از پایین جدا کن. هر بار با تعداد هدف یکسان، یک دسته بساز. هر مهره را فقط یک بار بشمار.</p>
+<div class="targets"><span class="target">هدف: ۴ مهره</span><span class="target">هدف: ۵ مهره</span></div>
+<div class="tokens" aria-label="هفده مهرهٔ هم‌اندازه برای بریدن و جابه‌جایی">
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+<span class="token"></span>
+</div>
+<h2>۲) دسته‌های کامل و باقی‌مانده را ثبت کن</h2>
+<div class="task">
+<strong>بار اول — هر دسته ۴ مهره</strong>
+<div class="trays"><div class="tray">دستهٔ کامل ۱</div><div class="tray">دستهٔ کامل ۲</div><div class="tray">دستهٔ کامل ۳</div><div class="tray">باقی‌مانده</div></div>
+تعداد دسته‌های کامل: <span class="answer"></span>　تعداد باقی‌مانده: <span class="answer"></span>
+</div>
+<div class="task">
+<strong>بار دوم — هر دسته ۵ مهره</strong>
+<div class="trays"><div class="tray">دستهٔ کامل ۱</div><div class="tray">دستهٔ کامل ۲</div><div class="tray">دستهٔ کامل ۳</div><div class="tray">باقی‌مانده</div></div>
+تعداد دسته‌های کامل: <span class="answer"></span>　تعداد باقی‌مانده: <span class="answer"></span>
+</div>
+<h2>۳) توضیح بده</h2>
+<p>آیا تعداد مهره‌ها عوض شد یا فقط اندازهٔ هر دسته؟ <span class="line" style="min-width:260px"></span></p>
+<p>چطور مطمئن شدی هیچ مهره‌ای جا نمانده و دوبار شمرده نشده است؟</p>
+<div style="height:34px;border-bottom:1px solid #777"></div>
+<footer>راهنمای اجرا: این نمونه با ۱۷ مهرهٔ یکسان طراحی شده است (۴ دستهٔ ۴تایی و ۱ باقی‌مانده؛ یا ۳ دستهٔ ۵تایی و ۲ باقی‌مانده). پاسخ را پیش از دست‌ورزی به کودک نشان ندهید. می‌توان از مهره/درپوش واقعی استفاده کرد و دایره‌های چاپی فقط جایگزین کمکی‌اند. این دادهٔ آموزشی مستقل است و به کتاب نسبت داده نمی‌شود.</footer>
+</body></html>
