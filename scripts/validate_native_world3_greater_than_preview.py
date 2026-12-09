@@ -11,6 +11,7 @@ CANDIDATES = LESSON / "ACTIVITY_CANDIDATES_V0.1.json"
 STAGE_MAP = LESSON / "STAGE_MAP_V0.1.json"
 PACK = ROOT / "android/app/src/main/assets/pilot_pack_01.sample.json"
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/World3GreaterThanVerticalSliceScreen.kt"
+SCAFFOLD = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/CountingVerticalSliceStages.kt"
 NAV = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt"
 ART = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/KidFriendlyIllustrations.kt"
 TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/World3GreaterThanVerticalSliceScreenTest.kt"
@@ -36,6 +37,7 @@ def main() -> None:
     stage_map = load(STAGE_MAP)
     pack = load(PACK)
     screen = SCREEN.read_text(encoding="utf-8")
+    scaffold = SCAFFOLD.read_text(encoding="utf-8")
     nav = NAV.read_text(encoding="utf-8")
     art = ART.read_text(encoding="utf-8")
     test = TEST.read_text(encoding="utf-8")
@@ -109,10 +111,13 @@ def main() -> None:
         '"equal"',
         "handsOnAcknowledged",
         "GreaterThanEvidenceStage(",
+        "scrollResetKey = stageIndex * 10 + languageSubStep",
         "دهانهٔ باز نشانهٔ >",
     ):
         assert token in screen, f"Preview implementation missing {token}"
     assert "less_than" not in screen
+    assert "scrollResetKey: Int = stageIndex" in scaffold
+    assert "LaunchedEffect(stageIndex, scrollResetKey)" in scaffold
     assert 'Text("<")' not in screen
     assert "≠" not in screen
     assert "MathAdventureDatabase" not in screen
@@ -133,6 +138,7 @@ def main() -> None:
         "page80ReviewsEqualityBeforeIntroducingGreaterThanAndCompletesTransfer",
         "pairingCannotBeSubmittedUntilEveryMemberOfTheSmallerGroupHasAPair",
         "twoProgressiveHintsDoNotUnlockAnUnansweredSymbolChoice",
+        "changingFromEqualityReviewToGreaterThanResetsTheStageContentScroll",
     ):
         assert token in test, f"Compose QA test missing {token}"
     assert "validate_native_world3_greater_than_preview.py" in workflow
