@@ -44,13 +44,15 @@
 
 ## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۱:۵۹ UTC
 
-**HEAD فعلی:** `d5ba1092f0620b00b71887add09bcb249487e7d8` (commit مستنداتی). آخرین SHA فنی آزموده‌شده `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` است. آخرین تغییر کد Android app/runtime همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است؛ تغییرات جدید فقط CI/Validator و کاربرگ Draft p109 هستند.
+**HEAD فعلی:** `fc71e234609048bde92086c8d642a0ec868902ba` (commit مستنداتی). آخرین SHA فنی آزموده‌شده `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` است. آخرین تغییر کد Android app/runtime همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است؛ تغییرات جدید فقط CI/Validator و کاربرگ Draft p109 هستند.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **PASS**؛ شامل کنترل timeout، live logs و الزام دقیق ۱۹۳ تست | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
 | `d5ba1092f0620b00b71887add09bcb249487e7d8` | Contracts / repository checks | **In progress**؛ commit مستنداتی بعدی | [Run 48415323575](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415323575) |
-| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Android pilot build | **In progress**؛ job ساخت Android در حال اجرای regression suite است؛ Emulator هنوز آغاز نشده | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Android main job | **PASS**؛ lint، regression suites، compile/assemble، APKها و Snapshotهای Room | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | room-instrumentation | **Queued**؛ آمادهٔ اجرای Emulator و مجموعهٔ ۱۹۳ تست | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `fc71e234609048bde92086c8d642a0ec868902ba` | Contracts / repository checks | **Queued**؛ commit مستنداتی جدید | [Run 48415439505](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415439505) |
 | `fbdfd84df6efe9cb6cb51af9fb9fb5d629ea3be7` | Contracts / repository checks | **PASS**؛ کنترل timeout/live logging موفق شد؛ این SHA پیش از الزام صریح ۱۹۳ تست بود | [Run 48414939926](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48414939926) |
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Contracts / repository checks | **PASS**؛ Validator صفحات p107–p112 و محور مرکزی p109 | [Run 48410473728](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473728) |
 | `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` | Android main job | **PASS**؛ lint، compile/assemble، APKها و ثبت Snapshotهای Room | [Android Run 48410473752](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48410473752) |
@@ -304,8 +306,8 @@
 
 - Runner با live logging، حفظ exit code واقعی process و الزام دقیق `OK (193 tests)` آماده است؛ قرارداد این تنظیم‌ها در Contracts کنترل می‌شود.
 - روی SHA فنی `52083a6048b0fbee0ebd8b5ec5ee30d98d209068`، Contracts Run `48415144308` با Success کامل شد؛ Validator timeout/live logging، الزام دقیق ۱۹۳ تست و Validator Section16 همگی در آن اجرا شدند.
-- Android Run `48415144377` روی همین SHA در مرحلهٔ regression suite قرار داشت؛ job مستقل Emulator هنوز در این snapshot آغاز نشده بود.
-- آخرین Android main کامل‌شدهٔ قابل اتکا Run `48410473752` روی SHA فنی `cf497422...` است؛ lint، compile/assemble و تولید/ثبت Snapshotهای Room موفق بودند. آن Run پیش از live logging و guard دقیق تعداد تست‌ها بود و نتیجهٔ Emulator آن هنوز In progress باقی مانده بود.
+- Android Run `48415144377` روی همین SHA، job ساخت را با Success تکمیل کرد: regression suite، lint، compile/assemble، تولید APK و ثبت Snapshotهای Room موفق‌اند. job جداگانهٔ `room-instrumentation` با شناسهٔ `148702253523` در آخرین بررسی Queued بود.
+- آخرین Android main کامل‌شده Run `48415144377` روی SHA `52083a6...` است؛ lint، regression suites، compile/assemble، APKها و ثبت Snapshotهای Room موفق شدند. Artifact APKها نیز در همان Run قرار دارد. job Emulator برای همان SHA هنوز اجرا نشده و نتیجهٔ ۱۹۳ تست در دست نیست.
 - اجرای instrumentation فقط زمانی موفق محسوب می‌شود که job مستقل Emulator Success شود و گزارش `OK (193 tests)` را نشان دهد. نبود گزارش یا timeout به معنی PASS نیست.
 
 ### 15.2 اولویت‌های اجرایی
