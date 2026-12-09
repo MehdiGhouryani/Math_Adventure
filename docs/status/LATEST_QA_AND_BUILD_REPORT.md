@@ -1,3 +1,38 @@
+## پیش‌نمایش‌های QA بومی صفحات ۸۴، ۸۶ و ۸۷ — 2026-12-09
+
+**SHA کد ارزیابی‌شده:** `416bc10a905e442dd30023f3e2564f3370ec9bc5`  
+**Contracts:** [Run #957](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48325118394) — **PASS**  
+**Android:** [Run #957](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48325118401) — JUnit **PASS**؛ Android Lint در آخرین بررسی در حال اجرا بود. ساخت APK، checksum و Room schema registration هنوز روی این SHA نهایی تأیید نشده‌اند.
+
+### صفحهٔ ۸۴ — مقایسهٔ ستون‌ها و اندازه‌گیری طول
+
+- دو مسیر مستقل هفت‌مرحله‌ای با چهار Activity Candidate در هر مسیر به Compose QA وصل شدند.
+- Boardهای موجود `NumberColumnsBoard` و `MeasureLengthBoard` استفاده شده‌اند؛ قواعد مقایسه و اندازه‌گیری پیش از تمرین مربوطه نمایش داده می‌شوند.
+- دست‌ورزی واقعی پیش از ادامه تأیید می‌شود و Attempt دیجیتال تولید نمی‌کند.
+
+### صفحهٔ ۸۶ — جمع با دو دست
+
+- چهار Activity شامل ۲+۱، ۲+۳، ۴+۲ و ۵+۳ به مسیر هفت‌مرحله‌ای وصل شدند.
+- `FingerAdditionBoard` و `FingerAdditionHand` موجود استفاده شده‌اند.
+- مدل دیداری بدون نماد است؛ + و = فقط در مرحلهٔ بعد معرفی می‌شوند. تست Compose ترتیب نماد و قفل پاسخ را بررسی می‌کند.
+
+### صفحهٔ ۸۷ — جمع با چوب‌خط
+
+- چهار Activity شامل ۴+۵، ۳+۴، ۵+۲ و ۳+۵ به مسیر هفت‌مرحله‌ای وصل شدند.
+- `DataGridBoard` موجود در حالت‌های `combined_tally_model` و `combined_tally_equation` استفاده شده است؛ دو گروه فقط یک چوب‌خط مشترک دارند.
+- جمع دیجیتال ADD-002/EQ-001 از دست‌ورزی فیزیکی تجزیهٔ عدد با مهره‌های دو رنگ (NUM-007) جدا نگه داشته شده است؛ مشاهدهٔ فیزیکی Attempt یا امتیاز دیجیتال تولید نمی‌کند.
+- تست‌های Compose، مدل بدون نماد، چهار پاسخ، Hint تدریجی و قفل انتقال تا تأیید دست‌ورزی فیزیکی را می‌سنجند.
+
+### مرزهای فنی و انتشار
+
+- Validatorهای اختصاصی هر سه صفحه روی SHA کد فوق PASS شده‌اند؛ تست‌های تمام گیت‌های Contracts نیز سبز هستند.
+- همهٔ Candidateها و StageMapها Draft و QA-only هستند؛ هیچ Route به Home/Pilot Pack وصل نشده و هیچ داده‌ای در Room، Progress، Resume یا Skill Mastery نوشته نمی‌شود.
+- Pack فعال World 1 همچنان ۷ درس/۴۱ Activity/۴۹ Stage، Release v0.37 و Room v5 است.
+
+**گیت‌های باز:** تکمیل Android Lint/APK/checksum/Room snapshot و Emulator روی SHA نهایی؛ بازبینی تصویری مستقیم PDF رسمی چاپ ۱۴۰۵ برای صفحات هدف؛ تأیید آموزگار؛ تست دستگاه/RTL/TalkBack/Font Scale. Contracts PASS به‌تنهایی تأیید آموزشی یا مجوز Release نیست.
+
+---
+
 ## برش بومی QA صفحهٔ ۸۴ — 2026-12-09
 
 **HEAD:** `921093966a4ce8ef0ac529aca6f6aa72426ff04f`  
