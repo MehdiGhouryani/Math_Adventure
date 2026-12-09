@@ -1,7 +1,7 @@
 ## 2026-12-10 — Home accessibility hardening
 
 ### Added
-- Compose instrumentation coverage for Home at 320dp, RTL and 2.0x font scale. The test exercises the primary start action, learning map and review entry, and requires navigation touch targets to remain at least 48dp.
+- Compose instrumentation coverage for Home at 320dp, RTL and 2.0x font scale. The test exercises the primary start action, learning map and review entry, requires navigation touch targets to remain at least 48dp, and verifies the decorative sparkle is excluded from merged TalkBack semantics.
 - Android instrumentation suite exact-count guard increased from 193 to 194 to account for the added test; output continues to stream to the live Actions log and report artifact.
 
 ### Preserved
