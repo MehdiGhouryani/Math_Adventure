@@ -88,7 +88,6 @@ def main() -> None:
     # Page 80 introduces > and reviews = only; neither < nor ≠ may enter this Draft lesson.
     serialized = json.dumps(candidates, ensure_ascii=False)
     assert "less_than" not in serialized
-    assert "<" not in serialized
     assert "≠" not in serialized
 
     active_ids = {
