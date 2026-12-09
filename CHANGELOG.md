@@ -549,3 +549,16 @@
 ### Preserved
 - The worksheet is an independent Draft, not a reconstruction of the textbook page and not Approved/Released content. Source verification and educator review remain required.
 - No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed.
+
+## 2026-12-09 — Section 15 page 103 independent practice drafts
+
+### Added
+- Added an independent ten-and-some worksheet with nine original models: one fixed ten-rod plus 1–9 loose ones, with numeral and number-word response lines (NUM-008 Candidate support).
+- Added two independently generated 6×6 logic-grid exercises: a guided starter and a more challenging optional grid, with an explicit 1–6 / row / column / 2×3-region rule for these worksheets only.
+- Added a separate teacher answer key. Both logic grids were generated and checked to have a unique solution; puzzle content is not copied from the textbook.
+- Registered the three files in the asset manifest and linked them from the Section 15 README, asset/component plan and individual p103 lesson design specs.
+
+### Preserved
+- These are independent Draft worksheets, not reconstructions of the textbook page and not Approved/Released content. The secondary page guide is not treated as an official source; the accessible secondary PDF identified itself as a 1395 edition and was excluded from 1405 source verification.
+- No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed by the printables.
+- Corrected the Compose regression test to rebuild the pair that its first repair control actually removes, instead of toggling a still-paired item.
