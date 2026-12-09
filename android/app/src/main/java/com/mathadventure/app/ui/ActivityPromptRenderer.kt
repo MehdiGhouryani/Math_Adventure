@@ -544,7 +544,8 @@ internal fun ActivityPromptRenderer(
                 }
             }
             is ActivityPrompt.WereWentRemained -> {
-                Text(
+                if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "سه قاب را ببین", prompt.questionFa)
+                else Text(
                     prompt.questionFa,
                     modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.titleMedium,
@@ -558,6 +559,7 @@ internal fun ActivityPromptRenderer(
                     initialDraft = interactionDraft,
                     onDraftChanged = onInteractionDraftChanged,
                     onSubmitChoice = onSubmitChoice,
+                    showEquation = !visualFirst,
                 )
             }
             is ActivityPrompt.RemoveObjects -> {

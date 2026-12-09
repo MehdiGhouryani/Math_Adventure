@@ -10,11 +10,14 @@
       "version": 1,
       "stageId": "visual_representation",
       "componentIds": [
-        "ActivityBoard",
         "WereWentRemainedBoard",
         "StoryCountFrame",
         "EquationSlots",
-        "NumberOptions"
+        "NumberOptions",
+        "PromptVisualCue",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PRO-001",
@@ -102,11 +105,15 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "ActivityBoard",
         "WereWentRemainedBoard",
         "StoryCountFrame",
         "EquationSlots",
-        "NumberOptions"
+        "NumberOptions",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PRO-001",
@@ -194,11 +201,15 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "ActivityBoard",
         "WereWentRemainedBoard",
         "StoryCountFrame",
         "EquationSlots",
-        "NumberOptions"
+        "NumberOptions",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PRO-001",
@@ -286,11 +297,15 @@
       "version": 1,
       "stageId": "learning_transfer",
       "componentIds": [
-        "ActivityBoard",
         "WereWentRemainedBoard",
         "StoryCountFrame",
         "EquationSlots",
-        "NumberOptions"
+        "NumberOptions",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-PRO-001",

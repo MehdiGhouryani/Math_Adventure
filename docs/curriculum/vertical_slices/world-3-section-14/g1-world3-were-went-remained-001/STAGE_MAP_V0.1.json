@@ -41,9 +41,9 @@
       "objectiveFa": "کودک سه قاب هر قصه را از چپ به راست می‌خواند و معنای «بودند، رفتند، ماندند» را با تصویر می‌فهمد.",
       "experienceFa": "آموزگار سه قاب را نشان می‌دهد: قاب اول همهٔ چیزهایی را دارد که بودند؛ قاب دوم آن‌هایی را نشان می‌دهد که رفتند؛ قاب سوم آن‌هایی را نشان می‌دهد که ماندند. کودک فقط قصه را با انگشت از چپ به راست دنبال می‌کند.",
       "components": [
-        "ThreeFrameStoryScene",
+        "StageSceneIllustration",
         "MascotGuide",
-        "EducatorPrompt"
+        "WereWentRemainedInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [],
@@ -75,10 +75,9 @@
       "objectiveFa": "کودک سه مقدار «بودند، رفتند، ماندند» را با یک گروه واقعی مدل می‌کند.",
       "experienceFa": "آموزگار چند مهره یا شیء واقعی می‌چیند. کودک تعداد آغازین را می‌شمارد، تعدادی را به ظرف دوم منتقل می‌کند و آنچه در ظرف اول مانده را می‌شمارد؛ سپس سه عدد را روی کاغذ با برچسب‌های بودند، رفتند و ماندند می‌نویسد.",
       "components": [
-        "PhysicalCounters",
-        "TwoTrays",
-        "PencilNumberSentence",
-        "EducatorPrompt"
+        "WereWentRemainedStep",
+        "WereWentRemainedInfoCard",
+        "OutlinedButton"
       ],
       "audioRequired": false,
       "activityIds": [],
@@ -117,7 +116,11 @@
         "WereWentRemainedBoard",
         "StoryCountFrame",
         "EquationSlots",
-        "NumberOptions"
+        "NumberOptions",
+        "PromptVisualCue",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -166,9 +169,14 @@
       "experienceFa": "همان سه قاب و خانه‌های عددی نمایش داده می‌شوند؛ عبارت تفریق پایین آن‌ها به‌تدریج کامل می‌شود. عدد قاب اول قبل از −، عدد قاب دوم بعد از − و عدد قاب سوم بعد از = قرار می‌گیرد.",
       "components": [
         "WereWentRemainedBoard",
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions",
         "SubtractionSymbol",
         "EqualsSymbol",
-        "EquationSlots"
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -217,8 +225,15 @@
       "experienceFa": "قصه و دارایی تصویری تازه نمایش داده می‌شود. آموزگار ابتدا قاب اول را با کودک می‌شمارد؛ کودک دو قاب دیگر را تکمیل و عددها را در جای خود ثبت می‌کند.",
       "components": [
         "WereWentRemainedBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice",
+        "WereWentRemainedInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -267,7 +282,15 @@
       "experienceFa": "یک چیدمان تازه از شیءهای شمارشی نمایش داده می‌شود. کودک بدون راهنمایی مرحله‌ای، سه قاب را می‌خواند و عبارت تفریق را می‌سازد.",
       "components": [
         "WereWentRemainedBoard",
-        "FeedbackPanel"
+        "StoryCountFrame",
+        "EquationSlots",
+        "NumberOptions",
+        "SubtractionSymbol",
+        "EqualsSymbol",
+        "OutlinedButton",
+        "Button",
+        "FeedbackNotice",
+        "WereWentRemainedInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -315,8 +338,8 @@
       "objectiveFa": "کودک توضیح می‌دهد هر عدد در عبارت تفریق به کدام قاب تعلق دارد.",
       "experienceFa": "آموزگار پاسخ‌های چهار Activity را مرور می‌کند و از کودک می‌خواهد با اشاره به قاب‌ها، عبارت را از چپ بلند بخواند.",
       "components": [
-        "ActivityEvidenceReview",
-        "EducatorObservationNote"
+        "WereWentRemainedEvidenceStage",
+        "WereWentRemainedInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [],

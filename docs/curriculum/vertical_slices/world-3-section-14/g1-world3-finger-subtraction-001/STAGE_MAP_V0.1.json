@@ -39,8 +39,9 @@
       "objectiveFa": "کودک با موضوع کم‌شدن آشنا می‌شود، بدون آنکه نماد تفریق پیش از تجربهٔ عینی معرفی شود.",
       "experienceFa": "صفحهٔ ۹۲ به‌عنوان صفحهٔ آغاز بخش ۱۴ دیده می‌شود؛ آموزگار دربارهٔ کم‌شدن تعداد و آنچه باقی می‌ماند گفت‌وگو می‌کند. داستان «بود/رفت/ماند» تا صفحهٔ ۹۴ نگه داشته می‌شود.",
       "components": [
-        "SectionOpeningScene",
-        "MascotGuide"
+        "StageSceneIllustration",
+        "MascotGuide",
+        "FingerSubtractionInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [],
@@ -72,8 +73,9 @@
       "objectiveFa": "کودک با بالا نگه‌داشتن و خم‌کردن انگشت‌ها، مقدار آغازین و مقدار برداشته‌شده را از هم جدا می‌کند.",
       "experienceFa": "دانش‌آموز چند انگشت را بالا می‌گیرد؛ سپس به تعداد گفته‌شده انگشت‌ها را خم می‌کند و انگشت‌های باز را می‌شمارد. این تجربه واقعی با دست کودک انجام می‌شود و Attempt دیجیتال تولید نمی‌کند.",
       "components": [
-        "PhysicalHands",
-        "EducatorPrompt"
+        "FingerSubtractionStep",
+        "FingerSubtractionInfoCard",
+        "OutlinedButton"
       ],
       "audioRequired": false,
       "activityIds": [],
@@ -109,7 +111,9 @@
       "components": [
         "FingerSubtractionBoard",
         "FingerAdditionHand",
-        "AnswerOptions"
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -154,9 +158,12 @@
       "experienceFa": "همان برد انگشتی نمایش داده می‌شود؛ این‌بار عبارت تفریق با علامت − و = نیز کنار مدل دیده می‌شود.",
       "components": [
         "FingerSubtractionBoard",
-        "SubtractionSymbol",
+        "FingerAdditionHand",
+        "SubtractionEquation",
         "EqualsSymbol",
-        "AnswerOptions"
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -201,8 +208,14 @@
       "experienceFa": "دو دست هفت انگشت را نشان می‌دهند؛ سه انگشت خم شده‌اند و کودک انگشت‌های باز را می‌شمارد.",
       "components": [
         "FingerSubtractionBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "FingerAdditionHand",
+        "SubtractionEquation",
+        "EqualsSymbol",
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice",
+        "OutlinedButton",
+        "FingerSubtractionInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -247,7 +260,14 @@
       "experienceFa": "هشت انگشت آغازین روی دو دست نشان داده می‌شوند؛ چهار انگشت خم شده‌اند و کودک تعداد بازها را مستقل‌تر می‌شمارد.",
       "components": [
         "FingerSubtractionBoard",
-        "FeedbackPanel"
+        "FingerAdditionHand",
+        "SubtractionEquation",
+        "EqualsSymbol",
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice",
+        "OutlinedButton",
+        "FingerSubtractionInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -291,8 +311,8 @@
       "objectiveFa": "کودک توضیح می‌دهد علامت منها چه عملی را نشان می‌دهد و چرا انگشت‌های خم‌شده از شمارش بیرون می‌آیند.",
       "experienceFa": "آموزگار مدل انگشتی و عبارت تفریق را کنار هم مرور می‌کند و از کودک می‌خواهد توضیح دهد کدام انگشت‌ها شمرده می‌شوند.",
       "components": [
-        "ActivityEvidenceReview",
-        "EducatorObservationNote"
+        "FingerSubtractionEvidenceStage",
+        "FingerSubtractionInfoCard"
       ],
       "audioRequired": false,
       "activityIds": [],

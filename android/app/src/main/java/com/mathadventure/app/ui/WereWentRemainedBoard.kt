@@ -46,6 +46,7 @@ internal fun WereWentRemainedBoard(
     initialDraft: String?,
     onDraftChanged: (String) -> Unit,
     onSubmitChoice: (String) -> Unit,
+    showEquation: Boolean = true,
 ) {
     var encodedDraft by rememberSaveable(prompt.storyTitleFa, prompt.totalCount, prompt.wentCount) {
         mutableStateOf(encodeWereWentRemainedDraft(initialDraft))
@@ -105,14 +106,17 @@ internal fun WereWentRemainedBoard(
                 tint = AdventurePalette.surface,
             )
 
-            Surface(
-                modifier = Modifier.fillMaxWidth().semantics {
-                    contentDescription = "عبارت تفریق: $equationText"
-                },
-                color = AdventurePalette.surface,
-                shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.dp, AdventurePalette.border),
-            ) {
+            if (showEquation) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth().semantics {
+                        contentDescription = "عبارت تفریق: $equationText"
+                    },
+                    color = AdventurePalette.surface,
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, AdventurePalette.border),
+                )
+            }
+ {
                 Text(
                     equationText,
                     modifier = Modifier.padding(vertical = 12.dp, horizontal = 8.dp),
@@ -227,7 +231,7 @@ internal fun WereWentRemainedBoard(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 shape = RoundedCornerShape(14.dp),
             ) {
-                Text("ثبت عبارت تفریق")
+                Text(if (showEquation) "ثبت عبارت تفریق" else "ثبت سه عدد")
             }
         }
     }

@@ -10,11 +10,11 @@
       "version": 1,
       "stageId": "visual_representation",
       "componentIds": [
-        "ActivityBoard",
         "FingerSubtractionBoard",
         "FingerAdditionHand",
-        "SubtractionEquation",
-        "AnswerOptions"
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-SUB-002"
@@ -90,11 +90,13 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "ActivityBoard",
         "FingerSubtractionBoard",
         "FingerAdditionHand",
         "SubtractionEquation",
-        "AnswerOptions"
+        "EqualsSymbol",
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-SUB-002"
@@ -170,11 +172,13 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "ActivityBoard",
         "FingerSubtractionBoard",
         "FingerAdditionHand",
         "SubtractionEquation",
-        "AnswerOptions"
+        "EqualsSymbol",
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-SUB-002"
@@ -250,11 +254,13 @@
       "version": 1,
       "stageId": "learning_transfer",
       "componentIds": [
-        "ActivityBoard",
         "FingerSubtractionBoard",
         "FingerAdditionHand",
         "SubtractionEquation",
-        "AnswerOptions"
+        "EqualsSymbol",
+        "AnswerOptions",
+        "PromptVisualCue",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-SUB-002"
