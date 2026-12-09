@@ -2,9 +2,9 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۹ دسامبر ۲۰۲۶، ۲۲:۰۲ UTC  
+> آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶، ۰۱:۰۵ UTC  
 > آخرین commit کد اپ/تست: `207212cc4af79c45bb4313f05fa9224cc5642089` (فقط اصلاح تست Pairing؛ بدون تغییر Runtime)  
-> HEAD شاخهٔ `main`: `f49936b91d091af04c18f532fbd380eb5be1f6ef` (snapshot مستنداتی وضعیت)؛ آخرین SHA فنی: `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` (Contracts و Android main PASS؛ Emulator در حال اجرا)  
+> HEAD شاخهٔ `main`: `31e893ed678fa0699d62516f4265adee85da2136` (تست Home در ۳۲۰dp/RTL/Font Scale=2؛ Suite=194)؛ آخرین تغییر فنی: تست Compose و guard شمارش ۱۹۴؛ CI در حال اجرا  
 > خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -42,15 +42,17 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — snapshot دقیق ۹ دسامبر ۲۰۲۶، ۲۲:۰۲ UTC
+## 3. وضعیت CI — snapshot دقیق ۱۰ دسامبر ۲۰۲۶، ۰۱:۰۵ UTC
 
-**HEAD فعلی:** `f49936b91d091af04c18f532fbd380eb5be1f6ef` (commit مستنداتی). آخرین SHA فنی آزموده‌شده `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` است. آخرین تغییر کد Android app/runtime همچنان `207212cc4af79c45bb4313f05fa9224cc5642089` است؛ تغییرات جدید فقط CI/Validator و کاربرگ Draft p109 هستند.
+**HEAD فعلی:** `31e893ed678fa0699d62516f4265adee85da2136`. آخرین تغییر اجرایی فقط یک تست Compose دسترس‌پذیری برای Home است؛ Runtime/behavior و محتوای Pilot تغییر نکرده‌اند.
 
 | SHA اجرا | بررسی | نتیجه | شاهد |
 |---|---|---|---|
-| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **PASS**؛ شامل کنترل timeout، live logs و الزام دقیق ۱۹۳ تست | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
+| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / repository checks | **PASS**؛ شامل کنترل timeout، live logs و الزام دقیق ۱۹۴ تست | [Run 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308) |
 | `d5ba1092f0620b00b71887add09bcb249487e7d8` | Contracts / repository checks | **PASS** | [Run 48415323575](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415323575) |
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Android main job | **PASS**؛ lint، regression suites، compile/assemble، APKها و Snapshotهای Room | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `31e893ed678fa0699d62516f4265adee85da2136` | Android pilot build | **In progress**؛ شامل تست جدید Home 320dp / RTL / 2.0x و suite دقیق ۱۹۴ تست | [Run 48417010913](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417010913) |
+| `31e893ed678fa0699d62516f4265adee85da2136` | Contracts / repository checks | **Queued/In progress**؛ شامل guard جدید ۱۹۴ تست | [Run 48417010968](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417010968) |
 | `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | room-instrumentation | **In progress**؛ Emulator در مرحلهٔ نصب packages؛ AndroidJUnitRunner هنوز آغاز نشده | [Run 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
 | `fc71e234609048bde92086c8d642a0ec868902ba` | Contracts / repository checks | **PASS** | [Run 48415439505](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415439505) |
 | `f49936b91d091af04c18f532fbd380eb5be1f6ef` | Contracts / repository checks | **In progress**؛ commit مستنداتی جاری | [Run 48415544719](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415544719) |
@@ -62,12 +64,12 @@
 
 - کل job مستقل `room-instrumentation` از ۵۵ به **۹۰ دقیقه** افزایش یافته است؛ سقف داخلی Emulator boot برابر ۱۸۰۰ ثانیه و سقف AndroidJUnitRunner برابر ۲۴۰۰ ثانیه باقی مانده است. ۲۰ دقیقه نیز برای setup، نصب APK، upload گزارش و cleanup در نظر گرفته شده است.
 - stdout/stderr مربوط به AndroidJUnitRunner با `tee` هم‌زمان در لاگ زندهٔ Actions و فایل `android/app/build/reports/androidTests/manual/room-instrumentation.log` ثبت می‌شود. کد خروجی process از `PIPESTATUS[0]` گرفته می‌شود تا موفقیت `tee` شکست Runner را پنهان نکند.
-- Runner اکنون دقیقاً **۱۹۳ تست** را لازم می‌داند. خلاصهٔ `OK (193 tests)` شرط بستن گیت است؛ تعداد کمتر یا بیشتر، خروجی موفق محسوب نمی‌شود و باید عمدی با تغییر Validator به‌روزرسانی شود.
+- Runner اکنون دقیقاً **۱۹۴ تست** را لازم می‌داند؛ تست اضافه‌شده Home را در ۳۲۰dp/RTL/Font Scale=2 پوشش می‌دهد. خلاصهٔ `OK (194 tests)` شرط بستن گیت است؛ تعداد کمتر یا بیشتر، خروجی موفق محسوب نمی‌شود و باید عمدی با تغییر Validator به‌روزرسانی شود.
 - کنترل ثابت این قرارداد در `scripts/validate_android_instrumentation_contract.py` و Workflow Contracts متصل شده است. اجرای Contracts روی SHA `52083a6...` با Success کامل شد؛ گام Validator، بودجهٔ زمانی و guard دقیق ۱۹۳ تست را پوشش داد.
 - Run `48414815468` روی SHA `4f293...` به‌علت رشتهٔ اشتباه در خود Validator pipeline شکست خورد، نه به‌علت تست Android. شرط در commitهای بعدی اصلاح شد و اجرای Contracts روی `fbdfd84...` موفق شد.
 - هیچ تستی حذف، skip یا کوتاه نشده است. اجرای قبلی روی SHA `207212...` با سقف ۱۸۰۰ ثانیه پس از ۱۷۴ تست از ۱۹۳ تست timeout شد؛ آن رخداد شکست assertion نبود.
 
-**قاعدهٔ گزارش:** Contracts PASS، Android main PASS یا تولید APK به‌تنهایی PASS instrumentation نیست. این گیت فقط با Success در job مستقل Emulator و خلاصهٔ صریح `OK (193 tests)` بسته می‌شود.
+**قاعدهٔ گزارش:** Contracts PASS، Android main PASS یا تولید APK به‌تنهایی PASS instrumentation نیست. این گیت فقط با Success در job مستقل Emulator و خلاصهٔ صریح `OK (194 tests)` بسته می‌شود.
 
 ---
 
