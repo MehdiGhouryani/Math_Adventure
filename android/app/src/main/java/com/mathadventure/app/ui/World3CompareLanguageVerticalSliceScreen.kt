@@ -122,6 +122,8 @@ internal fun World3CompareLanguageVerticalSliceScreen(onExit: () -> Unit) {
     var modelRelation by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedRelation by rememberSaveable { mutableStateOf<String?>(null) }
     var hintLevel by rememberSaveable { mutableIntStateOf(0) }
+    var totalHintCount by rememberSaveable { mutableIntStateOf(0) }
+    var handsOnAcknowledged by rememberSaveable { mutableStateOf(false) }
     var wrongAttempts by rememberSaveable { mutableIntStateOf(0) }
     var completedActivityIds by rememberSaveable { mutableStateOf("") }
 
@@ -144,7 +146,8 @@ internal fun World3CompareLanguageVerticalSliceScreen(onExit: () -> Unit) {
         else -> "مرور شواهد همین اجرا"
     }
     val canContinue = when (stageIndex) {
-        1, 2, 7 -> true
+        1, 7 -> true
+        2 -> handsOnAcknowledged
         in 3..6 -> currentTaskComplete
         else -> false
     }
@@ -184,7 +187,10 @@ internal fun World3CompareLanguageVerticalSliceScreen(onExit: () -> Unit) {
     ) {
         when (stageIndex) {
             1 -> World3CompareStoryStage()
-            2 -> World3CompareHandsOnStage()
+            2 -> World3CompareHandsOnStage(
+                acknowledged = handsOnAcknowledged,
+                onAcknowledge = { handsOnAcknowledged = true },
+            )
             in 3..6 -> currentTask?.let { task ->
                 World3CompareActivityStage(
                     task = task,
@@ -209,13 +215,18 @@ internal fun World3CompareLanguageVerticalSliceScreen(onExit: () -> Unit) {
                             completedActivityIds = (completedIds + task.activityId).sorted().joinToString("|")
                         }
                     },
-                    onRevealHint = { if (hintLevel < 2) hintLevel += 1 },
+                    onRevealHint = {
+                        if (hintLevel < 2) {
+                            hintLevel += 1
+                            totalHintCount += 1
+                        }
+                    },
                 )
             }
             7 -> World3CompareEvidenceStage(
                 completedActivityIds = completedIds,
                 wrongAttempts = wrongAttempts,
-                hintCount = hintLevel,
+                hintCount = totalHintCount,
             )
         }
     }
@@ -254,7 +265,10 @@ private fun World3CompareStoryStage() {
 }
 
 @Composable
-private fun World3CompareHandsOnStage() {
+private fun World3CompareHandsOnStage(
+    acknowledged: Boolean,
+    onAcknowledge: () -> Unit,
+) {
     Text(
         "این بار با مهره‌های واقعی امتحان کن.",
         modifier = Modifier.fillMaxWidth(),
@@ -276,11 +290,18 @@ private fun World3CompareHandsOnStage() {
         shape = RoundedCornerShape(15.dp),
     ) {
         Text(
-            "این دست‌ورزی بیرون از برنامه انجام می‌شود و در این مرحله پاسخ یا Attempt دیجیتال ثبت نمی‌شود.",
+            "این دست‌ورزی بیرون از برنامه انجام می‌شود؛ تأیید کودک فقط برای عبور از مرحله است و پاسخ یا Attempt دیجیتال ثبت نمی‌شود.",
             modifier = Modifier.padding(12.dp),
             color = AdventurePalette.ink,
             style = MaterialTheme.typography.bodySmall,
         )
+    }
+    OutlinedButton(
+        onClick = onAcknowledge,
+        enabled = !acknowledged,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) {
+        Text(if (acknowledged) "تمرین واقعی انجام شد" else "تمرین با مهره‌های واقعی را انجام دادم")
     }
 }
 
