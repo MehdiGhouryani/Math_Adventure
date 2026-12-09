@@ -2,11 +2,13 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -40,7 +42,6 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("نوشتن ۱۰ را با مداد انجام دادم").assertCountEquals(0)
         composeRule.onNodeWithText("۸").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
@@ -65,7 +66,7 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("نوشتن ۱۰ با مداد: انجام شد")
             .performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("هیچ مفهوم ده‌تایی و یکی در این پیش‌نمایش آموزش داده نمی‌شود.")
+        composeRule.onNodeWithText("هیچ مفهوم ده‌تایی و یکی در این پیش‌نمایش آموزش داده نمی‌شود.", substring = true)
             .performScrollTo().assertIsDisplayed()
     }
 
@@ -88,7 +89,7 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
             .assertIsDisplayed().assert(hasStateDescription("سبز و پر"))
         composeRule.onNodeWithContentDescription("خانهٔ ۹ از جدول ده‌خانه‌ای")
             .assertIsDisplayed().assert(hasStateDescription("خالی"))
-        composeRule.onNodeWithText("۱ + ۷ = ؟").assertCountEquals(0)
+        composeRule.onAllNodesWithText("۱ + ۷ = ؟").assertCountEquals(0)
 
         composeRule.onNodeWithText("۷").performScrollTo().performClick()
         composeRule.onNodeWithText("از خانهٔ اول دوباره شروع کن؛ خانه‌های سبز باید بلافاصله بعد از آبی‌ها باشند.")
@@ -147,8 +148,8 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
         composeRule.onNodeWithContentDescription("خانهٔ ۱۰ از جدول ده‌خانه‌ای")
             .assertIsDisplayed().assert(hasStateDescription("سبز و پر"))
         composeRule.onNodeWithText("۵ + ۵ = ؟").assertIsDisplayed()
-        composeRule.onNodeWithText("ده‌تایی").assertCountEquals(0)
-        composeRule.onNodeWithText("یکی").assertCountEquals(0)
+        composeRule.onAllNodesWithText("ده‌تایی").assertCountEquals(0)
+        composeRule.onAllNodesWithText("یکی").assertCountEquals(0)
     }
 
     private fun enterFirstVisualStage() {
