@@ -2,10 +2,12 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -42,7 +44,7 @@ class World3FingerAdditionVerticalSliceScreenTest {
         composeRule.onNodeWithContentDescription("دست اول، ۲ انگشت بالا").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("دست دوم، ۱ انگشت بالا").assertIsDisplayed()
         composeRule.onNodeWithText("هر دو دست را با هم بشمار.").assertIsDisplayed()
-        composeRule.onNodeWithText("۲ + ۱ = ؟").assertDoesNotExist()
+        composeRule.onAllNodesWithText("۲ + ۱ = ؟").assertCountEquals(0)
         composeRule.onNodeWithText("۲").performScrollTo().performClick()
         composeRule.onNodeWithText("هر دو دست را دوباره ببین و انگشت‌ها را یکی‌یکی بشمار.")
             .performScrollTo().assertIsDisplayed()
