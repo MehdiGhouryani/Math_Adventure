@@ -99,6 +99,7 @@ internal object AppRoute {
     const val WORLD3_COMPARE_LANGUAGE_VERTICAL_SLICE = "world3-compare-language-page79-preview"
     const val WORLD3_GREATER_THAN_VERTICAL_SLICE = "world3-greater-than-page80-preview"
     const val WORLD3_NUMBER_NINE_VERTICAL_SLICE = "world3-number-nine-page81-preview"
+    const val WORLD3_FINGER_ADDITION_VERTICAL_SLICE = "world3-finger-addition-page86-preview"
     const val WORLD3_LESS_THAN_VERTICAL_SLICE = "world3-less-than-page82-preview"
     const val WORLD3_NUMBER_GRID_NINE_VERTICAL_SLICE = "world3-number-grid-nine-page83-preview"
     const val WORLD3_NUMBER_GRID_MIRROR_VERTICAL_SLICE = "world3-number-grid-mirror-page83-preview"
@@ -297,6 +298,9 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.WORLD3_NUMBER_NINE_VERTICAL_SLICE) {
             World3NumberNineVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.WORLD3_FINGER_ADDITION_VERTICAL_SLICE) {
+            World3FingerAdditionVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.WORLD3_LESS_THAN_VERTICAL_SLICE) {
             World3LessThanVerticalSliceScreen(onExit = { navController.popBackStack() })
