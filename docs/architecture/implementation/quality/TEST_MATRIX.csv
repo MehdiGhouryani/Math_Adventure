@@ -19,7 +19,7 @@ Room,Evidence,Correct and incorrect attempts in local storage,Evidence aggregate
 UI,Renderer,Count sequence interaction,No duplicate taps; reset and complete work,Compose UI test,P0,Pending
 UI,Renderer,All choice-based renderers,"Tap option, feedback, hint, retry and next work",Compose UI test,P0,Pending
 UI,Navigation,Home -> Pilot -> Completion -> Home,Back stack and session state remain consistent,Compose UI test,P0,Pending
-UI,Accessibility,Home navigation and primary actions at 320dp RTL with 2.0x font scale,Start / curriculum / review actions remain reachable by scrolling; navigation targets remain at least 48dp,Compose UI + Android instrumentation,P0,Test added in `homeNavigationActionsRemainReachableAt320RtlAndDoubleFontScale`; execution pending
+UI,Accessibility,Home at 320dp RTL and 2.0x font scale,Start / curriculum / review actions remain reachable; navigation targets are at least 48dp; decorative sparkle is absent from merged TalkBack semantics,Compose UI + Android instrumentation,P0,Test added in `homeNavigationActionsRemainReachableAt320RtlAndDoubleFontScale`; Android build and test compilation passed on 31e893; latest semantic fix pending CI
 Accessibility,RTL,Persian text + numeric expressions,No reversed arithmetic or clipped text,Device visual test,P0,Pending
 Accessibility,TalkBack,Primary actions and feedback semantics,Controls have useful labels and state descriptions,Manual + UI test,P0,Semantic labels added in v0.25; actual TalkBack/device verification pending
 Device,Layout,320/360/375/412dp and font scale,No critical overflow; targets remain usable,Device test,P1,Pending
