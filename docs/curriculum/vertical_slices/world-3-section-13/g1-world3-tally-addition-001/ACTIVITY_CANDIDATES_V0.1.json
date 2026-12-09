@@ -10,10 +10,10 @@
       "version": 1,
       "stageId": "visual_representation",
       "componentIds": [
-        "ActivityBoard",
         "DataGridBoard",
         "TallyGroup",
-        "TallyInput"
+        "TallyInput",
+        "TallyResult"
       ],
       "skillIds": [
         "MA-G1-ADD-002"
@@ -99,10 +99,10 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "ActivityBoard",
         "DataGridBoard",
         "TallyGroup",
-        "TallyInput"
+        "TallyInput",
+        "TallyResult"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -189,10 +189,10 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "ActivityBoard",
         "DataGridBoard",
         "TallyGroup",
-        "TallyInput"
+        "TallyInput",
+        "TallyResult"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -279,10 +279,10 @@
       "version": 1,
       "stageId": "learning_transfer",
       "componentIds": [
-        "ActivityBoard",
         "DataGridBoard",
         "TallyGroup",
-        "TallyInput"
+        "TallyInput",
+        "TallyResult"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
