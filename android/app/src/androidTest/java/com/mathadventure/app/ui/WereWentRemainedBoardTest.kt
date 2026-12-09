@@ -1,6 +1,10 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -8,6 +12,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.Modifier
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.core.learning.ActivityPrompt
 import org.junit.Assert.assertEquals
@@ -27,6 +33,7 @@ class WereWentRemainedBoardTest {
         composeRule.setContent {
             MaterialTheme {
                 Surface {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     WereWentRemainedBoard(
                         prompt = ActivityPrompt.WereWentRemained(
                             storyTitleFa = "برگ‌های باغچه",
@@ -43,24 +50,25 @@ class WereWentRemainedBoardTest {
                         onDraftChanged = { latestDraft = it },
                         onSubmitChoice = { answer = it },
                     )
+                    }
                 }
             }
         }
 
-        composeRule.onNodeWithContentDescription("قاب بودند؛ اشیای قابل‌شمارش").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("قاب رفتند؛ اشیای قابل‌شمارش").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("قاب ماندند؛ اشیای قابل‌شمارش").assertIsDisplayed()
-        composeRule.onNodeWithText("؟ − ؟ = ؟").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("قاب بودند؛ اشیای قابل‌شمارش").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("قاب رفتند؛ اشیای قابل‌شمارش").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("قاب ماندند؛ اشیای قابل‌شمارش").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("؟ − ؟ = ؟").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithContentDescription("ثبت عدد ۸").performClick()
-        composeRule.onNodeWithText("خانهٔ فعال: رفتند").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۳").performClick()
-        composeRule.onNodeWithText("خانهٔ فعال: ماندند").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performClick()
-        composeRule.onNodeWithText("۸ − ۳ = ۵").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عبارت تفریق").assertIsEnabled()
-        composeRule.onNodeWithText("ثبت عبارت تفریق").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۸").performScrollTo().performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: رفتند").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۳").performScrollTo().performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: ماندند").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performScrollTo().performClick()
+        composeRule.onNodeWithText("۸ − ۳ = ۵").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("ثبت عبارت تفریق").performScrollTo().assertIsEnabled()
+        composeRule.onNodeWithText("ثبت عبارت تفریق").performScrollTo().performClick()
 
         composeRule.runOnIdle {
             assertEquals("8|3|5", answer)
@@ -74,6 +82,7 @@ class WereWentRemainedBoardTest {
         composeRule.setContent {
             MaterialTheme {
                 Surface {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     WereWentRemainedBoard(
                         prompt = ActivityPrompt.WereWentRemained(
                             storyTitleFa = "مهره‌های بازی",
@@ -90,19 +99,20 @@ class WereWentRemainedBoardTest {
                         onDraftChanged = {},
                         onSubmitChoice = { answer = it },
                     )
+                    }
                 }
             }
         }
 
-        composeRule.onNodeWithContentDescription("ثبت عدد ۷").performClick()
-        composeRule.onNodeWithText("خانهٔ فعال: رفتند").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۲").performClick()
-        composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۲").performClick()
-        composeRule.onNodeWithContentDescription("انتخاب قاب ماندند").performClick()
-        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performClick()
-        composeRule.onNodeWithText("ثبت عبارت تفریق").performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۷").performScrollTo().performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: رفتند").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۲").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("انتخاب قاب رفتند").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۲").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("انتخاب قاب ماندند").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت عبارت تفریق").performScrollTo().performClick()
         composeRule.runOnIdle { assertEquals("7|2|5", answer) }
     }
 }

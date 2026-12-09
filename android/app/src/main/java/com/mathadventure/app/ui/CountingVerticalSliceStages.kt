@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -27,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -50,47 +53,97 @@ internal fun LessonStageScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     require(stageCount > 0 && stageIndex in 1..stageCount)
-    Scaffold(containerColor = AdventurePalette.cream) { insets ->
+    val scrollState = rememberScrollState()
+    LaunchedEffect(stageIndex) {
+        scrollState.scrollTo(0)
+    }
+    Scaffold(
+        containerColor = AdventurePalette.cream,
+        topBar = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(onClick = onExit, modifier = Modifier.height(48.dp)) {
+                        Text("بازگشت")
+                    }
+                    Surface(
+                        color = AdventurePalette.softBlue,
+                        shape = CircleShape,
+                        border = BorderStroke(1.dp, AdventurePalette.border),
+                    ) {
+                        Text(
+                            "مرحلهٔ ${stageIndex.toPersianDigits()} از ${stageCount.toPersianDigits()}",
+                            modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AdventurePalette.tealDark,
+                        )
+                    }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text(lessonTitle, style = MaterialTheme.typography.titleLarge, color = AdventurePalette.tealDark)
+                    LinearProgressIndicator(
+                        progress = { stageIndex.toFloat() / stageCount.toFloat() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp)
+                            .semantics {
+                                contentDescription = "پیشرفت مرحلهٔ ${stageIndex.toPersianDigits()} از ${stageCount.toPersianDigits()}"
+                            },
+                        color = AdventurePalette.teal,
+                        trackColor = AdventurePalette.softGreen,
+                    )
+                    Text(stageTitle, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.ink)
+                }
+            }
+        },
+        bottomBar = {
+            Surface(
+                color = AdventurePalette.cream,
+                tonalElevation = 2.dp,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Button(
+                        onClick = onContinue,
+                        enabled = canContinue,
+                        modifier = Modifier.fillMaxWidth().height(56.dp),
+                        shape = RoundedCornerShape(18.dp),
+                    ) {
+                        Text(continueLabel, style = MaterialTheme.typography.titleMedium)
+                    }
+                    Text(
+                        "پیش‌نمایش طراحی · محتوای آزمایشی و ذخیره‌نشده",
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                        color = AdventurePalette.muted,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
+            }
+        },
+    ) { insets ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(insets)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TextButton(onClick = onExit, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
-                Surface(
-                    color = AdventurePalette.softBlue,
-                    shape = CircleShape,
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                ) {
-                    Text(
-                        "مرحلهٔ ${stageIndex.toPersianDigits()} از ${stageCount.toPersianDigits()}",
-                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = AdventurePalette.tealDark,
-                    )
-                }
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Text(lessonTitle, style = MaterialTheme.typography.titleLarge, color = AdventurePalette.tealDark)
-                LinearProgressIndicator(
-                    progress = { stageIndex.toFloat() / stageCount.toFloat() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(8.dp)
-                        .semantics { contentDescription = "پیشرفت مرحلهٔ ${stageIndex.toPersianDigits()} از ${stageCount.toPersianDigits()}" },
-                    color = AdventurePalette.teal,
-                    trackColor = AdventurePalette.softGreen,
-                )
-                Text(stageTitle, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.ink)
-            }
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
@@ -104,21 +157,6 @@ internal fun LessonStageScaffold(
                     content = content,
                 )
             }
-            Button(
-                onClick = onContinue,
-                enabled = canContinue,
-                modifier = Modifier.fillMaxWidth().height(56.dp),
-                shape = RoundedCornerShape(18.dp),
-            ) {
-                Text(continueLabel, style = MaterialTheme.typography.titleMedium)
-            }
-            Text(
-                "پیش‌نمایش طراحی · محتوای آزمایشی و ذخیره‌نشده",
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                textAlign = TextAlign.Center,
-                color = AdventurePalette.muted,
-                style = MaterialTheme.typography.labelSmall,
-            )
         }
     }
 }

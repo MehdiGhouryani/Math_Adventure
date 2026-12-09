@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -32,17 +33,17 @@ class PatternUnitVerticalSliceScreenTest {
         composeRule.onNodeWithText("پیش‌نمایش تعاملی صفحهٔ ۳۴").assertIsDisplayed()
         composeRule.onAllNodesWithText("واحد تکرار:").assertCountEquals(0)
 
-        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performScrollTo().performClick()
 
-        composeRule.onNodeWithContentDescription("جایگاه ۱: برگ").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("جایگاه ۲: برگ").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("جایگاه ۳: ستاره").assertIsDisplayed()
-        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.onNodeWithContentDescription("جایگاه ۱: برگ").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("جایگاه ۲: برگ").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("جایگاه ۳: ستاره").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("ثبت الگو").performScrollTo().performClick()
         composeRule.onNodeWithText(
             "درست است؛ دو برگ و سپس یک ستاره با همان ترتیب تکرار می‌شود.",
-        ).assertIsDisplayed()
+        ).performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -55,21 +56,21 @@ class PatternUnitVerticalSliceScreenTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
-        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۱").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت الگو").performScrollTo().performClick()
         composeRule.onNodeWithText(
             "هنوز همان بخش تکرارشونده ساخته نشده است؛ ترتیب قطعه‌ها را دوباره بررسی کن.",
-        ).assertIsDisplayed()
+        ).performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithContentDescription("بازگرداندن آخرین قطعهٔ الگو").performClick()
-        composeRule.onNodeWithContentDescription("بازگرداندن آخرین قطعهٔ الگو").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performClick()
-        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performClick()
-        composeRule.onNodeWithText("ثبت الگو").performClick()
+        composeRule.onNodeWithContentDescription("بازگرداندن آخرین قطعهٔ الگو").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("بازگرداندن آخرین قطعهٔ الگو").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ برگ شمارهٔ ۲").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("قطعهٔ ستاره شمارهٔ ۱").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت الگو").performScrollTo().performClick()
         composeRule.onNodeWithText(
             "درست است؛ دو برگ و سپس یک ستاره با همان ترتیب تکرار می‌شود.",
-        ).assertIsDisplayed()
+        ).performScrollTo().assertIsDisplayed()
     }
 }
