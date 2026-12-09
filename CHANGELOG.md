@@ -538,3 +538,14 @@
 ### Preserved
 - Both worksheets are independent Draft prototypes, not reproductions of textbook pages and not approved instructional content. Official 1405 PDF visual matching and educator review remain release gates.
 - No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5, renderer or release content changed.
+
+## 2026-12-09 — Section 15 page 102 neutral mat
+
+### Added
+- Added an independent print-ready A4 HTML worksheet for page 102 with two neutral A/B column slots, detachable Ten/Ones labels, an exact ten-unit model and the explicitly scoped example 10 = one ten + zero ones.
+- Kept the label cards separate from the table positions so the teacher must verify column direction against the official 1405 PDF rather than infer left/right placement.
+- Registered the worksheet in the Section 15 asset manifest and linked/documented it in the section README and asset/component plan.
+
+### Preserved
+- The worksheet is an independent Draft, not a reconstruction of the textbook page and not Approved/Released content. Source verification and educator review remain required.
+- No Android runtime, Pilot Pack, Activity, Attempt, Progress, Room v5 or release content changed.
