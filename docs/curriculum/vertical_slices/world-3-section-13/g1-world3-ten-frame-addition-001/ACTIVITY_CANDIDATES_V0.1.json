@@ -10,10 +10,9 @@
       "version": 1,
       "stageId": "visual_representation",
       "componentIds": [
-        "ActivityBoard",
         "TenFrameAdditionBoard",
-        "TenFrameHalf",
-        "AnswerOptions"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002"
@@ -89,10 +88,9 @@
       "version": 1,
       "stageId": "language_symbol",
       "componentIds": [
-        "ActivityBoard",
         "TenFrameAdditionBoard",
-        "TenFrameHalf",
-        "AnswerOptions"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -169,10 +167,9 @@
       "version": 1,
       "stageId": "guided_practice",
       "componentIds": [
-        "ActivityBoard",
         "TenFrameAdditionBoard",
-        "TenFrameHalf",
-        "AnswerOptions"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
@@ -250,10 +247,9 @@
       "version": 1,
       "stageId": "learning_transfer",
       "componentIds": [
-        "ActivityBoard",
         "TenFrameAdditionBoard",
-        "TenFrameHalf",
-        "AnswerOptions"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "skillIds": [
         "MA-G1-ADD-002",
