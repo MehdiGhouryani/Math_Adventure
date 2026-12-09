@@ -598,3 +598,14 @@
 ### Preserved
 - Secondary source notes are treated as clues only; official C105 1405 PDF/teacher-guide visual review remains open. The reported discrepancy in secondary descriptions of page 107 is explicitly recorded.
 - No Section 16 Activity, StageMap, Runtime renderer, Attempt or Progress has been created. Pilot Pack, Room v5 and active release remain unchanged.
+
+## 2026-12-09 — Section 16 p108 independent number-line worksheet
+
+### Added
+- Added an original printable A4 number line from 0 to 19 with equal one-step intervals, teacher-spoken target number and qualitative observation checklist.
+- Registered the p108 worksheet in the Section 16 asset manifest and linked/documented it in the section README, asset/component plan and curriculum index.
+- Kept p108 number-line work separate from p107 tally-to-ten/ones grouping.
+
+### Preserved
+- The worksheet is an independent Draft practice tool, not a reconstruction of textbook page 108; it does not claim the book's exact number targets or layout.
+- Official 1405 PDF/teacher-guide visual review and educator review remain release gates. No Activity, StageMap, Android Runtime, Pilot Pack, Attempt, Progress, Room v5 or release content changed.
