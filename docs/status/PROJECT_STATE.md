@@ -614,3 +614,10 @@ Section11 در Curriculum Map اکنون NUM-007 را برای ساخت ۵+۳ و
 - این Slice از کاربرگ p107 (چوب‌خط/گروه‌های پنج‌تایی/ده‌تایی) جداست. هر دو در Manifest و اسناد Section16 ثبت شده‌اند و Draft-only هستند.
 - محتوای p108 به راهنمای ثانویه به‌عنوان سرنخ سطح هدف متکی است؛ شکل و تمرین دقیق صفحهٔ رسمی هنوز تصویری تطبیق نشده است.
 - هیچ Activity، StageMap، Android Runtime، Renderer، Pilot Pack، Attempt، Progress، Room v5 یا Release در این مرحله ساخته/تغییر داده نشده است.
+
+## تکمیل مستقل p109-A — تقارن — ۹ دسامبر ۲۰۲۶
+
+- کاربرگ چاپ‌پذیر مستقل `p109-mirror-symmetry-independent.html` در بستهٔ Section16 اضافه شد: شبکهٔ ۱۰×۱۰ تألیفی با نیمهٔ مرجع و محور میانی؛ کودک نیمهٔ دیگر را با حفظ فاصلهٔ مساوی از محور کامل می‌کند.
+- این برگه به Manifest، Asset/Component Plan، README بخش ۱۶ و نمایهٔ Curriculum افزوده شد. مستقل و Draft است و شکل صفحهٔ کتاب را بازسازی نمی‌کند.
+- Slice مستقل p109-B (جدول شگفت‌انگیز ۹×۹) هنوز بدون قانون/پاسخ‌نامه باقی است؛ قانون و ناحیه‌بندی باید از PDF رسمی و راهنمای معلم استخراج شود و Sudoku متعارف فرض نمی‌شود.
+- هیچ Activity، StageMap، Android Runtime، Renderer، Attempt، Progress، Room v5، Pilot Pack یا Release در این مرحله تغییر نکرده است.
