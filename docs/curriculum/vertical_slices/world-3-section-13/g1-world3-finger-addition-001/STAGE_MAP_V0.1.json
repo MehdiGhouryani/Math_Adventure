@@ -205,8 +205,8 @@
       "components": [
         "FingerAdditionBoard",
         "AnswerOptions",
-        "HintPanel",
-        "FeedbackPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -254,8 +254,8 @@
       "components": [
         "FingerAdditionBoard",
         "AnswerOptions",
-        "HintPanel",
-        "FeedbackPanel"
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
