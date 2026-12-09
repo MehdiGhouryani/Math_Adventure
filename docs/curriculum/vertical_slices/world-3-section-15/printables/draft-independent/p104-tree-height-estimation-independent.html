@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل — برآورد بلندی با واحد آدمک</title>
+<style>
+@page{size:A4;margin:11mm}*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.6;margin:0}
+header{border:2px solid #444;border-radius:10px;padding:9px 13px;margin-bottom:8px}
+h1{font-size:19px;margin:0 0 4px}.sub{font-size:11px}
+.note{border:1px solid #888;border-radius:8px;padding:8px 10px;font-size:11px;margin:8px 0}
+h2{font-size:15px;margin:10px 0 5px}
+.activity{display:flex;align-items:flex-end;justify-content:center;gap:22px;border:1.5px solid #777;border-radius:9px;padding:9px;margin:8px 0;min-height:120mm}
+.treebox{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.treebox svg{height:105mm;width:60mm}
+.baseline{width:72mm;border-bottom:2px solid #222;margin-top:-1px}
+.unitbank{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
+.unit{height:18mm;width:25mm;border:1.5px dashed #555;display:flex;align-items:center;justify-content:center;break-inside:avoid}
+.person{position:relative;width:12mm;height:14mm}
+.head{position:absolute;width:4mm;height:4mm;border:1.5px solid #222;border-radius:50%;top:0;left:4mm}
+.body{position:absolute;top:4mm;left:5.7mm;height:5mm;border-left:1.5px solid #222}
+.arm{position:absolute;top:6mm;left:2mm;width:8mm;border-top:1.5px solid #222}
+.legleft{position:absolute;top:9mm;left:3.6mm;height:4mm;border-left:1.5px solid #222;transform:rotate(25deg)}
+.legright{position:absolute;top:9mm;left:7.7mm;height:4mm;border-left:1.5px solid #222;transform:rotate(-25deg)}
+.answer{display:inline-block;min-width:65px;border-bottom:1px solid #555;height:18px}
+.teacher{border:1px solid #777;border-radius:8px;padding:8px 10px;font-size:11px;margin-top:8px}
+footer{font-size:10px;border-top:1px solid #aaa;margin-top:8px;padding-top:6px}
+@media print{.note{background:#fff}.activity{break-inside:avoid}}
+</style></head>
+<body>
+<header>
+<h1>حدوداً بلندی درخت چند آدمک است؟</h1>
+<div class="sub">کاربرگ مستقل و تألیفی برای برآورد بلندی با واحدهای هم‌اندازه · مهارت مرتبط: MEA-001</div>
+<div class="sub">نام کودک: <span class="answer"></span>　 تاریخ: <span class="answer"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> Draft مستقل؛ این درخت و واحدهای آدمک فقط برای تمرین همین برگه طراحی شده‌اند و بازسازی تصویر کتاب نیستند. نتیجه را تقریبی بیان کن، نه اندازه‌گیری استاندارد.</div>
+<p>واحدهای آدمک پایین برگه را جدا کن. از خط زمین شروع کن و آدمک‌ها را یکی‌یکی، بدون فاصله و بدون روی‌هم‌افتادن، کنار درخت بچین. بعد بگو بلندی درخت حدوداً چند آدمک است.</p>
+<section class="activity">
+<div class="treebox">
+<svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="درخت ساده برای برآورد بلندی">
+<path d="M47 176 L47 112 L34 112 L44 92 L39 92 L49 70 L54 70 L62 92 L57 92 L68 112 L54 112 L54 176 Z" fill="#777" stroke="#222" stroke-width="2"/>
+<circle cx="50" cy="48" r="31" fill="#eee" stroke="#222" stroke-width="2"/>
+<circle cx="28" cy="63" r="19" fill="#eee" stroke="#222" stroke-width="2"/>
+<circle cx="72" cy="63" r="19" fill="#eee" stroke="#222" stroke-width="2"/>
+<circle cx="50" cy="27" r="18" fill="#eee" stroke="#222" stroke-width="2"/>
+<path d="M50 10 L50 176" stroke="#999" stroke-dasharray="2 4" stroke-width="1"/>
+</svg>
+<div class="baseline"></div>
+<strong style="font-size:11px">خط زمین</strong>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:110mm">
+<div style="border:1.5px dashed #555;border-radius:7px;padding:7px;font-size:11px;text-align:center;width:34mm">جای چیدن واحدهای آدمک از زمین به بالا</div>
+<div style="height:3mm"></div>
+<div style="width:28mm;height:100mm;border-left:1px dashed #666;border-right:1px dashed #666"></div>
+</div>
+</section>
+<h2>کارت‌های آدمک هم‌اندازه را ببُر</h2>
+<div class="unitbank">
+<div class="unit"><div class="person"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="legleft"></span><span class="legright"></span></div></div><div class="unit"><div class="person"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="legleft"></span><span class="legright"></span></div></div><div class="unit"><div class="person"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="legleft"></span><span class="legright"></span></div></div><div class="unit"><div class="person"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="legleft"></span><span class="legright"></span></div></div><div class="unit"><div class="person"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="legleft"></span><span class="legright"></span></div></div><div class="unit"><div class="person"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="legleft"></span><span class="legright"></span></div></div>
+</div>
+<p>بلندی درخت حدوداً <span class="answer"></span> آدمک است.</p>
+<p>از کجا شروع کردی و چطور مطمئن شدی بین واحدها فاصله نیست؟</p>
+<div style="height:26px;border-bottom:1px solid #777"></div>
+<div class="teacher">
+<strong>چک‌لیست کیفی آموزگار</strong><br>
+□ واحدهای هم‌اندازه را انتخاب کرد.　□ از خط زمین شروع کرد.　□ واحدها را بدون فاصله/هم‌پوشانی چید.　□ نتیجه را تقریبی بیان کرد.
+</div>
+<footer>اگر واحد کوتاه‌تر یا بلندتر انتخاب شود، تعداد واحدهای لازم تغییر می‌کند؛ همیشه نام واحد را همراه نتیجه بگو. این برگه ابزار برآورد است، نه اندازه‌گیری سانتی‌متری یا استاندارد. هیچ Attempt، امتیاز یا Progress دیجیتال تولید نمی‌شود.</footer>
+</body></html>
