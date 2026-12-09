@@ -192,6 +192,7 @@ internal fun World3NumberColumnsVerticalSliceScreen(onExit: () -> Unit) {
         storyMessageFa = "هر ستون از مربع‌های هم‌اندازه ساخته شده است. بیا ببینیم کدام ستون بلندتر است.",
         storyDescriptionFa = "راهنمای قطب‌نما کودک را به مقایسهٔ ستون‌های عددی دعوت می‌کند",
         storyTextFa = "از خط پایین شروع کن و مربع‌ها را بشمار. بلندتر بودن ستون یعنی تعداد واحدهای بیشتری دارد.",
+        lessonRuleFa = "از یک خط پایین بشمار؛ ستونی که مربع‌های بیشتری دارد بلندتر است.",
         handsOnTitleFa = "با مکعب‌های واقعی ستون بساز",
         handsOnInstructionFa = "سه ستون با تعدادهای متفاوت از مکعب‌های هم‌اندازه بساز. همه را روی یک خط پایه بگذار و ارتفاعشان را مقایسه کن.",
         tasks = world3NumberColumnsTasks,
@@ -208,6 +209,7 @@ internal fun World3MeasureLengthVerticalSliceScreen(onExit: () -> Unit) {
         storyMessageFa = "یک مداد یا جامدادی را می‌توان با واحدهای هم‌اندازه اندازه گرفت. بیا با گیره و چینه امتحان کنیم.",
         storyDescriptionFa = "راهنمای قطب‌نما روش اندازه‌گیری یک جسم با واحدهای غیرمعیار را معرفی می‌کند",
         storyTextFa = "واحدها باید هم‌اندازه، از یک نقطهٔ شروع و بدون فاصله کنار هم قرار بگیرند.",
+        lessonRuleFa = "واحدها باید هم‌اندازه و چسبیده باشند؛ واحد کوچک‌تر، تعداد بیشتری می‌خواهد.",
         handsOnTitleFa = "با گیره و چینه اندازه بگیر",
         handsOnInstructionFa = "یک مداد را با گیره‌های هم‌اندازه و سپس با چینه‌های کوچک اندازه بگیر. نقطهٔ شروع را ثابت نگه دار و بین واحدها فاصله نگذار.",
         tasks = world3MeasureLengthTasks,
@@ -222,6 +224,7 @@ private fun Page84NumericLessonScreen(
     storyMessageFa: String,
     storyDescriptionFa: String,
     storyTextFa: String,
+    lessonRuleFa: String,
     handsOnTitleFa: String,
     handsOnInstructionFa: String,
     tasks: List<Page84NumericTask>,
@@ -304,6 +307,7 @@ private fun Page84NumericLessonScreen(
                 Page84ActivityStage(
                     task = task,
                     taskNumber = stageIndex - 2,
+                    ruleFa = if (stageIndex == 4) lessonRuleFa else null,
                     answer = selectedAnswer,
                     hintLevel = hintLevel,
                     onSelect = { value ->
@@ -387,6 +391,7 @@ private fun Page84HandsOnStage(
 private fun Page84ActivityStage(
     task: Page84NumericTask,
     taskNumber: Int,
+    ruleFa: String?,
     answer: Int,
     hintLevel: Int,
     onSelect: (Int) -> Unit,
@@ -411,6 +416,7 @@ private fun Page84ActivityStage(
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.titleMedium,
     )
+    ruleFa?.let(::Page84InfoCard)
     when (val prompt = task.prompt) {
         is ActivityPrompt.NumberColumns -> NumberColumnsBoard(
             prompt = prompt,
