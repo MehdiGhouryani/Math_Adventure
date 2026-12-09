@@ -112,8 +112,11 @@ class World3CompareLanguageVerticalSliceScreenTest {
         composeRule.onAllNodesWithText("اصلاح")[0].performScrollTo().performClick()
         composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsNotEnabled()
 
-        composeRule.onNodeWithContentDescription("گروه چپ، $thirdOrdinal").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription("گروه راست، $thirdOrdinal").performScrollTo().performClick()
+        // The first "اصلاح" control removes the first (left-group 1) pair above.
+        // Rebuild that exact pair rather than toggling the still-paired third item.
+        val rebuiltOrdinal = 1.toPersianDigits()
+        composeRule.onNodeWithContentDescription("گروه چپ، $rebuiltOrdinal").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("گروه راست، $rebuiltOrdinal").performScrollTo().performClick()
         composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsEnabled().performClick()
         composeRule.onNodeWithText("گروه راست بیشتر و گروه چپ کمتر است").performScrollTo().performClick()
         composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsEnabled()
