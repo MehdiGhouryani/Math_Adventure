@@ -43,7 +43,7 @@ def fail(message: str) -> None:
 def native_task_block(screen: str, activity_id: str) -> str:
     pattern = re.compile(
         r'MagicGridTask\(\s*activityId = "' + re.escape(activity_id) +
-        r'",(?P<body>.*?)\n    \),',
+        r'",(?P<body>.*?)\n    \),?',
         re.DOTALL,
     )
     match = pattern.search(screen)
