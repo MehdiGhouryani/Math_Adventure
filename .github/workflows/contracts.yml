@@ -118,7 +118,7 @@ jobs:
         run: python scripts/validate_native_world3_greater_than_preview.py
       - name: Validate native World 3 page 81 number-nine QA preview (unique leaf evidence included)
         run: python scripts/validate_native_world3_number_nine_preview.py
-      - name: Validate native World 3 page 82 less-than QA preview (visual-first symbol boundary)
+      - name: Validate native World 3 page 82 less-than QA preview (rendered-copy boundary and Runtime isolation)
         run: python scripts/validate_native_world3_less_than_preview.py
       - name: Validate native splash screen and startup theme wiring
         run: python scripts/test_native_splash.py
