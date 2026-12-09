@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل آزمایشی — یک ده‌تایی و چند یکی</title>
+<style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.55;margin:0}
+header{border:2px solid #444;border-radius:11px;padding:8px 13px;margin-bottom:7px}
+h1{font-size:19px;margin:0 0 3px}
+.sub{font-size:11px}
+.note{font-size:10px;border:1px solid #888;border-radius:8px;padding:6px 8px;margin:6px 0}
+.name{display:inline-block;min-width:105px;border-bottom:1px solid #555}
+.instructions{font-size:12px;margin:6px 0}
+.sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.card{border:1.5px solid #777;border-radius:8px;padding:6px 7px;min-height:58mm;break-inside:avoid}
+.cardhead{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px}
+.tenbar{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5px;direction:ltr}
+.tenunit{height:10px;border:1px solid #222;background:#f4f4f4}
+.ones-label{font-size:10px;margin-top:8px}
+.ones{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap;min-height:25px;margin:3px 0 7px}
+.dot{width:9px;height:9px;border:1.5px solid #222;border-radius:50%;display:inline-block}
+.write{font-size:10px;margin-top:6px;white-space:nowrap}
+.blank{display:inline-block;min-width:35px;border-bottom:1px solid #555;height:14px;vertical-align:bottom}
+.blank.word{min-width:67px}
+.teacher{border:1px solid #777;border-radius:8px;padding:7px 9px;margin-top:7px;font-size:10px;break-inside:avoid}
+footer{font-size:9px;border-top:1px solid #aaa;margin-top:6px;padding-top:5px}
+@media print{.note{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<h1>یک ده‌تایی و چند یکی</h1>
+<div class="sub">کاربرگ مستقل تمرینی برای بازنمایی مقدارهای ۱۱ تا ۱۹ · مرتبط با Candidate مهارت NUM-008</div>
+<div class="sub">نام کودک: <span class="name"></span>　 تاریخ: <span class="name"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> نمونهٔ تألیفی مستقل و Draft؛ بازسازی صفحهٔ کتاب نیست و محتوای تأییدشده محسوب نمی‌شود. تطبیق PDF رسمی چاپ ۱۴۰۵ و بازبینی آموزگار هنوز انجام نشده است.</div>
+<p class="instructions"><strong>روش کار:</strong> هر کارت یک میلهٔ ده‌تایی و چند چینهٔ تکی دارد. میله را یک ده‌تایی در نظر بگیر؛ فقط یکی‌های جدا را بشمار. سپس عدد را با رقم و واژه بنویس.</p>
+<section class="sheetgrid">
+<article class="card">
+   <div class="cardhead"><strong>مدل ۱</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۲</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۳</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۴</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۵</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۶</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۷</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۸</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+<article class="card">
+   <div class="cardhead"><strong>مدل ۹</strong><span>یک ده‌تایی</span></div>
+   <div class="tenbar" aria-label="یک میلهٔ ده‌واحدی"><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span><span class="tenunit"></span></div>
+   <div class="ones-label">یکی‌های جدا</div>
+   <div class="ones"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+   <div class="write">عدد با رقم: <span class="blank"></span></div>
+   <div class="write">عدد با واژه: <span class="blank word"></span></div>
+ </article>
+</section>
+<div class="teacher">
+<strong>چک‌لیست کیفی آموزگار (بدون امتیاز یا تسلط خودکار)</strong><br>
+□ کودک میله را یک ده‌تایی در نظر گرفت و ده واحد آن را دوباره به‌عنوان یکی نشمرد.　
+□ یکی‌های جدا را یک‌به‌یک شمرد.　
+□ مدل را در دو جایگاه «ده‌تایی» و «یکی» درست بازنمایی کرد.　
+□ عدد را با عبارت «یک ده‌تایی و ... یکی» توضیح داد و نام آن را خواند.
+</div>
+<footer>این کاربرگ برای تمرین مستقل مفهوم «یک ده‌تایی + ۱ تا ۹ یکی» طراحی شده است. مقدارها و شکل تمرین‌ها، نمونه‌های تألیفی‌اند و به صفحهٔ خاصی از کتاب نسبت داده نمی‌شوند. آموزگار می‌تواند برای کودکانی که هنوز در شمارش یکی‌ها نیاز به حمایت دارند، ابتدا از مواد واقعی و اشاره به‌جای گرفتن دقیق استفاده کند. هیچ Attempt، Progress یا Mastery دیجیتال تولید نمی‌شود.</footer>
+</body></html>
