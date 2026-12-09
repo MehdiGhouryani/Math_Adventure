@@ -116,6 +116,8 @@ jobs:
         run: python scripts/audit_pedagogical_alignment.py --strict-trace
       - name: Audit activity skill traces against the source-section register
         run: python scripts/audit_curriculum_source_trace.py
+      - name: Validate Android Emulator timeout budget and live instrumentation logs
+        run: python scripts/validate_android_instrumentation_contract.py
       - name: Test Android environment doctor
         run: python scripts/test_android_doctor.py
       - name: Validate Android foundation wiring (static)
