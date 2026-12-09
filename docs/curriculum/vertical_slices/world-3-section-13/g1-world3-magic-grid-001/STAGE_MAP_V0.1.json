@@ -111,7 +111,7 @@
       "experienceFa": "جدول ۹×۹ با چهار خانهٔ خالی نمایش داده می‌شود؛ خانهٔ هدف در مربع بالا و چپ است که فقط یک خانهٔ خالی دارد.",
       "components": [
         "NumberGridCompleteBoard",
-        "AnswerOptions"
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -158,8 +158,9 @@
       "experienceFa": "در ردیف بالای جدول فقط یک خانه باقی می‌ماند؛ کودک با قانون ردیف مقدار را مشخص می‌کند.",
       "components": [
         "NumberGridCompleteBoard",
-        "RuleCue",
-        "AnswerOptions"
+        "MagicGridInfoCard",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -206,8 +207,9 @@
       "experienceFa": "خانهٔ هدف در ستونی است که بعد از تکمیل قبلی، فقط یک خانهٔ خالی دارد.",
       "components": [
         "NumberGridCompleteBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "MagicGridInfoCard",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
@@ -254,8 +256,9 @@
       "experienceFa": "در جدول تنها یک خانهٔ خالی باقی مانده و کودک آن را با هر سه قانون بررسی می‌کند.",
       "components": [
         "NumberGridCompleteBoard",
-        "HintPanel",
-        "FeedbackPanel"
+        "MagicGridInfoCard",
+        "OutlinedButton",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "activityIds": [
