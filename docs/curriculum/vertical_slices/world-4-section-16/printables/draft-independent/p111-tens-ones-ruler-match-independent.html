@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربرگ مستقل — وصل عدد به مدل ده‌تایی و یکی</title>
+<style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;color:#20242a;line-height:1.45;margin:0}
+header{border:2px solid #444;border-radius:10px;padding:8px 12px;margin-bottom:7px}
+h1{font-size:18px;margin:0 0 3px}.sub{font-size:10px}
+.note{border:1px solid #888;border-radius:8px;padding:6px 8px;font-size:10px;margin:6px 0}
+.instructions{font-size:11px;margin:6px 0}
+.matchlist{border:1px solid #777;border-radius:8px;padding:5px 8px;margin:7px 0}
+.matchrow{display:grid;grid-template-columns:1fr 27mm 20mm;direction:rtl;align-items:center;min-height:15.5mm;border-bottom:1px dashed #aaa;padding:2px 0}
+.matchrow:last-child{border-bottom:0}
+.model{display:flex;align-items:center;gap:7px;min-width:0}
+.tenrod{width:53mm;display:grid;grid-template-columns:repeat(10,1fr);gap:1.5px;flex-shrink:0;direction:ltr}
+.tenrod span{height:6mm;border:1.3px solid #222;background:#eee;border-radius:1px}
+.ones{display:flex;align-items:center;justify-content:flex-start;gap:2px;flex-wrap:wrap;min-width:0;max-width:35mm}
+.ones span{width:4mm;height:4mm;border:1.3px solid #222;border-radius:50%;display:inline-block}
+.connect{height:10mm;border-bottom:1px dotted #777}
+.numcard{height:12mm;width:17mm;justify-self:center;display:flex;align-items:center;justify-content:center;border:1.5px solid #333;border-radius:6px;font-size:16px;font-weight:bold;background:#fff}
+.legend{display:flex;gap:10px;justify-content:center;font-size:10px;margin:5px}
+.legend span{border:1px solid #777;border-radius:6px;padding:4px 7px}
+.teacher{border:1px solid #777;border-radius:8px;padding:6px 8px;margin-top:7px;font-size:9.5px}
+footer{font-size:9px;border-top:1px solid #aaa;margin-top:6px;padding-top:5px}
+@media print{.note{background:#fff}.matchlist,.teacher{break-inside:avoid}}
+</style></head>
+<body>
+<header>
+<h1>هر عدد را به مدل درست وصل کن</h1>
+<div class="sub">کاربرگ مستقل و تألیفی برای نمایش ۱۰ تا ۱۹ با یک ده‌تایی و یکی‌های جدا</div>
+<div class="sub">نام کودک: <span style="display:inline-block;min-width:95px;border-bottom:1px solid #555"></span>　 تاریخ: <span style="display:inline-block;min-width:65px;border-bottom:1px solid #555"></span></div>
+</header>
+<div class="note"><strong>وضعیت:</strong> Draft مستقل؛ کارت‌ها و مدل‌های این برگه از نو ساخته شده‌اند و بازسازی صفحهٔ ۱۱۱ کتاب نیستند. خط‌کش واقعی برای وصل‌کردن لازم است.</div>
+<p class="instructions"><strong>کار من:</strong> هر مدل یک میلهٔ ده‌تایی و چند یکیِ جدا دارد. عددهای سمت چپ را بخوان. با خط‌کش واقعی هر عدد را به مدلی وصل کن که به آن می‌خورد.</p>
+<div class="legend"><span>میلهٔ ده‌تایی = ۱۰</span><span>هر دایرهٔ جدا = ۱ یکی</span></div>
+<section class="matchlist">
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۳ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۰</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۷ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۱</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۰ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۲</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۵ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۳</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۲ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۴</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۹ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۵</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۴ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۶</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۶ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۷</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۱ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۸</div>
+</div>
+
+<div class="matchrow">
+  <div class="model" role="img" aria-label="یک میلهٔ ده‌تایی و ۸ یکی">
+    <div class="tenrod"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ones"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="connect"></div>
+  <div class="numcard">۱۹</div>
+</div>
+</section>
+<div class="teacher">
+<strong>چک‌لیست کیفی آموزگار</strong><br>
+□ کودک هر میله را یک ده‌تایی در نظر گرفت.　□ یکی‌های جدا را شمرد و با عدد تطبیق داد.<br>
+□ خط‌کش را روی دو محل اتصال قرار داد.　□ عددهای ۱۰ تا ۱۹ را بدون گسترش به ۲۰ و بالاتر تطبیق داد.
+</div>
+<footer>این تمرین فقط رابطهٔ ۱۰ تا ۱۹ = یک ده‌تایی + ۰ تا ۹ یکی را تمرین می‌کند. ترتیب مدل‌ها عمداً درهم‌آمیخته است. تقسیم‌بندی و چیدمان این کاربرگ مستقل‌اند؛ از کارت‌ها یا آرایش صفحهٔ کتاب کپی نشده است. خط‌کش فیزیکی بخشی از تجربه است و با لمس/Drag دیجیتال جایگزین نمی‌شود. هیچ Attempt، Progress یا Mastery دیجیتال تولید نمی‌شود.</footer>
+</body></html>
