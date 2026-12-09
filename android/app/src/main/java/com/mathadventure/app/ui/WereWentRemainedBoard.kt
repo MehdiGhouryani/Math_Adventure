@@ -114,17 +114,16 @@ internal fun WereWentRemainedBoard(
                     color = AdventurePalette.surface,
                     shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(1.dp, AdventurePalette.border),
-                )
-            }
- {
-                Text(
-                    equationText,
-                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 8.dp),
-                    color = AdventurePalette.ink,
-                    fontSize = 25.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                )
+                ) {
+                    Text(
+                        equationText,
+                        modifier = Modifier.padding(vertical = 12.dp, horizontal = 8.dp),
+                        color = AdventurePalette.ink,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
 
             Text(
