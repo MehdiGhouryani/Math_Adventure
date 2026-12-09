@@ -109,7 +109,8 @@
       "experienceFa": "برد ۷×۷ محور عمودی مرکزی و چند خانهٔ نیمهٔ چپ را نمایش می‌دهد.",
       "components": [
         "SymmetryBoard",
-        "FeedbackNotice"
+        "FeedbackNotice",
+        "OutlinedButton"
       ],
       "audioRequired": false,
       "activityIds": [
