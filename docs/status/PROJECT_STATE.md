@@ -531,3 +531,10 @@ Section11 در Curriculum Map اکنون NUM-007 را برای ساخت ۵+۳ و
 
 - صفحهٔ چاپی ۷۵ علاوه بر تمرین نماد مساوی، هدف مستقل ادامهٔ الگو با شابلون دارد. برش `g1-world3-stencil-pattern-001` با چهار Candidate و Renderer موجود `continue_pattern` اضافه شد.
 - World3 Section11 اکنون چهار درس Draft / ۱۷ Activity Candidate / ۲۸ Stage دارد؛ مهارت PAT-001 به Section11 در Curriculum Map و Crosswalk وصل شد.
+
+### تحویل بعدی بخش ۱۵ — ۹ دسامبر ۲۰۲۶
+
+- دو کاربرگ مستقل HTML چاپ‌پذیر برای صفحه‌های ۱۰۰ و ۱۰۱ در `docs/curriculum/vertical_slices/world-3-section-15/printables/draft-independent/` اضافه شده‌اند.
+- هر دو صرفاً Draft مستقل برای مرور اولیه‌اند؛ نه بازسازی کتاب‌اند و نه محتوای Approved/Released. تطبیق تصویری PDF رسمی چاپ ۱۴۰۵ و بازبینی آموزگار همچنان ضروری است.
+- تغییرات صرفاً مستندات و مواد چاپی مستقل‌اند؛ Pilot Pack، Android Runtime، Room v5، Progress و Release دست‌نخورده‌اند.
+- Android Run #1007 همچنان فقط برای SHA کد `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a` شاهد است. job Emulator `148561622045` در آخرین بررسی هنوز In progress بود و لاگ آن با پاسخ 404 قابل دریافت نبود؛ نتیجهٔ نهایی اعلام نمی‌شود.
