@@ -93,14 +93,14 @@ class World3CompareLanguageVerticalSliceScreenTest {
         }
 
         enterFirstDigitalComparison()
-        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
+        composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsNotEnabled()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
         composeRule.onNodeWithText("از یک مهره در گروه چپ شروع کن و برای آن یک جفت در گروه راست پیدا کن.")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
         composeRule.onNodeWithText("اگر پس از جفت‌کردن، مهره‌ای بدون جفت ماند، همان گروه مهرهٔ بیشتری دارد.")
             .performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
+        composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsNotEnabled()
     }
 
     private fun enterFirstDigitalComparison() {
