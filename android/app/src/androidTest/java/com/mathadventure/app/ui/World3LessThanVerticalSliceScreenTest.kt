@@ -55,9 +55,7 @@ class World3LessThanVerticalSliceScreenTest {
             }
         }
 
-        enterVisualModelAndCompletePairing()
-        composeRule.onNodeWithText("گروه شش‌تایی بیشتر است").performScrollTo().performClick()
-        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
+        enterSymbolStage()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("کدام نشانه نشان می‌دهد عدد سمت چپ از عدد سمت راست کوچک‌تر است؟")
@@ -121,7 +119,7 @@ class World3LessThanVerticalSliceScreenTest {
             }
         }
 
-        enterVisualModelAndCompletePairing()
+        enterSymbolStage()
         composeRule.onNodeWithText("۴ از ۷ کوچک‌تر است").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
@@ -143,6 +141,12 @@ class World3LessThanVerticalSliceScreenTest {
         enterStageThree()
         pairThreeMembers()
         composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().performClick()
+    }
+
+    private fun enterSymbolStage() {
+        enterVisualModelAndCompletePairing()
+        composeRule.onNodeWithText("گروه شش‌تایی بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
     }
 
     private fun pairThreeMembers() {
