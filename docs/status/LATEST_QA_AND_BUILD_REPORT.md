@@ -698,3 +698,7 @@ CI همین commit پیش از اعلام PASS بررسی می‌شود؛ آزم
 - Manifest، Asset/Component Plan و README بخش ۱۵ به‌روزرسانی شدند. هیچ کد Android، Pilot Pack، Activity، Attempt، Progress، Renderer، Room v5 یا Release تغییر نکرده است.
 - این تغییرات مستنداتی پس از اجرای Android #1007 ایجاد شده‌اند؛ بنابراین Run #1007 فقط برای کد اجرایی `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a` شاهد است و این مستندات جدید هنوز CI مستقل ندارند.
 - در آخرین بررسی مجدد، job `room-instrumentation` شناسهٔ `148561622045` همچنان `in_progress` بود. دانلود لاگ این job از GitHub با پاسخ 404 مواجه شد؛ هیچ PASS/FAIL یا تعداد تستی برای Emulator ادعا نمی‌شود.
+
+### اصلاح وضعیت CI پس از Push مستندات — ۹ دسامبر ۲۰۲۶
+
+پس از آخرین commit مستندات (`525dad432cc7ca96358e59c8cedea8c2ce535f65`)، اجرای جدید Contracts با شناسهٔ `48380928979` آغاز شده و در آخرین بررسی `in_progress` است. اجرای Android جدیدی برای این HEAD در فهرست Push مشاهده نشد؛ بنابراین Android Run #1007 همچنان صرفاً شاهد کد اجرایی `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a` است و job Emulator آن نیز هنوز `in_progress` گزارش می‌شود. هیچ‌یک از این دو اجرای باز، PASS فرض نمی‌شود.
