@@ -261,3 +261,20 @@
 - آخرین Contracts PASS: Run `48386569808`. آخرین Android main success: Run `48386569707`؛ Emulator job `148600016875` در آخرین بررسی In progress بود. روی commit اصلاح تست pairing `207212cc4af79c45bb4313f05fa9224cc5642089` Contracts `48385611394` و Android main `48385611504` موفق شدند؛ Emulator `148597189604` نتیجهٔ نهایی ندارد.
 - Run #1007 Emulator با failure بسته شد: ADB daemon روی port 5037 در اتصال مشکل داشت و سناریوی Compose pairing پس از حذف جفت اول، جفت سوم را اشتباهاً برای بازسازی لمس می‌کرد. تست در commit `207212cc4af79c45bb4313f05fa9224cc5642089` اصلاح شد، اما PASS صریح instrumentation پس از اصلاح هنوز ثبت نشده است.
 - در این دور هیچ کد Android، Renderer، Pilot Pack، Activity فعال، Attempt، Progress، Room v5 یا Release تغییر نکرده است.
+
+## 14. ورود به World 4 / Section 16 — صفحات ۱۰۶ تا ۱۱۲
+
+- ممیزی صفحه‌به‌صفحه در `docs/curriculum/vertical_slices/world-4-section-16/PAGE_LEVEL_SOURCE_REVIEW_V0.1_FA.md` و نمایه/Asset Plan/Manifest ایجاد شده‌اند.
+- هشت Slice نامزد در صفحات ۱۰۷ تا ۱۱۲ تفکیک شده‌اند: p107 چوب‌خط و گروه‌بندی پنج‌تایی به ده‌تایی؛ p108 چوب‌خط و محور ۰–۱۹؛ p109 تقارن و جدول ۹×۹ به‌صورت دو هدف مستقل؛ p110 جمع با روش پنج روی شانه؛ p111 تطبیق کارت‌های ۱۰–۱۹ و مدل ده‌تایی/یکی؛ p112 ترتیب عددهای صفحهٔ ساعت و مقایسهٔ طول به‌صورت دو Slice مستقل.
+- صفحهٔ ۱۰۶ به‌دلیل نبود شاهد صفحه‌ای معتبر هنوز نامعلوم است؛ هیچ صحنه/درس/Activity به آن نسبت داده نشده است.
+- کاربرگ مستقل Draft صفحهٔ ۱۰۷ در `printables/draft-independent/p107-tally-to-ten-independent.html` ساخته شده: دو قاب پنج‌تایی، یکی‌های باقی‌مانده و جدول خنثی A/B. آموزگار مجموعهٔ واقعی را انتخاب می‌کند؛ مقدار و چیدمان دقیق کتاب بازسازی نشده‌اند. راهنمای ثانویهٔ p107 دربارهٔ مثال ۱۵ و دامنهٔ تمرین ۱۱–۱۴ اختلاف دارد.
+- Map/Graph conflicts برای ADD-002، MEA-001، MEA-004، PAT-002 و PRO-002 باز ثبت شده‌اند. چرخهٔ CNT-006/NUM-008 باید با متخصص حل شود؛ هیچ membership یا edge خودکار تغییر نمی‌کند.
+- PDF رسمی C105 چاپ شانزدهم ۱۴۰۵/راهنمای معلم برای صفحات ۱۰۶–۱۱۲ هنوز تصویری تطبیق نشده‌اند. همهٔ محتوا Draft-only است و هیچ Activity، StageMap، Renderer، Attempt، Progress یا Mastery دیجیتال ایجاد نشده است.
+- در این گام هیچ تغییر Android Runtime، Pilot Pack، Room v5، Progress، Resume یا Release انجام نشده است.
+
+### Next actions
+
+1. PDF رسمی و راهنمای معلم را بازیابی و تصاویر p106–p112 را به Page Locator دقیق متصل کن؛ تا آن زمان p106 نامعلوم و سایر صفحات Candidate باقی بمانند.
+2. چرخهٔ CNT-006/NUM-008 و Map/Graph discrepancies را با مالک برنامهٔ درسی تصمیم‌گیری کن.
+3. کاربرگ p107 را با آموزگار از نظر دسته‌بندی چوب‌خط، درک دو پنج‌تایی = یک ده‌تایی، خوانایی چاپ و تعامل با اشیای واقعی بازبینی کن.
+4. فقط پس از Source Trace/تأیید آموزشی، Lesson Specs و StageMaps بساز؛ هیچ Candidate وارد Pilot/Runtime/Release نشود.
