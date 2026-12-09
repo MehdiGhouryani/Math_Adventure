@@ -3,6 +3,7 @@ package com.mathadventure.app.ui
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -80,6 +81,42 @@ class World3CompareLanguageVerticalSliceScreenTest {
         composeRule.onNodeWithText("تمرین‌های کامل‌شده: ۵ از ۵", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("این یک پیش‌نمایش QA مستقل است؛ Room، Pilot Pack، Progress و وضعیت مهارت‌ها را تغییر نمی‌دهد.")
             .performScrollTo().assertIsDisplayed()
+    }
+
+
+    @Test
+    fun incompletePairingCannotBeSubmittedAndAnUndonePairCanBeRebuilt() {
+        composeRule.setContent {
+            MaterialTheme {
+                Surface {
+                    World3CompareLanguageVerticalSliceScreen(onExit = {})
+                }
+            }
+        }
+
+        enterFirstDigitalComparison()
+        composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsNotEnabled()
+
+        repeat(2) { index ->
+            val ordinal = (index + 1).toPersianDigits()
+            composeRule.onNodeWithContentDescription("گروه چپ، $ordinal").performScrollTo().performClick()
+            composeRule.onNodeWithContentDescription("گروه راست، $ordinal").performScrollTo().performClick()
+        }
+        composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsNotEnabled()
+
+        val thirdOrdinal = 3.toPersianDigits()
+        composeRule.onNodeWithContentDescription("گروه چپ، $thirdOrdinal").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("گروه راست، $thirdOrdinal").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsEnabled()
+
+        composeRule.onAllNodesWithText("اصلاح")[0].performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsNotEnabled()
+
+        composeRule.onNodeWithContentDescription("گروه چپ، $thirdOrdinal").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("گروه راست، $thirdOrdinal").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت مقایسه").performScrollTo().assertIsEnabled().performClick()
+        composeRule.onNodeWithText("گروه راست بیشتر است").performScrollTo().performClick()
+        composeRule.onNodeWithText("تمرین دیداری بعدی").assertIsEnabled()
     }
 
     @Test
