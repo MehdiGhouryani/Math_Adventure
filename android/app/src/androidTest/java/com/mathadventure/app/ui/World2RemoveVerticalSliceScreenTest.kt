@@ -31,12 +31,12 @@ class World2RemoveVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("مرحلهٔ ۱ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("مأموریت سبد برگ‌ها").assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("تمرین با اشیای واقعی را انجام دادم").performScrollTo().performClick()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("برگ‌های باقی‌مانده").assertIsDisplayed()
@@ -45,7 +45,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("درست است؛ از پنج برگ، دو برگ برداشته شد و سه برگ باقی ماند.")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         removeFirstItems(count = 1, objectLabel = "برداشتن مهرهٔ شماره ۱")
@@ -54,7 +54,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("نماد رسمی تفریق یا الگوریتم آن وارد نمی‌شود.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("نشانگر‌های باقی‌مانده").assertIsDisplayed()
@@ -71,7 +71,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("آفرین؛ از سه نشانگر، دو نشانگر برداشته شد و یک نشانگر باقی ماند.")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("این مثالِ ۲−۲ فقط بسط محصول برای دیدن مجموعهٔ خالی است؛ صفحات ۳۸ و ۴۰ کتاب، درس مستقل صفر را مستقیماً آموزش نمی‌دهند.")
@@ -82,7 +82,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("درست است؛ هیچ برگی در سینی نمانده و تعداد باقی‌مانده صفر است.")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("بازنمایی دیداری؛ برداشتن دو برگ از پنج برگ").assertIsDisplayed()
