@@ -742,3 +742,14 @@
 - GEO-004 symmetry remains separate from PAT-001 repeating-pattern work.
 - No Runtime/Pilot Pack/Progress/Room/Release change. Release v0.37 and its 41 active Activities remain unchanged.
 - The preview does not create Attempt, Skill Evidence or Mastery labels. Educator review and teacher-guide verification remain open.
+## 2026-12-10 — World 2 Section 6 accessibility source guard
+
+### Added
+- Added `scripts/validate_native_world2_section06_accessibility.py` to Contracts CI for the four native Section 6 previews.
+- Guarded 48dp minimum touch targets for combine/removal/symmetry actions, 58dp pattern tiles, 60dp construction slots, 64dp pattern choices, and shared lesson controls.
+- Guarded localized content descriptions, button roles, selection/placement states, symmetry row/column announcements, and story/hint toggle labels.
+
+### Preserved
+- This is a static source contract, not a claim of completed runtime TalkBack, RTL, large-font, contrast, or real-device QA.
+- The Android instrumentation suite remains exactly 198 tests; no test was added, removed, or skipped.
+- No learner Runtime, Pilot Pack, Room v5, Progress, Resume, or Release content changed.
