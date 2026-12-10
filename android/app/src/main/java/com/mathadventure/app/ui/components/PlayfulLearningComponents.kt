@@ -387,7 +387,7 @@ internal fun WorldStageProgressBar(
     val progressDescription = buildString {
         append(if (isReview) "مرور" else "مسیر یادگیری")
         append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: ${currentStage.titleFa}")
-        if (currentActivityIndex >= 0) append("؛ فعالیت ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}")
+        if (currentActivityIndex >= 0) append("؛ بازی ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}")
         when (currentStage.completionMode) {
             "lesson_entry" -> append("؛ زمینه‌سازی درس؛ بدون امتیاز")
             "evidence_summary" -> append("؛ مرور شواهد یادگیری؛ بدون ارزیابی مستقل")
@@ -396,9 +396,9 @@ internal fun WorldStageProgressBar(
                     append("؛ دست‌ورزی با ابزار واقعی؛ بدون Attempt دیجیتال")
                 currentStage.completionMode == "unscored_guidance" ->
                     append("؛ راهنمایی بدون ارزیابی مستقل")
-                currentActivities.isEmpty() -> append("؛ فعالیت اجرایی هنوز ندارد")
+                currentActivities.isEmpty() -> append("؛ این گام بازی جداگانه ندارد")
                 currentActivities.all { it.activityId in completedActivityIds } ->
-                    append("؛ همه فعالیت‌های این گام تکمیل شد")
+                    append("؛ همهٔ بازی‌های این گام کامل شدند")
             }
         }
     }
@@ -427,7 +427,7 @@ internal fun WorldStageProgressBar(
                     "evidence_summary" -> "مرور شواهد؛ بدون ارزیابی مستقل"
                     else -> when (stage.interactionMode) {
                         "offline_manipulative" -> "دست‌ورزی انجام شد؛ بدون ثبت دیجیتال"
-                        else -> "پشت سر گذاشته‌شده؛ بدون فعالیت امتیازدار"
+                        else -> "پشت سر گذاشته‌شده؛ بدون بازی امتیازدار"
                     }
                 }
                 val nodeScale by animateFloatAsState(
@@ -450,7 +450,7 @@ internal fun WorldStageProgressBar(
                         .semantics {
                             contentDescription = "گام ${(index + 1).toPersianDigits()}: ${stage.titleFa}"
                             stateDescription = when {
-                                complete -> "فعالیت‌های این گام تکمیل‌شده"
+                                complete -> "بازی‌های این گام کامل شدند"
                                 current && stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
                                     "گام فعلی؛ مرور شواهد بدون ارزیابی مستقل"
                                 current && stage.interactionMode == "offline_manipulative" ->
@@ -465,7 +465,7 @@ internal fun WorldStageProgressBar(
                                     "مرور شواهد؛ بدون ارزیابی مستقل"
                                 stageActivities.isEmpty() && stage.interactionMode == "offline_manipulative" ->
                                     "دست‌ورزی؛ بدون ثبت دیجیتال"
-                                stageActivities.isEmpty() -> "فعالیت مستقل هنوز ندارد"
+                                stageActivities.isEmpty() -> "بازی مستقلی ندارد"
                                 else -> "باقی‌مانده"
                             }
                         },
