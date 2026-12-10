@@ -394,5 +394,25 @@
 ### ادامهٔ اجرایی
 
 1. Contracts و Android/Emulator روی HEAD جدید را کامل کن؛ انتظار دقیق OK (197 tests) است.
-2. سپس Preview مستقل تقارن بخش ۶ را بساز و آن را از اهداف PAT-001 جدا نگه دار.
+2. Preview مستقل تقارن بخش ۶ در بخش ۲۰ افزوده شد؛ PAT-001 و GEO-004 در مهارت، تمرین و شواهد از هم جدا مانده‌اند.
 3. تأیید آموزگار، بازبینی منبع چاپی صفحهٔ ۳۹ و QA دسترس‌پذیری TalkBack/RTL پیش‌شرط هر تصمیم انتشار باقی می‌مانند.
+
+## ۲۰. پیش‌نمایش بومی QA برای درس تقارن نسبت به محور عمودی — ۱۰ دسامبر ۲۰۲۶
+
+**Candidate:** g1-world2-symmetry-001 · **Section:** 6 · **Skill:** MA-G1-GEO-004 · **Status:** Draft / QA-only
+
+- صفحهٔ Compose مستقل World2SymmetryVerticalSliceScreen.kt هفت Stage نقشهٔ درس را دنبال می‌کند. مرحلهٔ داستان و مرور شواهد Activity نیستند و مرحلهٔ دوم با کاغذ/شابلون بیرون از اپ انجام می‌شود.
+- چهار Candidate موجود حفظ شده‌اند: دو خانهٔ آینه‌ای در A1، یک خانه در A2، سه خانه در A3 و سه خانه در چیدمان تازهٔ A4. همهٔ تمرین‌ها در شبکهٔ ۵×۵ با محور عمودی ستون سوم (axisIndex=2) اجرا می‌شوند.
+- برد موجود SymmetryBoard بازاستفاده شده است؛ انتخاب خانه‌ها یکتا است و Undo/Reset موجود حفظ شده است. برچسب هر خانهٔ قابل انتخاب، سطر و ستون را برای TalkBack اعلام می‌کند. راهنمایی‌ها دو سطح دارند.
+- Validator اختصاصی scripts/validate_native_world2_section06_symmetry_preview.py، محاسبهٔ دقیق بازتاب خانه‌ها حول ستون ۲ را با Candidateها تطبیق می‌دهد و پیوند Skill/Stage، منبع صفحهٔ چاپی ۴۲ و جدایی Runtime را کنترل می‌کند.
+- تست Compose مستقل World2SymmetryVerticalSliceScreenTest.kt مسیر هفت مرحله و چهار مجموعهٔ بازتاب را طی می‌کند؛ Validator به Contracts Workflow متصل شده است.
+- مسیر WORLD2_SYMMETRY_VERTICAL_SLICE فقط QA داخلی است و از Home، نقشهٔ دانش‌آموز یا Pilot قابل انتخاب نیست. صفحه هیچ Room، Attempt، Progress یا Skill Evidence تولیدی نمی‌نویسد؛ مرور نهایی نیز Mastery Promotion ندارد.
+- با افزودن یک تست دستگاهی دیگر، شمارندهٔ دقیق Emulator از ۱۹۷ به **۱۹۸ تست** افزایش یافته و runner/validator متناظر هماهنگ شده‌اند.
+- همهٔ چهار Activity همچنان original_product_content با Source Trace به صفحهٔ چاپی ۴۲ هستند؛ شبکه، مثال‌ها و پاسخ‌ها تألیف محصول‌اند، نه بازتولید تصویر یا تمرین کتاب. تأیید آموزگار و راهنمای تدریس هنوز Gateهای بازند.
+- Pilot Pack world-1-0.37.0-draft-001، ۴۱ Activity فعال، Room v5، Progress و Resume دست‌نخورده‌اند. Candidate و Preview در وضعیت Draft/QA-only باقی می‌مانند.
+
+### ادامهٔ اجرایی
+
+1. Contracts، Android build/Lint و Emulator را روی HEAD جدید کامل کن؛ انتظار دقیق OK (198 tests) است.
+2. QA واقعی TalkBack، RTL، اندازهٔ هدف لمسی و Reduce Motion را برای برد ۵×۵ انجام بده.
+3. PDF رسمی صفحهٔ ۴۲ و راهنمای تدریس را با آموزگار بازبینی کن؛ تا تأیید GEO-004 این Slice وارد Runtime/Release نشود.
