@@ -162,6 +162,7 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۴ ستون ۵").performScrollTo().performClick()
         composeRule.onNodeWithText("آفرین؛ خانه‌ها را با فاصلهٔ برابر در سوی دیگر محور گذاشتی.").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
+    }
 
     @Test
     fun page98CompletesAllFourCandidateReflectionsAndReviewsEvidence() {
@@ -188,6 +189,5 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithText("نقش‌های تکمیل‌شده: ۴ از ۴", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("محور عمودی همچنان فرض طراحی اولیه است؛ پیش از تأیید محتوا باید با PDF رسمی و آموزگار تطبیق شود.")
             .performScrollTo().assertIsDisplayed()
-    }
     }
 }
