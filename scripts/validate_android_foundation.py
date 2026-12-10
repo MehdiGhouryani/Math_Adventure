@@ -425,6 +425,23 @@ for token in ('"سه فعالیت متفاوت را کامل کن."', '"نشان
 progress_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
 if '"با پایان همهٔ بازی‌های یک درس، نشان آن به مجموعه‌ات اضافه می‌شود."' not in progress_copy:
     raise SystemExit("FAIL: child-facing badge explanation must use game language")
+stage_progress_ui = read("android/app/src/main/java/com/mathadventure/app/ui/components/PlayfulLearningComponents.kt")
+for token in (
+    "بازی ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}",
+    "این گام بازی جداگانه ندارد",
+    "بازی‌های این گام کامل شدند",
+    "بازی مستقلی ندارد",
+):
+    if token not in stage_progress_ui:
+        raise SystemExit(f"FAIL: child-facing stage progress semantics is missing {token}")
+for token in (
+    "فعالیت ${(currentActivityIndex + 1).toPersianDigits()}",
+    "فعالیت اجرایی هنوز ندارد",
+    "فعالیت‌های این گام تکمیل‌شده",
+    "فعالیت مستقل هنوز ندارد",
+):
+    if token in stage_progress_ui:
+        raise SystemExit(f"FAIL: technical activity wording remains in stage progress semantics: {token}")
 completion_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
 for token in ('بازی را درست انجام دادی.', '"انتخاب یک بازی برای مرور"', '"این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد."'):
     if token not in completion_copy:
