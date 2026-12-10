@@ -13,8 +13,9 @@
 - Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
 - Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
 - Android روی نقشه/تست SHA `7d653a6...`: [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) هنوز در حال اجرای Lint است.
-- Android روی نسخهٔ Home/پایان مسیر `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ آماده‌سازی محیط موفق و Gradle در حال شروع است.
-- Contracts روی guard جدید UX `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) در حال اجراست؛ گاردهای جدید copy Home و Completion نیز در آن قرار دارند.
+- Android روی نسخهٔ Home/پایان مسیر `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ JUnit دامنه PASS و Lint در حال اجراست.
+- Contracts روی guard جدید UX `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** شد.
+- Contracts روی docs HEAD `5ccd12b...`: [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) در حال اجراست.
 - Contracts روی SHA تست `3c78aeb...`: [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** شد.
 - Contracts روی guard UX `c85e06a...`: [Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) **PASS** شد.
 - Contracts روی docs HEAD `0b75bd2...`: [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) **PASS** شد.
