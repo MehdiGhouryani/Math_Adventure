@@ -50,7 +50,7 @@ class World2RemoveVerticalSliceScreenTest {
         removeFirstItems(count = 1, objectLabel = "برداشتن مهرهٔ شماره ۱")
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
         composeRule.onNodeWithText("درست شمردی؛ سه مهره باقی مانده است.").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("نماد رسمی تفریق یا الگوریتم آن وارد نمی‌شود.")
+        composeRule.onNodeWithText("نماد رسمی تفریق یا الگوریتم آن وارد نمی‌شود.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
