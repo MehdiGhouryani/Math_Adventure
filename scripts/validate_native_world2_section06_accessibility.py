@@ -21,6 +21,10 @@ SOURCES = {
     "geometry_boards": ROOT / "android/app/src/main/java/com/mathadventure/app/ui/activities/GeometryActivityRenderers.kt",
     "shared_tokens": ROOT / "android/app/src/main/java/com/mathadventure/app/ui/components/PlayfulLearningComponents.kt",
     "lesson_shell": ROOT / "android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt",
+    "combine_test": ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/World2CombineVerticalSliceScreenTest.kt",
+    "remove_test": ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/World2RemoveVerticalSliceScreenTest.kt",
+    "pattern_test": ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/World2RepeatPatternVerticalSliceScreenTest.kt",
+    "symmetry_test": ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/World2SymmetryVerticalSliceScreenTest.kt",
 }
 
 
@@ -81,6 +85,13 @@ def main() -> int:
     require(src["lesson_shell"], "modifier = Modifier.height(48.dp)", "lesson exit control minimum height")
     require(src["lesson_shell"], 'contentDescription = if (expanded) "بستن داستان" else "نمایش داستان"', "lesson story toggle label")
     require(src["lesson_shell"], 'contentDescription = if (showHint) "بستن راهنمای مرحله" else "نمایش راهنمای مرحله"', "lesson hint toggle label")
+
+    # The Continue button lives in Scaffold.bottomBar, outside the scrollable body.
+    # Instrumentation must click it directly rather than calling performScrollTo().
+    for name in ("combine_test", "remove_test", "pattern_test", "symmetry_test"):
+        require(src[name], 'onNodeWithText("ادامه ماجراجویی").performClick()', f"{name} direct footer click")
+        if 'onNodeWithText("ادامه ماجراجویی").performScrollTo()' in src[name]:
+            fail(f"{name} must not scroll the fixed Scaffold footer before clicking it")
 
     print("PASS: World 2 Section 6 source-level accessibility contracts")
     print("PASS: 48dp minimums for core action targets; 58/60/64dp pattern controls")
