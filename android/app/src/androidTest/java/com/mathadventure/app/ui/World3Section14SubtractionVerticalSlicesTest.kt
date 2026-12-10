@@ -83,7 +83,7 @@ class World3WereWentRemainedVerticalSliceScreenTest {
         composeRule.onNodeWithText("آفرین؛ هر سه عدد را در جای درست گذاشتی.").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("عبارت تفریق: ؟ − ؟ = ؟").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("عبارت تفریق: ؟ − ؟ = ؟").performScrollTo().assertIsDisplayed()
     }
 
     @Test
