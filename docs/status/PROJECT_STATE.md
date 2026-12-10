@@ -12,8 +12,8 @@
 
 - Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
 - Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
-- Android روی کد/تست UX `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ محیط، JUnit دامنه و Lint PASS؛ کامپایل تست‌های Android و ساخت APKها در حال اجراست.
-- Android روی guard نهایی `de17996...`: [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059)؛ JUnit دامنه در حال اجراست.
+- Android روی کد/تست UX `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ job اصلی PASS شامل JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK و SHA-256؛ Emulator job هنوز در مرحلهٔ نصب پکیج‌هاست.
+- Android روی guard نهایی `de17996...`: [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059)؛ JUnit دامنه PASS و Android Lint در حال اجراست.
 - Contracts روی guard `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** شد.
 - دو اجرای قدیمی Contracts به‌علت literalهای نادرست static guard شکست خورده بودند؛ هر دو در `e5338e9...` و `de17996...` اصلاح شدند و Contracts نهایی روی `de17996...` PASS است.
 - Contracts روی guard نهایی `de17996...`: [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) **PASS** شد.
