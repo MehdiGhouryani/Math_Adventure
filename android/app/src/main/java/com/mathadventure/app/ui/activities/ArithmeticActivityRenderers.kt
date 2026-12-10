@@ -264,6 +264,8 @@ internal fun RemoveObjectsBoard(
     totalCount: Int,
     removedCount: Int,
     objectAssetId: String,
+    objectNameFa: String = "مهره",
+    objectUnitPluralFa: String = "مهره",
     enabled: Boolean,
     initialDraft: String?,
     onDraftChanged: (String) -> Unit,
@@ -278,23 +280,23 @@ internal fun RemoveObjectsBoard(
     }
 
     Column(Modifier.fillMaxWidth().animateContentSizeForMotion(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("برای برداشتن، هر مهره را لمس کن. برای اصلاح، مهرهٔ برداشته‌شده را لمس کن.", color = AdventurePalette.ink, textAlign = TextAlign.Center)
-        Text("مهره‌های باقی‌مانده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+        Text("برای برداشتن، هر $objectNameFa را لمس کن. برای اصلاح، شیء برداشته‌شده را لمس کن.", color = AdventurePalette.ink, textAlign = TextAlign.Center)
+        Text("$objectUnitPluralFa‌های باقی‌مانده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
         FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().animateContentSizeForMotion()) {
             state.firstGroup.forEachIndexed { index, id ->
                 Surface(
                     modifier = Modifier.padding(3.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) {
                         commit(ObjectManipulationEngine.remove(state, id))
                     }.semantics {
-                        contentDescription = ActivityAccessibilityText.objectActionLabel("برداشتن", index + 1)
-                        stateDescription = "هنوز برداشته نشده"
+                        contentDescription = if (objectNameFa == "مهره") ActivityAccessibilityText.objectActionLabel("برداشتن", index + 1) else "برداشتن $objectNameFa شماره ${(index + 1).toPersianDigits()}"
+                        stateDescription = "$objectNameFa هنوز برداشته نشده"
                     },
                     color = AdventurePalette.softGreen,
                     shape = CircleShape,
                     border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
                 ) { Box(contentAlignment = Alignment.Center) { CountingObjectToken(objectAssetId, Modifier.size(32.dp)) } }
             }
-            if (state.firstGroup.isEmpty()) Text("همهٔ مهره‌ها برداشته شده‌اند.", color = AdventurePalette.muted)
+            if (state.firstGroup.isEmpty()) Text("همهٔ $objectUnitPluralFa‌ها برداشته شده‌اند.", color = AdventurePalette.muted)
         }
         if (state.removedItems.isNotEmpty()) {
             Text("برداشته‌شده‌ها؛ لمس کن تا برگردند", color = AdventurePalette.muted, style = MaterialTheme.typography.labelMedium)
@@ -304,8 +306,8 @@ internal fun RemoveObjectsBoard(
                         modifier = Modifier.padding(3.dp).size(48.dp).clickable(enabled = enabled, role = Role.Button) {
                             commit(ObjectManipulationEngine.restoreRemoved(state, id))
                         }.semantics {
-                            contentDescription = ActivityAccessibilityText.objectActionLabel("بازگرداندن", index + 1)
-                            stateDescription = "برداشته شده"
+                            contentDescription = if (objectNameFa == "مهره") ActivityAccessibilityText.objectActionLabel("بازگرداندن", index + 1) else "بازگرداندن $objectNameFa شماره ${(index + 1).toPersianDigits()}"
+                            stateDescription = "$objectNameFa برداشته شده"
                         },
                         color = AdventurePalette.softOrange.copy(alpha = 0.55f), shape = CircleShape,
                         border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.orange),
@@ -315,7 +317,7 @@ internal fun RemoveObjectsBoard(
         }
         TallyResult("تعداد باقی‌مانده", state.remainingCount, state.removedItems.size == removedCount)
         Text(
-            "${state.removedItems.size.toPersianDigits()} از ${removedCount.toPersianDigits()} مهره برداشته شده · ${state.remainingCount.toPersianDigits()} مهره مانده",
+            "${state.removedItems.size.toPersianDigits()} از ${removedCount.toPersianDigits()} $objectUnitPluralFa برداشته شده · ${state.remainingCount.toPersianDigits()} $objectUnitPluralFa مانده",
             color = AdventurePalette.tealDark,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
