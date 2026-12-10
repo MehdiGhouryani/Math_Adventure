@@ -131,6 +131,7 @@ def main() -> None:
         "RemovePhysicalHandsOnStage(",
         "RemoveEvidenceStage(",
         "objectNameFa = objectNameFa",
+        "objectUnitPluralFa = objectNameFa",
         "expected = 0",
         "بسط محصول",
         "بیرون از اپ",
@@ -164,7 +165,7 @@ def main() -> None:
 
     if "@Test" not in test or "section6RemovalLessonCompletesItsSevenStages" not in test:
         fail("end-to-end Compose instrumentation test is missing")
-    for phrase in ("مرحلهٔ ۱ از ۷", "مرحلهٔ ۷ از ۷", "راهنمایی بیشتر", "بسط محصول", "صفر"):
+    for phrase in ("مرحلهٔ ۱ از ۷", "مرحلهٔ ۷ از ۷", "راهنمایی بیشتر", "بسط محصول", "صفر", "برگ‌های باقی‌مانده", "نشانگرهای باقی‌مانده"):
         if phrase not in test:
             fail(f"Compose instrumentation test does not exercise: {phrase}")
 
