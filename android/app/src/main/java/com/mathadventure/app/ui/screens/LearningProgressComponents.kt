@@ -280,7 +280,6 @@ internal fun LearningEngagementCard(
                     TextButton(
                         onClick = { detailsExpanded = !detailsExpanded },
                         modifier = Modifier.heightIn(min = 48.dp).semantics {
-                            contentDescription = "جزئیات پاداش‌های مسیر"
                             stateDescription = if (detailsExpanded) "جزئیات باز است" else "جزئیات بسته است"
                         },
                     ) {
