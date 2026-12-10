@@ -726,3 +726,19 @@
 - All five Candidates remain original product content with conceptual alignment to printed page 39; they are not textbook transcription.
 - No Runtime/Pilot Pack/Progress/Room/Release change. Release v0.37 and its 41 active Activities remain unchanged.
 - The preview does not create an Attempt, Skill Evidence or Mastery label. Teacher-guide verification and educator review remain open.
+
+## 2026-12-10 — World 2 Section 6 native QA preview: vertical symmetry
+
+### Added
+- Added a seven-stage Compose QA-only preview for g1-world2-symmetry-001, reusing the existing SymmetryBoard.
+- Covered all four Candidate Activities on a 5×5 grid with the vertical axis fixed at the centre column: two mirror cells, one mirror cell, three mirror cells, and a new three-point transfer layout.
+- Kept the paper/stencil activity offline; preview acknowledgement is not an Attempt or teacher observation record.
+- Added cell-coordinate semantics, undo/reset and two-level hints, plus a local-only evidence summary.
+- Added an internal-only QA route, a Compose instrumentation test, and scripts/validate_native_world2_section06_symmetry_preview.py in Contracts CI. The validator checks exact mirror geometry, GEO-004, source page 42 and active Pilot Pack isolation.
+- Increased the exact Android instrumentation suite guard from 197 to 198 tests.
+
+### Preserved
+- All four Candidate Activities remain original product content conceptually aligned to printed page 42; no textbook image or exercise is reproduced.
+- GEO-004 symmetry remains separate from PAT-001 repeating-pattern work.
+- No Runtime/Pilot Pack/Progress/Room/Release change. Release v0.37 and its 41 active Activities remain unchanged.
+- The preview does not create Attempt, Skill Evidence or Mastery labels. Educator review and teacher-guide verification remain open.
