@@ -12,7 +12,9 @@
 - Instrumentation remains exactly 204 tests; existing tests were strengthened in place.
 
 ### Verification status
-- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) and Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) are running on the latest UI/test/guard changes.
+- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** on guard SHA `e183a74...`.
+- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) passed domain JUnit and is running Android Lint; Compose test compilation and APK assembly remain pending.
+- Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) is running on the latest docs/implementation head.
 
 ## 2026-12-10 — Review Library child-facing copy
 
