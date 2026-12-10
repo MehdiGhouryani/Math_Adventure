@@ -240,10 +240,10 @@ internal fun World2CombineVerticalSliceScreen(onExit: () -> Unit) {
                     )
                 }
                 when (guidedHintLevel) {
-                    1 -> HintPanel(
+                    1 -> CombineHintCard(
                         hintFa = "اول مهره‌های هر گروه را جداگانه بشمار؛ بعد دو گروه را با هم ببین.",
                     )
-                    2 -> HintPanel(
+                    2 -> CombineHintCard(
                         hintFa = "یک گروه یک مهره دارد و گروه دیگر سه مهره؛ همه را فقط یک‌بار بشمار.",
                     )
                 }
@@ -545,6 +545,6 @@ private fun EvidenceStatusRow(label: String, completed: Boolean) {
 }
 
 @Composable
-private fun HintPanel(hintFa: String) {
+private fun CombineHintCard(hintFa: String) {
     CombineInfoCard(hintFa)
 }
