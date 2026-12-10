@@ -397,3 +397,22 @@ World 2 با عنوان «اردوگاه عددها» پنج بخش دارد: ۶
 سه برش آخر صفحه‌محور World 2 اکنون ثبت شده‌اند: اندازه‌گیری با گیرهٔ هم‌اندازه در Section8 p55 (پنج Activity)، اندازه‌گیری با چینه در Section10 p66 (پنج Activity) و تقارن خطی Section10 p68 (چهار Activity). Renderer تایپ‌شدهٔ `measure_length` شامل Schema، Parser، Validator، Compose Board و تست RTL است. Validator مستقل Section10 نیز در Contracts قرار دارد.
 
 وضعیت ممیزی World 2: ۱۸ درس Draft، ۸۲ Activity Candidate و ۱۲۶ Stage. هیچ Candidateی به Pilot Pack فعال اضافه نشده است. گیت‌های باقی‌مانده: تصویربینی منبع، بازبینی آموزگار و QA دستگاهی.
+
+## ۱۹. پیش‌نمایش بومی QA برای درس ترکیب گروه‌ها — ۱۰ دسامبر ۲۰۲۶
+
+**Candidate:** `g1-world2-combine-001` · **Section:** 6 · **Status:** Draft / QA-only · **Runtime:** خارج از Pilot Pack فعال
+
+- یک صفحهٔ بومی Compose با هفت مرحلهٔ پیوسته ساخته شد؛ از صحنهٔ اردوگاه تا مرور شواهد. ترتیب StageMap و چهار Activity موجود تغییر نکرد.
+- A1 دو برگ و یک برگ دیگر را در برد `CombineGroupsBoard` ترکیب می‌کند؛ A2 داستان پیوستن پرنده را از برداشتن عضو تفکیک می‌کند؛ A3 گروه ۱+۲ و A4 گروه ۱+۳ را به تعداد کل پیوند می‌دهد. نماد + یا الگوریتم رسمی جمع در این Slice تدریس نمی‌شود.
+- مرحلهٔ Hands-on و مرحلهٔ انتقال با مهره/برگ واقعی انجام می‌شوند. تأیید روی صفحه فقط عبور از پیش‌نمایش را ممکن می‌کند و معادل Attempt، پاسخ، امتیاز یا Skill Evidence نیست.
+- مرحلهٔ هفتم وضعیت چهار فعالیت دیجیتال را از دو تجربهٔ فیزیکی جدا نگه می‌دارد و برچسب Mastery/درصد تسلط تولید نمی‌کند.
+- تست `World2CombineVerticalSliceScreenTest.kt` هفت مرحله را با Compose طی می‌کند؛ Validator `scripts/validate_native_world2_section06_combine_preview.py` در Workflow Contracts قرار دارد.
+- صفحه از route اختصاصی داخلی QA باز می‌شود؛ ورودی از Home/نقشهٔ کودک ندارد. هیچ Repository، ViewModel تولیدی، Room یا Progress را فراخوانی نمی‌کند.
+- روی SHA `b59ed7649b13e4f534e5cf8153da0e2c6ff0bd4f`، Contracts PASS شد (Run 48572498408)، اما Android compile به import غیرضروری `mergeDescendants` برخورد کرد. اصلاح import در SHA `4641c4dda9e18f8971555e0ef356d34d2131019d` ثبت شد؛ Runهای جدید Contracts/Android هنوز نتیجهٔ نهایی ندارند.
+- Pilot Pack، Release v0.37، ۴۱ Activity فعال، Room v5، Progress و Resume تغییر نکرده‌اند. Source Trace رسمیِ ثبت‌شده برای Candidate پابرجاست، اما راهنمای تدریس معلم/تأیید آموزگار و QA دسترس‌پذیری دستگاه واقعی هنوز Gateهای بازند.
+
+### گیت و ادامه
+
+1. Build/JUnit/Emulator را روی SHA اصلاح‌شده تکمیل کن؛ suite مورد انتظار اکنون ۱۹۵ تست است.
+2. پس از تأیید فنی، پیش‌نمایش برداشتن و باقی‌مانده را از Candidate مستقل `g1-world2-remove-001` بساز و مرز مفهوم «برداشتن» را از نماد تفریق جدا نگه دار.
+3. بعد از آن الگوی تکراری و تقارن بخش ۶ را به Previewهای QA مستقل تبدیل کن؛ سپس سراغ درس‌های بخش‌های ۷ تا ۱۰ برو.
