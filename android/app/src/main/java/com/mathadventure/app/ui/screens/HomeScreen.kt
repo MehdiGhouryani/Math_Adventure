@@ -315,7 +315,7 @@ internal fun HomeScreen(
                 }
             }
             if (learningTrail.lessons.isNotEmpty()) {
-                LearningEngagementCard(engagementSummary)
+                LearningEngagementCard(engagementSummary, compact = true)
                 LearningTrailCard(learningTrail, compact = true)
             }
             Text(
