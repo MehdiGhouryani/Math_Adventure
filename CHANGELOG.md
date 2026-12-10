@@ -711,3 +711,18 @@
 - The A2 stage stays verbal/object-based; the formal subtraction symbol/algorithm is not introduced by this preview.
 - A4’s 2−2 example is explicitly marked as a product extension for representing the empty set, not as direct textbook instruction of zero on printed pages 38 or 40.
 - All Section 6 Candidates remain Draft and outside the active Pilot Pack. Release v0.37, active activity IDs, Room v5, Progress and Resume are unchanged.
+
+## 2026-12-10 — World 2 Section 6 native QA preview: repeating pattern
+
+### Added
+- Added a seven-stage Compose QA-only preview for g1-world2-repeat-pattern-001, reusing PatternStrip, PatternChoiceBoard and PatternConstructionBoard.
+- Covered all five existing Candidate Activities: heart/leaf pair, leaf/star/star triplet, verbal description of star/heart/leaf, active six-slot construction of leaf/heart/heart twice, and transfer to the heart/star pair.
+- Kept the physical card-manipulation stage offline; the preview acknowledgement is not an Attempt or teacher observation record.
+- Added a dedicated internal QA navigation route, not linked from Home or the learner curriculum map.
+- Added an end-to-end Compose test and scripts/validate_native_world2_section06_pattern_preview.py in Contracts CI. The validator checks seven stages, five Candidate Activity links, PAT-001, exact pattern sequences/options/answers, page 39 source trace and active Runtime isolation.
+- Increased the exact Android instrumentation suite guard from 196 to 197 tests.
+
+### Preserved
+- All five Candidates remain original product content with conceptual alignment to printed page 39; they are not textbook transcription.
+- No Runtime/Pilot Pack/Progress/Room/Release change. Release v0.37 and its 41 active Activities remain unchanged.
+- The preview does not create an Attempt, Skill Evidence or Mastery label. Teacher-guide verification and educator review remain open.
