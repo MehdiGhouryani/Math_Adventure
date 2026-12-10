@@ -281,7 +281,7 @@ internal fun RemoveObjectsBoard(
 
     Column(Modifier.fillMaxWidth().animateContentSizeForMotion(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text("برای برداشتن، هر $objectNameFa را لمس کن. برای اصلاح، شیء برداشته‌شده را لمس کن.", color = AdventurePalette.ink, textAlign = TextAlign.Center)
-        Text("${objectUnitPluralFa}های باقی‌مانده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+        Text("${objectUnitPluralFa}\u200Cهای باقی‌مانده", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
         FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().animateContentSizeForMotion()) {
             state.firstGroup.forEachIndexed { index, id ->
                 Surface(
@@ -296,7 +296,7 @@ internal fun RemoveObjectsBoard(
                     border = androidx.compose.foundation.BorderStroke(1.dp, AdventurePalette.border),
                 ) { Box(contentAlignment = Alignment.Center) { CountingObjectToken(objectAssetId, Modifier.size(32.dp)) } }
             }
-            if (state.firstGroup.isEmpty()) Text("همهٔ ${objectUnitPluralFa}ها برداشته شده‌اند.", color = AdventurePalette.muted)
+            if (state.firstGroup.isEmpty()) Text("همهٔ ${objectUnitPluralFa}\u200Cها برداشته شده‌اند.", color = AdventurePalette.muted)
         }
         if (state.removedItems.isNotEmpty()) {
             Text("برداشته‌شده‌ها؛ لمس کن تا برگردند", color = AdventurePalette.muted, style = MaterialTheme.typography.labelMedium)
