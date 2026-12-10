@@ -541,6 +541,15 @@ class DomainActivityBoardsTest {
                 interactionMode = "visual_prompt",
                 completionMode = "unscored_guidance",
             ),
+            LessonStageContent(
+                stageId = "learning_evidence",
+                titleFa = "شواهد یادگیری",
+                objectiveFa = "مرور آموخته‌ها",
+                experienceFa = "نگاهی به چیزهایی که یاد گرفتی",
+                componentIds = emptyList(),
+                interactionMode = "evidence_summary",
+                completionMode = "evidence_summary",
+            ),
         )
 
         val currentGame = ActivityTask(
@@ -575,7 +584,7 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription(
-            "مسیر یادگیری؛ گام ۳ از ۳: بازنمایی دیداری؛ بازی ۱ از ۱؛ راهنمایی بدون ارزیابی مستقل",
+            "مسیر یادگیری؛ گام ۳ از ۴: بازنمایی دیداری؛ بازی ۱ از ۱؛ راهنمایی؛ بدون امتیاز",
         ).assertExists()
 
         composeRule.onNode(
@@ -590,6 +599,11 @@ class DomainActivityBoardsTest {
             hasContentDescription("گام ۳: بازنمایی دیداری") and hasStateDescription("گام فعلی"),
             useUnmergedTree = true,
         ).assertExists()
+        composeRule.onNode(
+            hasContentDescription("گام ۴: مرور یادگیری") and hasStateDescription("مرور یادگیری؛ بدون امتیاز"),
+            useUnmergedTree = true,
+        ).assertExists()
+        composeRule.onNodeWithText("مرور یادگیری").assertExists()
     }
 
     @Test
