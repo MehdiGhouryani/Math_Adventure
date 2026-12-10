@@ -175,7 +175,7 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
                 }
             }
             Text(
-                text = "${trail.completedLessonCount.toPersianDigits()} از ${trail.totalLessonCount.toPersianDigits()} درس به پایان رسیده · ${trail.completedActivityCount.toPersianDigits()} از ${trail.totalActivityCount.toPersianDigits()} فعالیت تکمیل شده",
+                text = "${trail.completedLessonCount.toPersianDigits()} از ${trail.totalLessonCount.toPersianDigits()} درس به پایان رسیده · ${trail.completedActivityCount.toPersianDigits()} از ${trail.totalActivityCount.toPersianDigits()} بازی انجام شده",
                 style = MaterialTheme.typography.bodySmall,
                 color = AdventurePalette.ink,
             )
@@ -309,7 +309,7 @@ internal fun LearningEngagementCard(
                 }
                 Text(
                     if (summary.firstMission.isCompleted) {
-                        "سه فعالیت متفاوت را کامل کردی؛ آفرین!"
+                        "سه بازی متفاوت را کامل کردی؛ آفرین!"
                     } else {
                         summary.firstMission.descriptionFa
                     },
@@ -418,17 +418,10 @@ internal fun LessonTrailRow(number: Int, lesson: LessonTrailItem) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(lesson.titleFa, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             Text(
-                "$statusText · ${lesson.completedActivityCount.toPersianDigits()} از ${lesson.totalActivityCount.toPersianDigits()} فعالیت",
+                "$statusText · ${lesson.completedActivityCount.toPersianDigits()} از ${lesson.totalActivityCount.toPersianDigits()} بازی",
                 style = MaterialTheme.typography.labelSmall,
                 color = AdventurePalette.tealDark,
             )
-            if (lesson.skillsWithEvidence > 0) {
-                Text(
-                    "برای ${lesson.skillsWithEvidence.toPersianDigits()} مهارت، نمونه پاسخ ثبت شده است.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = AdventurePalette.ink,
-                )
-            }
         }
     }
 }
