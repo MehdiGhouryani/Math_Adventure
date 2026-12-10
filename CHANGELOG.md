@@ -1,3 +1,19 @@
+## 2026-12-10 — Child-facing curriculum map copy
+
+### Changed
+- Normalized learner-facing map counts across garden progress, world totals, section progress and lesson nodes to the word "بازی".
+- Updated the map's progress stateDescription so TalkBack receives the same child-facing wording.
+- Expanded the existing RTL curriculum-map instrumentation test to verify the accessible progress description and ensure the visible map contains no "تمرین" or "فعالیت" labels.
+
+### Preserved
+- Activity IDs, activity counts, lesson ordering, curriculum data, completion calculations, Progress, Resume, Pilot Pack v0.37 and Room v5 are unchanged.
+- Instrumentation suite remains exactly 204 tests; the existing test was strengthened rather than adding or skipping a test.
+
+### Verification status
+- Contracts [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) **PASS** on parent SHA `5417acc...`.
+- The Android main job for [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) **PASS**; the dedicated Emulator job is still running.
+- Latest map/test SHA `7d653a631899f2189d2d366762400999ab0615df` is covered by Android [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100), which is still in progress.
+
 ## 2026-12-10 — Child-facing learning trail copy
 
 ### Changed
