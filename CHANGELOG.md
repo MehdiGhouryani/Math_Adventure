@@ -1,3 +1,19 @@
+## 2026-12-10 — Child-facing Pilot Activity copy
+
+### Changed
+- Renamed the correct-answer continuation CTA to "بازی بعدی".
+- Reworded the pause state and resume action as "بازی متوقف شده است" / "ادامهٔ بازی".
+- Normalized the review heading and mascot accessibility descriptions to use child-facing "بازی" language.
+- Updated Android Foundation's static contract to require the new copy and preserve the ViewModel-synchronized pause callback.
+
+### Preserved
+- Pause/resume state handling, feedback, hints, answer evaluation, Progress, all Activity IDs, Pilot Pack v0.37 and Room v5 are unchanged.
+- Instrumentation remains exactly 204 tests; no test was added, removed or skipped.
+
+### Verification status
+- Android build for the new screen copy is [Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555), currently in progress.
+- The previous 204-test Emulator job [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) has not yet reported a final result.
+
 ## 2026-12-10 — Child-facing curriculum map copy
 
 ### Changed
