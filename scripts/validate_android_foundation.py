@@ -408,6 +408,30 @@ for token in ("بازی‌ها آماده باشند", "بازی در این د�
 for token in ("تمرین‌ها را نشان می‌دهد", "هر تمرین را جداگانه", "تمرین در این درس", "تمرین ${index.plus(1).toPersianDigits()}"):
     if token in review_library_ui:
         raise SystemExit(f"FAIL: technical exercise wording remains in the review library: {token}")
+home_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt")
+for token in ('"راهنمای قطب‌نما از پیشرفت بازی‌های تو خوشحال است"', '"بازی‌های باغ شمارش اینجا قرار می‌گیرند."', '"بازی دوباره"', '"انتخاب بازی"'):
+    if token not in home_ui:
+        raise SystemExit(f"FAIL: child-facing Home copy is missing {token}")
+for token in ('"راهنمای قطب‌نما از پیشرفت فعالیت‌های تو خوشحال است"', '"تمرین‌های باغ شمارش اینجا قرار می‌گیرند."', '"تمرین دوباره"', '"انتخاب تمرین"'):
+    if token in home_ui:
+        raise SystemExit(f"FAIL: technical exercise wording remains in Home: {token}")
+engagement_copy = read("android/app/src/main/java/com/mathadventure/app/data/content/LearningEngagementBuilder.kt")
+for token in ('"سه بازی متفاوت را کامل کن."', '"نشان پایان درس؛ همهٔ بازی‌های این درس تکمیل شده‌اند."'):
+    if token not in engagement_copy:
+        raise SystemExit(f"FAIL: child-facing engagement copy is missing {token}")
+for token in ('"سه فعالیت متفاوت را کامل کن."', '"نشان پایان درس؛ همهٔ فعالیت‌های این درس تکمیل شده‌اند."'):
+    if token in engagement_copy:
+        raise SystemExit(f"FAIL: technical activity wording remains in engagement copy: {token}")
+progress_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LearningProgressComponents.kt")
+if '"با پایان همهٔ بازی‌های یک درس، نشان آن به مجموعه‌ات اضافه می‌شود."' not in progress_copy:
+    raise SystemExit("FAIL: child-facing badge explanation must use game language")
+completion_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
+for token in ('" بازی را درست انجام دادی."', '"انتخاب یک بازی برای مرور"', '"این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد."'):
+    if token not in completion_copy:
+        raise SystemExit(f"FAIL: simplified completion copy is missing {token}")
+for token in ('" فعالیت با پاسخ درست تکمیل شد."', '"انتخاب یک فعالیت برای مرور"', '"این فقط خلاصهٔ پاسخ‌های همین اجرای آزمایشی است؛'):
+    if token in completion_copy:
+        raise SystemExit(f"FAIL: technical completion wording remains: {token}")
 emulator_test_script = read("android/scripts/run-instrumentation-on-emulator.sh")
 for token in (
     "ro.build.version.sdk",
