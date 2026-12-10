@@ -7,7 +7,7 @@
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
-| [Contracts — Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) روی docs HEAD `5ccd12b...` | In progress؛ اجرای تازهٔ repo checks پس از sync مستندات. |
+| [Contracts — Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) روی guard SHA `de17996...` | **PASS**؛ تمام repository checks، از جمله static guard نهایی، تکمیل شدند. |
 | [Contracts — Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` | **PASS**؛ گاردهای جدید Home، مأموریت، نشان و خلاصهٔ پایان مسیر را بررسی کرد. |
 | [Contracts — Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) روی SHA `c85e06a...` | **PASS**؛ static guard صفحهٔ بازی و کتابخانهٔ مرور را ارزیابی کرده است. |
 | [Contracts — Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) روی docs HEAD `0b75bd2...` | **PASS**؛ snapshot مستندات اجرایی و guard را نیز بررسی کرده است. |
@@ -39,8 +39,8 @@
 - متن مأموریت سه‌گانه، توضیح نشان پایان درس و توضیح پیشرفت Home از «فعالیت» به «بازی» تغییر کردند.
 - CompletionScreen شمار پاسخ‌های درست را ساده‌تر نشان می‌دهد و caveat فنی Mastery به توضیح کوتاه و قابل‌فهم همان نوبت تبدیل شد.
 - تست‌های Home و Review در همان متدهای موجود تقویت شدند؛ suite دقیقاً ۲۰۴ تست باقی مانده است. Review در ۳۲۰dp/RTL/فونت ۱٫۵ و با هدف لمس ۴۸dp آزموده می‌شود.
-- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی guard `e183a74...` **PASS** شد. دو اجرای بعدی Contracts فقط به‌علت substringهای نادرست در static validator شکست خوردند؛ متن‌های Kotlin صحیح بودند. هر دو کنترل در guard اصلاح شدند؛ نسخهٔ نهایی `de17996...` در [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) در حال بررسی است.
-- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی تست‌های نهایی Home/Review، محیط + JUnit + Lint را PASS کرده و در مرحلهٔ compile instrumentation / APK assemble است. Android تازه [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059) روی guard جدید در حال اجرای JUnit است.
+- Contracts [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) روی guard نهایی `de17996...` **PASS** شد. دو اجرای قبلی به‌علت literalهای اشتباه در static validator شکست خورده بودند؛ هر دو اصلاح شدند و نسخهٔ نهایی سبز است.
+- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی کد و تست‌های UX، محیط + JUnit دامنه + Lint را PASS کرده؛ compile تست‌های Android و ساخت APKهای debug/release هنوز در حال اجراست. Android تازه [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059) روی guard نهایی در مرحلهٔ JUnit دامنه است.
 
 ## زبان کودک‌محور کتابخانهٔ مرور
 
