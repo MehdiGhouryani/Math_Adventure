@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -36,7 +35,7 @@ class World2SymmetryVerticalSliceScreenTest {
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("تمرین تا کردن روی محور را انجام دادم")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
@@ -45,7 +44,7 @@ class World2SymmetryVerticalSliceScreenTest {
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۵")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۲ ستون ۴")
         composeRule.onNodeWithText("خانه‌ها در همان ردیف و با فاصلهٔ برابر در دو سوی محور قرار گرفتند.", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
@@ -53,18 +52,18 @@ class World2SymmetryVerticalSliceScreenTest {
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۳ ستون ۵")
         composeRule.onNodeWithText("تمرین ۲ از ۴").assertIsDisplayed()
         composeRule.onNodeWithText("خانه‌ها در همان ردیف و با فاصلهٔ برابر در دو سوی محور قرار گرفتند.", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی می‌خواهم").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("هر خانه را در همان ردیف خودش نگه دار.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی بیشتر").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("فاصلهٔ خانه از محور را بشمار و همان فاصله را در سوی دیگر بساز.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۵")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۲ ستون ۴")
@@ -86,13 +85,13 @@ class World2SymmetryVerticalSliceScreenTest {
         composeRule.onNodeWithText("تمرین ۳؛ بازتاب خانه‌ها در محور عمودی").assertIsDisplayed()
         composeRule.onNodeWithText("تمرین ۴؛ بازتاب خانه‌ها در محور عمودی").assertIsDisplayed()
         composeRule.onNodeWithText("مرور این چهار شبکه به‌تنهایی نشانهٔ تسلط پایدار بر همهٔ موقعیت‌های تقارن نیست.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
     }
 
     private fun tapMirrorCell(description: String) {
         composeRule.onNodeWithContentDescription(description)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
     }
 }
