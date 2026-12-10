@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -35,52 +34,52 @@ class World2RemoveVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
-        composeRule.onNodeWithText("تمرین با اشیای واقعی را انجام دادم").performScrollTo().performClick()
+        composeRule.onNodeWithText("تمرین با اشیای واقعی را انجام دادم").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("برگ‌های باقی‌مانده").assertIsDisplayed()
         removeFirstItems(count = 2, objectLabel = "برداشتن برگ شماره ۱")
-        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("درست است؛ از پنج برگ، دو برگ برداشته شد و سه برگ باقی ماند.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         removeFirstItems(count = 1, objectLabel = "برداشتن مهرهٔ شماره ۱")
-        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
-        composeRule.onNodeWithText("درست شمردی؛ سه مهره باقی مانده است.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithText("درست شمردی؛ سه مهره باقی مانده است.").scrollIntoViewIfNeeded().assertIsDisplayed()
         composeRule.onNodeWithText("نماد رسمی تفریق یا الگوریتم آن وارد نمی‌شود.", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("نشانگر‌های باقی‌مانده").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی می‌خواهم").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("اول تعداد آغازین را در ذهنت نگه دار؛ بعد اشیایی را که برداشته‌ای جدا ببین.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی بیشتر").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("دو نشانگر را کنار بگذار؛ سپس فقط نشانگری را که در سینی مانده است بشمار.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         removeFirstItems(count = 2, objectLabel = "برداشتن نشانگر شماره ۱")
-        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("آفرین؛ از سه نشانگر، دو نشانگر برداشته شد و یک نشانگر باقی ماند.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("این مثالِ ۲−۲ فقط بسط محصول برای دیدن مجموعهٔ خالی است؛ صفحات ۳۸ و ۴۰ کتاب، درس مستقل صفر را مستقیماً آموزش نمی‌دهند.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         removeFirstItems(count = 2, objectLabel = "برداشتن برگ شماره ۱")
-        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("درست است؛ هیچ برگی در سینی نمانده و تعداد باقی‌مانده صفر است.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
@@ -90,13 +89,13 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("تمرین هدایت‌شده؛ برداشتن دو نشانگر از سه نشانگر").assertIsDisplayed()
         composeRule.onNodeWithText("انتقال؛ خالی‌شدن سینی با برداشتن هر دو برگ").assertIsDisplayed()
         composeRule.onNodeWithText("یک پاسخ درست در این مثال به‌تنهایی نشانهٔ تسلط پایدار بر مفهوم صفر نیست.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
     }
 
     private fun removeFirstItems(count: Int, objectLabel: String) {
         repeat(count) {
-            composeRule.onNodeWithContentDescription(objectLabel).performScrollTo().performClick()
+            composeRule.onNodeWithContentDescription(objectLabel).scrollIntoViewIfNeeded().performClick()
         }
     }
 }
