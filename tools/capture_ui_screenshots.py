@@ -112,7 +112,7 @@ def wait_target(predicate, description: str, clickable: bool = True, timeout: fl
 
 def display_size() -> tuple[int, int]:
     output = command("shell", "wm", "size")
-    match = re.search(r"(?:Physical|Override) size:\\s*(\\d+)x(\\d+)", output)
+    match = re.search(r"(?:Physical|Override) size:\s*(\d+)x(\d+)", output)
     return (int(match.group(1)), int(match.group(2))) if match else (1080, 1920)
 
 
