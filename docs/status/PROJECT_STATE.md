@@ -1,7 +1,8 @@
 # وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA UX/guard:** `de179966c32cac9af391a140a56eb4e179fe35fd`
+**آخرین SHA کد UX:** `35eb7af0ed3d29522e2020889d69382d7906c70b`  
+**آخرین SHA تست/guard:** `7cbeab75754c9cd0cf20bb656d6d0ef53fc2d201`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
@@ -10,26 +11,14 @@
 
 ## آخرین وضعیت CI
 
-- Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
-- Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
-- Android روی کد/تست UX `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ job اصلی PASS شامل JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK و SHA-256؛ Emulator job هنوز در مرحلهٔ نصب پکیج‌هاست.
-- Android روی guard نهایی `de17996...`: [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059)؛ JUnit دامنه PASS و Android Lint در حال اجراست.
-- Contracts روی guard `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** شد.
-- دو اجرای قدیمی Contracts به‌علت literalهای نادرست static guard شکست خورده بودند؛ هر دو در `e5338e9...` و `de17996...` اصلاح شدند و Contracts نهایی روی `de17996...` PASS است.
-- Contracts روی guard نهایی `de17996...`: [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) **PASS** شد.
-- Contracts روی SHA تست `3c78aeb...`: [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** شد.
-- Contracts روی guard UX `c85e06a...`: [Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) **PASS** شد.
-- Contracts روی docs HEAD `0b75bd2...`: [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) **PASS** شد.
-- کارت پاداش Home فشرده و بازشونده شده؛ test RTL/Font Scale=1.5 باز/بسته‌شدن جزئیات و semantics را بررسی می‌کند.
-- مسیر یادگیری تعداد «بازی» را نشان می‌دهد و عبارت خام Skill Evidence را از نمای کودک پنهان می‌کند؛ مدل داخلی حفظ شده است.
-- نقشهٔ یادگیری نیز در شمار پیشرفت باغ، جهان، بخش و درس از واژهٔ یکدست «بازی» استفاده می‌کند؛ stateDescription و تست RTL به‌روز شدند.
-- صفحهٔ بازی نیز CTA بعدی، حالت مکث/ادامه، عنوان مرور و توضیحات ماسکات را با واژهٔ «بازی» یکدست می‌کند؛ static guard از callback مکث نیز محافظت می‌کند.
-- کتابخانه مرور در empty state، توضیح، شمار درس و عنوان ردیف با «بازی» یکدست است؛ تست RTL عرض ۳۲۰dp/فونت ۱٫۵ و لمس ۴۸dp را هم کنترل می‌کند.
-- Home، مأموریت/نشان‌ها و CompletionScreen نیز برای «انتخاب بازی»، «بازی دوباره»، شمار بازی و متن کوتاه‌تر پایان مسیر اصلاح شدند.
-- suite مورد انتظار Emulator دقیقاً ۲۰۴ تست است؛ Runner=۳۰۰۰ ثانیه و job=۱۱۰ دقیقه.
-- خروجی قبلی روی SHA `493d297...`، تست ۲۰۲ از ۲۰۴ را تا سقف ۲۴۰۰ ثانیه اجرا کرد و با exit 124 متوقف شد؛ assertion failure مشخصی در آن اجرا گزارش نشد. CI تازه باید مستقل ارزیابی شود.
+- Contracts روی guard نهایی `7cbeab7...`: **PASS**؛ [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579).
+- Android روی همین SHA: [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244)؛ آماده‌سازی محیط موفق، JUnit دامنه در حال اجرا؛ Lint/Compose/APK هنوز pending.
+- Android روی کد و تست‌های UX قبلی `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ job اصلی PASS شامل JUnit، Lint، Compose test compile و ساخت/آپلود APKها؛ Emulator هنوز در اجرای instrumentation است.
+- Contracts روی guard قبلی `de17996...`: **PASS**؛ [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792).
 
 ## آخرین تغییر UX
+
+- TalkBack نوار مراحل شمار «بازی» و عبارت‌های ساده برای آشنایی با درس، کار با ابزار واقعی و «مرور یادگیری» را اعلام می‌کند؛ تست موجود این semantics را در RTL بررسی می‌کند.
 
 - صفحهٔ پایان درس خلوت و کودک‌فهم شد؛ شمار بازی‌ها، روایت/پرسش تأمل و نوار ثابت با CTA بعدی و بازگشت به خانه دارد.
 - شمارش مسیر یادگیری با واژهٔ «بازی» یکدست شد و شمار خام شواهد مهارت از ردیف‌های کودک حذف شد.

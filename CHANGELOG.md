@@ -1,3 +1,22 @@
+## 2026-12-10 — Stage progress accessibility and child-facing copy
+
+### Changed
+- Normalized the shared stage progress TalkBack count from "فعالیت" to "بازی".
+- Reworded empty, completed, unscored and offline stage states; replaced technical Attempt / independent-assessment wording with clear child-facing descriptions.
+- Mapped the evidence-summary stage title to "مرور یادگیری" in the shared progress bar and Pilot header without changing authored content.
+- Expanded the existing RTL Compose test to verify current-game count and story, physical-manipulative and learning-review stage semantics.
+- Added static guards for the new copy and Pilot title mapping.
+
+### Preserved
+- No test methods were added or removed; instrumentation remains exactly 204 tests.
+- Stage completion rules, source stage IDs, Activity IDs, answer evaluation, Progress, Resume, Pilot Pack v0.37 and Room v5 are unchanged.
+- No authored curriculum content or source trace was modified.
+
+### Verification status
+- Contracts [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579) **PASS** on guard SHA `7cbeab7...`.
+- Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) is still running the domain JUnit step on the same SHA.
+- Earlier Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) passed its main job and produced uploaded APKs; its separate Emulator instrumentation job is still running.
+
 ## 2026-12-10 — Home, engagement and completion copy consistency
 
 ### Changed
