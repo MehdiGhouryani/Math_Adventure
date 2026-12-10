@@ -390,7 +390,7 @@ internal fun WorldStageProgressBar(
         append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: $currentStageTitleFa")
         if (currentActivityIndex >= 0) append("؛ بازی ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}")
         when (currentStage.completionMode) {
-            "lesson_entry" -> append("؛ زمینه‌سازی درس؛ بدون امتیاز")
+            "lesson_entry" -> append("؛ آشنایی با درس؛ بدون امتیاز")
             "evidence_summary" -> append("؛ مرور یادگیری؛ بدون امتیاز")
             else -> when {
                 currentStage.interactionMode == "offline_manipulative" ->
@@ -457,11 +457,11 @@ internal fun WorldStageProgressBar(
                                 current && stage.interactionMode == "offline_manipulative" ->
                                     "گام فعلی؛ کار با ابزار واقعی"
                                 current && stage.completionMode == "lesson_entry" ->
-                                    "گام فعلی؛ زمینه‌سازی بدون امتیاز"
+                                    "گام فعلی؛ آشنایی با درس"
                                 current -> "گام فعلی"
                                 passedWithoutAssessment -> unscoredState
                                 stageActivities.isEmpty() && stage.completionMode == "lesson_entry" ->
-                                    "زمینه‌سازی؛ بدون امتیاز"
+                                    "آشنایی با درس؛ بدون امتیاز"
                                 stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
                                     "مرور یادگیری؛ بدون امتیاز"
                                 stageActivities.isEmpty() && stage.interactionMode == "offline_manipulative" ->
