@@ -133,7 +133,7 @@ def main() -> None:
         "objectNameFa = objectNameFa",
         "expected = 0",
         "بسط محصول",
-        "خارج از اپ",
+        "بیرون از اپ",
     ):
         if required not in screen:
             fail(f"native removal preview is missing required behavior: {required}")
