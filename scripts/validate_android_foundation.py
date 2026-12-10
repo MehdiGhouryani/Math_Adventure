@@ -446,7 +446,13 @@ for token in (
 ):
     if token in stage_progress_ui:
         raise SystemExit(f"FAIL: technical wording remains in stage progress semantics: {token}")
-for token in ("مرور یادگیری", "بدون ثبت پاسخ در برنامه", "آشنایی با درس انجام شد"):
+for token in (
+    'val currentStageTitleFa = if (currentStage.completionMode == "evidence_summary") "مرور یادگیری" else currentStage.titleFa',
+    "Text(currentStageTitleFa",
+    "مرور یادگیری",
+    "بدون ثبت پاسخ در برنامه",
+    "آشنایی با درس انجام شد",
+):
     if token not in stage_progress_ui:
         raise SystemExit(f"FAIL: simplified stage progress copy is missing {token}")
 completion_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
