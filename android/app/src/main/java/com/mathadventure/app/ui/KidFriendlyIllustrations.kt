@@ -184,6 +184,13 @@ internal fun CountingObjectToken(
     when (assetId) {
         "leaf.token" -> PatternGlyph("leaf", modifier)
         "bead.teal", "token.default" -> BeadToken(modifier, removed)
+        "grid.point" -> Canvas(modifier = modifier) {
+            drawCircle(
+                color = AdventurePalette.tealDark,
+                radius = size.minDimension * 0.22f,
+                center = Offset(size.width / 2f, size.height / 2f),
+            )
+        }
         else -> error("Unsupported counting object asset: $assetId")
     }
 }
