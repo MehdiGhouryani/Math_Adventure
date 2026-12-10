@@ -401,6 +401,13 @@ if 'PrimaryAction("ادامهٔ بازی", onClick = { isPaused = false; onPause
 for token in ('"بازی بعدی"', '"بازی متوقف شده است"', '"مرور بازی · $stageTitleFa"'):
     if token not in pilot_ui:
         raise SystemExit(f"FAIL: child-facing game copy is missing {token}")
+review_library_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/ReviewLibraryScreen.kt")
+for token in ("بازی‌ها آماده باشند", "بازی در این درس", "بازی ${index.plus(1).toPersianDigits()}"):
+    if token not in review_library_ui:
+        raise SystemExit(f"FAIL: child-facing review copy is missing {token}")
+for token in ("تمرین‌ها را نشان می‌دهد", "هر تمرین را جداگانه", "تمرین در این درس", "تمرین ${index.plus(1).toPersianDigits()}"):
+    if token in review_library_ui:
+        raise SystemExit(f"FAIL: technical exercise wording remains in the review library: {token}")
 emulator_test_script = read("android/scripts/run-instrumentation-on-emulator.sh")
 for token in (
     "ro.build.version.sdk",
