@@ -307,14 +307,15 @@
 
 ### 15.1 وضعیت فعلی اجرای Emulator
 
-**Snapshot: ۱۰ دسامبر ۲۰۲۶ — شاخهٔ `main`**
+**Snapshot: ۱۰ دسامبر ۲۰۲۶**
 
-- HEAD مستندات: `10c845e6002712cb7dfea5b6bec6dbfedd1c9ddb`. آخرین تغییرات مستنداتی پس از SHA کد زیر بوده‌اند؛ بنابراین Build اندروید روی همان کد چهار Preview اجرا شده و تغییرات مستنداتی به‌تنهایی کد اپ را عوض نکرده‌اند.
-- SHA کد Android: `8a402abe24e0942ac8d070273804d075270fd486`. Job اصلی Android در Run [48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) موفق شده است: JUnit، Android Lint، کامپایل AndroidTest، ساخت Debug و unsigned minified Release APK، تولید SHA-256، بارگذاری APKها و ثبت Snapshotهای Room/KSP همگی PASS هستند.
-- Job مستقل `room-instrumentation` با شناسهٔ `149291884513` در همان Run، در آخرین بررسی هنوز `in_progress` بود. آخرین مرحلهٔ دیده‌شده اجرای Room، Compose و Accessibility روی Emulator است؛ گزارش تست هنوز بارگذاری نشده و هیچ خلاصهٔ نهایی قابل استنادی در دست نیست.
-- Contracts روی HEAD مستندات `10c845e...` با Run [48584404984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584404984) موفق شده است؛ هر چهار Validator پیش‌نمایش بومی بخش ۶ نیز در آن اجرا شده‌اند.
-- suite دستگاه اکنون دقیقاً **۱۹۸ تست** را مطالبه می‌کند. تنها خلاصهٔ صریح `OK (198 tests)` همراه با Success در job Emulator این گیت را می‌بندد؛ وضعیت `in_progress`، Build اصلی موفق یا عبور Contracts به‌تنهایی به معنی PASS آزمون دستگاه نیست.
-- Artifact ساخت Android با نام `math-adventure-android-apks` در Run بالا موجود است. Artifact گزارش instrumentation تا پایان Job در دسترس نیست.
+- HEAD فعلی شاخهٔ `main` در زمان ثبت این snapshot: `2d5d39b3c798dfc3e7821db0000d6d4f74bed1b1`. آخرین تغییرات کد Android در چهار Preview پیش‌تر روی SHA `8a402abe24e0942ac8d070273804d075270fd486` ثبت شده‌اند؛ دو commit بعدی این snapshot فقط Validator/Workflow را تغییر داده‌اند و منطق UI/دادهٔ اپ را عوض نکرده‌اند.
+- Job اصلی Android برای SHA کد `8a402abe...` در Run [48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) موفق شده است: JUnit، Android Lint، کامپایل AndroidTest، ساخت Debug و unsigned minified Release APK، تولید SHA-256، بارگذاری APKها و ثبت Snapshotهای Room/KSP همگی PASS هستند.
+- Job مستقل `room-instrumentation` با شناسهٔ `149291884513` در همان Run، در آخرین snapshot همچنان `in_progress` است؛ مرحلهٔ اجرای Room، Compose و Accessibility روی Emulator تمام نشده و گزارش نهایی/خلاصهٔ تست در دسترس نیست.
+- Contracts روی HEAD فعلی `2d5d39b...` در Run [48590650948](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590650948) با Success تمام شده است؛ چهار Validator پیش‌نمایش بخش ۶ و کنترل تازهٔ دسترس‌پذیری (مرحلهٔ ۱۵ Workflow) همگی PASS شده‌اند.
+- suite دستگاه دقیقاً **۱۹۸ تست** را مطالبه می‌کند. فقط خلاصهٔ صریح `OK (198 tests)` همراه با Success در job Emulator این گیت را می‌بندد؛ وضعیت `in_progress`، Build اصلی موفق یا عبور Contracts به‌تنهایی PASS آزمون دستگاه نیست.
+- دو اجرای Android اضافی روی commitهای Validator/Workflow با شناسه‌های [48590632130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590632130) و [48590651043](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590651043) در آخرین snapshot در JUnit اصلی بودند؛ آن commitها کد Kotlin/Compose را تغییر نداده‌اند و نتیجهٔ instrumentation آن اجراها نیز هنوز تأیید نشده است.
+- Artifact ساخت Android با نام `math-adventure-android-apks` در Run [48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) موجود است. Artifact گزارش instrumentation فقط پس از پایان Job قابل استناد خواهد بود.
 ### 15.2 اولویت‌های اجرایی
 
 1. اجرای `room-instrumentation` Run `48584243130` را تا گزارش نهایی دنبال کن. در صورت شکست یا timeout، گزارش instrumentation و آخرین تست/مرحلهٔ ثبت‌شده را بررسی کن؛ هیچ Assertion یا exact-count guard را برای سبز کردن CI حذف یا تضعیف نکن.
@@ -420,3 +421,11 @@
 1. Contracts، Android build/Lint و Emulator را روی HEAD جدید کامل کن؛ انتظار دقیق OK (198 tests) است.
 2. QA واقعی TalkBack، RTL، اندازهٔ هدف لمسی و Reduce Motion را برای برد ۵×۵ انجام بده.
 3. PDF رسمی صفحهٔ ۴۲ و راهنمای تدریس را با آموزگار بازبینی کن؛ تا تأیید GEO-004 این Slice وارد Runtime/Release نشود.
+## ۲۱. قرارداد ایستای دسترس‌پذیری برای چهار پیش‌نمایش بخش ۶ — ۱۰ دسامبر ۲۰۲۶
+
+- Validator جدید `scripts/validate_native_world2_section06_accessibility.py` به Contracts CI متصل شد تا قراردادهای منبع UI را از بازگشت رگرسیون محافظت کند.
+- اندازهٔ هدف‌های اصلی لمس کنترل می‌شود: مهره‌های ترکیب و اشیای برداشتن/بازگرداندن حداقل ۴۸dp، خانه‌های تقارن ۴۸×۴۸dp، قطعه‌های الگو ۵۸dp، جایگاه‌های ساخت ۶۰dp و گزینه‌های الگو حداقل ۶۴dp. کنترل‌های پوستهٔ درس نیز حداقل ارتفاع ۴۸dp دارند.
+- نام محلی اشیا/گزینه‌ها، نقش Button، وضعیت انتخاب/قرارگیری، مختصات سطر و ستون تقارن و برچسب کنترل‌های داستان/راهنما نیز در منبع بررسی می‌شوند.
+- Contracts Run `48590650948` روی SHA `2d5d39b3...` با Success تمام شد؛ مرحلهٔ جدید `Validate touch-target and TalkBack source contracts for World 2 Section 6 previews` نیز PASS شد.
+- این Validator **کنترل ایستای منبع** است؛ TalkBack واقعی، RTL روی دستگاه، Font Scale دوبرابر، کنتراست و آزمون کاربر همچنان Gateهای مستقل‌اند. شمار تست‌های instrumentation تغییر نکرده و دقیقاً ۱۹۸ است.
+- هیچ محتوای Runtime، Pilot Pack، Activity فعال، Room v5، Progress، Resume یا Release در این مرحله تغییر نکرده است.
