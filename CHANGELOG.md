@@ -753,3 +753,15 @@
 - This is a static source contract, not a claim of completed runtime TalkBack, RTL, large-font, contrast, or real-device QA.
 - The Android instrumentation suite remains exactly 198 tests; no test was added, removed, or skipped.
 - No learner Runtime, Pilot Pack, Room v5, Progress, Resume, or Release content changed.
+## 2026-12-10 — World 2 Section 6 Compose instrumentation scroll correction
+
+### Fixed
+- An emulator report showed all four Section 6 preview tests failing on an unconditional `performScrollTo()` applied to the fixed `Scaffold.bottomBar` Continue button, which is outside the scrollable content.
+- Added the test-only `scrollIntoViewIfNeeded()` helper: it keeps already-visible targets in place and scrolls only when necessary. Applied it to the four preview tests; the bottom Continue button is clicked directly.
+- Extended `scripts/validate_native_world2_section06_accessibility.py` to guard direct footer clicks and reject scroll-before-click regressions for all four tests.
+
+### Verification status
+- Instrumentation count remains exactly 198; no tests were removed or skipped and no UI, StageMap, Candidate answer, Pilot Pack, Room, Progress or Release logic changed.
+- Earlier Run `48584243130` recorded 13 failures, including the four fixed Section 6 test-scroll failures, nine separate older World 3/Section 14 test issues, and an Android System crash that prevented a successful `OK (198 tests)` summary.
+- Run `48590632130` also ended with an Android System crash after ADB briefly reported `device offline` and recovered. Emulator stability remains an open gate.
+- Fresh Contracts and Android runs on the corrected test SHA `2ec60dac4586bec37fbd1cc8b6d6648bae0beee2` are tracked in Runs `48599086682` and `48599086786`; their final Emulator outcome must be verified separately.
