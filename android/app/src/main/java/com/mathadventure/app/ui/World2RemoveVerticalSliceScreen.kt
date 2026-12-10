@@ -2,7 +2,6 @@ package com.mathadventure.app.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -364,7 +363,7 @@ private fun RemoveEvidenceStage(
     RemovalEvidenceRow("تمرین هدایت‌شده؛ برداشتن دو نشانگر از سه نشانگر", guidedComplete)
     RemovalEvidenceRow("انتقال؛ خالی‌شدن سینی با برداشتن هر دو برگ", transferComplete)
     Text(
-        "راهنمایی‌های استفاده‌شده در تمرین هدایت‌شده: \${guidedHintLevel.toPersianDigits()} از ۲",
+        "راهنمایی‌های استفاده‌شده در تمرین هدایت‌شده: ${guidedHintLevel.toPersianDigits()} از ۲",
         modifier = Modifier.fillMaxWidth(),
         color = AdventurePalette.muted,
         style = MaterialTheme.typography.labelSmall,
@@ -390,7 +389,7 @@ private fun RemovalEvidenceRow(label: String, complete: Boolean) {
         ) {
             Text(label, color = AdventurePalette.ink, style = MaterialTheme.typography.bodySmall)
             Text(
-                if (complete) "انجام شد" else "بازمانده",
+                if (complete) "انجام شد" else "نیازمند انجام",
                 color = AdventurePalette.tealDark,
                 fontWeight = FontWeight.SemiBold,
                 style = MaterialTheme.typography.labelMedium,
