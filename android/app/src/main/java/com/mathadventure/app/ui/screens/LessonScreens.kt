@@ -289,7 +289,7 @@ internal fun CompletionScreen(
             Spacer(Modifier.height(8.dp))
             Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(20.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
                 Text(
-                    "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} فعالیت با پاسخ درست تکمیل شد.",
+                    "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} بازی را درست انجام دادی.",
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 13.dp),
                     textAlign = TextAlign.Center,
                     color = AdventurePalette.ink,
@@ -308,12 +308,12 @@ internal fun CompletionScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(18.dp)) {
-                Text("انتخاب یک فعالیت برای مرور")
+                Text("انتخاب یک بازی برای مرور")
             }
             TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
             Spacer(Modifier.height(8.dp))
             Text(
-                "این فقط خلاصهٔ پاسخ‌های همین اجرای آزمایشی است؛ وضعیت تسلط یا پیشرفت پایدار محاسبه نمی‌شود.",
+                "این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد.",
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 color = AdventurePalette.muted,
