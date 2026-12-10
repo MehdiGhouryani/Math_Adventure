@@ -72,6 +72,7 @@ class World3NumberNineVerticalSliceScreenTest {
             val ordinal = (index + 1).toPersianDigits()
             composeRule.onNodeWithContentDescription("برگ شماره $ordinal").performScrollTo().performClick()
         }
+        composeRule.onNodeWithText("۹ از ۹ برگ بررسی شده").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
