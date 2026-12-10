@@ -59,7 +59,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
             "خانهٔ آینه‌ای خالی، سطر ۶ ستون ۶",
             "خانهٔ آینه‌ای خالی، سطر ۵ ستون ۴",
         )
-        composeRule.onNodeWithText("خانه‌های انتخاب‌شده: ۵ از ۵").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("۵ از ۵ خانهٔ آینه‌ای انتخاب شد").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("درست است؛ خانه‌های انتخاب‌شده در همان ستون و با فاصلهٔ برابر، نیمهٔ دیگر شکل را می‌سازند.")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
@@ -118,7 +118,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
         )
         composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۱")
             .performScrollTo().performClick()
-        composeRule.onNodeWithText("خانه‌های انتخاب‌شده: ۵ از ۵").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("۵ از ۵ خانهٔ آینه‌ای انتخاب شد").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("همهٔ خانه‌ها انتخاب شده‌اند، اما شکل هنوز قرینه نیست؛ یک انتخاب را برگردان یا از نو شروع کن.")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
