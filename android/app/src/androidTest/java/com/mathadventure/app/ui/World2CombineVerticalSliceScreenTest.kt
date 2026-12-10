@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -35,44 +34,44 @@ class World2CombineVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
-        composeRule.onNodeWithText("تمرین با اشیای واقعی را انجام دادم").performScrollTo().performClick()
+        composeRule.onNodeWithText("تمرین با اشیای واقعی را انجام دادم").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("ترکیب همه").performScrollTo().performClick()
-        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription("عدد ۳").performScrollTo().performClick()
+        composeRule.onNodeWithText("ترکیب همه").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithContentDescription("عدد ۳").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithContentDescription("+، یک گروه به گروه دیگر پیوست")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("درست است؛ پرندهٔ تازه به گروه پیوست و گروه بزرگ‌تر شد.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("ترکیب همه").performScrollTo().performClick()
-        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription("عدد ۳").performScrollTo().performClick()
+        composeRule.onNodeWithText("ترکیب همه").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithContentDescription("عدد ۳").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی می‌خواهم").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("اول مهره‌های هر گروه را جداگانه بشمار؛ بعد دو گروه را با هم ببین.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی بیشتر").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("یک گروه یک مهره دارد و گروه دیگر سه مهره؛ همه را فقط یک‌بار بشمار.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ترکیب همه").performScrollTo().performClick()
-        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription("عدد ۴").performScrollTo().performClick()
+        composeRule.onNodeWithText("ترکیب همه").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").scrollIntoViewIfNeeded().performClick()
+        composeRule.onNodeWithContentDescription("عدد ۴").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("تمرین تازه با اشیای واقعی را انجام دادم")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
@@ -82,7 +81,7 @@ class World2CombineVerticalSliceScreenTest {
         composeRule.onNodeWithText("پیدا کردن تعداد کل در مدل تازه").assertIsDisplayed()
         composeRule.onNodeWithText("تمرین هدایت‌شدهٔ ترکیب").assertIsDisplayed()
         composeRule.onNodeWithText("شواهد هر فعالیت جدا می‌مانند. این مرور به‌تنهایی برچسب تسلط یا نمرهٔ نهایی نمی‌سازد.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
     }
 }
