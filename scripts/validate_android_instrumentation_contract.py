@@ -51,10 +51,10 @@ def main() -> None:
         fail("pipeline must preserve the AndroidJUnitRunner exit code, not tee's exit code")
     if 'tail -n 80 "$REPORT_FILE"' not in runner:
         fail("final output should show the last report lines without replaying the full log")
-    if "EXPECTED_TEST_COUNT=196" not in runner:
-        fail("instrumentation must retain the expected 196-test suite size")
+    if "EXPECTED_TEST_COUNT=197" not in runner:
+        fail("instrumentation must retain the expected 197-test suite size")
     if 'TEST_COUNT" != "$EXPECTED_TEST_COUNT' not in runner:
-        fail("instrumentation must fail when fewer or more than 196 tests are reported")
+        fail("instrumentation must fail when fewer or more than 197 tests are reported")
     if '>> "$REPORT_FILE" 2>&1' in runner:
         fail("AndroidJUnitRunner output must not be silently redirected away from Actions logs")
 
