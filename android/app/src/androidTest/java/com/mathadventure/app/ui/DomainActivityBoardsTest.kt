@@ -588,11 +588,11 @@ class DomainActivityBoardsTest {
         ).assertExists()
 
         composeRule.onNode(
-            hasContentDescription("گام ۱: داستان و موقعیت") and hasStateDescription("آشنایی با درس انجام شد؛ بدون امتیاز"),
+            hasContentDescription("گام ۱: داستان و موقعیت") and hasStateDescription("گام آشنایی با درس؛ بدون امتیاز"),
             useUnmergedTree = true,
         ).assertExists()
         composeRule.onNode(
-            hasContentDescription("گام ۲: تجربهٔ دست‌ورزی") and hasStateDescription("کار با ابزار واقعی انجام شد؛ بدون ثبت پاسخ در برنامه"),
+            hasContentDescription("گام ۲: تجربهٔ دست‌ورزی") and hasStateDescription("گام کار با ابزار واقعی؛ بدون ثبت پاسخ در برنامه"),
             useUnmergedTree = true,
         ).assertExists()
         composeRule.onNode(
