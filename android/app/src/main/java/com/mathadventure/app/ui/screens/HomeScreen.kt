@@ -160,7 +160,7 @@ internal fun HomeScreen(
     )
     val homeMascotDescription = when (homeMascotMood) {
         MascotMood.CELEBRATE -> "راهنمای قطب‌نما برای تکمیل مأموریت سه قدم نخست جشن می‌گیرد"
-        MascotMood.SUCCESS -> "راهنمای قطب‌نما از پیشرفت فعالیت‌های تو خوشحال است"
+        MascotMood.SUCCESS -> "راهنمای قطب‌نما از پیشرفت بازی‌های تو خوشحال است"
         else -> "راهنمای قطب‌نما برای شروع ماجراجویی آماده است"
     }
     val active = remember(state.latestSession?.status) { state.latestSession?.status == PilotProgressRepository.STATUS_ACTIVE }
@@ -258,13 +258,13 @@ internal fun HomeScreen(
                         )
                         state.activities.isEmpty() -> PlayfulEmptyState(
                             titleFa = "هنوز بازی‌ای آماده نیست",
-                            messageFa = "به‌زودی تمرین‌های باغ شمارش اینجا قرار می‌گیرند.",
+                            messageFa = "به‌زودی بازی‌های باغ شمارش اینجا قرار می‌گیرند.",
                         )
                         else -> {
                             Text(
                                 text = when {
                                     active -> "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
-                                    allLessonsCompleted -> "همهٔ درس‌ها را پشت سر گذاشتی؛ دوست داری دوباره تمرین کنیم؟"
+                                    allLessonsCompleted -> "همهٔ درس‌ها را پشت سر گذاشتی؛ دوست داری دوباره بازی کنیم؟"
                                     hasLearningProgress -> "درس بعدی آماده است؛ با هم ادامه بدهیم."
                                     else -> "چهار مهره منتظرند تا با هم بشماریم!"
                                 },
@@ -274,7 +274,7 @@ internal fun HomeScreen(
                             Tactile3DButton(
                                 labelFa = when {
                                     active -> "ادامهٔ ماجراجویی"
-                                    allLessonsCompleted -> "تمرین دوباره"
+                                    allLessonsCompleted -> "بازی دوباره"
                                     hasLearningProgress -> "ادامهٔ مسیر"
                                     else -> "شروع ماجراجویی"
                                 },
@@ -310,7 +310,7 @@ internal fun HomeScreen(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         ReviewNavigationGlyph()
-                        Text("انتخاب تمرین", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
+                        Text("انتخاب بازی", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
                     }
                 }
             }
