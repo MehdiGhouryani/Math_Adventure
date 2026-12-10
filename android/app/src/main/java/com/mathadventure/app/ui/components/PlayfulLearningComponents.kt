@@ -424,11 +424,11 @@ internal fun WorldStageProgressBar(
                 val current = index == currentIndex
                 val passedWithoutAssessment = !hasActivities && index < currentIndex
                 val unscoredState = when (stage.completionMode) {
-                    "lesson_entry" -> "آشنایی با درس انجام شد؛ بدون امتیاز"
+                    "lesson_entry" -> "گام آشنایی با درس؛ بدون امتیاز"
                     "evidence_summary" -> "مرور یادگیری؛ بدون امتیاز"
                     else -> when (stage.interactionMode) {
-                        "offline_manipulative" -> "کار با ابزار واقعی انجام شد؛ بدون ثبت پاسخ در برنامه"
-                        else -> "این گام بدون بازی امتیازدار انجام شد"
+                        "offline_manipulative" -> "گام کار با ابزار واقعی؛ بدون ثبت پاسخ در برنامه"
+                        else -> "از این گام عبور شد؛ بدون بازی امتیازدار"
                     }
                 }
                 val nodeScale by animateFloatAsState(
@@ -461,7 +461,7 @@ internal fun WorldStageProgressBar(
                                 current -> "گام فعلی"
                                 passedWithoutAssessment -> unscoredState
                                 stageActivities.isEmpty() && stage.completionMode == "lesson_entry" ->
-                                    "آشنایی با درس؛ بدون امتیاز"
+                                    "گام آشنایی با درس؛ بدون امتیاز"
                                 stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
                                     "مرور یادگیری؛ بدون امتیاز"
                                 stageActivities.isEmpty() && stage.interactionMode == "offline_manipulative" ->
