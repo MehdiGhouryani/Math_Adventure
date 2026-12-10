@@ -1540,9 +1540,13 @@ class DomainActivityBoardsTest {
             explanationFa = null,
         )
         composeRule.setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
                 MaterialTheme {
-                    Surface(Modifier.width(360.dp)) {
+                    Surface(Modifier.width(320.dp)) {
                         ReviewLibraryScreen(
                             activities = activities,
                             onBack = {},
@@ -1562,7 +1566,10 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("۱ بازی در این درس").assertExists()
         composeRule.onNodeWithText("بازی ۱").assertExists()
         composeRule.onNodeWithText("مهره‌ها را بشمار.").assertExists()
-        composeRule.onNodeWithText("بازی").performClick()
+        composeRule.onNodeWithText("بازی")
+            .assertIsEnabled()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
         composeRule.runOnIdle { assertEquals("review-copy-a1", selectedActivityId) }
     }
 
@@ -2351,7 +2358,7 @@ class DomainActivityBoardsTest {
             .performClick()
         composeRule.runOnIdle { assertTrue(openedCurriculum) }
 
-        composeRule.onNodeWithText("انتخاب تمرین")
+        composeRule.onNodeWithText("انتخاب بازی")
             .performScrollTo()
             .assertIsEnabled()
             .assert(hasClickAction())
@@ -2416,7 +2423,7 @@ class DomainActivityBoardsTest {
             .performClick()
         composeRule.runOnIdle { assertTrue(openedCurriculum) }
 
-        composeRule.onNodeWithText("انتخاب تمرین")
+        composeRule.onNodeWithText("انتخاب بازی")
             .performScrollTo()
             .assertIsEnabled()
             .assertHeightIsAtLeast(48.dp)
