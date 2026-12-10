@@ -34,6 +34,8 @@ jobs:
         run: python scripts/validate_world1_stage_content.py
       - name: Validate the authored World 2 Section 6 draft vertical slice
         run: python scripts/validate_world2_section06_vertical_slice.py
+      - name: Validate the native World 2 Section 6 seven-stage QA preview
+        run: python scripts/validate_native_world2_section06_combine_preview.py
       - name: Validate the World 2 Section 6 repeating-pattern draft slice
         run: python scripts/validate_world2_section06_pattern_vertical_slice.py
       - name: Validate the World 2 Section 6 GEO-004 symmetry draft slice
