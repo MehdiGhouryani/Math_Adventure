@@ -55,6 +55,8 @@ jobs:
 
       - name: Run app on a clean Pixel 2 emulator and capture screenshots
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 30
           target: default
@@ -63,7 +65,7 @@ jobs:
           cores: 2
           ram-size: 3072M
           heap-size: 768M
-          emulator-boot-timeout: 1800
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-linux-hw-accel: true
           disable-animations: true
