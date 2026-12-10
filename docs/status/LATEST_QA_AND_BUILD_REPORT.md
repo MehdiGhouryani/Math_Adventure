@@ -7,9 +7,10 @@
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
-| [Contracts — Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) روی SHA `3c78aeb...` | In progress؛ static validator commit بعدی `c85e06a` هنوز در این Run نیست |
+| [Contracts — Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) روی docs/guard HEAD `0b75bd2...` | Queued؛ این اجرا تغییر static guard `c85e06a` را نیز می‌بیند. |
+| [Contracts — Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) روی SHA `3c78aeb...` | **PASS**؛ تست RTL حالت خالی/دارای بازی با این Run پوشش داده شده؛ validator جدید `c85e06a` در آن SHA نبود. |
 | [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | **PASS** |
-| [Android — Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) روی SHA تست Review Library `3c78aeb...` | In progress؛ JUnit دامنه در حال اجراست؛ مرحلهٔ Android تست‌های Compose و APK هنوز تأیید نشده |
+| [Android — Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) روی SHA تست Review Library `3c78aeb...` | In progress؛ JUnit دامنه و مرحلهٔ محیط موفق شده‌اند؛ Android Lint در حال اجراست؛ Compose test compile و APK هنوز تأیید نشده. |
 | [Android — Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555) روی کد UX صفحهٔ بازی `cc8912e...` | In progress؛ JUnit دامنه در حال اجراست |
 | [Android — Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) روی SHA `7d653a6...` | In progress؛ Android lint در حال اجراست |
 | [Android — Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...` | job اصلی **PASS**؛ JUnit دامنه، Lint، کامپایل تست‌های Android و ساخت/آپلود APKهای debug و unsigned release موفق؛ job مستقل Emulator هنوز In progress است. PASS کامل اعلام نمی‌شود. |
@@ -31,7 +32,8 @@
 - متن توضیحی، حالت خالی، شمار هر درس و برچسب هر بازی با واژهٔ «بازی» یکدست شدند.
 - تست موجود در RTL ابتدا حالت خالی را می‌سنجد، سپس یک بازی واقعی‌نما را نمایش داده و شمار، برچسب ردیف و callback انتخاب را بررسی می‌کند.
 - شمار تست‌ها ۲۰۴ باقی ماند. Static guard عبارت‌های قدیمی «تمرین» را در copy این صفحه رد می‌کند.
-- کد `428d9fc...` و تست `3c78aeb...` در Android [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) قرار دارند؛ هنوز نتیجهٔ نهایی نیست.
+- کد `428d9fc...` و تست `3c78aeb...` در Android [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) قرار دارند؛ JUnit دامنه PASS و Lint در حال اجراست.
+- Contracts [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) روی همان SHA **PASS** شد. Contracts تازه روی HEAD جاری `0b75bd2...` در [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) هنوز Queued است.
 
 ## زبان کودک‌محور صفحهٔ بازی
 
