@@ -1,3 +1,21 @@
+## 2026-12-10 — Neutral semantics for unscored stages
+
+### Changed
+- Removed completion claims from TalkBack descriptions for unscored story and physical stages.
+- Replaced "انجام شد" wording with neutral labels such as "گام آشنایی با درس" and "گام کار با ابزار واقعی".
+- A previously passed unscored stage now reports that the learner moved past it without a scored game; no completion evidence is fabricated.
+- Updated the existing RTL Compose assertions and static validator.
+
+### Preserved
+- No new instrumentation test method was added or removed; the expected suite remains 204.
+- Stage ordering, Activity IDs, completion rules, answer evaluation, Progress, Resume, Pilot Pack v0.37 and Room v5 are unchanged.
+- No curriculum or Runtime content was altered.
+
+### Verification status
+- Contracts [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237) **PASS** on guard SHA `148d717...`.
+- Android [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383): domain JUnit passed; Android Lint is in progress.
+- Earlier Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) main job **PASS**; its separate Emulator job is still running.
+
 ## 2026-12-10 — Stage progress accessibility and child-facing copy
 
 ### Changed
