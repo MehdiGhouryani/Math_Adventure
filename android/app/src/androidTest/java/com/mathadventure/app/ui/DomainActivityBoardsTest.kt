@@ -1519,15 +1519,34 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun reviewLibraryExplainsThatNoExercisesAreAvailableYet() {
+    fun reviewLibraryUsesChildFacingGameLanguageForEmptyAndAvailableGames() {
+        var activities by mutableStateOf<List<ActivityTask>>(emptyList())
+        var selectedActivityId: String? = null
+        val activity = ActivityTask(
+            activityId = "review-copy-a1",
+            lessonTitleFa = "باغ شمارش",
+            lessonId = "review-copy-lesson",
+            skillIds = listOf("MA-G1-CNT-001"),
+            instructionFa = "مهره‌ها را بشمار.",
+            prompt = ActivityPrompt.CountTotal(
+                objectCount = 1,
+                objectAssetId = "bead.teal",
+                answerOptions = listOf(1),
+            ),
+            expectedAnswer = ExpectedAnswer.NumericValue(setOf(1)),
+            hintsFa = emptyList(),
+            correctFeedbackFa = "آفرین!",
+            incorrectFeedbackFa = "یک بار دیگر نگاه کن.",
+            explanationFa = null,
+        )
         composeRule.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 MaterialTheme {
                     Surface(Modifier.width(360.dp)) {
                         ReviewLibraryScreen(
-                            activities = emptyList(),
+                            activities = activities,
                             onBack = {},
-                            onSelectActivity = {},
+                            onSelectActivity = { selectedActivityId = it.activityId },
                         )
                     }
                 }
@@ -1536,8 +1555,15 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("کدام بازی را انتخاب می‌کنی؟").assertExists()
         composeRule.onNodeWithText("فعلاً بازی‌ای برای انتخاب نیست.").assertExists()
-        composeRule.onNodeWithText("وقتی تمرین‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.")
+        composeRule.onNodeWithText("وقتی بازی‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.")
             .assertExists()
+
+        composeRule.runOnIdle { activities = listOf(activity) }
+        composeRule.onNodeWithText("۱ بازی در این درس").assertExists()
+        composeRule.onNodeWithText("بازی ۱").assertExists()
+        composeRule.onNodeWithText("مهره‌ها را بشمار.").assertExists()
+        composeRule.onNodeWithText("بازی").performClick()
+        composeRule.runOnIdle { assertEquals("review-copy-a1", selectedActivityId) }
     }
 
     @Test
