@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA فنی و UX:** `5417acc72014e70672190f1206145b0e0327f171`
-**آخرین مستندات اجرایی:** `4312e6b8af4e0332e625d5ef0b86379e64def0b0`
+**آخرین SHA فنی و UX:** `7d653a631899f2189d2d366762400999ab0615df`
+**آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5
@@ -11,9 +11,11 @@
 ## آخرین وضعیت CI
 
 - Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
-- Android برای همان SHA: در حال اجرا؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427).
+- Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
+- Android روی آخرین SHA `7d653a6...`: [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) در حال اجرا؛ هنوز هیچ نتیجهٔ نهایی ثبت نشده است.
 - کارت پاداش Home فشرده و بازشونده شده؛ test RTL/Font Scale=1.5 باز/بسته‌شدن جزئیات و semantics را بررسی می‌کند.
 - مسیر یادگیری تعداد «بازی» را نشان می‌دهد و عبارت خام Skill Evidence را از نمای کودک پنهان می‌کند؛ مدل داخلی حفظ شده است.
+- نقشهٔ یادگیری نیز در شمار پیشرفت باغ، جهان، بخش و درس از واژهٔ یکدست «بازی» استفاده می‌کند؛ stateDescription و تست RTL به‌روز شدند.
 - suite مورد انتظار Emulator دقیقاً ۲۰۴ تست است؛ Runner=۳۰۰۰ ثانیه و job=۱۱۰ دقیقه.
 - خروجی قبلی روی SHA `493d297...`، تست ۲۰۲ از ۲۰۴ را تا سقف ۲۴۰۰ ثانیه اجرا کرد و با exit 124 متوقف شد؛ assertion failure مشخصی در آن اجرا گزارش نشد. CI تازه باید مستقل ارزیابی شود.
 
