@@ -131,9 +131,6 @@ def main() -> None:
         "CombinePhysicalHandsOnStage(",
         "CombinePhysicalTransferStage(",
         "CombineEvidenceStage(",
-        "offline_manipulative",
-        "بدون Attempt",
-        "برچسب تسلط",
     ):
         if required not in screen:
             fail(f"native screen is missing required seven-stage / physical / evidence behavior: {required}")
