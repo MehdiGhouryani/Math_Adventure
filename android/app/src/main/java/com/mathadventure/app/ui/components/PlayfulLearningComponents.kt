@@ -381,21 +381,22 @@ internal fun WorldStageProgressBar(
     if (stages.isEmpty()) return
     val currentIndex = stages.indexOfFirst { it.stageId == currentStageId }.takeIf { it >= 0 } ?: 0
     val currentStage = stages[currentIndex]
+    val currentStageTitleFa = if (currentStage.completionMode == "evidence_summary") "مرور یادگیری" else currentStage.titleFa
     val currentActivities = activities.filter { it.stageId == currentStage.stageId }
     val currentActivityIndex = currentActivities.indexOfFirst { it.activityId == currentActivityId }
     val reduceMotion = LocalReduceMotion.current
     val progressDescription = buildString {
         append(if (isReview) "مرور" else "مسیر یادگیری")
-        append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: ${currentStage.titleFa}")
+        append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: $currentStageTitleFa")
         if (currentActivityIndex >= 0) append("؛ بازی ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()}")
         when (currentStage.completionMode) {
             "lesson_entry" -> append("؛ زمینه‌سازی درس؛ بدون امتیاز")
-            "evidence_summary" -> append("؛ مرور شواهد یادگیری؛ بدون ارزیابی مستقل")
+            "evidence_summary" -> append("؛ مرور یادگیری؛ بدون امتیاز")
             else -> when {
                 currentStage.interactionMode == "offline_manipulative" ->
-                    append("؛ دست‌ورزی با ابزار واقعی؛ بدون Attempt دیجیتال")
+                    append("؛ کار با ابزار واقعی؛ بدون ثبت پاسخ در برنامه")
                 currentStage.completionMode == "unscored_guidance" ->
-                    append("؛ راهنمایی بدون ارزیابی مستقل")
+                    append("؛ راهنمایی؛ بدون امتیاز")
                 currentActivities.isEmpty() -> append("؛ این گام بازی جداگانه ندارد")
                 currentActivities.all { it.activityId in completedActivityIds } ->
                     append("؛ همهٔ بازی‌های این گام کامل شدند")
@@ -413,7 +414,7 @@ internal fun WorldStageProgressBar(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text("گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
-            Text(currentStage.titleFa, style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, maxLines = 1)
+            Text(currentStageTitleFa, style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, maxLines = 1)
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             stages.forEachIndexed { index, stage ->
@@ -423,11 +424,11 @@ internal fun WorldStageProgressBar(
                 val current = index == currentIndex
                 val passedWithoutAssessment = !hasActivities && index < currentIndex
                 val unscoredState = when (stage.completionMode) {
-                    "lesson_entry" -> "زمینه‌سازی انجام شد؛ بدون امتیاز"
-                    "evidence_summary" -> "مرور شواهد؛ بدون ارزیابی مستقل"
+                    "lesson_entry" -> "آشنایی با درس انجام شد؛ بدون امتیاز"
+                    "evidence_summary" -> "مرور یادگیری؛ بدون امتیاز"
                     else -> when (stage.interactionMode) {
-                        "offline_manipulative" -> "دست‌ورزی انجام شد؛ بدون ثبت دیجیتال"
-                        else -> "پشت سر گذاشته‌شده؛ بدون بازی امتیازدار"
+                        "offline_manipulative" -> "کار با ابزار واقعی انجام شد؛ بدون ثبت پاسخ در برنامه"
+                        else -> "این گام بدون بازی امتیازدار انجام شد"
                     }
                 }
                 val nodeScale by animateFloatAsState(
@@ -448,13 +449,13 @@ internal fun WorldStageProgressBar(
                 Surface(
                     modifier = Modifier.size(30.dp).graphicsLayer { scaleX = nodeScale; scaleY = nodeScale }
                         .semantics {
-                            contentDescription = "گام ${(index + 1).toPersianDigits()}: ${stage.titleFa}"
+                            contentDescription = "گام ${(index + 1).toPersianDigits()}: ${if (stage.completionMode == "evidence_summary") "مرور یادگیری" else stage.titleFa}"
                             stateDescription = when {
                                 complete -> "بازی‌های این گام کامل شدند"
                                 current && stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
-                                    "گام فعلی؛ مرور شواهد بدون ارزیابی مستقل"
+                                    "گام فعلی؛ مرور یادگیری"
                                 current && stage.interactionMode == "offline_manipulative" ->
-                                    "گام فعلی؛ دست‌ورزی با ابزار واقعی"
+                                    "گام فعلی؛ کار با ابزار واقعی"
                                 current && stage.completionMode == "lesson_entry" ->
                                     "گام فعلی؛ زمینه‌سازی بدون امتیاز"
                                 current -> "گام فعلی"
@@ -462,9 +463,9 @@ internal fun WorldStageProgressBar(
                                 stageActivities.isEmpty() && stage.completionMode == "lesson_entry" ->
                                     "زمینه‌سازی؛ بدون امتیاز"
                                 stageActivities.isEmpty() && stage.completionMode == "evidence_summary" ->
-                                    "مرور شواهد؛ بدون ارزیابی مستقل"
+                                    "مرور یادگیری؛ بدون امتیاز"
                                 stageActivities.isEmpty() && stage.interactionMode == "offline_manipulative" ->
-                                    "دست‌ورزی؛ بدون ثبت دیجیتال"
+                                    "کار با ابزار واقعی؛ بدون ثبت پاسخ در برنامه"
                                 stageActivities.isEmpty() -> "بازی مستقلی ندارد"
                                 else -> "باقی‌مانده"
                             }
