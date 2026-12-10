@@ -4,7 +4,7 @@
 >
 > آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶  
 > آخرین commit رابط UX: `9c66e830acb950eee0b98383b87beb31f14fc460`  
-> آخرین commit تست/guard UX: `e183a749e779a863641a05a32446cd08935573da`  
+> آخرین commit تست/guard UX: `e5338e90373d75dacc58b47bbdd0dccbf3c5b84b`  
 > Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -44,7 +44,7 @@
 
 ## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA UX/guard:** `e183a749e779a863641a05a32446cd08935573da`
+**آخرین SHA UX/guard:** `e5338e90373d75dacc58b47bbdd0dccbf3c5b84b`
 **آخرین مستندات اجرایی:** در زنجیرهٔ جاری commitهای `main` به‌روز شده است
 **تغییر UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`؛ تغییر متنِ guard ایستا در commit بعدی ثبت شد.
 
@@ -459,7 +459,7 @@
 - متن توضیح نشان در کارت پیشرفت ساده شد. `CompletionScreen` تعداد پاسخ‌های درست را به شکل کودک‌فهم نمایش می‌دهد، CTA مرور با «بازی» هماهنگ شد و جملهٔ فنی تسلط/پیشرفت پایدار به جملهٔ کوتاه دربارهٔ همان نوبت تغییر یافت.
 - دو تست موجود در `DomainActivityBoardsTest` تقویت شدند؛ هیچ متد تستی اضافه/حذف نشد و suite دقیقاً ۲۰۴ است. تست Home و Review در RTL، ۳۲۰dp و فونت بزرگ اجرا می‌شود؛ Review حداقل ارتفاع لمس ۴۸dp را نیز assert می‌کند.
 - Static contract جدید copy Home، mission/badges، Review و Completion را enforce می‌کند.
-- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` **PASS** شد؛ Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) JUnit دامنه را PASS کرده و در Lint است. Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) روی docs head `5ccd12b...` در حال اجراست.
+- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` **PASS** شد. Run [48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) در guard جدید Home به‌علت substring اشتباه Fail شد؛ خود متن رابط درست بود و guard در SHA `e5338e9...` اصلاح شده است. برای آن یک اجرای تازهٔ Contracts لازم است. Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) JUnit دامنه را PASS کرده و در Lint است.
 
 ## 29. یکدست‌سازی زبان کتابخانهٔ مرور — ۱۰ دسامبر ۲۰۲۶
 
