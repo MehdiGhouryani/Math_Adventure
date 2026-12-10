@@ -31,14 +31,14 @@ class World2RepeatPatternVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("مرحلهٔ ۱ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("نشان‌های مسیر اردوگاه").assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("تمرین با کارت‌های واقعی را انجام دادم")
             .performScrollTo()
             .performClick()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۱: برگ")
@@ -53,7 +53,7 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("واحد سه‌شکلیِ برگ، ستاره، ستاره", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۱: یک ستاره، سپس یک قلب، سپس یک برگ")
@@ -62,7 +62,7 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("جمله هم نام شکل‌ها و هم ترتیب آن‌ها را حفظ می‌کند.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
@@ -84,7 +84,7 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("دو چرخهٔ برگ، قلب، قلب", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۲: ستاره")
@@ -93,7 +93,7 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("الگوی دوتایی را با ترتیب تازه ادامه دادی.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("تشخیص دیداری واحدهای دوتایی و سه‌تایی").assertIsDisplayed()
