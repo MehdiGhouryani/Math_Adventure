@@ -1,37 +1,34 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**HEAD مستندات شاخهٔ main در زمان ثبت:** `91454f76a7839896099dc4dcb9ddb73f339fc882`
-**آخرین SHA کد تست چهار Preview بخش ۶:** `2ec60dac4586bec37fbd1cc8b6d6648bae0beee2`
-**تعداد تست instrumentation:** ۱۹۸ (بدون حذف یا skip)
+**HEAD فعلی `main`:** `abc8380057108e858ec12adace18dd57f3e63e50`
+**تعداد instrumentation:** دقیقاً ۱۹۸ تست؛ هیچ تستی حذف یا skip نشده است.
 
-| کنترل | آخرین نتیجهٔ قابل تأیید |
+| کنترل | آخرین وضعیت قابل تأیید |
 |---|---|
-| [Contracts قبل از اصلاح چهار تست](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48591745801) | **PASS** روی SHA `23a2d1c7...` |
-| [Android main build قبلی](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | **PASS**؛ APKها ساخته و بارگذاری شدند |
-| [Emulator — Run 48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | **FAIL**؛ ۱۳ failure و سپس `System has crashed` |
-| [Emulator — Run 48590632130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590632130) | **FAIL**؛ پس از `device offline` و بازیابی، Emulator حدود تست ۳۴ crash کرد |
-| [Contracts روی آخرین SHA تست](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086682) | **In progress** در آخرین snapshot |
-| [Android روی آخرین SHA تست](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086786) | **In progress** در آخرین snapshot |
+| [Contracts روی HEAD فعلی](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601197567) | Queued؛ نتیجه هنوز منتشر نشده |
+| [Android build روی HEAD فعلی](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601197545) | Queued؛ نتیجه هنوز منتشر نشده |
+| [Android main build روی SHA `2ec60dac...`](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086786) | Job اصلی PASS؛ Job Emulator هنوز In progress در آخرین snapshot |
+| [Emulator Run `48584243130`](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | FAIL؛ ۱۳ failure ثبت شد و اجرای System crash شد |
+| [Emulator Run `48590632130`](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590632130) | FAIL؛ device offline/recovery و سپس System crash |
 
-## تحلیل شکست instrumentation قبلی
+## رفع خطاهای instrumentation و Render
 
-- چهار failure اول Run `48584243130` دقیقاً مربوط به تست‌های Compose چهار Preview بخش ۶ بودند. هر چهار تست پیش از کلیک «ادامه ماجراجویی» روی دکمهٔ ثابت `Scaffold.bottomBar`، `performScrollTo()` اجرا می‌کردند؛ این دکمه خارج از scroll container است و به همین دلیل `Semantic Node has no parent layout with a Scroll SemanticsAction` رخ داد.
-- این خطا در test source رفع شد. helper `scrollIntoViewIfNeeded()` ابتدا قابل‌نمایش بودن هدف را بررسی می‌کند و فقط در صورت خارج‌بودن از viewport، `performScrollTo()` را اجرا می‌کند. دکمهٔ ثابت footer مستقیم کلیک می‌شود. UI و منطق آموزشی تغییر نکردند.
-- Validator ایستای `scripts/validate_native_world2_section06_accessibility.py` اکنون چهار تست را نیز بررسی می‌کند تا تعامل footer دوباره به `performScrollTo()` وابسته نشود.
-- Run قبلی ۱۳ failure داشت؛ ۹ مورد دیگر در تست‌های موجود World 3/Section 14 بودند: feedbackهای یافت‌نشده، مرحلهٔ فیزیکی ناتمام، asset پشتیبانی‌نشدهٔ `grid.point` و یک متد JUnit با امضای نامعتبر. این‌ها هنوز جدا از اصلاح بخش ۶ نیازمند triage هستند.
-- Run `48584243130` با `INSTRUMENTATION_ABORTED: System has crashed` پایان یافت و `OK (198 tests)` تولید نکرد. Run `48590632130` نیز بعد از چند پیام `adb: device offline` و بازیابی در حدود تست ۳۴ crash کرد. بنابراین علاوه بر اصلاح تست‌های بخش ۶، پایداری زیرساخت Emulator هنوز باز است.
+- چهار failure اول Run `48584243130` مربوط به تست‌های چهار Preview بخش ۶ بودند: `performScrollTo()` روی دکمهٔ ثابت Continue در `Scaffold.bottomBar` اجرا می‌شد؛ دکمه بیرون از scroll container است. helper تستی `scrollIntoViewIfNeeded()` اکنون فقط برای عنصر خارج از viewport اسکرول می‌کند و footer مستقیم کلیک می‌شود.
+- برای صفحهٔ ۹۴، renderer بومی `grid.point` به `CountingObjectToken` افزوده شد تا شیء قابل‌شمارش سه‌قاب واقعاً رسم شود. Validator محیط Android نیز اکنون وجود این renderer را کنترل می‌کند.
+- ساختار JUnit تست صفحهٔ ۹۸ اصلاح شد تا دو سناریوی صفحهٔ ۹۸ دو متد مستقل در کلاس باشند، نه متد تو‌در‌تو.
+- Assertionهای صفحهٔ ۹۴ برای معادلهٔ خارج از viewport از scroll استفاده می‌کنند؛ متن‌های خلاصهٔ صفحهٔ ۹۱ و صفحهٔ ۸۷ با `substring = true` جست‌وجو می‌شوند، چون در کارت/جملهٔ بلندتر نمایش داده می‌شوند.
+- تست صفحهٔ ۸۸ اکنون پاسخ ۶ تمرین A4 را هم انتخاب می‌کند و جداگانه قفل ادامه تا تأیید نوشتن فیزیکی ۱۰ را بررسی می‌کند.
+- تست صفحهٔ ۸۳ تقارن و صفحهٔ ۸۱ شمارش ۹، تعداد انتخاب/برگ‌های ثبت‌شده را صریح assert می‌کنند تا اگر state به نتیجه نرسد، محل مشکل روشن باشد.
+- شکست Run `48584243130` شامل این موارد بود؛ به‌جز چهار تست Section 6، ۹ مورد در تست‌های موجود World 3/Section 14 رخ دادند. برخی اصلاح‌های قطعی بالا در SHA فعلی ثبت شده‌اند؛ assertionهای صفحهٔ ۸۳ و ۸۱ نقش تشخیصی دارند و هنوز با Emulator جدید تأیید نشده‌اند.
 
-## وضعیت فنی چهار Native QA Preview بخش ۶
+## وضعیت CI و مرز Runtime
 
-- چهار پیش‌نمایش هفت‌مرحله‌ای Compose برای ترکیب گروه‌ها، برداشتن و باقی‌مانده، الگوی تکراری و تقارن عمودی در مخزن ثبت شده‌اند؛ هر چهار Candidate همچنان Draft/QA-only هستند.
-- Contracts قبلی روی SHA `23a2d1c7...` PASS شده و Validator محتوایی هر چهار Preview و Validator ایستای دسترس‌پذیری را پوشش داده است.
-- Validator دسترس‌پذیری، اندازهٔ هدف‌های لمس، برچسب‌های فارسی، نقش Button، وضعیت انتخاب و مختصات تقارن را در منبع کنترل می‌کند؛ اکنون کلیک درست footer در تست‌ها را نیز enforce می‌کند.
-- این بررسی دسترس‌پذیری **ایستا** است؛ TalkBack عملی، RTL روی دستگاه، Font Scale بزرگ، کنتراست و آزمون کاربر هنوز Gateهای مستقل‌اند.
-- Build اصلی Android روی SHA کد پیشین موفق شده است: JUnit، Lint، compile AndroidTest، APKهای Debug/unsigned Release، checksum و Room/KSP schema ثبت شده‌اند. نتیجهٔ Build/Contracts/Emulator روی SHA اصلاح‌شدهٔ `2ec60dac...` هنوز در حال اجراست.
+- آخرین Contracts موفق پیش از اصلاح‌های تازه Run `48599561938` روی SHA `e972093...` بود. Run Contracts روی HEAD فعلی `48601197567` در صف است؛ موفقیت قبلی به SHA جدید تعمیم داده نمی‌شود.
+- Android main روی SHA `2ec60dac...` در Run `48599086786` موفق شده بود، اما Job مستقل Emulator هنوز نتیجهٔ نهایی `OK (198 tests)` منتشر نکرده است. Run Android روی HEAD فعلی `48601197545` نیز در صف است.
+- تنها خلاصهٔ صریح `OK (198 tests)` همراه با Success در Job Emulator می‌تواند آزمون دستگاه را PASS کند. تا آن زمان، آزمون ۱۹۸تایی هنوز Gate باز است.
+- قراردادهای ایستای دسترس‌پذیری بخش ۶ و Validator Android Foundation در سورس ثبت شده‌اند؛ TalkBack عملی، RTL دستگاهی، Font Scale بزرگ، کنتراست و QA فیزیکی هنوز انجام‌نشده محسوب می‌شوند.
 
-## مرز Runtime و انتشار
-
-Pilot Pack فعال همچنان ۷ درس/۴۱ Activity/۴۹ Stage، Release v0.37 و Room v5 است. هیچ‌یک از چهار Preview به Home/Pilot/Progress/Attempt/Skill Evidence یا Mastery متصل نشده‌اند. هیچ PASS فنی به‌معنی تأیید آموزشی یا مجوز Release نیست.
+Pilot Pack فعال همچنان ۷ درس/۴۱ Activity/۴۹ Stage، Release v0.37 و Room v5 است. Previewهای بخش ۶ Draft/QA-only باقی مانده‌اند و به Home، Pilot، Attempt، Progress، Skill Evidence یا Mastery متصل نیستند. هیچ PASS فنی مجوز انتشار آموزشی نیست.
 
 ---
 ## به‌روزرسانی Native QA بخش ۱۴ — ۹ دسامبر ۲۰۲۶
