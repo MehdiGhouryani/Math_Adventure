@@ -1,13 +1,13 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
 **آخرین SHA فنی و UX:** `5417acc72014e70672190f1206145b0e0327f171`
-**آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
+**آخرین مستندات اجرایی:** `4312e6b8af4e0332e625d5ef0b86379e64def0b0`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
-| [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | In progress |
+| [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | **PASS** |
 | [Android — Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...` | In progress |
 | [Contracts — Run 48617308747](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617308747) روی SHA `099eaca...` | **PASS**؛ قبل از اصلاح نهایی semantics |
 | [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | **PASS** |

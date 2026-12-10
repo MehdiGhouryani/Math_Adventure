@@ -2,7 +2,7 @@
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
 **آخرین SHA فنی و UX:** `5417acc72014e70672190f1206145b0e0327f171`
-**آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
+**آخرین مستندات اجرایی:** `4312e6b8af4e0332e625d5ef0b86379e64def0b0`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5
@@ -10,7 +10,7 @@
 
 ## آخرین وضعیت CI
 
-- Contracts برای SHA `5417acc...`: در حال اجرا؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
+- Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
 - Android برای همان SHA: در حال اجرا؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427).
 - کارت پاداش Home فشرده و بازشونده شده؛ test RTL/Font Scale=1.5 باز/بسته‌شدن جزئیات و semantics را بررسی می‌کند.
 - مسیر یادگیری تعداد «بازی» را نشان می‌دهد و عبارت خام Skill Evidence را از نمای کودک پنهان می‌کند؛ مدل داخلی حفظ شده است.
