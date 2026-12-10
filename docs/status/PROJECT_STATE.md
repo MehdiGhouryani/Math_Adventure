@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA UX/guard:** `c85e06a4e0fd113cb29e13eefe4a4385e1f2cb38`
+**آخرین SHA UX/guard:** `e183a749e779a863641a05a32446cd08935573da`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
@@ -13,7 +13,8 @@
 - Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
 - Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
 - Android روی نقشه/تست SHA `7d653a6...`: [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) هنوز در حال اجرای Lint است.
-- Android روی guard جدید UX `c85e06a...`: [Run 48626555778](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555778)؛ JUnit دامنه PASS، Android Lint در حال اجرا؛ Compose test compile و Emulator هنوز نهایی نشده است.
+- Android روی نسخهٔ Home/پایان مسیر `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ آماده‌سازی محیط موفق و Gradle در حال شروع است.
+- Contracts روی guard جدید UX `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) در حال اجراست؛ گاردهای جدید copy Home و Completion نیز در آن قرار دارند.
 - Contracts روی SHA تست `3c78aeb...`: [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** شد.
 - Contracts روی guard UX `c85e06a...`: [Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) **PASS** شد.
 - Contracts روی docs HEAD `0b75bd2...`: [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) **PASS** شد.
@@ -21,7 +22,8 @@
 - مسیر یادگیری تعداد «بازی» را نشان می‌دهد و عبارت خام Skill Evidence را از نمای کودک پنهان می‌کند؛ مدل داخلی حفظ شده است.
 - نقشهٔ یادگیری نیز در شمار پیشرفت باغ، جهان، بخش و درس از واژهٔ یکدست «بازی» استفاده می‌کند؛ stateDescription و تست RTL به‌روز شدند.
 - صفحهٔ بازی نیز CTA بعدی، حالت مکث/ادامه، عنوان مرور و توضیحات ماسکات را با واژهٔ «بازی» یکدست می‌کند؛ static guard از callback مکث نیز محافظت می‌کند.
-- کتابخانه مرور در empty state، توضیح، شمار درس و عنوان ردیف با «بازی» یکدست است؛ تست RTL انتخاب مورد را نیز بررسی می‌کند.
+- کتابخانه مرور در empty state، توضیح، شمار درس و عنوان ردیف با «بازی» یکدست است؛ تست RTL عرض ۳۲۰dp/فونت ۱٫۵ و لمس ۴۸dp را هم کنترل می‌کند.
+- Home، مأموریت/نشان‌ها و CompletionScreen نیز برای «انتخاب بازی»، «بازی دوباره»، شمار بازی و متن کوتاه‌تر پایان مسیر اصلاح شدند.
 - suite مورد انتظار Emulator دقیقاً ۲۰۴ تست است؛ Runner=۳۰۰۰ ثانیه و job=۱۱۰ دقیقه.
 - خروجی قبلی روی SHA `493d297...`، تست ۲۰۲ از ۲۰۴ را تا سقف ۲۴۰۰ ثانیه اجرا کرد و با exit 124 متوقف شد؛ assertion failure مشخصی در آن اجرا گزارش نشد. CI تازه باید مستقل ارزیابی شود.
 
