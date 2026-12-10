@@ -59,6 +59,8 @@ class World3TenFrameAdditionVerticalSliceScreenTest {
         composeRule.onNodeWithText("نوشتن ۱۰ را با مداد انجام دادم")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
+        composeRule.onNodeWithText("۶").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("نوشتن ۱۰ را با مداد انجام دادم")
             .performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
