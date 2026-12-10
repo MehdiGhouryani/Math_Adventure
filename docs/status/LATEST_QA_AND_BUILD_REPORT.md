@@ -1,13 +1,14 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
 **آخرین SHA فنی:** `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`
+**آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
-| [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | In progress |
-| [Android — Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) روی SHA `3bcaa36...` | In progress |
+| [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | **PASS** |
+| [Android — Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) روی SHA `3bcaa36...` | In progress؛ Domain/JUnit **PASS** و Lint در حال اجرا |
 | [Contracts — Run 48615138897](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615138897) روی SHA `e77a0e9...` | FAIL فقط به‌علت guard ایستای متن قدیمی CTA؛ guard در commit بعدی هم‌راستا شد |
 | [Android — Run 48601557598](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557598) روی SHA قبلی `493d297...` | job اصلی Android موفق؛ Emulator پس از تست ۲۰۲ از ۲۰۴ با exit 124 به سقف ۲۴۰۰ ثانیه رسید؛ Assertion failure در لاگ گزارش نشد |
 
@@ -23,7 +24,7 @@
 
 - شمارندهٔ Runner و Validator از ۱۹۸ به ۲۰۴ به‌روزرسانی شد.
 - timeout داخلی Runner از ۲۴۰۰ به ۳۰۰۰ ثانیه افزایش یافت؛ timeout job از ۹۰ به ۱۱۰ دقیقه رسید.
-- Contracts روی SHA اول به‌علت انتظار متن قدیمی CTA متوقف شد؛ static validator در SHA `3bcaa36...` اصلاح شده و اجرای جدید در جریان است.
+- Contracts روی SHA اول به‌علت انتظار متن قدیمی CTA متوقف شد؛ static validator در SHA `3bcaa36...` اصلاح شد و اجرای تازه با موفقیت PASS شد.
 - گیت تنها با Success در job Emulator و خلاصهٔ صریح `OK (204 tests)` بسته می‌شود.
 
 ## گیت‌های UX باز
