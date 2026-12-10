@@ -345,12 +345,12 @@ playful_ui = read("android/app/src/main/java/com/mathadventure/app/ui/components
 if "fun LessonStageProgress" not in lesson_ui or "WorldStageProgressBar(" not in lesson_ui:
     raise SystemExit("FAIL: production Pilot is not connected to the shared world-stage progress component")
 if any(token not in playful_ui for token in (
-    "فعالیت اجرایی هنوز ندارد",
-    "زمینه‌سازی درس",
-    "همه فعالیت‌های این گام تکمیل شد",
-    "مرور شواهد یادگیری",
-    "دست‌ورزی انجام شد؛ بدون ثبت دیجیتال",
-    "پشت سر گذاشته‌شده؛ بدون فعالیت امتیازدار",
+    "این گام بازی جداگانه ندارد",
+    "آشنایی با درس",
+    "همهٔ بازی‌های این گام کامل شدند",
+    "مرور یادگیری",
+    "کار با ابزار واقعی انجام شد؛ بدون ثبت پاسخ در برنامه",
+    "این گام بدون بازی امتیازدار انجام شد",
     "passedWithoutAssessment",
 )):
     raise SystemExit("FAIL: shared stage progress must distinguish scored completion from unscored story, physical and evidence stages")
