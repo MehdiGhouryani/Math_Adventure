@@ -105,7 +105,11 @@ internal fun PilotActivityScreen(
     val lessonStep = remember(lessonActivities, task.activityId) { (lessonActivities.indexOfFirst { it.activityId == task.activityId } + 1).coerceAtLeast(1) }
     val lessonActivityCount = remember(lessonActivities) { lessonActivities.size.coerceAtLeast(1) }
     val stage = lesson?.stageMap?.firstOrNull { it.stageId == task.stageId }
-    val stageTitleFa = stage?.titleFa ?: task.stageId.toStageTitleFa()
+    val stageTitleFa = when {
+        stage?.completionMode == "evidence_summary" -> "مرور یادگیری"
+        stage != null -> stage.titleFa
+        else -> task.stageId.toStageTitleFa()
+    }
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
     var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
     val mascotMood = PilotMascotReactionPolicy.forActivity(
@@ -451,6 +455,6 @@ internal fun String.toStageTitleFa(): String = when (this) {
     "mathematical_language_symbol" -> "زبان و نماد ریاضی"
     "guided_practice" -> "تمرین هدایت‌شده"
     "learning_transfer" -> "انتقال یادگیری"
-    "learning_evidence" -> "شواهد یادگیری"
+    "learning_evidence" -> "مرور یادگیری"
     else -> "بازی یادگیری"
 }
