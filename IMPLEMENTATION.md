@@ -336,3 +336,23 @@
 - اعتبارسنجی محتوای موجود از طریق CI Contracts روی SHA مستندات جاری موفق بود: Run [48417520664](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417520664).
 - آخرین اجرای Android موجود برای SHA فنی `d09b20bce2ed32a363490f64423c5208fcad839a`: job اصلی Android موفق بود، اما job مستقل Emulator در Run [48417346430](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417346430) با exit code 124 متوقف شد. لاگ تا تست ۱۸۷ از ۱۹۴ پیش رفته بود؛ این لاگ شکست assertion مشخصی را اثبات نمی‌کند و PASS نهایی Emulator نیز نیست.
 - Gate بعدی: تثبیت زمان اجرای instrumentation/Emulator و گرفتن نتیجهٔ صریح `OK (194 tests)`؛ سپس Source Trace صفحه‌به‌صفحه، راهنمای معلم و تأیید آموزگار پیش از هر انتقال Candidate به Runtime/Release.
+
+## 17. پیش‌نمایش بومی QA برای درس ترکیب گروه‌ها — ۱۰ دسامبر ۲۰۲۶
+
+- صفحهٔ Compose مستقل `World2CombineVerticalSliceScreen.kt` برای Candidate درس `g1-world2-combine-001` اضافه شد. مسیر اختصاصی `WORLD2_COMBINE_VERTICAL_SLICE` فقط route داخلی QA است؛ از Home، نقشهٔ دانش‌آموز یا مسیر Pilot قابل انتخاب نیست.
+- صفحه هر هفت مرحلهٔ StageMap را نشان می‌دهد: داستان؛ دست‌ورزی واقعی؛ بازنمایی دیداری؛ زبان/بیان نتیجه؛ تمرین هدایت‌شده؛ انتقال فیزیکی؛ مرور شواهد.
+- چهار Candidate موجود حفظ شده‌اند: A1 ترکیب ۲+۱ با برگ، A2 تشخیص داستان پیوستن در برابر برداشتن، A3 ترکیب ۱+۲، A4 ترکیب ۱+۳. نماد جمع و الگوریتم جمع آموزش داده نمی‌شود.
+- بردهای موجود `CombineGroupsBoard` و `StoryChoiceBoard` بازاستفاده شده‌اند. Undo/بازگردانی و بازنشانی برد ترکیب حفظ می‌شود؛ راهنمایی تمرین هدایت‌شده دو سطح دارد.
+- مرحله‌های دست‌ورزی و انتقال با ابزار واقعی خارج از اپ هستند؛ دکمهٔ تأیید فقط یادآوری محلی در پیش‌نمایش است و Attempt، Progress یا Skill Evidence تولید نمی‌کند. مرور مرحلهٔ هفتم شواهد را جدا نشان می‌دهد و برچسب تسلط/نمرهٔ نهایی نمی‌سازد.
+- تست Compose مستقل در `World2CombineVerticalSliceScreenTest.kt` مسیر هفت مرحله، گیت دست‌ورزی/انتقال، تعامل ترکیب، StoryChoice، پاسخ‌ها و راهنمایی دو سطحی را طی می‌کند.
+- Validator اختصاصی `scripts/validate_native_world2_section06_combine_preview.py` به Contracts Workflow وصل شد؛ آن Validator هفت‌مرحله، Skill/Activity/Source Trace، پاسخ‌های جمع، تفکیک فعالیت فیزیکی، عدم دسترسی به Room و عدم نشت Candidate به Pack فعال را کنترل می‌کند. Contracts Run روی SHA `b59ed7649b13e4f534e5cf8153da0e2c6ff0bd4f` موفق شد: [Run 48572498408](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48572498408).
+- تست instrumentation از ۱۹۴ به **۱۹۵** افزایش یافت و exact-count guard در `run-instrumentation-on-emulator.sh` و `validate_android_instrumentation_contract.py` هم‌زمان اصلاح شد.
+- اجرای Android روی SHA `b59ed764...` یک خطای کامپایل مشخص در import غیرضروری `mergeDescendants` نشان داد؛ import حذف شده و اصلاح در SHA `4641c4dda9e18f8971555e0ef356d34d2131019d` ثبت شد. اجرای تازهٔ Contracts و Android برای همین SHA در حال شروع است: [Contracts 48572891986](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48572891986) و [Android 48572891865](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48572891865). تا پایان موفق Android/JUnit/Emulator، PASS ساخت یا instrumentation اعلام نمی‌شود.
+- Pilot Pack `world-1-0.37.0-draft-001`، ۴۱ Activity فعال، StageMapهای Runtime، Rendererهای موجود، Room v5، Progress، Resume و شناسه‌های محتوای منتشرشده تغییر نکردند. Candidate بخش ۶ همچنان `design_draft_not_for_production` است و تأیید آموزگار/منبع هنوز Gate باز است.
+
+### اقدام بعدی World 2
+
+1. نتیجهٔ اجرای SHA `4641c4d...` را بررسی کن؛ به‌ویژه compile Kotlin، تست JUnit و suite مستقل Emulator با خلاصهٔ صریح `OK (195 tests)`.
+2. اگر build و instrumentation موفق شدند، Native QA پیش‌نمایش درس برداشتن/باقی‌ماندهٔ بخش ۶ را بر پایهٔ Candidate موجود بساز؛ بدون نماد تفریق زودهنگام.
+3. سپس پیش‌نمایش الگو و تقارن بخش ۶ و بعد از آن پیش‌نمایش‌های صفحه‌محور بخش‌های ۷ تا ۱۰ را با همین مرز Draft/QA توسعه بده.
+4. هیچ‌یک از Previewها تا Source Trace/تأیید آموزشی/QA دسترس‌پذیری و تصمیم Release مستقل به Home/Pilot/Progress اضافه نشوند.
