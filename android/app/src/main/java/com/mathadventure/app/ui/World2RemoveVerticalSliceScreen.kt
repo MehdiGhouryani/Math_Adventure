@@ -292,6 +292,7 @@ private fun RemovalCandidateStage(
         removedCount = removedCount,
         objectAssetId = objectAssetId,
         objectNameFa = objectNameFa,
+        objectUnitPluralFa = objectNameFa,
         enabled = answer != expected,
         initialDraft = draft,
         onDraftChanged = onDraftChanged,
