@@ -1,14 +1,15 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA فنی و UX:** `5417acc72014e70672190f1206145b0e0327f171`
-**آخرین مستندات اجرایی:** `4312e6b8af4e0332e625d5ef0b86379e64def0b0`
+**آخرین SHA فنی و UX:** `7d653a631899f2189d2d366762400999ab0615df`
+**آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
 | [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | **PASS** |
-| [Android — Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...` | In progress |
+| [Android — Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) روی SHA `7d653a6...` | In progress؛ job اصلی هنوز در مرحلهٔ checkout است |
+| [Android — Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...` | job اصلی **PASS**؛ JUnit دامنه، Lint، کامپایل تست‌های Android و ساخت/آپلود APKهای debug و unsigned release موفق؛ job مستقل Emulator هنوز In progress است. PASS کامل اعلام نمی‌شود. |
 | [Contracts — Run 48617308747](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617308747) روی SHA `099eaca...` | **PASS**؛ قبل از اصلاح نهایی semantics |
 | [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | **PASS** |
 | [Contracts — Run 48615138897](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615138897) روی SHA `e77a0e9...` | FAIL فقط به‌علت guard ایستای متن قدیمی CTA؛ guard در commit بعدی هم‌راستا شد |
@@ -21,6 +22,13 @@
 - دکمهٔ اصلی `بریم بازی بعدی!` و دکمهٔ «بازگشت به خانه» در نوار ثابت پایین قرار گرفتند.
 - callback قبلی همچنان milestone مرحلهٔ `learning_evidence` را ثبت می‌کند؛ منطق Session، Progress و Room تغییر نکرد.
 - تست Compose صفحه در ۳۲۰dp، RTL و Font Scale=2.0، متن تأمل و دسترسی مستقیم به هر دو اقدام پایین صفحه را بررسی می‌کند.
+
+## یکدست‌سازی متن نقشهٔ یادگیری
+
+- شمار پیشرفت باغ، تعداد بازی‌های جهان، شمار تکمیل هر بخش و هر درس در مسیر به «بازی» تغییر کرد.
+- stateDescription صفحه‌خوان هم از «تمرین» به «بازی» تغییر یافت.
+- تست نقشه در RTL، stateDescription و حذف متن‌های «تمرین/فعالیت» را assert می‌کند؛ suite همچنان ۲۰۴ تست است.
+- هیچ دادهٔ Progress، Activity ID، محتوای آموزشی یا منطق محاسبه تغییر نکرد.
 
 ## خلاصه‌سازی Home
 
