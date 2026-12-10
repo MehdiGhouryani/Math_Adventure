@@ -1,3 +1,18 @@
+## 2026-12-10 — Child-facing learning trail copy
+
+### Changed
+- Learning Trail now labels completed items as "games" in the child-facing summary and lesson row.
+- Removed the raw per-skill evidence count from learner-facing lesson rows; it was too technical for a first-grade student and could be mistaken for mastery.
+- Kept Skill Evidence, valid Attempts and derived counts in the internal model; no learning data or evidence calculation was removed.
+- Updated the Learning Trail design contract and existing Compose coverage verifies a lesson with evidence does not expose the technical phrase.
+
+### Preserved
+- Lesson status, completed-game counts, non-locking lesson exploration, recommendations, Pilot Pack, Room v5, Progress and Resume are unchanged.
+- Instrumentation suite remains exactly 204 tests.
+
+### Verification status
+- Contracts [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) and Android [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) were in progress at report time.
+
 ## 2026-12-10 — Compact Home rewards and accessible details
 
 ### Changed

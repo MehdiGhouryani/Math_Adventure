@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA فنی و UX:** `60a3965f0ae2b89243f6f25c40f812e5a8a231e8`
+**آخرین SHA فنی و UX:** `5417acc72014e70672190f1206145b0e0327f171`
 **آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
@@ -10,15 +10,17 @@
 
 ## آخرین وضعیت CI
 
-- Contracts برای SHA `60a3965...`: در حال اجرا؛ [Run 48617507159](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507159).
-- Android برای همان SHA: در حال اجرا؛ [Run 48617507047](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507047).
+- Contracts برای SHA `5417acc...`: در حال اجرا؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
+- Android برای همان SHA: در حال اجرا؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427).
 - کارت پاداش Home فشرده و بازشونده شده؛ test RTL/Font Scale=1.5 باز/بسته‌شدن جزئیات و semantics را بررسی می‌کند.
+- مسیر یادگیری تعداد «بازی» را نشان می‌دهد و عبارت خام Skill Evidence را از نمای کودک پنهان می‌کند؛ مدل داخلی حفظ شده است.
 - suite مورد انتظار Emulator دقیقاً ۲۰۴ تست است؛ Runner=۳۰۰۰ ثانیه و job=۱۱۰ دقیقه.
 - خروجی قبلی روی SHA `493d297...`، تست ۲۰۲ از ۲۰۴ را تا سقف ۲۴۰۰ ثانیه اجرا کرد و با exit 124 متوقف شد؛ assertion failure مشخصی در آن اجرا گزارش نشد. CI تازه باید مستقل ارزیابی شود.
 
 ## آخرین تغییر UX
 
 - صفحهٔ پایان درس خلوت و کودک‌فهم شد؛ شمار بازی‌ها، روایت/پرسش تأمل و نوار ثابت با CTA بعدی و بازگشت به خانه دارد.
+- شمارش مسیر یادگیری با واژهٔ «بازی» یکدست شد و شمار خام شواهد مهارت از ردیف‌های کودک حذف شد.
 - کارت پاداش Home اکنون در حالت خلاصه نمایش داده می‌شود؛ جزئیات مأموریت و نشان‌ها به‌درخواست باز می‌شوند.
 - تست پایان درس در ۳۲۰dp، RTL و فونت ۲ برابر بازنویسی شد.
 - یادداشت فنی دربارهٔ ذخیره‌شدن تلاش‌ها حذف شد؛ callback ثبت milestone حفظ است.

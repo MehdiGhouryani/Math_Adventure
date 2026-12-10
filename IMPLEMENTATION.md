@@ -3,8 +3,8 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶  
-> آخرین commit رابط و تست UX: `60a3965f0ae2b89243f6f25c40f812e5a8a231e8`  
-> آخرین commit فنی/قرارداد ایستا: `60a3965f0ae2b89243f6f25c40f812e5a8a231e8`  
+> آخرین commit رابط و تست UX: `5417acc72014e70672190f1206145b0e0327f171`  
+> آخرین commit فنی/قرارداد ایستا: `5417acc72014e70672190f1206145b0e0327f171`  
 > Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -44,14 +44,14 @@
 
 ## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA فنی:** `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`
+**آخرین SHA فنی:** `5417acc72014e70672190f1206145b0e0327f171`
 **آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **تغییر UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`؛ تغییر متنِ guard ایستا در commit بعدی ثبت شد.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
-| `60a3965f0ae2b89243f6f25c40f812e5a8a231e8` | Contracts / repository checks | **In progress**؛ [Run 48617507159](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507159) |
-| `60a3965f0ae2b89243f6f25c40f812e5a8a231e8` | Android pilot build | **In progress**؛ [Run 48617507047](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507047) |
+| `5417acc72014e70672190f1206145b0e0327f171` | Contracts / repository checks | **In progress**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) |
+| `5417acc72014e70672190f1206145b0e0327f171` | Android pilot build | **In progress**؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) |
 | `b8484fcb93302286f39c2ced18836ac6248e1b51` | Contracts / repository checks (docs-only) | **PASS**؛ [Run 48615609535](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615609535) |
 | `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8` | Contracts / repository checks | **FAIL**؛ guard ایستا هنوز متن قبلی CTA را لازم می‌دانست؛ کد UI/ثبت milestone علت نبود. کنترل در SHA بعدی اصلاح شد. |
 | `493d2975fc0d55727ec9445a2758c0aa6b9991db` | Contracts / repository checks | **PASS**؛ [Run 48601557617](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557617) |
@@ -443,6 +443,15 @@
 - تست صفحهٔ ۹۴ معادلهٔ Stage چهارم را به‌صورت scroll-aware می‌سنجد. تست تقارن صفحهٔ ۸۳ و شمارش صفحهٔ ۸۱ نیز تعداد انتخاب/برگ‌ها را مستقیماً assert می‌کنند تا state و evaluator قابل تشخیص باشند.
 - شمار instrumentation تغییر نکرده و ۱۹۸ است. نتیجهٔ این اصلاح‌ها تنها پس از Build، Contracts و اجرای موفق Emulator روی HEAD `abc838...` قابل تأیید است؛ Runهای `48601197545` و `48601197567` در آخرین snapshot هنوز Queued بودند.
 - هیچ Candidate آموزشی، Activity فعال، Pilot Pack، Room v5، Progress، Resume یا Release در این اصلاحات تغییر نکرده است.
+
+## 26. ساده‌سازی متن مسیر یادگیری کودک — ۱۰ دسامبر ۲۰۲۶
+
+- شمار تکمیل در `LearningTrailCard` و `LessonTrailRow` با واژهٔ قابل‌فهم‌تر «بازی» نمایش داده می‌شود؛ متن فنی «فعالیت» از این خلاصه حذف شد.
+- جملهٔ خام «برای n مهارت، نمونه پاسخ ثبت شده است» از ردیف کودک حذف شد تا شمار شواهد داخلی با مفهوم تسلط اشتباه نشود و بار خواندن کم بماند.
+- `skillsWithEvidence` و Attempt/SkillEvidence در مدل و محاسبه حذف نشده‌اند؛ فقط در نمای کودک نمایش داده نمی‌شوند. طراحی معماری مسیر یادگیری نیز با این مرز همگام شد.
+- تست Compose موجود در RTL/فونت ۱٫۵، درس دارای evidence را در مسیر فشرده می‌سازد و نبود متن خام شواهد را بررسی می‌کند. شمار suite همچنان ۲۰۴ است.
+- Pilot Pack، Activity IDها، پاسخ‌ها، ارزیابی، Room v5، Progress و Resume بدون تغییرند.
+- CI روی SHA `5417acc`: Contracts [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) و Android [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) در زمان ثبت در حال اجرا هستند.
 
 ## 25. خلاصه‌سازی کارت پاداش در Home — ۱۰ دسامبر ۲۰۲۶
 

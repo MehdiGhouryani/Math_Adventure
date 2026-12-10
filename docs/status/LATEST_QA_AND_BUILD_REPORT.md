@@ -1,14 +1,14 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA فنی و UX:** `60a3965f0ae2b89243f6f25c40f812e5a8a231e8`
+**آخرین SHA فنی و UX:** `5417acc72014e70672190f1206145b0e0327f171`
 **آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
-| [Contracts — Run 48617507159](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507159) روی SHA `60a3965...` | In progress |
-| [Android — Run 48617507047](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507047) روی SHA `60a3965...` | In progress |
+| [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | In progress |
+| [Android — Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...` | In progress |
 | [Contracts — Run 48617308747](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617308747) روی SHA `099eaca...` | **PASS**؛ قبل از اصلاح نهایی semantics |
 | [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | **PASS** |
 | [Contracts — Run 48615138897](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615138897) روی SHA `e77a0e9...` | FAIL فقط به‌علت guard ایستای متن قدیمی CTA؛ guard در commit بعدی هم‌راستا شد |
@@ -27,6 +27,12 @@
 - کارت پاداش در Home به حالت compact تغییر کرده است؛ شمار ستاره‌ها در نمای اولیه باقی می‌ماند و مأموریت/نشان‌ها با دکمهٔ «جزئیات» باز می‌شوند.
 - توضیح صفحه‌خوان در حالت بسته فقط خلاصهٔ ستاره‌ها و راه بازکردن جزئیات را اعلام می‌کند؛ در حالت باز، تمام جزئیات را می‌خواند.
 - تست RTL/Font Scale=1.5 حالت خلاصه/بازشده و stateDescription دکمه را بررسی می‌کند؛ تعداد تست‌ها همچنان ۲۰۴ است.
+
+## ساده‌سازی متن مسیر یادگیری
+
+- شمار تکمیل در کارت مسیر یادگیری با واژهٔ «بازی» نمایش داده می‌شود.
+- عبارت خام شمارش شواهد مهارت از ردیف‌های کودک حذف شد؛ مدل داخلی/دادهٔ Attempt و SkillEvidence حذف نشده است.
+- تست Compose در RTL یک Lesson دارای evidence را بررسی می‌کند و نبود این عبارت فنی را assert می‌کند؛ شمار suite ۲۰۴ باقی مانده است.
 
 ## اصلاح گیت Emulator
 
