@@ -307,24 +307,24 @@
 
 ### 15.1 وضعیت فعلی اجرای Emulator
 
-**Snapshot: ۱۰ دسامبر ۲۰۲۶ — پس از اصلاح چهار تست Compose بخش ۶**
+**Snapshot: ۱۰ دسامبر ۲۰۲۶ — آخرین اصلاحات instrumentation**
 
-- HEAD فعلی `main`: `2ec60dac4586bec37fbd1cc8b6d6648bae0beee2`. چهار فایل تست Preview بخش ۶ در commitهای `42949bdf`، `454aa5ed`، `e7b876a8` و `b073a775` اصلاح شدند؛ helper پیمایش شرطی `scrollIntoViewIfNeeded()` در commit `5777cadd` اضافه و در هر چهار تست استفاده شد. Validator ایستای دسترس‌پذیری در `b645eae0` نیز این تعامل‌ها را کنترل می‌کند.
-- Build اصلی Android برای SHA کد قبلی `8a402abe...` در Run [48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) موفق بود (JUnit، Lint، compile AndroidTest، APKهای Debug/Release، checksum و Room/KSP). اما Job Emulator همان Run **Failure** شد؛ بنابراین کل Android workflow موفق نیست.
-- Run `48584243130` تعداد دقیق ۱۹۸ تست را شروع و ۱۳ failure ثبت کرد. چهار failure مربوط به هر چهار Preview بخش ۶ بودند: تست‌ها `performScrollTo()` را پیش از کلیک دکمهٔ «ادامه ماجراجویی» اجرا می‌کردند، درحالی‌که این دکمه داخل `Scaffold.bottomBar` و بیرون از ناحیهٔ scroll قرار دارد. در stack trace این چهار مورد، خطای محتوایی یا پاسخ ریاضی گزارش نشد.
-- ۹ failure دیگر در همان Run در تست‌های قدیمی‌تر World 3/Section 14 رخ دادند (از جمله feedback پیدا نشده، شرط ادامهٔ مرحلهٔ فیزیکی برآورده‌نشده، asset پشتیبانی‌نشدهٔ `grid.point` و یک تست JUnit با امضای نامعتبر). این موارد بیرون از چهار Preview بخش ۶ هستند و نیازمند triage مستقل‌اند.
-- پس از اجرای تست‌ها، همان Run با `INSTRUMENTATION_ABORTED: System has crashed` پایان یافت و خلاصهٔ موفق `OK (198 tests)` تولید نکرد. در اجرای دیگری روی SHA `aa3b61fc...`، Emulator پس از چند بار `adb: device offline` و بازیابی، حدود تست ۳۴ مجدداً پیام System has crashed ثبت کرد: [Run 48590632130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590632130).
-- برای رفع خطای scroll، helper `scrollIntoViewIfNeeded()` ابتدا نمایش‌پذیری گره را بررسی می‌کند و فقط اگر خارج از viewport باشد `performScrollTo()` اجرا می‌کند؛ footer ثابت بدون scroll مستقیم کلیک می‌شود. این تغییر صرفاً در test source است و رفتار UI یا شرط‌های آموزشی را عوض نمی‌کند.
-- اجرای تازه روی SHA `2ec60dac...`: Android [Run 48599086786](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086786) و Contracts [Run 48599086682](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086682) در آخرین snapshot `in_progress` بودند.
-- suite دستگاه دقیقاً **۱۹۸ تست** باقی مانده است؛ هیچ تست حذف یا skip نشده. فقط گزارش `OK (198 tests)` همراه با Success در Job Emulator گیت را می‌بندد.
+- HEAD فعلی `main`: `abc8380057108e858ec12adace18dd57f3e63e50`. این commitها اصلاح‌های Renderer و تست‌های موجود World 3/Section 14 را ثبت کرده‌اند؛ SHA دقیق آخرین تغییرات را باید مبنای اجرای CI همان HEAD گرفت.
+- Run قبلی `48584243130` روی ۱۹۸ تست، ۱۳ failure ثبت کرد و در نهایت با `INSTRUMENTATION_ABORTED: System has crashed` پایان یافت. چهار failure اول مربوط به اسکرول اجباری روی footer ثابت تست‌های World 2 Section 6 بود؛ بقیه در تست‌های قدیمی World 3/Section 14 بودند.
+- اصلاح‌های ثبت‌شده در HEAD: renderer بومی `grid.point`؛ بستن متد تست مستقل صفحهٔ ۹۸؛ اسکرول معادلهٔ صفحهٔ ۹۴؛ جست‌وجوی substring در خلاصهٔ صفحه‌های ۸۷ و ۹۱؛ انتخاب پاسخ ۶ در تست صفحهٔ ۸۸؛ و assertهای تشخیصی تعداد خانه‌های آینه‌ای صفحهٔ ۸۳ و ۹ برگ صفحهٔ ۸۱.
+- `scripts/validate_android_foundation.py` وجود شاخهٔ `grid.point -> Canvas(modifier = modifier)` را کنترل می‌کند تا شناسهٔ داراییِ قابل‌استفاده بدون Renderer به کد برنگردد.
+- چهار تست بخش ۶ همچنان از helper `scrollIntoViewIfNeeded()` استفاده می‌کنند و footer ثابت را مستقیم کلیک می‌کنند. این اصلاح صرفاً در instrumentation source است.
+- اجرای Android main روی SHA `2ec60dac...` در Run [48599086786](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086786) PASS شد، اما Emulator همان اجرا در آخرین بررسی In progress بود و خلاصهٔ نهایی ۱۹۸ تست در دسترس نبود.
+- آخرین HEAD فعلی در Run Contracts [48601197567](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601197567) و Android [48601197545](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601197545) هنوز Queued است؛ هیچ نتیجهٔ PASS برای این HEAD اعلام نمی‌شود.
+- شمار exact instrumentation هنوز **۱۹۸ تست** است. فقط گزارش `OK (198 tests)` همراه با Success در Job Emulator گیت دستگاهی را می‌بندد؛ خطاها/Assertionها نباید حذف یا تضعیف شوند.
+
 ### 15.2 اولویت‌های اجرایی
 
-1. Runهای جدید `48599086786` و `48599086682` را روی SHA `2ec60dac...` بررسی کن؛ اول تأیید کن چهار تست بخش ۶ از خطای footer/scroll عبور می‌کنند، سپس شکست‌های قدیمی World 3 و crash زیرساخت Emulator را مستقل از آن‌ها triage کن. هیچ Assertion یا exact-count guard را برای سبز کردن CI حذف یا تضعیف نکن.
-2. پس از نتیجهٔ دستگاه، QA دستی روی دستگاه واقعی برای TalkBack، ترتیب فوکوس RTL، اندازهٔ هدف لمسی، Font Scale و Reduce Motion را برای چهار Preview انجام و نتیجه را ثبت کن. PASS شبیه‌ساز به‌تنهایی جای این بازبینی را نمی‌گیرد.
-3. PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ و راهنمای معلم را برای صفحات ۳۸، ۳۹ و ۴۲ تصویری تطبیق بده؛ به‌ویژه A4 درس باقی‌مانده (۲−۲=۰) به‌عنوان بسط محصولی، مثال‌های تألیفی الگو، و شبکه/پاسخ‌های تألیفی تقارن را با ادعای محتوای مستقیم کتاب یکی نکن.
-4. هر چهار Candidate بخش ۶ را جداگانه با آموزگار از نظر هدف، واژگان، دقت ریاضی، بار شناختی، Hint/Feedback و کاربردپذیری بازبینی کن؛ تصمیم و اصلاحات برای هر Candidate مستقل ثبت شود.
-5. تا بسته‌شدن منبع، آموزگار، دسترس‌پذیری و تصمیم Release، Candidateها Draft/QA-only بمانند و به Home، Pilot Pack، Attempt، Progress، Skill Evidence یا Mastery متصل نشوند. توسعهٔ پایه‌های ۲ تا ۶، Backend و تغییر غیرضروری Room schema خارج از این اولویت است.
-
+1. Contracts و Android main را روی HEAD `abc838...` اجرا و تأیید کن؛ بعد Job Emulator همان SHA را تا گزارش instrumentation کامل دنبال کن. در صورت شکست، گزارش جدید را با فهرست ۱۳ failure Run قبلی مقایسه کن و فقط ایرادهای باز را اصلاح کن.
+2. به‌ویژه assertهای تشخیصی صفحهٔ ۸۳ و ۸۱ باید نتیجهٔ واقعی شمارش سلول‌ها/برگ‌ها را روشن کنند؛ اگر تعداد کامل است اما Continue قفل می‌ماند، evaluator و state transition را اصلاح کن، نه اینکه assertion را حذف کنی.
+3. PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ و راهنمای معلم را برای صفحات ۳۸، ۳۹ و ۴۲ تصویری تطبیق بده. A4 درس باقی‌مانده (۲−۲=۰) بسط محصولی است؛ الگوها و شبکه‌های تقارن نیز مثال‌های تألیفی‌اند، نه رونویسی کتاب.
+4. QA عملی TalkBack، ترتیب فوکوس RTL، اندازهٔ هدف لمسی، Font Scale بزرگ، Reduce Motion و مشاهدهٔ کودک روی دستگاه واقعی را انجام بده؛ Validator استاتیک/Emulator جای این گیت‌ها را نمی‌گیرند.
+5. هر چهار Candidate را جداگانه با آموزگار بازبینی کن. تا تکمیل منبع، تأیید آموزشی، دسترس‌پذیری و تصمیم انتشار، هر چهار مورد Draft/QA-only بمانند.
 ### 15.3 مرز تغییر این commit
 
 - پس از ثبت چهار Preview بومی QA برای درس‌های ترکیب، برداشتن، الگو و تقارن در بخش‌های ۱۷ تا ۲۰، HEAD مستندات فعلی `10c845e6002712cb7dfea5b6bec6dbfedd1c9ddb` است. Contracts روی همین HEAD در Run `48584404984` موفق شده؛ Build اصلی Android روی SHA کد `8a402abe24e0942ac8d070273804d075270fd486` در Run `48584243130` موفق است، اما Emulator با ۱۹۸ تست در آخرین snapshot هنوز `in_progress` است.
@@ -438,3 +438,11 @@
 - suite همچنان دقیقاً ۱۹۸ تست دارد. تغییر فقط در test source و Validator است؛ UI، Candidateها، StageMap، Pilot Pack و داده‌های Runtime تغییر نکرده‌اند.
 - Build/Contracts روی SHA `2ec60dac4586bec37fbd1cc8b6d6648bae0beee2` در Runهای `48599086786` و `48599086682` در آخرین بررسی در حال اجرا بودند؛ نتیجهٔ Emulator پس از اصلاح هنوز تأیید نشده است.
 - failureهای دیگر Run قبلی (World 3/Section 14) و crash خود Android System در Emulator جدا از این اصلاح باقی می‌مانند و نباید به‌عنوان شکست چهار درس بخش ۶ تفسیر شوند.
+## ۲۳. اصلاح‌های تکمیلی QA برای تست‌های قدیمی World 3 و Section 14 — ۱۰ دسامبر ۲۰۲۶
+
+- Run `48584243130` ۱۳ failure ثبت کرده بود. پس از اصلاح چهار failure اسکرول Section 6، ۹ مورد باقی‌مانده در تست‌های قدیمی شناسایی شدند؛ بخش مهمی از علت‌ها، selector ناقص، شرط مرحلهٔ دیجیتالِ تکمیل‌نشده، امضای نامعتبر متد JUnit و Renderer نداشتن asset بودند.
+- `CountingObjectToken` اکنون `grid.point` را با Canvas رسم می‌کند؛ Validator Foundation وجود همین Renderer را enforce می‌کند. تست صفحهٔ ۹۴ سه‌قاب دیگر نباید به خطای `Unsupported counting object asset` برخورد کند.
+- تست‌های صفحهٔ ۹۸ اکنون دو متد مستقل دارند؛ تست صفحهٔ ۸۸ پاسخ A4 یعنی ۶ را پیش از تکمیل گیت نوشتن فیزیکی انتخاب می‌کند؛ تست‌های صفحهٔ ۸۷ و ۹۱ از substring برای متن‌های داخل کارت استفاده می‌کنند.
+- تست صفحهٔ ۹۴ معادلهٔ Stage چهارم را به‌صورت scroll-aware می‌سنجد. تست تقارن صفحهٔ ۸۳ و شمارش صفحهٔ ۸۱ نیز تعداد انتخاب/برگ‌ها را مستقیماً assert می‌کنند تا state و evaluator قابل تشخیص باشند.
+- شمار instrumentation تغییر نکرده و ۱۹۸ است. نتیجهٔ این اصلاح‌ها تنها پس از Build، Contracts و اجرای موفق Emulator روی HEAD `abc838...` قابل تأیید است؛ Runهای `48601197545` و `48601197567` در آخرین snapshot هنوز Queued بودند.
+- هیچ Candidate آموزشی، Activity فعال، Pilot Pack، Room v5، Progress، Resume یا Release در این اصلاحات تغییر نکرده است.
