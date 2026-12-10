@@ -695,3 +695,19 @@
 - Refined p106 as the Section16 context-only opening board according to the official book-level teaching framework. The specific schoolyard queue scene remains a secondary description and is not treated as visually verified C105 1405 content.
 - The publicly linked 126.Roshd archive was not used for p106–p112 source trace: the accessible first-part PDF identifies a second printing from 1391, and the linked 106–135 file could not be retrieved in this review.
 - No p106 printable, Activity, StageMap, Runtime, Pilot Pack or Release content was created or changed.
+
+## 2026-12-10 — World 2 Section 6 native QA preview: removal and remaining
+
+### Added
+- Added a seven-stage Compose QA-only preview for g1-world2-remove-001, reusing the existing RemoveObjectsBoard rather than introducing a new renderer or persistence contract.
+- Added Compose instrumentation coverage for the story, offline physical manipulation, all four removal contexts (5−2, 4−1, 3−2, 2−2), two levels of hint and evidence review.
+- Added scripts/validate_native_world2_section06_remove_preview.py to Contracts CI. It checks StageMap/Candidate links, arithmetic, page-level source trace, the empty-set caveat and active Pilot Pack isolation.
+- Added an internal-only navigation route. It is not linked from Home or the learner curriculum map.
+- Added optional object naming to RemoveObjectsBoard; the default remains “مهره” so existing previews keep their previous labels.
+- Increased the exact Android instrumentation suite guard from 195 to 196 tests.
+
+### Preserved
+- The physical hands-on stage remains offline and does not create an Attempt.
+- The A2 stage stays verbal/object-based; the formal subtraction symbol/algorithm is not introduced by this preview.
+- A4’s 2−2 example is explicitly marked as a product extension for representing the empty set, not as direct textbook instruction of zero on printed pages 38 or 40.
+- All Section 6 Candidates remain Draft and outside the active Pilot Pack. Release v0.37, active activity IDs, Room v5, Progress and Resume are unchanged.
