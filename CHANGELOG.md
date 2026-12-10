@@ -1,3 +1,17 @@
+## 2026-12-10 — Native QA preview برای ترکیب گروه‌ها در World 2
+
+### Added
+- پیش‌نمایش مستقل Compose هفت‌مرحله‌ای برای درس Draft `g1-world2-combine-001` در فایل `World2CombineVerticalSliceScreen.kt`؛ شامل داستان اردوگاه، دست‌ورزی واقعی، برد ترکیب مهره، تشخیص StoryChoice، تمرین هدایت‌شده با دو Hint و مرور شواهد.
+- Route داخلی QA با شناسهٔ `WORLD2_COMBINE_VERTICAL_SLICE`؛ بدون CTA در Home یا نقشهٔ دانش‌آموز.
+- تست Compose سرتاسری هفت مرحله و Validator مستقل که Candidate/StageMap/Source Trace، محاسبهٔ جمع دو گروه، تفکیک مراحل فیزیکی و عدم نشت به Pilot Pack را کنترل می‌کند.
+- exact-count guard مجموعهٔ Android instrumentation از ۱۹۴ به ۱۹۵ به‌روزرسانی شد.
+
+### Preserved
+- مرحله‌های فیزیکی بدون Attempt دیجیتال باقی ماندند؛ هیچ Room/Progress/Resume/Skill Evidence تولید نمی‌شود.
+- چهار Activity Candidate و StageMap هفت‌مرحله‌ای موجود دست‌نخورده‌اند و Draft-only باقی می‌مانند.
+- Pilot Pack جهان اول، ۴۱ Activity فعال، Room v5 و Release فعلی تغییر نکردند.
+- Contracts روی SHA `b59ed7649b13e4f534e5cf8153da0e2c6ff0bd4f` موفق شد. اولین Android compile روی همان SHA import غیرضروری `mergeDescendants` را گزارش کرد؛ import حذف شده است. اعتبارسنجی/ساخت تازه روی SHA `4641c4dda9e18f8971555e0ef356d34d2131019d` در GitHub Actions در صف اجرا قرار گرفت و هنوز نتیجهٔ نهایی ثبت نشده است.
+
 ## 2026-12-10 — Home accessibility hardening
 
 ### Added
