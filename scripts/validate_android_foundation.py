@@ -398,7 +398,7 @@ pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/Pilo
 pause_screen = pilot_ui
 if 'PrimaryAction("ادامهٔ بازی", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
     raise SystemExit("FAIL: resume control must synchronize the Compose pause state with the ViewModel")
-for token in ('"بازی بعدی"', '"بازی متوقف شده است"', '"مرور بازی · $stageTitleFa"'):
+for token in ('"بازی بعدی"', '"بازی متوقف شده است"', '"مرور بازی · $stageTitleFa"', '"مرور یادگیری"', 'stage?.completionMode == "evidence_summary" -> "مرور یادگیری"'):
     if token not in pilot_ui:
         raise SystemExit(f"FAIL: child-facing game copy is missing {token}")
 review_library_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/ReviewLibraryScreen.kt")
