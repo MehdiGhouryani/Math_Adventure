@@ -1745,7 +1745,7 @@ class DomainActivityBoardsTest {
             .assert(hasStateDescription("جزئیات باز است"))
             .assertExists()
         composeRule.onNodeWithText("سه قدم نخست").assertExists()
-        composeRule.onNodeWithText("سه فعالیت متفاوت را کامل کردی؛ آفرین!").assertExists()
+        composeRule.onNodeWithText("سه بازی متفاوت را کامل کردی؛ آفرین!").assertExists()
         composeRule.onNodeWithText("مجموعهٔ نشان‌ها").assertExists()
         composeRule.onNodeWithText("باغ شمارش").assertExists()
         composeRule.onNodeWithContentDescription(
@@ -2176,7 +2176,7 @@ class DomainActivityBoardsTest {
                 status = if (number == 2) LessonTrailStatus.CURRENT else LessonTrailStatus.UPCOMING,
                 completedActivityCount = 0,
                 totalActivityCount = 5,
-                skillsWithEvidence = 0,
+                skillsWithEvidence = if (number == 2) 1 else 0,
                 totalSkillCount = 1,
             )
         }
@@ -2204,6 +2204,7 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("مسیر یادگیری").assertExists()
         composeRule.onNodeWithText("درس شماره ۲").assertExists()
+        composeRule.onAllNodesWithText("نمونه پاسخ", substring = true).assertCountEquals(0)
         composeRule.onAllNodesWithText("درس شماره ۷").assertCountEquals(0)
         composeRule.onNode(
             hasContentDescription("نمایش همه درس‌ها") and hasStateDescription("فهرست درس‌ها بسته است"),
