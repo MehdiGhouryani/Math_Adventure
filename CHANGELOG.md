@@ -1,3 +1,18 @@
+## 2026-12-10 — Review Library child-facing copy
+
+### Changed
+- Replaced the remaining child-facing "تمرین" labels in the Review Library with "بازی" for the mascot description, explanation, empty state, lesson count and row label.
+- Expanded the existing RTL Compose test to cover both the empty state and a populated lesson card, including the selection callback.
+- Added static contract checks rejecting the old exercise wording in the Review Library.
+
+### Preserved
+- Review routing and selection still use the same ActivityTask and callback.
+- No learning state, activity identity, content, answers, Progress, Resume, Pilot Pack v0.37 or Room v5 changed.
+- Instrumentation remains exactly 204 tests; the existing test was expanded in place.
+
+### Verification status
+- Android [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) and Contracts [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) are running on test SHA `3c78aeb...`; the newer static guard `c85e06a...` needs its own Contracts result.
+
 ## 2026-12-10 — Child-facing Pilot Activity copy
 
 ### Changed
