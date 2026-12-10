@@ -1,6 +1,6 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA UX/guard:** `e183a749e779a863641a05a32446cd08935573da`
+**آخرین SHA UX/guard:** `e5338e90373d75dacc58b47bbdd0dccbf3c5b84b`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
@@ -38,7 +38,8 @@
 - متن مأموریت سه‌گانه، توضیح نشان پایان درس و توضیح پیشرفت Home از «فعالیت» به «بازی» تغییر کردند.
 - CompletionScreen شمار پاسخ‌های درست را ساده‌تر نشان می‌دهد و caveat فنی Mastery به توضیح کوتاه و قابل‌فهم همان نوبت تبدیل شد.
 - تست‌های Home و Review در همان متدهای موجود تقویت شدند؛ suite دقیقاً ۲۰۴ تست باقی مانده است. Review در ۳۲۰dp/RTL/فونت ۱٫۵ و با هدف لمس ۴۸dp آزموده می‌شود.
-- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` **PASS** شد. Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020): JUnit دامنه PASS و Lint در حال اجراست. Contracts تازه [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) روی docs HEAD `5ccd12b...` در حال اجراست.
+- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی guard `e183a74...` **PASS** شد. Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020): JUnit دامنه PASS و Lint در حال اجراست.
+- Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) به‌علت اشتباه در substring guard حالت خالی Home شکست خورد؛ متن UI مشکل نداشت. این guard در `e5338e9...` با رشتهٔ واقعی «به‌زودی بازی‌های...» اصلاح شد؛ اجرای Contracts روی HEAD جدید هنوز لازم است.
 
 ## زبان کودک‌محور کتابخانهٔ مرور
 
