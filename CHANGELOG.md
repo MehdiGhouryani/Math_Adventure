@@ -11,7 +11,9 @@
 - Instrumentation remains exactly 204 tests; the existing test was expanded in place.
 
 ### Verification status
-- Android [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) and Contracts [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) are running on test SHA `3c78aeb...`; the newer static guard `c85e06a...` needs its own Contracts result.
+- Contracts [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** on test SHA `3c78aeb...`.
+- Android [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) is still running on that SHA; domain JUnit passed and Android Lint is in progress.
+- The newer static guard `c85e06a...` is covered by Contracts [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193), queued on the docs/guard head at the time of this snapshot.
 
 ## 2026-12-10 — Child-facing Pilot Activity copy
 
