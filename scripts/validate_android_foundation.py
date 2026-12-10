@@ -470,7 +470,7 @@ for token in ("recordLessonStageMilestone", "getLessonStageMilestone", "lesson_s
 if "lessonStoryAndEvidenceMilestonesSurviveDatabaseReopenWithoutCreatingAttempts" not in review_instrumentation:
     raise SystemExit("FAIL: lesson-stage milestone persistence regression test is missing")
 app_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt") + read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
-for token in ("شروع بازی!", "شواهد را دیدم؛ ادامهٔ ماجراجویی", "recordLessonStageMilestone"):
+for token in ("شروع بازی!", "بریم بازی بعدی!", "recordLessonStageMilestone"):
     if token not in app_ui:
         raise SystemExit(f"FAIL: lesson stage milestone UI wiring missing {token}")
 
