@@ -1,16 +1,18 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA UX/guard:** `c85e06a4e0fd113cb29e13eefe4a4385e1f2cb38`
+**آخرین SHA UX/guard:** `e183a749e779a863641a05a32446cd08935573da`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
+| [Contracts — Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` | In progress؛ گاردهای جدید Home، مأموریت، نشان و خلاصهٔ پایان مسیر نیز در همین اجرا بررسی می‌شوند. |
 | [Contracts — Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) روی SHA `c85e06a...` | **PASS**؛ static guard صفحهٔ بازی و کتابخانهٔ مرور را ارزیابی کرده است. |
 | [Contracts — Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) روی docs HEAD `0b75bd2...` | **PASS**؛ snapshot مستندات اجرایی و guard را نیز بررسی کرده است. |
 | [Contracts — Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) روی SHA `3c78aeb...` | **PASS**؛ تست RTL حالت خالی/دارای بازی با این Run پوشش داده شده؛ validator جدید `c85e06a` در آن SHA نبود. |
 | [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | **PASS** |
+| [Android — Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی test SHA `4dc5009...` | In progress؛ Android environment آماده شده؛ Gradle در حال شروع است؛ JUnit، Lint، Compose tests و APKها هنوز نتیجه ندارند. |
 | [Android — Run 48626555778](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555778) روی SHA `c85e06a...` | In progress؛ JUnit دامنه PASS؛ Android Lint در حال اجراست؛ Compose test compile، APK و Emulator هنوز نتیجه ندارند. |
 | [Android — Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) روی SHA تست Review Library `3c78aeb...` | In progress؛ JUnit دامنه و مرحلهٔ محیط موفق شده‌اند؛ Android Lint در حال اجراست؛ Compose test compile و APK هنوز تأیید نشده. |
 | [Android — Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555) روی کد UX صفحهٔ بازی `cc8912e...` | In progress؛ JUnit دامنه در حال اجراست |
@@ -28,6 +30,14 @@
 - دکمهٔ اصلی `بریم بازی بعدی!` و دکمهٔ «بازگشت به خانه» در نوار ثابت پایین قرار گرفتند.
 - callback قبلی همچنان milestone مرحلهٔ `learning_evidence` را ثبت می‌کند؛ منطق Session، Progress و Room تغییر نکرد.
 - تست Compose صفحه در ۳۲۰dp، RTL و Font Scale=2.0، متن تأمل و دسترسی مستقیم به هر دو اقدام پایین صفحه را بررسی می‌کند.
+
+## یکدست‌سازی Home، مأموریت‌ها و پایان مسیر
+
+- Home: «انتخاب بازی»، «بازی دوباره» و متن حالت خالی با زبان یکدست بازی هماهنگ شدند.
+- متن مأموریت سه‌گانه، توضیح نشان پایان درس و توضیح پیشرفت Home از «فعالیت» به «بازی» تغییر کردند.
+- CompletionScreen شمار پاسخ‌های درست را ساده‌تر نشان می‌دهد و caveat فنی Mastery به توضیح کوتاه و قابل‌فهم همان نوبت تبدیل شد.
+- تست‌های Home و Review در همان متدهای موجود تقویت شدند؛ suite دقیقاً ۲۰۴ تست باقی مانده است. Review در ۳۲۰dp/RTL/فونت ۱٫۵ و با هدف لمس ۴۸dp آزموده می‌شود.
+- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) و Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) برای نسخهٔ جدید در حال اجرا هستند.
 
 ## زبان کودک‌محور کتابخانهٔ مرور
 
