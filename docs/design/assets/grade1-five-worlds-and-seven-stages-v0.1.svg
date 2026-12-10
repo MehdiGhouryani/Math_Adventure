@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260" role="img" aria-labelledby="title desc">
+  <title id="title">نقشهٔ دیداری ریاضی پایهٔ اول؛ پنج جهان و هفت مرحله</title>
+  <desc id="desc">پنج جهان آموزشی پایهٔ اول و الگوی هفت‌مرحله‌ای هر درس. وضعیت محتوا پیش‌نویس و نیازمند بازبینی آموزگار است.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#263B3A" flood-opacity=".08"/>
+    </filter>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8F1EE"/><stop offset="1" stop-color="#EAF4FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1800" height="1260" fill="#FFF8EE"/>
+  <circle cx="170" cy="135" r="95" fill="#E6F4E8" opacity=".8"/>
+  <circle cx="1645" cy="160" r="115" fill="#FFF0D8" opacity=".85"/>
+  <rect x="70" y="46" width="1660" height="116" rx="32" fill="url(#header)"/>
+  <text x="900" y="101" font-family="Vazirmatn, Tahoma, sans-serif" font-size="38" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">ماجراجویی ریاضی پایهٔ اول</text>
+  <text x="900" y="138" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" text-anchor="middle" fill="#263B3A" direction="rtl">نقشهٔ مفهومی ۵ جهان، ۲۵ بخش و مسیر ۷ مرحله‌ای هر درس</text>
+  <text x="900" y="215" font-family="Vazirmatn, Tahoma, sans-serif" font-size="26" font-weight="800" text-anchor="middle" fill="#263B3A" direction="rtl">۵ جهان یادگیری؛ از دست‌ورزی تا حل مسئله</text>
+  <g filter="url(#shadow)">
+    <rect x="1390" y="250" width="300" height="315" rx="26" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <path d="M1416 250 H1664 Q1690 250 1690 276 V316 H1390 V276 Q1390 250 1416 250Z" fill="#4FAD78"/>
+    <text x="1540" y="294" font-size="30" text-anchor="middle">🌱</text>
+    <text x="1540" y="358" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">باغ شمارش</text>
+    <text x="1540" y="390" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#5F6C69" direction="rtl">بخش‌های ۱ تا ۵</text>
+    <text x="1540" y="433" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">شمارش، الگو، شکل و</text>
+    <text x="1540" y="461" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">ترکیب و برداشتن تا ۵</text>
+    <rect x="1420" y="490" width="240" height="42" rx="18" fill="#E6F4E8"/>
+    <text x="1540" y="518" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#124F4B" direction="rtl">پیش‌نویس اجرایی</text>
+
+    <rect x="1070" y="250" width="300" height="315" rx="26" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <path d="M1096 250 H1344 Q1370 250 1370 276 V316 H1070 V276 Q1070 250 1096 250Z" fill="#5C9FC5"/>
+    <text x="1220" y="294" font-size="30" text-anchor="middle">⛺</text>
+    <text x="1220" y="358" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">اردوگاه عددها</text>
+    <text x="1220" y="390" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#5F6C69" direction="rtl">بخش‌های ۶ تا ۱۰</text>
+    <text x="1220" y="433" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">مدل عینی، رقم‌های ۱ تا ۷،</text>
+    <text x="1220" y="461" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">صفر و مقایسه</text>
+    <rect x="1100" y="490" width="240" height="42" rx="18" fill="#EAF4FC"/>
+    <text x="1220" y="518" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#245B78" direction="rtl">در صف تولید</text>
+
+    <rect x="750" y="250" width="300" height="315" rx="26" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <path d="M776 250 H1024 Q1050 250 1050 276 V316 H750 V276 Q750 250 776 250Z" fill="#8A78C5"/>
+    <text x="900" y="294" font-size="30" text-anchor="middle">🏙️</text>
+    <text x="900" y="358" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">شهر نشانه‌ها</text>
+    <text x="900" y="390" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#5F6C69" direction="rtl">بخش‌های ۱۱ تا ۱۵</text>
+    <text x="900" y="433" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">برابری، مقایسه، + و −،</text>
+    <text x="900" y="461" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">عددهای ۸ تا ۱۰ و ده‌تایی</text>
+    <rect x="780" y="490" width="240" height="42" rx="18" fill="#F1EDFC"/>
+    <text x="900" y="518" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#5B4C91" direction="rtl">در صف تولید</text>
+
+    <rect x="430" y="250" width="300" height="315" rx="26" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <path d="M456 250 H704 Q730 250 730 276 V316 H430 V276 Q430 250 456 250Z" fill="#D89A43"/>
+    <text x="580" y="294" font-size="30" text-anchor="middle">🏝️</text>
+    <text x="580" y="358" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">جزیرهٔ ده‌تایی‌ها</text>
+    <text x="580" y="390" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#5F6C69" direction="rtl">بخش‌های ۱۶ تا ۲۰</text>
+    <text x="580" y="433" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">عددهای ۱۱ تا ۹۹،</text>
+    <text x="580" y="461" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">ده‌تایی/یکی و شمارش گروهی</text>
+    <rect x="460" y="490" width="240" height="42" rx="18" fill="#FFF0D8"/>
+    <text x="580" y="518" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#86571C" direction="rtl">در صف تولید</text>
+
+    <rect x="110" y="250" width="300" height="315" rx="26" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <path d="M136 250 H384 Q410 250 410 276 V316 H110 V276 Q110 250 136 250Z" fill="#547FB6"/>
+    <text x="260" y="294" font-size="30" text-anchor="middle">🧭</text>
+    <text x="260" y="358" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">سرزمین مسئله‌ها</text>
+    <text x="260" y="390" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#5F6C69" direction="rtl">بخش‌های ۲۱ تا ۲۵</text>
+    <text x="260" y="433" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">شمارش تا ۱۰۰، زمان،</text>
+    <text x="260" y="461" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">اندازه‌گیری و حل مسئله</text>
+    <rect x="140" y="490" width="240" height="42" rx="18" fill="#EAF4FC"/>
+    <text x="260" y="518" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#245B78" direction="rtl">در صف تولید</text>
+  </g>
+
+  <rect x="110" y="592" width="1580" height="82" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+  <text x="900" y="625" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">خط مبنای واقعی محتوا</text>
+  <text x="900" y="653" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#263B3A" direction="rtl">۷ درس · ۴۱ فعالیت · ۴۹ رکورد مرحله · ۱۸ مهارت دارای فعالیت پیش‌نویس از ۵۲ مهارت · تأیید آموزشی: صفر</text>
+
+  <text x="900" y="730" font-family="Vazirmatn, Tahoma, sans-serif" font-size="27" font-weight="800" text-anchor="middle" fill="#263B3A" direction="rtl">هر درس، یک ماجراجویی هفت‌مرحله‌ای</text>
+  <path d="M1540 885 H120" stroke="#D8E6DF" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#FFF8EE" stroke="#13756F" stroke-width="4">
+    <circle cx="1540" cy="885" r="11"/><circle cx="1300" cy="885" r="11"/><circle cx="1060" cy="885" r="11"/>
+    <circle cx="820" cy="885" r="11"/><circle cx="580" cy="885" r="11"/><circle cx="340" cy="885" r="11"/><circle cx="120" cy="885" r="11"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1440" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="1540" y="830" font-size="34" text-anchor="middle">📖</text>
+    <text x="1540" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۱. داستان</text>
+    <text x="1540" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">صحنه و پرسش کوتاه</text>
+
+    <rect x="1200" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="1300" y="830" font-size="34" text-anchor="middle">🧩</text>
+    <text x="1300" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۲. دست‌ورزی</text>
+    <text x="1300" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">اشیای واقعی</text>
+
+    <rect x="960" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="1060" y="830" font-size="34" text-anchor="middle">🟦</text>
+    <text x="1060" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۳. مدل تصویری</text>
+    <text x="1060" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">قاب، مهره، محور</text>
+
+    <rect x="720" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="820" y="830" font-size="34" text-anchor="middle">🔣</text>
+    <text x="820" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۴. نماد</text>
+    <text x="820" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">واژه و نشانه</text>
+
+    <rect x="480" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="580" y="830" font-size="34" text-anchor="middle">🎯</text>
+    <text x="580" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۵. تمرین</text>
+    <text x="580" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">یک پرسش و راهنما</text>
+
+    <rect x="240" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="340" y="830" font-size="34" text-anchor="middle">🚀</text>
+    <text x="340" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۶. انتقال</text>
+    <text x="340" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">زمینه‌ای تازه</text>
+
+    <rect x="20" y="772" width="200" height="230" rx="24" fill="#FFFEFB" stroke="#E9E2D6" stroke-width="2"/>
+    <text x="120" y="830" font-size="34" text-anchor="middle">🏅</text>
+    <text x="120" y="875" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="#124F4B" direction="rtl">۷. بازتاب</text>
+    <text x="120" y="913" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" text-anchor="middle" fill="#5F6C69" direction="rtl">شاهد یادگیری</text>
+  </g>
+
+  <rect x="110" y="1050" width="1580" height="130" rx="24" fill="#FFF0D8" stroke="#F4A747" stroke-width="2"/>
+  <text x="900" y="1098" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#86571C" direction="rtl">قاعدهٔ مهم</text>
+  <text x="900" y="1136" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" text-anchor="middle" fill="#263B3A" direction="rtl">این تصویر، نقشهٔ طراحی است نه اعلام تکمیل یا تأیید آموزشی. همهٔ محتوا باید با منبع رسمی و آموزگار بازبینی شود.</text>
+  <text x="900" y="1165" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" text-anchor="middle" fill="#5F6C69" direction="rtl">تمرین فیزیکی واقعی جایگزین‌پذیر با لمس صفحه نیست؛ رنگ باید همراه با شکل، نام و توضیح دسترس‌پذیر باشد.</text>
+</svg>
