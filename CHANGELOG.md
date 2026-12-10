@@ -13,7 +13,8 @@
 
 ### Verification status
 - Contracts [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237) **PASS** on guard SHA `148d717...`.
-- Android [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383): domain JUnit passed; Android Lint is in progress.
+- Android [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) **Android main PASS**: domain JUnit, Lint, Compose test compilation, debug/unsigned release APK build, SHA-256, upload and Room KSP registration passed; Emulator has started and is installing packages.
+- Contracts [Run 48635034519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48635034519) **PASS** on the synchronized documentation commit.
 - Earlier Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) main job **PASS**; its separate Emulator job is still running.
 
 ## 2026-12-10 — Stage progress accessibility and child-facing copy

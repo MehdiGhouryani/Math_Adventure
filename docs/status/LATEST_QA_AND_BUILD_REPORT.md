@@ -10,7 +10,7 @@
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
 | [Contracts — Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237) روی SHA `148d717...` | **PASS**؛ guard متن خنثی گام‌های بدون امتیاز را نیز بررسی کرد. |
-| [Android — Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) روی SHA `148d717...` | In progress؛ environment و JUnit دامنه PASS؛ Lint در حال اجرا؛ Compose compile/APK/Emulator pending. |
+| [Android — Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) روی SHA `148d717...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق؛ Emulator job در حال نصب پکیج‌هاست. |
 | [Android — Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) روی SHA `7cbeab7...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق. Emulator job در اجرای instrumentation است. |
 | [Android — Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی SHA تست UX قبلی `4dc5009...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، Debug/unsigned Release APK، SHA-256 و Upload موفق؛ Emulator هنوز در اجرای instrumentation است. |
 | [Contracts — Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851) روی docs HEAD `b731051...` | **PASS**؛ گزارش‌ها و مستندات اجرایی همگام‌شده را بررسی کرد. |
@@ -24,7 +24,7 @@
 - گام‌های بدون امتیاز با متن خنثی توصیف می‌شوند؛ صفحه‌خوان ادعا نمی‌کند کار فیزیکی یا آشنایی انجام شده، چون برای آن‌ها شاهد دیجیتال وجود ندارد.
 - عنوان مرحلهٔ مرور در Header صفحهٔ Pilot هم با همین متن همگام است.
 - تست Compose موجود در RTL گسترش یافت؛ suite دقیقاً ۲۰۴ تست باقی مانده است.
-- Contracts [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237) روی guard نهایی **PASS**؛ Android [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) JUnit دامنه PASS و Lint در حال اجراست. Android روی SHA قبلی [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) Main PASS دارد؛ Emulator آن هنوز در instrumentation است.
+- Contracts [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237) روی guard نهایی **PASS**؛ Contracts روی گزارش‌های sync‌شده [Run 48635034519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48635034519) نیز **PASS** شد. Android [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) Main PASS است؛ Emulator در نصب پکیج‌هاست.
 
 ## اصلاح UX ثبت‌شده
 
