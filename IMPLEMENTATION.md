@@ -45,12 +45,14 @@
 ## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
 
 **آخرین SHA فنی:** `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`
+**آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **تغییر UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`؛ تغییر متنِ guard ایستا در commit بعدی ثبت شد.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
-| `3bcaa36d9271a1c12d2ee6e192012c9915b26b09` | Contracts / repository checks | **In progress**؛ [Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) |
-| `3bcaa36d9271a1c12d2ee6e192012c9915b26b09` | Android pilot build | **In progress**؛ [Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) |
+| `3bcaa36d9271a1c12d2ee6e192012c9915b26b09` | Contracts / repository checks | **PASS**؛ [Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) |
+| `3bcaa36d9271a1c12d2ee6e192012c9915b26b09` | Android pilot build | **In progress**؛ Domain/JUnit **PASS**؛ Android Lint در حال اجرا؛ [Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) |
+| `b8484fcb93302286f39c2ced18836ac6248e1b51` | Contracts / repository checks (docs-only) | **PASS**؛ [Run 48615609535](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615609535) |
 | `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8` | Contracts / repository checks | **FAIL**؛ guard ایستا هنوز متن قبلی CTA را لازم می‌دانست؛ کد UI/ثبت milestone علت نبود. کنترل در SHA بعدی اصلاح شد. |
 | `493d2975fc0d55727ec9445a2758c0aa6b9991db` | Contracts / repository checks | **PASS**؛ [Run 48601557617](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557617) |
 | `493d2975fc0d55727ec9445a2758c0aa6b9991db` | Android pilot build | **FAIL**؛ job اصلی Android موفق؛ Emulator با exit 124 در ۲۰۲ از ۲۰۴ تست و پس از سقف ۲۴۰۰ ثانیه متوقف شد. در لاگ، شکست Assertion ثبت نشده بود. [Run 48601557598](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557598) |
@@ -140,6 +142,7 @@
 
 | تاریخ | تغییر/تصمیم | شاهد | وضعیت |
 |---|---|---|---|
+| 2026-12-10 | Contracts و static guards برای UX اصلاح‌شده PASS شدند | [Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) و [Run 48615609535](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615609535) | PASS؛ Android build و Emulator همچنان باز |
 | 2026-12-10 | ساده‌سازی پایان درس، CTA ثابت، تست ۳۲۰dp/RTL/فونت ۲ برابر؛ همگام‌سازی Runner با ۲۰۴ تست | UI/test: `e77a0e9`؛ guard: `3bcaa36`؛ [Contracts 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608)، [Android 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) | CI در حال اجرا؛ TalkBack و کاربر واقعی باز |
 | 2026-12-09 | پیاده‌سازی چهار Native QA preview برای صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن؛ Validator و مستندات تحویل به‌روز شدند | کد اجراشده: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`; Contracts #1007 PASS؛ Android main #1007 PASS؛ Emulator instrumentation در حال اجرا | بستن Emulator و سپس Source Trace رسمی/تأیید آموزگار برای صفحات ۹۳–۹۸ و ادامه Section15 |
 
