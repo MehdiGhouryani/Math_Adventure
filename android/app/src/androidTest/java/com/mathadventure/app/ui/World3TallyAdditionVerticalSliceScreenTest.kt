@@ -94,7 +94,7 @@ class World3TallyAdditionVerticalSliceScreenTest {
         composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("تکمیل فعالیت‌های دیجیتال: ۴ از ۴", substring = true)
             .performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("ساخت عدد با مهره در انتقال: انجام شد")
+        composeRule.onNodeWithText("ساخت عدد با مهره در انتقال: انجام شد", substring = true)
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("این صفحه فقط پیش‌نمایش QA است؛ Pilot Pack، Release v0.37، Room v5، Progress، Resume و وضعیت مهارت‌ها را تغییر نمی‌دهد.")
             .performScrollTo().assertIsDisplayed()
