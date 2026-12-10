@@ -3,14 +3,14 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶  
-> آخرین commit کد/تست: `d09b20bce2ed32a363490f64423c5208fcad839a` (تست Home در ۳۲۰dp/RTL/Font Scale=2 و حذف ستارهٔ تزئینی از semantics؛ بدون تغییر Pilot/Runtime)  
-> HEAD شاخهٔ `main`: `d09b20bce2ed32a363490f64423c5208fcad839a` (تغییر فنی UI و تست؛ CI در حال اجرا)  
-> خط مبنای Pilot/Runtime: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`  
+> آخرین commit رابط و تست UX: `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`  
+> آخرین commit فنی/قرارداد ایستا: `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`  
+> Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
 این فایل مرجع اجرایی روزانه است. برای دانستن «الان کجاییم؟»، «چه چیزی مهم‌تر است؟»، «چه چیزی ممنوع است؟» و «کار بعدی چیست؟» ابتدا همین فایل را بخوان. اسناد فنی/آموزشی پایین‌دست جزئیات تخصصی را نگه می‌دارند؛ وضعیت جاری و اولویت اجرا را از این فایل بگیر.
 
-**یادداشت وضعیت:** بخش‌های ۱۰ تا ۱۴ سوابق مرحله‌ای‌اند؛ برای وضعیت جاری و ترتیب اقدام، بخش ۱۵ را مرجع بگیر. نتیجهٔ CI را فقط به SHA دقیق همان Run نسبت بده.
+**یادداشت وضعیت:** وضعیت جاری CI در بخش ۳ و آخرین تحویل UX در بخش ۲۴ ثبت می‌شود؛ بخش‌های ۱۰ تا ۲۳ سوابق مرحله‌ای‌اند. نتیجهٔ CI را فقط به SHA دقیق همان Run نسبت بده.
 
 ---
 
@@ -44,32 +44,26 @@
 
 ## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
 
-**HEAD فعلی:** `d09b20bce2ed32a363490f64423c5208fcad839a`. این commit ستارهٔ تزئینی Home را از semantics صفحه‌خوان حذف می‌کند و تست دسترس‌پذیری عرض ۳۲۰dp را نگه می‌دارد؛ Pilot Pack، Activityها، Room و رفتار پیشرفت تغییر نکرده‌اند.
+**آخرین SHA فنی:** `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`
+**تغییر UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`؛ تغییر متنِ guard ایستا در commit بعدی ثبت شد.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
-| `d09b20bce2ed32a363490f64423c5208fcad839a` | Android pilot build | **In progress**؛ [Run 48417346430](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417346430) |
-| `d09b20bce2ed32a363490f64423c5208fcad839a` | Contracts / repository checks | **In progress**؛ [Run 48417346359](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417346359) |
-| `31e893ed678fa0699d62516f4265adee85da2136` | Contracts / repository checks | **PASS**؛ شامل guard دقیق ۱۹۴ تست و کنترل Section16؛ [Run 48417010968](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417010968) |
-| `31e893ed678fa0699d62516f4265adee85da2136` | Android main job | Regression tests، lint، کامپایل AndroidTest و Assemble موفق؛ KSP/Room snapshot در حال اجرا در آخرین بررسی؛ [Run 48417010913](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48417010913) |
-| `52083a6048b0fbee0ebd8b5ec5ee30d98d209068` | Contracts / Android main | **PASS**؛ آن SHA هنوز suite ۱۹۳‌تایی داشت؛ [Contracts 48415144308](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144308)، [Android 48415144377](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48415144377) |
+| `3bcaa36d9271a1c12d2ee6e192012c9915b26b09` | Contracts / repository checks | **In progress**؛ [Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) |
+| `3bcaa36d9271a1c12d2ee6e192012c9915b26b09` | Android pilot build | **In progress**؛ [Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) |
+| `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8` | Contracts / repository checks | **FAIL**؛ guard ایستا هنوز متن قبلی CTA را لازم می‌دانست؛ کد UI/ثبت milestone علت نبود. کنترل در SHA بعدی اصلاح شد. |
+| `493d2975fc0d55727ec9445a2758c0aa6b9991db` | Contracts / repository checks | **PASS**؛ [Run 48601557617](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557617) |
+| `493d2975fc0d55727ec9445a2758c0aa6b9991db` | Android pilot build | **FAIL**؛ job اصلی Android موفق؛ Emulator با exit 124 در ۲۰۲ از ۲۰۴ تست و پس از سقف ۲۴۰۰ ثانیه متوقف شد. در لاگ، شکست Assertion ثبت نشده بود. [Run 48601557598](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557598) |
 
-### تغییر تعداد تست‌ها
+### قرارداد و شمار تست‌ها
 
-- SHAهای قبل از `31e893e...` مجموعهٔ instrumentation را دقیقاً روی **۱۹۳ تست** قفل می‌کردند.
-- از SHA `31e893e...` به بعد، تست Compose جدید Home در عرض ۳۲۰dp، RTL و Font Scale=2 اضافه شد و Runner دقیقاً **۱۹۴ تست** را مطالبه می‌کند. این تست دکمهٔ شروع، نقشهٔ یادگیری، انتخاب تمرین و حداقل ارتفاع ۴۸dp دو هدف ناوبری را بررسی می‌کند.
-- SHA `d09b20b...` همان تست را گسترش می‌دهد تا ستارهٔ تزئینی بالای Home در درخت semantics ادغام‌شده پیدا نشود؛ تعداد تست‌ها همچنان ۱۹۴ است.
-- نتیجهٔ `OK (194 tests)` فقط پس از پایان موفق job Emulator روی SHA جدید قابل اعلام است؛ کامپایل و lint به‌تنهایی PASS instrumentation نیست.
-### اصلاح زیرساخت instrumentation
+- مجموعهٔ فعلی دقیقاً **۲۰۴ تست instrumentation** دارد؛ تست صفحهٔ پایان درس موجود بازنویسی شد و تعداد تست‌ها افزایش نیافت.
+- تست پایان درس، عرض ۳۲۰dp، RTL و Font Scale=2.0 را بررسی می‌کند؛ پرسش تأمل حفظ شده و دو اقدام پایین صفحه بدون اسکرول به محتوای اصلی قابل لمس‌اند.
+- Runner از ۲۴۰۰ به **۳۰۰۰ ثانیه** افزایش یافت و exact-count guard از ۱۹۸ به **۲۰۴** همگام شد.
+- job مستقل Emulator از ۹۰ به **۱۱۰ دقیقه** افزایش یافت؛ بودجه شامل ۱۸۰۰ ثانیه boot، ۳۰۰۰ ثانیه آزمون و ۲۰ دقیقه برای setup/reporting است.
+- خروجی Runner همچنان با `tee` در لاگ زنده و فایل گزارش ثبت می‌شود و exit code اصلی ADB حفظ می‌گردد.
 
-- کل job مستقل `room-instrumentation` از ۵۵ به **۹۰ دقیقه** افزایش یافته است؛ سقف داخلی Emulator boot برابر ۱۸۰۰ ثانیه و سقف AndroidJUnitRunner برابر ۲۴۰۰ ثانیه باقی مانده است. ۲۰ دقیقه نیز برای setup، نصب APK، upload گزارش و cleanup در نظر گرفته شده است.
-- stdout/stderr مربوط به AndroidJUnitRunner با `tee` هم‌زمان در لاگ زندهٔ Actions و فایل `android/app/build/reports/androidTests/manual/room-instrumentation.log` ثبت می‌شود. کد خروجی process از `PIPESTATUS[0]` گرفته می‌شود تا موفقیت `tee` شکست Runner را پنهان نکند.
-- در SHA `52083a6...` Runner دقیقاً **۱۹۳ تست** را لازم می‌دانست. از SHA `31e893e...` به بعد، تست Home در ۳۲۰dp/RTL/Font Scale=2 اضافه شد و Runner دقیقاً **۱۹۴ تست** را مطالبه می‌کند. SHA `d09b20b...` همان تست را با شرط عدم اعلام ستارهٔ تزئینی گسترش می‌دهد. خلاصهٔ `OK (194 tests)` شرط بستن گیت جدید است.
-- کنترل ثابت این قرارداد در `scripts/validate_android_instrumentation_contract.py` و Workflow Contracts متصل شده است. اجرای Contracts روی SHA `52083a6...` با Success کامل شد؛ گام Validator، بودجهٔ زمانی و guard دقیق ۱۹۳ تست را پوشش داد.
-- Run `48414815468` روی SHA `4f293...` به‌علت رشتهٔ اشتباه در خود Validator pipeline شکست خورد، نه به‌علت تست Android. شرط در commitهای بعدی اصلاح شد و اجرای Contracts روی `fbdfd84...` موفق شد.
-- هیچ تستی حذف، skip یا کوتاه نشده است. اجرای قبلی روی SHA `207212...` با سقف ۱۸۰۰ ثانیه پس از ۱۷۴ تست از ۱۹۳ تست timeout شد؛ آن رخداد شکست assertion نبود.
-
-**قاعدهٔ گزارش:** Contracts PASS، Android main PASS یا تولید APK به‌تنهایی PASS instrumentation نیست. این گیت فقط با Success در job مستقل Emulator و خلاصهٔ صریح `OK (194 tests)` بسته می‌شود.
+**قاعدهٔ گزارش:** تنها Success در job Emulator همراه خلاصهٔ صریح `OK (204 tests)` روی SHA جاری، گیت instrumentation را می‌بندد. Build یا Contracts به‌تنهایی PASS کل را ثابت نمی‌کند.
 
 ---
 
@@ -114,7 +108,7 @@
 
 | اولویت | ریسک/مانع | شرط بستن |
 |---|---|---|
-| P0 | نتیجهٔ Room/Compose/Accessibility instrumentation در Android Run #1007 | نتیجهٔ نهایی job Emulator، گزارش تست و SHA دقیق ثبت شود |
+| P0 | Room/Compose/Accessibility instrumentation روی SHA `3bcaa36...` | Success در job Emulator و خلاصهٔ `OK (204 tests)` در [Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) ثبت شود |
 | P0 | Source Trace صفحه‌ای و تأیید آموزشی Draftها | مشاهدهٔ مستقیم صفحهٔ PDF چاپ ۱۴۰۵، ثبت Page Locator و تأیید آموزگار |
 | P0 | حفاظت Release/Room | هیچ Candidate وارد Pack v0.37 نشود؛ Migration و Progress بدون تست دست‌کاری نشوند |
 | P1 | چرخهٔ CNT-006/NUM-008 | تصمیم مکتوب متخصص آموزش؛ تا آن زمان هشدار حفظ شود |
@@ -124,12 +118,11 @@
 
 ## 7. ترتیب اجرایی بعدی
 
-1. Android Run #1007 را تا پایان Emulator instrumentation دنبال کن؛ اگر failure ثبت شد، تست/رفتار واقعی را اصلاح کن و هیچ تستی را حذف یا تضعیف نکن.
-2. چهار پیش‌نمایش Native QA صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ را با Validator اختصاصی و تست‌های کامل Compose نگه دار؛ p97 Physical-only و جدول شگفت‌انگیز p95 بدون منبع تصویری دیجیتالی نشوند.
-3. Source Trace تصویری مستقیم PDF چاپ ۱۴۰۵ و راهنمای معلم را برای صفحات ۹۳ تا ۹۸ تکمیل کن؛ محور p98 تا آن زمان فرض اولیه بماند.
-4. بخش ۱۵ (صفحات ۹۹ تا ۱۰۵) را منبع‌محور و صفحه‌به‌صفحه ادامه بده؛ هر مهارت و هر برش Candidate باید مهارت، انتقال، بازخورد و Evidence مستقل داشته باشد.
-5. آزمون آموزگار/کودک، TalkBack، RTL، Reduce Motion، فونت بزرگ و عرض‌های کوچک را جدا از تست فنی CI ثبت کن.
-6. فقط پس از تکمیل منبع، Gate آموزشی، QA و برنامهٔ حفظ Progress، طرح Release مستقل بعد از v0.37 را بررسی کن؛ Pilot Pack و Room v5 اکنون تغییر نمی‌کنند.
+1. اجرای جدید Contracts و Android روی SHA `3bcaa36...` را تا نتیجهٔ نهایی دنبال کن؛ در صورت شکست، log همان step بررسی شود و تستی حذف/skip نشود.
+2. فقط پس از `OK (204 tests)` و Success کل Emulator، گیت فنی UX بسته شود.
+3. روی دستگاه واقعی، صفحهٔ پایان درس و مسیر Home تا Pilot را در عرض‌های کوچک، RTL، فونت بزرگ و TalkBack بازبینی کن؛ این گیت با CI خودکار جایگزین نمی‌شود.
+4. تست کاربردپذیری کوتاه با کودک و والد و بازبینی نسخهٔ راهنمای قطب‌نما پیش از تغییر گستردهٔ بصری انجام شود.
+5. کارهای محتوایی Draft/QA-only، Source Trace و تأیید آموزگار با همان مرز عدم نشت به Pilot Pack ادامه یابد.
 
 ## 8. شیوهٔ اجرای هر مأموریت
 
@@ -147,6 +140,7 @@
 
 | تاریخ | تغییر/تصمیم | شاهد | وضعیت |
 |---|---|---|---|
+| 2026-12-10 | ساده‌سازی پایان درس، CTA ثابت، تست ۳۲۰dp/RTL/فونت ۲ برابر؛ همگام‌سازی Runner با ۲۰۴ تست | UI/test: `e77a0e9`؛ guard: `3bcaa36`؛ [Contracts 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608)، [Android 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) | CI در حال اجرا؛ TalkBack و کاربر واقعی باز |
 | 2026-12-09 | پیاده‌سازی چهار Native QA preview برای صفحات ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن؛ Validator و مستندات تحویل به‌روز شدند | کد اجراشده: `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`; Contracts #1007 PASS؛ Android main #1007 PASS؛ Emulator instrumentation در حال اجرا | بستن Emulator و سپس Source Trace رسمی/تأیید آموزگار برای صفحات ۹۳–۹۸ و ادامه Section15 |
 
 **قانون نگهداری:** هر تغییر مهم باید در همین فایل ثبت شود. فایل‌های `PROJECT_STATE.md` و `LATEST_QA_AND_BUILD_REPORT.md` فقط snapshot/شواهد تکمیلی‌اند؛ `CURRENT_BACKLOG.md` فایل راهنمای سازگاری به همین مرجع است. فهرست‌های CSV مفصل یا گزارش‌های قدیمی، وضعیت جاری یا اولویت نهایی را تعیین نمی‌کنند.
@@ -446,3 +440,13 @@
 - تست صفحهٔ ۹۴ معادلهٔ Stage چهارم را به‌صورت scroll-aware می‌سنجد. تست تقارن صفحهٔ ۸۳ و شمارش صفحهٔ ۸۱ نیز تعداد انتخاب/برگ‌ها را مستقیماً assert می‌کنند تا state و evaluator قابل تشخیص باشند.
 - شمار instrumentation تغییر نکرده و ۱۹۸ است. نتیجهٔ این اصلاح‌ها تنها پس از Build، Contracts و اجرای موفق Emulator روی HEAD `abc838...` قابل تأیید است؛ Runهای `48601197545` و `48601197567` در آخرین snapshot هنوز Queued بودند.
 - هیچ Candidate آموزشی، Activity فعال، Pilot Pack، Room v5، Progress، Resume یا Release در این اصلاحات تغییر نکرده است.
+
+## 24. ممیزی و اصلاح UX — ۱۰ دسامبر ۲۰۲۶
+
+- ممیزی ایستای صفحه‌های Home، Curriculum Map، Lesson Intro، Pilot Activity، Lesson Complete و Review Library در `docs/status/UX_AUDIT_2026-12-10.md` ثبت شد.
+- Lesson Complete اکنون متن کوتاه‌تر کودک‌فهم، ماسکات کوچک‌تر، خلاصهٔ تأمل یکپارچه و CTA ثابت `بریم بازی بعدی!` دارد؛ بازگشت به خانه نیز در نوار ثابت پایین قابل دسترسی است.
+- تست Compose موجود در عرض ۳۲۰dp، RTL و Font Scale=2.0 بازنویسی شد تا سؤال تأمل، CTA ثابت و دکمهٔ خانه را بررسی کند.
+- متن فنیِ یادداشت نگهداری تلاش‌ها حذف شد؛ callback قبلی `onContinue` و ثبت milestone مربوط به `learning_evidence` در Navigation حفظ شده است.
+- Runner با ۲۰۴ تست واقعی و timeout سه‌هزارثانیه‌ای هماهنگ شد؛ job مستقل Emulator اکنون ۱۱۰ دقیقه است. CI تازه روی SHA `3bcaa36...` در بخش ۳ ثبت شده و هنوز در آخرین snapshot In progress است.
+- Pilot Pack، Activity IDها، جواب‌ها، Room v5، Progress، Resume و محتوای آموزشی فعال تغییر نکردند.
+- گیت‌های باز: TalkBack و Switch Access واقعی، کنتراست/دستگاه، مشاهدهٔ کودک و والد، انتخاب نهایی ماسکات و تأیید آموزشی Candidateها.

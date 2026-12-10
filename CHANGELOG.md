@@ -4,6 +4,7 @@
 - Lesson Complete now keeps the next-step and Home actions in a persistent bottom bar; the main action uses child-facing copy.
 - Reduced the celebration mascot footprint, grouped the real reflection narrative/question, changed the count copy from technical "activity" to "game", and removed the abstract persistence note.
 - Added Compose coverage at 320dp, RTL and 2.0x font scale for the recap, fixed primary action and Home action.
+- Aligned the Android foundation static validator with the child-facing CTA while retaining the lesson-evidence milestone wiring check (commit `3bcaa36`).
 - Aligned the Android instrumentation runner with the actual 204-test suite; increased runner timeout to 3000s and the dedicated job budget to 110 minutes.
 
 ### Preserved
