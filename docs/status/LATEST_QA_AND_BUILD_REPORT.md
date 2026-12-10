@@ -1,21 +1,32 @@
-# آخرین QA و گزارش Build — ۹ دسامبر ۲۰۲۶
+# آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**کد مبنای QA فعلی:** `957b9ff39e7220f0b46dae9c220e9ee1636c0f0a`
+**HEAD شاخهٔ main:** `9828338dd8b38d860a225d9a29c7f8a0624aff8a`
+**آخرین SHA تغییر کد Kotlin/Compose چهار Preview:** `8a402abe24e0942ac8d070273804d075270fd486`
 
-| Workflow | نتیجه |
+| کنترل | نتیجهٔ آخرین بررسی |
 |---|---|
-| [Contracts #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375906149) | **PASS** |
-| [Android #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375905833) — job اصلی | **PASS** |
-| Android #1007 — Room/Compose/Accessibility instrumentation | **در حال اجرا در آخرین بررسی** |
+| [Contracts روی HEAD جاری](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48591169718) | **PASS** |
+| [Android main build — SHA کد چهار Preview](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | **PASS** |
+| [Android main build — commit Validator/Workflow](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590651043) | **PASS** |
+| Emulator — Run `48584243130` / Job `149291884513` | **In progress**؛ suite در حال اجرا |
+| Emulator — Run `48590651043` / Job `149310464658` | **In progress**؛ آخرین snapshot در اجرای instrumentation |
+| Emulator — Run `48590632130` / Job `149310538547` | **In progress**؛ assemble تست‌ها کامل و اجرای instrumentation در انتظار |
 
-Android main job شامل JUnit، Lint، کامپایل Android tests، Debug APK، minified unsigned Release APK، SHA-256، Artifact upload و KSP Room schema registration موفق شده است. فقط پس از تکمیل job مستقل Emulator می‌توان نتیجهٔ کل Android workflow را نهایی اعلام کرد.
+## وضعیت فنی چهار Native QA Preview بخش ۶
 
-## CI روی SHA فعلی — Run #1007
+- چهار پیش‌نمایش هفت‌مرحله‌ای Compose برای ترکیب گروه‌ها، برداشتن و باقی‌مانده، الگوی تکراری و تقارن عمودی در مخزن ثبت شده‌اند؛ هر چهار Candidate همچنان Draft/QA-only هستند.
+- Contracts روی HEAD فعلی PASS است. چهار Validator محتوایی Preview و Validator ایستای دسترس‌پذیری در همان Workflow اجرا شده و موفق شده‌اند.
+- Validator تازهٔ `scripts/validate_native_world2_section06_accessibility.py` حداقل اندازهٔ هدف لمسی (۴۸dp برای کنترل‌های اصلی)، اندازهٔ اجزای الگو، برچسب‌های فارسی، نقش Button، وضعیت انتخاب و اعلام مختصات تقارن را در منبع کنترل می‌کند.
+- این بررسی دسترس‌پذیری **ایستا** است؛ TalkBack عملی، RTL روی دستگاه، Font Scale بزرگ، کنتراست و آزمون کاربر هنوز Gateهای مستقل‌اند.
+- Build اصلی Android شامل JUnit، Lint، کامپایل تست‌های Android، ساخت Debug و unsigned minified Release APK، SHA-256، بارگذاری Artifact و Room/KSP schema registration موفق شده است.
+- شمار تست instrumentation دقیقاً **۱۹۸** است. فقط خلاصهٔ `OK (198 tests)` همراه با Success در Job Emulator مجوز اعلام PASS دستگاهی است. تا این لحظه هیچ اجرای جاری چنین نتیجهٔ نهایی و قابل استنادی منتشر نکرده است؛ لاگ دانلود Jobهای در حال اجرا از API در دسترس نبود.
+- Artifact APK در Run `48584243130` با نام `math-adventure-android-apks` قرار دارد. Artifact گزارش instrumentation پس از پایان Job قابل بررسی خواهد بود.
 
-- Contracts / repository checks: **PASS** — [Run #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375906149)، شامل Section 14 native preview validator.
-- Android main job: **PASS** — [Run #1007](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48375905833)، شامل JUnit، Lint، Assemble APKها، SHA-256، Artifact و Room schema.
-- Android room-instrumentation: در آخرین بررسی **In progress**؛ نتیجهٔ نهایی Emulator هنوز منتشر نشده است.
+## مرز Runtime و انتشار
 
+Pilot Pack فعال همچنان ۷ درس/۴۱ Activity/۴۹ Stage، Release v0.37 و Room v5 است. هیچ‌یک از چهار Preview به Home/Pilot/Progress/Attempt/Skill Evidence یا Mastery متصل نشده‌اند. هیچ PASS فنی به‌معنی تأیید آموزشی یا مجوز Release نیست.
+
+---
 ## به‌روزرسانی Native QA بخش ۱۴ — ۹ دسامبر ۲۰۲۶
 
 - چهار Native QA screen برای صفحات چاپی ۹۵، ۹۶ تفریق، ۹۶ اندازه‌گیری و ۹۸ تقارن با شابلون روی main ثبت شده‌اند؛ Candidateها و StageMapها Draft-only هستند.
