@@ -1722,7 +1722,7 @@ class DomainActivityBoardsTest {
             ) {
                 MaterialTheme {
                     Surface(Modifier.width(360.dp)) {
-                        LearningEngagementCard(summary)
+                        LearningEngagementCard(summary, compact = true)
                     }
                 }
             }
@@ -1730,10 +1730,23 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("پاداش‌های مسیر").assertExists()
         composeRule.onNodeWithText("۴ از ۶").assertExists()
+        composeRule.onNodeWithText("جزئیات").assertExists()
+        composeRule.onAllNodesWithText("سه قدم نخست").assertCountEquals(0)
+        composeRule.onAllNodesWithText("مجموعهٔ نشان‌ها").assertCountEquals(0)
+
+        composeRule.onNodeWithText("جزئیات").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("بستن").assertExists()
         composeRule.onNodeWithText("سه قدم نخست").assertExists()
         composeRule.onNodeWithText("سه فعالیت متفاوت را کامل کردی؛ آفرین!").assertExists()
         composeRule.onNodeWithText("مجموعهٔ نشان‌ها").assertExists()
         composeRule.onNodeWithText("باغ شمارش").assertExists()
+
+        composeRule.onNodeWithText("بستن").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("جزئیات").assertExists()
+        composeRule.onAllNodesWithText("سه قدم نخست").assertCountEquals(0)
+        composeRule.onAllNodesWithText("مجموعهٔ نشان‌ها").assertCountEquals(0)
         composeRule.onNodeWithContentDescription(
             "ستاره‌ها: ۴ از ۶؛ مأموریت سه قدم نخست: ۳ از ۳؛ نشان‌های جمع‌آوری‌شده: ۱ از ۲",
         ).assertExists()
