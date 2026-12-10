@@ -1,3 +1,19 @@
+## 2026-12-10 — Home, engagement and completion copy consistency
+
+### Changed
+- Replaced Home's "انتخاب تمرین" / "تمرین دوباره" wording with "انتخاب بازی" / "بازی دوباره" and simplified the empty-garden and mascot descriptions.
+- Normalized the first mission and lesson-badge descriptions to child-facing "بازی" language.
+- Reworded the legacy CompletionScreen correct-answer summary and review action; replaced the technical mastery disclaimer with a simple same-attempt explanation.
+- Strengthened existing Home/Review Compose checks without adding tests; Review now runs at 320dp RTL with 1.5x font scale and asserts a 48dp touch target.
+- Added static guards for Home, mission, badge and completion copy.
+
+### Preserved
+- Learning summary calculations, mission completion, badge derivation, navigation callbacks, answer evaluation, Activity IDs, Progress, Resume, Pilot Pack v0.37 and Room v5 are unchanged.
+- Instrumentation remains exactly 204 tests; existing tests were strengthened in place.
+
+### Verification status
+- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) and Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) are running on the latest UI/test/guard changes.
+
 ## 2026-12-10 — Review Library child-facing copy
 
 ### Changed
