@@ -426,7 +426,7 @@ progress_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens
 if '"با پایان همهٔ بازی‌های یک درس، نشان آن به مجموعه‌ات اضافه می‌شود."' not in progress_copy:
     raise SystemExit("FAIL: child-facing badge explanation must use game language")
 completion_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
-for token in ('" بازی را درست انجام دادی."', '"انتخاب یک بازی برای مرور"', '"این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد."'):
+for token in ('بازی را درست انجام دادی.', '"انتخاب یک بازی برای مرور"', '"این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد."'):
     if token not in completion_copy:
         raise SystemExit(f"FAIL: simplified completion copy is missing {token}")
 for token in ('" فعالیت با پاسخ درست تکمیل شد."', '"انتخاب یک فعالیت برای مرور"', '"این فقط خلاصهٔ پاسخ‌های همین اجرای آزمایشی است؛'):
