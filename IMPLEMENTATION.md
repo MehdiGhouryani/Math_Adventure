@@ -3,8 +3,8 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶  
-> آخرین commit رابط و تست UX: `7d653a631899f2189d2d366762400999ab0615df`  
-> آخرین commit فنی/رابط: `7df84d46ec22ea303a42ed9b558e48fbad8d272a`  
+> آخرین commit رابط UX: `cc8912e53428f772bb443934073b9c691422be93`  
+> آخرین commit guard ایستای UX: `c3ff0c6e085e07790e0bde3f0f6df2744bc536c2`  
 > Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -44,15 +44,16 @@
 
 ## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA فنی و تست UX:** `7d653a631899f2189d2d366762400999ab0615df`
+**آخرین SHA UX/guard:** `c3ff0c6e085e07790e0bde3f0f6df2744bc536c2`
 **آخرین مستندات اجرایی:** در زنجیرهٔ جاری commitهای `main` به‌روز شده است
 **تغییر UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`؛ تغییر متنِ guard ایستا در commit بعدی ثبت شد.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
-| `1e5db616543a89c217f5b7ee0af0b67e4a98eda1` | Contracts / repository checks | **In progress**؛ [Run 48625821453](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625821453)؛ اجرای جدید روی HEAD مستندات/کد فعلی. |
+| `1e5db616543a89c217f5b7ee0af0b67e4a98eda1` | Contracts / repository checks | **PASS**؛ [Run 48625821453](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625821453)؛ مربوط به HEAD پیش از آخرین guard ایستای UX. |
 | `5417acc72014e70672190f1206145b0e0327f171` | Contracts / repository checks | **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) |
-| `7d653a631899f2189d2d366762400999ab0615df` | Android pilot build | **In progress**؛ [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100)؛ در آخرین snapshot job اصلی هنوز در checkout بود. |
+| `cc8912e53428f772bb443934073b9c691422be93` | Android pilot build | **In progress**؛ [Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555)؛ Android SDK در حال آماده‌سازی است. |
+| `7d653a631899f2189d2d366762400999ab0615df` | Android pilot build | **In progress**؛ [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100)؛ Android lint در حال اجراست. |
 | `5417acc72014e70672190f1206145b0e0327f171` | Android pilot build | job اصلی **PASS** شامل JUnit دامنه، Lint، کامپایل تست‌های Android و ساخت/آپلود APKها؛ job مستقل Emulator هنوز **In progress** است؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427). |
 | `b8484fcb93302286f39c2ced18836ac6248e1b51` | Contracts / repository checks (docs-only) | **PASS**؛ [Run 48615609535](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615609535) |
 | `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8` | Contracts / repository checks | **FAIL**؛ guard ایستا هنوز متن قبلی CTA را لازم می‌دانست؛ کد UI/ثبت milestone علت نبود. کنترل در SHA بعدی اصلاح شد. |
@@ -445,6 +446,14 @@
 - تست صفحهٔ ۹۴ معادلهٔ Stage چهارم را به‌صورت scroll-aware می‌سنجد. تست تقارن صفحهٔ ۸۳ و شمارش صفحهٔ ۸۱ نیز تعداد انتخاب/برگ‌ها را مستقیماً assert می‌کنند تا state و evaluator قابل تشخیص باشند.
 - شمار instrumentation تغییر نکرده و ۱۹۸ است. نتیجهٔ این اصلاح‌ها تنها پس از Build، Contracts و اجرای موفق Emulator روی HEAD `abc838...` قابل تأیید است؛ Runهای `48601197545` و `48601197567` در آخرین snapshot هنوز Queued بودند.
 - هیچ Candidate آموزشی، Activity فعال، Pilot Pack، Room v5، Progress، Resume یا Release در این اصلاحات تغییر نکرده است.
+
+## 28. یکدست‌سازی زبان کودک‌محور صفحهٔ بازی — ۱۰ دسامبر ۲۰۲۶
+
+- CTA پاسخ درست از «فعالیت بعدی» به «بازی بعدی» تغییر کرد؛ حالت توقف و بازگشت به‌ترتیب «بازی متوقف شده است» و «ادامهٔ بازی» شدند.
+- عنوان مرور و متن‌های صفحه‌خوان ماسکات نیز با واژهٔ «بازی» هماهنگ شدند.
+- `validate_android_foundation.py` متن‌های جدید را enforce می‌کند و همچنان بررسی می‌کند که Resume در Compose، ViewModel را همگام کند.
+- هیچ تغییر منطقی در Pause/Resume، Hint، Feedback، Answer Evaluation، Progress، Activity IDs، Pack v0.37 یا Room v5 ایجاد نشد. شمار instrumentation همان ۲۰۴ است.
+- Android روی کد جدید در [Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555) در حال اجراست.
 
 ## 27. یکدست‌سازی واژگان کودک‌محور در نقشه — ۱۰ دسامبر ۲۰۲۶
 
