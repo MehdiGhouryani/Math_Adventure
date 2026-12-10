@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA UX/guard:** `e183a749e779a863641a05a32446cd08935573da`
+**آخرین SHA UX/guard:** `e5338e90373d75dacc58b47bbdd0dccbf3c5b84b`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
@@ -14,7 +14,8 @@
 - Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
 - Android روی نقشه/تست SHA `7d653a6...`: [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) هنوز در حال اجرای Lint است.
 - Android روی نسخهٔ Home/پایان مسیر `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ JUnit دامنه PASS و Lint در حال اجراست.
-- Contracts روی guard جدید UX `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** شد.
+- Contracts روی guard `e183a74...`: [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** شد.
+- Contracts روی docs head `5ccd12b...`: [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) به‌علت اشتباه در substring static guard پیام Home شکست خورد؛ متن UI صحیح بود. guard در commit `e5338e9...` اصلاح شده و اجرای جدید لازم است.
 - Contracts روی docs HEAD `5ccd12b...`: [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) در حال اجراست.
 - Contracts روی SHA تست `3c78aeb...`: [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** شد.
 - Contracts روی guard UX `c85e06a...`: [Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) **PASS** شد.
