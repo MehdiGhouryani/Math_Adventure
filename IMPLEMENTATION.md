@@ -3,8 +3,8 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶  
-> آخرین commit رابط و تست UX: `5417acc72014e70672190f1206145b0e0327f171`  
-> آخرین commit فنی/قرارداد ایستا: `5417acc72014e70672190f1206145b0e0327f171`  
+> آخرین commit رابط و تست UX: `7d653a631899f2189d2d366762400999ab0615df`  
+> آخرین commit فنی/رابط: `7df84d46ec22ea303a42ed9b558e48fbad8d272a`  
 > Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -45,11 +45,12 @@
 ## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
 
 **آخرین SHA فنی و تست UX:** `7d653a631899f2189d2d366762400999ab0615df`
-**آخرین مستندات اجرایی:** `4312e6b8af4e0332e625d5ef0b86379e64def0b0`
+**آخرین مستندات اجرایی:** در زنجیرهٔ جاری commitهای `main` به‌روز شده است
 **تغییر UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`؛ تغییر متنِ guard ایستا در commit بعدی ثبت شد.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
+| `1e5db616543a89c217f5b7ee0af0b67e4a98eda1` | Contracts / repository checks | **In progress**؛ [Run 48625821453](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625821453)؛ اجرای جدید روی HEAD مستندات/کد فعلی. |
 | `5417acc72014e70672190f1206145b0e0327f171` | Contracts / repository checks | **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) |
 | `7d653a631899f2189d2d366762400999ab0615df` | Android pilot build | **In progress**؛ [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100)؛ در آخرین snapshot job اصلی هنوز در checkout بود. |
 | `5417acc72014e70672190f1206145b0e0327f171` | Android pilot build | job اصلی **PASS** شامل JUnit دامنه، Lint، کامپایل تست‌های Android و ساخت/آپلود APKها؛ job مستقل Emulator هنوز **In progress** است؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427). |
