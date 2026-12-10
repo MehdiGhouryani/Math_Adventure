@@ -349,8 +349,8 @@ if any(token not in playful_ui for token in (
     "آشنایی با درس",
     "همهٔ بازی‌های این گام کامل شدند",
     "مرور یادگیری",
-    "کار با ابزار واقعی انجام شد؛ بدون ثبت پاسخ در برنامه",
-    "این گام بدون بازی امتیازدار انجام شد",
+    "گام کار با ابزار واقعی؛ بدون ثبت پاسخ در برنامه",
+    "از این گام عبور شد؛ بدون بازی امتیازدار",
     "passedWithoutAssessment",
 )):
     raise SystemExit("FAIL: shared stage progress must distinguish scored completion from unscored story, physical and evidence stages")
