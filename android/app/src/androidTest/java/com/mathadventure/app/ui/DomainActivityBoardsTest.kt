@@ -1730,7 +1730,9 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("پاداش‌های مسیر").assertExists()
         composeRule.onNodeWithText("۴ از ۶").assertExists()
-        composeRule.onNodeWithText("جزئیات").assertExists()
+        composeRule.onNodeWithText("جزئیات")
+            .assert(hasStateDescription("جزئیات بسته است"))
+            .assertExists()
         composeRule.onNodeWithContentDescription(
             "پاداش‌های مسیر؛ ستاره‌ها: ۴ از ۶؛ برای دیدن مأموریت و نشان‌ها، جزئیات را باز کن",
         ).assertExists()
@@ -1739,7 +1741,9 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("جزئیات").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("بستن").assertExists()
+        composeRule.onNodeWithText("بستن")
+            .assert(hasStateDescription("جزئیات باز است"))
+            .assertExists()
         composeRule.onNodeWithText("سه قدم نخست").assertExists()
         composeRule.onNodeWithText("سه فعالیت متفاوت را کامل کردی؛ آفرین!").assertExists()
         composeRule.onNodeWithText("مجموعهٔ نشان‌ها").assertExists()
