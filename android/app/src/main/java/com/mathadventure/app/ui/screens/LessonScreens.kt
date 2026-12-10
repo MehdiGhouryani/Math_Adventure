@@ -148,16 +148,46 @@ internal fun LessonCompleteScreen(
     onContinue: () -> Unit,
     onHome: () -> Unit,
 ) {
-    Scaffold(containerColor = AdventurePalette.cream) { insets ->
+    Scaffold(
+        containerColor = AdventurePalette.cream,
+        bottomBar = {
+            Surface(
+                color = AdventurePalette.surface,
+                tonalElevation = 4.dp,
+                shadowElevation = 5.dp,
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Tactile3DButton(
+                        labelFa = "بریم بازی بعدی!",
+                        onClick = onContinue,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    TextButton(
+                        onClick = onHome,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text("بازگشت به خانه")
+                    }
+                }
+            }
+        },
+    ) { insets ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(insets).padding(24.dp).verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize()
+                .padding(insets)
+                .padding(horizontal = 18.dp, vertical = 12.dp)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AnimatedMascotView(
                 mood = MascotMood.CELEBRATE,
-                descriptionFa = "راهنمای قطب‌نما از شکوفایی باغچه خوشحال است",
-                modifier = Modifier.size(174.dp),
+                descriptionFa = "راهنمای قطب‌نما از موفقیت تو خوشحال است",
+                modifier = Modifier.size(112.dp),
             )
             WorldStageProgressBar(
                 stages = stages,
@@ -166,41 +196,54 @@ internal fun LessonCompleteScreen(
                 currentStageId = stages.lastOrNull()?.stageId,
                 isReview = false,
             )
-            Spacer(Modifier.height(12.dp))
-            Text("آفرین! یک درس را تمام کردی", style = MaterialTheme.typography.headlineSmall, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-            Text(lessonTitle, style = MaterialTheme.typography.titleLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-            if (evidenceNarrative.isNotBlank()) Text(evidenceNarrative, style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-            if (evidencePrompt.isNotBlank()) {
-                Surface(color = AdventurePalette.softBlue, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-                    Text(evidencePrompt, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                }
-            }
-            Text("${activityCount.toPersianDigits()} فعالیت این درس را با پاسخ درست پشت سر گذاشتی.", style = MaterialTheme.typography.bodyLarge, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-                shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, AdventurePalette.border),
-            ) {
-                Column(
-                    Modifier.fillMaxWidth().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(7.dp),
-                ) {
-                    Text("یادداشت ماجراجویی", style = MaterialTheme.typography.titleSmall, color = AdventurePalette.tealDark)
-                    Text(
-                        "تلاش‌ها و راهنمایی‌هایت برای مرور بعدی نگه داشته می‌شوند.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = AdventurePalette.ink,
-                    )
-                }
-            }
-            Spacer(Modifier.height(20.dp))
-            Tactile3DButton(
-                labelFa = "شواهد را دیدم؛ ادامهٔ ماجراجویی",
-                onClick = onContinue,
-                modifier = Modifier.fillMaxWidth(),
+            Text(
+                "آفرین! یک درس را تمام کردی",
+                style = MaterialTheme.typography.headlineSmall,
+                color = AdventurePalette.tealDark,
+                textAlign = TextAlign.Center,
             )
-            TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
+            Text(
+                lessonTitle,
+                style = MaterialTheme.typography.titleLarge,
+                color = AdventurePalette.ink,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                "${activityCount.toPersianDigits()} بازی را با موفقیت انجام دادی.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = AdventurePalette.ink,
+                textAlign = TextAlign.Center,
+            )
+            if (evidenceNarrative.isNotBlank() || evidencePrompt.isNotBlank()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = AdventurePalette.softBlue,
+                    shape = RoundedCornerShape(18.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        if (evidenceNarrative.isNotBlank()) {
+                            Text(
+                                evidenceNarrative,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AdventurePalette.ink,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                        if (evidencePrompt.isNotBlank()) {
+                            Text(
+                                evidencePrompt,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AdventurePalette.tealDark,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -1541,32 +1541,51 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun lessonCompletionShowsChildFriendlyLearningNoteWithoutTechnicalSkillIds() {
+    fun lessonCompletionKeepsReflectionAndNextActionAccessibleAt320RtlDoubleFontScale() {
+        var continued = false
+        var openedHome = false
         composeRule.setContent {
             CompositionLocalProvider(
+                LocalDensity provides Density(1f, 2f),
                 LocalLayoutDirection provides LayoutDirection.Rtl,
                 LocalReduceMotion provides true,
             ) {
                 MaterialTheme {
-                    Surface(Modifier.width(360.dp)) {
+                    Surface(Modifier.size(320.dp, 560.dp)) {
                         LessonCompleteScreen(
                             lessonTitle = "بشمار و تعداد کل را پیدا کن",
                             activityCount = 5,
                             evidenceNarrative = "امروز با مهره‌ها و برگ‌ها کار کردی.",
                             evidencePrompt = "چطور مطمئن شدی هیچ برگی جا نمانده؟",
-                            onContinue = {},
-                            onHome = {},
+                            onContinue = { continued = true },
+                            onHome = { openedHome = true },
                         )
                     }
                 }
             }
         }
 
-        composeRule.onNodeWithText("یادداشت ماجراجویی").assertExists()
-        composeRule.onNodeWithText("تلاش‌ها و راهنمایی‌هایت برای مرور بعدی نگه داشته می‌شوند.")
+        composeRule.onNodeWithText("آفرین! یک درس را تمام کردی").assertExists()
+        composeRule.onNodeWithText("۵ بازی را با موفقیت انجام دادی.")
+            .performScrollTo()
             .assertExists()
-        composeRule.onNodeWithText("چطور مطمئن شدی هیچ برگی جا نمانده؟").assertExists()
-        composeRule.onAllNodesWithText("MA-G1-CNT-001").assertCountEquals(0)
+        composeRule.onNodeWithText("امروز با مهره‌ها و برگ‌ها کار کردی.")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onNodeWithText("چطور مطمئن شدی هیچ برگی جا نمانده؟")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onAllNodesWithText("یادداشت ماجراجویی").assertCountEquals(0)
+        composeRule.onAllNodesWithText("شواهد را دیدم؛ ادامهٔ ماجراجویی").assertCountEquals(0)
+
+        // The primary action stays in Scaffold.bottomBar, outside the scrollable recap.
+        composeRule.onNodeWithText("بریم بازی بعدی!")
+            .assertIsEnabled()
+            .performClick()
+        composeRule.runOnIdle { assertTrue(continued) }
+
+        composeRule.onNodeWithText("بازگشت به خانه").assertIsEnabled().performClick()
+        composeRule.runOnIdle { assertTrue(openedHome) }
     }
 
     @Test

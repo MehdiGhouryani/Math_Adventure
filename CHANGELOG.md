@@ -1,3 +1,21 @@
+## 2026-12-10 — Lesson completion UX and Emulator gate
+
+### Changed
+- Lesson Complete now keeps the next-step and Home actions in a persistent bottom bar; the main action uses child-facing copy.
+- Reduced the celebration mascot footprint, grouped the real reflection narrative/question, changed the count copy from technical "activity" to "game", and removed the abstract persistence note.
+- Added Compose coverage at 320dp, RTL and 2.0x font scale for the recap, fixed primary action and Home action.
+- Aligned the Android instrumentation runner with the actual 204-test suite; increased runner timeout to 3000s and the dedicated job budget to 110 minutes.
+
+### Preserved
+- Reflection narrative and question remain visible and the existing Continue callback still records the learning-evidence milestone.
+- Pilot Pack v0.37, all 41 active Activities, Room v5, Progress, Resume, answer evaluation and curriculum data are unchanged.
+- No candidate content was promoted from Draft/QA-only into Runtime.
+
+### Verification status
+- Parent SHA: `493d2975fc0d55727ec9445a2758c0aa6b9991db`.
+- The preceding Android run completed its main job, while Emulator instrumentation exited 124 at 202/204 after the 2400s runner timeout; no assertion failure was reported in that run.
+- CI for this change must finish the Contracts and full `OK (204 tests)` Emulator gate before it is marked green.
+
 ## 2026-12-10 — Native QA preview برای ترکیب گروه‌ها در World 2
 
 ### Added
