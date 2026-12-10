@@ -31,14 +31,14 @@ class World2SymmetryVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("مرحلهٔ ۱ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("راز دو سوی شکل").assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("تمرین تا کردن روی محور را انجام دادم")
             .performScrollTo()
             .performClick()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("محور تقارن").assertIsDisplayed()
@@ -47,7 +47,7 @@ class World2SymmetryVerticalSliceScreenTest {
         composeRule.onNodeWithText("خانه‌ها در همان ردیف و با فاصلهٔ برابر در دو سوی محور قرار گرفتند.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۳ ستون ۵")
@@ -55,7 +55,7 @@ class World2SymmetryVerticalSliceScreenTest {
         composeRule.onNodeWithText("خانه‌ها در همان ردیف و با فاصلهٔ برابر در دو سوی محور قرار گرفتند.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
@@ -70,14 +70,14 @@ class World2SymmetryVerticalSliceScreenTest {
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۲ ستون ۴")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۳ ستون ۵")
         composeRule.onNodeWithText("تمرین ۳ از ۴").assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۴")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۳ ستون ۵")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۴")
         composeRule.onNodeWithText("تمرین ۴ از ۴").assertIsDisplayed()
-        composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
+        composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۷ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("دست‌ورزی با کاغذ و شابلون").assertIsDisplayed()
