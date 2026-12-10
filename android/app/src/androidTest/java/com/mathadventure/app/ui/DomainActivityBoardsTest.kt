@@ -2145,8 +2145,14 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("نقشهٔ پایه اول").assertExists()
         composeRule.onNodeWithText("پیشرفت باغ شمارش").assertExists()
+        composeRule.onNode(
+            hasContentDescription("پیشرفت باغ شمارش") and
+                hasStateDescription("۰ از ۱ بازی کامل شده است"),
+        ).assertExists()
         composeRule.onNodeWithText("۱ درس").assertExists()
-        composeRule.onNodeWithText("۱ تمرین").assertExists()
+        composeRule.onNodeWithText("۱ بازی").assertExists()
+        composeRule.onAllNodesWithText("فعالیت").assertCountEquals(0)
+        composeRule.onAllNodesWithText("تمرین").assertCountEquals(0)
         composeRule.onNodeWithText("جهان‌های بعدی").assertExists()
         listOf("اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها").forEach { title ->
             composeRule.onNodeWithText(title).assertExists()
