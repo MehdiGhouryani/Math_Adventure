@@ -307,21 +307,25 @@
 
 ### 15.1 وضعیت فعلی اجرای Emulator
 
-- آخرین SHA فنی `d09b20bce2ed32a363490f64423c5208fcad839a` است؛ Android Run `48417346430` و Contracts Run `48417346359` در آخرین snapshot In progress بوده‌اند.
-- SHA قبل، `31e893e...`، Contracts Run `48417010968` را با Success گذراند. در Android Run `48417010913` regression suite، lint، کامپایل AndroidTest و Assemble موفق شدند؛ ثبت KSP/Room schema هنوز در آخرین بررسی در حال اجرا بود. Emulator آن Run نیز به نتیجهٔ نهایی نرسیده است.
-- suite فعلی دقیقاً ۱۹۴ تست دارد؛ تنها خلاصهٔ صریح `OK (194 tests)` همراه با Success در job Emulator گیت را می‌بندد.
-- هیچ تستی حذف یا skip نشده؛ خطای قبلی Validator در Run `48414815468` فقط به شرط رشته‌ای نادرست در Validator مربوط بود و روی `fbdfd84...` اصلاح و با Contracts PASS شد.
+**Snapshot: ۱۰ دسامبر ۲۰۲۶ — شاخهٔ `main`**
+
+- HEAD مستندات: `10c845e6002712cb7dfea5b6bec6dbfedd1c9ddb`. آخرین تغییرات مستنداتی پس از SHA کد زیر بوده‌اند؛ بنابراین Build اندروید روی همان کد چهار Preview اجرا شده و تغییرات مستنداتی به‌تنهایی کد اپ را عوض نکرده‌اند.
+- SHA کد Android: `8a402abe24e0942ac8d070273804d075270fd486`. Job اصلی Android در Run [48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) موفق شده است: JUnit، Android Lint، کامپایل AndroidTest، ساخت Debug و unsigned minified Release APK، تولید SHA-256، بارگذاری APKها و ثبت Snapshotهای Room/KSP همگی PASS هستند.
+- Job مستقل `room-instrumentation` با شناسهٔ `149291884513` در همان Run، در آخرین بررسی هنوز `in_progress` بود. آخرین مرحلهٔ دیده‌شده اجرای Room، Compose و Accessibility روی Emulator است؛ گزارش تست هنوز بارگذاری نشده و هیچ خلاصهٔ نهایی قابل استنادی در دست نیست.
+- Contracts روی HEAD مستندات `10c845e...` با Run [48584404984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584404984) موفق شده است؛ هر چهار Validator پیش‌نمایش بومی بخش ۶ نیز در آن اجرا شده‌اند.
+- suite دستگاه اکنون دقیقاً **۱۹۸ تست** را مطالبه می‌کند. تنها خلاصهٔ صریح `OK (198 tests)` همراه با Success در job Emulator این گیت را می‌بندد؛ وضعیت `in_progress`، Build اصلی موفق یا عبور Contracts به‌تنهایی به معنی PASS آزمون دستگاه نیست.
+- Artifact ساخت Android با نام `math-adventure-android-apks` در Run بالا موجود است. Artifact گزارش instrumentation تا پایان Job در دسترس نیست.
 ### 15.2 اولویت‌های اجرایی
 
-1. نتیجهٔ Contracts، Android main و به‌ویژه `room-instrumentation` را روی SHA دقیق commit نگهداری بررسی کن. اگر همچنان timeout رخ داد، نام آخرین تست، مدت زمان اجرای آن و گزارش instrumentation را قبل از تغییر منطق تست تحلیل کن.
-2. PDF رسمی C105 چاپ ۱۴۰۵ و راهنمای معلم را دریافت و تصاویر p106–p112 را به Page Locator دقیق متصل کن؛ نقش عمومی p106 به‌عنوان لوحهٔ آغازین از راهنمای رشد پشتیبانی می‌شود، اما تصویر دقیق و توصیف صف‌ها هنوز Source Trace نشده‌اند؛ p107–p112 نیز تا تأیید منبع/آموزگار Draft بمانند.
-3. Source Trace و کاربرگ‌های مستقل p107–p112 را با آموزگار از نظر انطباق هدف، دقت ریاضی، بار شناختی، خوانایی چاپ و نیاز به ابزار فیزیکی بازبینی کن؛ اختلاف‌های Skill Graph را خودکار حل نکن.
-4. فقط پس از Source Trace و تأیید آموزگار، برای Sliceهای تأییدشده Lesson Spec و StageMap بساز. هیچ Candidate وارد Pilot Pack، Home، Runtime یا Release نشود.
-5. بستهٔ MVP پایهٔ اول را تثبیت کن؛ توسعهٔ هم‌زمان پایه‌های ۲ تا ۶، Backend و تغییر Schema خارج از این اولویت است.
+1. اجرای `room-instrumentation` Run `48584243130` را تا گزارش نهایی دنبال کن. در صورت شکست یا timeout، گزارش instrumentation و آخرین تست/مرحلهٔ ثبت‌شده را بررسی کن؛ هیچ Assertion یا exact-count guard را برای سبز کردن CI حذف یا تضعیف نکن.
+2. پس از نتیجهٔ دستگاه، QA دستی روی دستگاه واقعی برای TalkBack، ترتیب فوکوس RTL، اندازهٔ هدف لمسی، Font Scale و Reduce Motion را برای چهار Preview انجام و نتیجه را ثبت کن. PASS شبیه‌ساز به‌تنهایی جای این بازبینی را نمی‌گیرد.
+3. PDF رسمی C105 چاپ شانزدهم ۱۴۰۵ و راهنمای معلم را برای صفحات ۳۸، ۳۹ و ۴۲ تصویری تطبیق بده؛ به‌ویژه A4 درس باقی‌مانده (۲−۲=۰) به‌عنوان بسط محصولی، مثال‌های تألیفی الگو، و شبکه/پاسخ‌های تألیفی تقارن را با ادعای محتوای مستقیم کتاب یکی نکن.
+4. هر چهار Candidate بخش ۶ را جداگانه با آموزگار از نظر هدف، واژگان، دقت ریاضی، بار شناختی، Hint/Feedback و کاربردپذیری بازبینی کن؛ تصمیم و اصلاحات برای هر Candidate مستقل ثبت شود.
+5. تا بسته‌شدن منبع، آموزگار، دسترس‌پذیری و تصمیم Release، Candidateها Draft/QA-only بمانند و به Home، Pilot Pack، Attempt، Progress، Skill Evidence یا Mastery متصل نشوند. توسعهٔ پایه‌های ۲ تا ۶، Backend و تغییر غیرضروری Room schema خارج از این اولویت است.
 
 ### 15.3 مرز تغییر این commit
 
-- سقف زمانی اجرای تست Emulator، فیلتر اجرای Android CI برای تغییرات صرفاً مستنداتی، اصلاح هندسی Draft p109، اصلاح Source Notes و اتصال Validator مستقل Section16 به Contracts ثبت شده‌اند. HEAD مستنداتی فعلی `c486e27e9b35cb7538fa9962d6d1eeca5f7bb63c` است؛ آخرین SHA فنی `cf497422d3ba94d0a0d6a45e9e2696ea3c36057c` در Contracts و Android main موفق بوده، اما Emulator در آخرین بررسی In progress بوده است.
+- پس از ثبت چهار Preview بومی QA برای درس‌های ترکیب، برداشتن، الگو و تقارن در بخش‌های ۱۷ تا ۲۰، HEAD مستندات فعلی `10c845e6002712cb7dfea5b6bec6dbfedd1c9ddb` است. Contracts روی همین HEAD در Run `48584404984` موفق شده؛ Build اصلی Android روی SHA کد `8a402abe24e0942ac8d070273804d075270fd486` در Run `48584243130` موفق است، اما Emulator با ۱۹۸ تست در آخرین snapshot هنوز `in_progress` است.
 - منطق اپ، Activityهای فعال، Rendererها، Pilot Pack، Room v5، Progress، Resume، دادهٔ کودک و محتوای Released تغییر نکرده‌اند؛ اصلاح p109 صرفاً در یک کاربرگ مستقل Draft و اسناد آن است.
 - بازبینی ساختاری مستقل (بدون ادعای Source Trace رسمی): p107 دارای دو گروه پنج‌تایی و ۹ جایگاه یکی؛ p108 دو توالی ۰ تا ۱۹؛ p109 شبکهٔ ۱۱×۱۰ با محور دقیقاً مرکزی در ستون ششم و پنج ستون در هر سو؛ p110 دو تکیه‌گاه پنج‌تایی و چهار جایگاه انگشت برای هر جمع‌شونده؛ p111 ده مدل یک‌ده‌تایی+۰ تا ۹ یکی که با پاسخ‌نامهٔ آموزگار تطبیق داده شد؛ p112-A یازده کارت/جایگاه دور صفحه و محور ۰ تا ۱۲؛ p112-B دو میله با انتهای نیمه‌پوشیده و واحدهای هم‌اندازه. این کنترل ساختار/حساب است، نه تأیید منبع یا کیفیت چاپ.
 - Validator ساختاری `scripts/validate_world4_section16_printables.py` اکنون به Workflow Contracts متصل شده است تا ظرفیت چوب‌خط، محور ۰–۱۹، محور تقارن، مدل‌های ده‌تایی/یکی، کلید پاسخ، صفحهٔ ساعت و واحد نیمه‌پوشیده را در هر تغییر کنترل کند. نتیجهٔ آن فقط کنترل داخلی است و جای Source Trace/تأیید آموزگار را نمی‌گیرد.
