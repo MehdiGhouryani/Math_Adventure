@@ -13,9 +13,10 @@
 - Contracts برای SHA `5417acc...`: **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660).
 - Android Run [48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...`: job اصلی PASS؛ job Emulator هنوز In progress است.
 - Android روی نقشه/تست SHA `7d653a6...`: [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) هنوز در حال اجرای Lint است.
-- Android روی کد/تست کتابخانه مرور `3c78aeb...`: [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869)؛ JUnit دامنه PASS، Android Lint در حال اجرا؛ نتیجهٔ نهایی هنوز باز است.
-- Contracts روی SHA تست `3c78aeb...`: [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** شد؛ guard جدید `c85e06a` در آن SHA وجود نداشت.
-- Contracts روی HEAD مستندات/guard قبلی `0b75bd2...`: [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) Queued بود و guard `c85e06a` را بررسی می‌کند.
+- Android روی guard جدید UX `c85e06a...`: [Run 48626555778](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555778)؛ JUnit دامنه PASS، Android Lint در حال اجرا؛ Compose test compile و Emulator هنوز نهایی نشده است.
+- Contracts روی SHA تست `3c78aeb...`: [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** شد.
+- Contracts روی guard UX `c85e06a...`: [Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) **PASS** شد.
+- Contracts روی docs HEAD `0b75bd2...`: [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) **PASS** شد.
 - کارت پاداش Home فشرده و بازشونده شده؛ test RTL/Font Scale=1.5 باز/بسته‌شدن جزئیات و semantics را بررسی می‌کند.
 - مسیر یادگیری تعداد «بازی» را نشان می‌دهد و عبارت خام Skill Evidence را از نمای کودک پنهان می‌کند؛ مدل داخلی حفظ شده است.
 - نقشهٔ یادگیری نیز در شمار پیشرفت باغ، جهان، بخش و درس از واژهٔ یکدست «بازی» استفاده می‌کند؛ stateDescription و تست RTL به‌روز شدند.
