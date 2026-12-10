@@ -50,10 +50,11 @@
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
-| `3c78aeb1c36020ddec803ab10c5718bdc3509572` | Contracts / repository checks | **In progress**؛ [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984)؛ guard جدید `c85e06a` در این Run ارزیابی نشده است. |
+| `0b75bd2a58cd7e20c90bea84a7aec6aaffa07d42` | Contracts / repository checks | **Queued**؛ [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193)؛ شامل guard جدید `c85e06a` است. |
+| `3c78aeb1c36020ddec803ab10c5718bdc3509572` | Contracts / repository checks | **PASS**؛ [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984)؛ تست RTL حالت خالی/دارای بازی را پوشش می‌دهد، guard commit بعدی در این Run نبود. |
 | `1e5db616543a89c217f5b7ee0af0b67e4a98eda1` | Contracts / repository checks | **PASS**؛ [Run 48625821453](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625821453)؛ مربوط به HEAD پیش از آخرین guard ایستای UX. |
 | `5417acc72014e70672190f1206145b0e0327f171` | Contracts / repository checks | **PASS**؛ [Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) |
-| `3c78aeb1c36020ddec803ab10c5718bdc3509572` | Android pilot build | **In progress**؛ [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869)؛ JUnit دامنه در حال اجراست؛ Compose instrumentation و APKها هنوز نتیجه ندارند. |
+| `3c78aeb1c36020ddec803ab10c5718bdc3509572` | Android pilot build | **In progress**؛ [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869)؛ JUnit دامنه PASS؛ Android Lint در حال اجرا؛ Compose instrumentation و APKها هنوز نتیجه ندارند. |
 | `cc8912e53428f772bb443934073b9c691422be93` | Android pilot build | **In progress**؛ [Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555)؛ JUnit دامنه در حال اجراست. |
 | `7d653a631899f2189d2d366762400999ab0615df` | Android pilot build | **In progress**؛ [Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100)؛ Android lint در حال اجراست. |
 | `5417acc72014e70672190f1206145b0e0327f171` | Android pilot build | job اصلی **PASS** شامل JUnit دامنه، Lint، کامپایل تست‌های Android و ساخت/آپلود APKها؛ job مستقل Emulator هنوز **In progress** است؛ [Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427). |
