@@ -459,7 +459,7 @@
 - متن توضیح نشان در کارت پیشرفت ساده شد. `CompletionScreen` تعداد پاسخ‌های درست را به شکل کودک‌فهم نمایش می‌دهد، CTA مرور با «بازی» هماهنگ شد و جملهٔ فنی تسلط/پیشرفت پایدار به جملهٔ کوتاه دربارهٔ همان نوبت تغییر یافت.
 - دو تست موجود در `DomainActivityBoardsTest` تقویت شدند؛ هیچ متد تستی اضافه/حذف نشد و suite دقیقاً ۲۰۴ است. تست Home و Review در RTL، ۳۲۰dp و فونت بزرگ اجرا می‌شود؛ Review حداقل ارتفاع لمس ۴۸dp را نیز assert می‌کند.
 - Static contract جدید copy Home، mission/badges، Review و Completion را enforce می‌کند.
-- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) و Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) برای این نسخه در حال اجرا هستند.
+- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` **PASS** شد؛ Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) JUnit دامنه را PASS کرده و در Lint است. Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) روی docs head `5ccd12b...` در حال اجراست.
 
 ## 29. یکدست‌سازی زبان کتابخانهٔ مرور — ۱۰ دسامبر ۲۰۲۶
 
