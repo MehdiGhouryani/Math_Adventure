@@ -199,8 +199,14 @@ internal fun LearningTrailCard(trail: LearningTrailSummary, compact: Boolean = f
     }
 }
 @Composable
-internal fun LearningEngagementCard(summary: LearningEngagementSummary) {
+internal fun LearningEngagementCard(
+    summary: LearningEngagementSummary,
+    compact: Boolean = false,
+) {
     if (summary.possibleStars == 0) return
+    var detailsExpanded by rememberSaveable(summary.firstMission.titleFa, compact) {
+        mutableStateOf(!compact)
+    }
     Card(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion().semantics {
             contentDescription = buildString {
@@ -229,9 +235,12 @@ internal fun LearningEngagementCard(summary: LearningEngagementSummary) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
                     Text(
                         "پاداش‌های مسیر",
                         style = MaterialTheme.typography.titleMedium,
@@ -263,8 +272,17 @@ internal fun LearningEngagementCard(summary: LearningEngagementSummary) {
                         )
                     }
                 }
+                if (compact) {
+                    TextButton(
+                        onClick = { detailsExpanded = !detailsExpanded },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(if (detailsExpanded) "بستن" else "جزئیات")
+                    }
+                }
             }
 
+            if (!compact || detailsExpanded) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -357,6 +375,7 @@ internal fun LearningEngagementCard(summary: LearningEngagementSummary) {
                         }
                     }
                 }
+            }
             }
         }
     }
