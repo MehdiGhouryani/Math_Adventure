@@ -13,8 +13,8 @@
 
 ### Verification status
 - Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) **PASS** on guard SHA `e183a74...`.
+- Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) failed only because a new static check omitted the prefix `به‌زودی` from the expected Home empty-state string; the UI copy itself was correct. The guard was corrected in `e5338e9...`; a new Contracts run is pending.
 - Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) passed domain JUnit and is running Android Lint; Compose test compilation and APK assembly remain pending.
-- Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) is running on the latest docs/implementation head.
 
 ## 2026-12-10 — Review Library child-facing copy
 
