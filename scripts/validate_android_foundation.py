@@ -452,6 +452,8 @@ for token in (
     "مرور یادگیری",
     "بدون ثبت پاسخ در برنامه",
     "آشنایی با درس انجام شد",
+"آشنایی با درس؛ بدون امتیاز",
+"گام فعلی؛ آشنایی با درس",
 ):
     if token not in stage_progress_ui:
         raise SystemExit(f"FAIL: simplified stage progress copy is missing {token}")
