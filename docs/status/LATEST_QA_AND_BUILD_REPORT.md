@@ -1,6 +1,6 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA فنی و UX:** `7d653a631899f2189d2d366762400999ab0615df`
+**آخرین SHA فنی و UX:** `c3ff0c6e085e07790e0bde3f0f6df2744bc536c2`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
@@ -8,7 +8,8 @@
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
 | [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | **PASS** |
-| [Android — Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) روی SHA `7d653a6...` | In progress؛ job اصلی هنوز در مرحلهٔ checkout است |
+| [Android — Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555) روی کد UX صفحهٔ بازی `cc8912e...` | In progress؛ job اصلی در مرحلهٔ آماده‌سازی Android SDK است |
+| [Android — Run 48625627100](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48625627100) روی SHA `7d653a6...` | In progress؛ Android lint در حال اجراست |
 | [Android — Run 48617799427](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799427) روی SHA `5417acc...` | job اصلی **PASS**؛ JUnit دامنه، Lint، کامپایل تست‌های Android و ساخت/آپلود APKهای debug و unsigned release موفق؛ job مستقل Emulator هنوز In progress است. PASS کامل اعلام نمی‌شود. |
 | [Contracts — Run 48617308747](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617308747) روی SHA `099eaca...` | **PASS**؛ قبل از اصلاح نهایی semantics |
 | [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | **PASS** |
@@ -22,6 +23,13 @@
 - دکمهٔ اصلی `بریم بازی بعدی!` و دکمهٔ «بازگشت به خانه» در نوار ثابت پایین قرار گرفتند.
 - callback قبلی همچنان milestone مرحلهٔ `learning_evidence` را ثبت می‌کند؛ منطق Session، Progress و Room تغییر نکرد.
 - تست Compose صفحه در ۳۲۰dp، RTL و Font Scale=2.0، متن تأمل و دسترسی مستقیم به هر دو اقدام پایین صفحه را بررسی می‌کند.
+
+## زبان کودک‌محور صفحهٔ بازی
+
+- CTA پس از پاسخ درست اکنون «بازی بعدی» است؛ وضعیت مکث و اقدام بازگشت نیز «بازی متوقف شده است» و «ادامهٔ بازی» را نشان می‌دهند.
+- عنوان مرور و توضیحات صفحه‌خوان ماسکات نیز با همین واژه هماهنگ شدند.
+- `validate_android_foundation.py` متن‌های کودک‌محور و callback همگام با ViewModel را کنترل می‌کند.
+- هیچ تستی اضافه/حذف یا skip نشده؛ شمار suite همان ۲۰۴ است. Android برای کد جدید در [Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555) هنوز در حال اجراست.
 
 ## یکدست‌سازی متن نقشهٔ یادگیری
 
