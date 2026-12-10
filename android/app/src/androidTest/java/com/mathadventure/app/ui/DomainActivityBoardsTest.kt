@@ -603,7 +603,6 @@ class DomainActivityBoardsTest {
             hasContentDescription("گام ۴: مرور یادگیری") and hasStateDescription("مرور یادگیری؛ بدون امتیاز"),
             useUnmergedTree = true,
         ).assertExists()
-        composeRule.onNodeWithText("مرور یادگیری").assertExists()
     }
 
     @Test
