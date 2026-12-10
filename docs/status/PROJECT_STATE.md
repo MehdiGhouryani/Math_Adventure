@@ -2,6 +2,7 @@
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
 **آخرین SHA فنی:** `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`
+**آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5
@@ -9,8 +10,8 @@
 
 ## آخرین وضعیت CI
 
-- Contracts برای SHA `3bcaa36...`: در حال اجرا؛ [Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608).
-- Android برای همان SHA: در حال اجرا؛ [Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579).
+- Contracts برای SHA `3bcaa36...`: **PASS**؛ [Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608).
+- Android برای همان SHA: در حال اجرا؛ تست‌های Domain/JUnit **PASS** و Lint در حال اجرا؛ [Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579).
 - suite مورد انتظار Emulator دقیقاً ۲۰۴ تست است؛ Runner=۳۰۰۰ ثانیه و job=۱۱۰ دقیقه.
 - خروجی قبلی روی SHA `493d297...`، تست ۲۰۲ از ۲۰۴ را تا سقف ۲۴۰۰ ثانیه اجرا کرد و با exit 124 متوقف شد؛ assertion failure مشخصی در آن اجرا گزارش نشد. CI تازه باید مستقل ارزیابی شود.
 
