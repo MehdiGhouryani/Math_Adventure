@@ -396,8 +396,11 @@ for token in ("pairingBoardCreatesUniquePairs", "tallyGridAllowsCountEditing", "
         raise SystemExit(f"FAIL: Compose interaction test is missing {token}")
 pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt")
 pause_screen = pilot_ui
-if 'PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
+if 'PrimaryAction("ادامهٔ بازی", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
     raise SystemExit("FAIL: resume control must synchronize the Compose pause state with the ViewModel")
+for token in ('"بازی بعدی"', '"بازی متوقف شده است"', '"مرور بازی · $stageTitleFa"'):
+    if token not in pilot_ui:
+        raise SystemExit(f"FAIL: child-facing game copy is missing {token}")
 emulator_test_script = read("android/scripts/run-instrumentation-on-emulator.sh")
 for token in (
     "ro.build.version.sdk",
