@@ -439,9 +439,16 @@ for token in (
     "فعالیت اجرایی هنوز ندارد",
     "فعالیت‌های این گام تکمیل‌شده",
     "فعالیت مستقل هنوز ندارد",
+    "مرور شواهد یادگیری",
+    "مرور شواهد؛ بدون ارزیابی مستقل",
+    "Attempt دیجیتال",
+    "بدون ارزیابی مستقل",
 ):
     if token in stage_progress_ui:
-        raise SystemExit(f"FAIL: technical activity wording remains in stage progress semantics: {token}")
+        raise SystemExit(f"FAIL: technical wording remains in stage progress semantics: {token}")
+for token in ("مرور یادگیری", "بدون ثبت پاسخ در برنامه", "آشنایی با درس انجام شد"):
+    if token not in stage_progress_ui:
+        raise SystemExit(f"FAIL: simplified stage progress copy is missing {token}")
 completion_copy = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
 for token in ('بازی را درست انجام دادی.', '"انتخاب یک بازی برای مرور"', '"این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد."'):
     if token not in completion_copy:
