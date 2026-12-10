@@ -13,7 +13,9 @@
 ### Verification status
 - Contracts [Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) **PASS** on test SHA `3c78aeb...`.
 - Android [Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) is still running on that SHA; domain JUnit passed and Android Lint is in progress.
-- The newer static guard `c85e06a...` is covered by Contracts [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193), queued on the docs/guard head at the time of this snapshot.
+- Contracts [Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) **PASS** on the newer static guard `c85e06a...`.
+- Contracts [Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) **PASS** on docs HEAD `0b75bd2...`.
+- Android [Run 48626555778](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555778) on `c85e06a...` has passed domain JUnit; Android Lint is still in progress.
 
 ## 2026-12-10 — Child-facing Pilot Activity copy
 
