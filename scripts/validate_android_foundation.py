@@ -409,7 +409,7 @@ for token in ("تمرین‌ها را نشان می‌دهد", "هر تمرین 
     if token in review_library_ui:
         raise SystemExit(f"FAIL: technical exercise wording remains in the review library: {token}")
 home_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/HomeScreen.kt")
-for token in ('"راهنمای قطب‌نما از پیشرفت بازی‌های تو خوشحال است"', '"بازی‌های باغ شمارش اینجا قرار می‌گیرند."', '"بازی دوباره"', '"انتخاب بازی"'):
+for token in ('"راهنمای قطب‌نما از پیشرفت بازی‌های تو خوشحال است"', '"به‌زودی بازی‌های باغ شمارش اینجا قرار می‌گیرند."', '"بازی دوباره"', '"انتخاب بازی"'):
     if token not in home_ui:
         raise SystemExit(f"FAIL: child-facing Home copy is missing {token}")
 for token in ('"راهنمای قطب‌نما از پیشرفت فعالیت‌های تو خوشحال است"', '"تمرین‌های باغ شمارش اینجا قرار می‌گیرند."', '"تمرین دوباره"', '"انتخاب تمرین"'):
