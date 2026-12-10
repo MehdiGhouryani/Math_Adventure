@@ -765,3 +765,18 @@
 - Earlier Run `48584243130` recorded 13 failures, including the four fixed Section 6 test-scroll failures, nine separate older World 3/Section 14 test issues, and an Android System crash that prevented a successful `OK (198 tests)` summary.
 - Run `48590632130` also ended with an Android System crash after ADB briefly reported `device offline` and recovered. Emulator stability remains an open gate.
 - Fresh Contracts and Android runs on the corrected test SHA `2ec60dac4586bec37fbd1cc8b6d6648bae0beee2` are tracked in Runs `48599086682` and `48599086786`; their final Emulator outcome must be verified separately.
+## 2026-12-10 — World 3/Section 14 instrumentation and renderer corrections
+
+### Fixed
+- Added a native Canvas rendering branch for `grid.point`; Android Foundation validation now guards this supported asset.
+- Closed the missing JUnit method boundary in the page 98 stencil-symmetry tests.
+- Made the page 94 subtraction-equation assertion scroll-aware.
+- Changed page 87 tally and page 91 teacher-checklist assertions to substring matching for text embedded in longer summary cards.
+- Completed the page 88 Stage 6 digital answer (6) before validating the separate physical handwriting gate.
+- Added explicit selected-cell/leaf-count assertions to the page 83 mirror-symmetry and page 81 number-nine tests.
+
+### Verification status
+- The earlier 198-test emulator run recorded 13 failures and then an Android System crash. These fixes have not yet been revalidated by a completed Emulator run.
+- The instrumentation suite remains exactly 198 tests; no tests were deleted or skipped.
+- Latest Contracts (`48601197567`) and Android (`48601197545`) runs on current HEAD `abc8380057108e858ec12adace18dd57f3e63e50` were queued at the latest snapshot.
+- No learner Runtime, Pilot Pack, Room v5, Progress, Resume, or Release content changed.
