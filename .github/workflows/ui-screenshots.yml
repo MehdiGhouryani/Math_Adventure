@@ -20,7 +20,7 @@ concurrency:
 jobs:
   capture:
     name: Build and capture real Android screens
-    runs-on: ubuntu-latest
+    runs-on: macos-15-intel
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v7
@@ -55,8 +55,6 @@ jobs:
 
       - name: Run app on a clean Pixel 2 emulator and capture screenshots
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 30
           target: default
@@ -67,7 +65,6 @@ jobs:
           heap-size: 768M
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          disable-linux-hw-accel: true
           disable-animations: true
           disable-spellchecker: true
           script: |
