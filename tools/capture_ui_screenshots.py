@@ -234,8 +234,8 @@ def main() -> None:
     command("shell", "settings", "put", "global", "animator_duration_scale", "0")
     command("shell", "settings", "put", "global", "transition_animation_scale", "0")
     command("shell", "settings", "put", "global", "window_animation_scale", "0")
-    command("shell", "pm", "clear", PACKAGE, timeout=60)
     command("install", "-r", str(APK), timeout=180)
+    command("shell", "pm", "clear", PACKAGE, timeout=60)
     command("shell", "am", "force-stop", PACKAGE)
     command("shell", "am", "start", "-n", ACTIVITY)
     wait_target(
@@ -251,12 +251,17 @@ def main() -> None:
     )
     capture("02-learning-map.png", "Learning map and first world")
     tap_lesson(lesson_title)
+    wait_target(
+        lambda node: normalize(node.attrib.get("text", "")) == "شروع بازی!",
+        "Lesson Intro primary action", timeout=35,
+    )
+    capture("03-lesson-intro.png", "Lesson introduction before starting the game")
     tap_text("شروع بازی!")
     wait_target(
         lambda node: normalize(node.attrib.get("text", "")) == "راهنمایی ۰/۲",
         "first Pilot activity", clickable=False, timeout=50,
     )
-    capture("03-activity.png", "First live activity before interaction")
+    capture("04-activity.png", "First live activity before interaction")
 
     first = ordered_activities[0]
     if first.get("answerKey", {}).get("evaluationType") == "unique_selection":
@@ -270,7 +275,7 @@ def main() -> None:
         lambda node: normalize(node.attrib.get("text", "")) in {"بازی بعدی", "پایان درس"},
         "first activity feedback", timeout=30,
     )
-    capture("04-activity-feedback.png", "Friendly feedback following a correct answer")
+    capture("05-activity-feedback.png", "Friendly feedback following a correct answer")
     tap_text("بازی بعدی")
 
     for index, activity in enumerate(ordered_activities[1:], start=2):
@@ -293,14 +298,14 @@ def main() -> None:
         lambda node: normalize(node.attrib.get("text", "")) == "بریم بازی بعدی!",
         "Lesson Complete screen", timeout=45,
     )
-    capture("05-lesson-complete.png", "Lesson Complete after the complete lesson flow")
+    capture("06-lesson-complete.png", "Lesson Complete after the complete lesson flow")
     tap_text("بازگشت به خانه")
     tap_text("انتخاب بازی")
     wait_target(
         lambda node: normalize(node.attrib.get("text", "")) == "کدام بازی را انتخاب می‌کنی؟",
         "Review Library", clickable=False, timeout=35,
     )
-    capture("06-review-library.png", "Review Library")
+    capture("07-review-library.png", "Review Library")
 
     lines = [
         "# Android UI screenshot capture",
