@@ -282,8 +282,11 @@ for token in (
 ):
     if token not in prompt_renderer_ui:
         raise SystemExit(f"FAIL: prompt JSON visual metadata is not consumed by Compose: {token}")
-if "CountingObjectToken" not in read("android/app/src/main/java/com/mathadventure/app/ui/KidFriendlyIllustrations.kt"):
+object_token_renderer = read("android/app/src/main/java/com/mathadventure/app/ui/KidFriendlyIllustrations.kt")
+if "CountingObjectToken" not in object_token_renderer:
     raise SystemExit("FAIL: whitelisted object-asset renderer is missing")
+if '"grid.point" -> Canvas(modifier = modifier)' not in object_token_renderer:
+    raise SystemExit("FAIL: whitelisted grid.point asset has no native visual renderer")
 tactile_components = read("android/app/src/main/java/com/mathadventure/app/ui/components/PlayfulLearningComponents.kt")
 for token in ("bounceTrigger", "Spring.DampingRatioMediumBouncy", "LocalReduceMotion"):
     if token not in tactile_components:
