@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -36,42 +35,42 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("مرحلهٔ ۲ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithText("تمرین با کارت‌های واقعی را انجام دادم")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۱: برگ")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("بعد از قلب، برگ می‌آید و ترتیب قلب، برگ دوباره تکرار می‌شود.", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۱: برگ")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("واحد سه‌شکلیِ برگ، ستاره، ستاره", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۴ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۱: یک ستاره، سپس یک قلب، سپس یک برگ")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("جمله هم نام شکل‌ها و هم ترتیب آن‌ها را حفظ می‌کند.", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی می‌خواهم").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("سه شکل نخست یک واحد تکرار هستند؛ ترتیبشان را به خاطر بسپار.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
+        composeRule.onNodeWithText("راهنمایی بیشتر").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("واحد برگ، قلب، قلب را به همان ترتیب دوباره بچین تا شش جایگاه پر شود.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
 
         placePatternTile("قطعهٔ برگ شمارهٔ ۱")
@@ -80,18 +79,18 @@ class World2RepeatPatternVerticalSliceScreenTest {
         placePatternTile("قطعهٔ برگ شمارهٔ ۲")
         placePatternTile("قطعهٔ قلب شمارهٔ ۳")
         placePatternTile("قطعهٔ قلب شمارهٔ ۴")
-        composeRule.onNodeWithText("ثبت الگو").performScrollTo().performClick()
+        composeRule.onNodeWithText("ثبت الگو").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithText("دو چرخهٔ برگ، قلب، قلب", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("گزینهٔ ۲: ستاره")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
         composeRule.onNodeWithText("الگوی دوتایی را با ترتیب تازه ادامه دادی.", substring = true)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
@@ -101,13 +100,13 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("ساخت دو چرخهٔ برگ، قلب، قلب").assertIsDisplayed()
         composeRule.onNodeWithText("انتقال به الگوی دوتایی قلب و ستاره").assertIsDisplayed()
         composeRule.onNodeWithText("یک پاسخ درست در این چند الگو به‌تنهایی نشانهٔ تسلط پایدار بر همهٔ الگوهای تکراری نیست.")
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
     }
 
     private fun placePatternTile(description: String) {
         composeRule.onNodeWithContentDescription(description)
-            .performScrollTo()
+            .scrollIntoViewIfNeeded()
             .performClick()
     }
 }
