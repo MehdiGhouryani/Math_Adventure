@@ -133,9 +133,9 @@ internal fun PilotActivityScreen(
     val mascotDescription = when {
         state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE &&
             state.completedActivityIds.size == LearningEngagementBuilder.FIRST_MISSION_TARGET ->
-            "آفرین! راهنمای قطب‌نما برای تکمیل مأموریت سه فعالیت جشن می‌گیرد"
+            "آفرین! راهنمای قطب‌نما برای تکمیل مأموریت سه بازی جشن می‌گیرد"
         state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE ->
-            "آفرین! همهٔ فعالیت‌های این درس را کامل کردی"
+            "آفرین! همهٔ بازی‌های این درس را کامل کردی"
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
         state.currentHint != null || state.currentFeedback != null ||
             state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
@@ -176,7 +176,7 @@ internal fun PilotActivityScreen(
                                     labelFa = when {
                                         state.isReviewMode -> "پایان مرور"
                                         lessonStep == lessonActivityCount -> "پایان درس"
-                                        else -> "فعالیت بعدی"
+                                        else -> "بازی بعدی"
                                     },
                                     onClick = onNext,
                                     modifier = Modifier.weight(1f),
@@ -210,7 +210,7 @@ internal fun PilotActivityScreen(
             // Keep exit and stage progress anchored above the activity canvas.
             LessonHeader(
                 titleFa = task.lessonTitleFa,
-                stageTitleFa = if (state.isReviewMode) "مرور فعالیت · $stageTitleFa" else stageTitleFa,
+                stageTitleFa = if (state.isReviewMode) "مرور بازی · $stageTitleFa" else stageTitleFa,
                 isReview = state.isReviewMode,
                 onExit = onExit,
                 compact = true,
@@ -291,14 +291,14 @@ internal fun PilotActivityScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Text("فعالیت مکث کرده است", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
+                            Text("بازی متوقف شده است", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
                             Text(
                                 "پاسخ‌ها و پیشرفت ذخیره‌شده باقی می‌مانند. هر زمان آماده بودی ادامه بده.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AdventurePalette.ink,
                                 textAlign = TextAlign.Center,
                             )
-                            PrimaryAction("ادامهٔ فعالیت", onClick = { isPaused = false; onPauseStateChanged(false) })
+                            PrimaryAction("ادامهٔ بازی", onClick = { isPaused = false; onPauseStateChanged(false) })
                         }
                     }
                 } else {
@@ -452,5 +452,5 @@ internal fun String.toStageTitleFa(): String = when (this) {
     "guided_practice" -> "تمرین هدایت‌شده"
     "learning_transfer" -> "انتقال یادگیری"
     "learning_evidence" -> "شواهد یادگیری"
-    else -> "فعالیت یادگیری"
+    else -> "بازی یادگیری"
 }
