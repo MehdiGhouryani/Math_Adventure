@@ -1,26 +1,33 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**HEAD شاخهٔ main:** `9828338dd8b38d860a225d9a29c7f8a0624aff8a`
-**آخرین SHA تغییر کد Kotlin/Compose چهار Preview:** `8a402abe24e0942ac8d070273804d075270fd486`
+**HEAD مستندات شاخهٔ main در زمان ثبت:** `91454f76a7839896099dc4dcb9ddb73f339fc882`
+**آخرین SHA کد تست چهار Preview بخش ۶:** `2ec60dac4586bec37fbd1cc8b6d6648bae0beee2`
+**تعداد تست instrumentation:** ۱۹۸ (بدون حذف یا skip)
 
-| کنترل | نتیجهٔ آخرین بررسی |
+| کنترل | آخرین نتیجهٔ قابل تأیید |
 |---|---|
-| [Contracts روی HEAD جاری](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48591169718) | **PASS** |
-| [Android main build — SHA کد چهار Preview](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | **PASS** |
-| [Android main build — commit Validator/Workflow](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590651043) | **PASS** |
-| Emulator — Run `48584243130` / Job `149291884513` | **In progress**؛ suite در حال اجرا |
-| Emulator — Run `48590651043` / Job `149310464658` | **In progress**؛ آخرین snapshot در اجرای instrumentation |
-| Emulator — Run `48590632130` / Job `149310538547` | **In progress**؛ assemble تست‌ها کامل و اجرای instrumentation در انتظار |
+| [Contracts قبل از اصلاح چهار تست](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48591745801) | **PASS** روی SHA `23a2d1c7...` |
+| [Android main build قبلی](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | **PASS**؛ APKها ساخته و بارگذاری شدند |
+| [Emulator — Run 48584243130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48584243130) | **FAIL**؛ ۱۳ failure و سپس `System has crashed` |
+| [Emulator — Run 48590632130](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48590632130) | **FAIL**؛ پس از `device offline` و بازیابی، Emulator حدود تست ۳۴ crash کرد |
+| [Contracts روی آخرین SHA تست](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086682) | **In progress** در آخرین snapshot |
+| [Android روی آخرین SHA تست](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48599086786) | **In progress** در آخرین snapshot |
+
+## تحلیل شکست instrumentation قبلی
+
+- چهار failure اول Run `48584243130` دقیقاً مربوط به تست‌های Compose چهار Preview بخش ۶ بودند. هر چهار تست پیش از کلیک «ادامه ماجراجویی» روی دکمهٔ ثابت `Scaffold.bottomBar`، `performScrollTo()` اجرا می‌کردند؛ این دکمه خارج از scroll container است و به همین دلیل `Semantic Node has no parent layout with a Scroll SemanticsAction` رخ داد.
+- این خطا در test source رفع شد. helper `scrollIntoViewIfNeeded()` ابتدا قابل‌نمایش بودن هدف را بررسی می‌کند و فقط در صورت خارج‌بودن از viewport، `performScrollTo()` را اجرا می‌کند. دکمهٔ ثابت footer مستقیم کلیک می‌شود. UI و منطق آموزشی تغییر نکردند.
+- Validator ایستای `scripts/validate_native_world2_section06_accessibility.py` اکنون چهار تست را نیز بررسی می‌کند تا تعامل footer دوباره به `performScrollTo()` وابسته نشود.
+- Run قبلی ۱۳ failure داشت؛ ۹ مورد دیگر در تست‌های موجود World 3/Section 14 بودند: feedbackهای یافت‌نشده، مرحلهٔ فیزیکی ناتمام، asset پشتیبانی‌نشدهٔ `grid.point` و یک متد JUnit با امضای نامعتبر. این‌ها هنوز جدا از اصلاح بخش ۶ نیازمند triage هستند.
+- Run `48584243130` با `INSTRUMENTATION_ABORTED: System has crashed` پایان یافت و `OK (198 tests)` تولید نکرد. Run `48590632130` نیز بعد از چند پیام `adb: device offline` و بازیابی در حدود تست ۳۴ crash کرد. بنابراین علاوه بر اصلاح تست‌های بخش ۶، پایداری زیرساخت Emulator هنوز باز است.
 
 ## وضعیت فنی چهار Native QA Preview بخش ۶
 
 - چهار پیش‌نمایش هفت‌مرحله‌ای Compose برای ترکیب گروه‌ها، برداشتن و باقی‌مانده، الگوی تکراری و تقارن عمودی در مخزن ثبت شده‌اند؛ هر چهار Candidate همچنان Draft/QA-only هستند.
-- Contracts روی HEAD فعلی PASS است. چهار Validator محتوایی Preview و Validator ایستای دسترس‌پذیری در همان Workflow اجرا شده و موفق شده‌اند.
-- Validator تازهٔ `scripts/validate_native_world2_section06_accessibility.py` حداقل اندازهٔ هدف لمسی (۴۸dp برای کنترل‌های اصلی)، اندازهٔ اجزای الگو، برچسب‌های فارسی، نقش Button، وضعیت انتخاب و اعلام مختصات تقارن را در منبع کنترل می‌کند.
+- Contracts قبلی روی SHA `23a2d1c7...` PASS شده و Validator محتوایی هر چهار Preview و Validator ایستای دسترس‌پذیری را پوشش داده است.
+- Validator دسترس‌پذیری، اندازهٔ هدف‌های لمس، برچسب‌های فارسی، نقش Button، وضعیت انتخاب و مختصات تقارن را در منبع کنترل می‌کند؛ اکنون کلیک درست footer در تست‌ها را نیز enforce می‌کند.
 - این بررسی دسترس‌پذیری **ایستا** است؛ TalkBack عملی، RTL روی دستگاه، Font Scale بزرگ، کنتراست و آزمون کاربر هنوز Gateهای مستقل‌اند.
-- Build اصلی Android شامل JUnit، Lint، کامپایل تست‌های Android، ساخت Debug و unsigned minified Release APK، SHA-256، بارگذاری Artifact و Room/KSP schema registration موفق شده است.
-- شمار تست instrumentation دقیقاً **۱۹۸** است. فقط خلاصهٔ `OK (198 tests)` همراه با Success در Job Emulator مجوز اعلام PASS دستگاهی است. تا این لحظه هیچ اجرای جاری چنین نتیجهٔ نهایی و قابل استنادی منتشر نکرده است؛ لاگ دانلود Jobهای در حال اجرا از API در دسترس نبود.
-- Artifact APK در Run `48584243130` با نام `math-adventure-android-apks` قرار دارد. Artifact گزارش instrumentation پس از پایان Job قابل بررسی خواهد بود.
+- Build اصلی Android روی SHA کد پیشین موفق شده است: JUnit، Lint، compile AndroidTest، APKهای Debug/unsigned Release، checksum و Room/KSP schema ثبت شده‌اند. نتیجهٔ Build/Contracts/Emulator روی SHA اصلاح‌شدهٔ `2ec60dac...` هنوز در حال اجراست.
 
 ## مرز Runtime و انتشار
 
