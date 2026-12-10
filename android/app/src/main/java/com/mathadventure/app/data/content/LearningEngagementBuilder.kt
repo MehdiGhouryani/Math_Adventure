@@ -72,7 +72,7 @@ object LearningEngagementBuilder {
             firstMission = LearningMissionProgress(
                 missionId = FIRST_MISSION_ID,
                 titleFa = "سه قدم نخست",
-                descriptionFa = "سه فعالیت متفاوت را کامل کن.",
+                descriptionFa = "سه بازی متفاوت را کامل کن.",
                 completedActivities = missionProgress,
                 targetActivities = FIRST_MISSION_TARGET,
                 isCompleted = missionProgress == FIRST_MISSION_TARGET,
@@ -81,7 +81,7 @@ object LearningEngagementBuilder {
                 CollectedLessonBadge(
                     lessonId = lesson.lessonId,
                     titleFa = lesson.titleFa,
-                    descriptionFa = "نشان پایان درس؛ همهٔ فعالیت‌های این درس تکمیل شده‌اند.",
+                    descriptionFa = "نشان پایان درس؛ همهٔ بازی‌های این درس تکمیل شده‌اند.",
                 )
             },
             totalBadges = totalBadges,
