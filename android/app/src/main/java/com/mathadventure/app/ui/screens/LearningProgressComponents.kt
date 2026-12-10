@@ -347,7 +347,7 @@ internal fun LearningEngagementCard(
                 }
                 if (summary.collectedBadges.isEmpty()) {
                     Text(
-                        "با پایان همهٔ فعالیت‌های یک درس، نشان آن به مجموعه‌ات اضافه می‌شود.",
+                        "با پایان همهٔ بازی‌های یک درس، نشان آن به مجموعه‌ات اضافه می‌شود.",
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
                     )
