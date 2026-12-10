@@ -97,7 +97,7 @@ internal fun ReviewLibraryScreen(
         ) {
             TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ImageArtwork(R.drawable.mascot_point, "راهنمای قطب‌نما تمرین‌ها را نشان می‌دهد", Modifier.size(82.dp))
+                ImageArtwork(R.drawable.mascot_point, "راهنمای قطب‌نما بازی‌ها را نشان می‌دهد", Modifier.size(82.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         "کدام بازی را انتخاب می‌کنی؟",
@@ -105,7 +105,7 @@ internal fun ReviewLibraryScreen(
                         color = AdventurePalette.tealDark,
                     )
                     Text(
-                        "می‌توانی هر تمرین را جداگانه بازی کنی؛ این کار مسیر اصلی را جلو یا عقب نمی‌برد.",
+                        "می‌توانی هر بازی را جداگانه انجام دهی؛ این کار مسیر اصلی را جلو یا عقب نمی‌برد.",
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
                     )
@@ -114,7 +114,7 @@ internal fun ReviewLibraryScreen(
             if (lessonGroups.isEmpty()) {
                 PlayfulEmptyState(
                     titleFa = "فعلاً بازی‌ای برای انتخاب نیست.",
-                    messageFa = "وقتی تمرین‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.",
+                    messageFa = "وقتی بازی‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.",
                 )
             } else {
                 lessonGroups.forEach { lessonActivities ->
@@ -139,7 +139,7 @@ internal fun ReviewLibraryScreen(
                                 ImageArtwork(worldArt, "تصویر جهان ${worldOrder.toPersianDigits()}", Modifier.size(66.dp))
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                     Text(firstActivity.lessonTitleFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
-                                    Text("${lessonActivities.size.toPersianDigits()} تمرین در این درس", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
+                                    Text("${lessonActivities.size.toPersianDigits()} بازی در این درس", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
                                 }
                             }
                             lessonActivities.forEachIndexed { index, activity ->
@@ -163,7 +163,7 @@ internal fun ReviewLibraryScreen(
                                             )
                                         }
                                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                            Text("تمرین ${index.plus(1).toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
+                                            Text("بازی ${index.plus(1).toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
                                             Text(
                                                 activity.instructionFa.ifBlank { activity.objectiveFa },
                                                 style = MaterialTheme.typography.bodySmall,
