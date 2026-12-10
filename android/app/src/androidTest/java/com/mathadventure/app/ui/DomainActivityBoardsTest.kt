@@ -543,21 +543,40 @@ class DomainActivityBoardsTest {
             ),
         )
 
+        val currentGame = ActivityTask(
+            activityId = "stage-game-1",
+            lessonTitleFa = "باغ شمارش",
+            lessonId = "stage-progress-lesson",
+            skillIds = listOf("MA-G1-CNT-001"),
+            instructionFa = "مهره‌ها را بشمار.",
+            prompt = ActivityPrompt.CountTotal(1, "bead.teal", listOf(1)),
+            expectedAnswer = ExpectedAnswer.NumericValue(setOf(1)),
+            hintsFa = emptyList(),
+            correctFeedbackFa = "آفرین!",
+            incorrectFeedbackFa = "یک بار دیگر نگاه کن.",
+            explanationFa = null,
+            stageId = "visual_representation",
+        )
         composeRule.setContent {
             CompositionLocalProvider(LocalReduceMotion provides true) {
                 MaterialTheme {
                     Surface(Modifier.width(360.dp)) {
                         WorldStageProgressBar(
                             stages = stages,
-                            activities = emptyList(),
+                            activities = listOf(currentGame),
                             completedActivityIds = emptySet(),
                             currentStageId = "visual_representation",
+                            currentActivityId = "stage-game-1",
                             isReview = false,
                         )
                     }
                 }
             }
         }
+
+        composeRule.onNodeWithContentDescription(
+            "مسیر یادگیری؛ گام ۳ از ۳: بازنمایی دیداری؛ بازی ۱ از ۱؛ راهنمایی بدون ارزیابی مستقل",
+        ).assertExists()
 
         composeRule.onNode(
             hasContentDescription("گام ۱: داستان و موقعیت") and hasStateDescription("زمینه‌سازی انجام شد؛ بدون امتیاز"),
