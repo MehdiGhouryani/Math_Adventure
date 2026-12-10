@@ -1,3 +1,20 @@
+## 2026-12-10 — Compact Home rewards and accessible details
+
+### Changed
+- Home renders learning rewards in a compact state: stars stay visible; the first mission and badge collection are behind an explicit Details toggle.
+- Expanded mode retains the existing mission progress and collected badges; no progress data or reward calculations changed.
+- Collapsed and expanded accessibility descriptions now reflect the actual visible state. The toggle announces whether details are open or closed.
+- Existing RTL / 1.5x-font instrumentation coverage now checks collapsed, expanded and collapsed-again states; suite size remains exactly 204.
+
+### Preserved
+- Learning trail, star/mission/badge calculations, lesson routing, Pilot Pack v0.37, Room v5, Progress and Resume are unchanged.
+- No content or activity was added to Runtime.
+
+### Verification status
+- Parent code SHA: `60a3965f0ae2b89243f6f25c40f812e5a8a231e8`.
+- Contracts [Run 48617507159](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507159) and Android [Run 48617507047](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507047) were in progress at report time.
+- Full Emulator PASS still requires the exact summary `OK (204 tests)`.
+
 ## 2026-12-10 — Lesson completion UX and Emulator gate
 
 ### Changed

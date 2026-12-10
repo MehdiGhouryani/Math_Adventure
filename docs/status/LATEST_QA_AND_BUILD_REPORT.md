@@ -1,14 +1,16 @@
 # آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
 
-**آخرین SHA فنی:** `3bcaa36d9271a1c12d2ee6e192012c9915b26b09`
+**آخرین SHA فنی و UX:** `60a3965f0ae2b89243f6f25c40f812e5a8a231e8`
 **آخرین مستندات اجرایی:** `b8484fcb93302286f39c2ced18836ac6248e1b51`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
+| [Contracts — Run 48617507159](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507159) روی SHA `60a3965...` | In progress |
+| [Android — Run 48617507047](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617507047) روی SHA `60a3965...` | In progress |
+| [Contracts — Run 48617308747](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617308747) روی SHA `099eaca...` | **PASS**؛ قبل از اصلاح نهایی semantics |
 | [Contracts — Run 48615281608](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281608) روی SHA `3bcaa36...` | **PASS** |
-| [Android — Run 48615281579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615281579) روی SHA `3bcaa36...` | In progress؛ Domain/JUnit **PASS** و Lint در حال اجرا |
 | [Contracts — Run 48615138897](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48615138897) روی SHA `e77a0e9...` | FAIL فقط به‌علت guard ایستای متن قدیمی CTA؛ guard در commit بعدی هم‌راستا شد |
 | [Android — Run 48601557598](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48601557598) روی SHA قبلی `493d297...` | job اصلی Android موفق؛ Emulator پس از تست ۲۰۲ از ۲۰۴ با exit 124 به سقف ۲۴۰۰ ثانیه رسید؛ Assertion failure در لاگ گزارش نشد |
 
@@ -20,11 +22,17 @@
 - callback قبلی همچنان milestone مرحلهٔ `learning_evidence` را ثبت می‌کند؛ منطق Session، Progress و Room تغییر نکرد.
 - تست Compose صفحه در ۳۲۰dp، RTL و Font Scale=2.0، متن تأمل و دسترسی مستقیم به هر دو اقدام پایین صفحه را بررسی می‌کند.
 
+## خلاصه‌سازی Home
+
+- کارت پاداش در Home به حالت compact تغییر کرده است؛ شمار ستاره‌ها در نمای اولیه باقی می‌ماند و مأموریت/نشان‌ها با دکمهٔ «جزئیات» باز می‌شوند.
+- توضیح صفحه‌خوان در حالت بسته فقط خلاصهٔ ستاره‌ها و راه بازکردن جزئیات را اعلام می‌کند؛ در حالت باز، تمام جزئیات را می‌خواند.
+- تست RTL/Font Scale=1.5 حالت خلاصه/بازشده و stateDescription دکمه را بررسی می‌کند؛ تعداد تست‌ها همچنان ۲۰۴ است.
+
 ## اصلاح گیت Emulator
 
 - شمارندهٔ Runner و Validator از ۱۹۸ به ۲۰۴ به‌روزرسانی شد.
 - timeout داخلی Runner از ۲۴۰۰ به ۳۰۰۰ ثانیه افزایش یافت؛ timeout job از ۹۰ به ۱۱۰ دقیقه رسید.
-- Contracts روی SHA اول به‌علت انتظار متن قدیمی CTA متوقف شد؛ static validator در SHA `3bcaa36...` اصلاح شد و اجرای تازه با موفقیت PASS شد.
+- Contracts روی SHA اول به‌علت انتظار متن قدیمی CTA متوقف شد؛ static validator در SHA `3bcaa36...` اصلاح شد و اجرای تازه PASS شد. برای اصلاح Home، CI جدید روی SHA `60a3965...` در حال اجراست.
 - گیت تنها با Success در job Emulator و خلاصهٔ صریح `OK (204 tests)` بسته می‌شود.
 
 ## گیت‌های UX باز
