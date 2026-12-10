@@ -7,12 +7,13 @@
 
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
-| [Contracts — Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` | In progress؛ گاردهای جدید Home، مأموریت، نشان و خلاصهٔ پایان مسیر نیز در همین اجرا بررسی می‌شوند. |
+| [Contracts — Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) روی docs HEAD `5ccd12b...` | In progress؛ اجرای تازهٔ repo checks پس از sync مستندات. |
+| [Contracts — Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` | **PASS**؛ گاردهای جدید Home، مأموریت، نشان و خلاصهٔ پایان مسیر را بررسی کرد. |
 | [Contracts — Run 48626555875](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555875) روی SHA `c85e06a...` | **PASS**؛ static guard صفحهٔ بازی و کتابخانهٔ مرور را ارزیابی کرده است. |
 | [Contracts — Run 48626764193](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626764193) روی docs HEAD `0b75bd2...` | **PASS**؛ snapshot مستندات اجرایی و guard را نیز بررسی کرده است. |
 | [Contracts — Run 48626515984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515984) روی SHA `3c78aeb...` | **PASS**؛ تست RTL حالت خالی/دارای بازی با این Run پوشش داده شده؛ validator جدید `c85e06a` در آن SHA نبود. |
 | [Contracts — Run 48617799660](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48617799660) روی SHA `5417acc...` | **PASS** |
-| [Android — Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی test SHA `4dc5009...` | In progress؛ Android environment آماده شده؛ Gradle در حال شروع است؛ JUnit، Lint، Compose tests و APKها هنوز نتیجه ندارند. |
+| [Android — Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی test SHA `4dc5009...` | In progress؛ محیط و JUnit دامنه PASS؛ Android Lint در حال اجرا؛ Compose test compile و APKها هنوز نهایی نشده‌اند. |
 | [Android — Run 48626555778](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626555778) روی SHA `c85e06a...` | In progress؛ JUnit دامنه PASS؛ Android Lint در حال اجراست؛ Compose test compile، APK و Emulator هنوز نتیجه ندارند. |
 | [Android — Run 48626515869](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626515869) روی SHA تست Review Library `3c78aeb...` | In progress؛ JUnit دامنه و مرحلهٔ محیط موفق شده‌اند؛ Android Lint در حال اجراست؛ Compose test compile و APK هنوز تأیید نشده. |
 | [Android — Run 48626086555](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48626086555) روی کد UX صفحهٔ بازی `cc8912e...` | In progress؛ JUnit دامنه در حال اجراست |
@@ -37,7 +38,7 @@
 - متن مأموریت سه‌گانه، توضیح نشان پایان درس و توضیح پیشرفت Home از «فعالیت» به «بازی» تغییر کردند.
 - CompletionScreen شمار پاسخ‌های درست را ساده‌تر نشان می‌دهد و caveat فنی Mastery به توضیح کوتاه و قابل‌فهم همان نوبت تبدیل شد.
 - تست‌های Home و Review در همان متدهای موجود تقویت شدند؛ suite دقیقاً ۲۰۴ تست باقی مانده است. Review در ۳۲۰dp/RTL/فونت ۱٫۵ و با هدف لمس ۴۸dp آزموده می‌شود.
-- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) و Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) برای نسخهٔ جدید در حال اجرا هستند.
+- Contracts [Run 48627524951](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627524951) روی SHA `e183a74...` **PASS** شد. Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020): JUnit دامنه PASS و Lint در حال اجراست. Contracts تازه [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) روی docs HEAD `5ccd12b...` در حال اجراست.
 
 ## زبان کودک‌محور کتابخانهٔ مرور
 
