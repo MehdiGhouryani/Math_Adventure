@@ -209,19 +209,23 @@ internal fun LearningEngagementCard(
     }
     Card(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion().semantics {
-            contentDescription = buildString {
-                append("ستاره‌ها: ")
-                append(summary.earnedStars.toPersianDigits())
-                append(" از ")
-                append(summary.possibleStars.toPersianDigits())
-                append("؛ مأموریت سه قدم نخست: ")
-                append(summary.firstMission.completedActivities.toPersianDigits())
-                append(" از ")
-                append(summary.firstMission.targetActivities.toPersianDigits())
-                append("؛ نشان‌های جمع‌آوری‌شده: ")
-                append(summary.collectedBadges.size.toPersianDigits())
-                append(" از ")
-                append(summary.totalBadges.toPersianDigits())
+            contentDescription = if (compact && !detailsExpanded) {
+                "پاداش‌های مسیر؛ ستاره‌ها: ${summary.earnedStars.toPersianDigits()} از ${summary.possibleStars.toPersianDigits()}؛ برای دیدن مأموریت و نشان‌ها، جزئیات را باز کن"
+            } else {
+                buildString {
+                    append("ستاره‌ها: ")
+                    append(summary.earnedStars.toPersianDigits())
+                    append(" از ")
+                    append(summary.possibleStars.toPersianDigits())
+                    append("؛ مأموریت سه قدم نخست: ")
+                    append(summary.firstMission.completedActivities.toPersianDigits())
+                    append(" از ")
+                    append(summary.firstMission.targetActivities.toPersianDigits())
+                    append("؛ نشان‌های جمع‌آوری‌شده: ")
+                    append(summary.collectedBadges.size.toPersianDigits())
+                    append(" از ")
+                    append(summary.totalBadges.toPersianDigits())
+                }
             }
         },
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
@@ -275,7 +279,10 @@ internal fun LearningEngagementCard(
                 if (compact) {
                     TextButton(
                         onClick = { detailsExpanded = !detailsExpanded },
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).semantics {
+                            contentDescription = "جزئیات پاداش‌های مسیر"
+                            stateDescription = if (detailsExpanded) "جزئیات باز است" else "جزئیات بسته است"
+                        },
                     ) {
                         Text(if (detailsExpanded) "بستن" else "جزئیات")
                     }
