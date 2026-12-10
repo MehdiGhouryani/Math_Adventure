@@ -39,6 +39,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("برگ‌های باقی‌مانده").assertIsDisplayed()
         removeFirstItems(count = 2, objectLabel = "برداشتن برگ شماره ۱")
         composeRule.onNodeWithText("ثبت تعداد باقی‌مانده").performScrollTo().performClick()
         composeRule.onNodeWithText("درست است؛ از پنج برگ، دو برگ برداشته شد و سه برگ باقی ماند.")
@@ -56,6 +57,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("نشانگرهای باقی‌مانده").assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
         composeRule.onNodeWithText("اول تعداد آغازین را در ذهنت نگه دار؛ بعد اشیایی را که برداشته‌ای جدا ببین.")
             .performScrollTo()
