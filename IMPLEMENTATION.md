@@ -51,8 +51,9 @@
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
+| `b731051204914748fa7c7f34c33b6a855208d2d6` | Contracts / repository checks | **PASS**؛ [Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851)؛ گزارش‌ها و مرجع واحد پروژه هم کنترل شد. |
 | `7cbeab75754c9cd0cf20bb656d6d0ef53fc2d201` | Contracts / repository checks | **PASS**؛ [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579)؛ guard متن و semantics نوار مراحل موفق شد. |
-| `7cbeab75754c9cd0cf20bb656d6d0ef53fc2d201` | Android pilot build | **In progress**؛ [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244)؛ محیط آماده و JUnit دامنه در حال اجرا؛ Lint، Compose test compile، APK و Emulator هنوز نهایی نشده‌اند. |
+| `7cbeab75754c9cd0cf20bb656d6d0ef53fc2d201` | Android pilot build | **Android main PASS**؛ [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244)؛ JUnit، Lint، کامپایل تست‌های Compose، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق. Job مجزای Emulator تازه در مرحلهٔ نصب پکیج‌هاست. |
 | `4dc5009de056afc0e762c7bc0e6dfcf60c4505f8` | Android pilot build | job اصلی **PASS**؛ [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ JUnit، Lint، Compose test compile، Debug/unsigned Release APK، SHA-256 و Upload موفق. Job مجزای Emulator هنوز در اجرای Room/Compose/Accessibility instrumentation است. |
 | `de179966c32cac9af391a140a56eb4e179fe35fd` | Contracts / repository checks | **PASS**؛ [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792)؛ guard قبلی UX. |
 
@@ -510,5 +511,5 @@
 - مراحل عینی به‌جای اصطلاح فنی Attempt، عبارت «بدون ثبت پاسخ در برنامه» را اعلام می‌کنند. عنوان مرحلهٔ مرور در Header صفحهٔ Pilot هم با همان متن هماهنگ شده است.
 - تست موجود `unscoredStagesAreNotMarkedAsDigitallyCompletedWhenProgressMovesForward` گسترش یافت: شمار بازی جاری، آشنایی با درس، کار با ابزار واقعی و مرحلهٔ مرور یادگیری را assert می‌کند.
 - تست تازه‌ای اضافه نشد؛ instrumentation همان ۲۰۴ تست است. هیچ منطق تکمیل، Activity ID، پاسخ، Progress، Resume، Pilot Pack یا Room v5 تغییر نکرد.
-- Contracts روی SHA نهایی `7cbeab7...` **PASS** شد: [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579). Android روی همین SHA در [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) هنوز JUnit دامنه را اجرا می‌کند.
+- Contracts روی SHA نهایی `7cbeab7...` **PASS** شد: [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579)؛ Contracts روی docs HEAD `b731051...` نیز در [Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851) **PASS** شد. Android روی SHA `7cbeab7...` در [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) Main PASS است و Job جداگانهٔ Emulator در حال نصب پکیج‌هاست.
 - این مرحله با Compose semantics و static contracts بررسی شده است؛ تست دستی TalkBack/Switch Access یا QA بصری ادعا نمی‌شود.

@@ -12,9 +12,10 @@
 ## آخرین وضعیت CI
 
 - Contracts روی guard نهایی `7cbeab7...`: **PASS**؛ [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579).
-- Android روی همین SHA: [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244)؛ آماده‌سازی محیط موفق، JUnit دامنه در حال اجرا؛ Lint/Compose/APK هنوز pending.
+- Android روی همین SHA: [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244)؛ **Android main PASS** شامل JUnit، Lint، Compose test compile، ساخت/آپلود APKهای Debug و unsigned Release، SHA-256 و KSP Room؛ Emulator job در حال نصب پکیج‌هاست.
 - Android روی کد و تست‌های UX قبلی `4dc5009...`: [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020)؛ job اصلی PASS شامل JUnit، Lint، Compose test compile و ساخت/آپلود APKها؛ Emulator هنوز در اجرای instrumentation است.
 - Contracts روی guard قبلی `de17996...`: **PASS**؛ [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792).
+- Contracts روی docs HEAD `b731051...`: **PASS**؛ [Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851).
 
 ## آخرین تغییر UX
 

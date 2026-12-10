@@ -14,7 +14,8 @@
 
 ### Verification status
 - Contracts [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579) **PASS** on guard SHA `7cbeab7...`.
-- Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) is still running the domain JUnit step on the same SHA.
+- Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) **Android main PASS** on SHA `7cbeab7...`: domain JUnit, Lint, Compose test compilation, debug/unsigned release APK assembly, SHA-256, upload and Room KSP registration succeeded. The separate Emulator job has started and is installing packages.
+- Contracts [Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851) **PASS** on docs HEAD `b731051...`.
 - Earlier Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) passed its main job and produced uploaded APKs; its separate Emulator instrumentation job is still running.
 
 ## 2026-12-10 — Home, engagement and completion copy consistency

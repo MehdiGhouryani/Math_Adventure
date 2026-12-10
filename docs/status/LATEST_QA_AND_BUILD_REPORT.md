@@ -9,8 +9,9 @@
 | کنترل | وضعیت در آخرین snapshot |
 |---|---|
 | [Contracts — Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579) روی SHA `7cbeab7...` | **PASS**؛ guard نهایی متن و semantics نوار مراحل را بررسی کرد. |
-| [Android — Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) روی SHA `7cbeab7...` | In progress؛ محیط آماده و JUnit دامنه در حال اجرا؛ Lint، Compose test compile، APK و Emulator pending. |
+| [Android — Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) روی SHA `7cbeab7...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق. Emulator job تازه در مرحلهٔ نصب پکیج‌هاست. |
 | [Android — Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی SHA تست UX قبلی `4dc5009...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، Debug/unsigned Release APK، SHA-256 و Upload موفق؛ Emulator هنوز در اجرای instrumentation است. |
+| [Contracts — Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851) روی docs HEAD `b731051...` | **PASS**؛ گزارش‌ها و مستندات اجرایی همگام‌شده را بررسی کرد. |
 | [Contracts — Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) روی SHA `de17996...` | **PASS**؛ guard قبلی و تمام repository checks. |
 
 ## دسترس‌پذیری نوار مراحل و زبان کودک‌محور
@@ -20,7 +21,7 @@
 - گام `evidence_summary` در UI و semantics با عنوان «مرور یادگیری» نمایش داده می‌شود؛ واژه‌های فنی «شواهد یادگیری» و «ارزیابی مستقل» در این بخش برای کودک خوانده نمی‌شوند.
 - عنوان مرحلهٔ مرور در Header صفحهٔ Pilot هم با همین متن همگام است.
 - تست Compose موجود در RTL گسترش یافت؛ suite دقیقاً ۲۰۴ تست باقی مانده است.
-- Contracts [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579) **PASS**؛ Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) در زمان ثبت هنوز JUnit دامنه را اجرا می‌کرد.
+- Contracts [Run 48631685579](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685579) **PASS**؛ Contracts روی docs HEAD نیز [Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851) **PASS** شد. Android [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) Main PASS است؛ Emulator تازه در حال نصب پکیج‌هاست.
 
 ## اصلاح UX ثبت‌شده
 
