@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA UX/guard:** `e5338e90373d75dacc58b47bbdd0dccbf3c5b84b`
+**آخرین SHA UX/guard:** `de179966c32cac9af391a140a56eb4e179fe35fd`
 **آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
 **اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
 **Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
