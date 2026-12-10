@@ -110,12 +110,40 @@ def wait_target(predicate, description: str, clickable: bool = True, timeout: fl
     )
 
 
-def click(target: ET.Element, description: str) -> None:
-    point = center(target)
-    if not point:
-        raise RuntimeError(f"No tappable bounds for {description}")
-    command("shell", "input", "tap", str(point[0]), str(point[1]))
-    time.sleep(1.0)
+def display_size() -> tuple[int, int]:
+    output = command("shell", "wm", "size")
+    match = re.search(r"(?:Physical|Override) size:\\s*(\\d+)x(\\d+)", output)
+    return (int(match.group(1)), int(match.group(2))) if match else (1080, 1920)
+
+
+def scroll_for_target(width: int, height: int, point: tuple[int, int] | None = None) -> None:
+    x = width // 2
+    if point and point[1] < 0:
+        start, end = height // 4, height * 4 // 5
+    else:
+        start, end = height * 4 // 5, height // 3
+    command("shell", "input", "swipe", str(x), str(start), str(x), str(end), "450")
+    time.sleep(0.7)
+
+
+def tap_matching(predicate, description: str, timeout: float = 35) -> None:
+    width, height = display_size()
+    deadline = time.time() + timeout
+    last_scroll = 0.0
+    while time.time() < deadline:
+        root = hierarchy()
+        target = find_target(root, predicate)
+        point = center(target) if target is not None else None
+        if point and 0 <= point[0] < width and 0 <= point[1] < height:
+            click(target, description)
+            return
+        now = time.time()
+        if now - last_scroll >= 1.5:
+            scroll_for_target(width, height, point)
+            last_scroll = time.time()
+        else:
+            time.sleep(0.4)
+    raise RuntimeError(f"Could not tap {description} after scrolling the screen")
 
 
 def tap_text(label: str) -> None:
@@ -125,8 +153,7 @@ def tap_text(label: str) -> None:
             normalize(node.attrib.get("text", "")),
             normalize(node.attrib.get("content-desc", "")),
         }
-    _, target = wait_target(predicate, f"text '{label}'")
-    click(target, label)
+    tap_matching(predicate, f"text '{label}'")
 
 
 def tap_lesson(title: str) -> None:
@@ -137,8 +164,7 @@ def tap_lesson(title: str) -> None:
             normalize(node.attrib.get("content-desc", "")) == expected_desc
             or normalize(node.attrib.get("text", "")) == expected_text
         )
-    _, target = wait_target(predicate, f"lesson '{title}'", timeout=40)
-    click(target, expected_desc)
+    tap_matching(predicate, f"lesson '{title}'", timeout=45)
 
 
 def tap_numeric_answer(value: int) -> None:
