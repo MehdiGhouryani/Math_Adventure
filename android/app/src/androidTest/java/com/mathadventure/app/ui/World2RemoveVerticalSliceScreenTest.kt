@@ -57,7 +57,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").performScrollTo().performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۵ از ۷").assertIsDisplayed()
-        composeRule.onNodeWithText("نشانگرهای باقی‌مانده").assertIsDisplayed()
+        composeRule.onNodeWithText("نشانگر‌های باقی‌مانده").assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
         composeRule.onNodeWithText("اول تعداد آغازین را در ذهنت نگه دار؛ بعد اشیایی را که برداشته‌ای جدا ببین.")
             .performScrollTo()
