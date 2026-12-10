@@ -142,7 +142,7 @@ internal fun CurriculumMapScreen(
                     .semantics(mergeDescendants = true) {
                         contentDescription = "پیشرفت باغ شمارش"
                         stateDescription =
-                            "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} تمرین کامل شده است"
+                            "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} بازی کامل شده است"
                     },
                 color = AdventurePalette.surface,
                 shape = RoundedCornerShape(18.dp),
@@ -164,7 +164,7 @@ internal fun CurriculumMapScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} تمرین",
+                            "${completedActivities.toPersianDigits()} از ${totalActivities.toPersianDigits()} بازی",
                             style = MaterialTheme.typography.titleSmall,
                             color = AdventurePalette.ink,
                             fontWeight = FontWeight.Bold,
@@ -349,7 +349,7 @@ internal fun WorldRoadmapCard(
                     }
                     Surface(color = AdventurePalette.cream, shape = RoundedCornerShape(12.dp)) {
                         Text(
-                            "${lessons.sumOf { it.activityIds.size }.toPersianDigits()} تمرین",
+                            "${lessons.sumOf { it.activityIds.size }.toPersianDigits()} بازی",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                             style = MaterialTheme.typography.labelMedium,
                             color = AdventurePalette.tealDark,
@@ -414,7 +414,7 @@ internal fun CurriculumSectionRow(
                     Text(
                         when {
                             availableLessons.isEmpty() -> "به‌زودی"
-                            totalActivityCount > 0 -> "${completedCount.toPersianDigits()} از ${totalActivityCount.toPersianDigits()} فعالیت"
+                            totalActivityCount > 0 -> "${completedCount.toPersianDigits()} از ${totalActivityCount.toPersianDigits()} بازی"
                             else -> "برای کاوش انتخاب کن"
                         },
                         style = MaterialTheme.typography.labelSmall,
@@ -572,7 +572,7 @@ internal fun AdventureLessonPath(
                                     maxLines = 2,
                                 )
                                 Text(
-                                    count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " فعالیت",
+                                    count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " بازی",
                                     color = AdventurePalette.tealDark,
                                     style = MaterialTheme.typography.labelSmall,
                                 )
