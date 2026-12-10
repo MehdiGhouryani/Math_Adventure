@@ -376,3 +376,23 @@
 1. CI روی HEAD جدید را تا پایان Android build و Emulator دنبال کن؛ انتظار دقیق OK (196 tests) است.
 2. پس از تأیید فنی، Previewهای Draft دو درس الگو و تقارن بخش ۶ را مستقل بساز؛ بدون اتصال به Home یا Pilot.
 3. بازبینی PDF منبع و تأیید آموزگار برای هر چهار Candidate، به‌ویژه گیت صریح بسط صفر در A4، پیش از هر تصمیم انتشار الزامی است.
+
+## ۱۹. پیش‌نمایش بومی QA برای درس الگوی تکراری — ۱۰ دسامبر ۲۰۲۶
+
+**Candidate:** g1-world2-repeat-pattern-001 · **Section:** 6 · **Skill:** MA-G1-PAT-001 · **Status:** Draft / QA-only
+
+- صفحهٔ Compose مستقل World2RepeatPatternVerticalSliceScreen.kt هفت Stage نقشه را دنبال می‌کند؛ Story و Evidence بدون Activity می‌مانند، و دست‌ورزی مرحلهٔ دوم با کارت‌های فیزیکی قلب/برگ بیرون از اپ انجام می‌شود.
+- پنج Candidate موجود حفظ شده‌اند: A1 ادامهٔ الگوی دوتایی قلب/برگ؛ A2 ادامهٔ واحد سه‌تایی برگ/ستاره/ستاره؛ A3 توصیف کلامی ترتیب ستاره/قلب/برگ؛ A4 ساخت فعال دو چرخهٔ برگ/قلب/قلب در شش جایگاه؛ A5 انتقال به واحد دوتایی قلب/ستاره.
+- بردهای PatternStrip، PatternChoiceBoard و PatternConstructionBoard بازاستفاده می‌شوند. A4 ترتیب شش قطعه را با Tap می‌سازد و قابلیت بازگرداندن قطعه/شروع دوبارهٔ برد حفظ می‌شود؛ دو سطح Hint نیز در راهنمایی هدایت‌شده فعال‌اند.
+- هر پنج Candidate محتوای اصیل محصول‌اند و فقط از نظر مفهوم الگوی تکراری به صفحهٔ چاپی ۳۹ بخش ۶ ردیابی می‌شوند؛ مثال‌های دیجیتال رونویسی کتاب نیستند. راهنمای تدریس معلم و تأیید آموزگار همچنان Gate باز است.
+- مسیر WORLD2_REPEAT_PATTERN_VERTICAL_SLICE فقط QA داخلی است و در Home، نقشهٔ دانش‌آموز یا Pilot ورودی ندارد. صفحه از Room، Progress، Attempt و Skill Evidence تولیدی استفاده نمی‌کند؛ مرور پایانی صرفاً وضعیت محلی پیش‌نمایش است و Mastery Promotion ندارد.
+- تست Compose مستقل در World2RepeatPatternVerticalSliceScreenTest.kt مسیر هفت مرحله، هر پنج Activity، انتخاب گزینه، ساخت شش‌جایگاهی و راهنمایی دو سطحی را طی می‌کند. Validator scripts/validate_native_world2_section06_pattern_preview.py به Contracts Workflow متصل شده است.
+- با افزودن یک تست دستگاهی، شمارندهٔ دقیق Emulator از ۱۹۶ به **۱۹۷ تست** افزایش یافت و runner/validator متناظر هماهنگ شدند.
+- در آخرین بررسی، Contracts روی SHA قبلی 348794655fd4137c80e29f88b536f59f0aa43fb2 PASS شده بود و Android build همان SHA نیز موفق شده بود؛ Job مستقل Emulator هنوز در حال اجرا بود. این نتیجه جایگزین CI نسخهٔ تازهٔ Preview الگو نیست.
+- هیچ Candidateی به Pilot Pack فعال اضافه نشده؛ Release world-1-0.37.0-draft-001، ۴۱ Activity فعال، Room v5، Progress و Resume بدون تغییرند.
+
+### ادامهٔ اجرایی
+
+1. Contracts و Android/Emulator روی HEAD جدید را کامل کن؛ انتظار دقیق OK (197 tests) است.
+2. سپس Preview مستقل تقارن بخش ۶ را بساز و آن را از اهداف PAT-001 جدا نگه دار.
+3. تأیید آموزگار، بازبینی منبع چاپی صفحهٔ ۳۹ و QA دسترس‌پذیری TalkBack/RTL پیش‌شرط هر تصمیم انتشار باقی می‌مانند.
