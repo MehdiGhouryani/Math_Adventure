@@ -16,7 +16,9 @@
 - Contracts [Run 48627773652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627773652) failed because a static check omitted the `به‌زودی` prefix from the real Home string; UI copy was correct. Fixed in `e5338e9...`.
 - Contracts [Run 48628151297](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628151297) then found a second guard-literal mismatch: a quotation mark was incorrectly expected before an interpolated Completion string. Fixed in `de17996...`; a fresh Contracts run is in progress.
 - Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) passed environment checks, domain JUnit and Lint; Android test compilation and debug/release APK assembly are in progress.
-- Latest Contracts [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) and Android [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059) are checking the final guard SHA `de17996...`.
+- Contracts [Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) **PASS** on the final guard SHA `de17996...`.
+- Android [Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) passed environment, domain JUnit and Lint; Android test compilation and debug/release APK assembly are in progress.
+- Android [Run 48628457059](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628457059) on the final guard SHA is running domain JUnit.
 
 ## 2026-12-10 — Review Library child-facing copy
 
