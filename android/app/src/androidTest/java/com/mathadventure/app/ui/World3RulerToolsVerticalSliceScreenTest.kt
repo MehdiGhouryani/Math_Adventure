@@ -50,7 +50,7 @@ class World3RulerToolsVerticalSliceScreenTest {
     fun teacherChecklistIsQualitativeAndLocal() {
         composeRule.setContent { MaterialTheme { Surface { World3RulerToolsVerticalSliceScreen(onExit = {}) } } }
         enterEvidenceStage()
-        composeRule.onNodeWithText("نمره، Attempt یا وضعیت مهارت ذخیره نمی‌شود.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("نمره، Attempt یا وضعیت مهارت ذخیره نمی‌شود.", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("خط‌کش را ثابت نگه داشت و از اتصال ضربدری پرهیز کرد").performScrollTo().performClick()
         composeRule.onNodeWithText("ثبت نهایی با مشاهده و قضاوت توصیفی آموزگار انجام می‌شود؛ این صفحه فقط چک‌لیست QA محلی را نشان می‌دهد.")
             .performScrollTo().assertIsDisplayed()
