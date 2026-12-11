@@ -42,13 +42,20 @@ if [[ -z "$JAVA_BIN" ]]; then
   fail "Java 17 or newer JDK is required."
 else
   JAVA_VERSION_LINE="$("$JAVA_BIN" -version 2>&1 | sed -n '1p')"
-  if [[ "$JAVA_VERSION_LINE" =~ version[[:space:]]"([0-9]+) ]]; then
-    JAVA_MAJOR="${BASH_REMATCH[1]}"
-  elif [[ "$JAVA_VERSION_LINE" =~ javac[[:space:]]+([0-9]+) ]]; then
-    JAVA_MAJOR="${BASH_REMATCH[1]}"
-  else
-    JAVA_MAJOR=""
-  fi
+  JAVA_MAJOR="$(printf '%s\n' "$JAVA_VERSION_LINE" | awk -F '"' '
+    /version/ {
+      split($2, parts, ".")
+      print parts[1]
+      exit
+    }
+    /javac/ {
+      value = $0
+      sub(/^.*javac[[:space:]]+/, "", value)
+      split(value, parts, ".")
+      print parts[1]
+      exit
+    }
+  ')"
   if [[ ! "$JAVA_MAJOR" =~ ^[0-9]+$ ]]; then
     fail "Could not parse Java version from: ${JAVA_VERSION_LINE}"
   elif (( JAVA_MAJOR < 17 )); then
