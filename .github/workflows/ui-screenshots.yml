@@ -72,17 +72,22 @@ jobs:
           target: default
           arch: x86_64
           profile: pixel_2
-          cores: 4
-          ram-size: 4096M
-          heap-size: 1024M
+          # macos-15-intel is a 4-vCPU host. Keep 2 vCPUs available to macOS,
+          # ADB and Actions instead of starving host services during first boot.
+          cores: 2
+          ram-size: 3072M
+          heap-size: 768M
           emulator-boot-timeout: 900
-          emulator-options: -accel on -no-window -gpu auto -no-snapshot -noaudio -no-boot-anim -camera-back none
+          # Headless Intel runner: use deterministic SwiftShader GLES and avoid
+          # the Vulkan/ANGLE path that coincided with the Keyguard System UI ANR.
+          emulator-options: -accel on -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           disable-spellchecker: true
           script: |
             adb wait-for-device
             adb shell getprop sys.boot_completed | grep -q 1
             echo "Emulator CPU virtualization: forced on (-accel on); host verification passed."
+            echo "macOS host logical CPUs: $(sysctl -n hw.ncpu)"
             adb shell getprop ro.kernel.qemu
             adb shell dumpsys SurfaceFlinger | grep -Ei 'GLES|OpenGL|renderer' | head -n 20 || true
             python3 tools/capture_ui_screenshots.py

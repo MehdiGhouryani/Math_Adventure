@@ -265,12 +265,38 @@ def find_target(root: ET.Element, predicate: Callable[[ET.Element], bool], click
             return target
     return None
 
+def recover_system_ui_anr(root: ET.Element) -> bool:
+    """Dismiss only Android's System UI ANR dialog; never hide an app's own ANR."""
+    texts = visible_texts(root)
+    if "System UI isn't responding" not in texts:
+        return False
+
+    wait_target_node = find_target(
+        root,
+        lambda node: (
+            normalize(node.attrib.get("resource-id", "")) == "android:id/aerr_wait"
+            or normalize(node.attrib.get("text", "")) == "Wait"
+        ),
+    )
+    if wait_target_node is None:
+        raise RuntimeError(
+            "System UI ANR dialog is visible, but its enabled 'Wait' action could not be found"
+        )
+
+    click(wait_target_node, "System UI recovery — Wait")
+    print("RECOVERED: dismissed the Android System UI ANR dialog with Wait", flush=True)
+    time.sleep(2.0)
+    return True
+
+
 def wait_target(predicate, description: str, clickable: bool = True, timeout: float = 30):
     deadline = time.time() + timeout
     last_seen: list[str] = []
     while time.time() < deadline:
         root = hierarchy()
         last_seen = visible_texts(root)
+        if recover_system_ui_anr(root):
+            continue
         target = find_target(root, predicate, clickable)
         if target is not None:
             return root, target
@@ -302,6 +328,8 @@ def tap_matching(predicate, description: str, timeout: float = 35) -> None:
     last_scroll = 0.0
     while time.time() < deadline:
         root = hierarchy()
+        if recover_system_ui_anr(root):
+            continue
         target = find_target(root, predicate)
         point = center(target) if target is not None else None
         if point and 0 <= point[0] < width and 0 <= point[1] < height:
@@ -394,13 +422,13 @@ def main() -> None:
     command("shell", "settings", "put", "global", "animator_duration_scale", "0")
     command("shell", "settings", "put", "global", "transition_animation_scale", "0")
     command("shell", "settings", "put", "global", "window_animation_scale", "0")
+    # Each GitHub-hosted job provisions a brand-new AVD. Re-clearing package data
+    # after install only adds PackageManager broadcasts during the fragile first boot.
     command("install", "-r", str(APK), timeout=180)
-    command("shell", "pm", "clear", PACKAGE, timeout=60)
-    command("shell", "am", "force-stop", PACKAGE)
     command("shell", "am", "start", "-n", ACTIVITY)
     wait_target(
         lambda node: normalize(node.attrib.get("text", "")) in {"شروع ماجراجویی", "ادامهٔ ماجراجویی"},
-        "Home screen", timeout=60,
+        "Home screen", timeout=150,
     )
     capture("01-home.png", "Home screen after fresh install")
 

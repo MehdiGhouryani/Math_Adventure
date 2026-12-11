@@ -103,6 +103,83 @@ class TouchTargetTests(unittest.TestCase):
         adb_command.assert_not_called()
 
 
+class SystemUiRecoveryTests(unittest.TestCase):
+    def system_ui_anr_tree(self) -> ET.Element:
+        return ET.fromstring(
+            '<hierarchy><node class="android.widget.FrameLayout" bounds="[28,671][1052,1185]">'
+            '<node text="System UI isn\'t responding" bounds="[133,760][947,831]" />'
+            '<node text="Close app" resource-id="android:id/aerr_close" clickable="true" '
+            'enabled="true" bounds="[70,870][1010,996]" />'
+            '<node text="Wait" resource-id="android:id/aerr_wait" clickable="true" '
+            'enabled="true" bounds="[70,996][1010,1122]" />'
+            '</node></hierarchy>'
+        )
+
+    def test_system_ui_anr_is_recovered_using_wait_not_close_app(self) -> None:
+        root = self.system_ui_anr_tree()
+        with (
+            patch.object(capture, "click") as click,
+            patch.object(capture.time, "sleep"),
+        ):
+            self.assertTrue(capture.recover_system_ui_anr(root))
+        click.assert_called_once()
+        clicked_node, description = click.call_args.args
+        self.assertEqual(clicked_node.attrib.get("resource-id"), "android:id/aerr_wait")
+        self.assertEqual(description, "System UI recovery — Wait")
+
+    def test_recovery_does_not_touch_normal_home_screen(self) -> None:
+        root = ET.fromstring(
+            '<hierarchy><node clickable="true" bounds="[0,0][300,100]">'
+            '<node text="شروع ماجراجویی" bounds="[10,10][290,90]" />'
+            '</node></hierarchy>'
+        )
+        with patch.object(capture, "click") as click:
+            self.assertFalse(capture.recover_system_ui_anr(root))
+        click.assert_not_called()
+
+    def test_recovery_fails_closed_when_wait_action_is_missing(self) -> None:
+        root = ET.fromstring(
+            '<hierarchy><node text="System UI isn\'t responding" '
+            'bounds="[28,671][1052,1185]" /></hierarchy>'
+        )
+        with self.assertRaisesRegex(RuntimeError, "enabled 'Wait' action"):
+            capture.recover_system_ui_anr(root)
+
+    def test_wait_target_dismisses_system_ui_anr_then_finds_home(self) -> None:
+        anr = self.system_ui_anr_tree()
+        home = ET.fromstring(
+            '<hierarchy><node clickable="true" enabled="true" bounds="[10,10][300,100]">'
+            '<node text="شروع ماجراجویی" bounds="[20,20][290,90]" />'
+            '</node></hierarchy>'
+        )
+
+        def fake_adb(*args, **kwargs):
+            if args == ("shell", "wm", "size"):
+                return "Physical size: 1080x1920"
+            return ""
+
+        with (
+            patch.object(capture, "hierarchy", side_effect=[anr, home]),
+            patch.object(capture, "command", side_effect=fake_adb) as adb_command,
+            patch.object(capture.time, "sleep"),
+        ):
+            returned_root, target = capture.wait_target(
+                lambda node: node.attrib.get("text") == "شروع ماجراجویی",
+                "Home screen",
+                timeout=1,
+            )
+
+        self.assertIs(home, returned_root)
+        self.assertEqual(target.attrib.get("clickable"), "true")
+        self.assertTrue(
+            any(
+                call.args[:4] == ("shell", "input", "tap", "540")
+                for call in adb_command.call_args_list
+            ),
+            "the System UI Wait control must be dismissed via adb",
+        )
+
+
 class CapturePlanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
