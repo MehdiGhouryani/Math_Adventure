@@ -6,9 +6,12 @@ import json
 import os
 import re
 import subprocess
+import struct
 import sys
 import time
+import traceback
 import unicodedata
+import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Callable
@@ -44,6 +47,72 @@ def normalize(value: str) -> str:
     return " ".join(unicodedata.normalize("NFC", value or "").split())
 
 
+def validate_capture_plan(data: dict) -> tuple[dict, list[dict]]:
+    """Validate every activity the screenshot journey will execute before touching the emulator."""
+    lessons = data.get("lessons")
+    if not isinstance(lessons, list) or not lessons:
+        raise ValueError("Pilot Pack contains no lessons")
+
+    lesson = lessons[0]
+    activities = lesson.get("activities", [])
+    if not isinstance(activities, list) or not activities:
+        raise ValueError("The first lesson contains no activities")
+
+    activity_ids = [item.get("activityId") for item in activities]
+    if any(not isinstance(item, str) or not item for item in activity_ids):
+        raise ValueError("Every activity must have a non-empty activityId")
+    if len(activity_ids) != len(set(activity_ids)):
+        raise ValueError("The first lesson contains duplicate activity IDs")
+
+    activity_by_id = {item["activityId"]: item for item in activities}
+    stage_map = lesson.get("stageMap", [])
+    if not isinstance(stage_map, list) or not stage_map:
+        raise ValueError("The first lesson has no StageMap")
+
+    ordered_ids = [
+        activity_id
+        for stage in stage_map
+        for activity_id in stage.get("activityIds", [])
+    ]
+    if len(ordered_ids) != len(set(ordered_ids)):
+        raise ValueError("StageMap contains duplicate activity IDs")
+    if set(ordered_ids) != set(activity_by_id):
+        raise ValueError("StageMap must reference every lesson activity exactly once")
+
+    ordered_activities = [activity_by_id[item] for item in ordered_ids]
+    for activity in ordered_activities:
+        activity_id = activity["activityId"]
+        answer_key = activity.get("answerKey", {})
+        evaluation_type = answer_key.get("evaluationType")
+        expected = answer_key.get("expected")
+        prompt_data = activity.get("interaction", {}).get("promptData", {})
+
+        if evaluation_type == "unique_selection":
+            objects = prompt_data.get("objects", [])
+            if not isinstance(expected, list) or not expected:
+                raise ValueError(f"{activity_id}: unique_selection requires expected object IDs")
+            object_ids = [item.get("id") for item in objects]
+            if (
+                not objects
+                or len(object_ids) != len(set(object_ids))
+                or set(object_ids) != set(expected)
+                or len(object_ids) != len(expected)
+            ):
+                raise ValueError(f"{activity_id}: expected IDs must match countable prompt objects exactly")
+            asset_ids = {item.get("assetId", "") for item in objects}
+            if len(asset_ids) != 1:
+                raise ValueError(f"{activity_id}: screenshot automation requires one consistent object label family")
+
+        elif evaluation_type == "numeric_value":
+            options = prompt_data.get("answerOptions", [])
+            if type(expected) is not int or expected not in options:
+                raise ValueError(f"{activity_id}: numeric answer must be an integer present in answerOptions")
+        else:
+            raise ValueError(f"{activity_id}: unsupported screenshot evaluation type {evaluation_type!r}")
+
+    return lesson, ordered_activities
+
+
 def hierarchy() -> ET.Element:
     last_error = ""
     for _ in range(4):
@@ -76,6 +145,102 @@ def center(node: ET.Element) -> tuple[int, int] | None:
     return (left + right) // 2, (top + bottom) // 2
 
 
+def click(node: ET.Element, description: str) -> None:
+    """Tap the center of a verified, enabled Android accessibility node through adb."""
+    if node.attrib.get("clickable") != "true":
+        raise RuntimeError(f"Refusing to tap non-clickable target: {description}")
+    if node.attrib.get("enabled", "true") != "true":
+        raise RuntimeError(f"Refusing to tap disabled target: {description}")
+
+    point = center(node)
+    if point is None:
+        raise RuntimeError(f"Target has no usable accessibility bounds: {description}")
+
+    width, height = display_size()
+    x, y = point
+    if not (0 <= x < width and 0 <= y < height):
+        raise RuntimeError(
+            f"Target is outside the visible display ({x}, {y} not within {width}x{height}): {description}"
+        )
+
+    command("shell", "input", "tap", str(x), str(y), timeout=15)
+    print(f"TAPPED: {description} at ({x}, {y})", flush=True)
+    time.sleep(0.35)
+
+
+def validate_png(data: bytes, name: str) -> tuple[int, int]:
+    """Validate PNG chunk integrity, decoded dimensions and non-trivial visible image content."""
+    signature = b"\x89PNG\r\n\x1a\n"
+    if len(data) < 10_000 or not data.startswith(signature):
+        raise RuntimeError(f"Screenshot {name} is missing, too small or not a PNG")
+
+    offset = len(signature)
+    ihdr = None
+    idat = bytearray()
+    saw_iend = False
+    while offset + 12 <= len(data):
+        chunk_length = struct.unpack_from(">I", data, offset)[0]
+        chunk_type = data[offset + 4:offset + 8]
+        payload_start = offset + 8
+        payload_end = payload_start + chunk_length
+        chunk_end = payload_end + 4
+        if chunk_end > len(data):
+            raise RuntimeError(f"Screenshot {name} contains a truncated PNG chunk")
+
+        payload = data[payload_start:payload_end]
+        expected_crc = struct.unpack_from(">I", data, payload_end)[0]
+        actual_crc = zlib.crc32(chunk_type + payload) & 0xFFFFFFFF
+        if expected_crc != actual_crc:
+            raise RuntimeError(f"Screenshot {name} failed PNG CRC validation in {chunk_type!r}")
+
+        if chunk_type == b"IHDR":
+            if ihdr is not None or offset != len(signature) or len(payload) != 13:
+                raise RuntimeError(f"Screenshot {name} has an invalid PNG header")
+            ihdr = struct.unpack(">IIBBBBB", payload)
+        elif chunk_type == b"IDAT":
+            idat.extend(payload)
+        elif chunk_type == b"IEND":
+            if chunk_length != 0:
+                raise RuntimeError(f"Screenshot {name} has an invalid IEND chunk")
+            saw_iend = True
+            offset = chunk_end
+            break
+
+        offset = chunk_end
+
+    if ihdr is None or not idat or not saw_iend or offset != len(data):
+        raise RuntimeError(f"Screenshot {name} is incomplete or has trailing data")
+
+    width, height, bit_depth, color_type, compression, filter_method, interlace = ihdr
+    if width < 720 or height < 1280:
+        raise RuntimeError(f"Screenshot {name} resolution is too small: {width}x{height}")
+    if bit_depth != 8 or color_type not in (2, 6) or compression != 0 or filter_method != 0 or interlace != 0:
+        raise RuntimeError(f"Screenshot {name} uses an unsupported PNG pixel format")
+
+    channels = 3 if color_type == 2 else 4
+    try:
+        decoded = zlib.decompress(bytes(idat))
+    except zlib.error as exc:
+        raise RuntimeError(f"Screenshot {name} has invalid compressed pixel data: {exc}") from exc
+
+    row_bytes = width * channels
+    if len(decoded) != height * (row_bytes + 1):
+        raise RuntimeError(f"Screenshot {name} pixel data does not match its declared dimensions")
+
+    sampled_values: set[int] = set()
+    y_step = max(1, height // 32)
+    x_step = max(1, width // 32)
+    for y in range(0, height, y_step):
+        row_start = y * (row_bytes + 1) + 1
+        for x in range(0, width, x_step):
+            pixel_start = row_start + x * channels
+            sampled_values.update(decoded[pixel_start:pixel_start + min(3, channels)])
+    if len(sampled_values) < 16:
+        raise RuntimeError(f"Screenshot {name} appears blank or visually uniform")
+
+    return width, height
+
+
 def find_target(root: ET.Element, predicate: Callable[[ET.Element], bool], clickable: bool = True):
     parents = {child: parent for parent in root.iter() for child in list(parent)}
     for candidate in root.iter():
@@ -84,16 +249,21 @@ def find_target(root: ET.Element, predicate: Callable[[ET.Element], bool], click
         target = candidate
         if clickable:
             current: ET.Element | None = candidate
-            target = candidate
+            target = None
             while current is not None:
-                if current.attrib.get("clickable") == "true" and center(current):
+                if (
+                    current.attrib.get("clickable") == "true"
+                    and current.attrib.get("enabled", "true") == "true"
+                    and center(current)
+                ):
                     target = current
                     break
                 current = parents.get(current)
+            if target is None:
+                continue
         if center(target):
             return target
     return None
-
 
 def wait_target(predicate, description: str, clickable: bool = True, timeout: float = 30):
     deadline = time.time() + timeout
@@ -202,29 +372,19 @@ def tap_countable_objects(activity: dict) -> None:
 def capture(name: str, note: str) -> None:
     time.sleep(1.2)
     data = command("exec-out", "screencap", "-p", binary=True, timeout=30)
+    width, height = validate_png(data, name)
     path = OUT / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-    if len(data) < 10_000 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise RuntimeError(f"Screenshot {name} is missing or invalid")
     CAPTURES.append((name, note, len(data)))
-
+    print(f"CAPTURED: {name} ({width}x{height}, {len(data):,} bytes)", flush=True)
 
 def main() -> None:
     if not APK.exists():
         raise FileNotFoundError(f"Debug APK not found: {APK}")
     data = json.loads(PACK.read_text(encoding="utf-8"))
-    lesson = data["lessons"][0]
+    lesson, ordered_activities = validate_capture_plan(data)
     lesson_title = lesson["titleFa"]
-    activities = {item["activityId"]: item for item in lesson["activities"]}
-    ordered_ids = [
-        activity_id
-        for stage in lesson["stageMap"]
-        for activity_id in stage.get("activityIds", [])
-    ]
-    ordered_activities = [activities[item] for item in ordered_ids]
-    if not ordered_activities:
-        raise RuntimeError("The first lesson StageMap contains no activity IDs")
 
     OUT.mkdir(parents=True, exist_ok=True)
     for old_file in OUT.glob("*.png"):
@@ -326,13 +486,47 @@ def main() -> None:
     print("\n".join(lines))
 
 
+def save_failure_diagnostics(exc: Exception) -> None:
+    """Persist the current screen, UI hierarchy and logcat before the emulator is shut down."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "failure.txt").write_text(
+        f"{type(exc).__name__}: {exc}\n\n{traceback.format_exc()}",
+        encoding="utf-8",
+    )
+
+    try:
+        root = hierarchy()
+        (OUT / "failure-ui.xml").write_bytes(ET.tostring(root, encoding="utf-8"))
+        (OUT / "failure-visible-ui.txt").write_text(
+            "\n".join(visible_texts(root)) + "\n",
+            encoding="utf-8",
+        )
+    except Exception as diagnostic_error:
+        (OUT / "failure-ui-error.txt").write_text(str(diagnostic_error), encoding="utf-8")
+
+    try:
+        screenshot = command("exec-out", "screencap", "-p", binary=True, timeout=30)
+        if screenshot.startswith(b"\x89PNG\r\n\x1a\n"):
+            (OUT / "failure-screen.png").write_bytes(screenshot)
+    except Exception as diagnostic_error:
+        (OUT / "failure-screenshot-error.txt").write_text(str(diagnostic_error), encoding="utf-8")
+
+    try:
+        logcat = command("logcat", "-d", "-t", "5000", timeout=45)
+        (OUT / "logcat.txt").write_text(logcat, encoding="utf-8", errors="replace")
+    except Exception as diagnostic_error:
+        (OUT / "logcat-error.txt").write_text(str(diagnostic_error), encoding="utf-8")
+
+
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
         print(f"SCREENSHOT CAPTURE FAILED: {exc}", file=sys.stderr)
+        traceback.print_exc()
         try:
-            print("Visible UI at failure:", " | ".join(visible_texts(hierarchy())[:80]), file=sys.stderr)
-        except Exception:
-            pass
+            save_failure_diagnostics(exc)
+            print(f"Failure diagnostics saved under {OUT}", file=sys.stderr)
+        except Exception as diagnostic_error:
+            print(f"Could not persist failure diagnostics: {diagnostic_error}", file=sys.stderr)
         raise

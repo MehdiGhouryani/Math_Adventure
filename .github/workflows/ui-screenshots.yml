@@ -25,6 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Validate screenshot automation before emulator startup
+        run: |
+          python3 -m py_compile tools/capture_ui_screenshots.py tools/test_capture_ui_screenshots.py
+          python3 -m unittest discover -s tools -p 'test_capture_ui_screenshots.py' -v
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -40,6 +45,12 @@ jobs:
             "platform-tools" \
             "emulator" \
             "system-images;android-30;default;x86_64"
+
+      - name: Verify native macOS CPU virtualization
+        run: |
+          set -euo pipefail
+          "$ANDROID_SDK_ROOT/emulator/emulator" -accel-check 2>&1 | tee "$RUNNER_TEMP/emulator-accel-check.txt"
+          grep -q "Hypervisor.Framework" "$RUNNER_TEMP/emulator-accel-check.txt"
 
       - name: Bootstrap and verify the Gradle wrapper
         working-directory: android
@@ -60,20 +71,23 @@ jobs:
           target: default
           arch: x86_64
           profile: pixel_2
-          cores: 2
-          ram-size: 3072M
-          heap-size: 768M
+          cores: 4
+          ram-size: 4096M
+          heap-size: 1024M
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -accel on -no-window -gpu auto -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           disable-spellchecker: true
           script: |
             adb wait-for-device
             adb shell getprop sys.boot_completed | grep -q 1
+            echo "Emulator CPU virtualization: forced on (-accel on); host verification passed."
+            adb shell getprop ro.kernel.qemu
+            adb shell dumpsys SurfaceFlinger | grep -Ei 'GLES|OpenGL|renderer' | head -n 20 || true
             python3 tools/capture_ui_screenshots.py
 
       - name: Upload real emulator screenshots
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v6
         with:
           name: math-adventure-ui-screenshots-${{ github.sha }}
