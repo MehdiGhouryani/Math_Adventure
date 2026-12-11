@@ -37,9 +37,11 @@ def make_png(width: int = 720, height: int = 1280, varied: bool = True) -> bytes
             else:
                 rows.extend((240, 240, 240))
     ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    ancillary = png_chunk(b"tEXt", b"Comment\0" + b"x" * 12_000) if not varied else b""
     return (
         b"\x89PNG\r\n\x1a\n"
         + png_chunk(b"IHDR", ihdr)
+        + ancillary
         + png_chunk(b"IDAT", zlib.compress(bytes(rows)))
         + png_chunk(b"IEND", b"")
     )
