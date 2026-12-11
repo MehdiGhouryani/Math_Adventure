@@ -7,6 +7,7 @@ on:
     paths:
       - "android/**"
       - "tools/capture_ui_screenshots.py"
+      - "tools/test_capture_ui_screenshots.py"
       - ".github/workflows/ui-screenshots.yml"
   workflow_dispatch:
 
