@@ -1,5 +1,30 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
+## Snapshot تازهٔ شاخهٔ UX — ۱۲ دسامبر ۲۰۲۶
+
+**HEAD فعلی:** `6b0057ea54b35651d5d41f872f86d0eed4271dca`
+**PR:** [#3 — child-first UX refinement](https://github.com/MehdiGhouryani/Math_Adventure/pull/3)؛ Draft و بدون Merge به main.
+**Instrumentation مورد انتظار:** ۲۰۹ تست؛ دو متد Compose جدید به DomainActivityBoardsTest اضافه شده‌اند و تست موجود NumberBondsBoardTest برای تغییر Activity ID گسترش یافته است.
+
+| کنترل | وضعیت |
+|---|---|
+| Contracts روی HEAD فعلی | **PASS**؛ [Run 48981247140](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48981247140). |
+| Android main روی HEAD فعلی | Domain JUnit **PASS**؛ Android Lint در حال اجراست؛ [Run 48981247118](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48981247118). سپس کامپایل تست‌های Android و ساخت Debug/unsigned Release APK اجرا می‌شود. |
+| Android main روی کد `241c609...` | Domain JUnit **PASS**؛ Lint در حال اجرا؛ [Run 48981040955](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48981040955). |
+| آخرین Android main کاملاً موفق | روی HEAD قدیمی‌تر `645c0f7...`؛ [Run 48978969485](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48978969485)؛ JUnit، Lint، تست‌کامپایل، Debug/Release APK، SHA-256 و upload موفق. این نتیجه جایگزین اعتبارسنجی HEAD فعلی نیست. |
+| Emulator روی HEAD فعلی | هنوز در انتظار اتمام Android main؛ instrumentation نهایی PASS نشده است. |
+
+### تغییرات این Snapshot
+- Home/Progress یکپارچه‌تر و فشرده‌تر شده؛ جهان‌های آینده و گروه‌های کتابخانهٔ بازی بازشونده‌اند.
+- Hint استفاده‌شده/غیرقابل‌دسترس دیگر CTA غیرفعال تولید نمی‌کند؛ در پاسخ نادرست پس از اتمام Hintها Retry تمام‌عرض باقی می‌ماند.
+- ActivityPromptStateScope با Activity ID واقعی پیرامون بردها قرار گرفته تا وضعیت محلی بازی قبلی به بازی بعدی با Prompt مشابه نشت نکند؛ Draft همان فعالیت همچنان از مسیر موجود بازیابی می‌شود.
+- هیچ Lesson/Activity/Skill ID، ترتیب canonical، Pilot Pack، Room schema، Progress/Resume یا منطق Evaluation تغییر نکرده است.
+
+**گیت انتشار:** تا PASS شدن Android main و Room/Compose/accessibility instrumentation روی HEAD نهایی، این بسته آمادهٔ Merge/Release اعلام نمی‌شود.
+
+---
+
+
 **آخرین HEAD کد/تست:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **آخرین تغییر تست/UX:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **Instrumentation:** ۲۰۷ تست؛ سه تست Compose جدید به suite افزوده شده است.
