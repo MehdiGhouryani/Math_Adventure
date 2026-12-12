@@ -10,9 +10,9 @@
 
 ## آخرین وضعیت CI
 
-- Contracts روی HEAD فعلی `3d55635...`: [Run 48926040195](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040195) در حال اجراست.
+- Contracts روی HEAD کد `3d55635...`: [Run 48926040195](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040195) **PASS**؛ Contracts روی HEAD مستندات `fee1641...`: [Run 48926286848](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926286848) در حال اجراست.
 - Contracts روی commit قبلی `dcdf41d...`: [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255) **PASS**.
-- Android روی HEAD فعلی `3d55635...`: [Run 48926040232](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040232)؛ Domain JUnit **PASS**، Android Lint در حال اجراست.
+- Android روی HEAD کد `3d55635...`: [Run 48926040232](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040232)؛ job اصلی **PASS** شامل Domain JUnit، Lint، Compose test compilation، Debug/unsigned Release APK، SHA-256، upload و Room KSP؛ job Emulator در نصب پکیج‌هاست.
 - Android روی commit قبلی `dcdf41d...`: [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ job اصلی **PASS** شامل JUnit، Lint، Compose test compilation، Debug/unsigned Release APK، SHA-256، upload و Room KSP schema registration.
 - Emulator روی SHAهای `78d853e...` و `0b1efb4...`: [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) هنوز در اجرای instrumentation گزارش شده‌اند. PASS نهایی و `OK (204 tests)` هنوز تأیید نشده است.
 
