@@ -1449,6 +1449,7 @@ class DomainActivityBoardsTest {
         var selected: Int? = null
         var shownNumber by mutableStateOf(3)
         var relationLabel by mutableStateOf("بزرگ‌تر از")
+        var answerOptions by mutableStateOf(listOf(2, 4, 5))
         composeRule.setContent {
             CompositionLocalProvider(LocalReduceMotion provides true) {
                 MaterialTheme {
@@ -1456,7 +1457,7 @@ class DomainActivityBoardsTest {
                         NumberPathBoard(
                             shownNumber = shownNumber,
                             relationLabel = relationLabel,
-                            answerOptions = listOf(1, 2, 3, 4, 5),
+                            answerOptions = answerOptions,
                             enabled = true,
                             onSelect = { selected = it },
                         )
@@ -1468,8 +1469,6 @@ class DomainActivityBoardsTest {
             .assertExists()
             .assertHeightIsAtLeast(58.dp)
             .performClick()
-        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
-            .assert(hasStateDescription("عدد راهنما"))
         composeRule.onNodeWithContentDescription("عدد ۴ روی مسیر")
             .assert(hasStateDescription("ردپای مسیر روشن است"))
         composeRule.onNodeWithContentDescription("عدد ۲ روی مسیر")
@@ -1481,15 +1480,16 @@ class DomainActivityBoardsTest {
             assertEquals(5, selected)
             shownNumber = 5
             relationLabel = "کوچک‌تر از"
+            answerOptions = listOf(3, 4, 6)
             selected = null
         }
         composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر").performClick()
-        composeRule.onNodeWithContentDescription("عدد ۵ روی مسیر")
-            .assert(hasStateDescription("عدد راهنما"))
         composeRule.onNodeWithContentDescription("عدد ۴ روی مسیر")
             .assert(hasStateDescription("ردپای مسیر روشن است"))
-        composeRule.onNodeWithContentDescription("عدد ۲ روی مسیر")
+        composeRule.onNodeWithContentDescription("عدد ۶ روی مسیر")
             .assert(hasStateDescription("برای رفتن به این سنگ لمس کن"))
+        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+            .assert(hasStateDescription("نشانگر روی این سنگ است؛ انتخاب‌شده"))
         composeRule.onNodeWithText("ردپای باغچه تا عدد ۳ روشن شده است.").assertExists()
         composeRule.runOnIdle { assertEquals(3, selected) }
     }
