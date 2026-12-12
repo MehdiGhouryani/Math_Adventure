@@ -313,7 +313,7 @@ internal fun HomeScreen(
             }
             if (learningTrail.lessons.isNotEmpty()) {
                 LearningTrailCard(
-                    trail = learningTrail,
+                    learningTrail,
                     compact = true,
                     engagementSummary = engagementSummary,
                 )
