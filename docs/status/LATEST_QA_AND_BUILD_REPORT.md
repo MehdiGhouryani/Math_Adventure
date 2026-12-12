@@ -1,6 +1,7 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
-**آخرین HEAD:** `3d55635d91b4249f56ff33cb7868daf2088aad69`  
+**آخرین HEAD:** `f0037d475563d9727c955b16127655542af4a6d1`  
+**آخرین تغییر تست:** `b203aaa9910e238136c7861205fdbf5ecf2ed3e8`  
 **Instrumentation:** دقیقاً ۲۰۴ تست؛ تعداد تست‌ها ثابت نگه داشته شده است.
 
 ## Snapshot تأییدشده
@@ -9,9 +10,17 @@
 |---|---|
 | Contracts روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255). |
 | Android main روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق. |
-| Contracts روی HEAD کد `3d55635...` | **PASS**؛ [Run 48926040195](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040195). Contracts روی docs HEAD `fee1641...` [Run 48926286848](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926286848) در حال اجراست. |
-| Android main روی HEAD کد `3d55635...` | **PASS**؛ [Run 48926040232](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040232)؛ JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق؛ Emulator در نصب پکیج‌هاست. |
+| Contracts روی تست Feedback Engine `b203aaa...` | **PASS**؛ [Run 48927450436](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450436). Contracts روی HEAD فعلی `f0037d4...` [Run 48927700411](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700411) در حال اجراست. |
+| Android main روی commit تست `b203aaa...` | **PASS**؛ [Run 48927450414](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450414)؛ Domain JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق؛ Emulator در حال آماده‌سازی APK تست است. |
 | Emulator روی SHAهای قبلی اصلاح UX | [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) در حال اجرای instrumentation؛ نتیجهٔ نهایی هنوز در دسترس نیست. |
+
+## تکمیل پوشش Feedback Engine — ۱۲ دسامبر ۲۰۲۶
+
+- چهار مسیر MeasureLength، NumberGridComplete، NumberColumns و SymmetryComplete به تست دامنهٔ موجود اضافه شدند.
+- پوشش تستی با تطبیق خودکار inventory واقعی Engine و test source از ۱۸ به ۲۲ شاخه رسید؛ هر ۲۲ شاخه اکنون پوشش دارند.
+- تست جدید جداگانه‌ای اضافه نشد؛ instrumentation همچنان دقیقاً ۲۰۴ تست است.
+- Domain JUnit روی `b203aaa...` **PASS** شد؛ Contracts همان commit نیز PASS است. Android main و Emulator روی HEAD جاری در حال اجرا هستند.
+- Static validator نیز برابری شاخه‌ها و تست‌ها را enforce می‌کند؛ CI جدید `f0037d4...` هنوز در حال اجراست.
 
 ## اصلاحات ثبت‌شده در این چرخه
 

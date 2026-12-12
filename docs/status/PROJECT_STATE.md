@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه — ۱۲ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
-**آخرین HEAD:** `3d55635d91b4249f56ff33cb7868daf2088aad69`  
-**آخرین تست/UX:** `3d55635d91b4249f56ff33cb7868daf2088aad69`  
+**آخرین HEAD:** `f0037d475563d9727c955b16127655542af4a6d1`  
+**آخرین تست/UX:** `b203aaa9910e238136c7861205fdbf5ecf2ed3e8`  
 **Runtime فعال:** World 1، ۷ درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
 **دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.  
@@ -10,9 +10,9 @@
 
 ## آخرین وضعیت CI
 
-- Contracts روی HEAD کد `3d55635...`: [Run 48926040195](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040195) **PASS**؛ Contracts روی HEAD مستندات `fee1641...`: [Run 48926286848](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926286848) در حال اجراست.
+- Contracts روی تست Feedback Engine `b203aaa...`: [Run 48927450436](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450436) **PASS**؛ Contracts روی HEAD فعلی `f0037d4...`: [Run 48927700411](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700411) در حال اجراست.
 - Contracts روی commit قبلی `dcdf41d...`: [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255) **PASS**.
-- Android روی HEAD کد `3d55635...`: [Run 48926040232](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040232)؛ job اصلی **PASS** شامل Domain JUnit، Lint، Compose test compilation، Debug/unsigned Release APK، SHA-256، upload و Room KSP؛ job Emulator در نصب پکیج‌هاست.
+- Android روی commit تست `b203aaa...`: [Run 48927450414](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450414)؛ job اصلی **PASS** شامل Domain JUnit (از جمله FeedbackEngine)، Lint، Compose test compilation، Debug/unsigned Release APK، SHA-256، upload و Room KSP؛ job Emulator در حال آماده‌سازی APK تست است. Android روی HEAD فعلی `f0037d4...`: [Run 48927700431](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700431) در حال اجراست.
 - Android روی commit قبلی `dcdf41d...`: [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ job اصلی **PASS** شامل JUnit، Lint، Compose test compilation، Debug/unsigned Release APK، SHA-256، upload و Room KSP schema registration.
 - Emulator روی SHAهای `78d853e...` و `0b1efb4...`: [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) هنوز در اجرای instrumentation گزارش شده‌اند. PASS نهایی و `OK (204 tests)` هنوز تأیید نشده است.
 
@@ -23,6 +23,7 @@
 - صفحهٔ ۹۰: مربع دیداری ۲۹×۳۵dp است اما هدف لمس/دسترس‌پذیری ۴۸×۴۸dp دارد؛ تست در عرض ۳۲۰dp ستون‌های بیرون viewport را هم بررسی می‌کند.
 - تست‌های موجود اکنون مسیر واقعی ActivityPromptRenderer را برای ShapeQuestion، CategorySort و NumberNeighbor می‌پوشانند؛ StoryChoice و Pattern construction نیز مسیر Renderer دارند.
 - تست CountSequence مسیر جلوگیری از لمس تکراری، تکمیل ۴/۴، Undo و Reset را برای مهره و برگ بررسی می‌کند.
+- FeedbackEngine اکنون هر ۲۲ شاخهٔ ActivityPrompt را در تست دامنه پوشش می‌دهد؛ گارد Static نیز برابری inventory شاخه‌های Engine و تست را enforce می‌کند. Domain JUnit روی `b203aaa` موفق شده است.
 - تغییرات فقط در renderer/test/docs هستند؛ Pilot Pack فعال، Activity IDها، پاسخ‌ها، Progress، Resume، Room v5 و Release v0.37 تغییر نکرده‌اند.
 
 ## گیت‌های باز
