@@ -117,6 +117,7 @@ internal fun World3FingerSubtractionVerticalSliceScreen(onExit: () -> Unit) {
                     interactionDraft = null,
                     onInteractionDraftChanged = {},
                     visualFirst = stage == 3,
+                    activityId = current.activityId,
                 )
                 when {
                     answer == current.answer -> FeedbackNotice(current.correct, success = true)
@@ -219,6 +220,7 @@ internal fun World3WereWentRemainedVerticalSliceScreen(onExit: () -> Unit) {
                     interactionDraft = draft,
                     onInteractionDraftChanged = { draft = it; submitted = null },
                     visualFirst = stage == 3,
+                    activityId = current.activityId,
                 )
                 when {
                     submitted == current.answer -> {
