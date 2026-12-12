@@ -43,7 +43,7 @@ internal fun NumberBondsBoard(
     onDraftChanged: (String) -> Unit,
     onSubmitChoice: (String) -> Unit,
 ) {
-    var movedCount by rememberSaveable(prompt.targetNumber, prompt.questionFa) {
+    var movedCount by rememberSaveable(prompt.targetNumber, prompt.questionFa, initialDraft) {
         mutableIntStateOf(initialDraft?.toIntOrNull()?.coerceIn(0, prompt.targetNumber) ?: 0)
     }
     val complete = movedCount == prompt.targetNumber

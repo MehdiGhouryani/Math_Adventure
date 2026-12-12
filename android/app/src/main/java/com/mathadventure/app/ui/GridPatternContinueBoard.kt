@@ -48,7 +48,7 @@ internal fun GridPatternContinueBoard(
     onDraftChanged: (String) -> Unit,
     onSubmitChoice: (String) -> Unit,
 ) {
-    var encodedDraft by rememberSaveable(prompt.questionFa, prompt.targetColumnCount) {
+    var encodedDraft by rememberSaveable(prompt.questionFa, prompt.targetColumnCount, initialDraft) {
         mutableStateOf(encodeGridPatternDraft(initialDraft, prompt.targetColumnCount))
     }
     val selectedRows = decodeGridPatternDraft(encodedDraft, prompt.targetColumnCount)

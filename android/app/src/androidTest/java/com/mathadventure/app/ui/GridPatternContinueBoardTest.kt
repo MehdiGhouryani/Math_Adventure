@@ -1,7 +1,14 @@
 package com.mathadventure.app.ui
 
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
@@ -89,4 +96,36 @@ class GridPatternContinueBoardTest {
         composeRule.onNodeWithText("ثبت ادامهٔ الگو").performClick()
         composeRule.runOnIdle { assertEquals("0", answer) }
     }
+
+    @Test
+    fun restoresDraftThatArrivesAfterBoardComposition() {
+        composeRule.setContent {
+            var initialDraft by remember { mutableStateOf<String?>(null) }
+            MaterialTheme {
+                Surface(Modifier.width(320.dp)) {
+                    Column {
+                        Button(onClick = { initialDraft = "0,1,x" }) { Text("بازیابی وضعیت") }
+                        GridPatternContinueBoard(
+                            prompt = ActivityPrompt.GridPatternContinue(
+                                repeatingUnit = listOf(0, 1, 1, 2, 1, 1),
+                                givenRows = listOf(0, 1, 1, 2, 1, 1),
+                                targetColumnCount = 3,
+                                questionFa = "سه ستون بعدی نوار را کامل کن.",
+                            ),
+                            enabled = true,
+                            initialDraft = initialDraft,
+                            onDraftChanged = {},
+                            onSubmitChoice = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("بازیابی وضعیت").performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ سبز ردیف بالا، ستون ۷").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("خانهٔ سبز ردیف وسط، ستون ۸").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("ستون‌های کامل‌شده: ۲ از ۳").performScrollTo().assertIsDisplayed()
+    }
+
 }

@@ -1,7 +1,14 @@
 package com.mathadventure.app.ui
 
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -51,4 +58,31 @@ class NumberBondsBoardTest {
             assertEquals("7", latestDraft)
         }
     }
+
+    @Test
+    fun restoresDraftThatArrivesAfterBoardComposition() {
+        composeRule.setContent {
+            var initialDraft by remember { mutableStateOf<String?>(null) }
+            MaterialTheme {
+                Surface {
+                    Column {
+                        Button(onClick = { initialDraft = "4" }) { Text("بازیابی وضعیت") }
+                        NumberBondsBoard(
+                            prompt = ActivityPrompt.NumberBonds(7, "همهٔ جفت‌عددهایی را بساز که با هم هفت می‌شوند."),
+                            enabled = true,
+                            initialDraft = initialDraft,
+                            onDraftChanged = {},
+                            onSubmitChoice = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("۰ + ۷ = ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("بازیابی وضعیت").performClick()
+        composeRule.onNodeWithText("۴ + ۳ = ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۵ از ۸").assertIsDisplayed()
+    }
+
 }
