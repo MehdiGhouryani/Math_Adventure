@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.ui.theme.AdventurePalette
 
 /**
  * QA-only preview for the Section 1 pages 4-5 four-slot pattern-construction Candidate.
