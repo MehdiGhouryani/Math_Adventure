@@ -719,3 +719,12 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - منطق Evaluation، FeedbackEngine، تعداد Hintهای تألیفی، دادهٔ تلاش و شواهد تغییر نکرده‌اند.
 - دو تست Compose جدید رفتار Hintهای تمام‌شده، حفظ Retry، نمایش Hint موجود و ادامه پس از پاسخ صحیح را پوشش می‌دهند.
 - Contracts برای commit قبلی بستهٔ Home/Map/Review و Android main (Domain JUnit، Lint، کامپایل Compose، Debug/Release APK و Artifact upload) موفق بوده‌اند؛ اجرای CI برای این اصلاح تازه در حال انجام است. Emulator هنوز اجرا نشده است.
+
+## 46. جداسازی وضعیت محلی بردها بر اساس Activity ID — ۱۲ دسامبر ۲۰۲۶
+
+- ActivityPromptRenderer اکنون تمام stateهای محلی Compose درخت برد را زیر یک key(activityId) قرار می‌دهد؛ stateful rendererها دیگر صرفاً به برابری متن سؤال/پارامترهای Prompt برای هویت صفحه متکی نیستند.
+- این اصلاح از انتقال ناخواستهٔ انتخاب‌ها/گام‌های محلی یک فعالیت به فعالیت بعدی با Prompt مشابه جلوگیری می‌کند؛ برای نمونه، NumberBondsBoard با تغییر Activity ID و پاک‌شدن Draft به حالت شروع همان فعالیت برمی‌گردد.
+- Activity ID به‌صورت پارامتر اختیاری به Renderer افزوده شده تا call siteهای تست/نمایش مستقل سازگار بمانند؛ Pilot Activity همیشه شناسهٔ واقعی فعالیت جاری را می‌فرستد.
+- Draftهای ذخیره‌شدهٔ همان Activity همچنان از ViewModel/Repository بازسازی می‌شوند؛ کلید جدید فقط مرز state بین دو Activity را مشخص می‌کند و persistence را جایگزین نمی‌کند.
+- تست Compose موجود NumberBondsBoardTest گسترش یافت: پس از تکمیل یک برد، همان Prompt با Activity ID جدید و Draft خالی باید از ردیف نخست شروع شود. تعداد متدهای تست افزایش نیافت.
+- Contracts و Android CI برای تغییرات فعلی دوباره در حال اجرا هستند؛ تا پایان build و instrumentation روی HEAD نهایی، PASS جدید ادعا نمی‌شود.
