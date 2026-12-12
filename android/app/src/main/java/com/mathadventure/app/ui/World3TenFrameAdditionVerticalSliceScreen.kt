@@ -306,13 +306,13 @@ private fun TenFrameNumeralTransferStage(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                "عدد ۱۰ را با مداد بنویس",
+                "این بار عدد ۱۰ را با مداد بنویس",
                 color = AdventurePalette.tealDark,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleSmall,
             )
             Text(
-                "بعد از کامل شدن دو قاب، اول ۱ را بنویس و سپس ۰ را سمت راست آن قرار بده. این تمرین نوشتن عدد با مشاهدهٔ آموزگار انجام می‌شود؛ پاسخ دیجیتال یا Attempt جدا ندارد.",
+                "حالا پس از کامل کردن دو قاب، یک‌بار دیگر عدد ۱۰ را با مداد بنویس: اول ۱ و سپس ۰ را سمت راست آن قرار بده. آموزگار می‌تواند نوشتنت را مشاهده کند؛ این مرحله پاسخ دیجیتال یا Attempt جدا ندارد.",
                 color = AdventurePalette.ink,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -322,7 +322,7 @@ private fun TenFrameNumeralTransferStage(
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 shape = RoundedCornerShape(14.dp),
             ) {
-                Text(if (acknowledged) "نوشتن ۱۰ انجام شد" else "نوشتن ۱۰ را با مداد انجام دادم")
+                Text(if (acknowledged) "نوشتن ۱۰ انجام شد" else "نوشتن دوبارهٔ ۱۰ را انجام دادم")
             }
         }
     }
