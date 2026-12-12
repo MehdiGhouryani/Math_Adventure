@@ -1,6 +1,12 @@
 package com.mathadventure.app.ui
 
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
@@ -115,4 +121,40 @@ class WereWentRemainedBoardTest {
         composeRule.onNodeWithText("ثبت عبارت تفریق").performScrollTo().performClick()
         composeRule.runOnIdle { assertEquals("7|2|5", answer) }
     }
+
+    @Test
+    fun restoresLateLoadedStoryDraftAndSelectsTheFirstMissingFrame() {
+        composeRule.setContent {
+            var initialDraft by remember { mutableStateOf<String?>(null) }
+            MaterialTheme {
+                Surface {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        Button(onClick = { initialDraft = "8|3|x" }) { Text("بازیابی وضعیت") }
+                        WereWentRemainedBoard(
+                            prompt = ActivityPrompt.WereWentRemained(
+                                storyTitleFa = "برگ‌های باغچه",
+                                objectNameFa = "برگ",
+                                objectAssetId = "leaf.token",
+                                totalCount = 8,
+                                wentCount = 3,
+                                remainedCount = 5,
+                                numberOptions = (0..10).toList(),
+                                questionFa = "چند برگ بودند، چند برگ رفتند و چند برگ ماندند؟",
+                            ),
+                            enabled = true,
+                            initialDraft = initialDraft,
+                            onDraftChanged = {},
+                            onSubmitChoice = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("بازیابی وضعیت").performClick()
+        composeRule.onNodeWithText("خانهٔ فعال: ماندند").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("ثبت عدد ۵").performScrollTo().performClick()
+        composeRule.onNodeWithText("۸ − ۳ = ۵").performScrollTo().assertIsDisplayed()
+    }
+
 }

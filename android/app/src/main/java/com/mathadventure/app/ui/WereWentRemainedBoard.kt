@@ -48,11 +48,12 @@ internal fun WereWentRemainedBoard(
     onSubmitChoice: (String) -> Unit,
     showEquation: Boolean = true,
 ) {
-    var encodedDraft by rememberSaveable(prompt.storyTitleFa, prompt.totalCount, prompt.wentCount) {
+    var encodedDraft by rememberSaveable(prompt.storyTitleFa, prompt.totalCount, prompt.wentCount, initialDraft) {
         mutableStateOf(encodeWereWentRemainedDraft(initialDraft))
     }
-    var activeSlot by rememberSaveable(prompt.storyTitleFa, prompt.totalCount, prompt.wentCount) {
-        mutableIntStateOf(0)
+    val restoredSelections = decodeWereWentRemainedDraft(initialDraft)
+    var activeSlot by rememberSaveable(prompt.storyTitleFa, prompt.totalCount, prompt.wentCount, initialDraft) {
+        mutableIntStateOf(restoredSelections.indexOfFirst { it == null }.takeIf { it >= 0 } ?: 0)
     }
     val selections = decodeWereWentRemainedDraft(encodedDraft)
     val completedCount = selections.count { it != null }

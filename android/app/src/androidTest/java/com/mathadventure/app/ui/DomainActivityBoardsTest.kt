@@ -321,6 +321,36 @@ class DomainActivityBoardsTest {
         composeRule.runOnIdle { assertEquals("equal", answer) }
     }
 
+
+    @Test
+    fun pairingBoardRestoresDraftThatArrivesAfterFirstComposition() {
+        composeRule.setContent {
+            var initialDraft by remember { mutableStateOf<String?>(null) }
+            MaterialTheme {
+                Surface {
+                    Column {
+                        Button(onClick = { initialDraft = "-1#0:0" }) { Text("بازیابی وضعیت") }
+                        PairingBoard(
+                            leftLabel = "سیب",
+                            leftCount = 2,
+                            rightLabel = "بشقاب",
+                            rightCount = 2,
+                            assetId = "bead.teal",
+                            enabled = true,
+                            initialDraft = initialDraft,
+                            onDraftChanged = {},
+                            onComplete = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("بازیابی وضعیت").performClick()
+        composeRule.onNodeWithText("۱ جفت ساخته شد · ۱ شیء در طرف اول و ۱ شیء در طرف دوم بدون جفت مانده‌اند")
+            .assertExists()
+    }
+
     @Test
     fun tallyGridAllowsCountEditingAndSubmitsOnlyMatchingTable() {
         var answer: Int? = null
