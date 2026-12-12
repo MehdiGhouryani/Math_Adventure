@@ -1,16 +1,12 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -266,27 +262,20 @@ private fun VerticalSymmetryActivityStage(
         color = AdventurePalette.ink,
         textAlign = TextAlign.Center,
     )
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Box(modifier = Modifier.width(360.dp)) {
-            SymmetryBoard(
-                rows = 7,
-                columns = 7,
-                axisOrientation = "vertical",
-                axisIndex = 3,
-                givenCells = task.givenCells,
-                selectableCells = task.selectableCells,
-                selectionLimit = task.expectedCells.size,
-                selectedCellIds = selectedCellIds,
-                enabled = !isComplete,
-                onSelectCell = onSelect,
-                onUndo = onUndo,
-                onReset = onReset,
-            )
-        }
-    }
+    SymmetryBoard(
+        rows = 7,
+        columns = 7,
+        axisOrientation = "vertical",
+        axisIndex = 3,
+        givenCells = task.givenCells,
+        selectableCells = task.selectableCells,
+        selectionLimit = task.expectedCells.size,
+        selectedCellIds = selectedCellIds,
+        enabled = !isComplete,
+        onSelectCell = onSelect,
+        onUndo = onUndo,
+        onReset = onReset,
+    )
     when {
         isComplete -> FeedbackNotice(
             "درست است؛ خانه‌ها در همان ردیف و با فاصلهٔ برابر از محور عمودی قرار گرفتند.",
