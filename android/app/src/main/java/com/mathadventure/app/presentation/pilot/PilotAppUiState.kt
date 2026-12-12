@@ -13,6 +13,15 @@ import com.mathadventure.app.data.content.LearningTrailSummary
 import com.mathadventure.app.data.local.PilotSessionEntity
 import com.mathadventure.app.data.progress.PilotProgressRepository
 
+/** Immutable identity captured by a renderer when it emits an interaction-draft update. */
+data class InteractionDraftTarget(
+    val activityId: String,
+    val isReviewMode: Boolean,
+    val sessionId: String?,
+    val packId: String?,
+    val contentReleaseId: String?,
+)
+
 /** Immutable learner-facing snapshot; derived fields are computed from the same source state. */
 data class PilotAppUiState(
     val isLoading: Boolean = true,
@@ -38,6 +47,19 @@ data class PilotAppUiState(
     val currentActivity: ActivityTask?
         get() = if (reviewActivityId != null) activities.firstOrNull { it.activityId == reviewActivityId }
             else latestSession?.activeActivityIndex?.let(activities::getOrNull)
+
+    /** Stable owner token captured by a board so late callbacks cannot target a newer activity/session. */
+    val interactionDraftTarget: InteractionDraftTarget?
+        get() {
+            val task = currentActivity ?: return null
+            return InteractionDraftTarget(
+                activityId = task.activityId,
+                isReviewMode = isReviewMode,
+                sessionId = latestSession?.sessionId,
+                packId = pack?.packId,
+                contentReleaseId = pack?.contentReleaseId,
+            )
+        }
 
     val hasActiveSession: Boolean
         get() = latestSession?.status == PilotProgressRepository.STATUS_ACTIVE

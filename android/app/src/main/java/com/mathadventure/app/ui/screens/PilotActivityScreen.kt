@@ -73,6 +73,7 @@ import com.mathadventure.app.data.content.LessonTrailItem
 import com.mathadventure.app.data.content.LessonTrailStatus
 import com.mathadventure.app.data.content.LearningEngagementBuilder
 import com.mathadventure.app.data.content.LessonContent
+import com.mathadventure.app.presentation.pilot.InteractionDraftTarget
 import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
@@ -91,7 +92,7 @@ internal fun PilotActivityScreen(
     onRevealHint: () -> Unit,
     onResetCount: () -> Unit,
     onUndoCount: () -> Unit,
-    onSaveInteractionDraft: (String) -> Unit,
+    onSaveInteractionDraft: (InteractionDraftTarget, String) -> Unit,
     onRetry: () -> Unit,
     onPauseStateChanged: (Boolean) -> Unit,
     onNext: () -> Unit,
@@ -99,6 +100,7 @@ internal fun PilotActivityScreen(
     onClearError: () -> Unit,
 ) {
     val task = state.currentActivity ?: return
+    val draftTarget = state.interactionDraftTarget ?: return
     val hintsUsed = state.currentHintsUsed
     val isIncorrect = state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT
     val hasRemainingHints = hintsUsed < task.hintsFa.size
@@ -338,7 +340,7 @@ internal fun PilotActivityScreen(
                             onResetCount = onResetCount,
                             onUndoCount = onUndoCount,
                             interactionDraft = state.currentInteractionDraftJson,
-                            onInteractionDraftChanged = onSaveInteractionDraft,
+                            onInteractionDraftChanged = { compactState -> onSaveInteractionDraft(draftTarget, compactState) },
                             visualFirst = isVisualFirstStage,
                             onSubmitTrace = onSubmitTrace,
                         )

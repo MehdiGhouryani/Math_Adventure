@@ -152,6 +152,8 @@ jobs:
         run: python scripts/validate_native_pattern_build_preview.py
       - name: Validate activity prompt state isolation
         run: python scripts/validate_activity_prompt_state_isolation.py
+      - name: Validate interaction draft owner isolation
+        run: python scripts/validate_interaction_draft_owner.py
       - name: Validate native World 3 page 79 verbal comparison QA preview
         run: python scripts/validate_native_world3_compare_language_preview.py
       - name: Validate native World 3 page 80 greater-than QA preview (source, stages and Runtime isolation)

@@ -618,6 +618,49 @@ class PilotProgressPersistenceTest {
         }
     }
 
+
+    @Test
+    fun staleInteractionDraftOwnerCannotWriteIntoTheCurrentReviewActivity() = runBlocking {
+        val db = openDatabase()
+        database = db
+        val repository = PilotProgressRepository(db)
+        val contentRepository = PilotContentRepository(context)
+        val pack = contentRepository.loadPack()
+        val task = pack.activities.first { it.prompt is ActivityPrompt.CompareSets }
+        val viewModel = PilotSessionViewModel(contentRepository, repository)
+        val store = ViewModelStore().apply { put("pilot-stale-interaction-draft-owner", viewModel) }
+
+        try {
+            withTimeout(10_000) { viewModel.uiState.first { !it.isLoading && it.pack != null } }
+            viewModel.startReview(task.activityId)
+            val currentTarget = requireNotNull(viewModel.uiState.value.interactionDraftTarget)
+            assertEquals(task.activityId, currentTarget.activityId)
+            assertTrue(currentTarget.isReviewMode)
+
+            val staleTarget = currentTarget.copy(activityId = "previous-activity")
+            viewModel.persistCurrentInteractionDraft(staleTarget, "stale-draft")
+            assertEquals(
+                null,
+                repository.getReviewDraft(pack.packId, pack.contentReleaseId, task).interactionDraftJson,
+            )
+
+            viewModel.persistCurrentInteractionDraft(currentTarget, "current-draft")
+            assertEquals(
+                "current-draft",
+                repository.getReviewDraft(pack.packId, pack.contentReleaseId, task).interactionDraftJson,
+            )
+
+            viewModel.persistCurrentInteractionDraft(staleTarget, "late-stale-draft")
+            assertEquals(
+                "current-draft",
+                repository.getReviewDraft(pack.packId, pack.contentReleaseId, task).interactionDraftJson,
+            )
+            assertEquals(0, repository.getReviewAttemptCount(pack.packId, pack.contentReleaseId, task.activityId))
+        } finally {
+            store.clear()
+        }
+    }
+
     @Test
     fun latestAttemptAndTypeAwareFeedbackRestoreForNonCountSequenceActivity() = runBlocking {
         val firstDb = openDatabase(); database = firstDb

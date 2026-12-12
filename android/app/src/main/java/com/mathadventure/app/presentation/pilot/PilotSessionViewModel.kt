@@ -594,52 +594,63 @@ class PilotSessionViewModel(
         nextHint
     }
 
-    /** Saves a compact renderer state as a draft, not as an answer attempt or mastery signal. */
-    fun saveCurrentInteractionDraft(compactState: String) {
+    /** Launches a renderer draft save bound to the activity/session that created the callback. */
+    fun saveCurrentInteractionDraft(target: InteractionDraftTarget, compactState: String) {
         viewModelScope.launch {
-            interactionDraftMutex.withLock {
-                val current = _uiState.value
-                if (current.isCurrentCorrect) return@withLock
-                val task = current.currentActivity ?: return@withLock
-                val draftType = task.interactionDraftType() ?: return@withLock
-                runCatching {
-                    withContext(Dispatchers.IO) {
-                        if (current.isReviewMode) {
-                            val pack = current.pack ?: error("Review content is unavailable")
-                            progressRepository.saveReviewInteractionDraft(
-                                packId = pack.packId,
-                                contentReleaseId = pack.contentReleaseId,
-                                task = task,
-                                draftType = draftType,
-                                compactState = compactState,
-                            )
-                        } else {
-                            val session = current.latestSession ?: error("No active learning session")
-                            progressRepository.saveInteractionDraft(
-                                sessionId = session.sessionId,
-                                activityIds = current.activities.map { it.activityId },
-                                activityId = task.activityId,
-                                draftType = draftType,
-                                compactState = compactState,
-                            )
-                        }
+            persistCurrentInteractionDraft(target, compactState)
+        }
+    }
+
+    /**
+     * Persists a renderer draft only while its captured owner still matches the active screen.
+     * Kept suspendable so persistence ordering and stale-callback rejection can be tested directly.
+     */
+    internal suspend fun persistCurrentInteractionDraft(
+        target: InteractionDraftTarget,
+        compactState: String,
+    ) {
+        interactionDraftMutex.withLock {
+            val current = _uiState.value
+            if (current.interactionDraftTarget != target || current.isCurrentCorrect) return@withLock
+            val task = current.currentActivity ?: return@withLock
+            val draftType = task.interactionDraftType() ?: return@withLock
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    if (current.isReviewMode) {
+                        val pack = current.pack ?: error("Review content is unavailable")
+                        progressRepository.saveReviewInteractionDraft(
+                            packId = pack.packId,
+                            contentReleaseId = pack.contentReleaseId,
+                            task = task,
+                            draftType = draftType,
+                            compactState = compactState,
+                        )
+                    } else {
+                        val session = current.latestSession ?: error("No active learning session")
+                        progressRepository.saveInteractionDraft(
+                            sessionId = session.sessionId,
+                            activityIds = current.activities.map { it.activityId },
+                            activityId = task.activityId,
+                            draftType = draftType,
+                            compactState = compactState,
+                        )
                     }
-                }.onSuccess {
-                    _uiState.update { latest ->
-                        if (latest.currentActivity?.activityId == task.activityId) {
-                            latest.copy(
-                                currentInteractionDraftJson = compactState.takeIf(String::isNotBlank),
-                                interactionStatus = ActivityInteractionStateMachine.transition(latest.interactionStatus, ActivityInteractionEvent.ActionRecorded),
-                                errorMessage = null,
-                            )
-                        } else latest
-                    }
-                }.onFailure { error ->
-                    _uiState.update { latest ->
-                        if (latest.currentActivity?.activityId == task.activityId) {
-                            latest.copy(errorMessage = error.message ?: "ذخیره وضعیت دست‌ورزی انجام نشد.")
-                        } else latest
-                    }
+                }
+            }.onSuccess {
+                _uiState.update { latest ->
+                    if (latest.interactionDraftTarget == target) {
+                        latest.copy(
+                            currentInteractionDraftJson = compactState.takeIf(String::isNotBlank),
+                            interactionStatus = ActivityInteractionStateMachine.transition(latest.interactionStatus, ActivityInteractionEvent.ActionRecorded),
+                            errorMessage = null,
+                        )
+                    } else latest
+                }
+            }.onFailure { error ->
+                _uiState.update { latest ->
+                    if (latest.interactionDraftTarget == target) {
+                        latest.copy(errorMessage = error.message ?: "ذخیره وضعیت دست‌ورزی انجام نشد.")
+                    } else latest
                 }
             }
         }

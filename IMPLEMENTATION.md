@@ -707,3 +707,12 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Added four Compose regressions that start with a null draft, deliver a persisted draft after first composition, and verify the visible board rehydrates to the saved state.
 - The Room/ViewModel persistence contract and schema remain unchanged; no Attempt or mastery signal is created by restoring a draft.
 - Instrumentation exact-count guard increases from 207 to 211.
+
+
+## Interaction draft owner isolation
+
+- Added an immutable `InteractionDraftTarget` containing activity ID, review/main mode, session ID, pack ID and content-release ID. The renderer callback captures this target at composition time.
+- `PilotSessionViewModel` now rejects draft writes when the captured owner no longer matches the active activity and persistence scope. Late IO completions also update UI state only when that same owner remains active.
+- Added a persistence regression for stale callbacks before and after a valid review draft write. It verifies that an old activity cannot create or overwrite the current review activity's draft and that no answer attempt is created.
+- No Room schema migration or content-pack change is required.
+- Instrumentation exact-count guard increases from 211 to 212.
