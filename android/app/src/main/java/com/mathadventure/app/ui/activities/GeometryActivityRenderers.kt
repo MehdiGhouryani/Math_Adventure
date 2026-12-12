@@ -76,10 +76,9 @@ internal fun SymmetryBoard(
     val selected = selectedCellIds.toSet()
     val axisIsVertical = axisOrientation == "vertical"
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-        val cellGap = 2.dp
-        val cellWidth = ((maxWidth - cellGap * (columns - 1)) / columns)
-            .coerceAtMost(48.dp)
-            .coerceAtLeast(44.dp)
+        // Keep every cell at the 48dp accessibility minimum; the board pans on narrow screens.
+        val cellGap = 1.dp
+        val cellWidth = 48.dp
         val gridWidth = cellWidth * columns + cellGap * (columns - 1)
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -134,9 +133,7 @@ internal fun SymmetryBoard(
                                                 else -> "خانهٔ خالی"
                                             } + "، سطر ${(row + 1).toPersianDigits()} ستون ${(column + 1).toPersianDigits()}"
                                             Surface(
-                                                modifier = Modifier
-                                                    .size(width = cellWidth, height = 48.dp)
-                                                    .then(
+                                                modifier = Modifier.size(48.dp).then(
                                                         if (canSelectNow) {
                                                             Modifier.clickable(role = Role.Button) { onSelectCell(cellId) }
                                                         } else {
