@@ -202,7 +202,7 @@ internal fun ReviewLibraryScreen(
                                         maxLines = 2,
                                     )
                                     Text(
-                                        "${lessonActivities.size.toPersianDigits()} بازی",
+                                        "${lessonActivities.size.toPersianDigits()} بازی در این درس",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = AdventurePalette.muted,
                                     )
@@ -249,7 +249,7 @@ internal fun ReviewLibraryScreen(
                                                     verticalArrangement = Arrangement.spacedBy(2.dp),
                                                 ) {
                                                     Text(
-                                                        "بازی ${(index + 1).toPersianDigits()}",
+                                                        "بازی ${index.plus(1).toPersianDigits()}",
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = AdventurePalette.muted,
                                                     )
