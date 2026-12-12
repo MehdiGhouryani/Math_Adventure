@@ -86,6 +86,15 @@ internal fun compareSetsPromptCopy(leftCount: Int, rightCount: Int): CompareSets
     )
 }
 
+/**
+ * Gives every activity its own Compose state namespace so identical prompts cannot
+ * carry transient selections from one activity into the next.
+ */
+@Composable
+internal fun ActivityPromptStateScope(activityId: String, content: @Composable () -> Unit) {
+    key(activityId) { content() }
+}
+
 /** Renders only whitelisted, already-validated prompt models; it contains no answer evaluation. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -104,508 +113,505 @@ internal fun ActivityPromptRenderer(
     visualFirst: Boolean = false,
     onSubmitTrace: (List<NumberTraceStroke>) -> Unit = {},
     countProgressLabelFa: String? = null,
-    activityId: String? = null,
 ) {
-    key(activityId ?: prompt) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (visualFirst) 9.dp else 13.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(if (visualFirst) 8.dp else 12.dp),
-        ) {
-            when (prompt) {
-                is ActivityPrompt.TraceNumber -> {
-                    NumberWritingBoard(
-                        number = prompt.number,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        initialDraft = interactionDraft,
-                        onDraftChanged = onInteractionDraftChanged,
-                        onSubmit = onSubmitTrace,
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (visualFirst) 9.dp else 13.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(if (visualFirst) 8.dp else 12.dp),
+    ) {
+        when (prompt) {
+            is ActivityPrompt.TraceNumber -> {
+                NumberWritingBoard(
+                    number = prompt.number,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmit = onSubmitTrace,
+                )
+            }
+            is ActivityPrompt.CountSequence -> {
+                val objectNameFa = prompt.objectAssetId.objectNameFa()
+                val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
+                    "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
+                } else "هر $objectNameFa را فقط یک‌بار لمس کن"
+                if (visualFirst) PromptVisualCue(PromptCueKind.TOUCH, "هرکدام را لمس کن", instructionText)
+                else Text(instructionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                Text(
+                    countProgressLabelFa
+                        ?: "${currentTappedIds.size.toPersianDigits()} / ${prompt.objectIds.size.toPersianDigits()}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AdventurePalette.muted,
+                )
+                when (prompt.layoutVariant) {
+                    "scattered-not-overlapping" -> ScatteredCountObjects(
+                        objectIds = prompt.objectIds,
+                        objectAssetId = prompt.objectAssetId,
+                        currentTappedIds = currentTappedIds,
+                        isCurrentCorrect = isCurrentCorrect,
+                        isInputEnabled = isInputEnabled,
+                        onTapObject = onTapObject,
+                        objectNameFa = objectNameFa,
                     )
-                }
-                is ActivityPrompt.CountSequence -> {
-                    val objectNameFa = prompt.objectAssetId.objectNameFa()
-                    val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
-                        "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
-                    } else "هر $objectNameFa را فقط یک‌بار لمس کن"
-                    if (visualFirst) PromptVisualCue(PromptCueKind.TOUCH, "هرکدام را لمس کن", instructionText)
-                    else Text(instructionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    Text(
-                        countProgressLabelFa
-                            ?: "${currentTappedIds.size.toPersianDigits()} / ${prompt.objectIds.size.toPersianDigits()}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = AdventurePalette.muted,
-                    )
-                    when (prompt.layoutVariant) {
-                        "scattered-not-overlapping" -> ScatteredCountObjects(
-                            objectIds = prompt.objectIds,
-                            objectAssetId = prompt.objectAssetId,
-                            currentTappedIds = currentTappedIds,
-                            isCurrentCorrect = isCurrentCorrect,
-                            isInputEnabled = isInputEnabled,
-                            onTapObject = onTapObject,
-                            objectNameFa = objectNameFa,
-                        )
-                        "shape-grid-square" -> ShapeGridBuilder(
-                            objectIds = prompt.objectIds,
-                            selectedIds = currentTappedIds,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            onSelect = onTapObject,
-                        )
-                        else -> {
-                            // The lesson scaffold already owns vertical scrolling. Keep this fixed-count
-                            // board non-scrollable so a nested LazyGrid cannot trap taps outside the viewport.
-                            FlowRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                maxItemsInEachRow = 2,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                prompt.objectIds.forEachIndexed { index, objectId ->
-                                    CountSequenceObject(
-                                        index = index,
-                                        objectId = objectId,
-                                        objectAssetId = prompt.objectAssetId,
-                                        objectNameFa = objectNameFa,
-                                        wasTapped = objectId in currentTappedIds,
-                                        tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
-                                        enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
-                                        onTapObject = onTapObject,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    if (prompt.layoutVariant == "scattered-not-overlapping") {
-                        CountProgressTray(
-                            totalCount = prompt.objectIds.size,
-                            selectedCount = currentTappedIds.size,
-                            objectNameFa = objectNameFa,
-                        )
-                    }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = onUndoCount,
-                            enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                            modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
-                        ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                        OutlinedButton(
-                            onClick = onResetCount,
-                            enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                            modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
-                        ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                    }
-                }
-                is ActivityPrompt.MakeQuantity -> {
-                    val objectNameFa = prompt.objectAssetId.objectNameFa()
-                    val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
-                        "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
-                    } else "هر $objectNameFa را فقط یک‌بار لمس کن"
-                    val quantityInstruction = "از میان اشیا، دقیقاً ${prompt.targetCount.toPersianDigits()} تا را انتخاب کن."
-                    if (visualFirst) PromptVisualCue(PromptCueKind.GROUPS, "به این تعداد بردار", quantityInstruction)
-                    else Text(quantityInstruction, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    Text(
-                        "${currentTappedIds.size.toPersianDigits()} / ${prompt.targetCount.toPersianDigits()}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = AdventurePalette.muted,
-                    )
-                    when (prompt.layoutVariant) {
-                        "scattered-not-overlapping" -> ScatteredCountObjects(
-                            objectIds = prompt.objectIds,
-                            objectAssetId = prompt.objectAssetId,
-                            currentTappedIds = currentTappedIds,
-                            isCurrentCorrect = isCurrentCorrect,
-                            isInputEnabled = isInputEnabled,
-                            onTapObject = onTapObject,
-                            objectNameFa = objectNameFa,
-                        )
-                        "shape-grid-square" -> ShapeGridBuilder(
-                            objectIds = prompt.objectIds,
-                            selectedIds = currentTappedIds,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            onSelect = onTapObject,
-                        )
-                        else -> {
-                            val rowCount = (prompt.objectIds.size + 1) / 2
-                            val gridHeight = rowCount * 88 + (rowCount - 1).coerceAtLeast(0) * 12
-                            LazyVerticalGrid(
-                                columns = GridCells.Fixed(2),
-                                modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                itemsIndexed(prompt.objectIds) { index, objectId ->
-                                    CountSequenceObject(
-                                        index = index,
-                                        objectId = objectId,
-                                        objectAssetId = prompt.objectAssetId,
-                                        objectNameFa = objectNameFa,
-                                        wasTapped = objectId in currentTappedIds,
-                                        tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
-                                        enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
-                                        onTapObject = onTapObject,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = onUndoCount,
-                            enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                            modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
-                        ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                        OutlinedButton(
-                            onClick = onResetCount,
-                            enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                            modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
-                        ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                    }
-                }
-                is ActivityPrompt.CountTotal -> {
-                    val objectNameFa = prompt.objectAssetId.objectNameFa()
-                    val questionText = if (prompt.questionMode == "symbol_match") {
-                        "کدام عدد تعداد این گروه را نشان می‌دهد؟"
-                    } else {
-                        "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
-                    }
-                    if (visualFirst) PromptVisualCue(PromptCueKind.COUNT, "چندتاست؟", questionText)
-                    else Text(questionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    if (prompt.objectCount == 0) {
-                        // Show the empty collection itself, not the numeral the child is expected to choose.
-                        EmptySetBoard()
-                    } else when (prompt.layoutVariant) {
-                        "new-layout" -> GardenCountTotalBoard(prompt.objectCount, prompt.objectAssetId)
-                        "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)
-                        "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId)
-                        "five-plus" -> FivePlusBoard(prompt.objectCount, prompt.objectAssetId)
-                        "finger-model" -> FingerModelBoard(prompt.objectCount)
-                        else -> {
-                            val rowCount = (prompt.objectCount + 2) / 3
-                            val gridHeight = rowCount * 56 + (rowCount - 1) * 8
-                            LazyVerticalGrid(
-                                columns = GridCells.Fixed(3),
-                                modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                items(prompt.objectCount) {
-                                    CountTotalObject(prompt.objectAssetId, objectNameFa, 54.dp, 30.dp)
-                                }
-                            }
-                        }
-                    }
-                    NumberOptions(prompt.answerOptions, !isCurrentCorrect && isInputEnabled, onSubmitNumber)
-                }
-                is ActivityPrompt.NumberBonds -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "جفت‌عددها را کامل کن", prompt.questionFa)
-                    else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    NumberBondsBoard(
-                        prompt = prompt,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        initialDraft = interactionDraft,
-                        onDraftChanged = onInteractionDraftChanged,
-                        onSubmitChoice = onSubmitChoice,
-                    )
-                }
-                is ActivityPrompt.GridPatternContinue -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, "نوار سبز را ادامه بده", prompt.questionFa)
-                    else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    GridPatternContinueBoard(
-                        prompt = prompt,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        initialDraft = interactionDraft,
-                        onDraftChanged = onInteractionDraftChanged,
-                        onSubmitChoice = onSubmitChoice,
-                    )
-                }
-                is ActivityPrompt.ContinuePattern -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, patternPromptCueTitle(prompt), prompt.questionFa)
-                    else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    PatternStrip(prompt.sequence, patternGuideUnit(prompt))
-                    if (prompt.constructionLength != null) {
-                        PatternConstructionBoard(
-                            tiles = prompt.constructionTiles,
-                            targetLength = prompt.constructionLength,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            initialDraft = interactionDraft,
-                            onDraftChanged = onInteractionDraftChanged,
-                            onComplete = onSubmitChoice,
-                            selectionKey = prompt.questionFa,
-                        )
-                    } else {
-                        PatternChoiceBoard(
-                            options = prompt.answerOptions,
-                            answerLabels = prompt.answerLabels,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            onSelect = onSubmitChoice,
-                            selectionKey = prompt.questionFa,
-                        )
-                    }
-                }
-                is ActivityPrompt.CompareSets -> {
-                    if (prompt.interactionKind == "equality_symbol") {
-                        val question = "دو گروه را بشمار؛ آیا تعدادشان برابر است؟"
-                        if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "نماد برابری", question)
-                        else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                        EqualitySymbolBoard(prompt.leftCount,prompt.rightCount,prompt.leftLabelFa,prompt.rightLabelFa,prompt.objectAssetId,prompt.answerOptions,!isCurrentCorrect && isInputEnabled,onSubmitChoice)
-                    } else {
-                        val copy = compareSetsPromptCopy(prompt.leftCount, prompt.rightCount)
-                        if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, copy.titleFa, copy.instructionFa)
-                        else Text("${copy.titleFa} ${copy.instructionFa}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                        PairingBoard(prompt.leftLabelFa,prompt.leftCount,prompt.rightLabelFa,prompt.rightCount,prompt.objectAssetId,!isCurrentCorrect && isInputEnabled,interactionDraft,onInteractionDraftChanged,onSubmitChoice)
-                    }
-                }
-                is ActivityPrompt.CompareLengths -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کدام بلندتر است؟", prompt.questionFa)
-                    else Text(
-                        prompt.questionFa,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = AdventurePalette.tealDark,
-                        textAlign = TextAlign.Center,
-                    )
-                    CompareLengthsBoard(
-                        prompt = prompt,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        onSelect = onSubmitChoice,
-                    )
-                }
-                is ActivityPrompt.SortLengths -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کوتاه به بلند", prompt.questionFa)
-                    else Text(
-                        prompt.questionFa,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = AdventurePalette.tealDark,
-                        textAlign = TextAlign.Center,
-                    )
-                    SortLengthsBoard(
-                        prompt = prompt,
+                    "shape-grid-square" -> ShapeGridBuilder(
+                        objectIds = prompt.objectIds,
                         selectedIds = currentTappedIds,
                         enabled = !isCurrentCorrect && isInputEnabled,
                         onSelect = onTapObject,
-                        onUndo = onUndoCount,
-                        onReset = onResetCount,
+                    )
+                    else -> {
+                        // The lesson scaffold already owns vertical scrolling. Keep this fixed-count
+                        // board non-scrollable so a nested LazyGrid cannot trap taps outside the viewport.
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            maxItemsInEachRow = 2,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            prompt.objectIds.forEachIndexed { index, objectId ->
+                                CountSequenceObject(
+                                    index = index,
+                                    objectId = objectId,
+                                    objectAssetId = prompt.objectAssetId,
+                                    objectNameFa = objectNameFa,
+                                    wasTapped = objectId in currentTappedIds,
+                                    tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
+                                    enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
+                                    onTapObject = onTapObject,
+                                )
+                            }
+                        }
+                    }
+                }
+                if (prompt.layoutVariant == "scattered-not-overlapping") {
+                    CountProgressTray(
+                        totalCount = prompt.objectIds.size,
+                        selectedCount = currentTappedIds.size,
+                        objectNameFa = objectNameFa,
                     )
                 }
-                is ActivityPrompt.MeasureLength -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "با واحد هم‌اندازه اندازه بگیر", prompt.questionFa)
-                    else Text(
-                        prompt.questionFa,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = AdventurePalette.tealDark,
-                        textAlign = TextAlign.Center,
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onUndoCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
+                    ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                    OutlinedButton(
+                        onClick = onResetCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
+                    ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                }
+            }
+            is ActivityPrompt.MakeQuantity -> {
+                val objectNameFa = prompt.objectAssetId.objectNameFa()
+                val instructionText = if (prompt.layoutVariant == "shape-grid-square") {
+                    "نقطه‌های گوشه را لمس کن تا شکل بسته ساخته شود"
+                } else "هر $objectNameFa را فقط یک‌بار لمس کن"
+                val quantityInstruction = "از میان اشیا، دقیقاً ${prompt.targetCount.toPersianDigits()} تا را انتخاب کن."
+                if (visualFirst) PromptVisualCue(PromptCueKind.GROUPS, "به این تعداد بردار", quantityInstruction)
+                else Text(quantityInstruction, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                Text(
+                    "${currentTappedIds.size.toPersianDigits()} / ${prompt.targetCount.toPersianDigits()}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AdventurePalette.muted,
+                )
+                when (prompt.layoutVariant) {
+                    "scattered-not-overlapping" -> ScatteredCountObjects(
+                        objectIds = prompt.objectIds,
+                        objectAssetId = prompt.objectAssetId,
+                        currentTappedIds = currentTappedIds,
+                        isCurrentCorrect = isCurrentCorrect,
+                        isInputEnabled = isInputEnabled,
+                        onTapObject = onTapObject,
+                        objectNameFa = objectNameFa,
                     )
-                    MeasureLengthBoard(
-                        prompt = prompt,
+                    "shape-grid-square" -> ShapeGridBuilder(
+                        objectIds = prompt.objectIds,
+                        selectedIds = currentTappedIds,
                         enabled = !isCurrentCorrect && isInputEnabled,
-                        onSubmitCount = onSubmitNumber,
+                        onSelect = onTapObject,
                     )
+                    else -> {
+                        val rowCount = (prompt.objectIds.size + 1) / 2
+                        val gridHeight = rowCount * 88 + (rowCount - 1).coerceAtLeast(0) * 12
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(2),
+                            modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            itemsIndexed(prompt.objectIds) { index, objectId ->
+                                CountSequenceObject(
+                                    index = index,
+                                    objectId = objectId,
+                                    objectAssetId = prompt.objectAssetId,
+                                    objectNameFa = objectNameFa,
+                                    wasTapped = objectId in currentTappedIds,
+                                    tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
+                                    enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
+                                    onTapObject = onTapObject,
+                                )
+                            }
+                        }
+                    }
                 }
-                is ActivityPrompt.NumberGridComplete -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "عدد جاافتاده را پیدا کن", prompt.questionFa)
-                    else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    NumberGridCompleteBoard(prompt = prompt, enabled = !isCurrentCorrect && isInputEnabled, onSubmitNumber = onSubmitNumber)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onUndoCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
+                    ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
+                    OutlinedButton(
+                        onClick = onResetCount,
+                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
+                    ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
                 }
-                is ActivityPrompt.NumberColumns -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "ستون بلندتر را پیدا کن", prompt.questionFa)
-                    else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    NumberColumnsBoard(prompt = prompt, enabled = !isCurrentCorrect && isInputEnabled, onSubmitNumber = onSubmitNumber)
+            }
+            is ActivityPrompt.CountTotal -> {
+                val objectNameFa = prompt.objectAssetId.objectNameFa()
+                val questionText = if (prompt.questionMode == "symbol_match") {
+                    "کدام عدد تعداد این گروه را نشان می‌دهد؟"
+                } else {
+                    "همهٔ $objectNameFa‌ها روی هم چندتا هستند؟"
                 }
-                is ActivityPrompt.DataGrid -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.GRID, dataGridPromptCueTitle(prompt), prompt.questionFa)
-                    else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    DataGridBoard(
-                        categories = prompt.categories,
-                        visualMode = prompt.visualMode,
-                        targetCategoryId = prompt.targetCategoryId,
+                if (visualFirst) PromptVisualCue(PromptCueKind.COUNT, "چندتاست؟", questionText)
+                else Text(questionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                if (prompt.objectCount == 0) {
+                    // Show the empty collection itself, not the numeral the child is expected to choose.
+                    EmptySetBoard()
+                } else when (prompt.layoutVariant) {
+                    "new-layout" -> GardenCountTotalBoard(prompt.objectCount, prompt.objectAssetId)
+                    "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)
+                    "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId)
+                    "five-plus" -> FivePlusBoard(prompt.objectCount, prompt.objectAssetId)
+                    "finger-model" -> FingerModelBoard(prompt.objectCount)
+                    else -> {
+                        val rowCount = (prompt.objectCount + 2) / 3
+                        val gridHeight = rowCount * 56 + (rowCount - 1) * 8
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(3),
+                            modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            items(prompt.objectCount) {
+                                CountTotalObject(prompt.objectAssetId, objectNameFa, 54.dp, 30.dp)
+                            }
+                        }
+                    }
+                }
+                NumberOptions(prompt.answerOptions, !isCurrentCorrect && isInputEnabled, onSubmitNumber)
+            }
+            is ActivityPrompt.NumberBonds -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "جفت‌عددها را کامل کن", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberBondsBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitChoice = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.GridPatternContinue -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, "نوار سبز را ادامه بده", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                GridPatternContinueBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitChoice = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.ContinuePattern -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.PATTERN, patternPromptCueTitle(prompt), prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                PatternStrip(prompt.sequence, patternGuideUnit(prompt))
+                if (prompt.constructionLength != null) {
+                    PatternConstructionBoard(
+                        tiles = prompt.constructionTiles,
+                        targetLength = prompt.constructionLength,
                         enabled = !isCurrentCorrect && isInputEnabled,
                         initialDraft = interactionDraft,
                         onDraftChanged = onInteractionDraftChanged,
-                        onSubmitCount = onSubmitNumber,
-                        showPromptText = !visualFirst,
+                        onComplete = onSubmitChoice,
+                        selectionKey = prompt.questionFa,
                     )
-                }
-                is ActivityPrompt.SymmetryComplete -> {
-                    if (visualFirst) {
-                        PromptVisualCue(
-                            PromptCueKind.SHAPE,
-                            "نیمهٔ آینه‌ای را کامل کن",
-                            prompt.questionFa,
-                        )
-                    } else {
-                        Text(
-                            prompt.questionFa,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = AdventurePalette.tealDark,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    SymmetryBoard(
-                        rows = prompt.rows,
-                        columns = prompt.columns,
-                        axisOrientation = prompt.axisOrientation,
-                        axisIndex = prompt.axisIndex,
-                        givenCells = prompt.givenCells,
-                        selectableCells = prompt.selectableCells,
-                        selectionLimit = prompt.selectionLimit,
-                        selectedCellIds = currentTappedIds,
+                } else {
+                    PatternChoiceBoard(
+                        options = prompt.answerOptions,
+                        answerLabels = prompt.answerLabels,
                         enabled = !isCurrentCorrect && isInputEnabled,
-                        onSelectCell = onTapObject,
-                        onUndo = onUndoCount,
-                        onReset = onResetCount,
+                        onSelect = onSubmitChoice,
+                        selectionKey = prompt.questionFa,
                     )
                 }
-                is ActivityPrompt.ShapeQuestion -> {
-                    val question = shapeQuestionTextFa(prompt.questionMode)
-                    if (visualFirst) PromptVisualCue(PromptCueKind.SHAPE, "چه شکلیه؟", question)
+            }
+            is ActivityPrompt.CompareSets -> {
+                if (prompt.interactionKind == "equality_symbol") {
+                    val question = "دو گروه را بشمار؛ آیا تعدادشان برابر است؟"
+                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "نماد برابری", question)
                     else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                    ShapeQuestionBoard(
-                        shapeId = prompt.shapeId,
-                        questionMode = prompt.questionMode,
-                        answerOptions = prompt.answerOptions,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        initialDraft = interactionDraft,
-                        onDraftChanged = onInteractionDraftChanged,
-                        onSelect = onSubmitChoice,
-                    )
+                    EqualitySymbolBoard(prompt.leftCount,prompt.rightCount,prompt.leftLabelFa,prompt.rightLabelFa,prompt.objectAssetId,prompt.answerOptions,!isCurrentCorrect && isInputEnabled,onSubmitChoice)
+                } else {
+                    val copy = compareSetsPromptCopy(prompt.leftCount, prompt.rightCount)
+                    if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, copy.titleFa, copy.instructionFa)
+                    else Text("${copy.titleFa} ${copy.instructionFa}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                    PairingBoard(prompt.leftLabelFa,prompt.leftCount,prompt.rightLabelFa,prompt.rightCount,prompt.objectAssetId,!isCurrentCorrect && isInputEnabled,interactionDraft,onInteractionDraftChanged,onSubmitChoice)
                 }
-                is ActivityPrompt.StoryChoice -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.CHOICE, "کدام را برمی‌داری؟", "${prompt.storyFa} ${prompt.questionFa}")
-                    StoryChoiceBoard(
-                        storyFa = prompt.storyFa,
-                        questionFa = prompt.questionFa,
-                        options = prompt.options,
-                        showPromptText = !visualFirst,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        onSelect = onSubmitChoice,
-                        combineManipulation = prompt.combineManipulation,
-                        initialDraft = interactionDraft,
-                        onDraftChanged = onInteractionDraftChanged,
-                    )
-                }
-                is ActivityPrompt.CategorySort -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.GROUPS, "هرکدام کجا می‌رود؟", prompt.questionFa)
-                    CategorySortingBoard(
-                        itemAssetId = prompt.itemAssetId,
-                        itemLabelFa = prompt.itemLabelFa,
-                        questionFa = prompt.questionFa,
-                        categories = prompt.categories.map { it.categoryId to it.labelFa },
-                        items = prompt.items,
-                        showPromptText = !visualFirst,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        initialDraft = interactionDraft,
-                        onDraftChanged = onInteractionDraftChanged,
-                        onSelect = onSubmitChoice,
-                    )
-                }
-                is ActivityPrompt.NumberNeighbor -> {
-                    val relationText = if (prompt.relation == NumberRelation.BEFORE) "یکی قبل از" else "یکی بعد از"
-                    // NumberPathBoard owns the child-facing cue and question; do not render a second prompt above it.
-                    NumberPathBoard(
-                        shownNumber = prompt.shownNumber,
-                        relationLabel = relationText,
-                        answerOptions = prompt.answerOptions,
-                        enabled = !isCurrentCorrect && isInputEnabled,
-                        onSelect = onSubmitNumber,
-                    )
-                }
-                is ActivityPrompt.CombineGroups -> {
-                    if (prompt.visualMode in setOf("ten_frame_model", "ten_frame_equation")) {
-                        TenFrameAdditionBoard(
-                            firstCount = prompt.firstCount,
-                            secondCount = prompt.secondCount,
-                            questionFa = prompt.questionFa,
-                            answerOptions = prompt.answerOptions,
-                            showEquation = prompt.visualMode == "ten_frame_equation",
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            onSubmitNumber = onSubmitNumber,
-                        )
-                    } else if (prompt.visualMode in setOf("finger_model", "finger_equation")) {
-                        FingerAdditionBoard(
-                            firstCount = prompt.firstCount,
-                            secondCount = prompt.secondCount,
-                            questionFa = prompt.questionFa,
-                            answerOptions = prompt.answerOptions,
-                            showEquation = prompt.visualMode == "finger_equation",
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            onSubmitNumber = onSubmitNumber,
-                        )
-                    } else {
-                        if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
-                        else Text("دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
-                        CombineGroupsBoard(
-                            firstCount = prompt.firstCount,
-                            secondCount = prompt.secondCount,
-                            objectAssetId = prompt.objectAssetId,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            initialDraft = interactionDraft,
-                            onDraftChanged = onInteractionDraftChanged,
-                            onSubmitNumber = onSubmitNumber,
-                        )
-                    }
-                }
-                is ActivityPrompt.WereWentRemained -> {
-                    if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "سه قاب را ببین", prompt.questionFa)
-                    else Text(
+            }
+            is ActivityPrompt.CompareLengths -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کدام بلندتر است؟", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                CompareLengthsBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.SortLengths -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "کوتاه به بلند", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                SortLengthsBoard(
+                    prompt = prompt,
+                    selectedIds = currentTappedIds,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onTapObject,
+                    onUndo = onUndoCount,
+                    onReset = onResetCount,
+                )
+            }
+            is ActivityPrompt.MeasureLength -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.COMPARE, "با واحد هم‌اندازه اندازه بگیر", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                MeasureLengthBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSubmitCount = onSubmitNumber,
+                )
+            }
+            is ActivityPrompt.NumberGridComplete -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "عدد جاافتاده را پیدا کن", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberGridCompleteBoard(prompt = prompt, enabled = !isCurrentCorrect && isInputEnabled, onSubmitNumber = onSubmitNumber)
+            }
+            is ActivityPrompt.NumberColumns -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, "ستون بلندتر را پیدا کن", prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                NumberColumnsBoard(prompt = prompt, enabled = !isCurrentCorrect && isInputEnabled, onSubmitNumber = onSubmitNumber)
+            }
+            is ActivityPrompt.DataGrid -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.GRID, dataGridPromptCueTitle(prompt), prompt.questionFa)
+                else Text(prompt.questionFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                DataGridBoard(
+                    categories = prompt.categories,
+                    visualMode = prompt.visualMode,
+                    targetCategoryId = prompt.targetCategoryId,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitCount = onSubmitNumber,
+                    showPromptText = !visualFirst,
+                )
+            }
+            is ActivityPrompt.SymmetryComplete -> {
+                if (visualFirst) {
+                    PromptVisualCue(
+                        PromptCueKind.SHAPE,
+                        "نیمهٔ آینه‌ای را کامل کن",
                         prompt.questionFa,
-                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    Text(
+                        prompt.questionFa,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = AdventurePalette.tealDark,
                         textAlign = TextAlign.Center,
                     )
-                    WereWentRemainedBoard(
-                        prompt = prompt,
+                }
+                SymmetryBoard(
+                    rows = prompt.rows,
+                    columns = prompt.columns,
+                    axisOrientation = prompt.axisOrientation,
+                    axisIndex = prompt.axisIndex,
+                    givenCells = prompt.givenCells,
+                    selectableCells = prompt.selectableCells,
+                    selectionLimit = prompt.selectionLimit,
+                    selectedCellIds = currentTappedIds,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelectCell = onTapObject,
+                    onUndo = onUndoCount,
+                    onReset = onResetCount,
+                )
+            }
+            is ActivityPrompt.ShapeQuestion -> {
+                val question = shapeQuestionTextFa(prompt.questionMode)
+                if (visualFirst) PromptVisualCue(PromptCueKind.SHAPE, "چه شکلیه؟", question)
+                else Text(question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                ShapeQuestionBoard(
+                    shapeId = prompt.shapeId,
+                    questionMode = prompt.questionMode,
+                    answerOptions = prompt.answerOptions,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSelect = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.StoryChoice -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.CHOICE, "کدام را برمی‌داری؟", "${prompt.storyFa} ${prompt.questionFa}")
+                StoryChoiceBoard(
+                    storyFa = prompt.storyFa,
+                    questionFa = prompt.questionFa,
+                    options = prompt.options,
+                    showPromptText = !visualFirst,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitChoice,
+                    combineManipulation = prompt.combineManipulation,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                )
+            }
+            is ActivityPrompt.CategorySort -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.GROUPS, "هرکدام کجا می‌رود؟", prompt.questionFa)
+                CategorySortingBoard(
+                    itemAssetId = prompt.itemAssetId,
+                    itemLabelFa = prompt.itemLabelFa,
+                    questionFa = prompt.questionFa,
+                    categories = prompt.categories.map { it.categoryId to it.labelFa },
+                    items = prompt.items,
+                    showPromptText = !visualFirst,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSelect = onSubmitChoice,
+                )
+            }
+            is ActivityPrompt.NumberNeighbor -> {
+                val relationText = if (prompt.relation == NumberRelation.BEFORE) "یکی قبل از" else "یکی بعد از"
+                // NumberPathBoard owns the child-facing cue and question; do not render a second prompt above it.
+                NumberPathBoard(
+                    shownNumber = prompt.shownNumber,
+                    relationLabel = relationText,
+                    answerOptions = prompt.answerOptions,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    onSelect = onSubmitNumber,
+                )
+            }
+            is ActivityPrompt.CombineGroups -> {
+                if (prompt.visualMode in setOf("ten_frame_model", "ten_frame_equation")) {
+                    TenFrameAdditionBoard(
+                        firstCount = prompt.firstCount,
+                        secondCount = prompt.secondCount,
+                        questionFa = prompt.questionFa,
+                        answerOptions = prompt.answerOptions,
+                        showEquation = prompt.visualMode == "ten_frame_equation",
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                } else if (prompt.visualMode in setOf("finger_model", "finger_equation")) {
+                    FingerAdditionBoard(
+                        firstCount = prompt.firstCount,
+                        secondCount = prompt.secondCount,
+                        questionFa = prompt.questionFa,
+                        answerOptions = prompt.answerOptions,
+                        showEquation = prompt.visualMode == "finger_equation",
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSubmitNumber = onSubmitNumber,
+                    )
+                } else {
+                    if (visualFirst) PromptVisualCue(PromptCueKind.ADD, "باهم چندتا؟", "دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟")
+                    else Text("دو گروه را با هم ترکیب کن؛ روی هم چندتا می‌شوند؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                    CombineGroupsBoard(
+                        firstCount = prompt.firstCount,
+                        secondCount = prompt.secondCount,
+                        objectAssetId = prompt.objectAssetId,
                         enabled = !isCurrentCorrect && isInputEnabled,
                         initialDraft = interactionDraft,
                         onDraftChanged = onInteractionDraftChanged,
-                        onSubmitChoice = onSubmitChoice,
-                        showEquation = !visualFirst,
+                        onSubmitNumber = onSubmitNumber,
                     )
                 }
-                is ActivityPrompt.RemoveObjects -> {
-                    val removeDescription = if (prompt.visualMode == "finger_subtraction") {
-                        ActivityAccessibilityText.removedFingers(prompt.totalCount, prompt.removedCount)
-                    } else {
-                        ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)
-                    }
-                    val removeQuestion = if (prompt.visualMode == "finger_subtraction") {
-                        "$removeDescription چند انگشت باز مانده؟"
-                    } else {
-                        "$removeDescription چندتا می‌ماند؟"
-                    }
-                    if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "چندتا ماند؟", removeQuestion)
-                    else Text(
-                        removeQuestion,
-                        modifier = Modifier.clearAndSetSemantics { contentDescription = removeQuestion },
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = AdventurePalette.tealDark,
-                        textAlign = TextAlign.Center,
+            }
+            is ActivityPrompt.WereWentRemained -> {
+                if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "سه قاب را ببین", prompt.questionFa)
+                else Text(
+                    prompt.questionFa,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                WereWentRemainedBoard(
+                    prompt = prompt,
+                    enabled = !isCurrentCorrect && isInputEnabled,
+                    initialDraft = interactionDraft,
+                    onDraftChanged = onInteractionDraftChanged,
+                    onSubmitChoice = onSubmitChoice,
+                    showEquation = !visualFirst,
+                )
+            }
+            is ActivityPrompt.RemoveObjects -> {
+                val removeDescription = if (prompt.visualMode == "finger_subtraction") {
+                    ActivityAccessibilityText.removedFingers(prompt.totalCount, prompt.removedCount)
+                } else {
+                    ActivityAccessibilityText.removedObjects(prompt.totalCount, prompt.removedCount)
+                }
+                val removeQuestion = if (prompt.visualMode == "finger_subtraction") {
+                    "$removeDescription چند انگشت باز مانده؟"
+                } else {
+                    "$removeDescription چندتا می‌ماند؟"
+                }
+                if (visualFirst) PromptVisualCue(PromptCueKind.REMOVE, "چندتا ماند؟", removeQuestion)
+                else Text(
+                    removeQuestion,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = removeQuestion },
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AdventurePalette.tealDark,
+                    textAlign = TextAlign.Center,
+                )
+                if (prompt.visualMode == "finger_subtraction") {
+                    FingerSubtractionBoard(
+                        totalCount = prompt.totalCount,
+                        removedCount = prompt.removedCount,
+                        answerOptions = prompt.answerOptions,
+                        showEquation = prompt.showEquation,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        onSubmitNumber = onSubmitNumber,
                     )
-                    if (prompt.visualMode == "finger_subtraction") {
-                        FingerSubtractionBoard(
-                            totalCount = prompt.totalCount,
-                            removedCount = prompt.removedCount,
-                            answerOptions = prompt.answerOptions,
-                            showEquation = prompt.showEquation,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            onSubmitNumber = onSubmitNumber,
-                        )
-                    } else {
-                        RemoveObjectsBoard(
-                            totalCount = prompt.totalCount,
-                            removedCount = prompt.removedCount,
-                            objectAssetId = prompt.objectAssetId,
-                            enabled = !isCurrentCorrect && isInputEnabled,
-                            initialDraft = interactionDraft,
-                            onDraftChanged = onInteractionDraftChanged,
-                            onSubmitNumber = onSubmitNumber,
-                        )
-                    }
+                } else {
+                    RemoveObjectsBoard(
+                        totalCount = prompt.totalCount,
+                        removedCount = prompt.removedCount,
+                        objectAssetId = prompt.objectAssetId,
+                        enabled = !isCurrentCorrect && isInputEnabled,
+                        initialDraft = interactionDraft,
+                        onDraftChanged = onInteractionDraftChanged,
+                        onSubmitNumber = onSubmitNumber,
+                    )
                 }
             }
         }
