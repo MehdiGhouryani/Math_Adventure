@@ -154,7 +154,7 @@ internal fun LessonCompleteScreen(
     skillDefinitions: List<SkillDefinition> = emptyList(),
     skillEvidence: Map<String, SkillEvidenceRecord> = emptyMap(),
 ) {
-    val completedCount = if (activities.isNotEmpty()) {
+    val completedCount = if (activities.isNotEmpty() && completedActivityIds.isNotEmpty()) {
         activities.count { it.activityId in completedActivityIds }
     } else {
         activityCount
