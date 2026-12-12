@@ -1073,3 +1073,9 @@
 - Prevents local board selections and step counters from leaking into the next activity when two activities share the same prompt parameters.
 - Persisted drafts for the same activity continue to restore from the existing ViewModel/Repository path.
 - Extended the existing NumberBondsBoardTest to verify a fresh activity ID plus empty draft resets the board; no test method was added.
+## 2026-12-12 — Correct number-path highlighting and narrow symmetry access
+
+- NumberPathBoard now highlights only the intermediate stones between the guide number and the selected destination, preserving distinct start and selected states for both directions.
+- Extended the existing Compose test to cover forward and backward paths, including one intermediate and one out-of-route stone.
+- Extended the existing symmetry preview test at 320dp to assert the horizontal-scroll hint, accessible scroll action, and a minimum 48dp cell target.
+- No answers, content IDs, evaluation, attempt, progress, or persistence contracts changed.
