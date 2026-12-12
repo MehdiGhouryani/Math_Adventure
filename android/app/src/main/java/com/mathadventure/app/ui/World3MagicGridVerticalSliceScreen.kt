@@ -263,6 +263,7 @@ private fun MagicGridActivityStage(
         interactionDraft = null,
         onInteractionDraftChanged = {},
         visualFirst = visualFirst,
+        activityId = task.activityId,
     )
     when {
         answer == task.expected -> FeedbackNotice(
