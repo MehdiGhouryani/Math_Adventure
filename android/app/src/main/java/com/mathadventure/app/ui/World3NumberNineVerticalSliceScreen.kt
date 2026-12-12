@@ -119,6 +119,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onAcknowledge = { handsOnAcknowledged = true },
             )
             3 -> NumberNineCombineStage(
+                activityId = NUMBER_NINE_A1,
                 firstCount = 5,
                 secondCount = 4,
                 answer = visualCombineAnswer,
@@ -134,6 +135,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onRevealHint = ::requestHint,
             )
             4 -> NumberNineNumeralStage(
+                activityId = NUMBER_NINE_A2,
                 answer = numeralAnswer,
                 hintLevel = hintLevel,
                 onSelect = {
@@ -143,6 +145,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onRevealHint = ::requestHint,
             )
             5 -> NumberNineGuidedCountStage(
+                activityId = NUMBER_NINE_A3,
                 countedIds = guidedCountedIds,
                 isComplete = guidedCountComplete,
                 hintLevel = hintLevel,
@@ -158,6 +161,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onRevealHint = ::requestHint,
             )
             6 -> NumberNineCombineStage(
+                activityId = NUMBER_NINE_A4,
                 firstCount = 4,
                 secondCount = 5,
                 answer = transferCombineAnswer,
@@ -276,6 +280,7 @@ private fun StaticNumberNineGroup(
 
 @Composable
 private fun NumberNineCombineStage(
+    activityId: String,
     firstCount: Int,
     secondCount: Int,
     answer: Int,
@@ -321,6 +326,7 @@ private fun NumberNineCombineStage(
         interactionDraft = draft,
         onInteractionDraftChanged = onDraftChanged,
         visualFirst = true,
+        activityId = activityId,
     )
     when (answer) {
         9 -> FeedbackNotice("درست است؛ پنج مهره و چهار مهرهٔ دیگر روی هم ۹ مهره می‌شوند.", success = true)
@@ -337,6 +343,7 @@ private fun NumberNineCombineStage(
 
 @Composable
 private fun NumberNineNumeralStage(
+    activityId: String,
     answer: Int,
     hintLevel: Int,
     onSelect: (Int) -> Unit,
@@ -375,6 +382,7 @@ private fun NumberNineNumeralStage(
         interactionDraft = null,
         onInteractionDraftChanged = {},
         visualFirst = true,
+        activityId = activityId,
     )
     when (answer) {
         9 -> FeedbackNotice("آفرین؛ پس از دیدن و شمردن نه برگ، رقم ۹ را انتخاب کردی.", success = true)
@@ -391,6 +399,7 @@ private fun NumberNineNumeralStage(
 
 @Composable
 private fun NumberNineGuidedCountStage(
+    activityId: String,
     countedIds: List<String>,
     isComplete: Boolean,
     hintLevel: Int,
@@ -431,6 +440,7 @@ private fun NumberNineGuidedCountStage(
         onInteractionDraftChanged = {},
         visualFirst = true,
         countProgressLabelFa = "${countedIds.size.toPersianDigits()} از ۹ برگ بررسی شده",
+        activityId = activityId,
     )
     when {
         isComplete -> FeedbackNotice("هر نه برگ را دقیقاً یک‌بار شمردی؛ عالی بود!", success = true)
