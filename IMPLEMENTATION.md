@@ -690,3 +690,11 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Added two optional hints, exact sequence evaluation, incorrect feedback, Undo and Reset. The Compose test covers an incorrect grouped order, reset, partial Undo, the correct two-cycle sequence, RTL, 320dp width and 1.25 font scale.
 - The route is internal QA-only; the Candidate remains outside the active Pilot Pack and does not create Attempts, Skill Evidence, Progress or Room writes. Source trace remains printed pages 4-5 and skill scope remains PAT-001.
 - Instrumentation exact-count guard increases from 205 to 206 for the one new test. Build and Emulator CI remain the acceptance gate.
+
+
+## Activity prompt state isolation
+
+- Scoped the complete `ActivityPromptRenderer` subtree with a stable `stateKey`, and wired the production pilot to `ActivityTask.activityId`. Saveable board state can no longer bleed between activities merely because prompt text or numeric parameters match.
+- Added a Compose regression that switches between two activity IDs rendering the same number-bonds prompt; the second activity must start from its own empty draft rather than inheriting the first activity's one-move state.
+- The ViewModel remains the durable draft source. The renderer key isolates transient Compose state only; it does not create Attempts, change evaluation, or alter the Room schema.
+- Instrumentation exact-count guard increases from 206 to 207 for this regression.

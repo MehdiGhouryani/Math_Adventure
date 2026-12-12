@@ -150,6 +150,8 @@ jobs:
         run: python scripts/validate_native_story_manipulation_preview.py
       - name: Validate native Section 1 pages 4-5 four-slot pattern-build QA preview
         run: python scripts/validate_native_pattern_build_preview.py
+      - name: Validate activity prompt state isolation
+        run: python scripts/validate_activity_prompt_state_isolation.py
       - name: Validate native World 3 page 79 verbal comparison QA preview
         run: python scripts/validate_native_world3_compare_language_preview.py
       - name: Validate native World 3 page 80 greater-than QA preview (source, stages and Runtime isolation)
