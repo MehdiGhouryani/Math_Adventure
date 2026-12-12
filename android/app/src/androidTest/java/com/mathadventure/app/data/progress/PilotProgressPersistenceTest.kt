@@ -951,6 +951,43 @@ class PilotProgressPersistenceTest {
         val retryDraft = repository.getReviewDraft("pilot-test", "release-001", task)
         assertEquals(null, retryDraft.lastEvaluationResult)
         assertTrue(requireNotNull(retryDraft.updatedAtEpochMillis) > previousReviewAttempt.submittedAtEpochMillis)
+
+        val contentRepository = PilotContentRepository(context)
+        val pack = contentRepository.loadPack()
+        val reviewTask = pack.activities.first { it.prompt is ActivityPrompt.CountSequence }
+        val reviewPrompt = reviewTask.prompt as ActivityPrompt.CountSequence
+        repository.recordReviewAttempt(
+            packId = pack.packId,
+            contentReleaseId = pack.contentReleaseId,
+            task = reviewTask,
+            response = ActivityResponse.OrderedIds(reviewPrompt.objectIds.reversed()),
+            result = EvaluationResult.INCORRECT,
+            hintsUsed = 0,
+            lastHintTextFa = null,
+        )
+        repository.saveReviewDraft(
+            packId = pack.packId,
+            contentReleaseId = pack.contentReleaseId,
+            task = reviewTask,
+            selectedObjectIds = emptyList(),
+            lastEvaluationResult = null,
+            hintsUsed = 0,
+            lastHintTextFa = null,
+        )
+        val reviewViewModel = PilotSessionViewModel(contentRepository, repository)
+        val reviewStore = ViewModelStore().apply { put("review-retry-restore", reviewViewModel) }
+        try {
+            withTimeout(10_000) { reviewViewModel.uiState.first { !it.isLoading } }
+            reviewViewModel.startReview(reviewTask.activityId)
+            val retryReviewState = reviewViewModel.uiState.value
+            assertEquals(reviewTask.activityId, retryReviewState.currentActivity?.activityId)
+            assertEquals(null, retryReviewState.currentFeedback)
+            assertEquals(null, retryReviewState.currentEvaluation)
+            assertEquals(ActivityInteractionStatus.RETRY_AVAILABLE, retryReviewState.interactionStatus)
+        } finally {
+            reviewStore.clear()
+        }
+
         assertEquals(0, repository.getAttemptCount(session.sessionId))
         assertTrue(repository.getCompletedActivityIds(session.sessionId).isEmpty())
         val afterReview = repository.startOrResume("pilot-test", "release-001", "1.0", activityIds)
