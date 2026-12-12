@@ -330,9 +330,9 @@ private fun LessonEvidenceRecap(
                     )
                     Text(
                         if (recordedActivityIds.isEmpty()) {
-                            "می‌توانی جزئیات تمرینت را اینجا ببینی."
+                            "می‌توانی بازی‌هایی را که انجام دادی اینجا ببینی."
                         } else {
-                            "${recordedActivityIds.size.toPersianDigits()} بازی در ردّ تمرینت ثبت شده."
+                            "${recordedActivityIds.size.toPersianDigits()} بازی در ردّ بازی‌هایت ثبت شده."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
@@ -377,7 +377,7 @@ private fun LessonEvidenceRecap(
                         )
                         if (attemptedActivities.isEmpty()) {
                             Text(
-                                "هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.",
+                                "هنوز بازی‌ای از این بخش در ردّ بازی‌هایت ثبت نشده.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = AdventurePalette.muted,
                             )

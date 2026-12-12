@@ -489,7 +489,7 @@ internal fun MathAdventureNavigation() {
             } else {
                 LoadingOrErrorScreen(
                     loading = false,
-                    error = "فعالیت جاری پیدا نشد.",
+                    error = "بازی فعلی در دسترس نیست.",
                     onBack = { navController.navigate(AppRoute.HOME) { launchSingleTop = true } },
                 )
             }
@@ -514,7 +514,7 @@ internal fun MathAdventureNavigation() {
             if (uiState.isLoading || !uiState.isReviewMode || task == null) {
                 LoadingOrErrorScreen(
                     loading = uiState.isLoading,
-                    error = uiState.errorMessage ?: "تمرین مرور در دسترس نیست.",
+                    error = uiState.errorMessage ?: "بازی مرور در دسترس نیست.",
                     onBack = { navController.popBackStack() },
                 )
             } else {

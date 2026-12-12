@@ -1932,11 +1932,11 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithText("ردّ بازی‌های تو").assertExists()
-        composeRule.onNodeWithText("می‌توانی جزئیات تمرینت را اینجا ببینی.").assertExists()
-        composeRule.onAllNodesWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.").assertCountEquals(0)
+        composeRule.onNodeWithText("می‌توانی بازی‌هایی را که انجام دادی اینجا ببینی.").assertExists()
+        composeRule.onAllNodesWithText("هنوز بازی‌ای از این بخش در ردّ بازی‌هایت ثبت نشده.").assertCountEquals(0)
         composeRule.onNodeWithContentDescription("نمایش جزئیات ردّ بازی‌ها").performClick()
         composeRule.onNodeWithContentDescription("بستن جزئیات ردّ بازی‌ها").assertExists()
-        composeRule.onNodeWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.")
+        composeRule.onNodeWithText("هنوز بازی‌ای از این بخش در ردّ بازی‌هایت ثبت نشده.")
             .performScrollTo()
             .assertExists()
         composeRule.onAllNodesWithText("بازی با مهره‌ها را انجام بده.").assertCountEquals(0)

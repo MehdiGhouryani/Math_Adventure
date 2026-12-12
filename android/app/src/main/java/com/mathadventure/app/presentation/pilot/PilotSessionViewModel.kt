@@ -110,7 +110,7 @@ class PilotSessionViewModel(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = error.message ?: "بارگذاری فعالیت‌ها با مشکل روبه‌رو شد.",
+                            errorMessage = error.message ?: "بارگذاری بازی‌ها با مشکل روبه‌رو شد.",
                         )
                     }
                 }
@@ -429,7 +429,7 @@ class PilotSessionViewModel(
                         if (latest.currentActivity?.activityId == task.activityId) {
                             latest.copy(
                                 currentTappedIds = current.currentTappedIds,
-                                errorMessage = error.message ?: "ذخیره وضعیت فعالیت انجام نشد.",
+                                errorMessage = error.message ?: "ذخیرهٔ وضعیت بازی انجام نشد.",
                             )
                         } else latest
                     }

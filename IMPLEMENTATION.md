@@ -731,3 +731,11 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Corrected the pause/resume control's content descriptions from technical «فعالیت» wording to «مکث بازی» and «ادامهٔ بازی», matching the visible pause panel and resume CTA.
 - Added a Compose regression that toggles both directions and verifies the accessible label changes with the control state.
 - The instrumentation exact-count guard increases from 212 to 213; no interaction, progress, persistence or curriculum behavior changes.
+
+
+## Child-facing copy consistency in completion and error states
+
+- Lesson completion recap now consistently says «بازی» in the empty state, recorded count and per-domain empty state; the visible heading and TalkBack detail labels remain aligned.
+- Review and missing-current-game navigation fallbacks now use child-facing game wording.
+- ViewModel fallback errors for content loading and draft persistence no longer expose the technical word «فعالیت».
+- Updated the existing Lesson Complete Compose assertions and added static contracts for the main learner-facing copy; no instrumentation test count, Progress, Attempt, Session or content schema changes.

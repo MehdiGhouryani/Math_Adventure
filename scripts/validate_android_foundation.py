@@ -420,6 +420,31 @@ for token in ("pauseResumeControlUsesChildFriendlyGameLanguageForTalkBack", "pai
 pause_controls = read("android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt")
 if 'contentDescription = if (isPaused) "ادامهٔ بازی" else "مکث بازی"' not in pause_controls:
     raise SystemExit("FAIL: pause/resume TalkBack labels must use the same child-facing game wording")
+lesson_screens = read("android/app/src/main/java/com/mathadventure/app/ui/screens/LessonScreens.kt")
+for token in (
+    "می‌توانی بازی‌هایی را که انجام دادی اینجا ببینی.",
+    "در ردّ بازی‌هایت ثبت شده.",
+    "در ردّ بازی‌هایت ثبت نشده.",
+):
+    if token not in lesson_screens:
+        raise SystemExit(f"FAIL: child-facing lesson recap copy is missing {token}")
+for token in ("جزئیات تمرینت", "ردّ تمرینت"):
+    if token in lesson_screens:
+        raise SystemExit(f"FAIL: technical exercise wording remains in lesson recap: {token}")
+navigation_ui = read("android/app/src/main/java/com/mathadventure/app/ui/navigation/MathAdventureNavigation.kt")
+for token in ('"بازی مرور در دسترس نیست."', '"بازی فعلی در دسترس نیست."'):
+    if token not in navigation_ui:
+        raise SystemExit(f"FAIL: child-facing navigation fallback is missing {token}")
+for token in ('"تمرین مرور در دسترس نیست."', '"فعالیت جاری پیدا نشد."'):
+    if token in navigation_ui:
+        raise SystemExit(f"FAIL: technical fallback wording remains in navigation: {token}")
+pilot_view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt")
+for token in ('"بارگذاری بازی‌ها با مشکل روبه‌رو شد."', '"ذخیرهٔ وضعیت بازی انجام نشد."'):
+    if token not in pilot_view_model:
+        raise SystemExit(f"FAIL: child-facing activity error copy is missing {token}")
+for token in ('"بارگذاری فعالیت‌ها با مشکل روبه‌رو شد."', '"ذخیره وضعیت فعالیت انجام نشد."'):
+    if token in pilot_view_model:
+        raise SystemExit(f"FAIL: technical activity error wording remains: {token}")
 pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt")
 pause_screen = pilot_ui
 if 'PrimaryAction("ادامهٔ بازی", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:
