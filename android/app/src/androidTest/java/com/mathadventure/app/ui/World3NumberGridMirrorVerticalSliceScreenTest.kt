@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -116,8 +117,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
             "خانهٔ آینه‌ای خالی، سطر ۶ ستون ۲",
             "خانهٔ آینه‌ای خالی، سطر ۶ ستون ۶",
         )
-        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۱")
-            .performScrollTo().performClick()
+        tapSymmetryCell("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۱")
         composeRule.onNodeWithText("۵ از ۵ خانهٔ آینه‌ای انتخاب شد").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("همهٔ خانه‌ها انتخاب شده‌اند، اما شکل هنوز قرینه نیست؛ یک انتخاب را برگردان یا از نو شروع کن.")
             .performScrollTo().assertIsDisplayed()
@@ -125,8 +125,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("یک‌قدم عقب").performScrollTo().performClick()
         composeRule.onNodeWithText("۴ از ۵ خانهٔ آینه‌ای انتخاب شد").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۴")
-            .performScrollTo().performClick()
+        tapSymmetryCell("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۴")
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
     }
 
@@ -158,11 +157,17 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
     }
 
     private fun selectExpectedCells(vararg descriptions: String) {
-        // The cell grid scrolls horizontally inside the lesson's vertical scroller.
-        // Bring the outer lesson to the board first; cell-level scrolling then handles X only.
+        // First reveal the board in the outer vertical scroller, then pan its horizontal viewport.
         composeRule.onNodeWithText("محور تقارن").performScrollTo()
-        descriptions.forEach { description ->
-            composeRule.onNodeWithContentDescription(description).performScrollTo().performClick()
+        descriptions.forEach(::tapSymmetryCell)
+    }
+
+    private fun tapSymmetryCell(description: String) {
+        val columnDigit = description.substringAfterLast("ستون ").firstOrNull()
+        val column = columnDigit?.let { "۰۱۲۳۴۵۶۷۸۹".indexOf(it) }?.takeIf { it >= 0 } ?: 1
+        composeRule.onNodeWithContentDescription("شبکهٔ تقارن").performTouchInput {
+            if (column >= 5) swipeLeft() else swipeRight()
         }
+        composeRule.onNodeWithContentDescription(description).assertIsDisplayed().performClick()
     }
 }
