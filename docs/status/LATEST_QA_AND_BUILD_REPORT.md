@@ -974,8 +974,9 @@ Pilot Pack، Activityهای فعال، Room v5، Progress، Resume و Release ه
 **HEAD کد در این Snapshot:** `a044a70e39da0fd03cd3645ca40dd4085ecc1d08`.
 - نوار پیشرفت فقط در Stageهای دارای بیش از یک Activity، جایگاه جاری «بازی x از y در این گام» را نمایش می‌دهد؛ مرحله‌های تک‌فعالیتی بدون تغییرند.
 - تست موجود در ۳۲۰dp، RTL، Font Scale ۱٫۵ و Reduce Motion دو فعالیت هم‌مرحله و موقعیت دوم را بررسی می‌کند.
-- تست این تغییر روی HEAD فعلی در صف اجراست: [Android 48983755597](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983755597)، [Contracts 48983755839](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983755839).
+- تست این تغییر روی HEAD فعلی در صف اجراست: [Android 48983804873](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983804873)، [Contracts 48983804919](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983804919).
 - Build قبلی روی Commit `4418d39...`، Domain JUnit، Lint، کامپایل تست‌های Android و ساخت APKهای Debug/Release را PASS کرد؛ این نتیجه برای تغییر جدید تضمین نیست.
+- اجرای اعتبارسنجی روی HEAD نهایی PR یعنی `296a66b...` نیز در صف است: [Android 48983943645](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983943645)، [Contracts 48983943652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983943652).
 - Emulator روی HEAD فعلی هنوز PASS نشده است؛ PR #3 همچنان Draft و بدون Merge به main است.
 
 ---
