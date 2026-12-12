@@ -499,7 +499,8 @@ internal fun WorldStageProgressBar(
                             ),
                     )
                 }
-            }        }
+            }
+        }
         if (activityPositionLabel != null) {
             Surface(
                 modifier = Modifier.align(Alignment.Start),
