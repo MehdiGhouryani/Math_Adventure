@@ -1093,6 +1093,7 @@ class DomainActivityBoardsTest {
             .assertExists()
     }
 
+
     @Test
     fun countingSequenceShowsPersianTapOrderAndProgressForBeadsAndLeavesWithReduceMotion() {
         val selectedAssetId = mutableStateOf("bead.teal")
@@ -1134,6 +1135,17 @@ class DomainActivityBoardsTest {
             .performClick()
         composeRule.onNodeWithText("۱ از ۴").assertExists()
         composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ مهره شمرده شده").assertExists()
+        composeRule.onNodeWithContentDescription("مهره شماره ۱").assertIsNotEnabled()
+
+        // A selected token cannot be counted twice; the other tokens remain tappable.
+        listOf("مهره شماره ۲", "مهره شماره ۳", "مهره شماره ۴").forEach { description ->
+            composeRule.onNodeWithContentDescription(description).performClick()
+        }
+        composeRule.onNodeWithText("۴ از ۴").assertExists()
+        composeRule.onNodeWithContentDescription("بازگرداندن آخرین لمس").performClick()
+        composeRule.onNodeWithText("۳ از ۴").assertExists()
+        composeRule.onNodeWithContentDescription("شروع دوباره").performClick()
+        composeRule.onNodeWithText("۰ از ۴").assertExists()
 
         composeRule.runOnIdle {
             selectedAssetId.value = "leaf.token"
@@ -1147,9 +1159,8 @@ class DomainActivityBoardsTest {
             .performClick()
         composeRule.onNodeWithText("۱ از ۴").assertExists()
         composeRule.onNodeWithContentDescription("سینی شمارش؛ ۱ از ۴ برگ شمرده شده").assertExists()
+        composeRule.onNodeWithContentDescription("برگ شماره ۱").assertIsNotEnabled()
     }
-
-
     @Test
     fun symbolMatchPromptKeepsOneObjectQuantityInTheVisualModel() {
         composeRule.setContent {

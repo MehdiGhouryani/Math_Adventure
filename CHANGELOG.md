@@ -1005,3 +1005,9 @@
 - Assertions now cover renderer callback routing for selected answers and serialized/restored sorting drafts.
 - Kept the instrumentation suite at exactly 204 tests; no tests were added, removed, or skipped.
 - Updated the quality matrix to mark choice/feature renderer integration as partial pending full Emulator execution; feedback strategy, retry and next-action component checks remain separately covered.
+
+## 2026-12-12 — CountSequence duplicate-tap, completion, undo and reset coverage
+
+- Extended the existing CountSequence Compose test through the production renderer: selected tokens become disabled, all four tokens reach completion, undo decrements progress, and reset clears the selection.
+- Kept bead and leaf token accessibility labels and 48dp touch-target assertions in the same flow.
+- Preserved the exact 204 instrumentation-test count.
