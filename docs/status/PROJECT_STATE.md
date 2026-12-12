@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — ۱۲ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
-**آخرین HEAD کد/مستندات:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
+**آخرین HEAD کد/تست:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **آخرین تست/UX:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **Runtime فعال:** World 1، ۷ درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
@@ -10,10 +10,10 @@
 
 ## آخرین وضعیت CI
 
-- Contracts روی HEAD فعلی `15240556...`: [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386) **PASS**.
-- Android main روی HEAD فعلی `15240556...`: [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395)؛ Domain JUnit و Lint **PASS**؛ کامپایل تست‌های Android و ساخت APKهای Debug/Release در حال اجراست.
-- Android main روی commit قبلی `025e357...`: [Run 48932718450](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48932718450) **PASS**؛ Emulator در حال اجرای Room/Compose/Accessibility instrumentation است. این اجرای Emulator هنوز نسخهٔ نهایی hookTitle در HEAD فعلی را پوشش نمی‌دهد.
-- نتیجهٔ نهایی Emulator با `OK (207 tests)` هنوز تأیید نشده است؛ تا پایان Run فعلی هیچ PASS نهایی دستگاهی ادعا نمی‌شود.
+- Contracts روی HEAD کد/تست `15240556...`: [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386) **PASS**؛ اجرای Contracts پس از همگام‌سازی اسناد در [Run 48933853476](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933853476) در حال اجراست.
+- Android main روی HEAD کد/تست `15240556...`: [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395) **PASS**؛ Domain JUnit، Lint، کامپایل تست‌های Android، ساخت APKهای Debug و unsigned Release، SHA-256، upload و Room KSP موفق شدند.
+- Job جداگانهٔ Emulator در همان Run `48933084395` در حال آماده‌سازی APKهای instrumentation برای اجرای Room/Compose/Accessibility است.
+- نتیجهٔ نهایی Emulator با `OK (207 tests)` هنوز تأیید نشده است؛ تا پایان Run فعلی PASS نهایی دستگاهی ادعا نمی‌شود.
 
 ## آخرین اصلاحات UX و تست
 

@@ -1,6 +1,6 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
-**آخرین HEAD کد/مستندات:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
+**آخرین HEAD کد/تست:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **آخرین تغییر تست/UX:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **Instrumentation:** ۲۰۷ تست؛ سه تست Compose جدید به suite افزوده شده است.
 
@@ -8,10 +8,9 @@
 
 | کنترل | وضعیت |
 |---|---|
-| Contracts روی HEAD فعلی `15240556...` | **PASS**؛ [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386). |
-| Android main روی HEAD فعلی `15240556...` | [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395)؛ Domain JUnit و Lint **PASS**؛ Compile تست‌های Android و ساخت APKها در حال اجراست. |
-| Android main روی commit قبلی `025e357...` | [Run 48932718450](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48932718450) **PASS**؛ Emulator instrumentation هنوز در حال اجراست و hookTitle commit فعلی را پوشش نمی‌دهد. |
-| Emulator روی HEAD فعلی | هنوز اجرا/تأیید نشده؛ نتیجهٔ `OK (207 tests)` اعلام نمی‌شود. |
+| Contracts روی HEAD کد/تست `15240556...` | **PASS**؛ [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386). Contracts پس از sync اسناد در [Run 48933853476](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933853476) در حال اجراست. |
+| Android main روی HEAD کد/تست `15240556...` | **PASS**؛ [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395)؛ Domain JUnit، Lint، کامپایل تست‌های Android، APKهای Debug/unsigned Release، SHA-256، upload و Room KSP موفق. |
+| Emulator روی HEAD کد/تست | Job جداگانه در [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395) در حال آماده‌سازی APKهای instrumentation است؛ `OK (207 tests)` هنوز گزارش نشده. |
 
 ## تغییرات UX در HEAD فعلی
 

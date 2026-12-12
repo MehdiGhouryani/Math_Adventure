@@ -14,8 +14,8 @@
 
 ### Verification status
 - Contracts [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386) **PASS** on `15240556...`.
-- Android [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395): Domain JUnit and Lint **PASS**; Android test compilation and APK assembly are in progress.
-- Emulator instrumentation has not yet reported `OK (207 tests)`; device-level verification remains open.
+- Android main [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395) **PASS**: Domain JUnit, Lint, Android test compilation, Debug/unsigned Release APKs, SHA-256, upload and Room KSP succeeded.
+- The separate Emulator job is preparing instrumentation APKs; `OK (207 tests)` has not yet been reported, so device-level verification remains open.
 
 ## 2026-12-10 — Neutral semantics for unscored stages
 
