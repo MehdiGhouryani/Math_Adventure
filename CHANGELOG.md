@@ -1069,7 +1069,7 @@
 
 ## 2026-12-12 — Scope stateful activity boards to their activity ID
 
-- Added an optional activity ID to ActivityPromptRenderer and scoped the renderer subtree with Compose key(activityId).
+- Added ActivityPromptStateScope and wrapped Pilot plus all identified vertical-slice renderer calls in Compose key(activityId), keeping the ActivityPromptRenderer signature unchanged.
 - Prevents local board selections and step counters from leaking into the next activity when two activities share the same prompt parameters.
 - Persisted drafts for the same activity continue to restore from the existing ViewModel/Repository path.
 - Extended the existing NumberBondsBoardTest to verify a fresh activity ID plus empty draft resets the board; no test method was added.
