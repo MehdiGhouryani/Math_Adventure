@@ -1677,7 +1677,7 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithText("آفرین! یک درس را تمام کردی").assertExists()
-        composeRule.onNodeWithText("۵ بازی را با موفقیت انجام دادی.")
+        composeRule.onNodeWithText("۵ بازی را انجام دادی.")
             .performScrollTo()
             .assertExists()
         composeRule.onNodeWithText("امروز با مهره‌ها و برگ‌ها کار کردی.")
@@ -1799,8 +1799,12 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("ردّ بازی‌های تو").performScrollTo().assertExists()
+        composeRule.onNodeWithText("ردّ بازی‌های تو").assertExists()
+        composeRule.onNodeWithText("۱ بازی در ردّ تمرینت ثبت شده.").assertExists()
+        composeRule.onAllNodesWithText("بازی با مهره‌ها را انجام بده.").assertCountEquals(0)
+        composeRule.onNodeWithText("جزئیات").performClick()
         composeRule.onNodeWithText("شمارش و حس مقدار").performScrollTo().assertExists()
+        composeRule.onNodeWithText("بازی‌هایی که امتحان کردی").performScrollTo().assertExists()
         composeRule.onNodeWithText("بازی با مهره‌ها را انجام بده.").performScrollTo().assertExists()
         composeRule.onAllNodesWithText("بازی با برگ‌ها را انجام بده.").assertCountEquals(0)
         composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
@@ -1850,6 +1854,10 @@ class DomainActivityBoardsTest {
             }
         }
 
+        composeRule.onNodeWithText("ردّ بازی‌های تو").assertExists()
+        composeRule.onNodeWithText("می‌توانی جزئیات تمرینت را اینجا ببینی.").assertExists()
+        composeRule.onAllNodesWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.").assertCountEquals(0)
+        composeRule.onNodeWithText("جزئیات").performClick()
         composeRule.onNodeWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.")
             .performScrollTo()
             .assertExists()
