@@ -406,9 +406,6 @@ internal fun MathAdventureNavigation() {
                     correctCount = session.correctCount,
                     activityCount = uiState.activities.size,
                     learningTrail = uiState.learningTrail,
-                    stages = lastLessonForCompletion?.stageMap.orEmpty(),
-                    activities = uiState.activities.filter { it.lessonId == lastLessonForCompletion?.lessonId },
-                    completedActivityIds = uiState.completedActivityIds,
                     evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap
                         ?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
                     onRestart = {
