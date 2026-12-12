@@ -286,13 +286,6 @@ private fun VerticalSymmetryActivityStage(
             success = false,
         )
     }
-    Text(
-        "خانه‌های انتخاب‌شده: ${selectedCellIds.size.toPersianDigits()} از ${task.expectedCells.size.toPersianDigits()}",
-        modifier = Modifier.fillMaxWidth(),
-        color = AdventurePalette.tealDark,
-        fontWeight = FontWeight.SemiBold,
-        textAlign = TextAlign.Center,
-    )
     OutlinedButton(
         onClick = onRevealHint,
         enabled = !isComplete && hintLevel < 2,

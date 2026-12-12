@@ -137,7 +137,7 @@ class World3VerticalSymmetryVerticalSliceScreenTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
 
         composeRule.onNodeWithText("یک‌قدم عقب").performScrollTo().performClick()
-        composeRule.onNodeWithText("خانه‌های انتخاب‌شده: ۴ از ۵").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("۴ از ۵ خانهٔ آینه‌ای انتخاب شد").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۵ ستون ۶")
             .performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled()
