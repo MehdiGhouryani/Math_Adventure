@@ -2,11 +2,17 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.core.learning.ActivityPrompt
 import org.junit.Assert.assertEquals
@@ -25,7 +31,7 @@ class GridPatternContinueBoardTest {
         var latestDraft: String? = null
         composeRule.setContent {
             MaterialTheme {
-                Surface {
+                Surface(Modifier.width(320.dp)) {
                     GridPatternContinueBoard(
                         prompt = ActivityPrompt.GridPatternContinue(
                             repeatingUnit = listOf(0, 1, 1, 2, 1, 1),
@@ -42,10 +48,12 @@ class GridPatternContinueBoardTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("خانهٔ سبز ردیف بالا، ستون ۱").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف بالا، ستون ۷").performClick()
-        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۸").performClick()
-        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۹").performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ سبز ردیف بالا، ستون ۱")
+            .assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف بالا، ستون ۷")
+            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۸").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۹").performScrollTo().performClick()
         composeRule.onNodeWithText("ستون‌های کامل‌شده: ۳ از ۳").assertIsDisplayed()
         composeRule.onNodeWithText("ثبت ادامهٔ الگو").performClick()
         composeRule.runOnIdle {
@@ -59,7 +67,7 @@ class GridPatternContinueBoardTest {
         var answer: String? = null
         composeRule.setContent {
             MaterialTheme {
-                Surface {
+                Surface(Modifier.width(320.dp)) {
                     GridPatternContinueBoard(
                         prompt = ActivityPrompt.GridPatternContinue(
                             repeatingUnit = listOf(0, 1, 1, 2, 1, 1),
@@ -76,8 +84,8 @@ class GridPatternContinueBoardTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۷").performClick()
-        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف بالا، ستون ۷").performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۷").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف بالا، ستون ۷").performScrollTo().performClick()
         composeRule.onNodeWithText("ثبت ادامهٔ الگو").performClick()
         composeRule.runOnIdle { assertEquals("0", answer) }
     }

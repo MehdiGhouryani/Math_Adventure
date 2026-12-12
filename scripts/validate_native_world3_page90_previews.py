@@ -147,6 +147,7 @@ def green_grid() -> None:
         if match.group(4) != p["questionFa"]: fail(aid+" native question differs")
     if "GridPatternContinueBoard(" not in renderer or "onSubmitChoice(selectedRows.joinToString" not in board: fail("Existing GridPatternContinueBoard integration changed")
     if "LayoutDirection.Ltr" not in board or "tapOrderMatters" not in str(stages.get("constraints",{})): fail("Left-to-right order must remain enforced")
+    if "Modifier.size(48.dp)" not in board: fail("Grid pattern cells must expose a 48dp minimum touch target")
     if "ActivityPrompt.GridPatternContinue(" not in screen or "GreenGridEvidence(" not in screen: fail("Native grid-pattern screen not connected")
     if any(x in screen for x in ("MathAdventureDatabase","PilotProgressRepository","androidx.room")): fail("QA screen writes to Room/Progress")
     route = 'WORLD3_GREEN_GRID_PATTERN_VERTICAL_SLICE = "world3-green-grid-pattern-page90-preview"'

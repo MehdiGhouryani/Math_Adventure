@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -115,8 +116,8 @@ internal fun GridPatternContinueBoard(
                                     !isGivenColumn && selected -> "خانهٔ انتخاب‌شده ردیف $rowLabel، ستون ${columnNumber.toGridPatternDigits()}"
                                     else -> "خانهٔ خالی ردیف $rowLabel، ستون ${columnNumber.toGridPatternDigits()}"
                                 }
-                                Surface(
-                                    modifier = Modifier.size(width = 29.dp, height = 35.dp)
+                                Box(
+                                    modifier = Modifier.size(48.dp)
                                         .semantics {
                                             contentDescription = description
                                             role = if (isGivenColumn) Role.Image else Role.Button
@@ -131,13 +132,18 @@ internal fun GridPatternContinueBoard(
                                                 onDraftChanged(encodedDraft)
                                             } else Modifier
                                         ),
-                                    color = if (selected) AdventurePalette.softGreen else AdventurePalette.surface,
-                                    shape = RoundedCornerShape(4.dp),
-                                    border = BorderStroke(
-                                        if (selected && !isGivenColumn) 2.dp else 1.dp,
-                                        if (selected) AdventurePalette.teal else AdventurePalette.border,
-                                    ),
-                                ) {}
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Surface(
+                                        modifier = Modifier.size(width = 29.dp, height = 35.dp),
+                                        color = if (selected) AdventurePalette.softGreen else AdventurePalette.surface,
+                                        shape = RoundedCornerShape(4.dp),
+                                        border = BorderStroke(
+                                            if (selected && !isGivenColumn) 2.dp else 1.dp,
+                                            if (selected) AdventurePalette.teal else AdventurePalette.border,
+                                        ),
+                                    ) {}
+                                }
                             }
                         }
                     }
