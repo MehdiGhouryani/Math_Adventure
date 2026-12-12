@@ -411,14 +411,10 @@ internal fun CompletionScreen(
     correctCount: Int,
     activityCount: Int,
     learningTrail: LearningTrailSummary,
-    evidenceNarrative: String,
     onRestart: () -> Unit,
     onReview: () -> Unit,
     onHome: () -> Unit,
 ) {
-    var evidenceExpanded by rememberSaveable(learningTrail.lessons.map { it.lessonId }) {
-        mutableStateOf(false)
-    }
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
             modifier = Modifier.fillMaxSize()
@@ -454,49 +450,6 @@ internal fun CompletionScreen(
                 }
             }
             LearningTrailCard(learningTrail, compact = true)
-            if (evidenceNarrative.isNotBlank()) {
-                Card(
-                    modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
-                    colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(7.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                "داستان مسیرت",
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = AdventurePalette.tealDark,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            TextButton(
-                                onClick = { evidenceExpanded = !evidenceExpanded },
-                                modifier = Modifier.heightIn(min = 48.dp).semantics {
-                                    contentDescription = if (evidenceExpanded) "بستن توضیح مسیر" else "نمایش توضیح مسیر"
-                                    stateDescription = if (evidenceExpanded) "توضیح مسیر باز است" else "توضیح مسیر بسته است"
-                                },
-                            ) {
-                                Text(if (evidenceExpanded) "کمتر" else "بیشتر")
-                            }
-                        }
-                        if (evidenceExpanded) {
-                            Text(
-                                evidenceNarrative,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = AdventurePalette.ink,
-                            )
-                        }
-                    }
-                }
-            }
             Tactile3DButton(
                 labelFa = "شروع دوباره از ابتدا",
                 onClick = onRestart,
