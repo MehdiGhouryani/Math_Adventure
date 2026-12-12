@@ -671,3 +671,13 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 ### اولین مأموریت پس از این بازتنظیم
 
 ممیزی کامل هفت Stage در هفت درس فعال و تهیهٔ Gap Matrix با چهار ستون «آنچه کودک می‌بیند / کاری که انجام می‌دهد / بازخورد / نقص فعلی»؛ سپس شروع Vertical Slice مرجع از Story تا Evidence. این ممیزی باید به تصمیم و تغییر UI/Gameplay منجر شود، نه صرفاً سند جدید.
+
+
+## QA preview for Section 5 page 30 — story joining manipulation
+
+- Added a dedicated internal QA preview for Candidate `g1-combine-remove-story-manipulation-a1`; it uses the production `ActivityPromptRenderer` and existing `StoryChoiceBoard` / `CombineGroupsBoard`, while keeping state local and outside the active Pilot Pack.
+- The candidate interaction now requires each of the three tokens to be moved individually into the shared tray. The unrelated `گروه دیگر` and shortcut `ترکیب همه` controls are hidden only for this story-manipulation use; other CombineGroupsBoard callers retain their previous defaults.
+- Fixed a completion-gate defect: any undo, reset or token return clears the story-choice gate and stale choice selection. The child must complete the object model again before the story options reappear.
+- Added one end-to-end Compose instrumentation test at 320dp, RTL and 1.25 font scale. It covers both hints, individual token movement, the closed gate, undo/reset, incorrect story feedback and correction.
+- The preview route is registered for internal QA only and is not linked from learner-facing navigation. Candidate ID, PRO-001 evidence scope, page-30 source trace, Pilot Pack, Room v5, Progress and Resume remain unchanged.
+- Instrumentation exact-count guard increases from 204 to 205 for the one new test. Android/Emulator CI on this commit remains the release gate; no PASS is claimed before those runs complete.

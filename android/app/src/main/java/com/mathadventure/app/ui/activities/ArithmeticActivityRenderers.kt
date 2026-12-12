@@ -94,6 +94,8 @@ internal fun CombineGroupsBoard(
     initialDraft: String?,
     onDraftChanged: (String) -> Unit,
     onSubmitNumber: (Int) -> Unit,
+    allowMoveBetweenGroups: Boolean = true,
+    allowCombineAll: Boolean = true,
 ) {
     val base = remember(firstCount, secondCount) { ObjectManipulationEngine.createCombine(firstCount, secondCount) }
     var encodedState by rememberSaveable(firstCount, secondCount, initialDraft) {
@@ -108,7 +110,16 @@ internal fun CombineGroupsBoard(
     }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("مهره را لمس کن، سپس مقصدش را انتخاب کن. می‌توانی گروه‌ها را جابه‌جا یا با هم ترکیب کنی.", color = AdventurePalette.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        Text(
+            if (!allowMoveBetweenGroups && !allowCombineAll) {
+                "هر مهره را لمس کن و بعد دکمهٔ «سینی مشترک» را بزن."
+            } else {
+                "مهره را لمس کن، سپس مقصدش را انتخاب کن. می‌توانی گروه‌ها را جابه‌جا یا با هم ترکیب کنی."
+            },
+            color = AdventurePalette.ink,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ObjectGroup(
                 modifier = Modifier.weight(1f), label = "گروه اول", ids = state.firstGroup,
@@ -121,16 +132,24 @@ internal fun CombineGroupsBoard(
         }
         if (selectedMoveId.isNotBlank()) {
             Text("یک مهره انتخاب شد؛ مقصد را لمس کن.", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                OutlinedButton(
-                    onClick = { commit(ObjectManipulationEngine.moveBetweenGroups(state, selectedMoveId)) },
-                    enabled = enabled && (selectedMoveId in state.firstGroup || selectedMoveId in state.secondGroup),
-                    modifier = Modifier.weight(1f),
-                ) { Text("گروه دیگر") }
+            if (allowMoveBetweenGroups) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    OutlinedButton(
+                        onClick = { commit(ObjectManipulationEngine.moveBetweenGroups(state, selectedMoveId)) },
+                        enabled = enabled && (selectedMoveId in state.firstGroup || selectedMoveId in state.secondGroup),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("گروه دیگر") }
+                    androidx.compose.material3.Button(
+                        onClick = { commit(ObjectManipulationEngine.moveToCombined(state, selectedMoveId)) },
+                        enabled = enabled && (selectedMoveId in state.firstGroup || selectedMoveId in state.secondGroup),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("سینی مشترک") }
+                }
+            } else {
                 androidx.compose.material3.Button(
                     onClick = { commit(ObjectManipulationEngine.moveToCombined(state, selectedMoveId)) },
                     enabled = enabled && (selectedMoveId in state.firstGroup || selectedMoveId in state.secondGroup),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) { Text("سینی مشترک") }
             }
         }
@@ -140,11 +159,13 @@ internal fun CombineGroupsBoard(
         ) { id -> commit(ObjectManipulationEngine.returnToSourceGroup(state, id)) }
         Text("${state.combinedGroup.size.toPersianDigits()} از ${state.totalCount.toPersianDigits()} مهره در سینی مشترک", color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            OutlinedButton(
-                onClick = { commit(ObjectManipulationEngine.combineAll(state)) },
-                enabled = enabled && (state.firstGroup.isNotEmpty() || state.secondGroup.isNotEmpty()),
-                modifier = Modifier.weight(1f),
-            ) { Text("ترکیب همه") }
+            if (allowCombineAll) {
+                OutlinedButton(
+                    onClick = { commit(ObjectManipulationEngine.combineAll(state)) },
+                    enabled = enabled && (state.firstGroup.isNotEmpty() || state.secondGroup.isNotEmpty()),
+                    modifier = Modifier.weight(1f),
+                ) { Text("ترکیب همه") }
+            }
             OutlinedButton(
                 onClick = { commit(ObjectManipulationEngine.undo(state)) },
                 enabled = enabled && state.undoSnapshots.isNotEmpty(),

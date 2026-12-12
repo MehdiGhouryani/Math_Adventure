@@ -1057,3 +1057,5 @@
 - Review retry now clears the stale result marker while hint-only updates retain incorrect feedback.
 - Empty retry markers are preserved when an unresolved incorrect review attempt exists; review data remains isolated from the main session.
 
+
+- Added an internal QA preview for the page-30 story-joining Candidate, tightened the manipulation completion gate after undo/reset, and kept the candidate outside the active Pilot Pack. Added RTL/narrow-screen instrumentation coverage.

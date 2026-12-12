@@ -97,8 +97,14 @@ internal fun StoryChoiceBoard(
                 objectAssetId = combineManipulation.objectAssetId,
                 enabled = enabled,
                 initialDraft = initialDraft,
-                onDraftChanged = onDraftChanged,
+                onDraftChanged = {
+                    manipulationComplete = false
+                    selectedOption = ""
+                    onDraftChanged(it)
+                },
                 onSubmitNumber = { manipulationComplete = true },
+                allowMoveBetweenGroups = false,
+                allowCombineAll = false,
             )
         }
         if (combineManipulation == null || manipulationComplete) {
