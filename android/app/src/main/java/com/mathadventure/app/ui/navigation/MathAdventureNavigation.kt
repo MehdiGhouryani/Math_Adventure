@@ -401,7 +401,6 @@ internal fun MathAdventureNavigation() {
                     onRetry = viewModel::retryInitialLoad,
                 )
             } else if (!uiState.isReviewMode && session?.status == PilotProgressRepository.STATUS_COMPLETED) {
-                val lastLessonForCompletion = uiState.pack?.lessons?.lastOrNull()
                 CompletionScreen(
                     correctCount = session.correctCount,
                     activityCount = uiState.activities.size,
