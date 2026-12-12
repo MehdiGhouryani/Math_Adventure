@@ -69,7 +69,10 @@ internal fun NumberPathBoard(
                     Text("—", color = AdventurePalette.muted, modifier = Modifier.padding(horizontal = 3.dp))
                 }
                 val selected = selectedValue == value
-                val trailLit = selectedValue >= 0 && value <= selectedValue
+                val trailLit = selectedValue >= 0 &&
+                    value != shownNumber &&
+                    value != selectedValue &&
+                    value in minOf(shownNumber, selectedValue)..maxOf(shownNumber, selectedValue)
                 val reduceMotion = LocalReduceMotion.current
                 val markerScale by animateFloatAsState(
                     if (selected) 1.12f else 1f,
