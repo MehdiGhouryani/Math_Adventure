@@ -716,3 +716,11 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Added a persistence regression for stale callbacks before and after a valid review draft write. It verifies that an old activity cannot create or overwrite the current review activity's draft and that no answer attempt is created.
 - No Room schema migration or content-pack change is required.
 - Instrumentation exact-count guard increases from 211 to 212.
+
+
+## Full activity-owner UI state isolation
+
+- The Compose prompt subtree now uses the complete immutable `InteractionDraftTarget` as its key, not only `activityId`. The same activity opened in main learning, review, or a different session therefore receives a fresh transient board state.
+- Pause/resume saveable state uses the same owner dimensions: activity, review mode, session, pack and content release. It cannot remain paused accidentally when switching between those contexts.
+- Expanded the existing Compose regression to reuse the same activity ID across review mode and a new session, then switch activities; each owner must start with a clean board.
+- No instrumentation test count increase, Room migration, content change or Attempt semantics change.

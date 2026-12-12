@@ -117,7 +117,7 @@ internal fun PilotActivityScreen(
         else -> task.stageId.toStageTitleFa()
     }
     val isVisualFirstStage = task.stageId in setOf("hands_on", "hands_on_experience", "visual_representation")
-    var isPaused by rememberSaveable(task.activityId) { mutableStateOf(false) }
+    var isPaused by rememberSaveable(draftTarget.activityId, draftTarget.isReviewMode, draftTarget.sessionId, draftTarget.packId, draftTarget.contentReleaseId) { mutableStateOf(false) }
     val mascotMood = PilotMascotReactionPolicy.forActivity(
         isCorrect = state.isCurrentCorrect,
         isCelebrationMoment = !state.isReviewMode &&
@@ -329,7 +329,7 @@ internal fun PilotActivityScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                     ) {
                         ActivityPromptRenderer(
-                            stateKey = task.activityId,
+                            stateKey = draftTarget,
                             prompt = task.prompt,
                             currentTappedIds = state.currentTappedIds,
                             isCurrentCorrect = state.isCurrentCorrect,

@@ -10,6 +10,7 @@ import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.core.learning.FeedbackKind
 import com.mathadventure.app.core.learning.FeedbackPresentation
+import com.mathadventure.app.presentation.pilot.InteractionDraftTarget
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -2948,17 +2949,32 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun activityPromptRendererScopesRememberedBoardStateToActivityIdentity() {
+    fun activityPromptRendererScopesRememberedBoardStateToFullActivityOwner() {
+        val initialOwner = InteractionDraftTarget(
+            activityId = "activity-a",
+            isReviewMode = false,
+            sessionId = "session-a",
+            packId = "pilot-pack",
+            contentReleaseId = "release-1",
+        )
         composeRule.setContent {
-            var activeActivityId by remember { mutableStateOf("activity-a") }
+            var activeOwner by remember { mutableStateOf(initialOwner) }
             MaterialTheme {
                 Surface(Modifier.width(360.dp)) {
                     Column {
-                        Button(onClick = { activeActivityId = "activity-b" }) {
+                        Button(onClick = { activeOwner = activeOwner.copy(isReviewMode = true) }) {
+                            Text("همان بازی در مرور")
+                        }
+                        Button(onClick = {
+                            activeOwner = activeOwner.copy(isReviewMode = false, sessionId = "session-b")
+                        }) {
+                            Text("جلسهٔ جدید")
+                        }
+                        Button(onClick = { activeOwner = activeOwner.copy(activityId = "activity-b") }) {
                             Text("فعالیت بعدی")
                         }
                         ActivityPromptRenderer(
-                            stateKey = activeActivityId,
+                            stateKey = activeOwner,
                             prompt = ActivityPrompt.NumberBonds(
                                 7,
                                 "همهٔ جفت‌عددهایی را بساز که با هم هفت می‌شوند.",
@@ -2981,6 +2997,16 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription("انتقال یک مهره به سمت چپ").performClick()
         composeRule.onNodeWithText("۱ + ۶ = ۷").assertExists()
         composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۲ از ۸").assertExists()
+
+        composeRule.onNodeWithText("همان بازی در مرور").performClick()
+        composeRule.onNodeWithText("۰ + ۷ = ۷").assertExists()
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۱ از ۸").assertExists()
+
+        composeRule.onNodeWithContentDescription("انتقال یک مهره به سمت چپ").performClick()
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۲ از ۸").assertExists()
+        composeRule.onNodeWithText("جلسهٔ جدید").performClick()
+        composeRule.onNodeWithText("۰ + ۷ = ۷").assertExists()
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۱ از ۸").assertExists()
 
         composeRule.onNodeWithText("فعالیت بعدی").performClick()
         composeRule.onNodeWithText("۰ + ۷ = ۷").assertExists()

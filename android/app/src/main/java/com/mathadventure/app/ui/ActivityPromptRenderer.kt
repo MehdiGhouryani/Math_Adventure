@@ -104,7 +104,7 @@ internal fun ActivityPromptRenderer(
     visualFirst: Boolean = false,
     onSubmitTrace: (List<NumberTraceStroke>) -> Unit = {},
     countProgressLabelFa: String? = null,
-    stateKey: String = "preview",
+    stateKey: Any = "preview",
 ) {
     key(stateKey) {
         Column(

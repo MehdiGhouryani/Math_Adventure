@@ -9,6 +9,7 @@ UI_STATE = ROOT / "android/app/src/main/java/com/mathadventure/app/presentation/
 VIEW_MODEL = ROOT / "android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt"
 SCREEN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt"
 TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/data/progress/PilotProgressPersistenceTest.kt"
+RENDERER = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/ActivityPromptRenderer.kt"
 RUNNER = ROOT / "android/scripts/run-instrumentation-on-emulator.sh"
 
 
@@ -20,6 +21,7 @@ def main() -> None:
     ui_state = UI_STATE.read_text(encoding="utf-8")
     view_model = VIEW_MODEL.read_text(encoding="utf-8")
     screen = SCREEN.read_text(encoding="utf-8")
+    renderer = RENDERER.read_text(encoding="utf-8")
     test = TEST.read_text(encoding="utf-8")
     runner = RUNNER.read_text(encoding="utf-8")
 
@@ -34,6 +36,12 @@ def main() -> None:
     ):
         if token not in ui_state:
             fail("draft owner must include stable activity and persistence-scope identity: " + token)
+    if 'stateKey: Any = "preview"' not in renderer:
+        fail("renderer subtree key must accept the immutable owner token")
+    if "stateKey = draftTarget" not in screen:
+        fail("renderer subtree must be keyed by the complete activity/session owner")
+    if "rememberSaveable(draftTarget.activityId, draftTarget.isReviewMode, draftTarget.sessionId, draftTarget.packId, draftTarget.contentReleaseId)" not in screen:
+        fail("pause state must use the complete activity/session owner")
     if "onSaveInteractionDraft: (InteractionDraftTarget, String) -> Unit" not in screen:
         fail("PilotActivityScreen must pass the captured draft owner to the ViewModel")
     if "onSaveInteractionDraft(draftTarget, compactState)" not in screen:

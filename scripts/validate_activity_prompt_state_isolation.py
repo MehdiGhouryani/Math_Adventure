@@ -37,14 +37,21 @@ def main() -> None:
 
     if "import androidx.compose.runtime.key" not in renderer:
         fail("ActivityPromptRenderer must use Compose key for saveable subtree identity")
-    if 'stateKey: String = "preview"' not in renderer or "key(stateKey)" not in renderer:
+    if 'stateKey: Any = "preview"' not in renderer or "key(stateKey)" not in renderer:
         fail("ActivityPromptRenderer must scope the complete prompt subtree to stateKey")
-    if "stateKey = task.activityId" not in pilot:
-        fail("production PilotActivityScreen must key prompt state by ActivityTask.activityId")
+    if "stateKey = draftTarget" not in pilot:
+        fail("production PilotActivityScreen must key prompt state by the complete activity/session owner")
+    if "rememberSaveable(draftTarget.activityId, draftTarget.isReviewMode, draftTarget.sessionId, draftTarget.packId, draftTarget.contentReleaseId)" not in pilot:
+        fail("pause state must reset when the activity, review mode, session or content release changes")
     for token in (
-        "activityPromptRendererScopesRememberedBoardStateToActivityIdentity",
-        "stateKey = activeActivityId",
-        'activeActivityId = "activity-b"',
+        "activityPromptRendererScopesRememberedBoardStateToFullActivityOwner",
+        "stateKey = activeOwner",
+        'activityId = "activity-a"',
+        'isReviewMode = true',
+        'sessionId = "session-b"',
+        "همان بازی در مرور",
+        "جلسهٔ جدید",
+        "فعالیت بعدی",
         "جفت‌های پیدا‌شده: ۲ از ۸",
         "جفت‌های پیدا‌شده: ۱ از ۸",
     ):
@@ -73,7 +80,7 @@ def main() -> None:
     if "EXPECTED_TEST_COUNT=212" not in runner:
         fail("emulator runner must expect all five interaction-state regression additions")
 
-    print("PASS: ActivityPromptRenderer state is scoped to ActivityTask identity")
+    print("PASS: renderer and pause state are scoped to the complete activity/session owner")
 
 
 if __name__ == "__main__":
