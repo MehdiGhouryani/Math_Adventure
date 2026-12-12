@@ -659,6 +659,15 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - اگر برای یک حوزه شاهد ثبت‌شده‌ای وجود نداشته باشد، پیام خنثی و صادقانه نمایش داده می‌شود و هیچ فعالیتی به‌عنوان انجام‌شده جعل نمی‌شود.
 - تست‌های UI مثبت/منفی برای نمایش فقط فعالیت ثبت‌شده، پنهان‌ماندن شناسهٔ داخلی و حالت بدون شواهد افزوده شدند؛ نتیجهٔ CI باید پس از Commit تأیید شود.
 
+### ممیزی ۴۹ Stage و شکاف‌های دست‌ورزی World 1
+
+- Snapshot فعال: ۷ درس، ۴۱ Activity و ۴۹ Stage؛ هر یک از هفت Stage در هر درس تعریف شده است.
+- **RED-07 — `g1-pattern-001/hands_on`:** تعامل فعال `continue_pattern` فقط انتخاب گزینه است. Candidate مستقل `g1-pattern-build-foundation-a1` با `PatternConstructionBoard` چهار جایگاه مرتب، قطعهٔ مزاحم، Tap، Undo/Reset و پاسخ ترتیبی را تعریف کرده است.
+- **RED-08 — `g1-combine-remove-001/hands_on`:** تعامل فعال `StoryChoiceBoard` فقط انتخاب مدل است. Candidate مستقل `g1-combine-remove-story-manipulation-a1` از پشتیبانی موجود `combineManipulation` و `CombineGroupsBoard` استفاده می‌کند: انتقال واقعی دو مهره و یک مهره به سینی مشترک، سپس انتخاب مدل داستان.
+- پشتیبانی فنی Candidate پیوستن از قبل در Model، Parser، Renderer و Validator وجود دارد؛ `PatternConstructionBoard` نیز موجود و آزموده‌شده است. شکاف اصلی، QA کامل Candidate و تصمیم Release/تأیید آموزشی است، نه ساخت Renderer موازی.
+- هر دو Candidate `design_draft_not_for_production` / `draft_requires_educator_review` باقی می‌مانند؛ به Pilot Pack v0.37 یا ترتیب canonical ۴۱ Activity اضافه نمی‌شوند. ID و Progress نسخه‌های قدیمی حفظ می‌شوند.
+- گام بعدی: پیش‌نمایش QA مستقل برای هر Candidate، تست RTL/Font Scale/TalkBack/Reduce Motion و ذخیره/بازیابی Draft؛ سپس تأیید آموزگار و پیشنهاد ادغام در Release بعد از ۰٫۳۸. تا آن زمان Stage فعلی با ادعای دست‌ورزی واقعی برچسب نمی‌خورد.
+
 ### اولین مأموریت پس از این بازتنظیم
 
 ممیزی کامل هفت Stage در هفت درس فعال و تهیهٔ Gap Matrix با چهار ستون «آنچه کودک می‌بیند / کاری که انجام می‌دهد / بازخورد / نقص فعلی»؛ سپس شروع Vertical Slice مرجع از Story تا Evidence. این ممیزی باید به تصمیم و تغییر UI/Gameplay منجر شود، نه صرفاً سند جدید.

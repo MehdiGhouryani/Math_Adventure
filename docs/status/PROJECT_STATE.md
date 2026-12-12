@@ -1,21 +1,25 @@
 # وضعیت جاری پروژه — ۱۲ دسامبر ۲۰۲۶
 
 **مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
-**آخرین HEAD:** `a803e343410b3d29022e922c0a3a76707fd5b89d`  
-**آخرین تست/UX:** `3c15a345c53f881de4f133eebc17ea6dcfffef33`  
+**آخرین HEAD کد/مستندات:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
+**آخرین تست/UX:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **Runtime فعال:** World 1، ۷ درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
 **Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
 **دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.  
-**Instrumentation:** دقیقاً ۲۰۴ تست؛ در این چرخه تعداد تست‌ها تغییر نکرده است.
+**Instrumentation:** ۲۰۷ تست؛ ۳ تست Compose جدید برای مرور پایان درس و عنوان مأموریت داستان اضافه شده است.
 
 ## آخرین وضعیت CI
 
-- Contracts روی آخرین HEAD مستندات `a803e34...`: [Run 48930998391](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930998391) **PASS**؛ Contracts روی آخرین commit کد/تست `3c15a34...`: [Run 48930923085](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930923085) **PASS**.
-- Android روی commit کد/تست `3c15a34...`: [Run 48930923101](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930923101) در اجرای Domain JUnit است. Android روی `65b287f...`: [Run 48930532737](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930532737)؛ Domain JUnit و Lint **PASS**؛ Compile تست‌های Android و ساخت APKها در حال اجراست.
-- Android روی `da57f4f...`: [Run 48929907990](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48929907990)؛ job اصلی Android شامل JUnit، Lint، Compose test compilation، APKهای Debug/unsigned Release، SHA-256، upload و Room KSP **PASS**؛ Emulator در اجرای instrumentation است.
-- خلاصهٔ نهایی Emulator با `OK (204 tests)` هنوز تأیید نشده است. نتیجهٔ قبلی Emulator روی `f0037d4...` نیز در [Run 48927700431](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700431) هنوز در دست اجرا گزارش شده است.
+- Contracts روی HEAD فعلی `15240556...`: [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386) **PASS**.
+- Android main روی HEAD فعلی `15240556...`: [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395)؛ Domain JUnit و Lint **PASS**؛ کامپایل تست‌های Android و ساخت APKهای Debug/Release در حال اجراست.
+- Android main روی commit قبلی `025e357...`: [Run 48932718450](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48932718450) **PASS**؛ Emulator در حال اجرای Room/Compose/Accessibility instrumentation است. این اجرای Emulator هنوز نسخهٔ نهایی hookTitle در HEAD فعلی را پوشش نمی‌دهد.
+- نتیجهٔ نهایی Emulator با `OK (207 tests)` هنوز تأیید نشده است؛ تا پایان Run فعلی هیچ PASS نهایی دستگاهی ادعا نمی‌شود.
 
 ## آخرین اصلاحات UX و تست
+
+- صفحهٔ پایان درس مرور دیداریِ فعالیت‌های واقعاً امتحان‌شده را بر اساس `activitiesSeen` و فقط در محدودهٔ همان درس نشان می‌دهد؛ Skill ID، شمار خام تلاش و ادعای Mastery پنهان‌اند.
+- کارت داستان ورودی، عنوان مأموریت اختصاصی هر درس را از `hookTitleFa` می‌خواند؛ روایت کامل همچنان بازشونده است تا صفحهٔ شروع شلوغ نشود.
+- سه تست Compose جدید، فیلتر فعالیت ثبت‌شده، حالت بدون شواهد، پنهان‌ماندن Skill ID و عنوان اختصاصی Story را بررسی می‌کنند.
 
 - CountSequence از شبکهٔ Lazy داخلی به FlowRow ثابت تغییر کرده تا فقط LessonStageScaffold اسکرول عمودی را مدیریت کند.
 - تست‌های تقارن صفحات ۸۳ و ۹۸ ابتدا صفحهٔ عمودی را به برد می‌برند؛ پیمایش افقی شبکه مستقل می‌ماند.

@@ -1,3 +1,22 @@
+## 2026-12-12 — Child-facing lesson recap and story mission hooks
+
+### Changed
+- Lesson completion now renders a visual recap grouped by learning domain, showing only child-facing instructions for activities actually recorded in the completed lesson.
+- Evidence is filtered through the lesson's own activity IDs so shared skills do not leak attempts from another lesson into the recap.
+- Internal Skill IDs, raw attempt counts, scores and mastery claims remain hidden; an empty state is shown when no evidence is recorded.
+- StageStoryCard now uses each lesson's authored `hookTitleFa` instead of a generic invitation while keeping the full story expandable.
+- Added three Compose UI tests for recorded-only recap, no-evidence state and lesson-specific story hooks.
+
+### Preserved
+- Active Pilot Pack `world-1-0.37.0-draft-001`, 41 canonical Activity IDs/order, StageMap, Room v5, Progress, Resume and answer evaluation are unchanged.
+- Candidate pattern-construction and story-manipulation work remains Draft-only; no candidate was promoted into the active runtime.
+- No scoring, timing pressure, forced Drag or fabricated mastery evidence was introduced.
+
+### Verification status
+- Contracts [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386) **PASS** on `15240556...`.
+- Android [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395): Domain JUnit and Lint **PASS**; Android test compilation and APK assembly are in progress.
+- Emulator instrumentation has not yet reported `OK (207 tests)`; device-level verification remains open.
+
 ## 2026-12-10 — Neutral semantics for unscored stages
 
 ### Changed

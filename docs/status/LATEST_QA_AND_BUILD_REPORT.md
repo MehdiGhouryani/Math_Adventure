@@ -1,8 +1,24 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
-**آخرین HEAD:** `a803e343410b3d29022e922c0a3a76707fd5b89d`  
-**آخرین تغییر تست:** `3c15a345c53f881de4f133eebc17ea6dcfffef33`  
-**Instrumentation:** دقیقاً ۲۰۴ تست؛ تعداد تست‌ها ثابت نگه داشته شده است.
+**آخرین HEAD کد/مستندات:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
+**آخرین تغییر تست/UX:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
+**Instrumentation:** ۲۰۷ تست؛ سه تست Compose جدید به suite افزوده شده است.
+
+## Snapshot فعلی CI
+
+| کنترل | وضعیت |
+|---|---|
+| Contracts روی HEAD فعلی `15240556...` | **PASS**؛ [Run 48933084386](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084386). |
+| Android main روی HEAD فعلی `15240556...` | [Run 48933084395](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48933084395)؛ Domain JUnit و Lint **PASS**؛ Compile تست‌های Android و ساخت APKها در حال اجراست. |
+| Android main روی commit قبلی `025e357...` | [Run 48932718450](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48932718450) **PASS**؛ Emulator instrumentation هنوز در حال اجراست و hookTitle commit فعلی را پوشش نمی‌دهد. |
+| Emulator روی HEAD فعلی | هنوز اجرا/تأیید نشده؛ نتیجهٔ `OK (207 tests)` اعلام نمی‌شود. |
+
+## تغییرات UX در HEAD فعلی
+
+- پایان درس: مرور کودک‌محور بر اساس مهارت/حوزه و فقط فعالیت‌هایی که واقعاً در همان درس امتحان شده‌اند؛ هیچ Skill ID یا شمار خام تلاش نمایش داده نمی‌شود.
+- داستان ورودی: تیتر عمومی با `hookTitleFa` اختصاصی هر درس جایگزین شد؛ متن داستان و Hint همچنان با درخواست کودک باز می‌شوند.
+- سه تست Compose جدید، دو مسیر شواهد مثبت/منفی و عنوان اختصاصی Story را پوشش می‌دهند.
+- Pilot Pack v0.37، ترتیب canonical ۴۱ Activity، Room v5، Progress و Resume تغییر نکرده‌اند.
 
 ## Snapshot تأییدشده
 
