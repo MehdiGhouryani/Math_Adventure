@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateContentSize
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -303,7 +304,7 @@ private fun LessonEvidenceRecap(
         .intersect(knownActivityIds)
 
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
         shape = RoundedCornerShape(18.dp),
         border = BorderStroke(1.dp, AdventurePalette.border),
