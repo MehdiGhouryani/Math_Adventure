@@ -98,6 +98,13 @@ class World3NumberNineVerticalSliceScreenTest {
         }
 
         enterGuidedCountStage()
+        composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
+        composeRule.onNodeWithText("از هر برگ که دوست داری شروع کن؛ با هر لمس، یک برگ تازه را می‌شماری.")
+            .performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("راهنمایی بیشتر").performScrollTo().performClick()
+        composeRule.onNodeWithText("به نشانه‌های برگ‌های شمرده‌شده نگاه کن؛ هر برگ باید دقیقاً یک‌بار لمس شود.")
+            .performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
         composeRule.onNodeWithContentDescription("برگ شماره ۱").performScrollTo().performClick()
         composeRule.onNodeWithText("۱ از ۹ برگ بررسی شده").performScrollTo().assertIsDisplayed()
 

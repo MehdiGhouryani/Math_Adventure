@@ -444,8 +444,8 @@ private fun NumberNineGuidedCountStage(
     }
     NumberNineHintPanel(
         hintLevel = hintLevel,
-        firstHintFa = "از ردیف بالا شروع کن و به ترتیب به ردیف بعد برو.",
-        secondHintFa = "هر برگ را فقط یک‌بار لمس کن؛ برگ نهم آخرین عضو این مجموعه است.",
+        firstHintFa = "از هر برگ که دوست داری شروع کن؛ با هر لمس، یک برگ تازه را می‌شماری.",
+        secondHintFa = "به نشانه‌های برگ‌های شمرده‌شده نگاه کن؛ هر برگ باید دقیقاً یک‌بار لمس شود.",
         canReveal = !isComplete,
         onReveal = onRevealHint,
     )
