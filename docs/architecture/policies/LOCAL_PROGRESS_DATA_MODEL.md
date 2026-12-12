@@ -43,6 +43,8 @@
 - کلید مرکب `packId + contentReleaseId + activityId`.
 - `draftType`, `stateJson`, `lastEvaluationResult`.
 - `hintsUsed`, `lastHintTextFa`, `updatedAtEpochMillis`.
+- `updatedAtEpochMillis` با زمان آخرین Review Attempt مقایسه می‌شود؛ Draft تازه‌تر با نتیجهٔ تهی یعنی کودک Retry را شروع کرده و Feedback قبلی نباید بازیابی شود.
+- درخواست Hint، نتیجهٔ نادرست را حفظ می‌کند؛ Retry یا تغییر واقعی تعامل، نتیجهٔ قبلی را تهی می‌کند. اگر پاسخ نادرست حل‌نشده وجود دارد، حتی Draft خالی نیز به‌عنوان مرز Retry حفظ می‌شود.
 - برای CountSequence، توالی رخدادهای لمس حفظ می‌شود؛ پاسخ درست یعنی هر شناسهٔ مورد انتظار دقیقاً یک‌بار انتخاب شده باشد، مستقل از ترتیب لمس. برای سایر promptها، وضعیت راهنمایی و نتیجه نادرست قبلی ذخیره می‌شود.
 - به نشست اصلی کلید خارجی ندارد.
 
