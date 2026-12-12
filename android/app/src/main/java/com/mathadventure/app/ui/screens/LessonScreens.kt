@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
@@ -60,6 +61,8 @@ import com.mathadventure.app.MathAdventureApplication
 import com.mathadventure.app.R
 import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.SkillDefinition
+import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.data.progress.PilotProgressRepository
 import com.mathadventure.app.data.content.LearningTrailSummary
 import com.mathadventure.app.data.content.Grade1CurriculumMap
@@ -147,6 +150,9 @@ internal fun LessonCompleteScreen(
     evidencePrompt: String,
     onContinue: () -> Unit,
     onHome: () -> Unit,
+    evidenceSkillIds: List<String> = emptyList(),
+    skillDefinitions: List<SkillDefinition> = emptyList(),
+    skillEvidence: Map<String, SkillEvidenceRecord> = emptyMap(),
 ) {
     Scaffold(
         containerColor = AdventurePalette.cream,
@@ -240,6 +246,117 @@ internal fun LessonCompleteScreen(
                                 fontWeight = FontWeight.SemiBold,
                                 textAlign = TextAlign.Center,
                             )
+                        }
+                    }
+                }
+            }
+            LessonEvidenceRecap(
+                skillIds = evidenceSkillIds,
+                skillDefinitions = skillDefinitions,
+                activities = activities,
+                skillEvidence = skillEvidence,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LessonEvidenceRecap(
+    skillIds: List<String>,
+    skillDefinitions: List<SkillDefinition>,
+    activities: List<ActivityTask>,
+    skillEvidence: Map<String, SkillEvidenceRecord>,
+) {
+    val skillsByDomain = skillIds.distinct()
+        .mapNotNull { skillId -> skillDefinitions.firstOrNull { it.skillId == skillId } }
+        .groupBy { it.domainCode to it.domainTitleFa }
+    if (skillsByDomain.isEmpty()) return
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            "ردّ بازی‌های تو",
+            style = MaterialTheme.typography.titleMedium,
+            color = AdventurePalette.tealDark,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            "با هم ببینیم در این ماجراجویی چه چیزهایی را امتحان کردی.",
+            style = MaterialTheme.typography.bodySmall,
+            color = AdventurePalette.muted,
+        )
+        skillsByDomain.values.forEach { domainSkills ->
+            val domainSkillIds = domainSkills.map { it.skillId }.toSet()
+            val relatedActivities = activities.filter { activity ->
+                activity.skillIds.any(domainSkillIds::contains)
+            }
+            val seenActivityIds = domainSkills
+                .flatMap { skillEvidence[it.skillId]?.activitiesSeen.orEmpty() }
+                .toSet()
+            val attemptedActivities = relatedActivities.filter { it.activityId in seenActivityIds }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, AdventurePalette.border),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(9.dp),
+                    ) {
+                        Text("🧩", style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            domainSkills.first().domainTitleFa,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = AdventurePalette.tealDark,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    domainSkills.forEach { skill ->
+                        Text(
+                            "• ${skill.observableGoalFa}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AdventurePalette.ink,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    if (attemptedActivities.isEmpty()) {
+                        Text(
+                            "هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AdventurePalette.muted,
+                        )
+                    } else {
+                        Text(
+                            "بازی‌هایی که امتحان کردی",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AdventurePalette.tealDark,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        attemptedActivities.forEach { activity ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                color = AdventurePalette.softGreen,
+                                shape = RoundedCornerShape(12.dp),
+                            ) {
+                                Text(
+                                    activity.objectiveFa.ifBlank { activity.instructionFa },
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 9.dp),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = AdventurePalette.ink,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
                 }

@@ -255,6 +255,11 @@ internal fun MathAdventureNavigation() {
                 completedActivityIds = uiState.completedActivityIds,
                 evidenceNarrative = completedEvidenceNarrative,
                 evidencePrompt = completedEvidencePrompt,
+                evidenceSkillIds = completedLessonForScreen?.stageMap
+                    ?.firstOrNull { it.stageId == "learning_evidence" }
+                    ?.skillIds.orEmpty(),
+                skillDefinitions = uiState.pack?.skillGraph?.skills.orEmpty(),
+                skillEvidence = uiState.skillEvidence,
                 onContinue = {
                     scope.launch {
                         val completedSession = uiState.latestSession

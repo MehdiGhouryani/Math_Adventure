@@ -5,6 +5,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import com.mathadventure.app.core.learning.ActivityPrompt
 import com.mathadventure.app.core.learning.ActivityTask
+import com.mathadventure.app.core.learning.SkillDefinition
+import com.mathadventure.app.core.learning.SkillEvidenceRecord
 import com.mathadventure.app.core.learning.ExpectedAnswer
 import com.mathadventure.app.core.learning.FeedbackKind
 import com.mathadventure.app.core.learning.FeedbackPresentation
@@ -1695,6 +1697,123 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("بازگشت به خانه").assertIsEnabled().performClick()
         composeRule.runOnIdle { assertTrue(openedHome) }
+    }
+
+    @Test
+    fun lessonCompletionShowsOnlyRecordedPracticeWithoutInternalSkillIds() {
+        val skillId = "MA-G1-CNT-001"
+        val skill = SkillDefinition(
+            skillId = skillId,
+            domainCode = "CNT",
+            domainTitleFa = "شمارش و حس مقدار",
+            observableGoalFa = "هر مهره را فقط یک بار می‌شماری.",
+            prerequisiteSkillIds = emptyList(),
+            relatedSections = listOf(1),
+        )
+        val attempted = ActivityTask(
+            activityId = "count-a1",
+            lessonTitleFa = "بشمار",
+            lessonId = "lesson-count",
+            objectiveFa = "بازی با مهره‌ها",
+            skillIds = listOf(skillId),
+            instructionFa = "مهره‌ها را لمس کن.",
+            prompt = ActivityPrompt.CountTotal(2, "bead", listOf(1, 2, 3)),
+            expectedAnswer = ExpectedAnswer.NumericValue(setOf(2)),
+            hintsFa = emptyList(),
+            correctFeedbackFa = "آفرین",
+            incorrectFeedbackFa = "دوباره نگاه کن",
+            explanationFa = null,
+        )
+        val notAttempted = attempted.copy(
+            activityId = "count-a2",
+            objectiveFa = "بازی با برگ‌ها",
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                MaterialTheme {
+                    Surface(Modifier.size(320.dp, 700.dp)) {
+                        LessonCompleteScreen(
+                            lessonTitle = "بشمار و تعداد کل را پیدا کن",
+                            activityCount = 2,
+                            activities = listOf(attempted, notAttempted),
+                            evidenceNarrative = "امروز با مهره‌ها کار کردی.",
+                            evidencePrompt = "چه چیزی را شمردی؟",
+                            onContinue = {},
+                            onHome = {},
+                            evidenceSkillIds = listOf(skillId),
+                            skillDefinitions = listOf(skill),
+                            skillEvidence = mapOf(
+                                skillId to SkillEvidenceRecord(
+                                    skillId = skillId,
+                                    attemptCount = 1,
+                                    correctAttemptCount = 1,
+                                    activitiesSeen = setOf("count-a1"),
+                                    hintsUsed = 0,
+                                ),
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("ردّ بازی‌های تو").performScrollTo().assertExists()
+        composeRule.onNodeWithText("شمارش و حس مقدار").performScrollTo().assertExists()
+        composeRule.onNodeWithText("هر مهره را فقط یک بار می‌شماری.").performScrollTo().assertExists()
+        composeRule.onNodeWithText("بازی با مهره‌ها").performScrollTo().assertExists()
+        composeRule.onAllNodesWithText("بازی با برگ‌ها").assertCountEquals(0)
+        composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
+    }
+
+    @Test
+    fun lessonCompletionDoesNotInventPracticeWhenNoEvidenceWasRecorded() {
+        val skillId = "MA-G1-CNT-001"
+        val skill = SkillDefinition(
+            skillId = skillId,
+            domainCode = "CNT",
+            domainTitleFa = "شمارش و حس مقدار",
+            observableGoalFa = "هر مهره را فقط یک بار می‌شماری.",
+            prerequisiteSkillIds = emptyList(),
+            relatedSections = listOf(1),
+        )
+        val activity = ActivityTask(
+            activityId = "count-a1",
+            lessonTitleFa = "بشمار",
+            lessonId = "lesson-count",
+            objectiveFa = "بازی با مهره‌ها",
+            skillIds = listOf(skillId),
+            instructionFa = "مهره‌ها را لمس کن.",
+            prompt = ActivityPrompt.CountTotal(2, "bead", listOf(1, 2, 3)),
+            expectedAnswer = ExpectedAnswer.NumericValue(setOf(2)),
+            hintsFa = emptyList(),
+            correctFeedbackFa = "آفرین",
+            incorrectFeedbackFa = "دوباره نگاه کن",
+            explanationFa = null,
+        )
+        composeRule.setContent {
+            MaterialTheme {
+                Surface(Modifier.size(320.dp, 700.dp)) {
+                    LessonCompleteScreen(
+                        lessonTitle = "بشمار و تعداد کل را پیدا کن",
+                        activityCount = 1,
+                        activities = listOf(activity),
+                        evidenceNarrative = "",
+                        evidencePrompt = "",
+                        onContinue = {},
+                        onHome = {},
+                        evidenceSkillIds = listOf(skillId),
+                        skillDefinitions = listOf(skill),
+                        skillEvidence = emptyMap(),
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.")
+            .performScrollTo()
+            .assertExists()
+        composeRule.onAllNodesWithText("بازی با مهره‌ها").assertCountEquals(0)
+        composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
     }
 
     @Test
