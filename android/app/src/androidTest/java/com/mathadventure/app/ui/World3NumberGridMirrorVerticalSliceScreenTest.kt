@@ -2,7 +2,11 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -27,7 +31,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
     fun offlinePaperFoldMustBeAcknowledgedBeforeDigitalReflection() {
         composeRule.setContent {
             MaterialTheme {
-                Surface {
+                Surface(Modifier.width(320.dp)) {
                     World3NumberGridMirrorVerticalSliceScreen(onExit = {})
                 }
             }
@@ -40,8 +44,12 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
         composeRule.onNodeWithText("تمرین تا کردن کاغذ را انجام دادم").performScrollTo().performClick()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsEnabled().performClick()
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("برای دیدن همهٔ خانه‌ها، شبکه را به چپ و راست بکش.")
+            .assertIsDisplayed()
         composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۳")
-            .performScrollTo().assertIsDisplayed()
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertHeightIsAtLeast(48.dp)
     }
 
     @Test
