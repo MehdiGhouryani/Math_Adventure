@@ -2916,4 +2916,45 @@ class DomainActivityBoardsTest {
             .performClick()
         composeRule.runOnIdle { assertEquals(3, answer) }
     }
+
+    @Test
+    fun activityPromptRendererScopesRememberedBoardStateToActivityIdentity() {
+        composeRule.setContent {
+            var activeActivityId by remember { mutableStateOf("activity-a") }
+            MaterialTheme {
+                Surface(Modifier.width(360.dp)) {
+                    Column {
+                        Button(onClick = { activeActivityId = "activity-b" }) {
+                            Text("فعالیت بعدی")
+                        }
+                        ActivityPromptRenderer(
+                            stateKey = activeActivityId,
+                            prompt = ActivityPrompt.NumberBonds(
+                                7,
+                                "همهٔ جفت‌عددهایی را بساز که با هم هفت می‌شوند.",
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = {},
+                            onSubmitChoice = {},
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("انتقال یک مهره به سمت چپ").performClick()
+        composeRule.onNodeWithText("۱ + ۶ = ۷").assertExists()
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۲ از ۸").assertExists()
+
+        composeRule.onNodeWithText("فعالیت بعدی").performClick()
+        composeRule.onNodeWithText("۰ + ۷ = ۷").assertExists()
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۱ از ۸").assertExists()
+    }
+
 }

@@ -327,6 +327,7 @@ internal fun PilotActivityScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                     ) {
                         ActivityPromptRenderer(
+                            stateKey = task.activityId,
                             prompt = task.prompt,
                             currentTappedIds = state.currentTappedIds,
                             isCurrentCorrect = state.isCurrentCorrect,
