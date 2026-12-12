@@ -52,9 +52,17 @@ if (
     or '"الگو را با قطعه‌ها بساز"' not in render
 ):
     errors.append('pattern visual cue must distinguish continuation from repeating-unit construction')
-for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'PATH', 'ADD', 'REMOVE'):
+for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'ADD', 'REMOVE'):
     if f'PromptCueKind.{cue_kind}' not in render or f'PromptCueKind.{cue_kind}' not in illustrations:
         errors.append(f'vector cue kind is not wired: {cue_kind}')
+number_path=(ui/'activities/NumberPathActivityRenderer.kt').read_text(encoding='utf-8')
+if (
+    'Text("روی عدد درست در مسیر بزن"' not in number_path
+    or 'Text("کدام عدد $relationLabel ${shownNumber.toPersianDigits()} است؟"' not in number_path
+):
+    errors.append('NumberPathBoard must own one concise cue and the child-facing question')
+if 'PromptVisualCue(PromptCueKind.PATH' in render:
+    errors.append('number-neighbor question must not be duplicated above its board')
 if 'PromptVisualCue(symbol: String' in render or any(symbol in render for symbol in ('👆', '👀', '🔁', '🧩', '⚖️', '🔷', '👣', '➕', '➖')):
     errors.append('emoji-based activity prompt cues remain in the renderer')
 if 'showPromptText = !visualFirst' not in render:
