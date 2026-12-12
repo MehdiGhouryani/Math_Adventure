@@ -724,3 +724,10 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Pause/resume saveable state uses the same owner dimensions: activity, review mode, session, pack and content release. It cannot remain paused accidentally when switching between those contexts.
 - Expanded the existing Compose regression to reuse the same activity ID across review mode and a new session, then switch activities; each owner must start with a clean board.
 - No instrumentation test count increase, Room migration, content change or Attempt semantics change.
+
+
+## Pause/resume TalkBack language consistency
+
+- Corrected the pause/resume control's content descriptions from technical «فعالیت» wording to «مکث بازی» and «ادامهٔ بازی», matching the visible pause panel and resume CTA.
+- Added a Compose regression that toggles both directions and verifies the accessible label changes with the control state.
+- The instrumentation exact-count guard increases from 212 to 213; no interaction, progress, persistence or curriculum behavior changes.

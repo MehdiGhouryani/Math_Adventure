@@ -52,7 +52,7 @@ def main() -> None:
         fail("ViewModel must not apply late persistence results to a different screen")
     if "staleInteractionDraftOwnerCannotWriteIntoTheCurrentReviewActivity" not in test:
         fail("missing stale renderer callback persistence regression")
-    if "EXPECTED_TEST_COUNT=212" not in runner:
+    if "EXPECTED_TEST_COUNT=213" not in runner:
         fail("emulator runner must include the stale interaction-draft owner regression")
 
     print("PASS: interaction draft writes are scoped to the originating activity and session")

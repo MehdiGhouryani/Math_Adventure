@@ -77,8 +77,8 @@ def main() -> None:
             fail("missing late-loaded Room draft restoration regression: " + token)
     if "restoredSelections.indexOfFirst { it == null }" not in story_board:
         fail("story board must resume at the first unfilled frame")
-    if "EXPECTED_TEST_COUNT=212" not in runner:
-        fail("emulator runner must expect all five interaction-state regression additions")
+    if "EXPECTED_TEST_COUNT=213" not in runner:
+        fail("emulator runner must expect all six interaction-state and accessibility regression additions")
 
     print("PASS: renderer and pause state are scoped to the complete activity/session owner")
 

@@ -554,7 +554,7 @@ internal fun PauseResumeControls(isPaused: Boolean, onToggle: () -> Unit) {
     TextButton(
         onClick = onToggle,
         modifier = Modifier.size(48.dp).semantics {
-            contentDescription = if (isPaused) "ادامهٔ فعالیت" else "مکث فعالیت"
+            contentDescription = if (isPaused) "ادامهٔ بازی" else "مکث بازی"
         },
     ) {
         Text(if (isPaused) "▶" else "Ⅱ", fontSize = 20.sp)

@@ -414,9 +414,12 @@ for token in ("PairingEngine", "TallyEngine", "moveBetweenGroups", "moveToCombin
     if token not in interactive_engine:
         raise SystemExit(f"FAIL: interactive Domain engine is missing {token}")
 ui_boards_test = read("android/app/src/androidTest/java/com/mathadventure/app/ui/DomainActivityBoardsTest.kt")
-for token in ("pairingBoardCreatesUniquePairs", "tallyGridAllowsCountEditing", "combineBoardSupportsMoving", "removalBoardSupportsUndoRestoreAndReset", "geometryFeatureSelectionIsTapAccessible", "multiItemDataSortingBoardMovesItemsByTap"):
+for token in ("pauseResumeControlUsesChildFriendlyGameLanguageForTalkBack", "pairingBoardCreatesUniquePairs", "tallyGridAllowsCountEditing", "combineBoardSupportsMoving", "removalBoardSupportsUndoRestoreAndReset", "geometryFeatureSelectionIsTapAccessible", "multiItemDataSortingBoardMovesItemsByTap"):
     if token not in ui_boards_test:
         raise SystemExit(f"FAIL: Compose interaction test is missing {token}")
+pause_controls = read("android/app/src/main/java/com/mathadventure/app/ui/LessonExperienceComponents.kt")
+if 'contentDescription = if (isPaused) "ادامهٔ بازی" else "مکث بازی"' not in pause_controls:
+    raise SystemExit("FAIL: pause/resume TalkBack labels must use the same child-facing game wording")
 pilot_ui = read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt")
 pause_screen = pilot_ui
 if 'PrimaryAction("ادامهٔ بازی", onClick = { isPaused = false; onPauseStateChanged(false) })' not in pause_screen:

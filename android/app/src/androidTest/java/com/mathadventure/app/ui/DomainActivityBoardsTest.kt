@@ -3013,4 +3013,26 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۱ از ۸").assertExists()
     }
 
+
+    @Test
+    fun pauseResumeControlUsesChildFriendlyGameLanguageForTalkBack() {
+        var isPaused by mutableStateOf(false)
+        composeRule.setContent {
+            MaterialTheme {
+                PauseResumeControls(
+                    isPaused = isPaused,
+                    onToggle = { isPaused = !isPaused },
+                )
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("مکث بازی")
+            .assertExists()
+            .performClick()
+        composeRule.onNodeWithContentDescription("ادامهٔ بازی")
+            .assertExists()
+            .performClick()
+        composeRule.onNodeWithContentDescription("مکث بازی").assertExists()
+    }
+
 }
