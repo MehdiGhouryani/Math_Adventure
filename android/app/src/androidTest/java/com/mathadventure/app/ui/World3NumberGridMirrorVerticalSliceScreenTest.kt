@@ -6,6 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -46,6 +48,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithText("برای دیدن همهٔ خانه‌ها، شبکه را به چپ و راست بکش.")
             .assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("شبکهٔ تقارن").assert(hasScrollAction())
         composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۳")
             .performScrollTo()
             .assertIsDisplayed()
