@@ -1032,3 +1032,9 @@
 - Retry now refreshes the current draft timestamp, and the existing persistence instrumentation test covers retry, reset, process recreation, and the next partial selection.
 - The existing test method was extended; the instrumentation suite remains at 204 tests.
 
+## 2026-12-12 — Make review-mode retry restoration consistent
+
+- Added persisted review-draft timestamps and compare them with the latest review attempt.
+- Review retry now clears the stale result marker while hint-only updates retain incorrect feedback.
+- Empty retry markers are preserved when an unresolved incorrect review attempt exists; review data remains isolated from the main session.
+

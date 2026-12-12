@@ -916,8 +916,21 @@ class PilotProgressPersistenceTest {
             hintsUsed = 1,
             lastHintTextFa = "راهنمای مرور",
         )
+        val previousReviewAttempt = requireNotNull(repository.getLatestReviewAttempt("pilot-test", "release-001", task.activityId))
         assertEquals(1, repository.getReviewAttemptCount("pilot-test", "release-001", task.activityId))
-        assertEquals(EvaluationResult.INCORRECT, repository.getLatestReviewAttempt("pilot-test", "release-001", task.activityId)?.result)
+        assertEquals(EvaluationResult.INCORRECT, previousReviewAttempt.result)
+        repository.saveReviewDraft(
+            packId = "pilot-test",
+            contentReleaseId = "release-001",
+            task = task,
+            selectedObjectIds = emptyList(),
+            lastEvaluationResult = null,
+            hintsUsed = 1,
+            lastHintTextFa = "راهنمای مرور",
+        )
+        val retryDraft = repository.getReviewDraft("pilot-test", "release-001", task)
+        assertEquals(null, retryDraft.lastEvaluationResult)
+        assertTrue(requireNotNull(retryDraft.updatedAtEpochMillis) > previousReviewAttempt.submittedAtEpochMillis)
         assertEquals(0, repository.getAttemptCount(session.sessionId))
         assertTrue(repository.getCompletedActivityIds(session.sessionId).isEmpty())
         val afterReview = repository.startOrResume("pilot-test", "release-001", "1.0", activityIds)

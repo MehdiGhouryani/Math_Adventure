@@ -48,6 +48,7 @@ internal class PilotReviewRepository(
             hintsUsed = hints,
             lastHintTextFa = row.lastHintTextFa.takeIf { hints > 0 },
             interactionDraftJson = row.stateJson.takeIf { row.draftType in ProgressDraftContract.INTERACTION_DRAFT_TYPES },
+            updatedAtEpochMillis = row.updatedAtEpochMillis,
         )
     }
 
@@ -70,6 +71,13 @@ internal class PilotReviewRepository(
         require(selectedObjectIds.all(String::isNotBlank) && selectedObjectIds.distinct().size == selectedObjectIds.size)
         require(validIds.toSet().containsAll(selectedObjectIds)) { "Review draft contains an unknown object ID" }
         val existing = dao.getReviewDraft(packId, contentReleaseId, task.activityId)
+        val previousAttempt = dao.getLatestReviewAttempt(packId, contentReleaseId, task.activityId)
+        val timestamp = maxOf(
+            now(),
+            (existing?.updatedAtEpochMillis ?: 0L) + 1L,
+            (previousAttempt?.submittedAtEpochMillis ?: 0L) + 1L,
+        )
+        val hasUnresolvedIncorrectAttempt = previousAttempt?.evaluationResult == EvaluationResult.INCORRECT.name
         val countSequence = task.prompt.tapSequenceObjectIds() != null
         val existingInteraction = existing?.takeIf { it.draftType in ProgressDraftContract.INTERACTION_DRAFT_TYPES }
         val draftType = when {
@@ -84,7 +92,9 @@ internal class PilotReviewRepository(
         }
         require(stateJson.length <= ProgressDraftContract.MAX_JSON_LENGTH) { "Review draft is too large" }
 
-        if (selectedObjectIds.isEmpty() && lastEvaluationResult == null && hintsUsed == 0 && lastHintTextFa == null && existingInteraction == null) {
+        if (selectedObjectIds.isEmpty() && lastEvaluationResult == null && hintsUsed == 0 && lastHintTextFa == null &&
+            existingInteraction == null && !hasUnresolvedIncorrectAttempt
+        ) {
             dao.deleteReviewDraft(packId, contentReleaseId, task.activityId)
         } else {
             dao.upsertReviewDraft(
@@ -97,7 +107,7 @@ internal class PilotReviewRepository(
                     lastEvaluationResult = lastEvaluationResult?.name,
                     hintsUsed = hintsUsed,
                     lastHintTextFa = lastHintTextFa,
-                    updatedAtEpochMillis = now(),
+                    updatedAtEpochMillis = timestamp,
                 ),
             )
         }
@@ -115,9 +125,16 @@ internal class PilotReviewRepository(
         require(draftType in ProgressDraftContract.INTERACTION_DRAFT_TYPES) { "Unknown review interaction draft type" }
         require(compactState.length <= ProgressDraftContract.MAX_JSON_LENGTH) { "Review interaction draft is too large" }
         val existing = dao.getReviewDraft(packId, contentReleaseId, task.activityId)
+        val previousAttempt = dao.getLatestReviewAttempt(packId, contentReleaseId, task.activityId)
+        val timestamp = maxOf(
+            now(),
+            (existing?.updatedAtEpochMillis ?: 0L) + 1L,
+            (previousAttempt?.submittedAtEpochMillis ?: 0L) + 1L,
+        )
         val hints = existing?.hintsUsed ?: 0
         val lastHint = existing?.lastHintTextFa
-        if (compactState.isBlank() && hints == 0 && lastHint == null) {
+        val hasUnresolvedIncorrectAttempt = previousAttempt?.evaluationResult == EvaluationResult.INCORRECT.name
+        if (compactState.isBlank() && hints == 0 && lastHint == null && !hasUnresolvedIncorrectAttempt) {
             dao.deleteReviewDraft(packId, contentReleaseId, task.activityId)
         } else {
             dao.upsertReviewDraft(
@@ -127,10 +144,10 @@ internal class PilotReviewRepository(
                     activityId = task.activityId,
                     draftType = if (compactState.isBlank()) ProgressDraftContract.REVIEW_STATE else draftType,
                     stateJson = if (compactState.isBlank()) JSONArray().toString() else compactState,
-                    lastEvaluationResult = existing?.lastEvaluationResult,
+                    lastEvaluationResult = null,
                     hintsUsed = hints,
                     lastHintTextFa = lastHint,
-                    updatedAtEpochMillis = now(),
+                    updatedAtEpochMillis = timestamp,
                 ),
             )
         }

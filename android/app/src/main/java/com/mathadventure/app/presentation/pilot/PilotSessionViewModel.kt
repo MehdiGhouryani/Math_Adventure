@@ -324,7 +324,12 @@ class PilotSessionViewModel(
             progressRepository.getReviewDraft(pack.packId, pack.contentReleaseId, task) to
                 progressRepository.getLatestReviewAttempt(pack.packId, pack.contentReleaseId, task.activityId)
         }
-        val previousFeedback = previousAttempt
+        val retryStartedAfterPreviousAttempt = previousAttempt != null &&
+            draft.updatedAtEpochMillis != null &&
+            draft.updatedAtEpochMillis > previousAttempt.submittedAtEpochMillis &&
+            draft.lastEvaluationResult == null
+        val activeAttempt = previousAttempt?.takeUnless { retryStartedAfterPreviousAttempt }
+        val previousFeedback = activeAttempt
             ?.takeIf { it.result == EvaluationResult.INCORRECT }
             ?.let { FeedbackEngine.create(task, it) }
         _uiState.update {
@@ -335,12 +340,18 @@ class PilotSessionViewModel(
                 currentHint = draft.lastHintTextFa,
                 currentInteractionDraftJson = draft.interactionDraftJson,
                 currentFeedback = previousFeedback,
-                currentEvaluation = draft.lastEvaluationResult ?: previousAttempt?.result?.takeIf { result -> result == EvaluationResult.INCORRECT },
+                currentEvaluation = if (retryStartedAfterPreviousAttempt) null
+                    else draft.lastEvaluationResult ?: activeAttempt?.result?.takeIf { result -> result == EvaluationResult.INCORRECT },
                 // A stored correct answer never auto-completes a new, child-started review.
                 isCurrentCorrect = false,
-                interactionStatus = when (draft.lastEvaluationResult) {
-                    EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
-                    else -> if (draft.interactionDraftJson.isNullOrBlank() && draft.selectedObjectIds.isEmpty()) ActivityInteractionStatus.INITIAL else ActivityInteractionStatus.IN_PROGRESS
+                interactionStatus = when {
+                    draft.lastEvaluationResult == EvaluationResult.INCORRECT && !retryStartedAfterPreviousAttempt ->
+                        ActivityInteractionStatus.INCORRECT
+                    retryStartedAfterPreviousAttempt && draft.interactionDraftJson.isNullOrBlank() && draft.selectedObjectIds.isEmpty() ->
+                        ActivityInteractionStatus.RETRY_AVAILABLE
+                    retryStartedAfterPreviousAttempt || !draft.interactionDraftJson.isNullOrBlank() || draft.selectedObjectIds.isNotEmpty() ->
+                        ActivityInteractionStatus.IN_PROGRESS
+                    else -> ActivityInteractionStatus.INITIAL
                 },
                 errorMessage = null,
             )
@@ -798,8 +809,37 @@ class PilotSessionViewModel(
 
         // Persist the retry boundary with the existing draft row. This makes the dismissal
         // survive Room observation and process recreation without adding a schema column.
-        if (current.isReviewMode) return
         val task = current.currentActivity ?: return
+        if (current.isReviewMode) {
+            val pack = current.pack ?: return
+            val reviewLock = if (task.prompt.tapSequenceObjectIds() != null) tapMutex else interactionDraftMutex
+            viewModelScope.launch {
+                reviewLock.withLock {
+                    val latest = _uiState.value
+                    if (latest.reviewActivityId != task.activityId) return@withLock
+                    runCatching {
+                        withContext(Dispatchers.IO) {
+                            progressRepository.saveReviewDraft(
+                                packId = pack.packId,
+                                contentReleaseId = pack.contentReleaseId,
+                                task = task,
+                                selectedObjectIds = latest.currentTappedIds,
+                                lastEvaluationResult = null,
+                                hintsUsed = latest.currentHintsUsed,
+                                lastHintTextFa = latest.currentHint,
+                            )
+                        }
+                    }.onFailure { error ->
+                        _uiState.update { state ->
+                            if (state.reviewActivityId == task.activityId) {
+                                state.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
+                            } else state
+                        }
+                    }
+                }
+            }
+            return
+        }
         val session = current.latestSession ?: return
         val tapSequenceIds = task.prompt.tapSequenceObjectIds()
         if (tapSequenceIds != null) {

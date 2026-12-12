@@ -23,6 +23,7 @@ data class ReviewDraftState(
     val hintsUsed: Int = 0,
     val lastHintTextFa: String? = null,
     val interactionDraftJson: String? = null,
+    val updatedAtEpochMillis: Long? = null,
 )
 
 
