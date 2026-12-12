@@ -819,20 +819,29 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("۰ از ۲ خانهٔ آینه‌ای انتخاب شد").assertExists()
     }
 
+
     @Test
-    fun geometryFeatureSelectionIsTapAccessibleAndOrderIndependent() {
+    fun geometryFeatureSelectionIsTapAccessibleAndOrderIndependentThroughRenderer() {
         var answer: String? = null
         composeRule.setContent {
             MaterialTheme {
                 Surface {
-                    ShapeQuestionBoard(
-                        shapeId = "triangle",
-                        questionMode = "corners",
-                        answerOptions = listOf("3"),
-                        enabled = true,
-                        initialDraft = null,
-                        onDraftChanged = {},
-                        onSelect = { answer = it },
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.ShapeQuestion(
+                            shapeId = "triangle",
+                            questionMode = "corners",
+                            answerOptions = listOf("3"),
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { answer = it },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
                     )
                 }
             }
@@ -844,20 +853,29 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("ثبت تعداد").performClick()
         composeRule.runOnIdle { assertEquals("3", answer) }
     }
+
     @Test
-    fun matchstickCountingUsesAccessibleTapTargetsAndSubmitsThreeRods() {
+    fun matchstickCountingUsesAccessibleTapTargetsAndSubmitsThreeRodsThroughRenderer() {
         var answer: String? = null
         composeRule.setContent {
             MaterialTheme {
                 Surface {
-                    ShapeQuestionBoard(
-                        shapeId = "triangle",
-                        questionMode = "rods",
-                        answerOptions = listOf("2", "3", "4"),
-                        enabled = true,
-                        initialDraft = null,
-                        onDraftChanged = {},
-                        onSelect = { answer = it },
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.ShapeQuestion(
+                            shapeId = "triangle",
+                            questionMode = "rods",
+                            answerOptions = listOf("2", "3", "4"),
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { answer = it },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
                     )
                 }
             }
@@ -871,19 +889,27 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun edgeCountingUsesAccessibleTapTargetsAndSubmitsFourEdges() {
+    fun edgeCountingUsesAccessibleTapTargetsAndSubmitsFourEdgesThroughRenderer() {
         var answer: String? = null
         composeRule.setContent {
             MaterialTheme {
                 Surface {
-                    ShapeQuestionBoard(
-                        shapeId = "rectangle",
-                        questionMode = "edges",
-                        answerOptions = listOf("3", "4", "5"),
-                        enabled = true,
-                        initialDraft = null,
-                        onDraftChanged = {},
-                        onSelect = { answer = it },
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.ShapeQuestion(
+                            shapeId = "rectangle",
+                            questionMode = "edges",
+                            answerOptions = listOf("3", "4", "5"),
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { answer = it },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
                     )
                 }
             }
@@ -898,7 +924,7 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun multiItemDataSortingBoardMovesItemsByTapAndEmitsAssignments() {
+    fun multiItemDataSortingBoardMovesItemsByTapAndEmitsAssignmentsThroughRenderer() {
         val items = listOf(
             SortItem("leaf_1", "leaf.token", "برگ سبز", "leaves", "🍃"),
             SortItem("bird_1", "token.default", "پرندهٔ باغ", "animals", "🐦"),
@@ -915,16 +941,24 @@ class DomainActivityBoardsTest {
             MaterialTheme {
                 Surface {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                        CategorySortingBoard(
-                            itemAssetId = "leaf.token",
-                            itemLabelFa = "اشیای باغ",
-                            questionFa = "هر شیء را در دستهٔ مناسب بگذار.",
-                            categories = categories.map { it.categoryId to it.labelFa },
-                            items = items,
-                            enabled = true,
-                            initialDraft = null,
-                            onDraftChanged = { latestDraft = it },
-                            onSelect = { submitted = it },
+                        ActivityPromptRenderer(
+                            prompt = ActivityPrompt.CategorySort(
+                                itemAssetId = "leaf.token",
+                                itemLabelFa = "اشیای باغ",
+                                questionFa = "هر شیء را در دستهٔ مناسب بگذار.",
+                                categories = categories,
+                                items = items,
+                            ),
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = {},
+                            onSubmitChoice = { submitted = it },
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = null,
+                            onInteractionDraftChanged = { latestDraft = it },
+                            visualFirst = false,
                         )
                     }
                 }
@@ -963,7 +997,6 @@ class DomainActivityBoardsTest {
             )
         }
     }
-
     @Test
     fun patternLanguageStageShowsPersianChoiceLabelsAndReturnsStableAnswerId() {
         var answer: String? = null
@@ -2465,30 +2498,39 @@ class DomainActivityBoardsTest {
     }
 
 
+
     @Test
-    fun greaterAndLessComparisonSymbolsExposeReadableAccessibleChoices() {
-        var answer: String? = null
+    fun numberNeighborPromptRoutesToAccessibleNumberPathBoard() {
+        var answer: Int? = null
         composeRule.setContent {
             MaterialTheme {
                 Surface {
-                    StoryChoiceBoard(
-                        storyFa = "روی کارت اول عدد ۵ و روی کارت دوم عدد ۳ نوشته شده است.",
-                        questionFa = "کدام نشانه بزرگ‌تر بودن عدد سمت چپ را نشان می‌دهد؟",
-                        options = listOf(
-                            StoryChoiceOption("greater", "۵ از ۳ بزرگ‌تر است", "greater_than"),
-                            StoryChoiceOption("less", "۳ از ۵ کوچک‌تر است", "less_than"),
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.NumberNeighbor(
+                            shownNumber = 4,
+                            relation = com.mathadventure.app.core.learning.NumberRelation.BEFORE,
+                            answerOptions = listOf(3, 5),
                         ),
-                        enabled = true,
-                        onSelect = { answer = it },
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = false,
+                        onTapObject = {},
+                        onSubmitNumber = { answer = it },
+                        onSubmitChoice = {},
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = false,
                     )
                 }
             }
         }
 
-        composeRule.onNodeWithText("۵ از ۳ بزرگ‌تر است").assertExists().performClick()
-        composeRule.onNodeWithContentDescription(">، ۵ از ۳ بزرگ‌تر است").assertExists()
-        composeRule.onNodeWithContentDescription("<، ۳ از ۵ کوچک‌تر است").assertExists()
-        composeRule.runOnIdle { assertEquals("greater", answer) }
+        composeRule.onNodeWithText("کدام عدد یکی قبل از ۴ است؟").assertExists()
+        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+            .assertExists()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(3, answer) }
     }
-
 }

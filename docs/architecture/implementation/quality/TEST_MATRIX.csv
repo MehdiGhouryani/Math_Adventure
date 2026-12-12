@@ -17,7 +17,7 @@ Room,Content release,Start new contentReleaseId,Old session is not resumed,Andro
 Room,Guard,Submit stale activity after advancing,Write is rejected,Android instrumentation,P0,Test source added; not executed
 Room,Evidence,Correct and incorrect attempts in local storage,Evidence aggregate matches attempts; no mastery field,Android instrumentation,P0,Test source added; not executed
 UI,Renderer,Count sequence interaction,No duplicate taps; reset and complete work,Compose UI test,P0,Pending
-UI,Renderer,All choice-based renderers,"Tap option, feedback, hint, retry and next work",Compose UI test,P0,Pending
+UI,Renderer,Choice and feature prompt routes,"Renderer integration tests exercise Pattern construction, StoryChoice, CategorySort, ShapeQuestion and NumberNeighbor; selection, draft and submission callbacks are asserted. Feedback/strategy/retry/next remain covered by separate component tests.",Compose UI + Android instrumentation,P0,"Partial: production ActivityPromptRenderer integration paths are now exercised; full 204-test Emulator execution pending"
 UI,Navigation,Home -> Pilot -> Completion -> Home,Back stack and session state remain consistent,Compose UI test,P0,Pending
 UI,Accessibility,Home at 320dp RTL and 2.0x font scale,Start / curriculum / review actions remain reachable; navigation targets are at least 48dp; decorative sparkle is absent from merged TalkBack semantics,Compose UI + Android instrumentation,P0,Test added in `homeNavigationActionsRemainReachableAt320RtlAndDoubleFontScale`; Android build and test compilation passed on 31e893; latest semantic fix pending CI
 Accessibility,RTL,Persian text + numeric expressions,No reversed arithmetic or clipped text,Device visual test,P0,Pending

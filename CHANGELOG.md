@@ -998,3 +998,10 @@
 - Android main [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) **PASS** on SHA `78d853e...`: Lint, Android test compilation, debug/release APKs, SHA-256, upload and Room KSP succeeded; Emulator instrumentation is still running.
 - Contracts [Run 48923732592](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732592) **PASS** on SHA `0b1efb4...`; Android [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) has passed Domain JUnit and Lint; compile/APK remains in progress.
 - The earlier Emulator run [48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670) had five UI failures before the nested-scroll fix; no new Emulator PASS is claimed yet.
+
+## 2026-12-12 — Exercise choice/feature prompt production renderer paths
+
+- Promoted existing Compose board tests to exercise the production `ActivityPromptRenderer` path for shape feature/edge/rod counting, multi-item category sorting, and number-neighbor navigation.
+- Assertions now cover renderer callback routing for selected answers and serialized/restored sorting drafts.
+- Kept the instrumentation suite at exactly 204 tests; no tests were added, removed, or skipped.
+- Updated the quality matrix to mark choice/feature renderer integration as partial pending full Emulator execution; feedback strategy, retry and next-action component checks remain separately covered.

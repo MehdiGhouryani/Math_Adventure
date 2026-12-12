@@ -549,3 +549,10 @@
 - Contracts [Run 48923063677](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063677) روی SHA `78d853e...` **PASS** شد. Android main روی همین SHA **PASS** شد و Emulator [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) در حال اجرای ۲۰۴ تست است.
 - اصلاح لمس ۴۸dp صفحهٔ ۹۰ در SHA `0b1efb4...` با Contracts [Run 48923732592](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732592) **PASS** شد؛ Android [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) تا این snapshot، Domain JUnit و Lint را PASS کرده و در مرحلهٔ compile/APK است.
 - Emulator قبلی روی SHA `ee90e9b...` پنج failure داشت؛ این نتیجه قبل از اصلاح nested scrolling ثبت شد. نتیجهٔ جدید باید جداگانه بررسی شود؛ PASS نهایی Emulator هنوز ادعا نمی‌شود.
+
+## 35. تکمیل تست مسیرهای انتخابی Renderer — ۱۲ دسامبر ۲۰۲۶
+
+- تست‌های موجود `DomainActivityBoardsTest` از فراخوانی مستقیم Board به مسیر واقعی `ActivityPromptRenderer` ارتقا یافتند: ShapeQuestion (گوشه/میله/لبه)، CategorySort چندشیء و NumberNeighbor.
+- تست‌ها اکنون callbackهای واقعی renderer را assert می‌کنند: پاسخ عددی، پاسخ انتخابی، ذخیرهٔ Draft و بازسازی assignmentها. تست‌های StoryChoice و Pattern construction از قبل مسیر Renderer را پوشش می‌دادند.
+- تعداد تست‌های instrumentation تغییر نکرده و همچنان ۲۰۴ است؛ هیچ تستی skip یا حذف نشده. ردیف ماتریس کیفیت از Pending به Partial تغییر کرد؛ اجرای کامل روی Emulator هنوز گیت نهایی است.
+- این تغییرات قرارداد پاسخ، محتوای Pilot Pack، Room، Progress و Resume را تغییر نمی‌دهند.
