@@ -146,6 +146,7 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
+        composeRule.onNodeWithText("محور تقارن").performScrollTo()
         composeRule.onNodeWithContentDescription("محور تقارن").assertIsDisplayed()
         composeRule.onNodeWithText("محور عمودی در این پیش‌نمایش فرض طراحی اولیه است و هنوز با PDF رسمی تطبیق نشده است.")
             .performScrollTo().assertIsDisplayed()
@@ -179,6 +180,7 @@ class World3Section14RemainingVerticalSlicesTest {
         )
         expectedByTask.forEachIndexed { index, cells ->
             composeRule.onNodeWithText("مرحلهٔ ${(index + 3).toPersianDigits()} از ۷").assertIsDisplayed()
+            composeRule.onNodeWithText("محور تقارن").performScrollTo()
             cells.forEach { coordinates ->
                 composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، $coordinates").performScrollTo().performClick()
             }

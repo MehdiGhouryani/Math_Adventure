@@ -105,6 +105,7 @@ class World3NumberNineVerticalSliceScreenTest {
         composeRule.onNodeWithText("به نشانه‌های برگ‌های شمرده‌شده نگاه کن؛ هر برگ باید دقیقاً یک‌بار لمس شود.")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").assertIsNotEnabled()
+        composeRule.onNodeWithText("۰ از ۹ برگ بررسی شده").performScrollTo()
         composeRule.onNodeWithContentDescription("برگ شماره ۱").performScrollTo().performClick()
         composeRule.onNodeWithText("۱ از ۹ برگ بررسی شده").performScrollTo().assertIsDisplayed()
 

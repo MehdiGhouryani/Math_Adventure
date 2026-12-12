@@ -149,15 +149,15 @@ internal fun ActivityPromptRenderer(
                         onSelect = onTapObject,
                     )
                     else -> {
-                        val rowCount = (prompt.objectIds.size + 1) / 2
-                        val gridHeight = rowCount * 88 + (rowCount - 1).coerceAtLeast(0) * 12
-                        LazyVerticalGrid(
-                            columns = GridCells.Fixed(2),
-                            modifier = Modifier.fillMaxWidth().height(gridHeight.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        // The lesson scaffold already owns vertical scrolling. Keep this fixed-count
+                        // board non-scrollable so a nested LazyGrid cannot trap taps outside the viewport.
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            maxItemsInEachRow = 2,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            itemsIndexed(prompt.objectIds) { index, objectId ->
+                            prompt.objectIds.forEachIndexed { index, objectId ->
                                 CountSequenceObject(
                                     index = index,
                                     objectId = objectId,

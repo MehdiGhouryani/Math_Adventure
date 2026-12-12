@@ -158,6 +158,9 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
     }
 
     private fun selectExpectedCells(vararg descriptions: String) {
+        // The cell grid scrolls horizontally inside the lesson's vertical scroller.
+        // Bring the outer lesson to the board first; cell-level scrolling then handles X only.
+        composeRule.onNodeWithText("محور تقارن").performScrollTo()
         descriptions.forEach { description ->
             composeRule.onNodeWithContentDescription(description).performScrollTo().performClick()
         }
