@@ -546,7 +546,6 @@ internal fun MathAdventureNavigation() {
                 correctCount = session?.correctCount ?: 0,
                 activityCount = uiState.activities.size,
                 learningTrail = uiState.learningTrail,
-                evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
                 onRestart = {
                     introLessonId = uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
                     navController.navigate(AppRoute.LESSON_INTRO) {
