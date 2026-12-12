@@ -340,6 +340,7 @@ internal fun PilotActivityScreen(
                             onInteractionDraftChanged = onSaveInteractionDraft,
                             visualFirst = isVisualFirstStage,
                             onSubmitTrace = onSubmitTrace,
+                            activityId = task.activityId,
                         )
                     }
                 }
