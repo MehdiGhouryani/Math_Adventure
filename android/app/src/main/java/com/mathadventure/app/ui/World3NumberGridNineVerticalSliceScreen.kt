@@ -279,26 +279,27 @@ private fun NumberGridActivityStage(
         style = MaterialTheme.typography.labelMedium,
         textAlign = TextAlign.Center,
     )
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.NumberGridComplete(
-            cells = task.cells,
-            targetCellIndex = task.targetCellIndex,
-            questionFa = task.questionFa,
-            answerOptions = (1..9).toList(),
-            visualMode = "sudoku_3x3",
-        ),
-        currentTappedIds = emptyList(),
-        isCurrentCorrect = answer == task.expectedNumber,
-        onTapObject = {},
-        onSubmitNumber = onSelect,
-        onSubmitChoice = {},
-        onResetCount = {},
-        onUndoCount = {},
-        interactionDraft = null,
-        onInteractionDraftChanged = {},
-        visualFirst = true,
-        activityId = task.activityId,
-    )
+    ActivityPromptStateScope(task.activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.NumberGridComplete(
+                cells = task.cells,
+                targetCellIndex = task.targetCellIndex,
+                questionFa = task.questionFa,
+                answerOptions = (1..9).toList(),
+                visualMode = "sudoku_3x3",
+            ),
+            currentTappedIds = emptyList(),
+            isCurrentCorrect = answer == task.expectedNumber,
+            onTapObject = {},
+            onSubmitNumber = onSelect,
+            onSubmitChoice = {},
+            onResetCount = {},
+            onUndoCount = {},
+            interactionDraft = null,
+            onInteractionDraftChanged = {},
+            visualFirst = true,
+        )
+    }
     when {
         answer == task.expectedNumber -> FeedbackNotice(
             "درست است؛ پاسخ با ردیف، ستون و مربع ۳×۳ سازگار است.",
