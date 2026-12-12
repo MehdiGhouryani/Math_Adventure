@@ -2,9 +2,12 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -27,8 +30,10 @@ class World3VerticalSymmetryVerticalSliceScreenTest {
     fun page89UsesVerticalCenterAxisAndRequiresOfflinePaperFold() {
         composeRule.setContent {
             MaterialTheme {
-                Surface(Modifier.width(320.dp)) {
-                    World3VerticalSymmetryVerticalSliceScreen(onExit = {})
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Surface(Modifier.width(320.dp)) {
+                        World3VerticalSymmetryVerticalSliceScreen(onExit = {})
+                    }
                 }
             }
         }

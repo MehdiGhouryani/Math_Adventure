@@ -91,12 +91,12 @@ internal fun SymmetryBoard(
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Box(modifier = Modifier.width(gridWidth)) {
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    Box(modifier = Modifier.width(gridWidth)) {
                         Column(verticalArrangement = Arrangement.spacedBy(cellGap)) {
                             repeat(rows) { row ->
                                 Row(horizontalArrangement = Arrangement.spacedBy(cellGap)) {
