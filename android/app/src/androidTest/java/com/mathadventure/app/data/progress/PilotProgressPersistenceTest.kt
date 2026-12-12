@@ -573,6 +573,8 @@ class PilotProgressPersistenceTest {
         database = afterResetDb
         val afterResetViewModel = PilotSessionViewModel(contentRepository, PilotProgressRepository(afterResetDb))
         val afterResetStore = ViewModelStore().apply { put("pilot-resume-after-retry-reset", afterResetViewModel) }
+        var partialRetryTimestamp = 0L
+        var firstRetryObject = ""
         try {
             withTimeout(10_000) { afterResetViewModel.uiState.first { !it.isLoading } }
             afterResetViewModel.startOrResume()
@@ -582,7 +584,7 @@ class PilotProgressPersistenceTest {
             assertEquals(null, afterReset.currentEvaluation)
             assertEquals(ActivityInteractionStatus.RETRY_AVAILABLE, afterReset.interactionStatus)
 
-            val firstRetryObject = prompt.objectIds.first()
+            firstRetryObject = prompt.objectIds.first()
             afterResetViewModel.tapCountObject(firstRetryObject)
             val retried = withTimeout(10_000) {
                 afterResetViewModel.uiState.first {
@@ -593,8 +595,26 @@ class PilotProgressPersistenceTest {
             }
             assertEquals(null, retried.currentFeedback)
             assertEquals(null, retried.currentEvaluation)
+            partialRetryTimestamp = requireNotNull(retried.latestSession).updatedAtEpochMillis
         } finally {
             afterResetStore.clear()
+            afterResetDb.close()
+        }
+
+        val partialRetryDb = openDatabase(); database = partialRetryDb
+        val partialRetryViewModel = PilotSessionViewModel(contentRepository, PilotProgressRepository(partialRetryDb))
+        val partialRetryStore = ViewModelStore().apply { put("pilot-resume-after-partial-retry", partialRetryViewModel) }
+        try {
+            withTimeout(10_000) { partialRetryViewModel.uiState.first { !it.isLoading } }
+            partialRetryViewModel.startOrResume()
+            val partialRetry = partialRetryViewModel.uiState.value
+            assertEquals(listOf(firstRetryObject), partialRetry.currentTappedIds)
+            assertEquals(null, partialRetry.currentFeedback)
+            assertEquals(null, partialRetry.currentEvaluation)
+            assertEquals(ActivityInteractionStatus.IN_PROGRESS, partialRetry.interactionStatus)
+            assertTrue(requireNotNull(partialRetry.latestSession).updatedAtEpochMillis >= partialRetryTimestamp)
+        } finally {
+            partialRetryStore.clear()
         }
     }
 
