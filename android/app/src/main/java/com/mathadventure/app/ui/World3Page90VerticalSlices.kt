@@ -146,20 +146,21 @@ private fun NumberBondsActivityStage(
     onDraftChanged: (String) -> Unit, onSubmit: (String) -> Unit, onHint: () -> Unit,
 ) {
     Text("عدد هدف " + task.target.toPersianDigits() + " · تمرین " + taskNumber.toPersianDigits() + " از ۴", Modifier.fillMaxWidth(), color = AdventurePalette.muted, textAlign = TextAlign.Center)
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.NumberBonds(task.target, task.question, "بشقاب چپ", "بشقاب راست"),
-        currentTappedIds = emptyList(),
-        isCurrentCorrect = answer == task.expected,
-        onTapObject = {},
-        onSubmitNumber = {},
-        onSubmitChoice = onSubmit,
-        onResetCount = {},
-        onUndoCount = {},
-        interactionDraft = draft,
-        onInteractionDraftChanged = onDraftChanged,
-        visualFirst = visualFirst,
-        activityId = task.activityId,
-    )
+    ActivityPromptStateScope(task.activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.NumberBonds(task.target, task.question, "بشقاب چپ", "بشقاب راست"),
+            currentTappedIds = emptyList(),
+            isCurrentCorrect = answer == task.expected,
+            onTapObject = {},
+            onSubmitNumber = {},
+            onSubmitChoice = onSubmit,
+            onResetCount = {},
+            onUndoCount = {},
+            interactionDraft = draft,
+            onInteractionDraftChanged = onDraftChanged,
+            visualFirst = visualFirst,
+        )
+    }
     if (answer == task.expected) FeedbackNotice("درست است؛ همهٔ جفت‌ها از صفر تا عدد هدف و به ترتیب ثبت شدند.", success = true)
     else if (answer != null) FeedbackNotice("ردیفی جا افتاده یا جابه‌جا شده است؛ از صفر شروع کن و هر بار یک مهره منتقل کن.", success = false)
     OutlinedButton(onClick = onHint, enabled = answer != task.expected && hintLevel < 2, modifier = Modifier.fillMaxWidth().height(48.dp)) {
@@ -278,20 +279,21 @@ private fun GreenGridActivityStage(
     onDraftChanged: (String) -> Unit, onSubmit: (String) -> Unit, onHint: () -> Unit,
 ) {
     Text("الگو " + taskNumber.toPersianDigits() + " از ۴", Modifier.fillMaxWidth(), color = AdventurePalette.muted, textAlign = TextAlign.Center)
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.GridPatternContinue(task.unit, task.given, task.targetColumns, task.question),
-        currentTappedIds = emptyList(),
-        isCurrentCorrect = answer == task.expected,
-        onTapObject = {},
-        onSubmitNumber = {},
-        onSubmitChoice = onSubmit,
-        onResetCount = {},
-        onUndoCount = {},
-        interactionDraft = draft,
-        onInteractionDraftChanged = onDraftChanged,
-        visualFirst = visualFirst,
-        activityId = task.activityId,
-    )
+    ActivityPromptStateScope(task.activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.GridPatternContinue(task.unit, task.given, task.targetColumns, task.question),
+            currentTappedIds = emptyList(),
+            isCurrentCorrect = answer == task.expected,
+            onTapObject = {},
+            onSubmitNumber = {},
+            onSubmitChoice = onSubmit,
+            onResetCount = {},
+            onUndoCount = {},
+            interactionDraft = draft,
+            onInteractionDraftChanged = onDraftChanged,
+            visualFirst = visualFirst,
+        )
+    }
     if (answer == task.expected) FeedbackNotice("درست است؛ جای خانه‌های سبز را به همان ترتیب ادامه دادی.", success = true)
     else if (answer != null) FeedbackNotice("ترتیب را از ستون اول دوباره بخوان؛ انتخاب‌ها باید از چپ به راست باشند.", success = false)
     OutlinedButton(onClick = onHint, enabled = answer != task.expected && hintLevel < 2, modifier = Modifier.fillMaxWidth().height(48.dp)) {
