@@ -1,21 +1,30 @@
-# آخرین QA و گزارش Build — ۱۰ دسامبر ۲۰۲۶
+# آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
-**آخرین SHA کد UX:** `4db892ff87bbb37201af3daba7853bf3da5cc651`  
-**آخرین SHA تست:** `9721c2dcf97bdef5c92e69fbf3586eb3adbaf7a8`  
-**آخرین SHA guard:** `148d717c4cf972684f696876121e357fdc25da03`
-**آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
-**اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
-**Instrumentation:** دقیقاً ۲۰۴ تست مورد انتظار؛ هیچ تستی حذف یا skip نشده است.
+**آخرین HEAD:** `3d55635d91b4249f56ff33cb7868daf2088aad69`  
+**Instrumentation:** دقیقاً ۲۰۴ تست؛ تعداد تست‌ها ثابت نگه داشته شده است.
 
-| کنترل | وضعیت در آخرین snapshot |
+## Snapshot تأییدشده
+
+| کنترل | وضعیت |
 |---|---|
-| [Contracts — Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237) روی SHA `148d717...` | **PASS**؛ guard متن خنثی گام‌های بدون امتیاز را نیز بررسی کرد. |
-| [Android — Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) روی SHA `148d717...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق؛ Emulator job در حال نصب پکیج‌هاست. |
-| [Android — Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) روی SHA `7cbeab7...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق. Emulator job در اجرای instrumentation است. |
-| [Android — Run 48627525020](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48627525020) روی SHA تست UX قبلی `4dc5009...` | **Android main PASS**؛ JUnit، Lint، Compose test compile، Debug/unsigned Release APK، SHA-256 و Upload موفق؛ Emulator هنوز در اجرای instrumentation است. |
-| [Contracts — Run 48632415851](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48632415851) روی docs HEAD `b731051...` | **PASS**؛ گزارش‌ها و مستندات اجرایی همگام‌شده را بررسی کرد. |
-| [Contracts — Run 48628456792](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48628456792) روی SHA `de17996...` | **PASS**؛ guard قبلی و تمام repository checks. |
+| Contracts روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255). |
+| Android main روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق. |
+| Contracts روی HEAD فعلی `3d55635...` | [Run 48926040195](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040195) در حال اجرا. |
+| Android main روی HEAD فعلی `3d55635...` | [Run 48926040232](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040232)؛ Domain JUnit PASS؛ Lint در حال اجرا. |
+| Emulator روی SHAهای قبلی اصلاح UX | [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) در حال اجرای instrumentation؛ نتیجهٔ نهایی هنوز در دسترس نیست. |
 
+## اصلاحات ثبت‌شده در این چرخه
+
+- CountSequence دیگر LazyVerticalGrid تو‌در‌تو ندارد؛ FlowRow ثابت داخل اسکرول عمودی درس استفاده می‌شود.
+- تست‌های صفحهٔ ۸۳ و ۹۸ پیش از انتخاب خانه‌ها، Lesson را به برد تقارن اسکرول می‌کنند.
+- صفحهٔ ۹۰ هدف لمس ۴۸×۴۸dp دارد، در حالی که مربع دیداری فشرده باقی مانده است؛ تست ۳۲۰dp و پیمایش ستون‌های بیرون viewport اضافه شده است.
+- تست‌های موجود مسیر واقعی ActivityPromptRenderer را برای CategorySort، ShapeQuestion و NumberNeighbor بررسی می‌کنند.
+- CountSequence test اکنون لمس تکراری، تکمیل ۴/۴، Undo و Reset را بررسی می‌کند.
+- هیچ تستی اضافه/حذف یا skip نشده؛ تعداد instrumentation همچنان ۲۰۴ است.
+
+**محدودیت نتیجه:** اجرای Contracts و Android main موفق، معادل PASS نهایی Emulator یا تأیید دستی TalkBack نیست. تا دریافت `OK (204 tests)`، گیت Runtime باز می‌ماند.
+
+---
 ## دسترس‌پذیری نوار مراحل و زبان کودک‌محور
 
 - شمار مرحلهٔ جاری در TalkBack با واژهٔ «بازی» خوانده می‌شود.

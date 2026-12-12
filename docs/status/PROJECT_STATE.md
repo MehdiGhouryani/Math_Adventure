@@ -1,40 +1,36 @@
-# وضعیت جاری پروژه — ۱۰ دسامبر ۲۰۲۶
+# وضعیت جاری پروژه — ۱۲ دسامبر ۲۰۲۶
 
-**مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
-**آخرین SHA کد UX:** `4db892ff87bbb37201af3daba7853bf3da5cc651`  
-**آخرین SHA تست:** `9721c2dcf97bdef5c92e69fbf3586eb3adbaf7a8`  
-**آخرین SHA guard:** `148d717c4cf972684f696876121e357fdc25da03`
-**آخرین مستندات اجرایی:** به‌روزرسانی UX/QA در همین زنجیرهٔ commit روی `main`
-**اصلاح UX:** `e77a0e9e26cdef3d6c29eb3aab4e2271fd5c21e8`
-**Runtime فعال:** World 1، هفت درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.
-**Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5
-**دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.
+**مرجع اجرایی:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md)  
+**آخرین HEAD:** `3d55635d91b4249f56ff33cb7868daf2088aad69`  
+**آخرین تست/UX:** `3d55635d91b4249f56ff33cb7868daf2088aad69`  
+**Runtime فعال:** World 1، ۷ درس، ۴۱ Activity، ۴۹ Stage، ۱۸ Skill دارای Activity Trace.  
+**Content Release:** `world-1-0.37.0-draft-001` · **Room:** v5  
+**دامنهٔ هدف:** پنج جهان، ۲۵ بخش و ۵۲ مهارت.  
+**Instrumentation:** دقیقاً ۲۰۴ تست؛ در این چرخه تعداد تست‌ها تغییر نکرده است.
 
 ## آخرین وضعیت CI
 
-- Contracts روی guard نهایی `148d717...`: **PASS**؛ [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237).
-- Contracts روی مستندات وضعیت `d98ede0...`: **PASS**؛ [Run 48635034519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48635034519).
-- Android روی guard نهایی `148d717...`: [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383)؛ **Android main PASS** شامل JUnit، Lint، Compose compile، APKها، SHA-256 و KSP Room؛ Emulator در حال نصب پکیج‌هاست.
-- Android روی SHA پیشین `7cbeab7...`: [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244)؛ Main PASS؛ Emulator همچنان در اجرای instrumentation است.
+- Contracts روی HEAD فعلی `3d55635...`: [Run 48926040195](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040195) در حال اجراست.
+- Contracts روی commit قبلی `dcdf41d...`: [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255) **PASS**.
+- Android روی HEAD فعلی `3d55635...`: [Run 48926040232](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48926040232)؛ Domain JUnit **PASS**، Android Lint در حال اجراست.
+- Android روی commit قبلی `dcdf41d...`: [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ job اصلی **PASS** شامل JUnit، Lint، Compose test compilation، Debug/unsigned Release APK، SHA-256، upload و Room KSP schema registration.
+- Emulator روی SHAهای `78d853e...` و `0b1efb4...`: [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) هنوز در اجرای instrumentation گزارش شده‌اند. PASS نهایی و `OK (204 tests)` هنوز تأیید نشده است.
 
-## آخرین تغییر UX
+## آخرین اصلاحات UX و تست
 
-- TalkBack نوار مراحل شمار «بازی» و عبارت‌های ساده برای آشنایی با درس، کار با ابزار واقعی و «مرور یادگیری» را اعلام می‌کند؛ تست موجود این semantics را در RTL بررسی می‌کند.
-- گام‌های بدون امتیاز با متن خنثی اعلام می‌شوند؛ صفحه‌خوان از انجام‌شدن کار فیزیکی یا آشنایی آموزشی بدون شاهد ادعایی نمی‌کند.
-
-- صفحهٔ پایان درس خلوت و کودک‌فهم شد؛ شمار بازی‌ها، روایت/پرسش تأمل و نوار ثابت با CTA بعدی و بازگشت به خانه دارد.
-- شمارش مسیر یادگیری با واژهٔ «بازی» یکدست شد و شمار خام شواهد مهارت از ردیف‌های کودک حذف شد.
-- کارت پاداش Home اکنون در حالت خلاصه نمایش داده می‌شود؛ جزئیات مأموریت و نشان‌ها به‌درخواست باز می‌شوند.
-- تست پایان درس در ۳۲۰dp، RTL و فونت ۲ برابر بازنویسی شد.
-- یادداشت فنی دربارهٔ ذخیره‌شدن تلاش‌ها حذف شد؛ callback ثبت milestone حفظ است.
-- هیچ Pilot Pack، Activity ID، پاسخ، Progress، Resume، Room v5 یا محتوای Released تغییر نکرد.
+- CountSequence از شبکهٔ Lazy داخلی به FlowRow ثابت تغییر کرده تا فقط LessonStageScaffold اسکرول عمودی را مدیریت کند.
+- تست‌های تقارن صفحات ۸۳ و ۹۸ ابتدا صفحهٔ عمودی را به برد می‌برند؛ پیمایش افقی شبکه مستقل می‌ماند.
+- صفحهٔ ۹۰: مربع دیداری ۲۹×۳۵dp است اما هدف لمس/دسترس‌پذیری ۴۸×۴۸dp دارد؛ تست در عرض ۳۲۰dp ستون‌های بیرون viewport را هم بررسی می‌کند.
+- تست‌های موجود اکنون مسیر واقعی ActivityPromptRenderer را برای ShapeQuestion، CategorySort و NumberNeighbor می‌پوشانند؛ StoryChoice و Pattern construction نیز مسیر Renderer دارند.
+- تست CountSequence مسیر جلوگیری از لمس تکراری، تکمیل ۴/۴، Undo و Reset را برای مهره و برگ بررسی می‌کند.
+- تغییرات فقط در renderer/test/docs هستند؛ Pilot Pack فعال، Activity IDها، پاسخ‌ها، Progress، Resume، Room v5 و Release v0.37 تغییر نکرده‌اند.
 
 ## گیت‌های باز
 
-- موفقیت نهایی Emulator و `OK (204 tests)`.
-- TalkBack/Switch Access واقعی، کنتراست و آزمون دستگاه کوچک/فونت بزرگ.
-- آزمون کاربردپذیری با کودک و والد.
-- Source Trace تصویری و تأیید آموزگار برای محتواهای Draft؛ هیچ Candidate جدیدی وارد Runtime نشده است.
+- نتیجهٔ نهایی Emulator و خلاصهٔ صریح `OK (204 tests)`.
+- TalkBack و Switch Access واقعی، کنتراست، بررسی دستگاه کوچک و فونت بزرگ.
+- آزمون مشاهده‌ای کاربردپذیری با کودک و والد.
+- Source Trace تصویری و تأیید آموزگار برای Candidateهای Draft؛ هیچ Candidate جدیدی وارد Runtime نشده است.
 
 ---
 ## سوابق تاریخی
