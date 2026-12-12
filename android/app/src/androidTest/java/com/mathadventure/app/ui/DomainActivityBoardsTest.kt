@@ -2691,7 +2691,7 @@ class DomainActivityBoardsTest {
                         onUndoCount = {},
                         interactionDraft = null,
                         onInteractionDraftChanged = {},
-                        visualFirst = false,
+                        visualFirst = true,
                     )
                 }
             }
