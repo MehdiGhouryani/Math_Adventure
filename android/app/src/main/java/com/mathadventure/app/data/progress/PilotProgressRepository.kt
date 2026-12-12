@@ -262,6 +262,37 @@ class PilotProgressRepository(
         dao.updateSession(session.copy(updatedAtEpochMillis = timestamp))
     }
 
+    /** Marks a retry boundary without discarding any existing renderer-specific draft. */
+    suspend fun markRetryStarted(
+        sessionId: String,
+        activityIds: List<String>,
+        activityId: String,
+    ) = database.withTransaction {
+        require(activityIds.isNotEmpty() && activityIds.distinct().size == activityIds.size)
+        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        check(session.status == STATUS_ACTIVE) { "Cannot start a retry in a completed session" }
+        check(session.activeActivityIndex in activityIds.indices)
+        check(activityIds[session.activeActivityIndex] == activityId) {
+            "Retry activity does not match the active session activity"
+        }
+        val timestamp = maxOf(now(), session.updatedAtEpochMillis + 1L)
+        val existing = dao.getActivityDraft(sessionId, activityId)
+        dao.upsertActivityDraft(
+            existing?.copy(
+                lastEvaluationResult = null,
+                updatedAtEpochMillis = timestamp,
+            ) ?: ActivityDraftEntity(
+                sessionId = sessionId,
+                activityId = activityId,
+                draftType = DRAFT_TYPE_RETRY_MARKER,
+                stateJson = "{}",
+                lastEvaluationResult = null,
+                updatedAtEpochMillis = timestamp,
+            ),
+        )
+        dao.updateSession(session.copy(updatedAtEpochMillis = timestamp))
+    }
+
     suspend fun clearActivityDraft(sessionId: String, activityId: String) = database.withTransaction {
         dao.deleteActivityDraft(sessionId, activityId)
     }
@@ -534,6 +565,7 @@ class PilotProgressRepository(
         const val STATUS_ACTIVE = "ACTIVE"
         const val STATUS_COMPLETED = "COMPLETED"
         const val DRAFT_TYPE_COUNT_SEQUENCE_TAPS = ProgressDraftContract.COUNT_SEQUENCE_TAPS
+        const val DRAFT_TYPE_RETRY_MARKER = "retry_marker"
         const val DRAFT_TYPE_REVIEW_STATE = ProgressDraftContract.REVIEW_STATE
         const val DRAFT_TYPE_PAIRING = ProgressDraftContract.PAIRING
         const val DRAFT_TYPE_DATA_GRID = ProgressDraftContract.DATA_GRID

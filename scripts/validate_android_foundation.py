@@ -183,7 +183,7 @@ if any(token in app for token in ("Outbox", "WorkManager", "JWT", "Backend")):
     raise SystemExit("FAIL: Application must initialize only local content and SQLite dependencies")
 
 view_model = read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotSessionViewModel.kt") + read("android/app/src/main/java/com/mathadventure/app/presentation/pilot/PilotAppUiState.kt")
-for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "getCountSequenceDraft", "saveCountSequenceDraft", "tapMutex", "prerequisiteReviewSuggestionsForCurrentActivity"):
+for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "getCountSequenceDraft", "saveCountSequenceDraft", "markRetryStarted", "tapMutex", "prerequisiteReviewSuggestionsForCurrentActivity"):
     if token not in view_model:
         raise SystemExit(f"FAIL: ViewModel missing {token}")
 if "Outbox" in view_model or "WorkManager" in view_model:
@@ -266,6 +266,7 @@ for token in (
     "viewModelRestoresIncorrectCountSequenceFeedbackAfterDatabaseReopen",
     "ActivityInteractionStatus.RETRY_AVAILABLE",
     "afterResetViewModel.startOrResume()",
+    "pilot-count-total-retry-resume",
     "correctCountSequenceAttemptClearsDraftInSameTransaction",
     "draftRejectsUnknownObjectAndStaleActivity",
     "versionThreeDatabaseReceivesDraftTableAndPreservesLearningEvidence",

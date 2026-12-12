@@ -651,6 +651,7 @@ class PilotProgressPersistenceTest {
         val resumedRepository = PilotProgressRepository(reopened)
         val resumedViewModel = PilotSessionViewModel(contentRepository, resumedRepository)
         val resumedStore = ViewModelStore().apply { put("pilot-count-total-feedback-resume", resumedViewModel) }
+        var retryTimestamp = 0L
         try {
             withTimeout(10_000) { resumedViewModel.uiState.first { !it.isLoading } }
             resumedViewModel.startOrResume()
@@ -660,8 +661,36 @@ class PilotProgressPersistenceTest {
             assertEquals(task.incorrectFeedbackFa, restored.currentFeedback?.messageFa)
             assertTrue(restored.currentFeedback?.strategyFa?.contains("آخرین عدد") == true)
             assertTrue(restored.currentFeedback?.retryAllowed == true)
+
+            val previousAttempt = requireNotNull(resumedRepository.getLatestAttempt(session.sessionId, task.activityId))
+            resumedViewModel.clearCurrentFeedback()
+            val retryStarted = withTimeout(10_000) {
+                resumedViewModel.uiState.first {
+                    (it.latestSession?.updatedAtEpochMillis ?: 0L) > previousAttempt.submittedAtEpochMillis &&
+                        it.interactionStatus == ActivityInteractionStatus.RETRY_AVAILABLE &&
+                        it.currentFeedback == null && it.currentEvaluation == null
+                }
+            }
+            retryTimestamp = requireNotNull(retryStarted.latestSession).updatedAtEpochMillis
         } finally {
             resumedStore.clear()
+            reopened.close()
+        }
+
+        val retryDb = openDatabase(); database = retryDb
+        val retryViewModel = PilotSessionViewModel(contentRepository, PilotProgressRepository(retryDb))
+        val retryStore = ViewModelStore().apply { put("pilot-count-total-retry-resume", retryViewModel) }
+        try {
+            withTimeout(10_000) { retryViewModel.uiState.first { !it.isLoading } }
+            retryViewModel.startOrResume()
+            val retryState = retryViewModel.uiState.value
+            assertEquals(task.activityId, retryState.currentActivity?.activityId)
+            assertEquals(null, retryState.currentFeedback)
+            assertEquals(null, retryState.currentEvaluation)
+            assertEquals(ActivityInteractionStatus.RETRY_AVAILABLE, retryState.interactionStatus)
+            assertTrue(requireNotNull(retryState.latestSession).updatedAtEpochMillis >= retryTimestamp)
+        } finally {
+            retryStore.clear()
         }
     }
 

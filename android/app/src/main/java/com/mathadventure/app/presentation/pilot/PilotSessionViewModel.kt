@@ -829,33 +829,25 @@ class PilotSessionViewModel(
                 }
             }
         } else {
-            val draftType = task.interactionDraftType()
-            val compactState = current.currentInteractionDraftJson
-            if (draftType != null && !compactState.isNullOrBlank()) {
-                viewModelScope.launch {
-                    interactionDraftMutex.withLock {
-                        val latest = _uiState.value
-                        if (latest.latestSession?.sessionId != session.sessionId ||
-                            latest.currentActivity?.activityId != task.activityId
-                        ) return@withLock
-                        val latestCompactState = latest.currentInteractionDraftJson?.takeIf(String::isNotBlank)
-                            ?: compactState
-                        runCatching {
-                            withContext(Dispatchers.IO) {
-                                progressRepository.saveInteractionDraft(
-                                    sessionId = session.sessionId,
-                                    activityIds = latest.activities.map { it.activityId },
-                                    activityId = task.activityId,
-                                    draftType = draftType,
-                                    compactState = latestCompactState,
-                                )
-                            }
-                        }.onFailure { error ->
-                            _uiState.update { state ->
-                                if (state.currentActivity?.activityId == task.activityId) {
-                                    state.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
-                                } else state
-                            }
+            viewModelScope.launch {
+                interactionDraftMutex.withLock {
+                    val latest = _uiState.value
+                    if (latest.latestSession?.sessionId != session.sessionId ||
+                        latest.currentActivity?.activityId != task.activityId
+                    ) return@withLock
+                    runCatching {
+                        withContext(Dispatchers.IO) {
+                            progressRepository.markRetryStarted(
+                                sessionId = session.sessionId,
+                                activityIds = latest.activities.map { it.activityId },
+                                activityId = task.activityId,
+                            )
+                        }
+                    }.onFailure { error ->
+                        _uiState.update { state ->
+                            if (state.currentActivity?.activityId == task.activityId) {
+                                state.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
+                            } else state
                         }
                     }
                 }
