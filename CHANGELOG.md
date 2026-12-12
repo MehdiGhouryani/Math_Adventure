@@ -1057,3 +1057,12 @@
 - Review retry now clears the stale result marker while hint-only updates retain incorrect feedback.
 - Empty retry markers are preserved when an unresolved incorrect review attempt exists; review data remains isolated from the main session.
 
+
+
+## 2026-12-12 — Remove unavailable hint actions from the Pilot activity
+
+- Hide the hint action when all authored hints have been used or the activity has no hints.
+- Keep retry available as the only full-width action after an incorrect answer when hints are exhausted.
+- Avoid rendering an empty bottom action bar when there is no feedback, hint, or next/retry action.
+- Keep transient incomplete/invalid feedback visible even when no action is available in the bottom bar.
+- Added Compose coverage for exhausted hints, retry, available hints, and next-activity navigation. Evaluation, FeedbackEngine, attempts, evidence, and content IDs remain unchanged.
