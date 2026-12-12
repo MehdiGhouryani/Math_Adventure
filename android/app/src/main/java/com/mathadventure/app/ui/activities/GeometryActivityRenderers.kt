@@ -91,11 +91,26 @@ internal fun SymmetryBoard(
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             )
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.Center,
-                ) {
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val horizontalScrollState = rememberScrollState()
+                val needsHorizontalScroll = maxWidth < gridWidth
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (needsHorizontalScroll) {
+                        Text(
+                            "برای دیدن همهٔ خانه‌ها، شبکه را به چپ و راست بکش.",
+                            modifier = Modifier.fillMaxWidth(),
+                            color = AdventurePalette.muted,
+                            style = MaterialTheme.typography.labelSmall,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .horizontalScroll(horizontalScrollState)
+                                .semantics { contentDescription = "شبکهٔ تقارن" },
+                            horizontalArrangement = Arrangement.Start,
+                        ) {
                     Box(modifier = Modifier.width(gridWidth)) {
                         Column(verticalArrangement = Arrangement.spacedBy(cellGap)) {
                             repeat(rows) { row ->
@@ -178,6 +193,8 @@ internal fun SymmetryBoard(
                                             }
                                         }
                                     }
+                                }
+                            }
                                 }
                             }
                         }
