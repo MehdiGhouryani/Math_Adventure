@@ -1066,3 +1066,10 @@
 - Avoid rendering an empty bottom action bar when there is no feedback, hint, or next/retry action.
 - Keep transient incomplete/invalid feedback visible even when no action is available in the bottom bar.
 - Added Compose coverage for exhausted hints, retry, available hints, and next-activity navigation. Evaluation, FeedbackEngine, attempts, evidence, and content IDs remain unchanged.
+
+## 2026-12-12 — Scope stateful activity boards to their activity ID
+
+- Added an optional activity ID to ActivityPromptRenderer and scoped the renderer subtree with Compose key(activityId).
+- Prevents local board selections and step counters from leaking into the next activity when two activities share the same prompt parameters.
+- Persisted drafts for the same activity continue to restore from the existing ViewModel/Repository path.
+- Extended the existing NumberBondsBoardTest to verify a fresh activity ID plus empty draft resets the board; no test method was added.
