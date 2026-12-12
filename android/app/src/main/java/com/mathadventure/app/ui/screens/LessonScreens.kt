@@ -233,7 +233,7 @@ internal fun LessonCompleteScreen(
                     shape = RoundedCornerShape(14.dp),
                 ) {
                     Text(
-                        "${stages.size.toPersianDigits()} مرحله را پشت سر گذاشتی.",
+                        "مسیر این درس ${stages.size.toPersianDigits()} مرحله دارد.",
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
                         style = MaterialTheme.typography.labelLarge,
                         color = AdventurePalette.tealDark,
