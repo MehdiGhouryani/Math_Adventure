@@ -401,16 +401,10 @@ internal fun MathAdventureNavigation() {
                     onRetry = viewModel::retryInitialLoad,
                 )
             } else if (!uiState.isReviewMode && session?.status == PilotProgressRepository.STATUS_COMPLETED) {
-                val lastLessonForCompletion = uiState.pack?.lessons?.lastOrNull()
                 CompletionScreen(
                     correctCount = session.correctCount,
                     activityCount = uiState.activities.size,
                     learningTrail = uiState.learningTrail,
-                    stages = lastLessonForCompletion?.stageMap.orEmpty(),
-                    activities = uiState.activities.filter { it.lessonId == lastLessonForCompletion?.lessonId },
-                    completedActivityIds = uiState.completedActivityIds,
-                    evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap
-                        ?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
                     onRestart = {
                         introLessonId = uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
                         navController.navigate(AppRoute.LESSON_INTRO) {
@@ -552,7 +546,6 @@ internal fun MathAdventureNavigation() {
                 correctCount = session?.correctCount ?: 0,
                 activityCount = uiState.activities.size,
                 learningTrail = uiState.learningTrail,
-                evidenceNarrative = uiState.pack?.lessons?.lastOrNull()?.stageMap?.firstOrNull { it.stageId == "learning_evidence" }?.narrativeFa.orEmpty(),
                 onRestart = {
                     introLessonId = uiState.pack?.lessons?.firstOrNull()?.lessonId.orEmpty()
                     navController.navigate(AppRoute.LESSON_INTRO) {

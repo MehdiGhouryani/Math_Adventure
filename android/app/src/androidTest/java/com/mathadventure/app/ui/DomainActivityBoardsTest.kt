@@ -569,12 +569,16 @@ class DomainActivityBoardsTest {
             stageId = "visual_representation",
         )
         composeRule.setContent {
-            CompositionLocalProvider(LocalReduceMotion provides true) {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
                 MaterialTheme {
-                    Surface(Modifier.width(360.dp)) {
+                    Surface(Modifier.width(320.dp)) {
                         WorldStageProgressBar(
                             stages = stages,
-                            activities = listOf(currentGame),
+                            activities = listOf(currentGame.copy(activityId = "stage-game-0"), currentGame),
                             completedActivityIds = emptySet(),
                             currentStageId = "visual_representation",
                             currentActivityId = "stage-game-1",
@@ -586,8 +590,9 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription(
-            "مسیر یادگیری؛ گام ۳ از ۴: بازنمایی دیداری؛ بازی ۱ از ۱؛ راهنمایی؛ بدون امتیاز",
+            "مسیر یادگیری؛ گام ۳ از ۴: بازنمایی دیداری؛ بازی ۲ از ۲؛ راهنمایی؛ بدون امتیاز",
         ).assertExists()
+        composeRule.onNodeWithText("بازی ۲ از ۲ در این گام").assertExists()
 
         composeRule.onNode(
             hasContentDescription("گام ۱: داستان و موقعیت") and hasStateDescription("گام آشنایی با درس؛ بدون امتیاز"),
@@ -1447,14 +1452,17 @@ class DomainActivityBoardsTest {
     @Test
     fun numberPathGardenStonesIlluminateTrailAndRemainTapAccessibleWithReduceMotion() {
         var selected: Int? = null
+        var shownNumber by mutableStateOf(3)
+        var relationLabel by mutableStateOf("بزرگ‌تر از")
+        var answerOptions by mutableStateOf(listOf(2, 4, 5))
         composeRule.setContent {
             CompositionLocalProvider(LocalReduceMotion provides true) {
                 MaterialTheme {
                     Surface(Modifier.width(360.dp)) {
                         NumberPathBoard(
-                            shownNumber = 3,
-                            relationLabel = "بزرگ‌تر از",
-                            answerOptions = listOf(1, 2, 3, 4),
+                            shownNumber = shownNumber,
+                            relationLabel = relationLabel,
+                            answerOptions = answerOptions,
                             enabled = true,
                             onSelect = { selected = it },
                         )
@@ -1462,10 +1470,31 @@ class DomainActivityBoardsTest {
                 }
             }
         }
-        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+        composeRule.onNodeWithContentDescription("عدد ۵ روی مسیر")
             .assertExists()
             .assertHeightIsAtLeast(58.dp)
             .performClick()
+        composeRule.onNodeWithContentDescription("عدد ۴ روی مسیر")
+            .assert(hasStateDescription("ردپای مسیر روشن است"))
+        composeRule.onNodeWithContentDescription("عدد ۲ روی مسیر")
+            .assert(hasStateDescription("برای رفتن به این سنگ لمس کن"))
+        composeRule.onNodeWithContentDescription("عدد ۵ روی مسیر")
+            .assert(hasStateDescription("نشانگر روی این سنگ است؛ انتخاب‌شده"))
+        composeRule.onNodeWithText("ردپای باغچه تا عدد ۵ روشن شده است.").assertExists()
+        composeRule.runOnIdle {
+            assertEquals(5, selected)
+            shownNumber = 5
+            relationLabel = "کوچک‌تر از"
+            answerOptions = listOf(3, 4, 6)
+            selected = null
+        }
+        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر").performClick()
+        composeRule.onNodeWithContentDescription("عدد ۴ روی مسیر")
+            .assert(hasStateDescription("ردپای مسیر روشن است"))
+        composeRule.onNodeWithContentDescription("عدد ۶ روی مسیر")
+            .assert(hasStateDescription("برای رفتن به این سنگ لمس کن"))
+        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+            .assert(hasStateDescription("نشانگر روی این سنگ است؛ انتخاب‌شده"))
         composeRule.onNodeWithText("ردپای باغچه تا عدد ۳ روشن شده است.").assertExists()
         composeRule.runOnIdle { assertEquals(3, selected) }
     }
@@ -1640,15 +1669,31 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("وقتی بازی‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.")
             .assertExists()
 
-        composeRule.runOnIdle { activities = listOf(activity) }
-        composeRule.onNodeWithText("۱ بازی در این درس").assertExists()
+        val secondActivity = activity.copy(
+            activityId = "review-copy-a2",
+            lessonTitleFa = "باغ الگو",
+            lessonId = "review-copy-lesson-2",
+            instructionFa = "رنگ‌ها را دنبال کن.",
+        )
+        composeRule.runOnIdle { activities = listOf(activity, secondActivity) }
+        composeRule.onNodeWithText("۲ درس · ۲ بازی").assertExists()
         composeRule.onNodeWithText("بازی ۱").assertExists()
         composeRule.onNodeWithText("مهره‌ها را بشمار.").assertExists()
+        composeRule.onAllNodesWithText("رنگ‌ها را دنبال کن.").assertCountEquals(0)
         composeRule.onNodeWithText("بازی")
             .assertIsEnabled()
             .assertHeightIsAtLeast(48.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals("review-copy-a1", selectedActivityId) }
+
+        composeRule.onNodeWithContentDescription("نمایش بازی‌های درس باغ الگو")
+            .assert(hasStateDescription("فهرست بازی‌های این درس بسته است"))
+            .performClick()
+        composeRule.onNodeWithText("رنگ‌ها را دنبال کن.").assertExists()
+        composeRule.onAllNodesWithText("مهره‌ها را بشمار.").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("بستن بازی‌های درس باغ الگو")
+            .assert(hasStateDescription("فهرست بازی‌های این درس باز است"))
+            .assertExists()
     }
 
     @Test
@@ -1677,7 +1722,7 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithText("آفرین! یک درس را تمام کردی").assertExists()
-        composeRule.onNodeWithText("۵ بازی را با موفقیت انجام دادی.")
+        composeRule.onNodeWithText("۵ بازی را انجام دادی.")
             .performScrollTo()
             .assertExists()
         composeRule.onNodeWithText("امروز با مهره‌ها و برگ‌ها کار کردی.")
@@ -1799,8 +1844,13 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("ردّ بازی‌های تو").performScrollTo().assertExists()
+        composeRule.onNodeWithText("ردّ بازی‌های تو").assertExists()
+        composeRule.onNodeWithText("۱ بازی در ردّ تمرینت ثبت شده.").assertExists()
+        composeRule.onAllNodesWithText("بازی با مهره‌ها را انجام بده.").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("نمایش جزئیات ردّ بازی‌ها").performClick()
+        composeRule.onNodeWithContentDescription("بستن جزئیات ردّ بازی‌ها").assertExists()
         composeRule.onNodeWithText("شمارش و حس مقدار").performScrollTo().assertExists()
+        composeRule.onNodeWithText("بازی‌هایی که امتحان کردی").performScrollTo().assertExists()
         composeRule.onNodeWithText("بازی با مهره‌ها را انجام بده.").performScrollTo().assertExists()
         composeRule.onAllNodesWithText("بازی با برگ‌ها را انجام بده.").assertCountEquals(0)
         composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
@@ -1850,6 +1900,11 @@ class DomainActivityBoardsTest {
             }
         }
 
+        composeRule.onNodeWithText("ردّ بازی‌های تو").assertExists()
+        composeRule.onNodeWithText("می‌توانی جزئیات تمرینت را اینجا ببینی.").assertExists()
+        composeRule.onAllNodesWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("نمایش جزئیات ردّ بازی‌ها").performClick()
+        composeRule.onNodeWithContentDescription("بستن جزئیات ردّ بازی‌ها").assertExists()
         composeRule.onNodeWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.")
             .performScrollTo()
             .assertExists()
@@ -2225,6 +2280,74 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun pilotActionsHideExhaustedHintsAndKeepRetryAvailable() {
+        var retries = 0
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PilotActivityActions(
+                            isCorrect = false,
+                            isIncorrect = true,
+                            isReviewMode = false,
+                            lessonStep = 1,
+                            lessonActivityCount = 3,
+                            hintsUsed = 2,
+                            hintCount = 2,
+                            onNext = {},
+                            onRetry = { retries += 1 },
+                            onRevealHint = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("دوباره تلاش کن")
+            .assertExists()
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(1, retries) }
+        composeRule.onAllNodesWithText("راهنمایی ۲/۲").assertCountEquals(0)
+    }
+
+    @Test
+    fun pilotActionsOfferOnlyAvailableHintsAndAdvanceAfterCorrectAnswer() {
+        var isCorrect by mutableStateOf(false)
+        var hintsUsed by mutableStateOf(0)
+        var nextCount = 0
+        var hintCount = 0
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PilotActivityActions(
+                            isCorrect = isCorrect,
+                            isIncorrect = false,
+                            isReviewMode = false,
+                            lessonStep = 1,
+                            lessonActivityCount = 3,
+                            hintsUsed = hintsUsed,
+                            hintCount = 2,
+                            onNext = { nextCount += 1 },
+                            onRetry = {},
+                            onRevealHint = { hintCount += 1; hintsUsed += 1 },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("راهنمایی ۰/۲").assertExists().performClick()
+        composeRule.runOnIdle { assertEquals(1, hintsUsed); assertEquals(1, hintCount) }
+        composeRule.onNodeWithText("راهنمایی ۱/۲").assertExists()
+        composeRule.runOnIdle { isCorrect = true }
+        composeRule.onNodeWithText("بازی بعدی").assertExists().performClick()
+        composeRule.runOnIdle { assertEquals(1, nextCount) }
+        composeRule.onAllNodesWithText("راهنمایی ۱/۲").assertCountEquals(0)
+    }
+
+    @Test
     fun compactFeedbackKeepsGuidanceCollapsedUntilRequested() {
         val feedbackMessage = "این بار گروه را دوباره بررسی کن."
         val strategy = "هر برگ را یکی‌یکی بشمار."
@@ -2423,6 +2546,10 @@ class DomainActivityBoardsTest {
         composeRule.onAllNodesWithText("فعالیت").assertCountEquals(0)
         composeRule.onAllNodesWithText("تمرین").assertCountEquals(0)
         composeRule.onNodeWithText("جهان‌های بعدی").assertExists()
+        composeRule.onAllNodesWithText("اردوگاه عددها").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("نمایش جهان‌های بعدی")
+            .assert(hasStateDescription("فهرست جهان‌های بعدی بسته است"))
+            .performClick()
         listOf("اردوگاه عددها", "شهر نشانه‌ها", "جزیره ده‌تایی‌ها", "سرزمین مسئله‌ها").forEach { title ->
             composeRule.onNodeWithText(title).assertExists()
         }
@@ -2432,6 +2559,10 @@ class DomainActivityBoardsTest {
                 hasStateDescription("در راه؛ هنوز برای بازی آماده نیست"),
         ).assertExists()
         composeRule.onAllNodesWithText("آمادگی جمع و تفریق با مدل عینی").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("بستن فهرست جهان‌های بعدی")
+            .assert(hasStateDescription("فهرست جهان‌های بعدی باز است"))
+            .performClick()
+        composeRule.onAllNodesWithText("اردوگاه عددها").assertCountEquals(0)
 
         composeRule.onNodeWithContentDescription("درس باغ نخست")
             .performScrollTo()
@@ -2463,6 +2594,7 @@ class DomainActivityBoardsTest {
             totalActivityCount = 35,
         )
 
+        val engagement = LearningEngagementBuilder.build(trail)
         composeRule.setContent {
             CompositionLocalProvider(
                 LocalDensity provides Density(1f, 1.5f),
@@ -2471,7 +2603,11 @@ class DomainActivityBoardsTest {
             ) {
                 MaterialTheme {
                     Surface(Modifier.width(360.dp)) {
-                        LearningTrailCard(trail = trail, compact = true)
+                        LearningTrailCard(
+                            trail = trail,
+                            compact = true,
+                            engagementSummary = engagement,
+                        )
                     }
                 }
             }
@@ -2479,17 +2615,21 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("مسیر یادگیری").assertExists()
         composeRule.onNodeWithText("درس شماره ۲").assertExists()
-        composeRule.onAllNodesWithText("نمونه پاسخ", substring = true).assertCountEquals(0)
+        composeRule.onNodeWithText("۰ از ۳۵").assertExists()
+        composeRule.onAllNodesWithText("سه قدم نخست").assertCountEquals(0)
         composeRule.onAllNodesWithText("درس شماره ۷").assertCountEquals(0)
         composeRule.onNode(
             hasContentDescription("نمایش همه درس‌ها") and hasStateDescription("فهرست درس‌ها بسته است"),
         ).assertExists().performClick()
 
         composeRule.onNodeWithText("درس شماره ۷").assertExists()
+        composeRule.onNodeWithText("سه قدم نخست").assertExists()
+        composeRule.onNodeWithText("مجموعهٔ نشان‌ها").assertExists()
         composeRule.onNode(
             hasContentDescription("بستن فهرست درس‌ها") and hasStateDescription("فهرست درس‌ها باز است"),
         ).assertExists().performClick()
         composeRule.onAllNodesWithText("درس شماره ۷").assertCountEquals(0)
+        composeRule.onAllNodesWithText("سه قدم نخست").assertCountEquals(0)
     }
 
     @Test
@@ -2524,6 +2664,77 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("درس کامل‌شده ۷").assertExists()
         composeRule.onAllNodesWithText("درس کامل‌شده ۱").assertCountEquals(0)
+    }
+
+    @Test
+    fun completionScreenShowsWholePilotProgressWithoutLastLessonOnlySummaryAt320Rtl() {
+        val lessons = (1..3).map { number ->
+            LessonTrailItem(
+                lessonId = "completion-lesson-$number",
+                titleFa = "درس کامل‌شده ${number.toPersianDigits()}",
+                objectiveFa = "هدف درس",
+                status = LessonTrailStatus.COMPLETED,
+                completedActivityCount = 4,
+                totalActivityCount = 4,
+                skillsWithEvidence = 1,
+                totalSkillCount = 1,
+            )
+        }
+        val trail = LearningTrailSummary(
+            lessons = lessons,
+            completedLessonCount = lessons.size,
+            totalLessonCount = lessons.size,
+            completedActivityCount = 12,
+            totalActivityCount = 12,
+        )
+        var restarted = false
+        var reviewed = false
+        var returnedHome = false
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(320.dp)) {
+                        CompletionScreen(
+                            correctCount = 12,
+                            activityCount = 12,
+                            learningTrail = trail,
+                            onRestart = { restarted = true },
+                            onReview = { reviewed = true },
+                            onHome = { returnedHome = true },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("آفرین! مسیر نمونه را به پایان رساندی.").assertExists()
+        composeRule.onNodeWithText("۱۲ از ۱۲ بازی را درست انجام دادی.").assertExists()
+        composeRule.onNodeWithText("۳ از ۳ درس به پایان رسیده · ۱۲ از ۱۲ بازی انجام شده").assertExists()
+        composeRule.onAllNodesWithText("داستان مسیرت").assertCountEquals(0)
+
+        composeRule.onNodeWithContentDescription("نمایش همه درس‌ها")
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithText("درس کامل‌شده ۱").assertExists()
+        composeRule.onNodeWithText("شروع دوباره از ابتدا")
+            .performScrollTo()
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertTrue(restarted) }
+        composeRule.onNodeWithText("انتخاب یک بازی برای مرور")
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.runOnIdle { assertTrue(reviewed) }
+        composeRule.onNodeWithText("بازگشت به خانه")
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.runOnIdle { assertTrue(returnedHome) }
     }
 
     @Test
@@ -2691,13 +2902,14 @@ class DomainActivityBoardsTest {
                         onUndoCount = {},
                         interactionDraft = null,
                         onInteractionDraftChanged = {},
-                        visualFirst = false,
+                        visualFirst = true,
                     )
                 }
             }
         }
 
         composeRule.onAllNodesWithText("کدام عدد یکی قبل از ۴ است؟").assertCountEquals(1)
+        composeRule.onNodeWithText("کدام عدد یکی قبل از ۴ است؟").assertExists()
         composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
             .assertExists()
             .assertHeightIsAtLeast(48.dp)

@@ -172,9 +172,9 @@ internal fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(insets)
-                .padding(horizontal = 18.dp, vertical = 16.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -189,9 +189,6 @@ internal fun HomeScreen(
                     )
                     Text("یک دنیای تازه برای کشف کردن!", color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
                 }
-                Surface(color = AdventurePalette.surface, shape = CircleShape, border = BorderStroke(1.dp, AdventurePalette.border)) {
-                    Text("✦", modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp).clearAndSetSemantics { }, color = AdventurePalette.orange, fontSize = 23.sp)
-                }
             }
 
             Card(
@@ -204,8 +201,8 @@ internal fun HomeScreen(
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .background(Brush.linearGradient(listOf(Color(0xFFEAF8F2), Color(0xFFFFF1D9))))
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -214,7 +211,7 @@ internal fun HomeScreen(
                         AnimatedMascotView(
                             mood = homeMascotMood,
                             descriptionFa = homeMascotDescription,
-                            modifier = Modifier.size(88.dp),
+                            modifier = Modifier.size(72.dp),
                         )
                         Column(
                             modifier = Modifier.weight(1f),
@@ -243,7 +240,7 @@ internal fun HomeScreen(
                     ImageArtwork(
                         resource = R.drawable.world_counting_garden,
                         description = "صحنهٔ گرم باغ شمارش با درخت‌ها و مهره‌های رنگی",
-                        modifier = Modifier.fillMaxWidth().height(132.dp),
+                        modifier = Modifier.fillMaxWidth().height(104.dp),
                     )
                     when {
                         state.isLoading -> PlayfulLoadingState(
@@ -315,8 +312,7 @@ internal fun HomeScreen(
                 }
             }
             if (learningTrail.lessons.isNotEmpty()) {
-                LearningEngagementCard(engagementSummary, compact = true)
-                LearningTrailCard(learningTrail, compact = true)
+                LearningTrailCard(learningTrail, compact = true, engagementSummary = engagementSummary)
             }
             Text(
                 "بازی‌های فعلی نمونهٔ اولیه‌اند و هنوز به بازبینی آموزگار نیاز دارند.",

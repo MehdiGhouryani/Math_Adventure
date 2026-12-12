@@ -1,6 +1,7 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.animation.animateContentSize
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,6 +47,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,7 +83,6 @@ import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
 import com.mathadventure.app.ui.components.PlayfulErrorState
 import com.mathadventure.app.ui.components.PlayfulLoadingState
-import com.mathadventure.app.ui.components.WorldStageProgressBar
 import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
 
@@ -154,6 +155,11 @@ internal fun LessonCompleteScreen(
     skillDefinitions: List<SkillDefinition> = emptyList(),
     skillEvidence: Map<String, SkillEvidenceRecord> = emptyMap(),
 ) {
+    val completedCount = if (activities.isNotEmpty() && completedActivityIds.isNotEmpty()) {
+        activities.count { it.activityId in completedActivityIds }
+    } else {
+        activityCount
+    }
     Scaffold(
         containerColor = AdventurePalette.cream,
         bottomBar = {
@@ -190,36 +196,53 @@ internal fun LessonCompleteScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            AnimatedMascotView(
-                mood = MascotMood.CELEBRATE,
-                descriptionFa = "راهنمای قطب‌نما از موفقیت تو خوشحال است",
-                modifier = Modifier.size(112.dp),
-            )
-            WorldStageProgressBar(
-                stages = stages,
-                activities = activities,
-                completedActivityIds = completedActivityIds,
-                currentStageId = stages.lastOrNull()?.stageId,
-                isReview = false,
-            )
-            Text(
-                "آفرین! یک درس را تمام کردی",
-                style = MaterialTheme.typography.headlineSmall,
-                color = AdventurePalette.tealDark,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                lessonTitle,
-                style = MaterialTheme.typography.titleLarge,
-                color = AdventurePalette.ink,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                "${activityCount.toPersianDigits()} بازی را با موفقیت انجام دادی.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = AdventurePalette.ink,
-                textAlign = TextAlign.Center,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                AnimatedMascotView(
+                    mood = MascotMood.CELEBRATE,
+                    descriptionFa = "راهنمای قطب‌نما از پایان این درس خوشحال است",
+                    modifier = Modifier.size(76.dp),
+                )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        "آفرین! یک درس را تمام کردی",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = AdventurePalette.tealDark,
+                    )
+                    Text(
+                        lessonTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = AdventurePalette.ink,
+                    )
+                    Text(
+                        "${completedCount.toPersianDigits()} بازی را انجام دادی.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.muted,
+                    )
+                }
+            }
+            if (stages.isNotEmpty()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = AdventurePalette.softGreen,
+                    shape = RoundedCornerShape(14.dp),
+                ) {
+                    Text(
+                        "مسیر این درس ${stages.size.toPersianDigits()} مرحله دارد.",
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = AdventurePalette.tealDark,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
             if (evidenceNarrative.isNotBlank() || evidencePrompt.isNotBlank()) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -228,7 +251,7 @@ internal fun LessonCompleteScreen(
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(7.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         if (evidenceNarrative.isNotBlank()) {
                             Text(
@@ -272,81 +295,108 @@ private fun LessonEvidenceRecap(
         .groupBy { it.domainCode to it.domainTitleFa }
     if (skillsByDomain.isEmpty()) return
 
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Text(
-            "ردّ بازی‌های تو",
-            style = MaterialTheme.typography.titleMedium,
-            color = AdventurePalette.tealDark,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            "با هم ببینیم در این ماجراجویی چه چیزهایی را امتحان کردی.",
-            style = MaterialTheme.typography.bodySmall,
-            color = AdventurePalette.muted,
-        )
-        skillsByDomain.values.forEach { domainSkills ->
-            val domainSkillIds = domainSkills.map { it.skillId }.toSet()
-            val relatedActivities = activities.filter { activity ->
-                activity.skillIds.any(domainSkillIds::contains)
-            }
-            val seenActivityIds = domainSkills
-                .flatMap { skillEvidence[it.skillId]?.activitiesSeen.orEmpty() }
-                .toSet()
-            val attemptedActivities = relatedActivities.filter { it.activityId in seenActivityIds }
+    var expanded by rememberSaveable(skillIds) { mutableStateOf(false) }
+    val knownActivityIds = activities.map { it.activityId }.toSet()
+    val recordedActivityIds = skillIds.distinct()
+        .flatMap { skillEvidence[it]?.activitiesSeen.orEmpty() }
+        .toSet()
+        .intersect(knownActivityIds)
 
-            Card(
+    Card(
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
+        colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, AdventurePalette.border),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
-                shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, AdventurePalette.border),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(9.dp),
+                    Text(
+                        "ردّ بازی‌های تو",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = AdventurePalette.tealDark,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        if (recordedActivityIds.isEmpty()) {
+                            "می‌توانی جزئیات تمرینت را اینجا ببینی."
+                        } else {
+                            "${recordedActivityIds.size.toPersianDigits()} بازی در ردّ تمرینت ثبت شده."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.muted,
+                    )
+                }
+                TextButton(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics {
+                        contentDescription = if (expanded) "بستن جزئیات ردّ بازی‌ها" else "نمایش جزئیات ردّ بازی‌ها"
+                        stateDescription = if (expanded) "جزئیات باز است" else "جزئیات بسته است"
+                    },
+                ) {
+                    Text(if (expanded) "بستن" else "جزئیات")
+                }
+            }
+            if (expanded) {
+                Text(
+                    "بازی‌هایی که امتحان کردی",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = AdventurePalette.tealDark,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                skillsByDomain.values.forEach { domainSkills ->
+                    val domainSkillIds = domainSkills.map { it.skillId }.toSet()
+                    val relatedActivities = activities.filter { activity ->
+                        activity.skillIds.any(domainSkillIds::contains)
+                    }
+                    val seenActivityIds = domainSkills
+                        .flatMap { skillEvidence[it.skillId]?.activitiesSeen.orEmpty() }
+                        .toSet()
+                    val attemptedActivities = relatedActivities.filter { it.activityId in seenActivityIds }
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp),
                     ) {
-                        Text("🧩", style = MaterialTheme.typography.titleLarge)
                         Text(
                             domainSkills.first().domainTitleFa,
                             style = MaterialTheme.typography.titleSmall,
                             color = AdventurePalette.tealDark,
                             fontWeight = FontWeight.Bold,
                         )
-                    }
-                    if (attemptedActivities.isEmpty()) {
-                        Text(
-                            "هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AdventurePalette.muted,
-                        )
-                    } else {
-                        Text(
-                            "بازی‌هایی که امتحان کردی",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = AdventurePalette.tealDark,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        attemptedActivities.forEach { activity ->
-                            Surface(
-                                modifier = Modifier.fillMaxWidth(),
-                                color = AdventurePalette.softGreen,
-                                shape = RoundedCornerShape(12.dp),
-                            ) {
-                                Text(
-                                    activity.instructionFa.ifBlank { activity.objectiveFa },
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 9.dp),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = AdventurePalette.ink,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
+                        if (attemptedActivities.isEmpty()) {
+                            Text(
+                                "هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AdventurePalette.muted,
+                            )
+                        } else {
+                            attemptedActivities.forEach { activity ->
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    color = AdventurePalette.softGreen,
+                                    shape = RoundedCornerShape(12.dp),
+                                ) {
+                                    Text(
+                                        activity.instructionFa.ifBlank { activity.objectiveFa },
+                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 9.dp),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = AdventurePalette.ink,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                             }
                         }
                     }
@@ -361,67 +411,66 @@ internal fun CompletionScreen(
     correctCount: Int,
     activityCount: Int,
     learningTrail: LearningTrailSummary,
-    stages: List<LessonStageContent> = emptyList(),
-    activities: List<ActivityTask> = emptyList(),
-    completedActivityIds: Set<String> = emptySet(),
-    evidenceNarrative: String,
     onRestart: () -> Unit,
     onReview: () -> Unit,
     onHome: () -> Unit,
 ) {
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(insets).padding(20.dp).verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxSize()
+                .padding(insets)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            AnimatedMascotView(
-                mood = MascotMood.CELEBRATE,
-                descriptionFa = "راهنمای قطب‌نما از پایان مسیر شاد است",
-                modifier = Modifier.size(164.dp),
-            )
-            WorldStageProgressBar(
-                stages = stages,
-                activities = activities,
-                completedActivityIds = completedActivityIds,
-                currentStageId = stages.lastOrNull()?.stageId,
-                isReview = false,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "آفرین! مسیر نمونه را به پایان رساندی.",
-                style = MaterialTheme.typography.headlineSmall,
-                color = AdventurePalette.tealDark,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(8.dp))
-            Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(20.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
-                Text(
-                    "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} بازی را درست انجام دادی.",
-                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 13.dp),
-                    textAlign = TextAlign.Center,
-                    color = AdventurePalette.ink,
-                    style = MaterialTheme.typography.bodyLarge,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                AnimatedMascotView(
+                    mood = MascotMood.CELEBRATE,
+                    descriptionFa = "راهنمای قطب‌نما از پایان مسیر شاد است",
+                    modifier = Modifier.size(88.dp),
                 )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Text(
+                        "آفرین! مسیر نمونه را به پایان رساندی.",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = AdventurePalette.tealDark,
+                    )
+                    Text(
+                        "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} بازی را درست انجام دادی.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.ink,
+                    )
+                }
             }
-            if (evidenceNarrative.isNotBlank()) {
-                Text(evidenceNarrative, style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-            }
-            Spacer(Modifier.height(14.dp))
             LearningTrailCard(learningTrail, compact = true)
-            Spacer(Modifier.height(20.dp))
             Tactile3DButton(
                 labelFa = "شروع دوباره از ابتدا",
                 onClick = onRestart,
                 modifier = Modifier.fillMaxWidth(),
             )
-            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(18.dp)) {
+            OutlinedButton(
+                onClick = onReview,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(18.dp),
+            ) {
                 Text("انتخاب یک بازی برای مرور")
             }
-            TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
-            Spacer(Modifier.height(8.dp))
+            TextButton(
+                onClick = onHome,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("بازگشت به خانه")
+            }
             Text(
                 "این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد.",
+                modifier = Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 color = AdventurePalette.muted,
