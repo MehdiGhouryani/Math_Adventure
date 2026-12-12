@@ -290,6 +290,7 @@ private fun GreenGridActivityStage(
         interactionDraft = draft,
         onInteractionDraftChanged = onDraftChanged,
         visualFirst = visualFirst,
+        activityId = task.activityId,
     )
     if (answer == task.expected) FeedbackNotice("درست است؛ جای خانه‌های سبز را به همان ترتیب ادامه دادی.", success = true)
     else if (answer != null) FeedbackNotice("ترتیب را از ستون اول دوباره بخوان؛ انتخاب‌ها باید از چپ به راست باشند.", success = false)
