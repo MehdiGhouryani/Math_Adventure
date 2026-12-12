@@ -297,6 +297,7 @@ private fun NumberGridActivityStage(
         interactionDraft = null,
         onInteractionDraftChanged = {},
         visualFirst = true,
+        activityId = task.activityId,
     )
     when {
         answer == task.expectedNumber -> FeedbackNotice(
