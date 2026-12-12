@@ -430,13 +430,7 @@ private fun NumberNineGuidedCountStage(
         interactionDraft = null,
         onInteractionDraftChanged = {},
         visualFirst = true,
-    )
-    Text(
-        "${countedIds.size.toPersianDigits()} از ۹ برگ بررسی شده",
-        modifier = Modifier.fillMaxWidth(),
-        color = AdventurePalette.tealDark,
-        fontWeight = FontWeight.SemiBold,
-        textAlign = TextAlign.Center,
+        countProgressLabelFa = "${countedIds.size.toPersianDigits()} از ۹ برگ بررسی شده",
     )
     when {
         isComplete -> FeedbackNotice("هر نه برگ را دقیقاً یک‌بار شمردی؛ عالی بود!", success = true)

@@ -46,6 +46,7 @@ class World2RepeatPatternVerticalSliceScreenTest {
         composeRule.onNodeWithText("بعد از قلب، برگ می‌آید و ترتیب قلب، برگ دوباره تکرار می‌شود.", substring = true)
             .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
+        composeRule.onNodeWithText("تمرین بعدی").scrollIntoViewIfNeeded().performClick()
         composeRule.onNodeWithContentDescription("گزینهٔ ۱: برگ")
             .scrollIntoViewIfNeeded()
             .performClick()

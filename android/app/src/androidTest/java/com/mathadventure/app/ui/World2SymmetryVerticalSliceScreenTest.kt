@@ -68,7 +68,7 @@ class World2SymmetryVerticalSliceScreenTest {
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۵")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۲ ستون ۴")
         tapMirrorCell("خانهٔ آینه‌ای خالی، سطر ۳ ستون ۵")
-        composeRule.onNodeWithText("تمرین ۳ از ۴").assertIsDisplayed()
+        composeRule.onNodeWithText("تمرین ۳ از ۴").scrollIntoViewIfNeeded().assertIsDisplayed()
         composeRule.onNodeWithText("ادامه ماجراجویی").performClick()
 
         composeRule.onNodeWithText("مرحلهٔ ۶ از ۷").assertIsDisplayed()

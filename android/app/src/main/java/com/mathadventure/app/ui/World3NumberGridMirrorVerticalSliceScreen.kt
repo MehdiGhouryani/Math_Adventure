@@ -1,8 +1,6 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,8 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -348,27 +344,20 @@ private fun SymmetryActivityStage(
         color = AdventurePalette.ink,
         textAlign = TextAlign.Center,
     )
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Box(modifier = Modifier.width(360.dp)) {
-            SymmetryBoard(
-                rows = task.rows,
-                columns = task.columns,
-                axisOrientation = task.axisOrientation,
-                axisIndex = task.axisIndex,
-                givenCells = task.givenCells,
-                selectableCells = task.selectableCells,
-                selectionLimit = task.selectionLimit,
-                selectedCellIds = selectedCellIds,
-                enabled = !isComplete,
-                onSelectCell = onSelect,
-                onUndo = onUndo,
-                onReset = onReset,
-            )
-        }
-    }
+    SymmetryBoard(
+        rows = task.rows,
+        columns = task.columns,
+        axisOrientation = task.axisOrientation,
+        axisIndex = task.axisIndex,
+        givenCells = task.givenCells,
+        selectableCells = task.selectableCells,
+        selectionLimit = task.selectionLimit,
+        selectedCellIds = selectedCellIds,
+        enabled = !isComplete,
+        onSelectCell = onSelect,
+        onUndo = onUndo,
+        onReset = onReset,
+    )
     if (isComplete) {
         FeedbackNotice(
             "درست است؛ خانه‌های انتخاب‌شده در همان ستون و با فاصلهٔ برابر، نیمهٔ دیگر شکل را می‌سازند.",
@@ -378,15 +367,6 @@ private fun SymmetryActivityStage(
         FeedbackNotice(
             "همهٔ خانه‌ها انتخاب شده‌اند، اما شکل هنوز قرینه نیست؛ یک انتخاب را برگردان یا از نو شروع کن.",
             success = false,
-        )
-    }
-    if (task.rows == 7) {
-        Text(
-            "خانه‌های انتخاب‌شده: ${selectedCellIds.size.toPersianDigits()} از ${task.selectionLimit.toPersianDigits()}",
-            modifier = Modifier.fillMaxWidth(),
-            color = AdventurePalette.tealDark,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
         )
     }
     SymmetryHintPanel(

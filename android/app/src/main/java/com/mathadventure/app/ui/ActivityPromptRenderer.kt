@@ -102,6 +102,7 @@ internal fun ActivityPromptRenderer(
     onInteractionDraftChanged: (String) -> Unit,
     visualFirst: Boolean = false,
     onSubmitTrace: (List<NumberTraceStroke>) -> Unit = {},
+    countProgressLabelFa: String? = null,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (visualFirst) 9.dp else 13.dp),
@@ -126,7 +127,8 @@ internal fun ActivityPromptRenderer(
                 if (visualFirst) PromptVisualCue(PromptCueKind.TOUCH, "هرکدام را لمس کن", instructionText)
                 else Text(instructionText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
                 Text(
-                    "${currentTappedIds.size.toPersianDigits()} / ${prompt.objectIds.size.toPersianDigits()}",
+                    countProgressLabelFa
+                        ?: "${currentTappedIds.size.toPersianDigits()} / ${prompt.objectIds.size.toPersianDigits()}",
                     style = MaterialTheme.typography.labelMedium,
                     color = AdventurePalette.muted,
                 )

@@ -88,7 +88,7 @@ class World2RemoveVerticalSliceScreenTest {
         composeRule.onNodeWithText("بیان نتیجه؛ برداشتن یک مهره از چهار مهره").assertIsDisplayed()
         composeRule.onNodeWithText("تمرین هدایت‌شده؛ برداشتن دو نشانگر از سه نشانگر").assertIsDisplayed()
         composeRule.onNodeWithText("انتقال؛ خالی‌شدن سینی با برداشتن هر دو برگ").assertIsDisplayed()
-        composeRule.onNodeWithText("یک پاسخ درست در این مثال به‌تنهایی نشانهٔ تسلط پایدار بر مفهوم صفر نیست.")
+        composeRule.onNodeWithText("یک پاسخ درست در این مثال به‌تنهایی نشانهٔ تسلط پایدار بر مفهوم صفر نیست.", substring = true)
             .scrollIntoViewIfNeeded()
             .assertIsDisplayed()
     }

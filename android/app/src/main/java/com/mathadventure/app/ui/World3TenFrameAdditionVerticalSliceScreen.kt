@@ -379,9 +379,8 @@ private fun TenFrameEvidenceStage(
             }
         }
     }
-    TenFrameInfoCard(
-        "دست‌ورزی دو قاب: ${if (handsOnAcknowledged) "انجام شد" else "ثبت نشده"} · نوشتن ۱۰ با مداد: ${if (numeralWritingAcknowledged) "انجام شد" else "ثبت نشده"}",
-    )
+    TenFrameInfoCard("دست‌ورزی دو قاب: ${if (handsOnAcknowledged) "انجام شد" else "ثبت نشده"}")
+    TenFrameInfoCard("نوشتن ۱۰ با مداد: ${if (numeralWritingAcknowledged) "انجام شد" else "ثبت نشده"}")
     TenFrameInfoCard(
         "تکمیل فعالیت‌های دیجیتال: ${completedIds.intersect(world3TenFrameAdditionTasks.map { it.activityId }.toSet()).size.toPersianDigits()} از ۴ · پاسخ‌های نیازمند بازنگری: ${wrongAttempts.toPersianDigits()} · راهنمایی‌ها: ${hintCount.toPersianDigits()}",
     )

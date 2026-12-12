@@ -127,10 +127,7 @@ internal fun World2RepeatPatternVerticalSliceScreen(onExit: () -> Unit) {
                     PatternChoiceBoard(
                         options = listOf("leaf", "star", "heart"),
                         enabled = visualA1Answer != WORLD2_PATTERN_A1_ANSWER,
-                        onSelect = {
-                            visualA1Answer = it
-                            if (it == WORLD2_PATTERN_A1_ANSWER) visualSubStep = 2
-                        },
+                        onSelect = { visualA1Answer = it },
                         selectionKey = "w2-section06-repeat-pattern-a1",
                     )
                     when {
@@ -138,6 +135,15 @@ internal fun World2RepeatPatternVerticalSliceScreen(onExit: () -> Unit) {
                             FeedbackNotice("درست است؛ بعد از قلب، برگ می‌آید و ترتیب قلب، برگ دوباره تکرار می‌شود.", success = true)
                         visualA1Answer.isNotBlank() ->
                             FeedbackNotice("به دو شکل نخست با هم نگاه کن و همان ترتیب را ادامه بده.", success = false)
+                    }
+                    if (visualA1Answer == WORLD2_PATTERN_A1_ANSWER) {
+                        OutlinedButton(
+                            onClick = { visualSubStep = 2 },
+                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                            shape = RoundedCornerShape(14.dp),
+                        ) {
+                            Text("تمرین بعدی")
+                        }
                     }
                 } else {
                     Text(

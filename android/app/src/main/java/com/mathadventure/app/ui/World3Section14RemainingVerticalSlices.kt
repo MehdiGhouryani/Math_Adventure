@@ -1,16 +1,12 @@
 package com.mathadventure.app.ui
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -469,34 +465,30 @@ internal fun World3Page98StencilSymmetryVerticalSliceScreen(onExit: () -> Unit) 
                 Text(current.questionFa, Modifier.fillMaxWidth(), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
                 Text("در هر ردیف، فاصله از محور عمودی را در سمت دیگر حفظ کن.", Modifier.fillMaxWidth(), color = AdventurePalette.ink, textAlign = TextAlign.Center)
                 Section14InfoCard("محور عمودی در این پیش‌نمایش فرض طراحی اولیه است و هنوز با PDF رسمی تطبیق نشده است.")
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.Center) {
-                    Box(Modifier.width(360.dp)) {
-                        SymmetryBoard(
-                            rows = 7,
-                            columns = 7,
-                            axisOrientation = "vertical",
-                            axisIndex = 3,
-                            givenCells = current.givenCells,
-                            selectableCells = current.selectableCells,
-                            selectionLimit = current.expectedCells.size,
-                            selectedCellIds = selectedCells,
-                            enabled = !solved,
-                            onSelectCell = { cell ->
-                                if (cell !in selectedCells && selectedCells.size < current.expectedCells.size) {
-                                    val next = selectedCells + cell
-                                    selectedCells = next
-                                    if (evaluateUniqueTouchSet(current.expectedCells, next) == EvaluationResult.CORRECT) {
-                                        markCompleted(current.activityId)
-                                    } else if (next.size == current.expectedCells.size) {
-                                        wrongCount += 1
-                                    }
-                                }
-                            },
-                            onUndo = { selectedCells = selectedCells.dropLast(1) },
-                            onReset = { selectedCells = emptyList() },
-                        )
-                    }
-                }
+                SymmetryBoard(
+                    rows = 7,
+                    columns = 7,
+                    axisOrientation = "vertical",
+                    axisIndex = 3,
+                    givenCells = current.givenCells,
+                    selectableCells = current.selectableCells,
+                    selectionLimit = current.expectedCells.size,
+                    selectedCellIds = selectedCells,
+                    enabled = !solved,
+                    onSelectCell = { cell ->
+                        if (cell !in selectedCells && selectedCells.size < current.expectedCells.size) {
+                            val next = selectedCells + cell
+                            selectedCells = next
+                            if (evaluateUniqueTouchSet(current.expectedCells, next) == EvaluationResult.CORRECT) {
+                                markCompleted(current.activityId)
+                            } else if (next.size == current.expectedCells.size) {
+                                wrongCount += 1
+                            }
+                        }
+                    },
+                    onUndo = { selectedCells = selectedCells.dropLast(1) },
+                    onReset = { selectedCells = emptyList() },
+                )
                 when {
                     solved -> {
                         FeedbackNotice(current.correctFeedbackFa, success = true)

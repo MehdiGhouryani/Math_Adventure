@@ -9,6 +9,7 @@ import com.mathadventure.app.core.learning.ActivityAccessibilityText
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -73,97 +75,111 @@ internal fun SymmetryBoard(
     val given = givenCells.toSet()
     val selected = selectedCellIds.toSet()
     val axisIsVertical = axisOrientation == "vertical"
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Text(
-            "محور تقارن",
-            color = AdventurePalette.tealDark,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-        )
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                repeat(rows) { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        repeat(columns) { column ->
-                            val cellId = "r${row}c${column}"
-                            val isAxis = if (axisIsVertical) column == axisIndex else row == axisIndex
-                            if (isAxis) {
-                                Box(
-                                    modifier = Modifier.size(48.dp),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text(
-                                        if (axisIsVertical) "│" else "─",
-                                        color = AdventurePalette.orange,
-                                        fontSize = 34.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = if (
-                                            (axisIsVertical && row == 0) ||
-                                            (!axisIsVertical && column == 0)
-                                        ) Modifier.semantics {
-                                            contentDescription = "محور تقارن"
-                                        } else Modifier,
-                                    )
-                                }
-                            } else {
-                                val isGiven = cellId in given
-                                val isSelected = cellId in selected
-                                val canSelect = cellId in selectable
-                                val canSelectNow = canSelect && enabled && !isSelected && selectedCellIds.size < selectionLimit
-                                val description = when {
-                                    isGiven -> "خانهٔ داده‌شده"
-                                    isSelected -> "خانهٔ انتخاب‌شده"
-                                    canSelect -> "خانهٔ آینه‌ای خالی"
-                                    else -> "خانهٔ خالی"
-                                } + "، سطر ${(row + 1).toPersianDigits()} ستون ${(column + 1).toPersianDigits()}"
-                                Surface(
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .then(
-                                            if (canSelectNow) {
-                                                Modifier.clickable(role = Role.Button) { onSelectCell(cellId) }
-                                            } else {
-                                                Modifier
-                                            },
-                                        )
-                                        .semantics {
-                                            contentDescription = description
-                                            stateDescription = when {
-                                                isGiven -> "نیمهٔ داده‌شدهٔ شکل"
-                                                isSelected -> "انتخاب شده"
-                                                canSelectNow -> "خالی و قابل انتخاب"
-                                                canSelect -> "تعداد انتخاب کامل شده؛ برای تلاش دوباره یک خانه را بازگردان"
-                                                else -> "خالی"
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val cellGap = 2.dp
+        val cellWidth = ((maxWidth - cellGap * (columns - 1)) / columns)
+            .coerceAtMost(48.dp)
+            .coerceAtLeast(44.dp)
+        val gridWidth = cellWidth * columns + cellGap * (columns - 1)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                "محور تقارن",
+                color = AdventurePalette.tealDark,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Box(modifier = Modifier.width(gridWidth)) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Column(verticalArrangement = Arrangement.spacedBy(cellGap)) {
+                            repeat(rows) { row ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(cellGap)) {
+                                    repeat(columns) { column ->
+                                        val cellId = "r${row}c${column}"
+                                        val isAxis = if (axisIsVertical) column == axisIndex else row == axisIndex
+                                        if (isAxis) {
+                                            Box(
+                                                modifier = Modifier.size(width = cellWidth, height = 48.dp),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                Text(
+                                                    if (axisIsVertical) "│" else "─",
+                                                    color = AdventurePalette.orange,
+                                                    fontSize = 34.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    modifier = if (
+                                                        (axisIsVertical && row == 0) ||
+                                                        (!axisIsVertical && column == 0)
+                                                    ) Modifier.semantics {
+                                                        contentDescription = "محور تقارن"
+                                                    } else Modifier,
+                                                )
                                             }
-                                            if (canSelectNow) role = Role.Button
-                                        },
-                                    color = when {
-                                        isGiven -> AdventurePalette.softBlue
-                                        isSelected -> AdventurePalette.orange
-                                        else -> AdventurePalette.surface
-                                    },
-                                    shape = RoundedCornerShape(8.dp),
-                                    border = androidx.compose.foundation.BorderStroke(
-                                        1.dp,
-                                        if (isSelected) AdventurePalette.tealDark else AdventurePalette.border,
-                                    ),
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Text(
-                                            when {
-                                                isGiven -> "●"
-                                                isSelected -> "✓"
-                                                canSelect -> "○"
-                                                else -> "·"
-                                            },
-                                            color = AdventurePalette.ink,
-                                            fontSize = 22.sp,
-                                            fontWeight = FontWeight.Bold,
-                                        )
+                                        } else {
+                                            val isGiven = cellId in given
+                                            val isSelected = cellId in selected
+                                            val canSelect = cellId in selectable
+                                            val canSelectNow = canSelect && enabled && !isSelected && selectedCellIds.size < selectionLimit
+                                            val description = when {
+                                                isGiven -> "خانهٔ داده‌شده"
+                                                isSelected -> "خانهٔ انتخاب‌شده"
+                                                canSelect -> "خانهٔ آینه‌ای خالی"
+                                                else -> "خانهٔ خالی"
+                                            } + "، سطر ${(row + 1).toPersianDigits()} ستون ${(column + 1).toPersianDigits()}"
+                                            Surface(
+                                                modifier = Modifier
+                                                    .size(width = cellWidth, height = 48.dp)
+                                                    .then(
+                                                        if (canSelectNow) {
+                                                            Modifier.clickable(role = Role.Button) { onSelectCell(cellId) }
+                                                        } else {
+                                                            Modifier
+                                                        },
+                                                    )
+                                                    .semantics {
+                                                        contentDescription = description
+                                                        stateDescription = when {
+                                                            isGiven -> "نیمهٔ داده‌شدهٔ شکل"
+                                                            isSelected -> "انتخاب شده"
+                                                            canSelectNow -> "خالی و قابل انتخاب"
+                                                            canSelect -> "تعداد انتخاب کامل شده؛ برای تلاش دوباره یک خانه را بازگردان"
+                                                            else -> "خالی"
+                                                        }
+                                                        if (canSelectNow) role = Role.Button
+                                                    },
+                                                color = when {
+                                                    isGiven -> AdventurePalette.softBlue
+                                                    isSelected -> AdventurePalette.orange
+                                                    else -> AdventurePalette.surface
+                                                },
+                                                shape = RoundedCornerShape(8.dp),
+                                                border = androidx.compose.foundation.BorderStroke(
+                                                    1.dp,
+                                                    if (isSelected) AdventurePalette.tealDark else AdventurePalette.border,
+                                                ),
+                                            ) {
+                                                Box(contentAlignment = Alignment.Center) {
+                                                    Text(
+                                                        when {
+                                                            isGiven -> "●"
+                                                            isSelected -> "✓"
+                                                            canSelect -> "○"
+                                                            else -> "·"
+                                                        },
+                                                        color = AdventurePalette.ink,
+                                                        fontSize = 22.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                    )
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -171,35 +187,34 @@ internal fun SymmetryBoard(
                     }
                 }
             }
-        }
-        Text(
-            "${selectedCellIds.size.toPersianDigits()} از ${selectionLimit.toPersianDigits()} خانهٔ آینه‌ای انتخاب شد",
-            color = AdventurePalette.tealDark,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            OutlinedButton(
-                onClick = onUndo,
-                enabled = enabled && selectedCellIds.isNotEmpty(),
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+            Text(
+                "${selectedCellIds.size.toPersianDigits()} از ${selectionLimit.toPersianDigits()} خانهٔ آینه‌ای انتخاب شد",
+                color = AdventurePalette.tealDark,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("یک‌قدم عقب")
-            }
-            OutlinedButton(
-                onClick = onReset,
-                enabled = enabled && selectedCellIds.isNotEmpty(),
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) {
-                Text("از نو")
+                OutlinedButton(
+                    onClick = onUndo,
+                    enabled = enabled && selectedCellIds.isNotEmpty(),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                ) {
+                    Text("یک‌قدم عقب")
+                }
+                OutlinedButton(
+                    onClick = onReset,
+                    enabled = enabled && selectedCellIds.isNotEmpty(),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                ) {
+                    Text("از نو")
+                }
             }
         }
     }
 }
-
 @Composable
 internal fun ShapeQuestionBoard(
     shapeId: String,
