@@ -320,15 +320,6 @@ private fun LessonEvidenceRecap(
                             fontWeight = FontWeight.Bold,
                         )
                     }
-                    domainSkills.forEach { skill ->
-                        Text(
-                            "• ${skill.observableGoalFa}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AdventurePalette.ink,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
                     if (attemptedActivities.isEmpty()) {
                         Text(
                             "هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.",
@@ -349,7 +340,7 @@ private fun LessonEvidenceRecap(
                                 shape = RoundedCornerShape(12.dp),
                             ) {
                                 Text(
-                                    activity.objectiveFa.ifBlank { activity.instructionFa },
+                                    activity.instructionFa.ifBlank { activity.objectiveFa },
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 9.dp),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = AdventurePalette.ink,

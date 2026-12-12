@@ -1714,9 +1714,9 @@ class DomainActivityBoardsTest {
             activityId = "count-a1",
             lessonTitleFa = "بشمار",
             lessonId = "lesson-count",
-            objectiveFa = "بازی با مهره‌ها",
+            objectiveFa = "شمارش مهره‌ها",
             skillIds = listOf(skillId),
-            instructionFa = "مهره‌ها را لمس کن.",
+            instructionFa = "بازی با مهره‌ها را انجام بده.",
             prompt = ActivityPrompt.CountTotal(2, "bead", listOf(1, 2, 3)),
             expectedAnswer = ExpectedAnswer.NumericValue(setOf(2)),
             hintsFa = emptyList(),
@@ -1726,7 +1726,8 @@ class DomainActivityBoardsTest {
         )
         val notAttempted = attempted.copy(
             activityId = "count-a2",
-            objectiveFa = "بازی با برگ‌ها",
+            objectiveFa = "شمارش برگ‌ها",
+            instructionFa = "بازی با برگ‌ها را انجام بده.",
         )
         composeRule.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -1760,8 +1761,8 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("ردّ بازی‌های تو").performScrollTo().assertExists()
         composeRule.onNodeWithText("شمارش و حس مقدار").performScrollTo().assertExists()
         composeRule.onNodeWithText("هر مهره را فقط یک بار می‌شماری.").performScrollTo().assertExists()
-        composeRule.onNodeWithText("بازی با مهره‌ها").performScrollTo().assertExists()
-        composeRule.onAllNodesWithText("بازی با برگ‌ها").assertCountEquals(0)
+        composeRule.onNodeWithText("بازی با مهره‌ها را انجام بده.").performScrollTo().assertExists()
+        composeRule.onAllNodesWithText("بازی با برگ‌ها را انجام بده.").assertCountEquals(0)
         composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
     }
 
@@ -1780,9 +1781,9 @@ class DomainActivityBoardsTest {
             activityId = "count-a1",
             lessonTitleFa = "بشمار",
             lessonId = "lesson-count",
-            objectiveFa = "بازی با مهره‌ها",
+            objectiveFa = "شمارش مهره‌ها",
             skillIds = listOf(skillId),
-            instructionFa = "مهره‌ها را لمس کن.",
+            instructionFa = "بازی با مهره‌ها را انجام بده.",
             prompt = ActivityPrompt.CountTotal(2, "bead", listOf(1, 2, 3)),
             expectedAnswer = ExpectedAnswer.NumericValue(setOf(2)),
             hintsFa = emptyList(),
@@ -1812,7 +1813,7 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("هنوز بازی‌ای از این بخش در ردّ تمرینت ثبت نشده.")
             .performScrollTo()
             .assertExists()
-        composeRule.onAllNodesWithText("بازی با مهره‌ها").assertCountEquals(0)
+        composeRule.onAllNodesWithText("بازی با مهره‌ها را انجام بده.").assertCountEquals(0)
         composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
     }
 
