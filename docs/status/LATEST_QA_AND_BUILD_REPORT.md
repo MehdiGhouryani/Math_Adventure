@@ -1,8 +1,19 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
+## Snapshot اصلاحات تکمیلی — ۱۲ دسامبر ۲۰۲۶
+
+**کد بررسی‌شده در این Snapshot:** `21773345c761de85bb8019a90f3810375b2c29d6`؛ گزارش QA و مستندات نیز در همین شاخه ثبت می‌شوند.
+- NumberPath: ردپا فقط سنگ‌های بین نقطهٔ شروع و مقصد انتخاب‌شده را روشن می‌کند؛ تست Compose مسیر رو به جلو و عقب را بررسی می‌کند.
+- Symmetry: تست ۳۲۰dp راهنمای پیمایش افقی، Scroll action دسترس‌پذیر و هدف لمسی حداقل ۴۸dp را assert می‌کند.
+- Contracts برای `d706a75...` **PASS**؛ اجرای Contracts روی `2ce87c2...` در حال انجام است و اجرای نهایی روی `2177334...` در صف قرار دارد.
+- Android CI روی `2177334...` در صف است؛ اجراهای پیشین هنوز در مراحل آماده‌سازی Android SDK/Domain JUnit/Lint بوده‌اند. تا پایان تست‌کامپایل، APK و Emulator روی همین HEAD، PASS نهایی اعلام نمی‌شود.
+- PR #3 همچنان Draft و بدون Merge به main است.
+
+---
+
 ## Snapshot تازهٔ شاخهٔ UX — ۱۲ دسامبر ۲۰۲۶
 
-**HEAD فعلی:** `6b0057ea54b35651d5d41f872f86d0eed4271dca`
+**HEAD زمان ثبت Snapshot اولیه:** `6b0057ea54b35651d5d41f872f86d0eed4271dca` (گزارش QA سپس با commit `9133227...` ثبت شد).
 **PR:** [#3 — child-first UX refinement](https://github.com/MehdiGhouryani/Math_Adventure/pull/3)؛ Draft و بدون Merge به main.
 **Instrumentation مورد انتظار:** ۲۰۹ تست؛ دو متد Compose جدید به DomainActivityBoardsTest اضافه شده‌اند و تست موجود NumberBondsBoardTest برای تغییر Activity ID گسترش یافته است.
 
