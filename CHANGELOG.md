@@ -943,3 +943,22 @@
 - The instrumentation suite remains exactly 198 tests; no tests were deleted or skipped.
 - Latest Contracts (`48601197567`) and Android (`48601197545`) runs on current HEAD `abc8380057108e858ec12adace18dd57f3e63e50` were queued at the latest snapshot.
 - No learner Runtime, Pilot Pack, Room v5, Progress, Resume, or Release content changed.
+
+## 2026-12-12 — Child feedback, responsive symmetry and counting-hint clarity
+
+### Changed
+- Kept the correct-answer feedback visible in the first repeating-pattern question until the child explicitly selects “تمرین بعدی”.
+- Preserved 48dp symmetry cells and moved narrow-screen horizontal panning into the shared `SymmetryBoard`; removed redundant fixed 360dp wrappers from the page 89 and Section 14 previews.
+- Extended the existing page 89 Compose test to render at 320dp.
+- Removed duplicate progress copy from the page 81 nine-leaf counting stage and aligned both guided-count hints with the instruction that any leaf may be the starting point.
+- Split the ten-frame hands-on and numeral-writing status into separate summary lines.
+
+### Preserved
+- Instrumentation count remains exactly 204; existing tests were strengthened, not added or removed.
+- Pilot Pack v0.37, active Activity IDs/order, answer evaluation, Room v5, Progress, Resume and all learner Runtime content remain unchanged.
+- Draft/QA-only lesson previews remain outside the active Pilot Pack. Physical work still does not create digital Attempts or Skill Evidence.
+
+### Verification status
+- Contracts [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023) and Android [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029) are in progress on HEAD `66f35d68833b60b72a881332623978f7b304e4d7`.
+- Android [Run 48910668775](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48910668775) on SHA `2548304...` failed lint on an unused `BoxWithConstraints` scope; the scope was replaced with `Box` in `66f35d6...`. The current run must confirm the fix.
+- No successful Emulator instrumentation result is claimed yet.

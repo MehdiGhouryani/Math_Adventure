@@ -2,16 +2,16 @@
 
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
-> آخرین ممیزی وضعیت مخزن: ۱۰ دسامبر ۲۰۲۶  
-> آخرین commit رابط UX: `4db892ff87bbb37201af3daba7853bf3da5cc651`  
-> آخرین commit تست UI: `9721c2dcf97bdef5c92e69fbf3586eb3adbaf7a8`  
-> آخرین commit static guard: `148d717c4cf972684f696876121e357fdc25da03`  
+> آخرین ممیزی وضعیت مخزن: ۱۲ دسامبر ۲۰۲۶  
+> آخرین commit اصلاح UX: `844478df6d99ee3d8ae27093b8884773e4b6f74c`  
+> آخرین commit تست UI: `0e5bcf8eb18f4f5c46ddcd49e939e18d6fac7e24`  
+> آخرین commit lint و HEAD کد: `66f35d68833b60b72a881332623978f7b304e4d7`  
 > Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
 این فایل مرجع اجرایی روزانه است. برای دانستن «الان کجاییم؟»، «چه چیزی مهم‌تر است؟»، «چه چیزی ممنوع است؟» و «کار بعدی چیست؟» ابتدا همین فایل را بخوان. اسناد فنی/آموزشی پایین‌دست جزئیات تخصصی را نگه می‌دارند؛ وضعیت جاری و اولویت اجرا را از این فایل بگیر.
 
-**یادداشت وضعیت:** وضعیت جاری CI در بخش ۳ و آخرین تحویل UX در بخش ۳۱ ثبت می‌شود؛ بخش‌های ۱۰ تا ۳۰ سوابق مرحله‌ای‌اند. نتیجهٔ CI را فقط به SHA دقیق همان Run نسبت بده.
+**یادداشت وضعیت:** وضعیت جاری CI در بخش ۳ و آخرین تحویل UX در بخش ۳۲ ثبت می‌شود؛ بخش‌های ۱۰ تا ۳۱ سوابق مرحله‌ای‌اند. نتیجهٔ CI را فقط به SHA دقیق همان Run نسبت بده.
 
 ---
 
@@ -43,15 +43,19 @@
 
 **مرز ثابت:** Pilot Pack فعال، ترتیب و شناسه‌های ۴۱ Activity، Release v0.37، Session/Progress/Resume و Room v5 بدون ADR و برنامهٔ مهاجرت مستقل تغییر نمی‌کنند.
 
-## 3. وضعیت CI — snapshot ۱۰ دسامبر ۲۰۲۶
+## 3. وضعیت CI — snapshot ۱۲ دسامبر ۲۰۲۶
 
-**آخرین SHA کد UX:** `4db892ff87bbb37201af3daba7853bf3da5cc651`
-**آخرین SHA تست دسترس‌پذیری:** `9721c2dcf97bdef5c92e69fbf3586eb3adbaf7a8`
-**آخرین SHA guard و HEAD کد:** `148d717c4cf972684f696876121e357fdc25da03`
-**آخرین مستندات وضعیت:** `d98ede006cde9bc07fc5ac686010d95143f45778`
+**آخرین SHA اصلاح UX:** `844478df6d99ee3d8ae27093b8884773e4b6f74c`
+**آخرین SHA تست UI:** `0e5bcf8eb18f4f5c46ddcd49e939e18d6fac7e24`
+**آخرین SHA کد/HEAD:** `66f35d68833b60b72a881332623978f7b304e4d7`
+**Contracts:** [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023) در حال اجرا روی HEAD فعلی.
+**Android:** [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029) در حال اجرا روی HEAD فعلی.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
+| `66f35d68833b60b72a881332623978f7b304e4d7` | Contracts / repository checks | **In progress**؛ [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023)؛ نتیجهٔ نهایی هنوز ثبت نشده است. |
+| `66f35d68833b60b72a881332623978f7b304e4d7` | Android pilot build | **In progress**؛ [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029)؛ Lint و Emulator هنوز نتیجهٔ نهایی ندارند. |
+| `0e5bcf8eb18f4f5c46ddcd49e939e18d6fac7e24` | Contracts / repository checks | **PASS**؛ [Run 48911135289](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911135289). |
 | `d98ede006cde9bc07fc5ac686010d95143f45778` | Contracts / repository checks | **PASS**؛ [Run 48635034519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48635034519)؛ گزارش وضعیت و Changelog نیز معتبرند. |
 | `148d717c4cf972684f696876121e357fdc25da03` | Contracts / repository checks | **PASS**؛ [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237)؛ guard متن خنثی گام‌های بدون امتیاز موفق شد. |
 | `148d717c4cf972684f696876121e357fdc25da03` | Android pilot build | **Android main PASS**؛ [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383)؛ JUnit، Lint، Compose test compile، ساخت/آپلود Debug و unsigned Release APK، SHA-256 و KSP Room موفق. Job مجزای Emulator تازه در مرحلهٔ نصب پکیج‌هاست. |
@@ -516,3 +520,14 @@
 - متن گام‌های بدون امتیاز عمداً ادعای «انجام شد» نمی‌کند؛ صفحه‌خوان صرفاً نوع گام را می‌گوید (مثلاً «گام کار با ابزار واقعی» یا «گام آشنایی با درس»). این کار از نسبت‌دادن شواهد تأییدنشده به کودک جلوگیری می‌کند.
 - Contracts روی guard نهایی `148d717...` **PASS** شد: [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237). Android روی همین SHA در [Run 48633755383](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755383) نیز Main PASS است؛ Emulator تازه در حال نصب پکیج‌هاست. Android قبلی روی SHA `7cbeab7...` در [Run 48631685244](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48631685244) هم Main PASS دارد؛ Emulator آن همچنان در instrumentation است.
 - این مرحله با Compose semantics و static contracts بررسی شده است؛ تست دستی TalkBack/Switch Access یا QA بصری ادعا نمی‌شود.
+
+## 32. اصلاح بازخورد کودک‌محور و بردهای تقارن Responsive — ۱۲ دسامبر ۲۰۲۶
+
+- پاسخ صحیح تمرین اول الگوی تکراری دیگر بلافاصله کودک را به پرسش دوم نمی‌برد؛ بازخورد درست روی صفحه می‌ماند و دکمهٔ روشن «تمرین بعدی» مرحلهٔ فرعی را با انتخاب کودک عوض می‌کند. تست موجود این مکث و اقدام را پوشش می‌دهد.
+- برد مشترک تقارن سلول‌های واقعی ۴۸×۴۸dp را حفظ می‌کند؛ شبکه‌های ۷×۷ و بزرگ‌تر در عرض کم به‌صورت افقی پیمایش می‌شوند. wrapperهای عرض ثابت ۳۶۰dp از پیش‌نمایش‌های صفحه‌های ۸۳/۸۹ و Section14 حذف شدند تا خود برد مسئول پیمایش باشد.
+- تست موجود صفحهٔ ۸۹ اکنون در عرض ۳۲۰dp اجرا می‌شود تا مسیر سلول آینه‌ای خارج از viewport نیز بررسی شود.
+- شمارش نه برگ در صفحهٔ ۸۱ اکنون فقط یک برچسب پیشرفت دارد. دو Hint شمارش با دستور «از هر برگ می‌توان شروع کرد» هماهنگ شدند و تست موجود هر دو Hint و قفل‌ماندن Continue را بررسی می‌کند.
+- وضعیت‌های دست‌ورزی و نوشتن ۱۰ در خلاصهٔ صفحهٔ ۸۸ از هم جدا نمایش داده می‌شوند.
+- Lint روی SHA `2548304...` خطای `UnusedBoxWithConstraintsScope` گرفت؛ علت، باقی‌ماندن scope غیرضروری در برد تقارن بود. در SHA `66f35d6...` آن wrapper به `Box` تبدیل شد و استفادهٔ مستقل BoxWithConstraints در Renderer دیگر حفظ شد.
+- اصلاحات فقط UI، متن راهنما و تست‌های موجودند؛ تست جدیدی اضافه/حذف نشده و شمار suite همان ۲۰۴ است. Pilot Pack v0.37، ۴۱ Activity فعال، Stage/Activity IDها، Answer Evaluation، Room v5، Progress، Resume و محتوای آموزشی تغییر نکردند.
+- Contracts [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023) و Android [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029) روی SHA `66f35d6...` در زمان ثبت این گزارش در حال اجرا هستند؛ PASS نهایی Android/Emulator هنوز ادعا نمی‌شود.
