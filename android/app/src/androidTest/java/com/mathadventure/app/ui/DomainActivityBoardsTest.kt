@@ -574,7 +574,7 @@ class DomainActivityBoardsTest {
                     Surface(Modifier.width(360.dp)) {
                         WorldStageProgressBar(
                             stages = stages,
-                            activities = listOf(currentGame),
+                            activities = listOf(currentGame.copy(activityId = "stage-game-0"), currentGame),
                             completedActivityIds = emptySet(),
                             currentStageId = "visual_representation",
                             currentActivityId = "stage-game-1",
@@ -588,6 +588,7 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithContentDescription(
             "مسیر یادگیری؛ گام ۳ از ۴: بازنمایی دیداری؛ بازی ۱ از ۱؛ راهنمایی؛ بدون امتیاز",
         ).assertExists()
+        composeRule.onNodeWithText("بازی ۲ از ۲ در این گام").assertExists()
 
         composeRule.onNode(
             hasContentDescription("گام ۱: داستان و موقعیت") and hasStateDescription("گام آشنایی با درس؛ بدون امتیاز"),
