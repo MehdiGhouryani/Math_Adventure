@@ -384,6 +384,11 @@ internal fun WorldStageProgressBar(
     val currentStageTitleFa = if (currentStage.completionMode == "evidence_summary") "مرور یادگیری" else currentStage.titleFa
     val currentActivities = activities.filter { it.stageId == currentStage.stageId }
     val currentActivityIndex = currentActivities.indexOfFirst { it.activityId == currentActivityId }
+    val activityPositionLabel = if (currentActivityIndex >= 0 && currentActivities.size > 1) {
+        "بازی ${(currentActivityIndex + 1).toPersianDigits()} از ${currentActivities.size.toPersianDigits()} در این گام"
+    } else {
+        null
+    }
     val reduceMotion = LocalReduceMotion.current
     val progressDescription = buildString {
         append(if (isReview) "مرور" else "مسیر یادگیری")
@@ -494,6 +499,19 @@ internal fun WorldStageProgressBar(
                             ),
                     )
                 }
+            }        }
+        if (activityPositionLabel != null) {
+            Surface(
+                modifier = Modifier.align(Alignment.Start),
+                color = AdventurePalette.softBlue,
+                shape = RoundedCornerShape(10.dp),
+            ) {
+                Text(
+                    activityPositionLabel,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AdventurePalette.tealDark,
+                )
             }
         }
     }
