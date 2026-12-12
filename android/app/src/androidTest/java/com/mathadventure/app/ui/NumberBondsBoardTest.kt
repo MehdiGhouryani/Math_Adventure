@@ -35,19 +35,20 @@ class NumberBondsBoardTest {
         composeRule.setContent {
             MaterialTheme {
                 Surface(Modifier.width(360.dp)) {
-                    ActivityPromptRenderer(
-                        prompt = prompt,
-                        currentTappedIds = emptyList(),
-                        isCurrentCorrect = false,
-                        onTapObject = {},
-                        onSubmitNumber = {},
-                        onSubmitChoice = { answer = it },
-                        onResetCount = {},
-                        onUndoCount = {},
-                        interactionDraft = latestDraft,
-                        onInteractionDraftChanged = { latestDraft = it },
-                        activityId = activityId,
-                    )
+                    ActivityPromptStateScope(activityId) {
+                        ActivityPromptRenderer(
+                            prompt = prompt,
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = {},
+                            onSubmitChoice = { answer = it },
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = latestDraft,
+                            onInteractionDraftChanged = { latestDraft = it },
+                        )
+                    }
                 }
             }
         }
