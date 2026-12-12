@@ -805,21 +805,25 @@ class PilotSessionViewModel(
         if (tapSequenceIds != null) {
             viewModelScope.launch {
                 tapMutex.withLock {
+                    val latest = _uiState.value
+                    if (latest.latestSession?.sessionId != session.sessionId ||
+                        latest.currentActivity?.activityId != task.activityId
+                    ) return@withLock
                     runCatching {
                         withContext(Dispatchers.IO) {
                             progressRepository.saveCountSequenceDraft(
                                 sessionId = session.sessionId,
-                                activityIds = current.activities.map { it.activityId },
+                                activityIds = latest.activities.map { it.activityId },
                                 activityId = task.activityId,
-                                selectedObjectIds = current.currentTappedIds,
+                                selectedObjectIds = latest.currentTappedIds,
                                 validObjectIds = tapSequenceIds,
                             )
                         }
                     }.onFailure { error ->
-                        _uiState.update { latest ->
-                            if (latest.currentActivity?.activityId == task.activityId) {
-                                latest.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
-                            } else latest
+                        _uiState.update { state ->
+                            if (state.currentActivity?.activityId == task.activityId) {
+                                state.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
+                            } else state
                         }
                     }
                 }
@@ -830,21 +834,27 @@ class PilotSessionViewModel(
             if (draftType != null && !compactState.isNullOrBlank()) {
                 viewModelScope.launch {
                     interactionDraftMutex.withLock {
+                        val latest = _uiState.value
+                        if (latest.latestSession?.sessionId != session.sessionId ||
+                            latest.currentActivity?.activityId != task.activityId
+                        ) return@withLock
+                        val latestCompactState = latest.currentInteractionDraftJson?.takeIf(String::isNotBlank)
+                            ?: compactState
                         runCatching {
                             withContext(Dispatchers.IO) {
                                 progressRepository.saveInteractionDraft(
                                     sessionId = session.sessionId,
-                                    activityIds = current.activities.map { it.activityId },
+                                    activityIds = latest.activities.map { it.activityId },
                                     activityId = task.activityId,
                                     draftType = draftType,
-                                    compactState = compactState,
+                                    compactState = latestCompactState,
                                 )
                             }
                         }.onFailure { error ->
-                            _uiState.update { latest ->
-                                if (latest.currentActivity?.activityId == task.activityId) {
-                                    latest.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
-                                } else latest
+                            _uiState.update { state ->
+                                if (state.currentActivity?.activityId == task.activityId) {
+                                    state.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
+                                } else state
                             }
                         }
                     }
