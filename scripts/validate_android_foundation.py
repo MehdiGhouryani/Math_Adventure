@@ -192,8 +192,8 @@ for token in ("observeSkillEvidenceForPack", "observeCountSequenceDraft", "obser
     if token not in session_observer:
         raise SystemExit(f"FAIL: PilotSessionObserver missing observation contract {token}")
 start_resume = view_model.split("suspend fun startOrResume()", 1)[1].split("suspend fun startNewSession(", 1)[0]
-if "currentFeedback = restoredFeedback" not in start_resume or "FeedbackEngine.create(activeTask, restoredAttempt)" not in start_resume:
-    raise SystemExit("FAIL: structured feedback must be restored from the latest persisted attempt")
+if "currentFeedback = restoredFeedback" not in start_resume or "FeedbackEngine.create(activeTask, activeAttempt)" not in start_resume:
+    raise SystemExit("FAIL: structured feedback must be restored from the latest non-superseded persisted attempt")
 if "restoredAttemptSupersededByRetry" not in start_resume or "currentEvaluation = activeAttempt?.result" not in start_resume:
     raise SystemExit("FAIL: a newer retry draft must suppress stale attempt feedback on resume")
 if "newestDraftTimestamp > restoredAttempt.submittedAtEpochMillis" not in start_resume:
