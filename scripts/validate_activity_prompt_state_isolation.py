@@ -8,6 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 RENDERER = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/ActivityPromptRenderer.kt"
 PILOT = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt"
 TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/DomainActivityBoardsTest.kt"
+NUMBER_BONDS = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/NumberBondsBoard.kt"
+GRID_PATTERN = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/GridPatternContinueBoard.kt"
+STORY_BOARD = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/WereWentRemainedBoard.kt"
+PAIRING_BOARD = ROOT / "android/app/src/main/java/com/mathadventure/app/ui/activities/PairingActivityRenderer.kt"
+NUMBER_BONDS_TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/NumberBondsBoardTest.kt"
+GRID_PATTERN_TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/GridPatternContinueBoardTest.kt"
+STORY_TEST = ROOT / "android/app/src/androidTest/java/com/mathadventure/app/ui/WereWentRemainedBoardTest.kt"
 RUNNER = ROOT / "android/scripts/run-instrumentation-on-emulator.sh"
 
 
@@ -20,6 +27,13 @@ def main() -> None:
     pilot = PILOT.read_text(encoding="utf-8")
     test = TEST.read_text(encoding="utf-8")
     runner = RUNNER.read_text(encoding="utf-8")
+    number_bonds = NUMBER_BONDS.read_text(encoding="utf-8")
+    grid_pattern = GRID_PATTERN.read_text(encoding="utf-8")
+    story_board = STORY_BOARD.read_text(encoding="utf-8")
+    pairing_board = PAIRING_BOARD.read_text(encoding="utf-8")
+    number_bonds_test = NUMBER_BONDS_TEST.read_text(encoding="utf-8")
+    grid_pattern_test = GRID_PATTERN_TEST.read_text(encoding="utf-8")
+    story_test = STORY_TEST.read_text(encoding="utf-8")
 
     if "import androidx.compose.runtime.key" not in renderer:
         fail("ActivityPromptRenderer must use Compose key for saveable subtree identity")
@@ -36,8 +50,28 @@ def main() -> None:
     ):
         if token not in test:
             fail("missing same-prompt/different-activity state-isolation regression: " + token)
-    if "EXPECTED_TEST_COUNT=207" not in runner:
-        fail("emulator runner must expect the additional state-isolation instrumentation test")
+    late_draft_contracts = (
+        (number_bonds, "rememberSaveable(prompt.targetNumber, prompt.questionFa, initialDraft)"),
+        (grid_pattern, "rememberSaveable(prompt.questionFa, prompt.targetColumnCount, initialDraft)"),
+        (story_board, "rememberSaveable(prompt.storyTitleFa, prompt.totalCount, prompt.wentCount, initialDraft)"),
+        (pairing_board, "rememberSaveable(key, initialDraft)"),
+    )
+    for source, token in late_draft_contracts:
+        if token not in source:
+            fail("interactive board must rehydrate state when its persisted draft arrives after composition")
+    late_draft_tests = (
+        (number_bonds_test, "restoresDraftThatArrivesAfterBoardComposition"),
+        (grid_pattern_test, "restoresDraftThatArrivesAfterBoardComposition"),
+        (story_test, "restoresLateLoadedStoryDraftAndSelectsTheFirstMissingFrame"),
+        (test, "pairingBoardRestoresDraftThatArrivesAfterFirstComposition"),
+    )
+    for source, token in late_draft_tests:
+        if token not in source:
+            fail("missing late-loaded Room draft restoration regression: " + token)
+    if "restoredSelections.indexOfFirst { it == null }" not in story_board:
+        fail("story board must resume at the first unfilled frame")
+    if "EXPECTED_TEST_COUNT=211" not in runner:
+        fail("emulator runner must expect all four late-draft restoration regressions")
 
     print("PASS: ActivityPromptRenderer state is scoped to ActivityTask identity")
 

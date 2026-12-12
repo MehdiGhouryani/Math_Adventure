@@ -698,3 +698,12 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Added a Compose regression that switches between two activity IDs rendering the same number-bonds prompt; the second activity must start from its own empty draft rather than inheriting the first activity's one-move state.
 - The ViewModel remains the durable draft source. The renderer key isolates transient Compose state only; it does not create Attempts, change evaluation, or alter the Room schema.
 - Instrumentation exact-count guard increases from 206 to 207 for this regression.
+
+
+## Late-loaded interaction draft restoration
+
+- Four multi-step boards now include the asynchronously restored `initialDraft` in their `rememberSaveable` inputs: NumberBonds, GridPatternContinue, WereWentRemained and Pairing.
+- Were/Went/Remained also derives the active frame from the first missing value in the restored draft, so resuming `8|3|x` continues at «ماندند» rather than overwriting «بودند».
+- Added four Compose regressions that start with a null draft, deliver a persisted draft after first composition, and verify the visible board rehydrates to the saved state.
+- The Room/ViewModel persistence contract and schema remain unchanged; no Attempt or mastery signal is created by restoring a draft.
+- Instrumentation exact-count guard increases from 207 to 211.
