@@ -2,6 +2,7 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -24,7 +25,7 @@ class World3VerticalSymmetryVerticalSliceScreenTest {
     fun page89UsesVerticalCenterAxisAndRequiresOfflinePaperFold() {
         composeRule.setContent {
             MaterialTheme {
-                Surface {
+                Surface(Modifier.width(320.dp)) {
                     World3VerticalSymmetryVerticalSliceScreen(onExit = {})
                 }
             }
