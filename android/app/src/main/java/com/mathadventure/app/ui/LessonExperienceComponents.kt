@@ -172,7 +172,7 @@ internal fun StageStoryCard(
         ) {
             StageSceneIllustration(lessonId, Modifier.size(imageSize))
             Text(
-                "بیا کشف کنیم!",
+                stage.hookTitleFa.ifBlank { "بیا کشف کنیم!" },
                 style = MaterialTheme.typography.titleMedium,
                 color = AdventurePalette.tealDark,
                 fontWeight = FontWeight.Bold,

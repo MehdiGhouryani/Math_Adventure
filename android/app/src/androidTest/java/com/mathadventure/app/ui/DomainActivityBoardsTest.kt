@@ -1700,6 +1700,47 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun lessonIntroShowsTheLessonSpecificMissionHook() {
+        val storyStage = LessonStageContent(
+            stageId = "story_context",
+            titleFa = "۱. داستان و موقعیت",
+            objectiveFa = "آشنایی با داستان شمارش",
+            experienceFa = "در باغچه مهره‌ها را پیدا کن.",
+            componentIds = emptyList(),
+            hookTitleFa = "باغچهٔ مهره‌ها منتظر توست!",
+            narrativeFa = "چند مهره در باغچه افتاده‌اند.",
+            childPromptFa = "چه چیزهایی را می‌بینی؟",
+        )
+        val lesson = LessonContent(
+            lessonId = "g1-counting-001",
+            titleFa = "بشمار و تعداد کل را پیدا کن",
+            objectiveFa = "شمارش مجموعه",
+            skillIds = emptyList(),
+            relatedSections = listOf(1),
+            activityIds = emptyList(),
+            stageMap = listOf(storyStage),
+        )
+        composeRule.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                MaterialTheme {
+                    Surface(Modifier.size(320.dp, 700.dp)) {
+                        LessonIntroScreen(
+                            lesson = lesson,
+                            onStart = {},
+                            onBack = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("باغچهٔ مهره‌ها منتظر توست!").assertExists()
+        composeRule.onNodeWithText("داستان").assertExists()
+        composeRule.onNodeWithText("شروع بازی!").assertExists()
+        composeRule.onAllNodesWithText("بیا کشف کنیم!").assertCountEquals(0)
+    }
+
+    @Test
     fun lessonCompletionShowsOnlyRecordedPracticeWithoutInternalSkillIds() {
         val skillId = "MA-G1-CNT-001"
         val skill = SkillDefinition(
