@@ -312,11 +312,7 @@ internal fun HomeScreen(
                 }
             }
             if (learningTrail.lessons.isNotEmpty()) {
-                LearningTrailCard(
-                    learningTrail,
-                    compact = true,
-                    engagementSummary = engagementSummary,
-                )
+                LearningTrailCard(learningTrail, compact = true, engagementSummary = engagementSummary)
             }
             Text(
                 "بازی‌های فعلی نمونهٔ اولیه‌اند و هنوز به بازبینی آموزگار نیاز دارند.",
