@@ -1,27 +1,29 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
-**آخرین HEAD:** `f0037d475563d9727c955b16127655542af4a6d1`  
-**آخرین تغییر تست:** `b203aaa9910e238136c7861205fdbf5ecf2ed3e8`  
+**آخرین HEAD:** `a803e343410b3d29022e922c0a3a76707fd5b89d`  
+**آخرین تغییر تست:** `3c15a345c53f881de4f133eebc17ea6dcfffef33`  
 **Instrumentation:** دقیقاً ۲۰۴ تست؛ تعداد تست‌ها ثابت نگه داشته شده است.
 
 ## Snapshot تأییدشده
 
 | کنترل | وضعیت |
 |---|---|
-| Contracts روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255). |
-| Android main روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق. |
-| Contracts روی تست Feedback Engine `b203aaa...` | **PASS**؛ [Run 48927450436](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450436). Contracts روی HEAD کد `f0037d4...` [Run 48927700411](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700411) **PASS** شد. |
-| Android main روی commit تست `b203aaa...` | **PASS**؛ [Run 48927450414](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450414)؛ Domain JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق؛ Emulator در حال آماده‌سازی APK تست است. |
-| Android main روی HEAD کد `f0037d4...` | **PASS**؛ [Run 48927700431](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700431)؛ Domain JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق؛ Emulator در حال نصب پکیج‌هاست. |
-| Emulator روی SHAهای قبلی اصلاح UX | [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) در حال اجرای instrumentation؛ نتیجهٔ نهایی هنوز در دسترس نیست. |
+| Contracts روی آخرین HEAD مستندات `a803e34...` | **PASS**؛ [Run 48930998391](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930998391). |
+| Contracts روی آخرین commit کد/تست `3c15a34...` | **PASS**؛ [Run 48930923085](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930923085). |
+| Android main روی `65b287f...` | Domain JUnit و Lint **PASS**؛ [Run 48930532737](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930532737) در Compile تست‌های Android و ساخت APKهاست. |
+| Android main روی آخرین commit کد/تست `3c15a34...` | [Run 48930923101](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48930923101)؛ Domain JUnit در حال اجراست. |
+| Android main روی `da57f4f...` | **PASS**؛ [Run 48929907990](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48929907990)؛ JUnit، Lint، Compose test compile، APK، SHA-256، upload و Room KSP موفق. |
+| Emulator روی `da57f4f...` | [Run 48929907990](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48929907990) در حال اجرای Room/Compose/Accessibility instrumentation است؛ نتیجهٔ نهایی `OK (204 tests)` هنوز تأیید نشده است. |
 
-## تکمیل پوشش Feedback Engine — ۱۲ دسامبر ۲۰۲۶
+## تکمیل و سخت‌سازی Feedback/Retry — ۱۲ دسامبر ۲۰۲۶
 
-- چهار مسیر MeasureLength، NumberGridComplete، NumberColumns و SymmetryComplete به تست دامنهٔ موجود اضافه شدند.
-- پوشش تستی با تطبیق خودکار inventory واقعی Engine و test source از ۱۸ به ۲۲ شاخه رسید؛ هر ۲۲ شاخه اکنون پوشش دارند.
-- تست جدید جداگانه‌ای اضافه نشد؛ instrumentation همچنان دقیقاً ۲۰۴ تست است.
-- Domain JUnit روی `b203aaa...` **PASS** شد؛ Contracts همان commit نیز PASS است. Android main و Emulator روی HEAD جاری در حال اجرا هستند.
-- Static validator نیز برابری شاخه‌ها و تست‌ها را enforce می‌کند؛ CI جدید `f0037d4...` هنوز در حال اجراست.
+- چهار مسیر MeasureLength، NumberGridComplete، NumberColumns و SymmetryComplete به تست دامنهٔ موجود اضافه شدند؛ پوشش از ۱۸ به ۲۲ شاخه رسید.
+- گارد Static برابری inventory شاخه‌های واقعی Engine و تست‌ها را enforce می‌کند.
+- ریشهٔ بازگشت Feedback قدیمی پس از Retry شناسایی و اصلاح شد: timestamp آخرین Draft با `submittedAtEpochMillis` Attempt مقایسه می‌شود.
+- Reset شمارش با Draft خالی ثبت می‌شود؛ فعالیت‌های بدون Draft اختصاصی از `retry_marker` استفاده می‌کنند و payload تعاملی موجود حفظ می‌شود.
+- Review مستقل نیز timestamp و Retry marker مخصوص خود را دارد؛ Hint-only update نتیجهٔ نادرست را حفظ می‌کند.
+- تست‌های موجود برای Retry، Reset، CountTotal، Review و بازیابی انتخاب جزئی پس از بازگشایی DB گسترش یافتند؛ `@Test` جدید اضافه نشده و instrumentation همچنان ۲۰۴ تست است.
+- Contracts روی commit کد/تست `3c15a34...` و HEAD مستندات `a803e34...` **PASS**؛ Android/Emulator نهایی همچنان در انتظار نتیجه است.
 
 ## اصلاحات ثبت‌شده در این چرخه
 
