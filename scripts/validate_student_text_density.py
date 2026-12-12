@@ -52,9 +52,26 @@ if (
     or '"الگو را با قطعه‌ها بساز"' not in render
 ):
     errors.append('pattern visual cue must distinguish continuation from repeating-unit construction')
-for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'PATH', 'ADD', 'REMOVE'):
+for cue_kind in ('TOUCH', 'COUNT', 'GROUPS', 'PATTERN', 'COMPARE', 'GRID', 'SHAPE', 'CHOICE', 'ADD', 'REMOVE'):
     if f'PromptCueKind.{cue_kind}' not in render or f'PromptCueKind.{cue_kind}' not in illustrations:
         errors.append(f'vector cue kind is not wired: {cue_kind}')
+
+# The number-path board owns its own prompt. Keep the PATH illustration available,
+# but do not require a second PromptVisualCue above the board.
+if 'PromptCueKind.PATH' not in illustrations or 'NumberPathBoard(' not in render:
+    errors.append('number-neighbor path treatment must remain wired through NumberPathBoard')
+number_neighbor_start = render.find('is ActivityPrompt.NumberNeighbor ->')
+number_neighbor_end = render.find('is ActivityPrompt.CombineGroups ->', number_neighbor_start + 1) if number_neighbor_start >= 0 else -1
+if number_neighbor_start < 0 or number_neighbor_end < 0:
+    errors.append('number-neighbor prompt renderer branch is missing')
+else:
+    number_neighbor_branch = render[number_neighbor_start:number_neighbor_end]
+    if (
+        'NumberPathBoard(' not in number_neighbor_branch
+        or 'PromptVisualCue(PromptCueKind.PATH' in number_neighbor_branch
+        or 'کدام عدد $relationText' in number_neighbor_branch
+    ):
+        errors.append('number-neighbor question must be owned by NumberPathBoard without duplicate copy')
 if 'PromptVisualCue(symbol: String' in render or any(symbol in render for symbol in ('👆', '👀', '🔁', '🧩', '⚖️', '🔷', '👣', '➕', '➖')):
     errors.append('emoji-based activity prompt cues remain in the renderer')
 if 'showPromptText = !visualFirst' not in render:
