@@ -2662,6 +2662,83 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun completionScreenShowsWholePilotProgressAndKeepsNarrativeOptionalAt320Rtl() {
+        val lessons = (1..3).map { number ->
+            LessonTrailItem(
+                lessonId = "completion-lesson-$number",
+                titleFa = "درس کامل‌شده ${number.toPersianDigits()}",
+                objectiveFa = "هدف درس",
+                status = LessonTrailStatus.COMPLETED,
+                completedActivityCount = 4,
+                totalActivityCount = 4,
+                skillsWithEvidence = 1,
+                totalSkillCount = 1,
+            )
+        }
+        val trail = LearningTrailSummary(
+            lessons = lessons,
+            completedLessonCount = lessons.size,
+            totalLessonCount = lessons.size,
+            completedActivityCount = 12,
+            totalActivityCount = 12,
+        )
+        var restarted = false
+        var reviewed = false
+        var returnedHome = false
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(320.dp)) {
+                        CompletionScreen(
+                            correctCount = 12,
+                            activityCount = 12,
+                            learningTrail = trail,
+                            evidenceNarrative = "در این مسیر، بازی‌های شمارش و الگو را با تلاش خودت کامل کردی.",
+                            onRestart = { restarted = true },
+                            onReview = { reviewed = true },
+                            onHome = { returnedHome = true },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("آفرین! مسیر نمونه را به پایان رساندی.").assertExists()
+        composeRule.onNodeWithText("۱۲ از ۱۲ بازی را درست انجام دادی.").assertExists()
+        composeRule.onNodeWithText("۳ از ۳ درس به پایان رسیده · ۱۲ از ۱۲ بازی انجام شده").assertExists()
+        composeRule.onAllNodesWithText("در این مسیر، بازی‌های شمارش و الگو را با تلاش خودت کامل کردی.")
+            .assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("نمایش توضیح مسیر")
+            .assert(hasStateDescription("توضیح مسیر بسته است"))
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithText("در این مسیر، بازی‌های شمارش و الگو را با تلاش خودت کامل کردی.").assertExists()
+        composeRule.onNodeWithContentDescription("نمایش همه درس‌ها")
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithText("درس کامل‌شده ۱").assertExists()
+        composeRule.onNodeWithText("شروع دوباره از ابتدا")
+            .performScrollTo()
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertTrue(restarted) }
+        composeRule.onNodeWithText("انتخاب یک بازی برای مرور")
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.runOnIdle { assertTrue(reviewed) }
+        composeRule.onNodeWithText("بازگشت به خانه")
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.runOnIdle { assertTrue(returnedHome) }
+    }
+
+    @Test
     fun homeRecommendsTheFirstIncompleteLessonAndRestartsAfterTheTrailIsComplete() {
         val trail = LearningTrailSummary(
             lessons = listOf(
