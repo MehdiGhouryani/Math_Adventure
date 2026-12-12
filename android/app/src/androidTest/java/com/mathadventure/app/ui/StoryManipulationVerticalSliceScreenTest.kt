@@ -4,11 +4,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -48,10 +50,10 @@ class StoryManipulationVerticalSliceScreenTest {
 
         composeRule.onNodeWithText("مرحلهٔ ۱ از ۱").assertIsDisplayed()
         composeRule.onNodeWithText("کدام مدل این پیوستن را نشان می‌دهد؟").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(combineOption).assertDoesNotExist()
-        composeRule.onNodeWithContentDescription(removeOption).assertDoesNotExist()
+        composeRule.onAllNodesWithContentDescription(combineOption).assertCountEquals(0)
+        composeRule.onAllNodesWithContentDescription(removeOption).assertCountEquals(0)
         composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performScrollTo().assertIsNotEnabled()
-        composeRule.onNodeWithText("ترکیب همه").assertDoesNotExist()
+        composeRule.onAllNodesWithText("ترکیب همه").assertCountEquals(0)
 
         composeRule.onNodeWithText("راهنمایی می‌خواهم").performScrollTo().performClick()
         composeRule.onNodeWithText("به واژهٔ «پیوست» در داستان توجه کن؛ گروه دوم باید به گروه اول برسد.")
@@ -61,7 +63,7 @@ class StoryManipulationVerticalSliceScreenTest {
             .performScrollTo().assertIsDisplayed()
 
         moveToSharedTray("گروه اول، مهرهٔ شماره ۱")
-        composeRule.onNodeWithText("گروه دیگر").assertDoesNotExist()
+        composeRule.onAllNodesWithText("گروه دیگر").assertCountEquals(0)
         moveToSharedTray("گروه اول، مهرهٔ شماره ۲")
         moveToSharedTray("گروه دوم، مهرهٔ شماره ۱")
 
@@ -70,14 +72,14 @@ class StoryManipulationVerticalSliceScreenTest {
 
         // Undo changes the object arrangement after submission; story choices must close again.
         composeRule.onNodeWithText("بازگردانی").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription(combineOption).assertDoesNotExist()
-        composeRule.onNodeWithContentDescription(removeOption).assertDoesNotExist()
+        composeRule.onAllNodesWithContentDescription(combineOption).assertCountEquals(0)
+        composeRule.onAllNodesWithContentDescription(removeOption).assertCountEquals(0)
         composeRule.onNodeWithText("ترکیب کامل شد؛ ثبت تعداد").performScrollTo().assertIsNotEnabled()
 
         // Reset must return every token to its original group and keep the gate closed.
         composeRule.onNodeWithText("بازنشانی").performScrollTo().performClick()
         composeRule.onNodeWithText("۰ از ۳ مهره در سینی مشترک").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(combineOption).assertDoesNotExist()
+        composeRule.onAllNodesWithContentDescription(combineOption).assertCountEquals(0)
 
         moveToSharedTray("گروه اول، مهرهٔ شماره ۱")
         moveToSharedTray("گروه اول، مهرهٔ شماره ۲")
