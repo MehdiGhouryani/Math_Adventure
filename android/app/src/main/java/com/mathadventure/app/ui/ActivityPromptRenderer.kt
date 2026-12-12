@@ -28,6 +28,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -103,8 +104,10 @@ internal fun ActivityPromptRenderer(
     visualFirst: Boolean = false,
     onSubmitTrace: (List<NumberTraceStroke>) -> Unit = {},
     countProgressLabelFa: String? = null,
+    activityId: String? = null,
 ) {
-    Column(
+    key(activityId ?: prompt) {
+        Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (visualFirst) 9.dp else 13.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (visualFirst) 8.dp else 12.dp),
@@ -604,6 +607,7 @@ internal fun ActivityPromptRenderer(
                     )
                 }
             }
+        }
         }
     }
 }
