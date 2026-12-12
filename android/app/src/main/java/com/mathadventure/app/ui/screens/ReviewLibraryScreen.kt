@@ -50,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -77,6 +78,7 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.theme.animateContentSizeForMotion
 import kotlinx.coroutines.launch
 
 @Composable
@@ -85,27 +87,44 @@ internal fun ReviewLibraryScreen(
     onBack: () -> Unit,
     onSelectActivity: (ActivityTask) -> Unit,
 ) {
-    val lessonGroups = remember(activities) { activities.groupBy { it.lessonId to it.lessonTitleFa }.values.map { it.toList() } }
+    val lessonGroups = remember(activities) {
+        activities.groupBy { it.lessonId to it.lessonTitleFa }.values.map { it.toList() }
+    }
+    val lessonIds = remember(lessonGroups) { lessonGroups.mapNotNull { it.firstOrNull()?.lessonId } }
+    var expandedLessonId by rememberSaveable(lessonIds) {
+        mutableStateOf(lessonIds.firstOrNull())
+    }
+
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(insets)
-                .padding(horizontal = 18.dp, vertical = 14.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
-            TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ImageArtwork(R.drawable.mascot_point, "راهنمای قطب‌نما بازی‌ها را نشان می‌دهد", Modifier.size(82.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("بازگشت به خانه")
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+            ) {
+                ImageArtwork(
+                    R.drawable.mascot_point,
+                    "راهنمای قطب‌نما بازی‌ها را نشان می‌دهد",
+                    Modifier.size(68.dp),
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
                         "کدام بازی را انتخاب می‌کنی؟",
                         style = MaterialTheme.typography.titleLarge,
                         color = AdventurePalette.tealDark,
                     )
                     Text(
-                        "می‌توانی هر بازی را جداگانه انجام دهی؛ این کار مسیر اصلی را جلو یا عقب نمی‌برد.",
+                        "یک درس را باز کن و بازی دلخواهت را بردار.",
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
                     )
@@ -117,8 +136,16 @@ internal fun ReviewLibraryScreen(
                     messageFa = "وقتی بازی‌ها آماده باشند، می‌توانی یکی را از اینجا انتخاب کنی.",
                 )
             } else {
+                Text(
+                    "${lessonGroups.size.toPersianDigits()} درس · ${activities.size.toPersianDigits()} بازی",
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AdventurePalette.muted,
+                )
                 lessonGroups.forEach { lessonActivities ->
                     val firstActivity = lessonActivities.first()
+                    val lessonId = firstActivity.lessonId
+                    val isExpanded = expandedLessonId == lessonId
                     val sectionNumber = firstActivity.relatedSections.firstOrNull() ?: 1
                     val worldOrder = ((sectionNumber - 1) / 5 + 1).coerceIn(1, 5)
                     val worldArt = when (worldOrder) {
@@ -129,55 +156,121 @@ internal fun ReviewLibraryScreen(
                         else -> R.drawable.world_counting_garden
                     }
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
                         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
                         shape = MaterialTheme.shapes.large,
                         border = BorderStroke(1.dp, AdventurePalette.border),
                     ) {
-                        Column(Modifier.fillMaxWidth().padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                ImageArtwork(worldArt, "تصویر جهان ${worldOrder.toPersianDigits()}", Modifier.size(66.dp))
-                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text(firstActivity.lessonTitleFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
-                                    Text("${lessonActivities.size.toPersianDigits()} بازی در این درس", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
+                        Column(
+                            Modifier.fillMaxWidth().padding(11.dp),
+                            verticalArrangement = Arrangement.spacedBy(9.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .heightIn(min = 68.dp)
+                                    .clickable(role = Role.Button) {
+                                        expandedLessonId = if (isExpanded) null else lessonId
+                                    }
+                                    .semantics {
+                                        contentDescription = if (isExpanded) {
+                                            "بستن بازی‌های درس ${firstActivity.lessonTitleFa}"
+                                        } else {
+                                            "نمایش بازی‌های درس ${firstActivity.lessonTitleFa}"
+                                        }
+                                        stateDescription = if (isExpanded) {
+                                            "فهرست بازی‌های این درس باز است"
+                                        } else {
+                                            "فهرست بازی‌های این درس بسته است"
+                                        }
+                                    },
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                            ) {
+                                ImageArtwork(
+                                    worldArt,
+                                    "تصویر جهان ${worldOrder.toPersianDigits()}",
+                                    Modifier.size(58.dp),
+                                )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                                ) {
+                                    Text(
+                                        firstActivity.lessonTitleFa,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = AdventurePalette.tealDark,
+                                        maxLines = 2,
+                                    )
+                                    Text(
+                                        "${lessonActivities.size.toPersianDigits()} بازی",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = AdventurePalette.muted,
+                                    )
+                                }
+                                Surface(
+                                    color = AdventurePalette.softGreen,
+                                    shape = CircleShape,
+                                ) {
+                                    Text(
+                                        if (isExpanded) "−" else "+",
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                                        color = AdventurePalette.tealDark,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                    )
                                 }
                             }
-                            lessonActivities.forEachIndexed { index, activity ->
-                                key(activity.activityId) {
-                                Surface(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    color = AdventurePalette.cream,
-                                    shape = RoundedCornerShape(16.dp),
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth().padding(10.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                    ) {
-                                        Surface(color = AdventurePalette.softGreen, shape = CircleShape) {
-                                            Text(
-                                                (index + 1).toPersianDigits(),
-                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                                                fontWeight = FontWeight.Bold,
-                                                color = AdventurePalette.tealDark,
-                                            )
-                                        }
-                                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                            Text("بازی ${index.plus(1).toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
-                                            Text(
-                                                activity.instructionFa.ifBlank { activity.objectiveFa },
-                                                style = MaterialTheme.typography.bodySmall,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = AdventurePalette.ink,
-                                            )
-                                        }
-                                        OutlinedButton(
-                                            onClick = { onSelectActivity(activity) },
-                                            modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 56.dp),
+                            if (isExpanded) {
+                                lessonActivities.forEachIndexed { index, activity ->
+                                    key(activity.activityId) {
+                                        Surface(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            color = AdventurePalette.cream,
                                             shape = RoundedCornerShape(14.dp),
-                                        ) { Text("بازی") }
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth().padding(9.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                                            ) {
+                                                Surface(
+                                                    color = AdventurePalette.softGreen,
+                                                    shape = CircleShape,
+                                                ) {
+                                                    Text(
+                                                        (index + 1).toPersianDigits(),
+                                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = AdventurePalette.tealDark,
+                                                    )
+                                                }
+                                                Column(
+                                                    modifier = Modifier.weight(1f),
+                                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                                ) {
+                                                    Text(
+                                                        "بازی ${(index + 1).toPersianDigits()}",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = AdventurePalette.muted,
+                                                    )
+                                                    Text(
+                                                        activity.instructionFa.ifBlank { activity.objectiveFa },
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = AdventurePalette.ink,
+                                                        maxLines = 3,
+                                                    )
+                                                }
+                                                OutlinedButton(
+                                                    onClick = { onSelectActivity(activity) },
+                                                    modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 60.dp),
+                                                    shape = RoundedCornerShape(14.dp),
+                                                ) {
+                                                    Text("بازی")
+                                                }
+                                            }
+                                        }
                                     }
-                                }
                                 }
                             }
                         }
