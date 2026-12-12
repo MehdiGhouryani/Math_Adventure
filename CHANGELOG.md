@@ -1011,3 +1011,10 @@
 - Extended the existing CountSequence Compose test through the production renderer: selected tokens become disabled, all four tokens reach completion, undo decrements progress, and reset clears the selection.
 - Kept bead and leaf token accessibility labels and 48dp touch-target assertions in the same flow.
 - Preserved the exact 204 instrumentation-test count.
+
+## 2026-12-12 — Cover all 22 FeedbackEngine prompt branches
+
+- Extended the existing FeedbackEngineTest with regression assertions for MeasureLength, NumberGridComplete, NumberColumns, and SymmetryComplete.
+- Every branch now checks its feedback kind and a branch-specific strategy fragment; the test summary reports 22 covered prompt strategies.
+- Preserved the exact 204-test instrumentation count by extending the existing JUnit test rather than adding a new test method.
+- Updated the feedback policy and quality matrix to reflect the complete branch coverage. Runtime behavior and learner data remain unchanged.

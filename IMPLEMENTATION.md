@@ -562,3 +562,12 @@
 - تست موجود CountSequence اکنون مسیر کامل‌تر لمس مهره و برگ را از ActivityPromptRenderer بررسی می‌کند: لمس اول، غیرفعال‌شدن همان شیء برای جلوگیری از شمارش دوباره، رسیدن به ۴ از ۴، Undo و Reset.
 - محدودهٔ دسترس‌پذیر لمس و سینی پیشرفت برای هر دو نوع مهره و برگ assert می‌شوند.
 - تعداد تست‌ها همچنان ۲۰۴ است؛ تست تازه‌ای اضافه یا حذف نشده. ماتریس کیفیت از Pending به Source coverage extended تغییر کرد؛ PASS نهایی منوط به اجرای Emulator است.
+
+## 37. تکمیل پوشش همهٔ شاخه‌های Feedback Engine — ۱۲ دسامبر ۲۰۲۶
+
+- چهار شاخهٔ بدون regression assertion به تست موجود FeedbackEngineTest اضافه شد: MeasureLength، NumberGridComplete، NumberColumns و SymmetryComplete.
+- هر چهار مورد علاوه بر نوع Feedback، یک قطعه از راهبرد اختصاصی خود را assert می‌کنند؛ بنابراین پوشش تستی موتور از ۱۸ به ۲۲ نوع Prompt می‌رسد.
+- آزمون همان JUnit موجود گسترش یافت؛ تعداد @Test و suite instrumentation همان ۲۰۴ باقی می‌ماند.
+- متن بازخورد تألیفی، Retry برای پاسخ نادرست، موفقیت بدون Retry و وضعیت‌های گذرای incomplete/invalid همچنان در همان آزمون کنترل می‌شوند.
+- هیچ تغییر Runtime، Pilot Pack، Answer Evaluation، Room، Progress یا Resume انجام نشده است؛ فقط تست دامنه و اسناد کیفیت به‌روزرسانی شدند.
+- اجرای Gradle/CI روی Commit جدید لازم است؛ تا آن زمان این پوشش Source-level است و PASS جدید ادعا نمی‌شود.

@@ -221,6 +221,63 @@ fun feedbackEngineChecks() {
         "ویژگی مهم شیء",
     )
 
+    assertReview(
+        ActivityPrompt.MeasureLength(
+            measuredUnits = 3,
+            objectLabelFa = "نوار کاغذی",
+            unitKind = "paper_clip",
+            unitLabelFa = "گیرهٔ هم‌اندازه",
+            questionFa = "طول نوار چند گیره است؟",
+            answerOptions = listOf(2, 3, 4),
+        ),
+        ActivityResponse.NumericValue(2),
+        ExpectedAnswer.NumericValue(setOf(3)),
+        FeedbackKind.MEASUREMENT_REVIEW,
+        "واحدهای هم‌اندازه",
+    )
+    assertReview(
+        ActivityPrompt.NumberGridComplete(
+            cells = listOf(1, 2, 0, 4, 5, 6, 7, 8, 9),
+            targetCellIndex = 2,
+            questionFa = "عدد جاافتاده را پیدا کن.",
+            answerOptions = (1..9).toList(),
+        ),
+        ActivityResponse.NumericValue(4),
+        ExpectedAnswer.NumericValue(setOf(3)),
+        FeedbackKind.DATA_REVIEW,
+        "مربع ۳×۳",
+    )
+    assertReview(
+        ActivityPrompt.NumberColumns(
+            columns = listOf(
+                ActivityPrompt.NumberColumnItem("three", "عدد ۳", 3),
+                ActivityPrompt.NumberColumnItem("eight", "عدد ۸", 8),
+                ActivityPrompt.NumberColumnItem("five", "عدد ۵", 5),
+            ),
+            questionFa = "کدام ستون بلندتر است؟",
+            answerOptions = listOf(3, 8, 5),
+        ),
+        ActivityResponse.NumericValue(5),
+        ExpectedAnswer.NumericValue(setOf(8)),
+        FeedbackKind.DATA_REVIEW,
+        "خط پایین",
+    )
+    assertReview(
+        ActivityPrompt.SymmetryComplete(
+            rows = 5,
+            columns = 5,
+            axisOrientation = "vertical",
+            axisIndex = 2,
+            givenCells = listOf("r0c0", "r1c1"),
+            selectableCells = listOf("r0c3", "r0c4", "r1c3", "r1c4"),
+            selectionLimit = 2,
+            questionFa = "خانه‌های آینه‌ای را پیدا کن.",
+        ),
+        ActivityResponse.OrderedIds(listOf("r0c3")),
+        ExpectedAnswer.UniqueIds(setOf("r0c3", "r1c3")),
+        FeedbackKind.SHAPE_REVIEW,
+        "فاصلهٔ برابر",
+    )
     val leafComparison = FeedbackEngine.create(
         task(
             ActivityPrompt.CompareSets(2, 3, "leaf.token", "گروه اول", "گروه دوم", listOf("left_more", "right_more", "equal")),
@@ -285,7 +342,7 @@ fun feedbackEngineChecks() {
     )
     check(pointRemoval.strategyFa!!.contains("نقطه‌های برداشته‌شده"))
 
-    println("FEEDBACK ENGINE: PASS (15 prompt strategies, object-specific guidance, transient states and retry)")
+    println("FEEDBACK ENGINE: PASS (22 prompt strategies, object-specific guidance, transient states and retry)")
 }
 
 class FeedbackEngineTest {
