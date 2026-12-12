@@ -925,8 +925,8 @@ class PilotProgressPersistenceTest {
             task = task,
             selectedObjectIds = emptyList(),
             lastEvaluationResult = null,
-            hintsUsed = 1,
-            lastHintTextFa = "راهنمای مرور",
+            hintsUsed = 0,
+            lastHintTextFa = null,
         )
         val retryDraft = repository.getReviewDraft("pilot-test", "release-001", task)
         assertEquals(null, retryDraft.lastEvaluationResult)
