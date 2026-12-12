@@ -95,29 +95,31 @@ internal fun World3FingerSubtractionVerticalSliceScreen(onExit: () -> Unit) {
             in 3..6 -> task?.let { current ->
                 Text("تمرین " + (stage - 2).toPersianDigits() + " از ۴", Modifier.fillMaxWidth(), color = AdventurePalette.muted, textAlign = TextAlign.Center)
                 Text(current.instruction, Modifier.fillMaxWidth(), color = AdventurePalette.ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
-                ActivityPromptRenderer(
-                    prompt = ActivityPrompt.RemoveObjects(
-                        totalCount = current.total,
-                        removedCount = current.removed,
-                        objectAssetId = current.assetId,
-                        answerOptions = current.options,
-                        visualMode = "finger_subtraction",
-                        showEquation = current.showEquation,
-                    ),
-                    currentTappedIds = emptyList(),
-                    isCurrentCorrect = answer == current.answer,
-                    onTapObject = {},
-                    onSubmitNumber = { value ->
-                        answer = value
-                        if (value == current.answer) markDone(current.activityId) else wrongCount++
-                    },
-                    onSubmitChoice = {},
-                    onResetCount = {},
-                    onUndoCount = {},
-                    interactionDraft = null,
-                    onInteractionDraftChanged = {},
-                    visualFirst = stage == 3,
-                )
+                ActivityPromptStateScope(current.activityId) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.RemoveObjects(
+                            totalCount = current.total,
+                            removedCount = current.removed,
+                            objectAssetId = current.assetId,
+                            answerOptions = current.options,
+                            visualMode = "finger_subtraction",
+                            showEquation = current.showEquation,
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = answer == current.answer,
+                        onTapObject = {},
+                        onSubmitNumber = { value ->
+                            answer = value
+                            if (value == current.answer) markDone(current.activityId) else wrongCount++
+                        },
+                        onSubmitChoice = {},
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = null,
+                        onInteractionDraftChanged = {},
+                        visualFirst = stage == 3,
+                    )
+                }
                 when {
                     answer == current.answer -> FeedbackNotice(current.correct, success = true)
                     answer >= 0 -> FeedbackNotice(current.incorrect, success = false)
@@ -195,31 +197,33 @@ internal fun World3WereWentRemainedVerticalSliceScreen(onExit: () -> Unit) {
             }
             in 3..6 -> task?.let { current ->
                 Text("داستان " + (stage - 2).toPersianDigits() + " از ۴", Modifier.fillMaxWidth(), color = AdventurePalette.muted, textAlign = TextAlign.Center)
-                ActivityPromptRenderer(
-                    prompt = ActivityPrompt.WereWentRemained(
-                        storyTitleFa = current.story,
-                        objectNameFa = current.objectName,
-                        objectAssetId = current.assetId,
-                        totalCount = current.total,
-                        wentCount = current.went,
-                        remainedCount = current.remained,
-                        numberOptions = current.options,
-                        questionFa = current.question,
-                    ),
-                    currentTappedIds = emptyList(),
-                    isCurrentCorrect = submitted == current.answer,
-                    onTapObject = {},
-                    onSubmitNumber = {},
-                    onSubmitChoice = { value ->
-                        submitted = value
-                        if (value == current.answer) markDone(current.activityId) else wrongCount++
-                    },
-                    onResetCount = {},
-                    onUndoCount = {},
-                    interactionDraft = draft,
-                    onInteractionDraftChanged = { draft = it; submitted = null },
-                    visualFirst = stage == 3,
-                )
+                ActivityPromptStateScope(current.activityId) {
+                    ActivityPromptRenderer(
+                        prompt = ActivityPrompt.WereWentRemained(
+                            storyTitleFa = current.story,
+                            objectNameFa = current.objectName,
+                            objectAssetId = current.assetId,
+                            totalCount = current.total,
+                            wentCount = current.went,
+                            remainedCount = current.remained,
+                            numberOptions = current.options,
+                            questionFa = current.question,
+                        ),
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = submitted == current.answer,
+                        onTapObject = {},
+                        onSubmitNumber = {},
+                        onSubmitChoice = { value ->
+                            submitted = value
+                            if (value == current.answer) markDone(current.activityId) else wrongCount++
+                        },
+                        onResetCount = {},
+                        onUndoCount = {},
+                        interactionDraft = draft,
+                        onInteractionDraftChanged = { draft = it; submitted = null },
+                        visualFirst = stage == 3,
+                    )
+                }
                 when {
                     submitted == current.answer -> {
                         FeedbackNotice(current.correct, success = true)

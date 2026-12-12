@@ -1057,3 +1057,38 @@
 - Review retry now clears the stale result marker while hint-only updates retain incorrect feedback.
 - Empty retry markers are preserved when an unresolved incorrect review attempt exists; review data remains isolated from the main session.
 
+
+
+## 2026-12-12 — Remove unavailable hint actions from the Pilot activity
+
+- Hide the hint action when all authored hints have been used or the activity has no hints.
+- Keep retry available as the only full-width action after an incorrect answer when hints are exhausted.
+- Avoid rendering an empty bottom action bar when there is no feedback, hint, or next/retry action.
+- Keep transient incomplete/invalid feedback visible even when no action is available in the bottom bar.
+- Added Compose coverage for exhausted hints, retry, available hints, and next-activity navigation. Evaluation, FeedbackEngine, attempts, evidence, and content IDs remain unchanged.
+
+## 2026-12-12 — Scope stateful activity boards to their activity ID
+
+- Added ActivityPromptStateScope and wrapped Pilot plus all identified vertical-slice renderer calls in Compose key(activityId), keeping the ActivityPromptRenderer signature unchanged.
+- Prevents local board selections and step counters from leaking into the next activity when two activities share the same prompt parameters.
+- Persisted drafts for the same activity continue to restore from the existing ViewModel/Repository path.
+- Extended the existing NumberBondsBoardTest to verify a fresh activity ID plus empty draft resets the board; no test method was added.
+## 2026-12-12 — Correct number-path highlighting and narrow symmetry access
+
+- NumberPathBoard now highlights only the intermediate stones between the guide number and the selected destination, preserving distinct start and selected states for both directions.
+- Extended the existing Compose test to cover forward and backward paths, including one intermediate and one out-of-route stone.
+- Extended the existing symmetry preview test at 320dp to assert the horizontal-scroll hint, accessible scroll action, and a minimum 48dp cell target.
+- No answers, content IDs, evaluation, attempt, progress, or persistence contracts changed.
+## 2026-12-12 — Compact whole-pilot completion summary
+
+- Removed the last-lesson-only stage progress bar from the whole-pilot completion screen; the global LearningTrailCard is now the sole source of whole-path lesson/activity progress.
+- Reduced the completion header to a compact mascot, congratulatory message, and correct-answer count while preserving restart, review, and home actions with accessible touch heights.
+- Removed the final lesson's evidence narrative from the whole-pilot screen because it described only the subtraction/combine lesson, not the complete seven-lesson journey. Per-lesson completion still keeps its own evidence summary.
+- Added one Compose instrumentation test at 320dp, RTL, and 1.5x font scale. Expected instrumentation count is now 210.
+- No curriculum IDs, content, ordering, answer evaluation, attempts, progress, resume, or Room schema changed.
+## 2026-12-12 — Visible activity position within multi-activity stages
+
+- The seven-stage progress bar now shows a compact “game x of y in this step” label only when the current stage contains multiple activities; single-activity stages remain unchanged.
+- This makes the separate tasks in multi-activity stages easier to follow without inferring which task is primary or complementary from ordering.
+- Expanded the existing progress-bar Compose test for two activities in one stage, asserting the second activity at 320dp, RTL, 1.5x font scale, and reduced motion.
+- No content IDs, ordering, answers, skill evidence, attempts, progress, or persistence changed.

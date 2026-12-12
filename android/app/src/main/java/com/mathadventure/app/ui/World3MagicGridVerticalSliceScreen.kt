@@ -245,25 +245,27 @@ private fun MagicGridActivityStage(
             "قانون: عددهای ۱ تا ۹ در هر ردیف، هر ستون و هر مربع ۳×۳ فقط یک بار می‌آیند.",
         )
     }
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.NumberGridComplete(
-            cells = task.cells,
-            targetCellIndex = task.targetCellIndex,
-            questionFa = task.questionFa,
-            answerOptions = (1..9).toList(),
-            visualMode = "magic_grid_3x3",
-        ),
-        currentTappedIds = emptyList(),
-        isCurrentCorrect = answer == task.expected,
-        onTapObject = {},
-        onSubmitNumber = onSelect,
-        onSubmitChoice = {},
-        onResetCount = {},
-        onUndoCount = {},
-        interactionDraft = null,
-        onInteractionDraftChanged = {},
-        visualFirst = visualFirst,
-    )
+    ActivityPromptStateScope(task.activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.NumberGridComplete(
+                cells = task.cells,
+                targetCellIndex = task.targetCellIndex,
+                questionFa = task.questionFa,
+                answerOptions = (1..9).toList(),
+                visualMode = "magic_grid_3x3",
+            ),
+            currentTappedIds = emptyList(),
+            isCurrentCorrect = answer == task.expected,
+            onTapObject = {},
+            onSubmitNumber = onSelect,
+            onSubmitChoice = {},
+            onResetCount = {},
+            onUndoCount = {},
+            interactionDraft = null,
+            onInteractionDraftChanged = {},
+            visualFirst = visualFirst,
+        )
+    }
     when {
         answer == task.expected -> FeedbackNotice(
             "درست است؛ پاسخ با ردیف، ستون و مربع ۳×۳ سازگار است.",

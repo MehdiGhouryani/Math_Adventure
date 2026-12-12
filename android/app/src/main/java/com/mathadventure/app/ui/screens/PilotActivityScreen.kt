@@ -100,6 +100,10 @@ internal fun PilotActivityScreen(
 ) {
     val task = state.currentActivity ?: return
     val hintsUsed = state.currentHintsUsed
+    val isIncorrect = state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT
+    val hasRemainingHints = hintsUsed < task.hintsFa.size
+    val shouldShowBottomBar = state.isCurrentCorrect || isIncorrect || hasRemainingHints ||
+        state.currentHint != null || state.currentFeedback != null
     val lesson = remember(state.pack, task.lessonId) { state.pack?.lessons?.firstOrNull { it.lessonId == task.lessonId } }
     val lessonActivities = remember(state.activities, task.lessonId) { state.activities.filter { it.lessonId == task.lessonId } }
     val lessonStep = remember(lessonActivities, task.activityId) { (lessonActivities.indexOfFirst { it.activityId == task.activityId } + 1).coerceAtLeast(1) }
@@ -121,7 +125,7 @@ internal fun PilotActivityScreen(
                     (lessonActivities.isNotEmpty() && lessonActivities.all { it.activityId in state.completedActivityIds })
             ),
         hasVisibleHint = state.currentHint != null,
-        isIncorrect = state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT,
+        isIncorrect = isIncorrect,
         hasFeedback = state.currentFeedback != null,
         hasTappedObjects = state.currentTappedIds.isNotEmpty(),
         hasAdaptiveSupport = state.adaptiveSupportTip != null,
@@ -151,7 +155,7 @@ internal fun PilotActivityScreen(
     Scaffold(
         containerColor = AdventurePalette.cream,
         bottomBar = {
-            if (!isPaused) {
+            if (!isPaused && shouldShowBottomBar) {
                 Surface(
                     color = AdventurePalette.surface,
                     tonalElevation = 4.dp,
@@ -170,36 +174,19 @@ internal fun PilotActivityScreen(
                             feedbackStrategyFa = state.currentFeedback?.strategyFa,
                             isCorrect = state.isCurrentCorrect,
                         )
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (state.isCurrentCorrect) {
-                                Tactile3DButton(
-                                    labelFa = when {
-                                        state.isReviewMode -> "پایان مرور"
-                                        lessonStep == lessonActivityCount -> "پایان درس"
-                                        else -> "بازی بعدی"
-                                    },
-                                    onClick = onNext,
-                                    modifier = Modifier.weight(1f),
-                                )
-                            } else {
-                                if (state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT) {
-                                    OutlinedButton(
-                                        onClick = onRetry,
-                                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                                        shape = RoundedCornerShape(16.dp),
-                                    ) { Text("دوباره تلاش کن") }
-                                }
-                                Tactile3DButton(
-                                    labelFa = "راهنمایی ${hintsUsed.toPersianDigits()}/${task.hintsFa.size.toPersianDigits()}",
-                                    onClick = onRevealHint,
-                                    enabled = hintsUsed < task.hintsFa.size,
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
+                        if (state.isCurrentCorrect || isIncorrect || hasRemainingHints) {
+                            PilotActivityActions(
+                                isCorrect = state.isCurrentCorrect,
+                                isIncorrect = isIncorrect,
+                                isReviewMode = state.isReviewMode,
+                                lessonStep = lessonStep,
+                                lessonActivityCount = lessonActivityCount,
+                                hintsUsed = hintsUsed,
+                                hintCount = task.hintsFa.size,
+                                onNext = onNext,
+                                onRetry = onRetry,
+                                onRevealHint = onRevealHint,
+                            )
                         }
                     }
                 }
@@ -339,21 +326,23 @@ internal fun PilotActivityScreen(
                         border = BorderStroke(1.dp, AdventurePalette.border),
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                     ) {
-                        ActivityPromptRenderer(
-                            prompt = task.prompt,
-                            currentTappedIds = state.currentTappedIds,
-                            isCurrentCorrect = state.isCurrentCorrect,
-                            isInputEnabled = true,
-                            onTapObject = onTapObject,
-                            onSubmitNumber = onSubmitNumber,
-                            onSubmitChoice = onSubmitChoice,
-                            onResetCount = onResetCount,
-                            onUndoCount = onUndoCount,
-                            interactionDraft = state.currentInteractionDraftJson,
-                            onInteractionDraftChanged = onSaveInteractionDraft,
-                            visualFirst = isVisualFirstStage,
-                            onSubmitTrace = onSubmitTrace,
-                        )
+                        ActivityPromptStateScope(task.activityId) {
+                            ActivityPromptRenderer(
+                                prompt = task.prompt,
+                                currentTappedIds = state.currentTappedIds,
+                                isCurrentCorrect = state.isCurrentCorrect,
+                                isInputEnabled = true,
+                                onTapObject = onTapObject,
+                                onSubmitNumber = onSubmitNumber,
+                                onSubmitChoice = onSubmitChoice,
+                                onResetCount = onResetCount,
+                                onUndoCount = onUndoCount,
+                                interactionDraft = state.currentInteractionDraftJson,
+                                onInteractionDraftChanged = onSaveInteractionDraft,
+                                visualFirst = isVisualFirstStage,
+                                onSubmitTrace = onSubmitTrace,
+                            )
+                        }
                     }
                 }
             }
@@ -361,6 +350,53 @@ internal fun PilotActivityScreen(
     }
 }
 
+@Composable
+internal fun PilotActivityActions(
+    isCorrect: Boolean,
+    isIncorrect: Boolean,
+    isReviewMode: Boolean,
+    lessonStep: Int,
+    lessonActivityCount: Int,
+    hintsUsed: Int,
+    hintCount: Int,
+    onNext: () -> Unit,
+    onRetry: () -> Unit,
+    onRevealHint: () -> Unit,
+) {
+    val hasRemainingHints = hintsUsed < hintCount
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isCorrect) {
+            Tactile3DButton(
+                labelFa = when {
+                    isReviewMode -> "پایان مرور"
+                    lessonStep == lessonActivityCount -> "پایان درس"
+                    else -> "بازی بعدی"
+                },
+                onClick = onNext,
+                modifier = Modifier.weight(1f),
+            )
+        } else {
+            if (isIncorrect) {
+                OutlinedButton(
+                    onClick = onRetry,
+                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(16.dp),
+                ) { Text("دوباره تلاش کن") }
+            }
+            if (hasRemainingHints) {
+                Tactile3DButton(
+                    labelFa = "راهنمایی ${hintsUsed.toPersianDigits()}/${hintCount.toPersianDigits()}",
+                    onClick = onRevealHint,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
 @Composable
 internal fun PilotBottomFeedbackPanel(
     hintFa: String?,

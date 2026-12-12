@@ -1,5 +1,52 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
+## Snapshot صفحهٔ پایان کل Pilot — ۱۲ دسامبر ۲۰۲۶
+
+**کد بررسی‌شده پیش از به‌روزرسانی QA:** `acd1b6ad13f9d628d45422a49816b09bab6f64a2`.
+- CompletionScreen اکنون پیشرفت سراسری LearningTrail را نشان می‌دهد و نوار هفت‌مرحله‌ای آخرین درس و narrative اختصاصی همان درس را از صفحهٔ پایان کل مسیر حذف کرده است.
+- تست جدید Compose در ۳۲۰dp، RTL و Font Scale ۱٫۵، خلاصهٔ کل مسیر و سه CTA را بررسی می‌کند؛ شمار instrumentation مورد انتظار ۲۱۰ است.
+- Contracts و Android CI برای HEAD فوق در صف اجرا هستند: [Contracts 48982999984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982999984)، [Android 48982999996](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982999996).
+- اجرای قبلی Android روی commit `4418d39...`، Domain JUnit و Android Lint را **PASS** کرده و کامپایل تست‌های Android/ساخت APK در حال اجرا بوده است؛ این نتیجه جایگزین اجرای HEAD فعلی نیست.
+- Emulator روی HEAD نهایی هنوز PASS نشده و PR #3 همچنان Draft و بدون Merge به main است.
+
+---
+
+## Snapshot اصلاحات تکمیلی — ۱۲ دسامبر ۲۰۲۶
+
+**کد بررسی‌شده در این Snapshot:** `2cf37079b31fd7d238791a06eacefde87a2f054c`؛ گزارش QA و مستندات نیز در همین شاخه ثبت می‌شوند.
+- NumberPath: ردپا فقط سنگ‌های بین نقطهٔ شروع و مقصد انتخاب‌شده را روشن می‌کند؛ تست Compose مسیر رو به جلو و عقب را بررسی می‌کند.
+- Symmetry: تست ۳۲۰dp راهنمای پیمایش افقی، Scroll action دسترس‌پذیر و هدف لمسی حداقل ۴۸dp را assert می‌کند.
+- Contracts روی HEAD فعلی `2cf37079...` **PASS**؛ [Run 48982324562](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982324562).
+- Android CI روی HEAD فعلی در مرحلهٔ Domain JUnit است؛ [Run 48982324599](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982324599). پس از آن Lint، کامپایل تست‌های Compose، ساخت APK و Emulator باید روی HEAD نهایی PASS شوند.
+- PR #3 همچنان Draft و بدون Merge به main است.
+
+---
+
+## Snapshot تازهٔ شاخهٔ UX — ۱۲ دسامبر ۲۰۲۶
+
+**HEAD زمان ثبت Snapshot اولیه:** `6b0057ea54b35651d5d41f872f86d0eed4271dca` (گزارش QA سپس با commit `9133227...` ثبت شد).
+**PR:** [#3 — child-first UX refinement](https://github.com/MehdiGhouryani/Math_Adventure/pull/3)؛ Draft و بدون Merge به main.
+**Instrumentation مورد انتظار:** ۲۰۹ تست؛ دو متد Compose جدید به DomainActivityBoardsTest اضافه شده‌اند و تست موجود NumberBondsBoardTest برای تغییر Activity ID گسترش یافته است.
+
+| کنترل | وضعیت |
+|---|---|
+| Contracts روی HEAD فعلی | **PASS**؛ [Run 48981247140](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48981247140). |
+| Android main روی HEAD فعلی | Domain JUnit **PASS**؛ Android Lint در حال اجراست؛ [Run 48981247118](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48981247118). سپس کامپایل تست‌های Android و ساخت Debug/unsigned Release APK اجرا می‌شود. |
+| Android main روی کد `241c609...` | Domain JUnit **PASS**؛ Lint در حال اجرا؛ [Run 48981040955](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48981040955). |
+| آخرین Android main کاملاً موفق | روی HEAD قدیمی‌تر `645c0f7...`؛ [Run 48978969485](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48978969485)؛ JUnit، Lint، تست‌کامپایل، Debug/Release APK، SHA-256 و upload موفق. این نتیجه جایگزین اعتبارسنجی HEAD فعلی نیست. |
+| Emulator روی HEAD فعلی | هنوز در انتظار اتمام Android main؛ instrumentation نهایی PASS نشده است. |
+
+### تغییرات این Snapshot
+- Home/Progress یکپارچه‌تر و فشرده‌تر شده؛ جهان‌های آینده و گروه‌های کتابخانهٔ بازی بازشونده‌اند.
+- Hint استفاده‌شده/غیرقابل‌دسترس دیگر CTA غیرفعال تولید نمی‌کند؛ در پاسخ نادرست پس از اتمام Hintها Retry تمام‌عرض باقی می‌ماند.
+- ActivityPromptStateScope با Activity ID واقعی پیرامون بردها قرار گرفته تا وضعیت محلی بازی قبلی به بازی بعدی با Prompt مشابه نشت نکند؛ Draft همان فعالیت همچنان از مسیر موجود بازیابی می‌شود.
+- هیچ Lesson/Activity/Skill ID، ترتیب canonical، Pilot Pack، Room schema، Progress/Resume یا منطق Evaluation تغییر نکرده است.
+
+**گیت انتشار:** تا PASS شدن Android main و Room/Compose/accessibility instrumentation روی HEAD نهایی، این بسته آمادهٔ Merge/Release اعلام نمی‌شود.
+
+---
+
+
 **آخرین HEAD کد/تست:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **آخرین تغییر تست/UX:** `15240556ee85dd091fccd5357cc30f3c3c632584`  
 **Instrumentation:** ۲۰۷ تست؛ سه تست Compose جدید به suite افزوده شده است.
@@ -921,3 +968,15 @@ Pilot Pack، Activityهای فعال، Room v5، Progress، Resume و Release ه
 - این برگه به Manifest، Asset/Component Plan، README بخش ۱۶ و نمایهٔ Curriculum افزوده شد. مستقل و Draft است و شکل صفحهٔ کتاب را بازسازی نمی‌کند.
 - Slice مستقل p109-B (جدول شگفت‌انگیز ۹×۹) هنوز بدون قانون/پاسخ‌نامه باقی است؛ قانون و ناحیه‌بندی باید از PDF رسمی و راهنمای معلم استخراج شود و Sudoku متعارف فرض نمی‌شود.
 - هیچ Activity، StageMap، Android Runtime، Renderer، Attempt، Progress، Room v5، Pilot Pack یا Release در این مرحله تغییر نکرده است.
+
+## Snapshot مرحله‌های چندفعالیتی — ۱۲ دسامبر ۲۰۲۶
+
+**HEAD کد در این Snapshot:** `a044a70e39da0fd03cd3645ca40dd4085ecc1d08`.
+- نوار پیشرفت فقط در Stageهای دارای بیش از یک Activity، جایگاه جاری «بازی x از y در این گام» را نمایش می‌دهد؛ مرحله‌های تک‌فعالیتی بدون تغییرند.
+- تست موجود در ۳۲۰dp، RTL، Font Scale ۱٫۵ و Reduce Motion دو فعالیت هم‌مرحله و موقعیت دوم را بررسی می‌کند.
+- تست این تغییر روی HEAD فعلی در صف اجراست: [Android 48983804873](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983804873)، [Contracts 48983804919](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983804919).
+- Build قبلی روی Commit `4418d39...`، Domain JUnit، Lint، کامپایل تست‌های Android و ساخت APKهای Debug/Release را PASS کرد؛ این نتیجه برای تغییر جدید تضمین نیست.
+- اجرای اعتبارسنجی روی HEAD نهایی PR یعنی `296a66b...` نیز در صف است: [Android 48983943645](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983943645)، [Contracts 48983943652](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983943652).
+- Emulator روی HEAD فعلی هنوز PASS نشده است؛ PR #3 همچنان Draft و بدون Merge به main است.
+
+---

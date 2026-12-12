@@ -28,6 +28,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -83,6 +84,15 @@ internal fun compareSetsPromptCopy(leftCount: Int, rightCount: Int): CompareSets
         titleFa = title,
         instructionFa = "اشیا را یکی‌یکی جفت کن و ببین آیا عضوی بدون جفت می‌ماند.",
     )
+}
+
+/**
+ * Gives every activity its own Compose state namespace so identical prompts cannot
+ * carry transient selections from one activity into the next.
+ */
+@Composable
+internal fun ActivityPromptStateScope(activityId: String, content: @Composable () -> Unit) {
+    key(activityId) { content() }
 }
 
 /** Renders only whitelisted, already-validated prompt models; it contains no answer evaluation. */
@@ -500,8 +510,7 @@ internal fun ActivityPromptRenderer(
             }
             is ActivityPrompt.NumberNeighbor -> {
                 val relationText = if (prompt.relation == NumberRelation.BEFORE) "یکی قبل از" else "یکی بعد از"
-                if (visualFirst) PromptVisualCue(PromptCueKind.PATH, "${relationText} ${prompt.shownNumber.toPersianDigits()}؟", "کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟")
-                else Text("کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                // NumberPathBoard owns the child-facing cue and question; do not render a second prompt above it.
                 NumberPathBoard(
                     shownNumber = prompt.shownNumber,
                     relationLabel = relationText,

@@ -2,6 +2,12 @@ package com.mathadventure.app.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -23,17 +29,26 @@ class NumberBondsBoardTest {
     @Test
     fun movesOneCounterAtATimeAndIncludesBothZeroRows() {
         var answer: String? = null
-        var latestDraft: String? = null
+        var activityId by mutableStateOf("number-bonds-activity-a")
+        var latestDraft by mutableStateOf<String?>(null)
+        val prompt = ActivityPrompt.NumberBonds(7, "همهٔ جفت‌عددهایی را بساز که با هم هفت می‌شوند.")
         composeRule.setContent {
             MaterialTheme {
-                Surface {
-                    NumberBondsBoard(
-                        prompt = ActivityPrompt.NumberBonds(7, "همهٔ جفت‌عددهایی را بساز که با هم هفت می‌شوند."),
-                        enabled = true,
-                        initialDraft = null,
-                        onDraftChanged = { latestDraft = it },
-                        onSubmitChoice = { answer = it },
-                    )
+                Surface(Modifier.width(360.dp)) {
+                    ActivityPromptStateScope(activityId) {
+                        ActivityPromptRenderer(
+                            prompt = prompt,
+                            currentTappedIds = emptyList(),
+                            isCurrentCorrect = false,
+                            onTapObject = {},
+                            onSubmitNumber = {},
+                            onSubmitChoice = { answer = it },
+                            onResetCount = {},
+                            onUndoCount = {},
+                            interactionDraft = latestDraft,
+                            onInteractionDraftChanged = { latestDraft = it },
+                        )
+                    }
                 }
             }
         }
@@ -49,6 +64,9 @@ class NumberBondsBoardTest {
         composeRule.runOnIdle {
             assertEquals("0:7|1:6|2:5|3:4|4:3|5:2|6:1|7:0", answer)
             assertEquals("7", latestDraft)
+            activityId = "number-bonds-activity-b"
+            latestDraft = null
         }
+        composeRule.onNodeWithText("جفت‌های پیدا‌شده: ۱ از ۸").assertIsDisplayed()
     }
 }

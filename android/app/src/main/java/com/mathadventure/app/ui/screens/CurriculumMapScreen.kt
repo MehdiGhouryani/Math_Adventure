@@ -196,12 +196,14 @@ internal fun CurriculumMapScreen(
     }
 }
 
-/** Compact, non-interactive preview: future worlds are visible without looking like playable lessons. */
+/** Collapsed, non-interactive preview keeps future worlds discoverable without competing with the active path. */
 @Composable
 internal fun UpcomingWorldsPreviewCard(worlds: List<CurriculumWorld>) {
     if (worlds.isEmpty()) return
+    val worldIds = remember(worlds) { worlds.map { it.worldId } }
+    var expanded by rememberSaveable(worldIds) { mutableStateOf(false) }
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
         shape = MaterialTheme.shapes.large,
         border = BorderStroke(1.dp, AdventurePalette.border),
         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
@@ -211,68 +213,105 @@ internal fun UpcomingWorldsPreviewCard(worlds: List<CurriculumWorld>) {
             Modifier.fillMaxWidth().padding(13.dp),
             verticalArrangement = Arrangement.spacedBy(9.dp),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    "جهان‌های بعدی",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = AdventurePalette.tealDark,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    "سفرهای تازه به‌مرور به نقشه اضافه می‌شوند.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = AdventurePalette.muted,
-                )
-            }
-            worlds.forEach { world ->
-                val art = when (world.order) {
-                    2 -> R.drawable.world_number_camp
-                    3 -> R.drawable.world_symbol_city
-                    4 -> R.drawable.world_tens_island
-                    else -> R.drawable.world_problem_land
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .heightIn(min = 60.dp)
-                        .semantics(mergeDescendants = true) {
-                            contentDescription = "جهان ${world.order.toPersianDigits()}، ${world.titleFa}"
-                            stateDescription = "در راه؛ هنوز برای بازی آماده نیست"
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .heightIn(min = 58.dp)
+                    .clickable(role = Role.Button) { expanded = !expanded }
+                    .semantics {
+                        contentDescription = if (expanded) {
+                            "بستن فهرست جهان‌های بعدی"
+                        } else {
+                            "نمایش جهان‌های بعدی"
+                        }
+                        stateDescription = if (expanded) {
+                            "فهرست جهان‌های بعدی باز است"
+                        } else {
+                            "فهرست جهان‌های بعدی بسته است"
+                        }
+                    },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    ImageArtwork(
-                        art,
-                        "تصویر ${world.titleFa}",
-                        Modifier.size(54.dp),
+                    Text(
+                        "جهان‌های بعدی",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = AdventurePalette.tealDark,
+                        fontWeight = FontWeight.Bold,
                     )
-                    Column(
-                        Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        Text(
-                            "جهان ${world.order.toPersianDigits()}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = AdventurePalette.muted,
-                        )
-                        Text(
-                            world.titleFa,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = AdventurePalette.ink,
-                            fontWeight = FontWeight.SemiBold,
-                        )
+                    Text(
+                        "${worlds.size.toPersianDigits()} سفر تازه در راه است.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.muted,
+                    )
+                }
+                Surface(
+                    color = AdventurePalette.softBlue,
+                    shape = CircleShape,
+                ) {
+                    Text(
+                        if (expanded) "−" else "+",
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                        color = AdventurePalette.tealDark,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            if (expanded) {
+                worlds.forEach { world ->
+                    val art = when (world.order) {
+                        2 -> R.drawable.world_number_camp
+                        3 -> R.drawable.world_symbol_city
+                        4 -> R.drawable.world_tens_island
+                        else -> R.drawable.world_problem_land
                     }
-                    Surface(
-                        color = AdventurePalette.softBlue,
-                        shape = RoundedCornerShape(50),
+                    Row(
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(min = 60.dp)
+                            .semantics(mergeDescendants = true) {
+                                contentDescription = "جهان ${world.order.toPersianDigits()}، ${world.titleFa}"
+                                stateDescription = "در راه؛ هنوز برای بازی آماده نیست"
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Text(
-                            "در راه",
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = AdventurePalette.tealDark,
-                            fontWeight = FontWeight.SemiBold,
+                        ImageArtwork(
+                            art,
+                            "تصویر ${world.titleFa}",
+                            Modifier.size(54.dp),
                         )
+                        Column(
+                            Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                "جهان ${world.order.toPersianDigits()}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AdventurePalette.muted,
+                            )
+                            Text(
+                                world.titleFa,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AdventurePalette.ink,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        Surface(
+                            color = AdventurePalette.softBlue,
+                            shape = RoundedCornerShape(50),
+                        ) {
+                            Text(
+                                "در راه",
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AdventurePalette.tealDark,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
                     }
                 }
             }

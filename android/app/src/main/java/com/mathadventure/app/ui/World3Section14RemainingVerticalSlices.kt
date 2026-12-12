@@ -338,22 +338,24 @@ private fun Section14NumericVerticalSliceScreen(
                 if (equation != null) {
                     Text(equation, Modifier.fillMaxWidth(), color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineSmall)
                 }
-                ActivityPromptRenderer(
-                    prompt = current.prompt,
-                    currentTappedIds = emptyList(),
-                    isCurrentCorrect = answeredCorrectly,
-                    onTapObject = {},
-                    onSubmitNumber = { value ->
-                        answer = value
-                        if (value == current.expected) markCompleted(current.activityId) else wrongCount += 1
-                    },
-                    onSubmitChoice = {},
-                    onResetCount = { draft = null; answer = -1 },
-                    onUndoCount = {},
-                    interactionDraft = draft,
-                    onInteractionDraftChanged = { value -> draft = value; answer = -1 },
-                    visualFirst = stageIndex == 3,
-                )
+                ActivityPromptStateScope(current.activityId) {
+                    ActivityPromptRenderer(
+                        prompt = current.prompt,
+                        currentTappedIds = emptyList(),
+                        isCurrentCorrect = answeredCorrectly,
+                        onTapObject = {},
+                        onSubmitNumber = { value ->
+                            answer = value
+                            if (value == current.expected) markCompleted(current.activityId) else wrongCount += 1
+                        },
+                        onSubmitChoice = {},
+                        onResetCount = { draft = null; answer = -1 },
+                        onUndoCount = {},
+                        interactionDraft = draft,
+                        onInteractionDraftChanged = { value -> draft = value; answer = -1 },
+                        visualFirst = stageIndex == 3,
+                    )
+                }
                 when {
                     answeredCorrectly -> {
                         FeedbackNotice(current.correctFeedbackFa, success = true)

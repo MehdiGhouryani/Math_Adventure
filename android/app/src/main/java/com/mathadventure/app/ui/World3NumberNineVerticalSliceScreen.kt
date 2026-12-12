@@ -119,6 +119,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onAcknowledge = { handsOnAcknowledged = true },
             )
             3 -> NumberNineCombineStage(
+                activityId = NUMBER_NINE_A1,
                 firstCount = 5,
                 secondCount = 4,
                 answer = visualCombineAnswer,
@@ -134,6 +135,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onRevealHint = ::requestHint,
             )
             4 -> NumberNineNumeralStage(
+                activityId = NUMBER_NINE_A2,
                 answer = numeralAnswer,
                 hintLevel = hintLevel,
                 onSelect = {
@@ -143,6 +145,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onRevealHint = ::requestHint,
             )
             5 -> NumberNineGuidedCountStage(
+                activityId = NUMBER_NINE_A3,
                 countedIds = guidedCountedIds,
                 isComplete = guidedCountComplete,
                 hintLevel = hintLevel,
@@ -158,6 +161,7 @@ internal fun World3NumberNineVerticalSliceScreen(onExit: () -> Unit) {
                 onRevealHint = ::requestHint,
             )
             6 -> NumberNineCombineStage(
+                activityId = NUMBER_NINE_A4,
                 firstCount = 4,
                 secondCount = 5,
                 answer = transferCombineAnswer,
@@ -276,6 +280,7 @@ private fun StaticNumberNineGroup(
 
 @Composable
 private fun NumberNineCombineStage(
+    activityId: String,
     firstCount: Int,
     secondCount: Int,
     answer: Int,
@@ -301,27 +306,29 @@ private fun NumberNineCombineStage(
         color = AdventurePalette.ink,
         textAlign = TextAlign.Center,
     )
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.CombineGroups(
-            firstCount = firstCount,
-            secondCount = secondCount,
-            objectAssetId = "bead.teal",
-            answerOptions = numberNineOptions,
-            visualMode = "object_groups",
-            questionFa = "دو گروه را با هم ترکیب کن؛ روی هم چند مهره می‌شوند؟",
-        ),
-        currentTappedIds = emptyList(),
-        isCurrentCorrect = answer == 9,
-        isInputEnabled = answer != 9,
-        onTapObject = {},
-        onSubmitNumber = onSubmit,
-        onSubmitChoice = {},
-        onResetCount = {},
-        onUndoCount = {},
-        interactionDraft = draft,
-        onInteractionDraftChanged = onDraftChanged,
-        visualFirst = true,
-    )
+    ActivityPromptStateScope(activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.CombineGroups(
+                firstCount = firstCount,
+                secondCount = secondCount,
+                objectAssetId = "bead.teal",
+                answerOptions = numberNineOptions,
+                visualMode = "object_groups",
+                questionFa = "دو گروه را با هم ترکیب کن؛ روی هم چند مهره می‌شوند؟",
+            ),
+            currentTappedIds = emptyList(),
+            isCurrentCorrect = answer == 9,
+            isInputEnabled = answer != 9,
+            onTapObject = {},
+            onSubmitNumber = onSubmit,
+            onSubmitChoice = {},
+            onResetCount = {},
+            onUndoCount = {},
+            interactionDraft = draft,
+            onInteractionDraftChanged = onDraftChanged,
+            visualFirst = true,
+        )
+    }
     when (answer) {
         9 -> FeedbackNotice("درست است؛ پنج مهره و چهار مهرهٔ دیگر روی هم ۹ مهره می‌شوند.", success = true)
         in 0..8, 10 -> FeedbackNotice("تعداد دو گروه را دوباره بررسی کن؛ همهٔ مهره‌ها را فقط یک بار بشمار.", success = false)
@@ -337,6 +344,7 @@ private fun NumberNineCombineStage(
 
 @Composable
 private fun NumberNineNumeralStage(
+    activityId: String,
     answer: Int,
     hintLevel: Int,
     onSelect: (Int) -> Unit,
@@ -356,26 +364,28 @@ private fun NumberNineNumeralStage(
         color = AdventurePalette.ink,
         textAlign = TextAlign.Center,
     )
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.CountTotal(
-            objectCount = 9,
-            objectAssetId = "leaf.token",
-            answerOptions = numberNineOptions,
-            layoutVariant = "grid",
-            questionMode = "symbol_match",
-        ),
-        currentTappedIds = emptyList(),
-        isCurrentCorrect = answer == 9,
-        isInputEnabled = answer != 9,
-        onTapObject = {},
-        onSubmitNumber = onSelect,
-        onSubmitChoice = {},
-        onResetCount = {},
-        onUndoCount = {},
-        interactionDraft = null,
-        onInteractionDraftChanged = {},
-        visualFirst = true,
-    )
+    ActivityPromptStateScope(activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.CountTotal(
+                objectCount = 9,
+                objectAssetId = "leaf.token",
+                answerOptions = numberNineOptions,
+                layoutVariant = "grid",
+                questionMode = "symbol_match",
+            ),
+            currentTappedIds = emptyList(),
+            isCurrentCorrect = answer == 9,
+            isInputEnabled = answer != 9,
+            onTapObject = {},
+            onSubmitNumber = onSelect,
+            onSubmitChoice = {},
+            onResetCount = {},
+            onUndoCount = {},
+            interactionDraft = null,
+            onInteractionDraftChanged = {},
+            visualFirst = true,
+        )
+    }
     when (answer) {
         9 -> FeedbackNotice("آفرین؛ پس از دیدن و شمردن نه برگ، رقم ۹ را انتخاب کردی.", success = true)
         in 0..8, 10 -> FeedbackNotice("برگ‌ها را دوباره بشمار و عددی را انتخاب کن که با تعدادشان برابر است.", success = false)
@@ -391,6 +401,7 @@ private fun NumberNineNumeralStage(
 
 @Composable
 private fun NumberNineGuidedCountStage(
+    activityId: String,
     countedIds: List<String>,
     isComplete: Boolean,
     hintLevel: Int,
@@ -413,25 +424,27 @@ private fun NumberNineGuidedCountStage(
         color = AdventurePalette.ink,
         textAlign = TextAlign.Center,
     )
-    ActivityPromptRenderer(
-        prompt = ActivityPrompt.CountSequence(
-            objectIds = numberNineLeafIds,
-            objectAssetId = "leaf.token",
-            layoutVariant = "grid",
-        ),
-        currentTappedIds = countedIds,
-        isCurrentCorrect = isComplete,
-        isInputEnabled = !isComplete,
-        onTapObject = onTap,
-        onSubmitNumber = {},
-        onSubmitChoice = {},
-        onResetCount = onReset,
-        onUndoCount = onUndo,
-        interactionDraft = null,
-        onInteractionDraftChanged = {},
-        visualFirst = true,
-        countProgressLabelFa = "${countedIds.size.toPersianDigits()} از ۹ برگ بررسی شده",
-    )
+    ActivityPromptStateScope(activityId) {
+        ActivityPromptRenderer(
+            prompt = ActivityPrompt.CountSequence(
+                objectIds = numberNineLeafIds,
+                objectAssetId = "leaf.token",
+                layoutVariant = "grid",
+            ),
+            currentTappedIds = countedIds,
+            isCurrentCorrect = isComplete,
+            isInputEnabled = !isComplete,
+            onTapObject = onTap,
+            onSubmitNumber = {},
+            onSubmitChoice = {},
+            onResetCount = onReset,
+            onUndoCount = onUndo,
+            interactionDraft = null,
+            onInteractionDraftChanged = {},
+            visualFirst = true,
+            countProgressLabelFa = "${countedIds.size.toPersianDigits()} از ۹ برگ بررسی شده",
+        )
+    }
     when {
         isComplete -> FeedbackNotice("هر نه برگ را دقیقاً یک‌بار شمردی؛ عالی بود!", success = true)
         countedIds.isNotEmpty() -> Text(
