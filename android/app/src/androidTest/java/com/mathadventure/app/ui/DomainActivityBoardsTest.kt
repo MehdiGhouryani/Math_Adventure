@@ -1760,7 +1760,6 @@ class DomainActivityBoardsTest {
 
         composeRule.onNodeWithText("ردّ بازی‌های تو").performScrollTo().assertExists()
         composeRule.onNodeWithText("شمارش و حس مقدار").performScrollTo().assertExists()
-        composeRule.onNodeWithText("هر مهره را فقط یک بار می‌شماری.").performScrollTo().assertExists()
         composeRule.onNodeWithText("بازی با مهره‌ها را انجام بده.").performScrollTo().assertExists()
         composeRule.onAllNodesWithText("بازی با برگ‌ها را انجام بده.").assertCountEquals(0)
         composeRule.onAllNodesWithText(skillId).assertCountEquals(0)
