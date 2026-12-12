@@ -2251,6 +2251,74 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun pilotActionsHideExhaustedHintsAndKeepRetryAvailable() {
+        var retries = 0
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PilotActivityActions(
+                            isCorrect = false,
+                            isIncorrect = true,
+                            isReviewMode = false,
+                            lessonStep = 1,
+                            lessonActivityCount = 3,
+                            hintsUsed = 2,
+                            hintCount = 2,
+                            onNext = {},
+                            onRetry = { retries += 1 },
+                            onRevealHint = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("دوباره تلاش کن")
+            .assertExists()
+            .assertHeightIsAtLeast(56.dp)
+            .performClick()
+        composeRule.runOnIdle { assertEquals(1, retries) }
+        composeRule.onAllNodesWithText("راهنمایی ۲/۲").assertCountEquals(0)
+    }
+
+    @Test
+    fun pilotActionsOfferOnlyAvailableHintsAndAdvanceAfterCorrectAnswer() {
+        var isCorrect by mutableStateOf(false)
+        var hintsUsed by mutableStateOf(0)
+        var nextCount = 0
+        var hintCount = 0
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    Surface(Modifier.width(360.dp)) {
+                        PilotActivityActions(
+                            isCorrect = isCorrect,
+                            isIncorrect = false,
+                            isReviewMode = false,
+                            lessonStep = 1,
+                            lessonActivityCount = 3,
+                            hintsUsed = hintsUsed,
+                            hintCount = 2,
+                            onNext = { nextCount += 1 },
+                            onRetry = {},
+                            onRevealHint = { hintCount += 1; hintsUsed += 1 },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("راهنمایی ۰/۲").assertExists().performClick()
+        composeRule.runOnIdle { assertEquals(1, hintsUsed); assertEquals(1, hintCount) }
+        composeRule.onNodeWithText("راهنمایی ۱/۲").assertExists()
+        composeRule.runOnIdle { isCorrect = true }
+        composeRule.onNodeWithText("بازی بعدی").assertExists().performClick()
+        composeRule.runOnIdle { assertEquals(1, nextCount) }
+        composeRule.onAllNodesWithText("راهنمایی ۱/۲").assertCountEquals(0)
+    }
+
+    @Test
     fun compactFeedbackKeepsGuidanceCollapsedUntilRequested() {
         val feedbackMessage = "این بار گروه را دوباره بررسی کن."
         val strategy = "هر برگ را یکی‌یکی بشمار."
