@@ -3,9 +3,9 @@
 > **مرجع واحد برای ادامهٔ توسعه، وضعیت واقعی، اولویت‌ها و گزارش تحویل**
 >
 > آخرین ممیزی وضعیت مخزن: ۱۲ دسامبر ۲۰۲۶  
-> آخرین commit اصلاح UX: `844478df6d99ee3d8ae27093b8884773e4b6f74c`  
-> آخرین commit تست UI: `0e5bcf8eb18f4f5c46ddcd49e939e18d6fac7e24`  
-> آخرین commit lint و HEAD کد: `66f35d68833b60b72a881332623978f7b304e4d7`  
+> آخرین commit اصلاح UX: `ee90e9b5f1418ca822f1dae879406e581bd0318e`  
+> آخرین commit تست UI/RTL: `ee90e9b5f1418ca822f1dae879406e581bd0318e`  
+> آخرین commit RTL و HEAD کد: `ee90e9b5f1418ca822f1dae879406e581bd0318e`  
 > Pilot/Runtime baseline: Release v0.37 · ۷ درس · ۴۱ Activity · ۴۹ Stage · Room v5  
 > شاخهٔ توسعه: `main` — تغییرات مستقیم روی همین شاخه؛ بدون branch/PR مگر با تصمیم صریح مالک پروژه.
 
@@ -45,16 +45,18 @@
 
 ## 3. وضعیت CI — snapshot ۱۲ دسامبر ۲۰۲۶
 
-**آخرین SHA اصلاح UX:** `844478df6d99ee3d8ae27093b8884773e4b6f74c`
-**آخرین SHA تست UI:** `0e5bcf8eb18f4f5c46ddcd49e939e18d6fac7e24`
-**آخرین SHA کد/HEAD:** `66f35d68833b60b72a881332623978f7b304e4d7`
-**Contracts:** [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023) در حال اجرا روی HEAD فعلی.
-**Android:** [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029) در حال اجرا روی HEAD فعلی.
+**آخرین SHA اصلاح UX:** `ee90e9b5f1418ca822f1dae879406e581bd0318e`
+**آخرین SHA تست UI/RTL:** `ee90e9b5f1418ca822f1dae879406e581bd0318e`
+**آخرین SHA کد/HEAD:** `ee90e9b5f1418ca822f1dae879406e581bd0318e`
+**Contracts:** [Run 48912109618](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109618) **PASS** روی HEAD فعلی.
+**Android:** [Run 48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670) در حال اجرا روی HEAD فعلی.
 
 | SHA اجرا | بررسی | وضعیت و شاهد |
 |---|---|---|
-| `66f35d68833b60b72a881332623978f7b304e4d7` | Contracts / repository checks | **In progress**؛ [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023)؛ نتیجهٔ نهایی هنوز ثبت نشده است. |
-| `66f35d68833b60b72a881332623978f7b304e4d7` | Android pilot build | **In progress**؛ [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029)؛ Lint و Emulator هنوز نتیجهٔ نهایی ندارند. |
+| `ee90e9b5f1418ca822f1dae879406e581bd0318e` | Contracts / repository checks | **PASS**؛ [Run 48912109618](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109618). |
+| `ee90e9b5f1418ca822f1dae879406e581bd0318e` | Android pilot build | **In progress**؛ [Run 48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670)؛ Emulator/Build نتیجهٔ نهایی ندارد. |
+| `66f35d68833b60b72a881332623978f7b304e4d7` | Contracts / repository checks | **PASS**؛ [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023). |
+| `66f35d68833b60b72a881332623978f7b304e4d7` | Android pilot build | **In progress**؛ [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029). |
 | `0e5bcf8eb18f4f5c46ddcd49e939e18d6fac7e24` | Contracts / repository checks | **PASS**؛ [Run 48911135289](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911135289). |
 | `d98ede006cde9bc07fc5ac686010d95143f45778` | Contracts / repository checks | **PASS**؛ [Run 48635034519](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48635034519)؛ گزارش وضعیت و Changelog نیز معتبرند. |
 | `148d717c4cf972684f696876121e357fdc25da03` | Contracts / repository checks | **PASS**؛ [Run 48633755237](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48633755237)؛ guard متن خنثی گام‌های بدون امتیاز موفق شد. |
@@ -525,9 +527,10 @@
 
 - پاسخ صحیح تمرین اول الگوی تکراری دیگر بلافاصله کودک را به پرسش دوم نمی‌برد؛ بازخورد درست روی صفحه می‌ماند و دکمهٔ روشن «تمرین بعدی» مرحلهٔ فرعی را با انتخاب کودک عوض می‌کند. تست موجود این مکث و اقدام را پوشش می‌دهد.
 - برد مشترک تقارن سلول‌های واقعی ۴۸×۴۸dp را حفظ می‌کند؛ شبکه‌های ۷×۷ و بزرگ‌تر در عرض کم به‌صورت افقی پیمایش می‌شوند. wrapperهای عرض ثابت ۳۶۰dp از پیش‌نمایش‌های صفحه‌های ۸۳/۸۹ و Section14 حذف شدند تا خود برد مسئول پیمایش باشد.
-- تست موجود صفحهٔ ۸۹ اکنون در عرض ۳۲۰dp اجرا می‌شود تا مسیر سلول آینه‌ای خارج از viewport نیز بررسی شود.
+- تست موجود صفحهٔ ۸۹ اکنون در RTL و عرض ۳۲۰dp اجرا می‌شود و سلول انتهایی سمت راست را از طریق پیمایش افقی بررسی می‌کند؛ خود نوار پیمایش و شبکه هر دو LTR هستند تا جهت جدول در رابط فارسی پایدار بماند.
 - شمارش نه برگ در صفحهٔ ۸۱ اکنون فقط یک برچسب پیشرفت دارد. دو Hint شمارش با دستور «از هر برگ می‌توان شروع کرد» هماهنگ شدند و تست موجود هر دو Hint و قفل‌ماندن Continue را بررسی می‌کند.
-- وضعیت‌های دست‌ورزی و نوشتن ۱۰ در خلاصهٔ صفحهٔ ۸۸ از هم جدا نمایش داده می‌شوند.
+- وضعیت‌های دست‌ورزی و نوشتن ۱۰ در خلاصهٔ صفحهٔ ۸۸ از هم جدا نمایش داده می‌شوند؛ مرحلهٔ انتقال نیز روشن می‌گوید نوشتن ۱۰ یک‌بار دیگر و پس از بازی‌های دیداری تکرار می‌شود.
+- برچسب پیشرفت تکراری صفحهٔ ۸۹ حذف شد؛ شمار انتخاب فقط از برد مشترک خوانده می‌شود.
 - Lint روی SHA `2548304...` خطای `UnusedBoxWithConstraintsScope` گرفت؛ علت، باقی‌ماندن scope غیرضروری در برد تقارن بود. در SHA `66f35d6...` آن wrapper به `Box` تبدیل شد و استفادهٔ مستقل BoxWithConstraints در Renderer دیگر حفظ شد.
 - اصلاحات فقط UI، متن راهنما و تست‌های موجودند؛ تست جدیدی اضافه/حذف نشده و شمار suite همان ۲۰۴ است. Pilot Pack v0.37، ۴۱ Activity فعال، Stage/Activity IDها، Answer Evaluation، Room v5، Progress، Resume و محتوای آموزشی تغییر نکردند.
-- Contracts [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023) و Android [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029) روی SHA `66f35d6...` در زمان ثبت این گزارش در حال اجرا هستند؛ PASS نهایی Android/Emulator هنوز ادعا نمی‌شود.
+- Contracts [Run 48912109618](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109618) روی SHA `ee90e9b...` **PASS** شد. Android [Run 48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670) روی همان SHA هنوز در حال اجراست؛ PASS نهایی Android/Emulator هنوز ادعا نمی‌شود.

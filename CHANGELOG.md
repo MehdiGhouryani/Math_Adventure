@@ -962,3 +962,19 @@
 - Contracts [Run 48911332023](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332023) and Android [Run 48911332029](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48911332029) are in progress on HEAD `66f35d68833b60b72a881332623978f7b304e4d7`.
 - Android [Run 48910668775](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48910668775) on SHA `2548304...` failed lint on an unused `BoxWithConstraints` scope; the scope was replaced with `Box` in `66f35d6...`. The current run must confirm the fix.
 - No successful Emulator instrumentation result is claimed yet.
+
+## 2026-12-12 — RTL symmetry navigation and transfer-copy refinement
+
+### Changed
+- Applied left-to-right layout to the symmetry board's horizontal scroll container as well as its grid, while leaving Persian headings and feedback in the app's RTL direction.
+- Strengthened the existing page-89 test to render at 320dp in RTL and bring the rightmost symmetry cell into view.
+- Removed the duplicate selected-cell progress label from the page-89 symmetry task; the shared board is now the single source of that count.
+- Clarified that page 88's final pencil-writing task repeats numeral 10 after the visual ten-frame games, rather than appearing to be an accidental duplicate.
+
+### Preserved
+- The instrumentation suite remains exactly 204 tests; existing tests were extended, not added or removed.
+- The 48dp minimum symmetry touch target, Candidate/Draft boundaries, active Pilot Pack, Room v5, Progress, Resume and answer evaluation are unchanged.
+
+### Verification status
+- Contracts [Run 48912109618](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109618) **PASS** on SHA `ee90e9b5f1418ca822f1dae879406e581bd0318e`.
+- Android [Run 48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670) is still in progress; no Emulator PASS is claimed.
