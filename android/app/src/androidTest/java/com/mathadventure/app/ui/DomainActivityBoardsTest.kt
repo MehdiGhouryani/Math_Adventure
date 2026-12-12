@@ -569,9 +569,13 @@ class DomainActivityBoardsTest {
             stageId = "visual_representation",
         )
         composeRule.setContent {
-            CompositionLocalProvider(LocalReduceMotion provides true) {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 1.5f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
                 MaterialTheme {
-                    Surface(Modifier.width(360.dp)) {
+                    Surface(Modifier.width(320.dp)) {
                         WorldStageProgressBar(
                             stages = stages,
                             activities = listOf(currentGame.copy(activityId = "stage-game-0"), currentGame),
