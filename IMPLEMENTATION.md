@@ -584,7 +584,7 @@
 - ریشهٔ ایراد: Observer و `startOrResume` آخرین Attempt نادرست را بدون مقایسه با زمان Draft دوباره اعمال می‌کردند؛ در نتیجه پس از Retry/Reset، Room می‌توانست بازخورد قبلی را روی صفحه بازگرداند.
 - `CountSequenceDraftState` اکنون timestamp را نگه می‌دارد و یک Draft معتبر با آرایهٔ خالی `[]` به‌عنوان مرز Reset/Retry حفظ می‌شود.
 - Observer و بازیابی Session، زمان Draft را با `submittedAtEpochMillis` آخرین Attempt مقایسه می‌کنند؛ Draft تازه‌تر با `lastEvaluationResult = null` بازخورد قبلی را منقضی می‌کند.
-- انتخاب «دوباره تلاش کن» برای فعالیت شمارشی همان انتخاب فعلی را با timestamp تازه ذخیره می‌کند؛ Reset نیز Draft خالی را نگه می‌دارد. Room v5 و Schema بدون migration تغییر نکردند.
+- انتخاب «دوباره تلاش کن» برای فعالیت شمارشی همان انتخاب فعلی را با timestamp تازه ذخیره می‌کند؛ Reset نیز Draft خالی را نگه می‌دارد. برای فعالیت‌های بدون Draft اختصاصی، `markRetryStarted` از `retry_marker` در همان جدول استفاده می‌کند و اگر Draft تعاملی وجود داشته باشد آن را حفظ می‌کند. Room v5 و Schema بدون migration تغییر نکردند.
 - تست موجود بازیابی Feedback گسترش یافت: بازگشت بازخورد نادرست، Retry، Reset، بستن/بازکردن DB، بازیابی وضعیت Retry و شروع انتخاب تازه را در یک تست پوشش می‌دهد؛ تعداد `@Test` و instrumentation همچنان ۲۰۴ است.
 - Contracts و اجرای Android/Emulator روی Commit جدید باید قبل از اعلام PASS بررسی شوند.
 

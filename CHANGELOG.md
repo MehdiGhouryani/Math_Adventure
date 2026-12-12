@@ -1028,8 +1028,8 @@
 ## 2026-12-12 — Prevent stale feedback from resurfacing after retry
 
 - Compare persisted activity-draft timestamps with the latest attempt before restoring feedback.
-- Persist an empty CountSequence draft row as a retry/reset marker in the existing Room v5 table; no schema migration.
-- Retry now refreshes the current draft timestamp, and the existing persistence instrumentation test covers retry, reset, process recreation, and the next partial selection.
+- Persist an empty CountSequence draft row as a retry/reset marker; use a generic `retry_marker` when an activity has no renderer-specific draft, preserving any existing interaction payload.
+- Retry now refreshes the current draft timestamp, and the existing persistence instrumentation tests cover retry, reset, process recreation, the next partial selection, and CountTotal restoration.
 - The existing test method was extended; the instrumentation suite remains at 204 tests.
 
 ## 2026-12-12 — Make review-mode retry restoration consistent
