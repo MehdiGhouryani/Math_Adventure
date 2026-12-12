@@ -2662,7 +2662,7 @@ class DomainActivityBoardsTest {
     }
 
     @Test
-    fun completionScreenShowsWholePilotProgressAndKeepsNarrativeOptionalAt320Rtl() {
+    fun completionScreenShowsWholePilotProgressWithoutLastLessonOnlySummaryAt320Rtl() {
         val lessons = (1..3).map { number ->
             LessonTrailItem(
                 lessonId = "completion-lesson-$number",
@@ -2697,7 +2697,6 @@ class DomainActivityBoardsTest {
                             correctCount = 12,
                             activityCount = 12,
                             learningTrail = trail,
-                            evidenceNarrative = "در این مسیر، بازی‌های شمارش و الگو را با تلاش خودت کامل کردی.",
                             onRestart = { restarted = true },
                             onReview = { reviewed = true },
                             onHome = { returnedHome = true },
@@ -2710,13 +2709,8 @@ class DomainActivityBoardsTest {
         composeRule.onNodeWithText("آفرین! مسیر نمونه را به پایان رساندی.").assertExists()
         composeRule.onNodeWithText("۱۲ از ۱۲ بازی را درست انجام دادی.").assertExists()
         composeRule.onNodeWithText("۳ از ۳ درس به پایان رسیده · ۱۲ از ۱۲ بازی انجام شده").assertExists()
-        composeRule.onAllNodesWithText("در این مسیر، بازی‌های شمارش و الگو را با تلاش خودت کامل کردی.")
-            .assertCountEquals(0)
-        composeRule.onNodeWithContentDescription("نمایش توضیح مسیر")
-            .assert(hasStateDescription("توضیح مسیر بسته است"))
-            .assertHeightIsAtLeast(48.dp)
-            .performClick()
-        composeRule.onNodeWithText("در این مسیر، بازی‌های شمارش و الگو را با تلاش خودت کامل کردی.").assertExists()
+        composeRule.onAllNodesWithText("داستان مسیرت").assertCountEquals(0)
+
         composeRule.onNodeWithContentDescription("نمایش همه درس‌ها")
             .assertHeightIsAtLeast(48.dp)
             .performClick()
