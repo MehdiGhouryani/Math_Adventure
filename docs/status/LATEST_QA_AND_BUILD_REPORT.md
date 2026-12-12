@@ -1,5 +1,16 @@
 # آخرین QA و گزارش Build — ۱۲ دسامبر ۲۰۲۶
 
+## Snapshot صفحهٔ پایان کل Pilot — ۱۲ دسامبر ۲۰۲۶
+
+**کد بررسی‌شده پیش از به‌روزرسانی QA:** `acd1b6ad13f9d628d45422a49816b09bab6f64a2`.
+- CompletionScreen اکنون پیشرفت سراسری LearningTrail را نشان می‌دهد و نوار هفت‌مرحله‌ای آخرین درس و narrative اختصاصی همان درس را از صفحهٔ پایان کل مسیر حذف کرده است.
+- تست جدید Compose در ۳۲۰dp، RTL و Font Scale ۱٫۵، خلاصهٔ کل مسیر و سه CTA را بررسی می‌کند؛ شمار instrumentation مورد انتظار ۲۱۰ است.
+- Contracts و Android CI برای HEAD فوق در صف اجرا هستند: [Contracts 48982999984](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982999984)، [Android 48982999996](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982999996).
+- اجرای قبلی Android روی commit `4418d39...`، Domain JUnit و Android Lint را **PASS** کرده و کامپایل تست‌های Android/ساخت APK در حال اجرا بوده است؛ این نتیجه جایگزین اجرای HEAD فعلی نیست.
+- Emulator روی HEAD نهایی هنوز PASS نشده و PR #3 همچنان Draft و بدون Merge به main است.
+
+---
+
 ## Snapshot اصلاحات تکمیلی — ۱۲ دسامبر ۲۰۲۶
 
 **کد بررسی‌شده در این Snapshot:** `2cf37079b31fd7d238791a06eacefde87a2f054c`؛ گزارش QA و مستندات نیز در همین شاخه ثبت می‌شوند.
