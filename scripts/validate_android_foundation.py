@@ -188,14 +188,16 @@ for token in ("pack.packId", "pack.contentReleaseId", "pack.schemaVersion", "get
         raise SystemExit(f"FAIL: ViewModel missing {token}")
 if "Outbox" in view_model or "WorkManager" in view_model:
     raise SystemExit("FAIL: ViewModel must not depend on sync infrastructure")
-for token in ("observeSkillEvidenceForPack", "observeCountSequenceDraft", "observeLatestAttempt", "val countSequenceDraft: CountSequenceDraftState", "completed.toSet(), CountSequenceDraftState(), attempt, draft"):
+for token in ("observeSkillEvidenceForPack", "observeCountSequenceDraft", "observeActivityDraftState", "observeLatestAttempt", "val countSequenceDraft: CountSequenceDraftState", "activityDraftUpdatedAtEpochMillis", "activityDraftLastEvaluationResult"):
     if token not in session_observer:
         raise SystemExit(f"FAIL: PilotSessionObserver missing observation contract {token}")
 start_resume = view_model.split("suspend fun startOrResume()", 1)[1].split("suspend fun startNewSession(", 1)[0]
 if "currentFeedback = restoredFeedback" not in start_resume or "FeedbackEngine.create(activeTask, restoredAttempt)" not in start_resume:
     raise SystemExit("FAIL: structured feedback must be restored from the latest persisted attempt")
-if "currentEvaluation = restoredAttempt?.result ?: restoredDraft.lastEvaluationResult" not in start_resume:
-    raise SystemExit("FAIL: evaluation state must restore from the attempt before draft fallback")
+if "restoredAttemptSupersededByRetry" not in start_resume or "currentEvaluation = activeAttempt?.result" not in start_resume:
+    raise SystemExit("FAIL: a newer retry draft must suppress stale attempt feedback on resume")
+if "newestDraftTimestamp > restoredAttempt.submittedAtEpochMillis" not in start_resume:
+    raise SystemExit("FAIL: resume must compare draft and attempt timestamps")
 if start_resume.count("currentFeedback =") != 1 or start_resume.count("currentEvaluation =") != 1:
     raise SystemExit("FAIL: restored feedback/evaluation must not be overwritten in the same state update")
 pilot_screen = read("android/app/src/main/java/com/mathadventure/app/ui/screens/PilotActivityScreen.kt")
@@ -262,6 +264,8 @@ for token in (
     "countSequenceDraftIsRestoredAfterDatabaseReopenWithoutCreatingAttempt",
     "incorrectCountSequenceAttemptKeepsDraftForReviewUntilReset",
     "viewModelRestoresIncorrectCountSequenceFeedbackAfterDatabaseReopen",
+    "ActivityInteractionStatus.RETRY_AVAILABLE",
+    "afterResetViewModel.startOrResume()",
     "correctCountSequenceAttemptClearsDraftInSameTransaction",
     "draftRejectsUnknownObjectAndStaleActivity",
     "versionThreeDatabaseReceivesDraftTableAndPreservesLearningEvidence",

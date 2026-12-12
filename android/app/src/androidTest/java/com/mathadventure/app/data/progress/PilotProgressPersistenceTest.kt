@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.ActivityInteractionStatus
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.NumberTraceTemplates
@@ -530,6 +531,7 @@ class PilotProgressPersistenceTest {
         val resumedRepository = PilotProgressRepository(reopened)
         val resumedViewModel = PilotSessionViewModel(contentRepository, resumedRepository)
         val resumedStore = ViewModelStore().apply { put("pilot-resume-after-reopen", resumedViewModel) }
+        var retryTimestamp = 0L
         try {
             withTimeout(10_000) { resumedViewModel.uiState.first { !it.isLoading } }
             resumedViewModel.startOrResume()
@@ -540,8 +542,59 @@ class PilotProgressPersistenceTest {
             assertEquals(task.incorrectFeedbackFa, restored.currentFeedback?.messageFa)
             assertTrue(restored.currentFeedback?.retryAllowed == true)
             assertFalse(restored.isCurrentCorrect)
+
+            val previousAttempt = requireNotNull(resumedRepository.getLatestAttempt(session.sessionId, task.activityId))
+            resumedViewModel.clearCurrentFeedback()
+            val retryStarted = withTimeout(10_000) {
+                resumedViewModel.uiState.first {
+                    (it.latestSession?.updatedAtEpochMillis ?: 0L) > previousAttempt.submittedAtEpochMillis &&
+                        it.interactionStatus == ActivityInteractionStatus.RETRY_AVAILABLE &&
+                        it.currentFeedback == null && it.currentEvaluation == null
+                }
+            }
+            retryTimestamp = requireNotNull(retryStarted.latestSession).updatedAtEpochMillis
+
+            resumedViewModel.resetCountSequence()
+            val resetState = withTimeout(10_000) {
+                resumedViewModel.uiState.first {
+                    (it.latestSession?.updatedAtEpochMillis ?: 0L) > retryTimestamp &&
+                        it.currentTappedIds.isEmpty() &&
+                        it.interactionStatus == ActivityInteractionStatus.RETRY_AVAILABLE &&
+                        it.currentFeedback == null && it.currentEvaluation == null
+                }
+            }
+            retryTimestamp = requireNotNull(resetState.latestSession).updatedAtEpochMillis
         } finally {
             resumedStore.clear()
+            reopened.close()
+        }
+
+        val afterResetDb = openDatabase()
+        database = afterResetDb
+        val afterResetViewModel = PilotSessionViewModel(contentRepository, PilotProgressRepository(afterResetDb))
+        val afterResetStore = ViewModelStore().apply { put("pilot-resume-after-retry-reset", afterResetViewModel) }
+        try {
+            withTimeout(10_000) { afterResetViewModel.uiState.first { !it.isLoading } }
+            afterResetViewModel.startOrResume()
+            val afterReset = afterResetViewModel.uiState.value
+            assertTrue(afterReset.currentTappedIds.isEmpty())
+            assertEquals(null, afterReset.currentFeedback)
+            assertEquals(null, afterReset.currentEvaluation)
+            assertEquals(ActivityInteractionStatus.RETRY_AVAILABLE, afterReset.interactionStatus)
+
+            val firstRetryObject = prompt.objectIds.first()
+            afterResetViewModel.tapCountObject(firstRetryObject)
+            val retried = withTimeout(10_000) {
+                afterResetViewModel.uiState.first {
+                    (it.latestSession?.updatedAtEpochMillis ?: 0L) > retryTimestamp &&
+                        it.currentTappedIds == listOf(firstRetryObject) &&
+                        it.interactionStatus == ActivityInteractionStatus.IN_PROGRESS
+                }
+            }
+            assertEquals(null, retried.currentFeedback)
+            assertEquals(null, retried.currentEvaluation)
+        } finally {
+            afterResetStore.clear()
         }
     }
 

@@ -1024,3 +1024,11 @@
 - Extended validate_android_foundation.py to compare all ActivityPrompt branches in FeedbackEngine with the regression test inventory.
 - CI now fails if a feedback branch is added without a corresponding test; the current expected inventory is 22 prompt branches.
 - Runtime behavior, Pilot Pack, persistence and the 204 instrumentation-test count remain unchanged.
+
+## 2026-12-12 — Prevent stale feedback from resurfacing after retry
+
+- Compare persisted activity-draft timestamps with the latest attempt before restoring feedback.
+- Persist an empty CountSequence draft row as a retry/reset marker in the existing Room v5 table; no schema migration.
+- Retry now refreshes the current draft timestamp, and the existing persistence instrumentation test covers retry, reset, process recreation, and the next partial selection.
+- The existing test method was extended; the instrumentation suite remains at 204 tests.
+

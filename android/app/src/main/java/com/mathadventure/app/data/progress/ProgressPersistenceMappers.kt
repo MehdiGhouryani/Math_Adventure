@@ -18,19 +18,28 @@ internal fun ActivityDraftEntity?.toCountSequenceDraft(validObjectIds: List<Stri
             return CountSequenceDraftState()
         }
         val selectedIds = runCatching { JSONArray(stateJson).toStringList() }
-            .getOrDefault(emptyList())
-            .takeIf { values ->
+            .getOrNull()
+            ?.takeIf { values ->
                 values.all(String::isNotBlank) &&
                     values.distinct().size == values.size &&
                     validObjectIds.toSet().containsAll(values)
             }
-            ?: emptyList()
-        if (selectedIds.isEmpty()) return CountSequenceDraftState()
+            ?: return CountSequenceDraftState()
         val lastResult = lastEvaluationResult?.let { value ->
             runCatching { EvaluationResult.valueOf(value) }.getOrNull()
         }?.takeIf { it == EvaluationResult.INCORRECT }
-        return CountSequenceDraftState(selectedIds, lastResult)
+        return CountSequenceDraftState(selectedIds, lastResult, updatedAtEpochMillis)
     }
+
+    internal fun ActivityDraftEntity?.toActivityInteractionDraftState(): ActivityInteractionDraftState? =
+        this?.let { row ->
+            ActivityInteractionDraftState(
+                draftType = row.draftType,
+                stateJson = row.stateJson,
+                lastEvaluationResult = row.lastEvaluationResult,
+                updatedAtEpochMillis = row.updatedAtEpochMillis,
+            )
+        }
 
     internal fun ActivityAttemptEntity.toRecordedActivityAttempt(): RecordedActivityAttempt? = runCatching {
         RecordedActivityAttempt(

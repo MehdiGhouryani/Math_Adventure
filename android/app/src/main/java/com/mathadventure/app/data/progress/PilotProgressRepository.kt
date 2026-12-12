@@ -104,6 +104,13 @@ class PilotProgressRepository(
     ): Flow<CountSequenceDraftState> =
         dao.observeActivityDraft(sessionId, activityId).map { it.toCountSequenceDraft(validObjectIds) }
 
+    /** Observes draft metadata as well as renderer state so stale attempts can be distinguished from a retry. */
+    fun observeActivityDraftState(sessionId: String, activityId: String): Flow<ActivityInteractionDraftState?> =
+        dao.observeActivityDraft(sessionId, activityId).map { it.toActivityInteractionDraftState() }
+
+    suspend fun getActivityDraftState(sessionId: String, activityId: String): ActivityInteractionDraftState? =
+        dao.getActivityDraft(sessionId, activityId).toActivityInteractionDraftState()
+
     /** Observes compact, renderer-specific draft state in the existing Room v5 table. */
     fun observeInteractionDraft(sessionId: String, activityId: String, draftType: String): Flow<String?> =
         dao.observeActivityDraft(sessionId, activityId).map { row ->
@@ -239,11 +246,8 @@ class PilotProgressRepository(
             "Draft activity does not match the active session activity"
         }
 
-        if (selectedObjectIds.isEmpty()) {
-            dao.deleteActivityDraft(sessionId, activityId)
-            return@withTransaction
-        }
-
+        // Keep an empty draft row on reset: its timestamp records that the learner has
+        // explicitly started a retry and prevents an older incorrect attempt from resurfacing.
         val timestamp = maxOf(now(), session.updatedAtEpochMillis + 1L)
         dao.upsertActivityDraft(
             ActivityDraftEntity(

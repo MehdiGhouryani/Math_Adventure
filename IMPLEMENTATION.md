@@ -578,3 +578,13 @@
 - هر ۲۲ شاخه باید در تست دامنه حضور داشته باشند؛ افزودن شاخهٔ جدید بدون به‌روزرسانی تست و inventory قرارداد، CI را متوقف می‌کند.
 - دو مدل کمکی `LengthSortItem` و `NumberColumnItem` از شمارش Prompt branchها کنار گذاشته می‌شوند.
 - این گارد فقط قرارداد QA است؛ منطق Runtime و محتوای کودک تغییر نمی‌کند.
+
+## 39. رفع بازیابی بازخورد منقضی پس از شروع تلاش مجدد — ۱۲ دسامبر ۲۰۲۶
+
+- ریشهٔ ایراد: Observer و `startOrResume` آخرین Attempt نادرست را بدون مقایسه با زمان Draft دوباره اعمال می‌کردند؛ در نتیجه پس از Retry/Reset، Room می‌توانست بازخورد قبلی را روی صفحه بازگرداند.
+- `CountSequenceDraftState` اکنون timestamp را نگه می‌دارد و یک Draft معتبر با آرایهٔ خالی `[]` به‌عنوان مرز Reset/Retry حفظ می‌شود.
+- Observer و بازیابی Session، زمان Draft را با `submittedAtEpochMillis` آخرین Attempt مقایسه می‌کنند؛ Draft تازه‌تر با `lastEvaluationResult = null` بازخورد قبلی را منقضی می‌کند.
+- انتخاب «دوباره تلاش کن» برای فعالیت شمارشی همان انتخاب فعلی را با timestamp تازه ذخیره می‌کند؛ Reset نیز Draft خالی را نگه می‌دارد. Room v5 و Schema بدون migration تغییر نکردند.
+- تست موجود بازیابی Feedback گسترش یافت: بازگشت بازخورد نادرست، Retry، Reset، بستن/بازکردن DB، بازیابی وضعیت Retry و شروع انتخاب تازه را در یک تست پوشش می‌دهد؛ تعداد `@Test` و instrumentation همچنان ۲۰۴ است.
+- Contracts و اجرای Android/Emulator روی Commit جدید باید قبل از اعلام PASS بررسی شوند.
+

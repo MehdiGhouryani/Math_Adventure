@@ -36,6 +36,8 @@ internal data class SessionObservation(
     val countSequenceDraft: CountSequenceDraftState,
     val latestAttempt: RecordedActivityAttempt?,
     val interactionDraftJson: String?,
+    val activityDraftUpdatedAtEpochMillis: Long? = null,
+    val activityDraftLastEvaluationResult: String? = null,
 )
 
 internal class PilotSessionObserver(
@@ -57,6 +59,7 @@ internal class PilotSessionObserver(
                         }
                     } else {
                         val attemptFlow = progressRepository.observeLatestAttempt(session.sessionId, activeTask.activityId)
+                        val activityDraftFlow = progressRepository.observeActivityDraftState(session.sessionId, activeTask.activityId)
                         val tapSequenceIds = activeTask.prompt.tapSequenceObjectIds()
                         if (tapSequenceIds != null) {
                             combine(
@@ -68,16 +71,32 @@ internal class PilotSessionObserver(
                                     tapSequenceIds,
                                 ),
                                 attemptFlow,
-                            ) { evidence, completed, draft, attempt ->
-                                SessionObservation(session, evidence, completed.toSet(), draft, attempt, null)
+                                activityDraftFlow,
+                            ) { evidence, completed, draft, attempt, activityDraft ->
+                                SessionObservation(
+                                    session,
+                                    evidence,
+                                    completed.toSet(),
+                                    draft,
+                                    attempt,
+                                    null,
+                                    activityDraft?.updatedAtEpochMillis,
+                                    activityDraft?.lastEvaluationResult,
+                                )
                             }
                         } else {
                             val draftType = activeTask.interactionDraftType()
-                            val interactionDraftFlow = draftType?.let { type ->
-                                progressRepository.observeInteractionDraft(session.sessionId, activeTask.activityId, type)
-                            } ?: flowOf(null)
-                            combine(evidenceFlow, completedFlow, attemptFlow, interactionDraftFlow) { evidence, completed, attempt, draft ->
-                                SessionObservation(session, evidence, completed.toSet(), CountSequenceDraftState(), attempt, draft)
+                            combine(evidenceFlow, completedFlow, attemptFlow, activityDraftFlow) { evidence, completed, attempt, activityDraft ->
+                                SessionObservation(
+                                    session,
+                                    evidence,
+                                    completed.toSet(),
+                                    CountSequenceDraftState(),
+                                    attempt,
+                                    activityDraft?.takeIf { it.draftType == draftType }?.stateJson,
+                                    activityDraft?.updatedAtEpochMillis,
+                                    activityDraft?.lastEvaluationResult,
+                                )
                             }
                         }
                     }

@@ -6,6 +6,15 @@ import com.mathadventure.app.core.learning.EvaluationResult
 data class CountSequenceDraftState(
     val selectedObjectIds: List<String> = emptyList(),
     val lastEvaluationResult: EvaluationResult? = null,
+    val updatedAtEpochMillis: Long? = null,
+)
+
+/** Metadata needed to decide whether an unfinished interaction supersedes stale feedback. */
+data class ActivityInteractionDraftState(
+    val draftType: String,
+    val stateJson: String,
+    val lastEvaluationResult: String?,
+    val updatedAtEpochMillis: Long,
 )
 
 data class ReviewDraftState(

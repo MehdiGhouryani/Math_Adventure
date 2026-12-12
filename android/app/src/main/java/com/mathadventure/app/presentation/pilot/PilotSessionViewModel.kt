@@ -138,8 +138,24 @@ class PilotSessionViewModel(
                                 current.latestSession?.activeActivityIndex == session?.activeActivityIndex
                             val observedTask = session?.activeActivityIndex?.let(current.activities::getOrNull)
                             val attempt = observation.latestAttempt
-                            val restoredFeedback = if (observedTask != null && attempt != null) {
-                                FeedbackEngine.create(observedTask, attempt)
+                            val newestDraftTimestamp = listOfNotNull(
+                                observation.countSequenceDraft.updatedAtEpochMillis,
+                                observation.activityDraftUpdatedAtEpochMillis,
+                            ).maxOrNull()
+                            val attemptSupersededByRetry = attempt != null &&
+                                newestDraftTimestamp != null &&
+                                newestDraftTimestamp > attempt.submittedAtEpochMillis &&
+                                observation.activityDraftLastEvaluationResult == null
+                            val retryAlreadyStarted = isSameActivity &&
+                                current.currentEvaluation == null &&
+                                current.interactionStatus in setOf(
+                                    ActivityInteractionStatus.RETRY_AVAILABLE,
+                                    ActivityInteractionStatus.IN_PROGRESS,
+                                )
+                            val ignorePreviousAttempt = attemptSupersededByRetry || retryAlreadyStarted
+                            val activeAttempt = attempt?.takeUnless { ignorePreviousAttempt }
+                            val restoredFeedback = if (observedTask != null && activeAttempt != null) {
+                                FeedbackEngine.create(observedTask, activeAttempt)
                             } else null
                             current.copy(
                                 latestSession = session,
@@ -147,19 +163,27 @@ class PilotSessionViewModel(
                                 completedActivityIds = observation.completedActivityIds,
                                 currentTappedIds = observation.countSequenceDraft.selectedObjectIds,
                                 currentInteractionDraftJson = observation.interactionDraftJson,
-                                currentFeedback = restoredFeedback ?: if (isSameActivity) current.currentFeedback else null,
+                                currentFeedback = if (ignorePreviousAttempt) null
+                                    else restoredFeedback ?: if (isSameActivity) current.currentFeedback else null,
                                 currentHint = if (isSameActivity) current.currentHint else session?.lastHintTextFa,
-                                currentEvaluation = attempt?.result
-                                    ?: observation.countSequenceDraft.lastEvaluationResult
-                                    ?: if (isSameActivity) current.currentEvaluation else null,
-                                isCurrentCorrect = attempt?.result == EvaluationResult.CORRECT
-                                    || (attempt == null && isSameActivity && current.isCurrentCorrect),
-                                interactionStatus = when (attempt?.result) {
+                                currentEvaluation = activeAttempt?.result
+                                    ?: if (ignorePreviousAttempt) null
+                                    else observation.countSequenceDraft.lastEvaluationResult
+                                        ?: if (isSameActivity) current.currentEvaluation else null,
+                                isCurrentCorrect = activeAttempt?.result == EvaluationResult.CORRECT
+                                    || (activeAttempt == null && !ignorePreviousAttempt && isSameActivity && current.isCurrentCorrect),
+                                interactionStatus = when (activeAttempt?.result) {
                                     EvaluationResult.CORRECT -> ActivityInteractionStatus.COMPLETED
                                     EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
-                                    else -> if (!observation.interactionDraftJson.isNullOrBlank() || observation.countSequenceDraft.selectedObjectIds.isNotEmpty())
-                                        ActivityInteractionStatus.IN_PROGRESS
-                                    else if (isSameActivity) current.interactionStatus else ActivityInteractionStatus.INITIAL
+                                    else -> when {
+                                        retryAlreadyStarted -> current.interactionStatus
+                                        attemptSupersededByRetry && observation.countSequenceDraft.selectedObjectIds.isEmpty() &&
+                                            observation.interactionDraftJson.isNullOrBlank() -> ActivityInteractionStatus.RETRY_AVAILABLE
+                                        attemptSupersededByRetry || !observation.interactionDraftJson.isNullOrBlank() ||
+                                            observation.countSequenceDraft.selectedObjectIds.isNotEmpty() -> ActivityInteractionStatus.IN_PROGRESS
+                                        isSameActivity -> current.interactionStatus
+                                        else -> ActivityInteractionStatus.INITIAL
+                                    }
                                 },
                             )
                         }
@@ -194,9 +218,12 @@ class PilotSessionViewModel(
         val restoredAttempt = activeTask?.let { task ->
             withContext(Dispatchers.IO) { progressRepository.getLatestAttempt(session.sessionId, task.activityId) }
         }
-        val restoredFeedback = if (activeTask != null && restoredAttempt != null) {
-            FeedbackEngine.create(activeTask, restoredAttempt)
-        } else null
+        val restoredActivityDraft = activeTask?.let { task ->
+            withContext(Dispatchers.IO) { progressRepository.getActivityDraftState(session.sessionId, task.activityId) }
+        }
+        val restoredInteractionDraftJson = restoredActivityDraft
+            ?.takeIf { it.draftType == activeTask?.interactionDraftType() }
+            ?.stateJson
         val restoredTapSequenceIds = activeTask?.prompt?.tapSequenceObjectIds()
         val restoredDraft = if (restoredTapSequenceIds != null) {
             withContext(Dispatchers.IO) {
@@ -207,20 +234,39 @@ class PilotSessionViewModel(
                 )
             }
         } else CountSequenceDraftState()
+        val newestDraftTimestamp = listOfNotNull(
+            restoredDraft.updatedAtEpochMillis,
+            restoredActivityDraft?.updatedAtEpochMillis,
+        ).maxOrNull()
+        val restoredAttemptSupersededByRetry = restoredAttempt != null &&
+            newestDraftTimestamp != null &&
+            newestDraftTimestamp > restoredAttempt.submittedAtEpochMillis &&
+            restoredActivityDraft?.lastEvaluationResult == null
+        val activeAttempt = restoredAttempt?.takeUnless { restoredAttemptSupersededByRetry }
+        val restoredFeedback = if (activeTask != null && activeAttempt != null) {
+            FeedbackEngine.create(activeTask, activeAttempt)
+        } else null
         _uiState.update { current ->
             current.copy(
                 latestSession = session,
                 skillEvidence = if (current.latestSession?.sessionId == session.sessionId) current.skillEvidence else emptyMap(),
                 completedActivityIds = completedActivityIds,
                 currentTappedIds = restoredDraft.selectedObjectIds,
+                currentInteractionDraftJson = restoredInteractionDraftJson,
                 currentFeedback = restoredFeedback,
                 currentHint = session.lastHintTextFa,
-                currentEvaluation = restoredAttempt?.result ?: restoredDraft.lastEvaluationResult,
-                isCurrentCorrect = restoredAttempt?.result == EvaluationResult.CORRECT,
-                interactionStatus = when (restoredAttempt?.result) {
+                currentEvaluation = activeAttempt?.result ?: if (restoredAttemptSupersededByRetry) null else restoredDraft.lastEvaluationResult,
+                isCurrentCorrect = activeAttempt?.result == EvaluationResult.CORRECT,
+                interactionStatus = when (activeAttempt?.result) {
                     EvaluationResult.CORRECT -> ActivityInteractionStatus.COMPLETED
                     EvaluationResult.INCORRECT -> ActivityInteractionStatus.INCORRECT
-                    else -> if (restoredDraft.selectedObjectIds.isNotEmpty()) ActivityInteractionStatus.IN_PROGRESS else ActivityInteractionStatus.INITIAL
+                    else -> when {
+                        restoredAttemptSupersededByRetry && restoredDraft.selectedObjectIds.isEmpty() && restoredInteractionDraftJson.isNullOrBlank() ->
+                            ActivityInteractionStatus.RETRY_AVAILABLE
+                        restoredAttemptSupersededByRetry || restoredDraft.selectedObjectIds.isNotEmpty() || !restoredInteractionDraftJson.isNullOrBlank() ->
+                            ActivityInteractionStatus.IN_PROGRESS
+                        else -> ActivityInteractionStatus.INITIAL
+                    }
                 },
                 reviewActivityId = null,
                 reviewHintsUsed = 0,
@@ -653,7 +699,11 @@ class PilotSessionViewModel(
                         currentTappedIds = emptyList(),
                         currentFeedback = null,
                         currentEvaluation = null,
-                        interactionStatus = ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.Reset),
+                        interactionStatus = if (current.interactionStatus == ActivityInteractionStatus.RETRY_AVAILABLE) {
+                            ActivityInteractionStatus.RETRY_AVAILABLE
+                        } else {
+                            ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.Reset)
+                        },
                     )
                 }
                 runCatching {
@@ -671,7 +721,14 @@ class PilotSessionViewModel(
                             )
                         } else {
                             val session = current.latestSession ?: error("No active session")
-                            progressRepository.clearActivityDraft(session.sessionId, task.activityId)
+                            val validIds = task.prompt.tapSequenceObjectIds() ?: error("Count-sequence IDs are unavailable")
+                            progressRepository.saveCountSequenceDraft(
+                                sessionId = session.sessionId,
+                                activityIds = current.activities.map { it.activityId },
+                                activityId = task.activityId,
+                                selectedObjectIds = emptyList(),
+                                validObjectIds = validIds,
+                            )
                         }
                     }
                 }.onFailure { error ->
@@ -729,12 +786,70 @@ class PilotSessionViewModel(
     }
 
     fun clearCurrentFeedback() {
+        val current = _uiState.value
+        if (current.currentEvaluation != EvaluationResult.INCORRECT) return
         _uiState.update {
             it.copy(
                 currentFeedback = null,
                 currentEvaluation = null,
                 interactionStatus = ActivityInteractionStateMachine.transition(it.interactionStatus, ActivityInteractionEvent.Retry),
             )
+        }
+
+        // Persist the retry boundary with the existing draft row. This makes the dismissal
+        // survive Room observation and process recreation without adding a schema column.
+        if (current.isReviewMode) return
+        val task = current.currentActivity ?: return
+        val session = current.latestSession ?: return
+        val tapSequenceIds = task.prompt.tapSequenceObjectIds()
+        if (tapSequenceIds != null) {
+            viewModelScope.launch {
+                tapMutex.withLock {
+                    runCatching {
+                        withContext(Dispatchers.IO) {
+                            progressRepository.saveCountSequenceDraft(
+                                sessionId = session.sessionId,
+                                activityIds = current.activities.map { it.activityId },
+                                activityId = task.activityId,
+                                selectedObjectIds = current.currentTappedIds,
+                                validObjectIds = tapSequenceIds,
+                            )
+                        }
+                    }.onFailure { error ->
+                        _uiState.update { latest ->
+                            if (latest.currentActivity?.activityId == task.activityId) {
+                                latest.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
+                            } else latest
+                        }
+                    }
+                }
+            }
+        } else {
+            val draftType = task.interactionDraftType()
+            val compactState = current.currentInteractionDraftJson
+            if (draftType != null && !compactState.isNullOrBlank()) {
+                viewModelScope.launch {
+                    interactionDraftMutex.withLock {
+                        runCatching {
+                            withContext(Dispatchers.IO) {
+                                progressRepository.saveInteractionDraft(
+                                    sessionId = session.sessionId,
+                                    activityIds = current.activities.map { it.activityId },
+                                    activityId = task.activityId,
+                                    draftType = draftType,
+                                    compactState = compactState,
+                                )
+                            }
+                        }.onFailure { error ->
+                            _uiState.update { latest ->
+                                if (latest.currentActivity?.activityId == task.activityId) {
+                                    latest.copy(errorMessage = error.message ?: "ذخیرهٔ شروع دوباره انجام نشد.")
+                                } else latest
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
