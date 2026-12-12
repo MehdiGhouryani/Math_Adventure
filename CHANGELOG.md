@@ -1079,3 +1079,10 @@
 - Extended the existing Compose test to cover forward and backward paths, including one intermediate and one out-of-route stone.
 - Extended the existing symmetry preview test at 320dp to assert the horizontal-scroll hint, accessible scroll action, and a minimum 48dp cell target.
 - No answers, content IDs, evaluation, attempt, progress, or persistence contracts changed.
+## 2026-12-12 — Compact whole-pilot completion summary
+
+- Removed the last-lesson-only stage progress bar from the whole-pilot completion screen; the global LearningTrailCard is now the sole source of whole-path lesson/activity progress.
+- Reduced the completion header to a compact mascot, congratulatory message, and correct-answer count while preserving restart, review, and home actions with accessible touch heights.
+- Removed the final lesson's evidence narrative from the whole-pilot screen because it described only the subtraction/combine lesson, not the complete seven-lesson journey. Per-lesson completion still keeps its own evidence summary.
+- Added one Compose instrumentation test at 320dp, RTL, and 1.5x font scale. Expected instrumentation count is now 210.
+- No curriculum IDs, content, ordering, answer evaluation, attempts, progress, resume, or Room schema changed.
