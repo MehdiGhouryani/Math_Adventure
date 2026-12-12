@@ -1018,3 +1018,9 @@
 - Every branch now checks its feedback kind and a branch-specific strategy fragment; the test summary reports 22 covered prompt strategies.
 - Preserved the exact 204-test instrumentation count by extending the existing JUnit test rather than adding a new test method.
 - Updated the feedback policy and quality matrix to reflect the complete branch coverage. Runtime behavior and learner data remain unchanged.
+
+## 2026-12-12 — Guard FeedbackEngine branch/test parity
+
+- Extended validate_android_foundation.py to compare all ActivityPrompt branches in FeedbackEngine with the regression test inventory.
+- CI now fails if a feedback branch is added without a corresponding test; the current expected inventory is 22 prompt branches.
+- Runtime behavior, Pilot Pack, persistence and the 204 instrumentation-test count remain unchanged.

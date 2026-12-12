@@ -571,3 +571,10 @@
 - متن بازخورد تألیفی، Retry برای پاسخ نادرست، موفقیت بدون Retry و وضعیت‌های گذرای incomplete/invalid همچنان در همان آزمون کنترل می‌شوند.
 - هیچ تغییر Runtime، Pilot Pack، Answer Evaluation، Room، Progress یا Resume انجام نشده است؛ فقط تست دامنه و اسناد کیفیت به‌روزرسانی شدند.
 - اجرای Gradle/CI روی Commit جدید لازم است؛ تا آن زمان این پوشش Source-level است و PASS جدید ادعا نمی‌شود.
+
+## 38. جلوگیری از برگشت شکاف پوشش Feedback Engine — ۱۲ دسامبر ۲۰۲۶
+
+- Static validator اکنون مجموعهٔ شاخه‌های واقعی `is ActivityPrompt.*` در `FeedbackEngine` را استخراج و با Promptهای استفاده‌شده در `FeedbackEngineTest` مقایسه می‌کند.
+- هر ۲۲ شاخه باید در تست دامنه حضور داشته باشند؛ افزودن شاخهٔ جدید بدون به‌روزرسانی تست و inventory قرارداد، CI را متوقف می‌کند.
+- دو مدل کمکی `LengthSortItem` و `NumberColumnItem` از شمارش Prompt branchها کنار گذاشته می‌شوند.
+- این گارد فقط قرارداد QA است؛ منطق Runtime و محتوای کودک تغییر نمی‌کند.
