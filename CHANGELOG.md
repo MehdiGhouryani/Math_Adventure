@@ -1059,3 +1059,5 @@
 
 
 - Added an internal QA preview for the page-30 story-joining Candidate, tightened the manipulation completion gate after undo/reset, and kept the candidate outside the active Pilot Pack. Added RTL/narrow-screen instrumentation coverage.
+
+- Added a distinct QA preview for the four-slot Section 1 leaf/star pattern-build Candidate, including the heart distractor, two hints, undo/reset and RTL/narrow-screen instrumentation coverage.

@@ -97,6 +97,7 @@ internal object AppRoute {
     const val COMBINED_TALLY_VERTICAL_SLICE = "combined-tally-page30-preview"
     const val PATTERN_UNIT_VERTICAL_SLICE = "pattern-unit-page34-preview"
     const val STORY_MANIPULATION_VERTICAL_SLICE = "story-manipulation-page30-preview"
+    const val PATTERN_BUILD_VERTICAL_SLICE = "pattern-build-section01-pages04-05-preview"
     const val WORLD2_COMBINE_VERTICAL_SLICE = "world2-combine-section06-preview"
     const val WORLD2_REMOVE_VERTICAL_SLICE = "world2-remove-section06-preview"
     const val WORLD2_REPEAT_PATTERN_VERTICAL_SLICE = "world2-repeat-pattern-section06-preview"
@@ -315,6 +316,9 @@ internal fun MathAdventureNavigation() {
         }
         composable(AppRoute.STORY_MANIPULATION_VERTICAL_SLICE) {
             StoryManipulationVerticalSliceScreen(onExit = { navController.popBackStack() })
+        }
+        composable(AppRoute.PATTERN_BUILD_VERTICAL_SLICE) {
+            PatternBuildVerticalSliceScreen(onExit = { navController.popBackStack() })
         }
         composable(AppRoute.WORLD2_COMBINE_VERTICAL_SLICE) {
             World2CombineVerticalSliceScreen(onExit = { navController.popBackStack() })

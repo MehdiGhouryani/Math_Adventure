@@ -681,3 +681,12 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 - Added one end-to-end Compose instrumentation test at 320dp, RTL and 1.25 font scale. It covers both hints, individual token movement, the closed gate, undo/reset, incorrect story feedback and correction.
 - The preview route is registered for internal QA only and is not linked from learner-facing navigation. Candidate ID, PRO-001 evidence scope, page-30 source trace, Pilot Pack, Room v5, Progress and Resume remain unchanged.
 - Instrumentation exact-count guard increases from 204 to 205 for the one new test. Android/Emulator CI on this commit remains the release gate; no PASS is claimed before those runs complete.
+
+
+## QA preview for Section 1 pages 4-5 — four-slot repeating-unit construction
+
+- Added a separate preview for Candidate `g1-pattern-build-foundation-a1`; it is not the three-slot page-34 review Candidate `g1-combine-remove-pattern-unit-review-a1`.
+- The preview uses the production `ActivityPrompt.ContinuePattern` renderer path, displays the leaf/star repeating unit, and asks the learner to fill four ordered slots from four matching pieces plus one heart distractor.
+- Added two optional hints, exact sequence evaluation, incorrect feedback, Undo and Reset. The Compose test covers an incorrect grouped order, reset, partial Undo, the correct two-cycle sequence, RTL, 320dp width and 1.25 font scale.
+- The route is internal QA-only; the Candidate remains outside the active Pilot Pack and does not create Attempts, Skill Evidence, Progress or Room writes. Source trace remains printed pages 4-5 and skill scope remains PAT-001.
+- Instrumentation exact-count guard increases from 205 to 206 for the one new test. Build and Emulator CI remain the acceptance gate.
