@@ -10,8 +10,9 @@
 |---|---|
 | Contracts روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925255). |
 | Android main روی HEAD قبلی `dcdf41d...` | **PASS**؛ [Run 48925925247](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48925925247)؛ JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق. |
-| Contracts روی تست Feedback Engine `b203aaa...` | **PASS**؛ [Run 48927450436](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450436). Contracts روی HEAD فعلی `f0037d4...` [Run 48927700411](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700411) در حال اجراست. |
+| Contracts روی تست Feedback Engine `b203aaa...` | **PASS**؛ [Run 48927450436](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450436). Contracts روی HEAD کد `f0037d4...` [Run 48927700411](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700411) **PASS** شد. |
 | Android main روی commit تست `b203aaa...` | **PASS**؛ [Run 48927450414](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927450414)؛ Domain JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق؛ Emulator در حال آماده‌سازی APK تست است. |
+| Android main روی HEAD کد `f0037d4...` | **PASS**؛ [Run 48927700431](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48927700431)؛ Domain JUnit، Lint، Compose test compile، Debug/Release APK، SHA-256، upload و Room KSP موفق؛ Emulator در حال نصب پکیج‌هاست. |
 | Emulator روی SHAهای قبلی اصلاح UX | [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) و [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) در حال اجرای instrumentation؛ نتیجهٔ نهایی هنوز در دسترس نیست. |
 
 ## تکمیل پوشش Feedback Engine — ۱۲ دسامبر ۲۰۲۶
