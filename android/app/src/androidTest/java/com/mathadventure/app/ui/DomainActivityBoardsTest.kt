@@ -1454,7 +1454,7 @@ class DomainActivityBoardsTest {
                         NumberPathBoard(
                             shownNumber = 3,
                             relationLabel = "بزرگ‌تر از",
-                            answerOptions = listOf(1, 2, 3, 4),
+                            answerOptions = listOf(1, 2, 3, 4, 5),
                             enabled = true,
                             onSelect = { selected = it },
                         )
@@ -1462,12 +1462,20 @@ class DomainActivityBoardsTest {
                 }
             }
         }
-        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+        composeRule.onNodeWithContentDescription("عدد ۵ روی مسیر")
             .assertExists()
             .assertHeightIsAtLeast(58.dp)
             .performClick()
-        composeRule.onNodeWithText("ردپای باغچه تا عدد ۳ روشن شده است.").assertExists()
-        composeRule.runOnIdle { assertEquals(3, selected) }
+        composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
+            .assert(hasStateDescription("عدد راهنما"))
+        composeRule.onNodeWithContentDescription("عدد ۴ روی مسیر")
+            .assert(hasStateDescription("ردپای مسیر روشن است"))
+        composeRule.onNodeWithContentDescription("عدد ۲ روی مسیر")
+            .assert(hasStateDescription("برای رفتن به این سنگ لمس کن"))
+        composeRule.onNodeWithContentDescription("عدد ۵ روی مسیر")
+            .assert(hasStateDescription("نشانگر روی این سنگ است؛ انتخاب‌شده"))
+        composeRule.onNodeWithText("ردپای باغچه تا عدد ۵ روشن شده است.").assertExists()
+        composeRule.runOnIdle { assertEquals(5, selected) }
     }
 
     @Test
