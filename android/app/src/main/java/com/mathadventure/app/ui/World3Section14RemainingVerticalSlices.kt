@@ -353,6 +353,7 @@ private fun Section14NumericVerticalSliceScreen(
                     interactionDraft = draft,
                     onInteractionDraftChanged = { value -> draft = value; answer = -1 },
                     visualFirst = stageIndex == 3,
+                    activityId = current.activityId,
                 )
                 when {
                     answeredCorrectly -> {
