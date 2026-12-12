@@ -586,7 +586,7 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithContentDescription(
-            "مسیر یادگیری؛ گام ۳ از ۴: بازنمایی دیداری؛ بازی ۱ از ۱؛ راهنمایی؛ بدون امتیاز",
+            "مسیر یادگیری؛ گام ۳ از ۴: بازنمایی دیداری؛ بازی ۲ از ۲؛ راهنمایی؛ بدون امتیاز",
         ).assertExists()
         composeRule.onNodeWithText("بازی ۲ از ۲ در این گام").assertExists()
 
