@@ -97,6 +97,7 @@ class StoryManipulationVerticalSliceScreenTest {
 
     private fun moveToSharedTray(description: String) {
         composeRule.onNodeWithContentDescription(description).performScrollTo().performClick()
+        composeRule.onAllNodesWithText("گروه دیگر").assertCountEquals(0)
         composeRule.onAllNodesWithText("سینی مشترک")[0].performScrollTo().performClick()
     }
 }

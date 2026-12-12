@@ -101,7 +101,7 @@ def main() -> None:
         "LayoutDirection.Rtl",
         "fontScale = 1.25f",
         "width(320.dp)",
-        "assertDoesNotExist()",
+        "assertCountEquals(0)",
         "moveToSharedTray(",
         "بازگردانی",
         "بازنشانی",
