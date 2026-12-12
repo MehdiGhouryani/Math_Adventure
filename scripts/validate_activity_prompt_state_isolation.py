@@ -70,8 +70,8 @@ def main() -> None:
             fail("missing late-loaded Room draft restoration regression: " + token)
     if "restoredSelections.indexOfFirst { it == null }" not in story_board:
         fail("story board must resume at the first unfilled frame")
-    if "EXPECTED_TEST_COUNT=211" not in runner:
-        fail("emulator runner must expect all four late-draft restoration regressions")
+    if "EXPECTED_TEST_COUNT=212" not in runner:
+        fail("emulator runner must expect all five interaction-state regression additions")
 
     print("PASS: ActivityPromptRenderer state is scoped to ActivityTask identity")
 
