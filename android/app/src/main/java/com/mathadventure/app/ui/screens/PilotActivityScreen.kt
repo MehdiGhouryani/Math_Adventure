@@ -326,22 +326,23 @@ internal fun PilotActivityScreen(
                         border = BorderStroke(1.dp, AdventurePalette.border),
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                     ) {
-                        ActivityPromptRenderer(
-                            prompt = task.prompt,
-                            currentTappedIds = state.currentTappedIds,
-                            isCurrentCorrect = state.isCurrentCorrect,
-                            isInputEnabled = true,
-                            onTapObject = onTapObject,
-                            onSubmitNumber = onSubmitNumber,
-                            onSubmitChoice = onSubmitChoice,
-                            onResetCount = onResetCount,
-                            onUndoCount = onUndoCount,
-                            interactionDraft = state.currentInteractionDraftJson,
-                            onInteractionDraftChanged = onSaveInteractionDraft,
-                            visualFirst = isVisualFirstStage,
-                            onSubmitTrace = onSubmitTrace,
-                            activityId = task.activityId,
-                        )
+                        ActivityPromptStateScope(task.activityId) {
+                            ActivityPromptRenderer(
+                                prompt = task.prompt,
+                                currentTappedIds = state.currentTappedIds,
+                                isCurrentCorrect = state.isCurrentCorrect,
+                                isInputEnabled = true,
+                                onTapObject = onTapObject,
+                                onSubmitNumber = onSubmitNumber,
+                                onSubmitChoice = onSubmitChoice,
+                                onResetCount = onResetCount,
+                                onUndoCount = onUndoCount,
+                                interactionDraft = state.currentInteractionDraftJson,
+                                onInteractionDraftChanged = onSaveInteractionDraft,
+                                visualFirst = isVisualFirstStage,
+                                onSubmitTrace = onSubmitTrace,
+                            )
+                        }
                     }
                 }
             }
