@@ -158,6 +158,7 @@ private fun NumberBondsActivityStage(
         interactionDraft = draft,
         onInteractionDraftChanged = onDraftChanged,
         visualFirst = visualFirst,
+        activityId = task.activityId,
     )
     if (answer == task.expected) FeedbackNotice("درست است؛ همهٔ جفت‌ها از صفر تا عدد هدف و به ترتیب ثبت شدند.", success = true)
     else if (answer != null) FeedbackNotice("ردیفی جا افتاده یا جابه‌جا شده است؛ از صفر شروع کن و هر بار یک مهره منتقل کن.", success = false)
