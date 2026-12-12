@@ -722,9 +722,9 @@ Math Adventure باید یک تجربهٔ بومی، کودک‌فهم و باز
 
 ## 46. جداسازی وضعیت محلی بردها بر اساس Activity ID — ۱۲ دسامبر ۲۰۲۶
 
-- ActivityPromptRenderer اکنون تمام stateهای محلی Compose درخت برد را زیر یک key(activityId) قرار می‌دهد؛ stateful rendererها دیگر صرفاً به برابری متن سؤال/پارامترهای Prompt برای هویت صفحه متکی نیستند.
+- یک ActivityPromptStateScope پیرامون ActivityPromptRenderer قرار می‌گیرد و زیر key(activityId) تمام stateهای محلی Compose درخت برد را scope می‌کند؛ stateful rendererها دیگر صرفاً به برابری متن سؤال/پارامترهای Prompt برای هویت صفحه متکی نیستند.
 - این اصلاح از انتقال ناخواستهٔ انتخاب‌ها/گام‌های محلی یک فعالیت به فعالیت بعدی با Prompt مشابه جلوگیری می‌کند؛ برای نمونه، NumberBondsBoard با تغییر Activity ID و پاک‌شدن Draft به حالت شروع همان فعالیت برمی‌گردد.
-- Activity ID به‌صورت پارامتر اختیاری به Renderer افزوده شده تا call siteهای تست/نمایش مستقل سازگار بمانند؛ Pilot Activity همیشه شناسهٔ واقعی فعالیت جاری را می‌فرستد.
+- امضای ActivityPromptRenderer تغییر نکرده است؛ Pilot Activity و همهٔ vertical-slice previewهای دارای Activity ID، Renderer را با ActivityPromptStateScope و شناسهٔ واقعی همان فعالیت فراخوانی می‌کنند.
 - Draftهای ذخیره‌شدهٔ همان Activity همچنان از ViewModel/Repository بازسازی می‌شوند؛ کلید جدید فقط مرز state بین دو Activity را مشخص می‌کند و persistence را جایگزین نمی‌کند.
 - تست Compose موجود NumberBondsBoardTest گسترش یافت: پس از تکمیل یک برد، همان Prompt با Activity ID جدید و Draft خالی باید از ردیف نخست شروع شود. تعداد متدهای تست افزایش نیافت.
 - Contracts و Android CI برای تغییرات فعلی دوباره در حال اجرا هستند؛ تا پایان build و instrumentation روی HEAD نهایی، PASS جدید ادعا نمی‌شود.
