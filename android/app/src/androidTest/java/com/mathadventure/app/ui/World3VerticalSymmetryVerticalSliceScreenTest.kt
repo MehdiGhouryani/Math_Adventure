@@ -43,7 +43,7 @@ class World3VerticalSymmetryVerticalSliceScreenTest {
         composeRule.onNodeWithText("مرحلهٔ ۳ از ۷").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("محور تقارن").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۳").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۵")
+        composeRule.onNodeWithContentDescription("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۷")
             .performScrollTo().assertIsDisplayed()
     }
 
