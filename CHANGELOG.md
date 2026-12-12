@@ -978,3 +978,23 @@
 ### Verification status
 - Contracts [Run 48912109618](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109618) **PASS** on SHA `ee90e9b5f1418ca822f1dae879406e581bd0318e`.
 - Android [Run 48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670) is still in progress; no Emulator PASS is claimed.
+
+## 2026-12-12 — Nested-scroll cleanup and 48dp green-grid targets
+
+### Changed
+- Replaced the fixed-count CountSequence nested LazyVerticalGrid with a two-column FlowRow so the lesson scaffold owns vertical scrolling and leaf taps remain reachable.
+- Updated existing page-83 and page-98 Compose tests to bring the outer lesson to the symmetry board before horizontal cell interaction.
+- Kept page-90 green-grid visual cells compact at 29x35dp while expanding their semantic/click target to 48x48dp.
+- Extended the existing green-grid test to a 320dp viewport, scroll clipped columns into view, and assert both minimum target dimensions.
+- Added a static page-90 contract requiring the 48dp hit target.
+
+### Preserved
+- Instrumentation remains exactly 204 tests; existing tests were extended, not added or removed.
+- Page-90 Candidate and StageMap remain Draft and are not in the active Pilot Pack.
+- Pilot Pack v0.37, 7 lessons, 41 active Activities, 49 stages, Room v5, Progress, Resume and answer evaluation are unchanged.
+
+### Verification status
+- Contracts [Run 48923063677](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063677) **PASS** on SHA `78d853e...`.
+- Android main [Run 48923063620](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923063620) **PASS** on SHA `78d853e...`: Lint, Android test compilation, debug/release APKs, SHA-256, upload and Room KSP succeeded; Emulator instrumentation is still running.
+- Contracts [Run 48923732592](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732592) **PASS** on SHA `0b1efb4...`; Android [Run 48923732514](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48923732514) has passed Domain JUnit and Lint; compile/APK remains in progress.
+- The earlier Emulator run [48912109670](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48912109670) had five UI failures before the nested-scroll fix; no new Emulator PASS is claimed yet.
