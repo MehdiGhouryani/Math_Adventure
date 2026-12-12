@@ -2697,7 +2697,7 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithText("کدام عدد یکی قبل از ۴ است؟").assertExists()
+        composeRule.onAllNodesWithText("کدام عدد یکی قبل از ۴ است؟").assertCountEquals(1)
         composeRule.onNodeWithContentDescription("عدد ۳ روی مسیر")
             .assertExists()
             .assertHeightIsAtLeast(48.dp)

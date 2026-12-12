@@ -500,8 +500,7 @@ internal fun ActivityPromptRenderer(
             }
             is ActivityPrompt.NumberNeighbor -> {
                 val relationText = if (prompt.relation == NumberRelation.BEFORE) "یکی قبل از" else "یکی بعد از"
-                if (visualFirst) PromptVisualCue(PromptCueKind.PATH, "${relationText} ${prompt.shownNumber.toPersianDigits()}؟", "کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟")
-                else Text("کدام عدد $relationText ${prompt.shownNumber.toPersianDigits()} است؟", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark, textAlign = TextAlign.Center)
+                // NumberPathBoard owns the child-facing cue and question; do not render a second prompt above it.
                 NumberPathBoard(
                     shownNumber = prompt.shownNumber,
                     relationLabel = relationText,
