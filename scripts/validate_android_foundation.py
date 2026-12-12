@@ -227,8 +227,8 @@ if "feedbackEngineLegacyChecks()" not in read("android/app/src/test/java/com/mat
 feedback_junit = read("android/app/src/test/java/com/mathadventure/app/core/learning/FeedbackEngineTest.kt")
 if feedback_junit.count("@Test") < 1:
     raise SystemExit("FAIL: Feedback Engine JUnit test is missing")
-feedback_branch_types = set(re.findall(r"is ActivityPrompt\\.([A-Za-z0-9_]+)", feedback_engine))
-feedback_test_types = set(re.findall(r"ActivityPrompt\\.([A-Za-z0-9_]+)", feedback_junit))
+feedback_branch_types = set(re.findall(r"is ActivityPrompt\.([A-Za-z0-9_]+)", feedback_engine))
+feedback_test_types = set(re.findall(r"ActivityPrompt\.([A-Za-z0-9_]+)", feedback_junit))
 feedback_test_types -= {"LengthSortItem", "NumberColumnItem"}
 if len(feedback_branch_types) != 22:
     raise SystemExit(
