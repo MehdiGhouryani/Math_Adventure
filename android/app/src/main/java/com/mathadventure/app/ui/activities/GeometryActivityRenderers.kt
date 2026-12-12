@@ -75,7 +75,7 @@ internal fun SymmetryBoard(
     val given = givenCells.toSet()
     val selected = selectedCellIds.toSet()
     val axisIsVertical = axisOrientation == "vertical"
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+    Box(modifier = Modifier.fillMaxWidth()) {
         // Keep every cell at the 48dp accessibility minimum; the board pans on narrow screens.
         val cellGap = 1.dp
         val cellWidth = 48.dp
