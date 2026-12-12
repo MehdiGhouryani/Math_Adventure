@@ -400,6 +400,12 @@ if "ForeignKey" in review_attempt_entity or "ForeignKey" in review_draft_entity:
 for token in ("recordReviewAttempt", "saveReviewDraft", "getReviewDraft", "getReviewAttemptCount"):
     if token not in repository:
         raise SystemExit(f"FAIL: independent review repository is missing {token}")
+review_repository = read("android/app/src/main/java/com/mathadventure/app/data/progress/PilotReviewRepository.kt")
+for token in ("updatedAtEpochMillis = timestamp", "hasUnresolvedIncorrectAttempt", "lastEvaluationResult = null"):
+    if token not in review_repository:
+        raise SystemExit(f"FAIL: review retry persistence is missing {token}")
+if "retryStartedAfterPreviousAttempt" not in view_model or "draft.updatedAtEpochMillis > previousAttempt.submittedAtEpochMillis" not in view_model:
+    raise SystemExit("FAIL: review feedback restoration must honor a newer retry draft")
 for token in ("saveInteractionDraft", "observeInteractionDraft", "saveReviewInteractionDraft", "DRAFT_TYPE_PAIRING", "DRAFT_TYPE_DATA_GRID", "DRAFT_TYPE_COMBINE", "DRAFT_TYPE_REMOVE", "DRAFT_TYPE_SHAPE_FEATURES", "DRAFT_TYPE_CATEGORY_SORT", "DRAFT_TYPE_NUMBER_TRACE"):
     if token not in repository:
         raise SystemExit(f"FAIL: interactive Draft persistence is missing {token}")

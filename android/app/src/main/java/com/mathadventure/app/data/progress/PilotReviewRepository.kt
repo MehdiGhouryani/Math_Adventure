@@ -181,7 +181,12 @@ internal class PilotReviewRepository(
         val responseJson = response.toJson().toString()
         require(responseJson.length <= ProgressDraftContract.MAX_JSON_LENGTH) { "Review response is too large" }
         val previousAttempt = dao.getLatestReviewAttempt(packId, contentReleaseId, task.activityId)
-        val timestamp = maxOf(now(), (previousAttempt?.submittedAtEpochMillis ?: 0L) + 1L)
+        val existingDraft = dao.getReviewDraft(packId, contentReleaseId, task.activityId)
+        val timestamp = maxOf(
+            now(),
+            (previousAttempt?.submittedAtEpochMillis ?: 0L) + 1L,
+            (existingDraft?.updatedAtEpochMillis ?: 0L) + 1L,
+        )
         dao.insertReviewAttempt(
             ReviewAttemptEntity(
                 attemptId = newId(),
@@ -199,7 +204,6 @@ internal class PilotReviewRepository(
             dao.deleteReviewDraft(packId, contentReleaseId, task.activityId)
         } else {
             val selected = orderedResponse?.values.orEmpty()
-            val existingDraft = dao.getReviewDraft(packId, contentReleaseId, task.activityId)
             val existingInteraction = existingDraft?.takeIf { it.draftType in ProgressDraftContract.INTERACTION_DRAFT_TYPES }
             dao.upsertReviewDraft(
                 ReviewDraftEntity(
