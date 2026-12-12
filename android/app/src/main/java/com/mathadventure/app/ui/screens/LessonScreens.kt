@@ -83,7 +83,6 @@ import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
 import com.mathadventure.app.ui.components.PlayfulErrorState
 import com.mathadventure.app.ui.components.PlayfulLoadingState
-import com.mathadventure.app.ui.components.WorldStageProgressBar
 import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
 
@@ -420,59 +419,108 @@ internal fun CompletionScreen(
     onReview: () -> Unit,
     onHome: () -> Unit,
 ) {
+    var evidenceExpanded by rememberSaveable(learningTrail.lessons.map { it.lessonId }) {
+        mutableStateOf(false)
+    }
     Scaffold(containerColor = AdventurePalette.cream) { insets ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(insets).padding(20.dp).verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxSize()
+                .padding(insets)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            AnimatedMascotView(
-                mood = MascotMood.CELEBRATE,
-                descriptionFa = "راهنمای قطب‌نما از پایان مسیر شاد است",
-                modifier = Modifier.size(164.dp),
-            )
-            WorldStageProgressBar(
-                stages = stages,
-                activities = activities,
-                completedActivityIds = completedActivityIds,
-                currentStageId = stages.lastOrNull()?.stageId,
-                isReview = false,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "آفرین! مسیر نمونه را به پایان رساندی.",
-                style = MaterialTheme.typography.headlineSmall,
-                color = AdventurePalette.tealDark,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(8.dp))
-            Surface(color = AdventurePalette.surface, shape = RoundedCornerShape(20.dp), border = BorderStroke(1.dp, AdventurePalette.border)) {
-                Text(
-                    "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} بازی را درست انجام دادی.",
-                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 13.dp),
-                    textAlign = TextAlign.Center,
-                    color = AdventurePalette.ink,
-                    style = MaterialTheme.typography.bodyLarge,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                AnimatedMascotView(
+                    mood = MascotMood.CELEBRATE,
+                    descriptionFa = "راهنمای قطب‌نما از پایان مسیر شاد است",
+                    modifier = Modifier.size(88.dp),
                 )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Text(
+                        "آفرین! مسیر نمونه را به پایان رساندی.",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = AdventurePalette.tealDark,
+                    )
+                    Text(
+                        "${correctCount.toPersianDigits()} از ${activityCount.toPersianDigits()} بازی را درست انجام دادی.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AdventurePalette.ink,
+                    )
+                }
             }
-            if (evidenceNarrative.isNotBlank()) {
-                Text(evidenceNarrative, style = MaterialTheme.typography.bodyMedium, color = AdventurePalette.ink, textAlign = TextAlign.Center)
-            }
-            Spacer(Modifier.height(14.dp))
             LearningTrailCard(learningTrail, compact = true)
-            Spacer(Modifier.height(20.dp))
+            if (evidenceNarrative.isNotBlank()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
+                    colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(1.dp, AdventurePalette.border),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                "داستان مسیرت",
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = AdventurePalette.tealDark,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            TextButton(
+                                onClick = { evidenceExpanded = !evidenceExpanded },
+                                modifier = Modifier.heightIn(min = 48.dp).semantics {
+                                    contentDescription = if (evidenceExpanded) "بستن توضیح مسیر" else "نمایش توضیح مسیر"
+                                    stateDescription = if (evidenceExpanded) "توضیح مسیر باز است" else "توضیح مسیر بسته است"
+                                },
+                            ) {
+                                Text(if (evidenceExpanded) "کمتر" else "بیشتر")
+                            }
+                        }
+                        if (evidenceExpanded) {
+                            Text(
+                                evidenceNarrative,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AdventurePalette.ink,
+                            )
+                        }
+                    }
+                }
+            }
             Tactile3DButton(
                 labelFa = "شروع دوباره از ابتدا",
                 onClick = onRestart,
                 modifier = Modifier.fillMaxWidth(),
             )
-            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(18.dp)) {
+            OutlinedButton(
+                onClick = onReview,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(18.dp),
+            ) {
                 Text("انتخاب یک بازی برای مرور")
             }
-            TextButton(onClick = onHome, modifier = Modifier.height(48.dp)) { Text("بازگشت به خانه") }
-            Spacer(Modifier.height(8.dp))
+            TextButton(
+                onClick = onHome,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("بازگشت به خانه")
+            }
             Text(
                 "این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد.",
+                modifier = Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 color = AdventurePalette.muted,
