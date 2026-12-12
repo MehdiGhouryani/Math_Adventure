@@ -968,3 +968,14 @@ Pilot Pack، Activityهای فعال، Room v5، Progress، Resume و Release ه
 - این برگه به Manifest، Asset/Component Plan، README بخش ۱۶ و نمایهٔ Curriculum افزوده شد. مستقل و Draft است و شکل صفحهٔ کتاب را بازسازی نمی‌کند.
 - Slice مستقل p109-B (جدول شگفت‌انگیز ۹×۹) هنوز بدون قانون/پاسخ‌نامه باقی است؛ قانون و ناحیه‌بندی باید از PDF رسمی و راهنمای معلم استخراج شود و Sudoku متعارف فرض نمی‌شود.
 - هیچ Activity، StageMap، Android Runtime، Renderer، Attempt، Progress، Room v5، Pilot Pack یا Release در این مرحله تغییر نکرده است.
+
+## Snapshot مرحله‌های چندفعالیتی — ۱۲ دسامبر ۲۰۲۶
+
+**HEAD کد در این Snapshot:** `a044a70e39da0fd03cd3645ca40dd4085ecc1d08`.
+- نوار پیشرفت فقط در Stageهای دارای بیش از یک Activity، جایگاه جاری «بازی x از y در این گام» را نمایش می‌دهد؛ مرحله‌های تک‌فعالیتی بدون تغییرند.
+- تست موجود در ۳۲۰dp، RTL، Font Scale ۱٫۵ و Reduce Motion دو فعالیت هم‌مرحله و موقعیت دوم را بررسی می‌کند.
+- تست این تغییر روی HEAD فعلی در صف اجراست: [Android 48983755597](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983755597)، [Contracts 48983755839](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48983755839).
+- Build قبلی روی Commit `4418d39...`، Domain JUnit، Lint، کامپایل تست‌های Android و ساخت APKهای Debug/Release را PASS کرد؛ این نتیجه برای تغییر جدید تضمین نیست.
+- Emulator روی HEAD فعلی هنوز PASS نشده است؛ PR #3 همچنان Draft و بدون Merge به main است.
+
+---

@@ -1086,3 +1086,9 @@
 - Removed the final lesson's evidence narrative from the whole-pilot screen because it described only the subtraction/combine lesson, not the complete seven-lesson journey. Per-lesson completion still keeps its own evidence summary.
 - Added one Compose instrumentation test at 320dp, RTL, and 1.5x font scale. Expected instrumentation count is now 210.
 - No curriculum IDs, content, ordering, answer evaluation, attempts, progress, resume, or Room schema changed.
+## 2026-12-12 — Visible activity position within multi-activity stages
+
+- The seven-stage progress bar now shows a compact “game x of y in this step” label only when the current stage contains multiple activities; single-activity stages remain unchanged.
+- This makes the separate tasks in multi-activity stages easier to follow without inferring which task is primary or complementary from ordering.
+- Expanded the existing progress-bar Compose test for two activities in one stage, asserting the second activity at 320dp, RTL, 1.5x font scale, and reduced motion.
+- No content IDs, ordering, answers, skill evidence, attempts, progress, or persistence changed.
