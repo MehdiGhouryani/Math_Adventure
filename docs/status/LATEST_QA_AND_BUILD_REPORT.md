@@ -2,11 +2,11 @@
 
 ## Snapshot اصلاحات تکمیلی — ۱۲ دسامبر ۲۰۲۶
 
-**کد بررسی‌شده در این Snapshot:** `21773345c761de85bb8019a90f3810375b2c29d6`؛ گزارش QA و مستندات نیز در همین شاخه ثبت می‌شوند.
+**کد بررسی‌شده در این Snapshot:** `2cf37079b31fd7d238791a06eacefde87a2f054c`؛ گزارش QA و مستندات نیز در همین شاخه ثبت می‌شوند.
 - NumberPath: ردپا فقط سنگ‌های بین نقطهٔ شروع و مقصد انتخاب‌شده را روشن می‌کند؛ تست Compose مسیر رو به جلو و عقب را بررسی می‌کند.
 - Symmetry: تست ۳۲۰dp راهنمای پیمایش افقی، Scroll action دسترس‌پذیر و هدف لمسی حداقل ۴۸dp را assert می‌کند.
-- Contracts برای `d706a75...` **PASS**؛ اجرای Contracts روی `2ce87c2...` در حال انجام است و اجرای نهایی روی `2177334...` در صف قرار دارد.
-- Android CI روی `2177334...` در صف است؛ اجراهای پیشین هنوز در مراحل آماده‌سازی Android SDK/Domain JUnit/Lint بوده‌اند. تا پایان تست‌کامپایل، APK و Emulator روی همین HEAD، PASS نهایی اعلام نمی‌شود.
+- Contracts روی HEAD فعلی `2cf37079...` **PASS**؛ [Run 48982324562](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982324562).
+- Android CI روی HEAD فعلی در مرحلهٔ Domain JUnit است؛ [Run 48982324599](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/48982324599). پس از آن Lint، کامپایل تست‌های Compose، ساخت APK و Emulator باید روی HEAD نهایی PASS شوند.
 - PR #3 همچنان Draft و بدون Merge به main است.
 
 ---
