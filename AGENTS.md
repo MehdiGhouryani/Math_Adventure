@@ -9,6 +9,7 @@ Complete Math Adventure as a reliable, polished, child-first Grade 1 learning ap
 - Do not build, package, upload, or attach APK/AAB outputs during ordinary implementation.
 - Do not run Gradle `assemble*`, `bundle*`, full Emulator suites, or release packaging after every change.
 - Use focused static validators and relevant lightweight tests while implementing.
+- Keep `scripts/validate_android_build_policy.py` passing; it prevents accidental automatic APK or Emulator runs.
 - Android build and Emulator verification are manual GitHub Actions workflows. Dispatch them only when the project owner asks, or at an explicitly approved release gate.
 - Both manual workflow inputs default to false. Never change these defaults to automatic.
 - A build required internally by an explicitly requested Emulator run is allowed; do not publish it as an APK artifact.
