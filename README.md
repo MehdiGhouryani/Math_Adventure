@@ -15,7 +15,7 @@ Math Adventure is a local-first, child-first Android learning experience. The MV
 - The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
 - Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. Toolchain resolution is now pinned to the published AGP 9.3.3 / Gradle 9.7.0 combination. Android APK packaging and Emulator instrumentation are intentionally excluded from push/PR CI. They run only through the manually dispatched workflow when explicitly requested. A successful build does not imply curriculum approval or Play signing readiness.
 
-Start with the single [Implementation Control Center](IMPLEMENTATION.md) for current status, priorities, decisions and handoff. [Project state](docs/status/PROJECT_STATE.md) is a product-state snapshot; [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md) is commit-specific evidence.
+AI contributors must first read [AGENTS.md](AGENTS.md) and the [AI handoff index](docs/ai/README.md). Start with the single [Implementation Control Center](IMPLEMENTATION.md) for current status, priorities, decisions and handoff. [Project state](docs/status/PROJECT_STATE.md) is a product-state snapshot; [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md) is commit-specific evidence.
 
 ### Project tracking and phase authority
 
