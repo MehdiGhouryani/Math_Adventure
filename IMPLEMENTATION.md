@@ -26,10 +26,12 @@
 - [x] ممیزی UX/محتوا در `docs/ai/UX_AND_CONTENT_AUDIT_FA.md` تجمیع شد.
 - [x] تاریخچه طولانی Control Center آرشیو شد.
 - [x] Android Build و Emulator از اجرای خودکار به اجرای دستی منتقل شدند.
-- [ ] بازبینی نهایی شاخه و ایجاد PR؛ ادغام فقط با تأیید مالک.
+- [x] ایجاد Draft PR شماره ۴: [AI handoff](https://github.com/MehdiGhouryani/Math_Adventure/pull/4).
+- [x] Contracts CI روی SHA `3aa63a47e5f707668a7ef5734bbd05816de13ee1` موفق شد: [Run 49423892755](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49423892755).
+- [ ] بازبینی مالک و ادغام PR؛ بدون تأیید مالک ادغام نشود.
 
 ## CI و بدهی فنی باز
-آخرین شاهد بررسی‌شده: [Run 49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354) روی SHA `aa75c20`.
+آخرین Contracts CI شاخه آماده‌سازی: [Run 49423892755](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49423892755) — PASS. آخرین شاهد Android/Emulator روی main: [Run 49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354) روی SHA `aa75c20`.
 - Android build / Lint / Domain JUnit: PASS.
 - Emulator instrumentation: **FAIL — ۶ از ۲۱۹ تست**.
 - شکست‌ها: خلاصه پایان درس، دسترسی/پیمایش خانه برد الگو، و چهار مورد نمایش خانه در پیش‌نمایش‌های شبکه عددی/آینه‌ای.
