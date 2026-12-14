@@ -2,11 +2,41 @@ name: Contracts and repository checks
 
 on:
   pull_request:
+    paths:
+      - 'android/**'
+      - 'contracts/**'
+      - 'scripts/**'
+      - 'tools/content-studio/**'
+      - 'docs/curriculum/**'
+      - 'docs/design/**'
+      - 'docs/architecture/**'
+      - 'docs/quality/**'
+      - 'docs/product/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/android.yml'
+      - '.github/workflows/contracts.yml'
   push:
     branches: [main]
+    paths:
+      - 'android/**'
+      - 'contracts/**'
+      - 'scripts/**'
+      - 'tools/content-studio/**'
+      - 'docs/curriculum/**'
+      - 'docs/design/**'
+      - 'docs/architecture/**'
+      - 'docs/quality/**'
+      - 'docs/product/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/android.yml'
+      - '.github/workflows/contracts.yml'
 
 permissions:
   contents: read
+
+concurrency:
+  group: contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
