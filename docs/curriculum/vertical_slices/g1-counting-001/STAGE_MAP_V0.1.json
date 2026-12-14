@@ -124,10 +124,10 @@
         "finger_model_vector"
       ],
       "components": [
-        "VisualModelHost",
         "FiveFrame",
         "FingerModel",
-        "OneToOneConnector"
+        "NumberChoiceRow",
+        "FeedbackNotice"
       ],
       "audioRequired": false,
       "evidence": [
@@ -139,7 +139,16 @@
       "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
       "responseMode": "tap_select",
       "interactionType": "count_objects",
-      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است."
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است.",
+      "interaction": {
+        "type": "visual_quantity_choice",
+        "expectedTotal": 5,
+        "requiresObjectTouch": false,
+        "responseMode": "tap_select"
+      },
+      "childPromptFa": "این قاب و پنج انگشت چه تعداد را نشان می‌دهند؟",
+      "interactionPlanFa": "کودک قاب پنج‌خانه‌ای و مدل پنج انگشت را به‌عنوان دو بازنمایی از یک مقدار می‌بیند و تعداد کل را از میان ۴، ۵ و ۶ با Tap انتخاب می‌کند؛ پاسخ درست برای ادامه لازم است.",
+      "evidencePlanFa": "پاسخ انتخاب تعداد کل در بازنمایی دیداری به‌عنوان شاهد CNT-002 ذخیرهٔ این پیش‌نمایش می‌شود؛ انتخاب نادرست به‌تنهایی نشانهٔ ناتوانی پایدار نیست."
     },
     {
       "step": 4,
@@ -155,10 +164,10 @@
         "persian_digit_card_dynamic"
       ],
       "components": [
+        "FiveFrame",
         "PersianNumeralCard",
-        "QuantitySymbolMatcher",
-        "AccessibleChoice",
-        "PersianNumberText"
+        "NumberChoiceRow",
+        "FeedbackNotice"
       ],
       "audioRequired": true,
       "evidence": [
@@ -173,7 +182,17 @@
       "runtimeLinkStatus": "content_activity_linked_runtime_not_verified",
       "responseMode": "tap_select",
       "interactionType": "count_objects",
-      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است."
+      "implementationGapFa": "Android Build/Runtime و بازبینی آموزگار هنوز انجام نشده است؛ Task در بسته محتوا و Domain contract متصل است.",
+      "interaction": {
+        "type": "quantity_symbol_match",
+        "expectedValue": 5,
+        "requiresObjectTouch": false,
+        "responseMode": "tap_select",
+        "revealNumeralAfterCorrect": true
+      },
+      "childPromptFa": "کدام عدد، تعداد برگ‌های قاب را نشان می‌دهد؟",
+      "interactionPlanFa": "پس از مشاهدهٔ پنج برگ در قاب، کودک نماد درست را از میان ۴، ۵ و ۶ انتخاب می‌کند؛ کارت نماد و واژهٔ فارسی پنج فقط پس از انتخاب درست آشکار می‌شود.",
+      "evidencePlanFa": "انتخاب نماد عددی برای مقدار پنج به‌عنوان شاهد مستقل پیوند مقدار/نماد در CNT-002 ثبت می‌شود؛ این پاسخ به‌تنهایی Mastery پایدار را اثبات نمی‌کند."
     },
     {
       "step": 5,
@@ -347,7 +366,8 @@
       ],
       "activityIds": [],
       "runtimeLinkStatus": "session_milestone_or_summary_only_runtime_not_verified",
-      "implementationGapFa": "این مرحله Attempt مستقل تولید نمی‌کند؛ زمینه‌سازی/مرور شواهد بدون نمره است."
+      "implementationGapFa": "این مرحله Attempt مستقل تولید نمی‌کند؛ زمینه‌سازی/مرور شواهد بدون نمره است.",
+      "evidencePlanFa": "Attemptهای شمارش یکتا در تجربهٔ عینی و انتقال، انتخاب تعداد در بازنمایی دیداری، پیوند مقدار با نماد ۵ و تشخیص سریع مقدار کوچک به تفکیک Skill و نوع پاسخ مرور می‌شوند؛ هیچ آستانهٔ عددی یا Mastery مصنوعی ساخته نمی‌شود."
     }
   ]
 }
