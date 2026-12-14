@@ -1,5 +1,7 @@
 # Contributing — Math Adventure
 
+All AI coding agents must follow the repository-level [AGENTS.md](AGENTS.md). Current phase and next action are maintained in [IMPLEMENTATION.md](IMPLEMENTATION.md); read [docs/ai/README.md](docs/ai/README.md) before starting a new task.
+
 ## Core principles
 - Keep changes small, testable and traceable to a product or technical requirement.
 - Treat activity content as schema-first data. A breaking schema change requires an explicit versioning decision.
