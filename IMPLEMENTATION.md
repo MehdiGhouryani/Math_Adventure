@@ -76,3 +76,4 @@
 - P1.1 · [نقشه](docs/curriculum/production/data/README.md) با آزمون پوشش ۱۷۵ صفحه، ۲۵ بخش، ۵۲ مهارت و ۴۱ فعالیت. سه پیوند خارج بخش. PDF درخواست شد، Gate A باز. بعدی ممیزی.
 - P1.2 · [ممیزی](docs/curriculum/reports/P1_ACTIVE_PILOT_AUDIT_V0.1_FA.md) برای ۴۹ مرحله و ۴۱ فعالیت. ۱۰ اصلاح محدود، ۱۷ بازطراحی، ۷ تفکیک و ۷ تعویق. validate_contracts و test_stage_activity_order موفق، چرخه و رأی آموزگار باز. بعدی پژوهش و مشاهده.
 - P1.3 · [Benchmark](docs/research/P1_PRODUCT_BENCHMARK_V0.1_FA.md) و دفتر شواهد. سه اجرای وب، هفت مرور اسنادی. صدا و Resume رقبا تأیید نشد. بعدی مسیر کودک.
+- P1.4 · [مسیر کودک](docs/design/P1_CHILD_UX_SPEC_V0.1_FA.md) از ۸ مسیر اصلی Navigation، حالت‌های داخلی و ۸ سناریو. استقلال کودک سنجیده نشده. بعدی بازی، حرکت و صوت.
