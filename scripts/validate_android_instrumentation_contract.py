@@ -47,14 +47,14 @@ def main() -> None:
 
     if instrumentation_line is None or '2>&1 | tee -a "$REPORT_FILE"' not in instrumentation_line:
         fail("AndroidJUnitRunner output must stream live through tee into the report file")
-    if 'INSTRUMENTATION_STATUS="${PIPESTATUS[0]}"' not in runner:
+    if 'PIPE_RESULTS=("${PIPESTATUS[@]}")' not in runner or 'INSTRUMENTATION_STATUS="${PIPE_RESULTS[0]}"' not in runner:
         fail("pipeline must preserve the AndroidJUnitRunner exit code, not tee's exit code")
     if 'tail -n 80 "$REPORT_FILE"' not in runner:
         fail("final output should show the last report lines without replaying the full log")
-    if "EXPECTED_TEST_COUNT=213" not in runner:
-        fail("instrumentation must retain the expected 213-test suite size")
-    if 'TEST_COUNT" != "$EXPECTED_TEST_COUNT' not in runner:
-        fail("instrumentation must fail when fewer or more than 213 tests are reported")
+    if 'python3 "$SCRIPT_DIR/check_instrumentation.py" "$REPORT_FILE"' not in runner or "EXPECTED_TEST_COUNT" in runner:
+        fail("validate the full suite against runner events and summary without a fixed count")
+    if 'shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" 2>&1' not in runner:
+        fail("run all instrumentation regressions without class or method filters")
     if '>> "$REPORT_FILE" 2>&1' in runner:
         fail("AndroidJUnitRunner output must not be silently redirected away from Actions logs")
 

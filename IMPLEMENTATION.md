@@ -45,7 +45,10 @@
 - بررسی اولیه validate_android_instrumentation_contract.py موفق بود، اما خود اعتبارسنج عدد قدیمی را الزام می‌کند. اجرای Android معلق است.
 - پس از f0b33b9، در World3NumberGridMirrorVerticalSliceScreenTest:179 و World3Section14RemainingVerticalSlicesTest:202 عنوان به‌جای ردیف پیمایش می‌شد. CountingVerticalSliceStages:144 عمودی و GeometryActivityRenderers:111 افقی است. SymmetryCellActions ابتدا ردیف را در درس و سپس ستون را در شبکه نمایان می‌کند. نمایش و کلیک حفظ شد. صفحه ۸۳ اصلاح و تکمیل هر دو ردیف ۷ ستون ۳، صفحه ۹۸ اصلاح ردیف ۳ ستون ۶ و تکمیل ردیف ۴ ستون ۵. تأیید روی دستگاه باز است.
 - اعتبارسنج‌های native_world3_symmetry_preview، native_world3_section14_remaining_previews، activity_prompt_state_isolation و interaction_draft_owner و git diff --check موفق بودند.
-- بعدی: کنترل شمارنده و ممیزی داده.
+- پس از fb91e1a، run-instrumentation-on-emulator.sh و check_instrumentation.py با سه اعتبارسنج android_instrumentation_contract، activity_prompt_state_isolation و interaction_draft_owner هماهنگ شدند. کنترل پویا برای هر رویداد numtests، ترتیب شروع و موفقیت، خلاصه یکتا و کد پایانی را می‌سنجد. خطای adb و tee شکست است. عنوان گزارش طبق android_foundation حفظ شد.
+- test_instrumentation_report.py شامل ۲۱ حالت است. بازپخش خطوط شمارش واقعی Job 150788045604 با ۲۱۹ شروع و ۲۱۳ موفق و ۶ شکست به درستی رد شد. نمونه موفق ۲۱۹تایی مصنوعی پذیرفته شد. این اجرای دستگاه نیست.
+- ۳۱ تست unittest، bash -n، سه اعتبارسنج بالا، android_build_policy، android_foundation و test_local_sqlite_migrations موفق شدند. مسیر PilotSessionViewModel، PilotProgressRepository، DAO و MathAdventureDatabase بررسی شد. git diff برای src/main خالی است. پیش‌نمایش‌ها خارج از Progress هستند. مهاجرت ۱ تا ۵، حفظ Attempt و جداسازی Draft و Review در SQLite موفق بود. Resume و Completion روی دستگاه باز است.
+- Contracts برای f0b33b9 و fb91e1a موفق بود. بعدی: بررسی CI شمارنده و درخواست اجازه مالک. Gate باز است.
 
 ## قواعد ثابت
 - `AGENTS.md`، همین فایل و [Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) اسناد کنترلی اصلی‌اند.

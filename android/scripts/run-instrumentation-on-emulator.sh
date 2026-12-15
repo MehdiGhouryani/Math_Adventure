@@ -175,9 +175,9 @@ install_apk_with_retry "AndroidTest" -r -t "$TEST_APK"
 
 echo "Running AndroidJUnitRunner component $TEST_COMPONENT ..." | tee -a "$REPORT_FILE"
 set +e
-# The Compose/Room suite is expected to complete exactly 212 tests; the runner timeout guards against a stalled emulator.
 timeout 3000s "$ADB" -s "$DEVICE" shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" 2>&1 | tee -a "$REPORT_FILE"
-INSTRUMENTATION_STATUS="${PIPESTATUS[0]}"
+PIPE_RESULTS=("${PIPESTATUS[@]}")
+INSTRUMENTATION_STATUS="${PIPE_RESULTS[0]}"
 set -e
 echo "--- Last 80 lines of instrumentation report ---"
 tail -n 80 "$REPORT_FILE"
@@ -186,27 +186,9 @@ if [[ "$INSTRUMENTATION_STATUS" -ne 0 ]]; then
   echo "FAIL: adb instrumentation returned exit code $INSTRUMENTATION_STATUS." >&2
   exit "$INSTRUMENTATION_STATUS"
 fi
-if grep -q "FAILURES!!!" "$REPORT_FILE" || grep -q "INSTRUMENTATION_FAILED" "$REPORT_FILE"; then
-  echo "FAIL: AndroidJUnitRunner reported failing instrumentation tests." >&2
+if [[ "${PIPE_RESULTS[1]}" -ne 0 ]]; then
+  echo "FAIL: incomplete instrumentation report (tee=${PIPE_RESULTS[1]})." >&2
   exit 1
 fi
-
-TEST_SUMMARY="$(grep -Eo 'OK \([0-9]+ tests?\)' "$REPORT_FILE" | tail -n 1 || true)"
-if [[ -z "$TEST_SUMMARY" ]]; then
-  echo "FAIL: AndroidJUnitRunner did not emit a successful test summary." >&2
-  exit 1
-fi
-
-TEST_COUNT="$(sed -E 's/^OK \(([0-9]+) tests?\)$/\1/' <<< "$TEST_SUMMARY")"
-if [[ ! "$TEST_COUNT" =~ ^[1-9][0-9]*$ ]]; then
-  echo "FAIL: AndroidJUnitRunner reported zero tests; refusing a false-green instrumentation result." >&2
-  exit 1
-fi
-
-EXPECTED_TEST_COUNT=213
-if [[ "$TEST_COUNT" != "$EXPECTED_TEST_COUNT" ]]; then
-  echo "FAIL: expected exactly $EXPECTED_TEST_COUNT instrumentation tests; got $TEST_COUNT." >&2
-  exit 1
-fi
-
-echo "ANDROID INSTRUMENTATION SUMMARY: $TEST_SUMMARY" | tee -a "$REPORT_FILE"
+echo "ANDROID INSTRUMENTATION SUMMARY" | tee -a "$REPORT_FILE"
+python3 "$SCRIPT_DIR/check_instrumentation.py" "$REPORT_FILE" | tee -a "$REPORT_FILE"

@@ -52,8 +52,11 @@ def main() -> None:
         fail("ViewModel must not apply late persistence results to a different screen")
     if "staleInteractionDraftOwnerCannotWriteIntoTheCurrentReviewActivity" not in test:
         fail("missing stale renderer callback persistence regression")
-    if "EXPECTED_TEST_COUNT=213" not in runner:
-        fail("emulator runner must include the stale interaction-draft owner regression")
+    if 'python3 "$SCRIPT_DIR/check_instrumentation.py" "$REPORT_FILE"' not in runner or "EXPECTED_TEST_COUNT" in runner:
+        fail("validate the full suite against runner events and summary without a fixed count")
+    if 'shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" 2>&1' not in runner:
+        fail("run all instrumentation regressions without class or method filters")
+
 
     print("PASS: interaction draft writes are scoped to the originating activity and session")
 

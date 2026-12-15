@@ -77,8 +77,11 @@ def main() -> None:
             fail("missing late-loaded Room draft restoration regression: " + token)
     if "restoredSelections.indexOfFirst { it == null }" not in story_board:
         fail("story board must resume at the first unfilled frame")
-    if "EXPECTED_TEST_COUNT=213" not in runner:
-        fail("emulator runner must expect all six interaction-state and accessibility regression additions")
+    if 'python3 "$SCRIPT_DIR/check_instrumentation.py" "$REPORT_FILE"' not in runner or "EXPECTED_TEST_COUNT" in runner:
+        fail("validate the full suite against runner events and summary without a fixed count")
+    if 'shell am instrument -w -r -e clearPackageData true "$TEST_COMPONENT" 2>&1' not in runner:
+        fail("run all instrumentation regressions without class or method filters")
+
 
     print("PASS: renderer and pause state are scoped to the complete activity/session owner")
 
