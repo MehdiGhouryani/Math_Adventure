@@ -8,8 +8,8 @@ This is the repository's single instruction guide for AI coding agents. Read it 
 3. Read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
 4. For any P1 task, also read `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md`; it defines the AI two-pass pedagogical review (teacher perspective + adversarial reviewer), P1 gates and the concise final report.
 5. For any P2 task, also read `docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md`; it defines the Runtime/content-tooling audit, P2.0–P2.8 sequence, technical boundaries and acceptance gate.
-5. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
-6. Inspect the existing code and tests before proposing or changing anything.
+6. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
+7. Inspect the existing code and tests before proposing or changing anything.
 
 Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents. Do not create extra AI handoff, roadmap, status or audit files unless the owner asks. Keep specialist source documents where they belong.
 
