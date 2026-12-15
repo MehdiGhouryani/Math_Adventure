@@ -74,3 +74,4 @@
 مبنای مشترک تمام CSVها و نمونه‌ها ddb1de0aa36bbc9412d6e27dc72d164a54731d57، نسخه ۰٫۱، نویسنده Codex، پیش‌نویس بدون بازبین انسانی. P0_ANDROID_VERIFICATION_PENDING. برای مبنا push یا dispatch ثبت نشد. Contracts پیشین 49632743670 موفق بود.
 - P1.0 · [P1_SCOPE](docs/curriculum/reports/P1_SCOPE.csv) از Pack و Navigation، ۷ درس، ۴۱ فعالیت، ۴۹ مرحله با ۳۵ فعالیت‌محور، ۱۸ مهارت و ۱۰ تعامل. ۵۴ فایل نامزد، ۶۳ نقشه شامل نسخه‌ها و ۳۳ مسیر QA جداست. UI Review نسخه ۰٫۳۶ و Blueprint معیار طراحی‌اند. مرجع شمارش Pack ۰٫۳۷ است. بعدی احراز PDF.
 - P1.1 · [نقشه](docs/curriculum/production/data/README.md) با آزمون پوشش ۱۷۵ صفحه، ۲۵ بخش، ۵۲ مهارت و ۴۱ فعالیت. سه پیوند خارج بخش. PDF درخواست شد، Gate A باز. بعدی ممیزی.
+- P1.2 · [ممیزی](docs/curriculum/reports/P1_ACTIVE_PILOT_AUDIT_V0.1_FA.md) برای ۴۹ مرحله و ۴۱ فعالیت. ۱۰ اصلاح محدود، ۱۷ بازطراحی، ۷ تفکیک و ۷ تعویق. validate_contracts و test_stage_activity_order موفق، چرخه و رأی آموزگار باز. بعدی پژوهش و مشاهده.
