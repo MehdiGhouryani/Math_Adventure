@@ -30,13 +30,14 @@
 - [x] [دفتر شواهد پژوهشی](docs/research/LEARNING_SCIENCE_EVIDENCE_REGISTER_FA.md) با IES، UDL، راهنمای طراحی کودک، دسترس‌پذیری، حریم خصوصی و Benchmark اولیهٔ ۷ محصول گسترش یافت.
 - [x] Playbook به AGENTS، README و نمایهٔ معماری متصل شد؛ CI تغییرات docs/implementation و docs/research را نیز بررسی می‌کند.
 - [x] ۱۴ لینک داخلی اسناد اصلی بررسی شدند؛ لینک شکسته‌ای یافت نشد.
+- [x] گزارش ریشه‌یابی P0 با لاگ واقعی ۲۱۹ تست، شش شکست، رفتار Boot/ADB و Guard شمار تست اضافه و به Playbook/برنامهٔ کیفیت متصل شد؛ ۷ لینک داخلی این گزارش و اسناد مرتبط نیز بررسی شدند.
 - [ ] تحقیق اختصاصی هر فاز هنوز انجام نشده؛ مرور فعلی Desk Research اولیه است و آزمون عملی رقبا/کودک محسوب نمی‌شود.
 - [x] بازبینی نهایی انجام شد؛ PR #4 برای Review آماده است و هنوز ادغام نشده.
-- [x] PR #4 شامل ۴۳ فایل مستنداتی/پیکربندی است؛ هیچ فایل android/app/src/ تغییر نکرده و شاخه نسبت به main عقب نیست.
+- [x] PR #4 شامل ۴۴ فایل مستنداتی/پیکربندی است؛ ۴ جدید، ۱۵ اصلاح، ۲۴ حذف و ۱ جابه‌جایی؛ هیچ فایل android/app/src/ تغییر نکرده و شاخه نسبت به main عقب نیست.
 - [ ] ادغام فقط پس از تأیید صریح مالک.
 
 ## شواهد فنی موجود
-- Contracts CI روی HEAD نهایی این بسته، Run [49438316255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49438316255): **PASS** · SHA `2de81a570f82d544bd920f978aac580b5357466b`.
+- Contracts CI روی HEAD نهایی این بسته، Run [49440056444](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49440056444): **PASS** · SHA `cd44a17c4cefa553d06c77a88e7d4478164226f3`.
 - نقشهٔ Android با درخت واقعی منبع تطبیق داده شد؛ فایل‌های root `ui/` و تفاوت مسیر فایل با Kotlin package در راهنمای AI صریح شدند.
 - آخرین Android/Emulator اجراشده روی `main`: Run [49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354)، SHA `aa75c20`.
   - Android build، Lint و Domain JUnit: PASS.
