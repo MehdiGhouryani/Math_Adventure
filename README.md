@@ -14,7 +14,7 @@ Math Adventure is a child-first Grade 1 Android learning app. The active Pilot P
 - Parent identity, authentication, backend, CMS and remote sync are outside the active MVP.
 
 ## AI handoff
-AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md](IMPLEMENTATION.md) for current status and the next action. These are the only project-level AI instruction/status documents. Do not create parallel handoff or status files.
+AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md](IMPLEMENTATION.md) for current status and the next action, and [Grade 1 Implementation Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) before implementation. The Playbook defines phase order and gates; it does not duplicate status. Do not create parallel handoff or status files.
 
 ## Repository map
 | Path | Purpose |
