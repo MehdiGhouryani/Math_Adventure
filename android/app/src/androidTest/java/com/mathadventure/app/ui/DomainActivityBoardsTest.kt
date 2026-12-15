@@ -1876,7 +1876,7 @@ class DomainActivityBoardsTest {
         }
 
         composeRule.onNodeWithText("ردّ بازی‌های تو").assertExists()
-        composeRule.onNodeWithText("۱ بازی در ردّ تمرینت ثبت شده.").assertExists()
+        composeRule.onNodeWithText("۱ بازی در ردّ بازی‌هایت ثبت شده.").assertExists()
         composeRule.onAllNodesWithText("بازی با مهره‌ها را انجام بده.").assertCountEquals(0)
         composeRule.onNodeWithContentDescription("نمایش جزئیات ردّ بازی‌ها").performClick()
         composeRule.onNodeWithContentDescription("بستن جزئیات ردّ بازی‌ها").assertExists()

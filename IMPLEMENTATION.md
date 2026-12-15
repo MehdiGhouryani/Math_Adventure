@@ -25,7 +25,7 @@
 - [x] مأموریت اجرایی P0 و Prompt آمادهٔ واگذاری در Playbook دقیق شد.
 - [x] گزارش P0 با سیاست main-only و Guard پویا/Fail-Closed هماهنگ شد؛ دستور قدیمی استفاده از Branch حذف شد.
 - [x] محدوده، ترتیب اجرا، محدودیت‌ها و معیارهای Gate P0 برای مدل مشخص شد.
-- [ ] اجرای واقعی اصلاحات P0 هنوز شروع نشده است.
+- [x] بررسی مبنا و اصلاح دو Assertion انجام شد.
 - [ ] Workflow نهایی Android/Emulator هنوز با اجازهٔ مالک اجرا نشده و Gate فنی بسته نیست.
 - [ ] تحقیق اختصاصی هر فاز باید پیش از اجرای همان فاز انجام شود؛ Desk Research فعلی جایگزین آن نیست.
 
@@ -35,18 +35,15 @@
 - Android Build، Lint و Domain JUnit: **PASS**.
 - Emulator Instrumentation: **۶ شکست از ۲۱۹ تست**.
 - لاگ Runner: `numtests=219` و `Tests run: 219, Failures: 6`.
-- در اسکریپت Instrumentation کامنت انتظار ۲۱۲ تست و مقدار ثابت `EXPECTED_TEST_COUNT=213` است؛ این Guard باید با قالب واقعی خروجی Runner اصلاح شود، نه با hard-code عدد ۲۱۹.
 - ADB offline در Boot موقت بود؛ Emulator بعداً آماده شد و تمام ۲۱۹ تست اجرا شدند. این رخداد علت مستقیم شش شکست نیست.
 - گزارش و جزئیات: [P0_INSTRUMENTATION_FAILURE_ANALYSIS_FA.md](docs/quality/P0_INSTRUMENTATION_FAILURE_ANALYSIS_FA.md).
 
-### اقدام بعدی مدل
-1. `AGENTS.md`، همین فایل، بخش P0 و Prompt Playbook و گزارش ریشه‌یابی را بخواند.
-2. آخرین HEAD و CI شاخهٔ `main` را بررسی کند؛ تشخیص‌های تاریخی را دوباره با کد و تست فعلی تأیید کند.
-3. شش شکست را جداگانه ریشه‌یابی و اصلاح حداقلی کند؛ هیچ تستی را حذف یا تضعیف نکند.
-4. Guard شمار تست را با اعتبارسنجی شمارندهٔ Runner، خلاصهٔ نهایی و تعداد شکست‌ها مقاوم کند؛ حالت‌های ناقص/متناقض/صفر باید Fail شوند.
-5. تست‌های سبک و Validatorهای مرتبط را اجرا و نتیجه را ثبت کند.
-6. پیش از Build/Lint/Domain JUnit نهایی، تولید/آپلود APK یا اجرای کامل Emulator، از مالک اجازه بگیرد؛ ورودی‌های Workflow دستی پیش‌فرض خاموش‌اند.
-7. تا عبور کامل Gate P0 متوقف بماند؛ سپس فقط برنامهٔ تحقیق اختصاصی P1 را ارائه کند.
+### اجرای P0
+- مبنا `5582325dca653d000870c7d9b6a28d1a96c9c441`، بدون تغییر android نسبت به aa75c20. ۲۱۹ @Test در منبع. برای مبنا اجرای push موجود نبود. Contracts روی 46e3448 در Run 49634509740 موفق بود.
+- DomainActivityBoardsTest:1879 با LessonScreens:336 همسان شد. یک بازی ثبت‌شده و عدم نمایش شناسه همچنان بررسی می‌شوند.
+- GridPatternContinueBoardTest:126–128 (خطوط مبنا) با GridPatternContinueBoard:114–119 همسان شد. ۷ و ۸ انتخابی و ۹ خالی است. برای پیمایش شمارندهٔ بیرون شبکه، ستون میزبان تست مانند درس پیمایش عمودی دارد.
+- بررسی اولیه validate_android_instrumentation_contract.py موفق بود، اما خود اعتبارسنج عدد قدیمی را الزام می‌کند. اجرای Android معلق است.
+- بعدی: پیمایش تقارن و کنترل شمارنده.
 
 ## قواعد ثابت
 - `AGENTS.md`، همین فایل و [Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) اسناد کنترلی اصلی‌اند.

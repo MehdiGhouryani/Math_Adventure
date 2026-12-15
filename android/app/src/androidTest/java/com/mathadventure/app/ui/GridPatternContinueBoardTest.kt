@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -103,7 +105,7 @@ class GridPatternContinueBoardTest {
             var initialDraft by remember { mutableStateOf<String?>(null) }
             MaterialTheme {
                 Surface(Modifier.width(320.dp)) {
-                    Column {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
                         Button(onClick = { initialDraft = "0,1,x" }) { Text("بازیابی وضعیت") }
                         GridPatternContinueBoard(
                             prompt = ActivityPrompt.GridPatternContinue(
@@ -123,8 +125,9 @@ class GridPatternContinueBoardTest {
         }
 
         composeRule.onNodeWithText("بازیابی وضعیت").performClick()
-        composeRule.onNodeWithContentDescription("خانهٔ سبز ردیف بالا، ستون ۷").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("خانهٔ سبز ردیف وسط، ستون ۸").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("خانهٔ انتخاب‌شده ردیف بالا، ستون ۷").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("خانهٔ انتخاب‌شده ردیف وسط، ستون ۸").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("خانهٔ خالی ردیف وسط، ستون ۹").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("ستون‌های کامل‌شده: ۲ از ۳").performScrollTo().assertIsDisplayed()
     }
 
