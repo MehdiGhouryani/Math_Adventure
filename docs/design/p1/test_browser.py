@@ -43,6 +43,11 @@ with sync_playwright() as driver:
         click("#hint")
         assert "ردیف" in page.inner_text("#message")
         click("#motion")
+        click("#sound")
+        click("#listen")
+        if not page.evaluate("speechSynthesis.getVoices().some(v=>v.localService&&v.lang.startsWith('fa'))"):
+            assert "دسترس نیست" in page.inner_text("#notice")
+        click("#sound")
         assert beads.first.evaluate("b=>getComputedStyle(b,'::after').animationName") == "none"
         click("#listen")
         assert "خاموش" in page.inner_text("#notice")
@@ -67,6 +72,17 @@ with sync_playwright() as driver:
         click("#exit")
         click("#start")
         assert page.locator("#next").is_visible()
+        # An isolated bidi probe keeps symbolic arithmetic outside the lesson.
+        page.set_content('<html dir="rtl" lang="fa"><p>نمونه <bdi dir="ltr">۱۲ + ۳ = ۱۵</bdi> پایان</p></html>')
+        positions = page.locator("bdi").evaluate("""b => {
+            const r = document.createRange()
+            return [0, 1, 3, 5, 7, 9, 10].map(i => {
+                r.setStart(b.firstChild, i)
+                r.setEnd(b.firstChild, i+1)
+                return r.getBoundingClientRect().left
+            })
+        }""")
+        assert all(a < b for a, b in zip(positions, positions[1:])), positions
         assert not errors, errors
         print(f"PASS width={width} root={font} theme={theme} browser={browser.version}")
         page.close()
