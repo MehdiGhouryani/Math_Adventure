@@ -86,7 +86,7 @@
 
 1. آخرین HEAD شاخهٔ `main`، آخرین Commitها و وضعیت CI را بخوان.
 2. `AGENTS.md`، `IMPLEMENTATION.md`، Playbook و این سند را بخوان.
-3. وضعیت P0 را از شواهد واقعی بررسی کن؛ اگر Gate باز است، اجرای وابسته به Runtime را متوقف کن.
+3. وضعیت P0 را از IMPLEMENTATION.md بخوان: P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED یعنی کار توسعه‌ای P0 بسته است و P2 پس از Gate P1 مجاز است؛ فقط Build/Emulator نهایی به P8 موکول شده است.
 4. Pilot Pack فعال را از مسیر canonical بخوان و تعداد Lesson، Activity، Stage، Skill و Renderer را دوباره محاسبه کن؛ عددهای مستندات را بدون بررسی کپی نکن.
 5. سه گروه را جداگانه فهرست کن:
    - محتوای واقعاً فعال در Runtime؛
