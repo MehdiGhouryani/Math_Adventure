@@ -27,10 +27,11 @@
 - [x] Android Build و Emulator فقط با اجرای دستی و ورودی‌های پیش‌فرض خاموش انجام می‌شوند.
 - [x] Validator در Contracts CI از بازگشت اجرای خودکار Android جلوگیری می‌کند.
 - [x] بازبینی نهایی انجام شد؛ PR #4 برای Review آماده است و هنوز ادغام نشده.
+- [x] PR #4 شامل ۴۳ فایل مستنداتی/پیکربندی است؛ ۵۱ کامیت جلوتر از main، صفر عقب‌تر و بدون تغییر در android/app/src/ است.
 - [ ] ادغام فقط پس از تأیید صریح مالک.
 
 ## شواهد فنی موجود
-- Contracts CI روی آخرین HEAD آماده‌سازی، Run [49434007973](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49434007973): **PASS** · SHA `837977112895a1eb00da3eb152f8341299413813`.
+- Contracts CI روی HEAD نهایی این بسته، Run [49438316255](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49438316255): **PASS** · SHA `2de81a570f82d544bd920f978aac580b5357466b`.
 - نقشهٔ Android با درخت واقعی منبع تطبیق داده شد؛ فایل‌های root `ui/` و تفاوت مسیر فایل با Kotlin package در راهنمای AI صریح شدند.
 - آخرین Android/Emulator اجراشده روی `main`: Run [49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354)، SHA `aa75c20`.
   - Android build، Lint و Domain JUnit: PASS.
