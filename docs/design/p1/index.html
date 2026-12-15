@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باغ مهره‌ها · ماجراجویی ریاضی</title>
+<style>
+:root{--ink:#173451;--paper:#fffdf6;--bg:#e1f4eb;--action:#006457;--on:#fff;--warn:#903914;--focus:#7933ae;--accent:#ffd373;--gap:12px;--r:20px;--fast:120ms}
+@media(prefers-color-scheme:dark){:root{--ink:#f1f6ff;--paper:#162e40;--bg:#0c2230;--action:#85ead0;--on:#102e2f;--warn:#ffbf98;--focus:#e8baff}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,var(--paper),var(--bg) 75%);color:var(--ink);font:1.125rem/1.75 Tahoma,sans-serif;min-height:100vh;padding:12px}
+main{max-width:480px;margin:auto;text-align:center}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+header{justify-content:space-between;margin-bottom:12px}
+h1:focus{outline:none}h1{font-size:1.5rem;line-height:1.55;margin:8px 0}p{margin:10px 0}
+article{background:var(--paper);border-radius:30px;padding:16px;box-shadow:0 8px 30px #163b3a17;border:1px solid var(--bg)}
+button{border:2px solid var(--action);color:var(--action);background:var(--paper);font:inherit;font-weight:bold;min-height:52px;min-width:52px;max-width:100%;padding:6px 14px;border-radius:var(--r);cursor:pointer;overflow-wrap:anywhere}
+button:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+button:active{box-shadow:inset 0 0 0 3px var(--accent)}
+button:disabled{border-style:dashed;opacity:.65;cursor:default}
+.primary{display:block;background:var(--action);color:var(--on);width:100%;font-size:1.25rem;margin-top:14px;box-shadow:0 4px 0 #002c2926}
+nav{font-size:1rem;margin:16px auto}
+.hero{background:linear-gradient(155deg,#bceae5,#ffedbb);border-radius:var(--r);padding:18px 0 0;overflow:hidden}
+.hero img{display:block;width:46%;margin:auto}
+.field{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;background:var(--bg);border-radius:var(--r);padding:18px;margin:14px 0;justify-items:center}
+.field.five{grid-template-columns:repeat(3,1fr);gap:12px}
+.bead{width:clamp(56px,18vw,80px);aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:50%;border:3px solid #144948;background:radial-gradient(circle at 32% 23%,#fff 3%,#87eada 10%,#168b82 52%,#006052 77%);box-shadow:0 5px 0 #14394038}
+.bead::after{content:"";width:24%;height:24%;border-radius:100%;background:#16454d;box-shadow:0 2px 1px #ffffffa8}
+.bead[aria-pressed=true]::after{content:"✓";width:74%;height:74%;display:grid;place-items:center;background:var(--accent);font:bold 30px/1 sans-serif;color:#173451;animation:mark var(--fast) ease-out}
+.five .bead:nth-child(4){grid-column:1}.five .bead:last-child{grid-column:3}
+@keyframes mark{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*::after{animation:none!important}}
+.quiet *::after{animation:none!important}
+#basket{display:flex;gap:8px;min-height:30px;justify-content:center;align-items:center}
+i{display:block;width:20px;height:20px;border-radius:50%;background:var(--action)}
+#message{font-weight:bold;color:var(--warn);min-height:1.75em}
+small{font-size:1rem;color:var(--action);font-weight:bold}
+.flower{font-size:3rem}
+</style>
+<main>
+<header><strong>باغ مهره‌ها</strong><button id="exit">خانه</button></header>
+<article id="card"></article>
+<nav aria-label="تنظیمات"><button id="sound" aria-pressed="false">صدا خاموش</button><button id="motion" aria-pressed="false">کاهش حرکت</button></nav>
+<p id="notice" role="status"></p>
+</main>
+<script>
+const el=id=>document.getElementById(id), key='garden-prototype-v1'
+let page='home',round=0,picks=[],level=0,voice=false,quiet=false,complete=false
+const labels=['اول','دوم','سوم','چهارم','پنجم']
+const size=()=>4+round
+const lesson='هر مهره را یک بار بزن.'
+const btn=(id,label,primary=false)=>'<button id="'+id+'" class="'+(primary?'primary':'')+'">'+label+'</button>'
+function save(){
+ try{sessionStorage.setItem(key,JSON.stringify({round,picks,level,quiet,complete}))}
+ catch{el('notice').textContent='ادامه فقط تا بستن صفحه در دسترس است.'}
+}
+try{
+ const s=JSON.parse(sessionStorage.getItem(key))
+ if(s&&[0,1].includes(s.round)&&Array.isArray(s.picks)&&new Set(s.picks).size===s.picks.length&&s.picks.every(i=>Number.isInteger(i)&&i>=0&&i<4+s.round)){
+ round=s.round;picks=s.picks;level=s.level===1||s.level===2?s.level:0;quiet=!!s.quiet;complete=!!s.complete&&picks.length===size()
+ }
+}catch{}
+function stop(){window.speechSynthesis?.cancel()}
+function read(text){
+ stop()
+ if(!voice)return
+ const local=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith('fa'))
+ if(!local){el('notice').textContent='صدای فارسی در دسترس نیست. '+text;return}
+ const u=new SpeechSynthesisUtterance(text);u.voice=local;u.lang='fa-IR'
+ u.onerror=()=>{if(voice&&page==='play')el('notice').textContent=text}
+ speechSynthesis.speak(u)
+}
+function prefs(){
+ document.body.classList.toggle('quiet',quiet)
+ el('motion').setAttribute('aria-pressed',quiet)
+ el('sound').setAttribute('aria-pressed',voice)
+ el('sound').textContent=voice?'صدا روشن':'صدا خاموش'
+}
+function update(msg){
+ document.querySelectorAll('.bead').forEach((b,i)=>b.setAttribute('aria-pressed',picks.includes(i)))
+ el('basket').innerHTML='<i></i>'.repeat(picks.length)
+ el('undo').disabled=!picks.length
+ el('message').textContent=msg
+ save()
+}
+function show(next){
+ stop();page=next;save();prefs();el('notice').textContent=''
+ el('exit').hidden=page==='home'
+ const home=page==='home',play=page==='play'
+ let title=home?'به باغ خوش آمدی':play?lesson:'همه را پیدا کردی!'
+ let html='<small>'+(round?'باغ دوم':'باغ اول')+'</small>'
+ if(!play)html+='<div class="hero"><img alt="" src="../../../android/app/src/main/res/drawable-nodpi/mascot_'+(home?'idle':'success')+'.webp"></div>'
+ html+='<h1 tabindex="-1" id="title">'+title+'</h1>'
+ if(home)html+='<p>'+lesson+'</p>'+btn('start',picks.length||round||level?'ادامهٔ بازی':'شروع بازی',true)
+ else if(play){
+ html+='<div class="field '+(round?'five':'')+'" role="group" aria-label="مهره‌ها">'+labels.slice(0,size()).map((x,i)=>'<button class="bead" aria-label="مهرهٔ '+x+'" data-n="'+i+'"></button>').join('')+'</div><div id="basket" aria-hidden="true"></div><p role="status" id="message"></p><div class="row">'+btn('undo','یک قدم عقب')+btn('hint','راهنما')+btn('listen','شنیدن')+'</div>'+btn('check','بررسی کن',true)
+ }else html+='<div class="flower" aria-hidden="true">🌼</div><p>باغت گل داد. هیچ مهره‌ای جا نماند.</p><p>چطور فهمیدی همه نشان دارند؟</p>'+btn('next',round?'بازی تازه':'باغ بعدی',true)
+ el('card').innerHTML=html
+ if(play)update('')
+ el('title').focus()
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return
+ if(b.dataset.n!==undefined){
+ const n=Number(b.dataset.n)
+ if(picks.includes(n))return update('این یکی نشان دارد.')
+ picks.push(n);return update('نشان گذاشتی.')
+ }
+ switch(b.id){
+ case 'start':show(complete?'done':'play');break
+ case 'exit':show('home');break
+ case 'undo':{const n=picks.pop();update('یک نشان برداشته شد.');document.querySelectorAll('.bead')[n].focus();break}
+ case 'hint':level=Math.min(2,level+1);update(level===1?'مهره‌های بی‌نشان را پیدا کن.':'اول ردیف بالا را ببین، بعد ردیف پایین.');read(el('message').textContent);break
+ case 'check':
+ if(picks.length===size()){complete=true;show('done')}
+ else{update('هنوز مهرهٔ بی‌نشان هست. دوباره نگاه کن.');read(el('message').textContent)}
+ break
+ case 'next':round=1-round;complete=false;picks=[];level=0;show('play');break
+ case 'motion':quiet=!quiet;prefs();save();break
+ case 'sound':voice=!voice;stop();prefs();el('notice').textContent='';break
+ case 'listen':if(voice)read(lesson);else el('notice').textContent='صدا خاموش است. '+lesson
+ }
+})
+window.addEventListener('pagehide',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+show('home')
+</script>
+</html>
