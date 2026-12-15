@@ -19,14 +19,16 @@
 ## وضعیت آماده‌سازی
 - [x] یک راهنمای اصلی AI در `AGENTS.md`؛ شامل ترتیب مطالعه، معماری، قواعد داده، UX، محتوا، تست و Git.
 - [x] `IMPLEMENTATION.md` به تنها مرجع وضعیت جاری و Next Action تبدیل شد.
-- [x] README و نمایه‌های تخصصی برای حذف لینک‌های شکسته و وضعیت‌های تکراری مرتب شدند.
+- [x] README و نمایه‌های تخصصی مرتب شدند؛ ۱۴ سند ورودی و ۴۰ لینک داخلی بررسی شدند و لینک شکسته‌ای باقی نمانده است.
+- [x] نقشهٔ دقیق کد Android، مسیر Assetها و تفکیک Unit/Instrumentation Tests به راهنمای AI اضافه شد.
+- [x] دستورهای اعتبارسنجی README با فایل‌های واقعی مخزن تطبیق داده شدند؛ Guard اجرای دستی Android نیز سخت‌گیرانه‌تر شد.
 - [x] مستندات AI چندپاره، داشبوردهای قدیمی و فایل‌های صریحاً منسوخ/جایگزین‌شده از درخت فعال حذف شدند؛ تاریخچهٔ Git محفوظ است.
 - [x] Android Build و Emulator فقط با اجرای دستی و ورودی‌های پیش‌فرض خاموش انجام می‌شوند.
 - [x] Validator در Contracts CI از بازگشت اجرای خودکار Android جلوگیری می‌کند.
 - [ ] بازبینی نهایی PR و ادغام فقط با تأیید صریح مالک.
 
 ## شواهد فنی موجود
-- Contracts CI روی آخرین commit شاخه، Run [49427715326](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49427715326): **PASS** · SHA `cdec164b38b6e6d29bfefff2da929796f920b8e2`.
+- Contracts CI روی آخرین commit شامل تغییرات راهنما و Guard، Run [49429710004](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49429710004): **PASS** · SHA `fcf7983a06ff1d4f1ec65866d9bb5090d4f6e8a7`.
 - آخرین Android/Emulator اجراشده روی `main`: Run [49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354)، SHA `aa75c20`.
   - Android build، Lint و Domain JUnit: PASS.
   - Emulator instrumentation: **۶ شکست از ۲۱۹ تست**.
