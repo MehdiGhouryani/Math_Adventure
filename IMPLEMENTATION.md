@@ -28,7 +28,8 @@
 - [ ] بازبینی نهایی PR و ادغام فقط با تأیید صریح مالک.
 
 ## شواهد فنی موجود
-- Contracts CI روی آخرین commit شامل تغییرات راهنما و Guard، Run [49429710004](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49429710004): **PASS** · SHA `fcf7983a06ff1d4f1ec65866d9bb5090d4f6e8a7`.
+- Contracts CI روی آخرین HEAD پیش از این اصلاح نهایی، Run [49429988249](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49429988249): **PASS** · SHA `2535f6010ea6b7f4585afbe32c427a16080778ec`.
+- نقشهٔ Android با درخت واقعی منبع تطبیق داده شد؛ فایل‌های root `ui/` و تفاوت مسیر فایل با Kotlin package در راهنمای AI صریح شدند.
 - آخرین Android/Emulator اجراشده روی `main`: Run [49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354)، SHA `aa75c20`.
   - Android build، Lint و Domain JUnit: PASS.
   - Emulator instrumentation: **۶ شکست از ۲۱۹ تست**.
