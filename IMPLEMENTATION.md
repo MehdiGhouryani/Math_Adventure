@@ -4,7 +4,7 @@
 **شاخه:** main  
 **وضعیت P0:** P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED  
 **وضعیت P1:** P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING<br>
-**وضعیت P2:** آماده، شروع نشده و منتظر دستور مالک است.
+**وضعیت P2:** P2_READY_FOR_AI_EXECUTION — تحقیق و دستورالعمل آماده؛ پیاده‌سازی هنوز شروع نشده است.
 
 ## تصمیم‌های مالک
 
@@ -50,14 +50,19 @@
 
 ### P1.8 · [گزارش نهایی](docs/implementation/P1_FINAL_REPORT_FA.md)
 
-روی fb55f74 [Contracts CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49656143837) و کنترل‌های check_p1، validate_world1_page_level_source_trace، validate_contracts، test_stage_activity_order، validate_grade1_curriculum_map و validate_lesson_stage_maps و ۳۱ تست Python گذشتند. ۱۲ پیوند گزارش کنترل شد. دو گذر AI پایان یافت. آزمون کودک و رأی آموزگار انسانی انجام نشده‌اند و پیش از انتشار الزامی‌اند. توقف تا دستور صریح شروع P2.
+روی fb55f74 [Contracts CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49656143837) و کنترل‌های check_p1، validate_world1_page_level_source_trace، validate_contracts، test_stage_activity_order، validate_grade1_curriculum_map و validate_lesson_stage_maps و ۳۱ تست Python گذشتند. ۱۲ پیوند گزارش کنترل شد. دو گذر AI پایان یافت. آزمون کودک و رأی آموزگار انسانی انجام نشده‌اند و پیش از انتشار الزامی‌اند. Gate تحقیق/طراحی P1 بسته است؛ بازبینی انسانی و آزمون کودک پیش از پذیرش/انتشار بعدی باقی می‌مانند. دستورالعمل اجرایی P2 اکنون آمادهٔ تحویل به مدل است.
 
-## P2 و مراحل بعد
+## P2 — آمادهٔ تحویل به مدل؛ اجرا هنوز شروع نشده
 
-- P2 پس از Gate P1 و تأیید مالک شروع می‌شود.
-- در P2، تغییرات Runtime با تست‌های متمرکز، Validatorها و Regressionهای مرتبط بررسی شوند.
-- Build و Emulator کامل در P8 اجرا می‌شوند؛ اگر در P2 ریسک فنی مهمی کشف شد، پیش از ادامه آن ریسک را گزارش کن و برای اجرای زودتر Workflow از مالک اجازه بگیر.
-- ترتیب آموزشی همیشه تابع کتاب C105 است؛ جذابیت، گیمینگ، شخصیت، صدا و انیمیشن باید یادگیری را تقویت کنند.
+- [دستورالعمل اجرایی P2](docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md) شامل تحقیق کد/معماری، شکاف‌های موجود، منابع رسمی Android، زیرمرحله‌های P2.0 تا P2.8 و Gate پذیرش است.
+- ترتیب اجرا: خط مبنا؛ Stage/Activity؛ Renderer/Interaction؛ Persistence/Resume؛ Audio؛ Motion/Accessibility؛ Asset؛ Content Studio/Bundle؛ Integration و گزارش نهایی.
+- P2 باید زیرساخت موجود را تکمیل کند؛ نه اینکه آن را از صفر بازنویسی یا محتوای Draft را منتشر کند.
+- Room v5 و معماری Local-First حفظ شوند؛ Migration فقط با ضرورت اثبات‌شده، ADR و تست حفظ داده مجاز است.
+- Build، Lint، Domain JUnit نهایی، Full Emulator و APK/AAB طبق تصمیم مالک تا P8 موکول‌اند.
+- خروجی نهایی P2: `docs/implementation/P2_FINAL_REPORT_FA.md` و وضعیت Gate واقعی در همین فایل.
+- پس از تحویل این دستورالعمل به مدل، پیاده‌سازی P2 آغاز می‌شود؛ مدل پس از P2.8 متوقف شود و برای فاز بعدی منتظر دستور بماند.
+
+ترتیب آموزشی همیشه تابع کتاب C105 است؛ جذابیت، گیمینگ، شخصیت، صدا و انیمیشن باید یادگیری را تقویت کنند.
 
 ## قواعد ثابت
 
