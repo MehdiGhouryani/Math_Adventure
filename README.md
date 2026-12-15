@@ -1,59 +1,45 @@
 # Math Adventure
 
-**Android source:** 0.37.0 · **Content release:** world-1-0.37.0-draft-001  
-**Scope:** World 1 · 7 lessons · 41 activities · 18 pilot skills · 10 renderer families · 49 stage records  
-**Release status:** Development baseline; curriculum content remains draft and requires educator review. Repository contracts run automatically; Android APK builds and Emulator instrumentation are manual-only.
+**Android source:** 0.37.0 · **Content release:** `world-1-0.37.0-draft-001`  
+**Runtime:** 7 lessons · 41 activities · 49 stage records · 18 traced skills · 10 renderer families  
+**Architecture:** Kotlin · Jetpack Compose · Room/SQLite · local-first
 
-Math Adventure is a local-first, child-first Android learning experience. The MVP uses Kotlin, Jetpack Compose and Room/SQLite. The active product scope prioritizes the learning and activity engines; parent identity, authentication, remote APIs, PostgreSQL and sync are deferred.
+Math Adventure is a child-first Grade 1 Android learning app. The active Pilot Pack is a development baseline, not an approved curriculum release.
 
 ## Current state
+- Room schema is v5; preserve existing learner data and identifiers.
+- Curriculum map contains 5 worlds, 25 sections and 52 skills.
+- All active Pilot content remains Draft and requires source verification and educator review.
+- Candidate lessons and Native QA previews are not part of the active Pilot Pack.
+- Parent identity, authentication, backend, CMS and remote sync are outside the active MVP.
 
-- StageMap is the canonical source for activity order within each lesson. The v0.37 repository resolves activities by the seven-stage map rather than relying on raw JSON array order.
-- Room schema v5, existing skill/activity identifiers and evaluation rules are preserved.
-- The student experience uses short, visual-first cues. Full instructions and accessible descriptions remain available through semantics and optional speech.
-- All 49 authored stage records and the pilot learning content remain draft_requires_educator_review; they are not approved curriculum.
-- The source Skill Graph cycle MA-G1-CNT-006 ↔ MA-G1-NUM-008 is deliberately retained for specialist review.
-- Android SDK setup, the official Gradle Wrapper JAR checksum, and the CI environment doctor now pass. Toolchain resolution is now pinned to the published AGP 9.3.3 / Gradle 9.7.0 combination. Android APK packaging and Emulator instrumentation are intentionally excluded from push/PR CI. They run only through the manually dispatched workflow when explicitly requested. A successful build does not imply curriculum approval or Play signing readiness.
+## AI handoff
+AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md](IMPLEMENTATION.md) for current status and the next action. These are the only project-level AI instruction/status documents. Do not create parallel handoff or status files.
 
-AI contributors must first read [AGENTS.md](AGENTS.md) and the [AI handoff index](docs/ai/README.md). Start with the single [Implementation Control Center](IMPLEMENTATION.md) for current status, priorities, decisions and handoff. [Project state](docs/status/PROJECT_STATE.md) is a product-state snapshot; [Latest QA/build report](docs/status/LATEST_QA_AND_BUILD_REPORT.md) is commit-specific evidence.
-
-### Project tracking and phase authority
-
-- `IMPLEMENTATION.md` is the **single operational source of truth**: current baseline, priorities, critical decisions, risks, implementation log and next action.
-- `docs/architecture/implementation/LOCAL_FIRST_ROADMAP.md` contains the detailed technical M0–M7 gate model; it does not override the current status in `IMPLEMENTATION.md`.
-- `docs/curriculum/production/GRADE1_EXECUTION_ROADMAP_V0.1_FA.md` retains the high-level curriculum phases; individual World plans and Section/Skill CSVs contain their specialist detail.
-- `docs/status/PROJECT_STATE.md` is a historical/product-state snapshot. `LATEST_QA_AND_BUILD_REPORT.md` records evidence against exact SHAs and CI runs.
-- `docs/status/CURRENT_BACKLOG.md` is retained as a compatibility link. Its previous long-form backlog is archived and is not the active priority queue.
-- CSV backlog/catalog files are supporting detail, not independent sources of current truth.
-
-
-## Repository layout
-
+## Repository map
 | Path | Purpose |
 |---|---|
-| android/ | Native Android application, Gradle configuration, runtime assets and Android-specific scripts |
-| contracts/ | Active JSON schemas: activity and lesson-stage-map |
-| docs/product/ | MA-00, MA-01, MA-02, source coverage and product references |
-| docs/design/ | MA-03/MA-04, student text guidance, design references and required visual source assets |
-| docs/architecture/ | MA-05, ADRs, active policies, build guidance and implementation planning |
-| docs/curriculum/ | World 1 content book, stage maps, traceability matrices and content production; Grade 2 reference is future-only |
-| docs/status/ | Current backlog, factual project state and latest QA/build evidence |
-| docs/quality/ | Product-quality remediation plan and quality gates |
-| docs/research/ | Learning-science evidence register and research decisions |
-| scripts/ | Repository contract, curriculum, Android static and asset validation tools |
-| .github/workflows/ | Manual Android verification and automatic repository contract CI |
+| `android/` | Native Android app, runtime assets, Gradle and Android scripts |
+| `contracts/` | Active JSON schemas |
+| `scripts/` | Repository validators and focused tests |
+| `docs/product/` | Product scope and source references |
+| `docs/architecture/` | Architecture, ADRs, build guidance and technical detail |
+| `docs/design/` | UX, visual system, student language and accessibility |
+| `docs/curriculum/` | Curriculum source trace, educator review and Draft candidates |
+| `docs/quality/`, `docs/research/` | Quality gates and supporting evidence |
+| `tools/content-studio/` | Local content authoring utility |
+| `.github/workflows/` | Contracts CI and manual Android verification |
 
-The Android runtime Pilot Pack is stored once at android/app/src/main/assets/pilot_pack_01.sample.json. This is the canonical data file packaged by the app; it is not duplicated under contracts/ or documentation snapshots.
+The canonical runtime Pilot Pack is `android/app/src/main/assets/pilot_pack_01.sample.json`; active schemas are in `contracts/`.
 
-## Validation
-
+## Static validation
 Install development dependencies:
 
 ```bash
 python -m pip install -r requirements-dev.txt
 ```
 
-Run the repository checks from the repository root:
+Run relevant checks from the repository root:
 
 ```bash
 python scripts/validate_contracts.py
@@ -69,15 +55,12 @@ python scripts/validate_lesson_stage_maps.py
 python scripts/validate_native_counting_preview.py
 ```
 
-The canonical Android Pilot Pack and curriculum JSON assets are under android/app/src/main/assets/. The active schemas are under contracts/.
+## Android build and Emulator
+**Manual verification only.** Do not build APK/AAB files or run the full Emulator suite during routine implementation. The Android workflow is dispatched manually; both build and instrumentation inputs default to `false`. Run these checks only when the project owner explicitly requests final verification.
 
-## Android build
+Expected toolchain: JDK 17+, Android SDK Platform 37, Build Tools 36.0.0, AGP 9.3.3 and the pinned Gradle 9.7.0 distribution.
 
-See [Android build guide](docs/architecture/build/BUILD_GUIDE_FA.md) and [toolchain baseline](docs/architecture/build/TOOLCHAIN_BASELINE.md).
-
-Expected toolchain: JDK 17+, Android SDK Platform 37, Build Tools 36.0.0, AGP 9.3.3 and the pinned Gradle 9.7.0 distribution. The wrapper bootstrap script downloads only the official JAR and verifies its SHA-256 before installing it.
-
-From the repository root:
+Owner-approved local build:
 
 ```bash
 cd android
@@ -86,14 +69,17 @@ bash scripts/doctor.sh --require-sdk
 ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:lintRelease :app:compileDebugAndroidTestKotlin :app:assembleDebug :app:assembleRelease
 ```
 
-Room and Compose instrumentation is executed in CI on an API 30, x86_64 Android Emulator using the `default` system-image target. For a local run, start a compatible emulator, then execute:
+Owner-approved Emulator test, with a compatible emulator running:
 
 ```bash
 ./gradlew --no-daemon :app:connectedDebugAndroidTest
 ```
 
-Do not commit machine-specific local.properties, SDK directories, secrets, fabricated wrapper artifacts or generated APKs. A static Python/domain check is not a substitute for a full Gradle/Compose build or device runtime verification.
+Never commit machine-specific `local.properties`, SDK directories, secrets, signing keys or generated APK/AAB files.
 
-## Contribution and project decisions
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture decision register](docs/architecture/adr/ADR_REGISTER_FA.md), and [technical decision sign-off](docs/architecture/TECHNICAL_DECISION_SIGNOFF_FA.md) before changing product architecture. The [implementation backlog CSV](docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv) is a historical/detail catalog. Current execution priority is maintained only in [IMPLEMENTATION.md](IMPLEMENTATION.md).
+## Project references
+- [Architecture index](docs/architecture/README.md)
+- [Design index](docs/design/README.md)
+- [Curriculum index](docs/curriculum/README.md)
+- [Product index](docs/product/README.md)
+- [Contribution guidance](CONTRIBUTING.md)
