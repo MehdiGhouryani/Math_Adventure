@@ -27,7 +27,8 @@
 - [x] تاریخچه طولانی Control Center آرشیو شد.
 - [x] Android Build و Emulator از اجرای خودکار به اجرای دستی منتقل شدند.
 - [x] ایجاد Draft PR شماره ۴: [AI handoff](https://github.com/MehdiGhouryani/Math_Adventure/pull/4).
-- [x] Contracts CI روی SHA `3aa63a47e5f707668a7ef5734bbd05816de13ee1` موفق شد: [Run 49423892755](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49423892755).
+- [x] Contracts CI روی تغییر Workflow و Validator موفق شد: [Run 49424728496](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49424728496) · SHA `25624222ddc1a05a0ab58279c9e0b7220ecdd7d6`. تغییرات بعدی فقط مستندات AI/triage بوده‌اند.
+- [x] ثبت ریشه‌یابی ۶ شکست Emulator در `docs/ai/CI_FAILURE_TRIAGE_FA.md`.
 - [ ] بازبینی مالک و ادغام PR؛ بدون تأیید مالک ادغام نشود.
 
 ## CI و بدهی فنی باز
