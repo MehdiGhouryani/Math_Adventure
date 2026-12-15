@@ -48,7 +48,8 @@
 - پس از fb91e1a، run-instrumentation-on-emulator.sh و check_instrumentation.py با سه اعتبارسنج android_instrumentation_contract، activity_prompt_state_isolation و interaction_draft_owner هماهنگ شدند. کنترل پویا برای هر رویداد numtests، ترتیب شروع و موفقیت، خلاصه یکتا و کد پایانی را می‌سنجد. خطای adb و tee شکست است. عنوان گزارش طبق android_foundation حفظ شد.
 - test_instrumentation_report.py شامل ۲۱ حالت است. بازپخش خطوط شمارش واقعی Job 150788045604 با ۲۱۹ شروع و ۲۱۳ موفق و ۶ شکست به درستی رد شد. نمونه موفق ۲۱۹تایی مصنوعی پذیرفته شد. این اجرای دستگاه نیست.
 - ۳۱ تست unittest، bash -n، سه اعتبارسنج بالا، android_build_policy، android_foundation و test_local_sqlite_migrations موفق شدند. مسیر PilotSessionViewModel، PilotProgressRepository، DAO و MathAdventureDatabase بررسی شد. git diff برای src/main خالی است. پیش‌نمایش‌ها خارج از Progress هستند. مهاجرت ۱ تا ۵، حفظ Attempt و جداسازی Draft و Review در SQLite موفق بود. Resume و Completion روی دستگاه باز است.
-- Contracts برای f0b33b9 و fb91e1a موفق بود. بعدی: بررسی CI شمارنده و درخواست اجازه مالک. Gate باز است.
+- Contracts موفق روی f0b33b9 (49635341778)، fb91e1a (49635498875) و [dadb5f0](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49635867880). هر ۲۱۹ @Test حفظ شد. git diff --check موفق بود.
+- **کدنویسی P0 آمادهٔ تأیید نهایی؛ Gate باز**. پس از اجازه صریح مالک، android.yml با build_apk و run_instrumentation اجرا شود. Build، Lint، Domain JUnit، ساخت و آپلود APK و اجرای کامل Room، Compose و Accessibility هنوز انجام نشده‌اند. شش تست و شمارنده باید روی دستگاه تأیید شوند. P1 شروع نشده است.
 
 ## قواعد ثابت
 - `AGENTS.md`، همین فایل و [Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) اسناد کنترلی اصلی‌اند.
