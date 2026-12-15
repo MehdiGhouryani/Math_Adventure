@@ -302,10 +302,11 @@
 6. P1.5 — اصول Game Loop، شخصیت، صدا، حرکت و پاداش.
 7. P1.6 — Design Tokens، Component Spec و Prototype یک حلقهٔ یادگیری کامل.
 8. P1.7 — دوگذر بازبینی آموزشی AI (نقش آموزگار و منتقد)، ثبت محدودیت بازبینی انسانی/آزمون کودک و اولویت‌بندی Backlog.
+9. P1.8 — جمع‌بندی گزارش فشرده، تعیین تکلیف Gate و آماده‌سازی handoff به P2.
 
-**خروجی‌ها:** Source & Sequence Map؛ ماتریس ممیزی Stage/Activity؛ گزارش PA-01 تا PA-07؛ Benchmark مستند؛ Child UX Spec؛ Game/Character/Audio/Motion Brief؛ Design System؛ Prototype؛ گزارش بازبینی و Backlog اولویت‌دار.
+**خروجی‌ها:** Source & Sequence Map؛ ماتریس ممیزی Stage/Activity؛ گزارش PA-01 تا PA-07؛ Benchmark مستند؛ Child UX Spec؛ Game/Character/Audio/Motion Brief؛ Design System؛ Prototype؛ دوگذر AI_PEDAGOGICAL_REVIEW؛ و گزارش فشردهٔ واحد `P1_FINAL_REPORT_FA.md` با Backlog اولویت‌دار.
 
-**Gate P1:** احراز C105 و مرجع Markdown تأییدشده توسط مالک، ممیزی کامل Pilot، تعیین تکلیف ۱۳ تعارض و ۷ پیوند بی‌شاهد، PA-01 تا PA-07، دوگذر بازبینی آموزشی AI، Benchmark، UX، Design System، Prototype و Backlog. اگر موردی شاهد کافی ندارد، باید از دامنهٔ قابل‌انتشار خارج و برای بازبینی انسانی پیش از Release علامت‌گذاری شود.
+**Gate P1:** احراز C105 و مرجع Markdown تأییدشده توسط مالک، ممیزی کامل Pilot، تعیین تکلیف ۱۳ تعارض و ۷ پیوند بی‌شاهد، PA-01 تا PA-07، دوگذر بازبینی آموزشی AI، Benchmark، UX، Design System، Prototype و گزارش فشردهٔ P1. اگر موردی شاهد کافی ندارد، باید از دامنهٔ قابل‌انتشار خارج و برای بازبینی انسانی پیش از Release علامت‌گذاری شود.
 
 وضعیت می‌تواند `P1_BLOCKED` یا `P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING` باشد. در وضعیت دوم، P2 مجاز است؛ اما بازبینی آموزگار انسانی و آزمون کودک پیش‌نیاز انتشار در P4/P8 باقی می‌مانند. ساخت Prototype یا PASS شدن CI به‌تنهایی Gate را نمی‌بندد.
 
