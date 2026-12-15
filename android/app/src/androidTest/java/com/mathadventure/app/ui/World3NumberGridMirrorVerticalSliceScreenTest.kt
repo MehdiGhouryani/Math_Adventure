@@ -16,9 +16,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeLeft
-import androidx.compose.ui.test.swipeRight
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -49,9 +46,7 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
         composeRule.onNodeWithText("برای دیدن همهٔ خانه‌ها، شبکه را به چپ و راست بکش.")
             .assertIsDisplayed()
         composeRule.onNodeWithContentDescription("شبکهٔ تقارن").assert(hasScrollAction())
-        composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۳")
-            .performScrollTo()
-            .assertIsDisplayed()
+        composeRule.showSymmetryCell("خانهٔ داده‌شده، سطر ۱ ستون ۳")
             .assertHeightIsAtLeast(48.dp)
     }
 
@@ -170,22 +165,10 @@ class World3NumberGridMirrorVerticalSliceScreenTest {
     }
 
     private fun selectExpectedCells(vararg descriptions: String) {
-        // The cell grid scrolls horizontally inside the lesson's vertical scroller.
-        // Bring the outer lesson to the board first; cell-level scrolling then handles X only.
-        composeRule.onNodeWithText("محور تقارن").performScrollTo()
         descriptions.forEach(::tapSymmetryCell)
     }
 
     private fun tapSymmetryCell(description: String) {
-        val columnDigit = description.substringAfterLast("ستون ").firstOrNull()
-        val column = columnDigit?.let { "۰۱۲۳۴۵۶۷۸۹".indexOf(it) }?.takeIf { it >= 0 } ?: 1
-        composeRule.onNodeWithText("محور تقارن").performScrollTo()
-        composeRule.onNodeWithContentDescription("شبکهٔ تقارن").performTouchInput {
-            if (column >= 5) swipeLeft() else swipeRight()
-        }
-        composeRule.onNodeWithContentDescription(description)
-            .performScrollTo()
-            .assertIsDisplayed()
-            .performClick()
+        composeRule.showSymmetryCell(description).performClick()
     }
 }

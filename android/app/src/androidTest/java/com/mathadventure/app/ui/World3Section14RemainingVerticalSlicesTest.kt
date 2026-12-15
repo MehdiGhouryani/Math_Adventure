@@ -15,9 +15,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeLeft
-import androidx.compose.ui.test.swipeRight
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -156,7 +153,7 @@ class World3Section14RemainingVerticalSlicesTest {
         composeRule.onNodeWithContentDescription("محور تقارن").assertIsDisplayed()
         composeRule.onNodeWithText("محور عمودی در این پیش‌نمایش فرض طراحی اولیه است و هنوز با PDF رسمی تطبیق نشده است.")
             .performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("خانهٔ داده‌شده، سطر ۱ ستون ۱").performScrollTo().assertIsDisplayed()
+        composeRule.showSymmetryCell("خانهٔ داده‌شده، سطر ۱ ستون ۱")
 
         tapSymmetryCell("خانهٔ آینه‌ای خالی، سطر ۳ ستون ۶")
         tapSymmetryCell("خانهٔ آینه‌ای خالی، سطر ۱ ستون ۷")
@@ -200,15 +197,6 @@ class World3Section14RemainingVerticalSlicesTest {
     }
 
     private fun tapSymmetryCell(description: String) {
-        val columnDigit = description.substringAfterLast("ستون ").firstOrNull()
-        val column = columnDigit?.let { "۰۱۲۳۴۵۶۷۸۹".indexOf(it) }?.takeIf { it >= 0 } ?: 1
-        composeRule.onNodeWithText("محور تقارن").performScrollTo()
-        composeRule.onNodeWithContentDescription("شبکهٔ تقارن").performTouchInput {
-            if (column >= 5) swipeLeft() else swipeRight()
-        }
-        composeRule.onNodeWithContentDescription(description)
-            .performScrollTo()
-            .assertIsDisplayed()
-            .performClick()
+        composeRule.showSymmetryCell(description).performClick()
     }
 }

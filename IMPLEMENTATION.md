@@ -43,7 +43,9 @@
 - DomainActivityBoardsTest:1879 با LessonScreens:336 همسان شد. یک بازی ثبت‌شده و عدم نمایش شناسه همچنان بررسی می‌شوند.
 - GridPatternContinueBoardTest:126–128 (خطوط مبنا) با GridPatternContinueBoard:114–119 همسان شد. ۷ و ۸ انتخابی و ۹ خالی است. برای پیمایش شمارندهٔ بیرون شبکه، ستون میزبان تست مانند درس پیمایش عمودی دارد.
 - بررسی اولیه validate_android_instrumentation_contract.py موفق بود، اما خود اعتبارسنج عدد قدیمی را الزام می‌کند. اجرای Android معلق است.
-- بعدی: پیمایش تقارن و کنترل شمارنده.
+- پس از f0b33b9، در World3NumberGridMirrorVerticalSliceScreenTest:179 و World3Section14RemainingVerticalSlicesTest:202 عنوان به‌جای ردیف پیمایش می‌شد. CountingVerticalSliceStages:144 عمودی و GeometryActivityRenderers:111 افقی است. SymmetryCellActions ابتدا ردیف را در درس و سپس ستون را در شبکه نمایان می‌کند. نمایش و کلیک حفظ شد. صفحه ۸۳ اصلاح و تکمیل هر دو ردیف ۷ ستون ۳، صفحه ۹۸ اصلاح ردیف ۳ ستون ۶ و تکمیل ردیف ۴ ستون ۵. تأیید روی دستگاه باز است.
+- اعتبارسنج‌های native_world3_symmetry_preview، native_world3_section14_remaining_previews، activity_prompt_state_isolation و interaction_draft_owner و git diff --check موفق بودند.
+- بعدی: کنترل شمارنده و ممیزی داده.
 
 ## قواعد ثابت
 - `AGENTS.md`، همین فایل و [Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) اسناد کنترلی اصلی‌اند.
