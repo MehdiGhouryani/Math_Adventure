@@ -1,0 +1,404 @@
+book_order,printed_page,pdf_page,book_section,source_activity,concept,allowed_vocabulary,allowed_symbols,skill_id,prerequisite,app_world,lesson_id,stage_id,activity_id,trace_status,scope,note
+1,1,8,1,لوحهٔ آغاز بخش؛ زمینه‌سازی کل به جزء، بدون Attempt مستقل.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+1,1,8,1,,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+1,1,8,1,,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+1,1,8,1,,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-003,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+1,1,8,1,,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+1,1,8,1,,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-TOOL-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+2,2,9,1,شمارش شکل‌های هم‌نوع و بیان تعداد دسته‌های ۱ تا ۵.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+2,2,9,1,شمارش شکل‌های هم‌نوع و بیان تعداد دسته‌های ۱ تا ۵.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-001,,world-1,g1-counting-001,hands_on,g1-counting-001-a1,UNVERIFIED,candidate_link,aligned_candidate
+2,2,9,1,شمارش شکل‌های هم‌نوع و بیان تعداد دسته‌های ۱ تا ۵.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-1,g1-counting-001,visual_representation,g1-counting-001-a2,UNVERIFIED,candidate_link,aligned_candidate
+2,2,9,1,شمارش شکل‌های هم‌نوع و بیان تعداد دسته‌های ۱ تا ۵.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-1,g1-counting-001,language_symbol,g1-counting-001-a4,UNVERIFIED,candidate_link,aligned_candidate
+2,2,9,1,شمارش شکل‌های هم‌نوع و بیان تعداد دسته‌های ۱ تا ۵.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-CNT-001,,world-1,g1-counting-001,learning_transfer,g1-counting-001-a5,UNVERIFIED,candidate_link,aligned_candidate
+2,2,9,1,شمارش شکل‌های هم‌نوع و بیان تعداد دسته‌های ۱ تا ۵.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-NUM-003,"MA-G1-NUM-001,MA-G1-NUM-002",world-1,g1-number-build-001,language_symbol,g1-number-build-001-a1,CONFLICT,candidate_link,skill_scope_review
+3,3,10,1,شمارش دستهٔ هر شکل و رنگ‌کردن همان تعداد خانه.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+4,4,11,1,ادامهٔ الگوی شکل‌ها با رنگ‌کردن خانه‌ها.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+4,4,11,1,ادامهٔ الگوی شکل‌ها با رنگ‌کردن خانه‌ها.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-pattern-001,learning_transfer,g1-pattern-001-a1,UNVERIFIED,candidate_link,aligned_candidate
+4,4,11,1,ادامهٔ الگوی شکل‌ها با رنگ‌کردن خانه‌ها.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-pattern-001,hands_on,g1-pattern-001-a2,UNVERIFIED,candidate_link,aligned_candidate
+5,5,12,1,انتخاب دستهٔ دارای الگو و ادامه‌دادن همان ترتیب.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+5,5,12,1,انتخاب دستهٔ دارای الگو و ادامه‌دادن همان ترتیب.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-pattern-001,visual_representation,g1-pattern-001-a3,UNVERIFIED,candidate_link,aligned_candidate
+5,5,12,1,انتخاب دستهٔ دارای الگو و ادامه‌دادن همان ترتیب.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-pattern-001,language_symbol,g1-pattern-001-a4,UNVERIFIED,candidate_link,skill_scope_review
+5,5,12,1,انتخاب دستهٔ دارای الگو و ادامه‌دادن همان ترتیب.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-pattern-001,guided_practice,g1-pattern-001-a5,UNVERIFIED,candidate_link,aligned_candidate
+6,6,13,1,وصل‌کردن دسته‌های هم‌تعداد با خط و راهنمای ساخت دسته‌های کوچک.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+7,7,14,1,نمایش عدد کمتر از ۵ با انگشت و ادامهٔ الگوی رنگی.,شمارش مجموعه‌های کوچک و الگوهای دیداری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+8,8,15,2,لوحهٔ آغاز Section 2؛ بدون تکلیف سنجشی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-003,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+8,8,15,2,,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+9,9,16,2,شمارش دسته‌ها، برابری از راه جفت‌سازی و تکمیل جدول.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+9,9,16,2,شمارش دسته‌ها، برابری از راه جفت‌سازی و تکمیل جدول.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-compare-sets-001,hands_on,g1-compare-sets-001-a1,UNVERIFIED,candidate_link,aligned_candidate
+9,9,16,2,شمارش دسته‌ها، برابری از راه جفت‌سازی و تکمیل جدول.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-compare-sets-001,language_symbol,g1-compare-sets-001-a2,UNVERIFIED,candidate_link,symbol_sequence_review
+9,9,16,2,شمارش دسته‌ها، برابری از راه جفت‌سازی و تکمیل جدول.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-compare-sets-001,guided_practice,g1-compare-sets-001-a3,UNVERIFIED,candidate_link,skill_scope_review
+9,9,16,2,شمارش دسته‌ها، برابری از راه جفت‌سازی و تکمیل جدول.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-compare-sets-001,learning_transfer,g1-compare-sets-001-a4,UNVERIFIED,candidate_link,activity_evidence_review
+10,10,17,2,تشخیص مقدارهای کوچک بدون شمردن تک‌تک و ادامهٔ یک الگو.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+10,10,17,2,تشخیص مقدارهای کوچک بدون شمردن تک‌تک و ادامهٔ یک الگو.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-003,MA-G1-CNT-001,world-1,g1-counting-001,guided_practice,g1-counting-001-a3,CONFLICT,candidate_link,section_sequence_review
+10,10,17,2,تشخیص مقدارهای کوچک بدون شمردن تک‌تک و ادامهٔ یک الگو.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-compare-sets-001,guided_practice,g1-compare-sets-001-a3,UNVERIFIED,candidate_link,skill_scope_review
+11,11,18,2,نمایش مقدار دو دسته با انگشتان.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+12,12,19,2,افزودن یک شکل و شمارش از مقدار آغازین.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+13,13,20,2,رنگ‌کردن خانه‌ها و تکمیل جدول‌های شگفت‌انگیز.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+13,13,20,2,رنگ‌کردن خانه‌ها و تکمیل جدول‌های شگفت‌انگیز.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-1,g1-compare-sets-001,visual_representation,g1-data-grid-002-a1,UNVERIFIED,candidate_link,activity_evidence_review
+14,14,21,2,گفتن یکی قبل و بعد و تکمیل الگوی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+14,14,21,2,گفتن یکی قبل و بعد و تکمیل الگوی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,g1-number-neighbor-001,language_symbol,g1-number-neighbor-001-a1,UNVERIFIED,candidate_link,aligned_candidate
+14,14,21,2,گفتن یکی قبل و بعد و تکمیل الگوی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,g1-number-neighbor-001,learning_transfer,g1-number-neighbor-001-a2,UNVERIFIED,candidate_link,aligned_candidate
+14,14,21,2,گفتن یکی قبل و بعد و تکمیل الگوی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,g1-number-neighbor-001,hands_on,g1-number-neighbor-001-a3,UNVERIFIED,candidate_link,skill_scope_review
+14,14,21,2,گفتن یکی قبل و بعد و تکمیل الگوی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,g1-number-neighbor-001,visual_representation,g1-number-neighbor-001-a4,UNVERIFIED,candidate_link,aligned_candidate
+14,14,21,2,گفتن یکی قبل و بعد و تکمیل الگوی مستقل.,تناظر، تشخیص سریع و تغییر یک‌واحدی,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,g1-number-neighbor-001,guided_practice,g1-number-neighbor-001-a5,UNVERIFIED,candidate_link,aligned_candidate
+15,15,22,3,افزودن دو شکل و شمارش از مقدار اولیه.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+15,15,22,3,,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-CNT-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+15,15,22,3,,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+15,15,22,3,,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-CNT-004,MA-G1-CNT-002,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+15,15,22,3,,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+15,15,22,3,,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-TOOL-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+15,15,22,3,,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+15,15,22,3,افزودن دو شکل و شمارش از مقدار اولیه.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-NUM-003,"MA-G1-NUM-001,MA-G1-NUM-002",world-1,g1-number-build-001,language_symbol,g1-number-build-001-a1,UNVERIFIED,candidate_link,skill_scope_review
+16,16,23,3,نمایش انگشتان و تکمیل الگو.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+16,16,23,3,نمایش انگشتان و تکمیل الگو.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-TOOL-001,,world-1,g1-number-build-001,guided_practice,g1-number-build-001-a3,UNVERIFIED,candidate_link,tool_evidence_review
+17,17,24,3,ساخت اشکال با چوب‌کبریت، شمارش میله و جدول.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+18,18,25,3,ساخت شکل تازه با چوب‌کبریت و شمارش اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+18,18,25,3,ساخت شکل تازه با چوب‌کبریت و شمارش اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-1,g1-number-build-001,hands_on,g1-number-build-001-a4,UNVERIFIED,candidate_link,construction_transfer_review
+18,18,25,3,ساخت شکل تازه با چوب‌کبریت و شمارش اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-1,g1-number-build-001,hands_on,g1-number-build-001-a4,UNVERIFIED,candidate_link,construction_transfer_review
+18,18,25,3,ساخت شکل تازه با چوب‌کبریت و شمارش اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-GEO-002,MA-G1-GEO-001,world-1,g1-number-build-001,visual_representation,g1-number-build-001-a5,UNVERIFIED,candidate_link,skill_scope_review
+19,19,26,3,افزودن دو شکل، شمارش از مقدار اولیه و ادامهٔ الگو.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+19,19,26,3,افزودن دو شکل، شمارش از مقدار اولیه و ادامهٔ الگو.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-1,g1-number-build-001,hands_on,g1-number-build-001-a2,UNVERIFIED,candidate_link,activity_evidence_review
+19,19,26,3,افزودن دو شکل، شمارش از مقدار اولیه و ادامهٔ الگو.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-TOOL-001,,world-1,g1-number-build-001,hands_on,g1-number-build-001-a2,UNVERIFIED,candidate_link,activity_evidence_review
+19,19,26,3,افزودن دو شکل، شمارش از مقدار اولیه و ادامهٔ الگو.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-1,g1-number-build-001,learning_transfer,g1-number-build-001-a7,UNVERIFIED,candidate_link,activity_evidence_review
+20,20,27,3,شمارش اجزای کوچک سازندهٔ شکل بزرگ.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+21,21,28,3,تکمیل خانه‌های جدول و ساخت کل از اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+21,21,28,3,تکمیل خانه‌های جدول و ساخت کل از اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-1,g1-number-build-001,hands_on,g1-number-build-001-a2,UNVERIFIED,candidate_link,activity_evidence_review
+21,21,28,3,تکمیل خانه‌های جدول و ساخت کل از اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-TOOL-001,,world-1,g1-number-build-001,hands_on,g1-number-build-001-a2,UNVERIFIED,candidate_link,activity_evidence_review
+21,21,28,3,تکمیل خانه‌های جدول و ساخت کل از اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-1,g1-number-build-001,guided_practice,g1-number-build-001-a6,UNVERIFIED,candidate_link,aligned_candidate
+21,21,28,3,تکمیل خانه‌های جدول و ساخت کل از اجزا.,ادامه شمارش و ساختن مقدار با دو واحد بیشتر,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-1,g1-number-build-001,learning_transfer,g1-number-build-001-a7,UNVERIFIED,candidate_link,activity_evidence_review
+22,22,29,4,لوحهٔ آغاز Section 4؛ بدون سنجش مستقل.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-002,MA-G1-GEO-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-TOOL-001,,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+22,22,29,4,,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+23,23,30,4,شمارش گوشه، میله و رنگ؛ الگوی جداگانه.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+23,23,30,4,شمارش گوشه، میله و رنگ؛ الگوی جداگانه.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-002,MA-G1-GEO-001,world-1,g1-number-build-001,visual_representation,g1-number-build-001-a5,CONFLICT,candidate_link,skill_scope_review
+23,23,30,4,شمارش گوشه، میله و رنگ؛ الگوی جداگانه.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-001,,world-1,g1-shapes-data-001,visual_representation,g1-shapes-data-001-a1,UNVERIFIED,candidate_link,skill_scope_review
+23,23,30,4,شمارش گوشه، میله و رنگ؛ الگوی جداگانه.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-002,MA-G1-GEO-001,world-1,g1-shapes-data-001,language_symbol,g1-shapes-data-001-a2,UNVERIFIED,candidate_link,aligned_candidate
+24,24,31,4,ثبت دسته‌ها با چوب‌خط و نمودار گروه‌های پنج‌تایی.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+25,25,32,4,خواندن تعداد با انگشت و ادامهٔ الگو.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+26,26,33,4,استفاده از شابلون برای رسم شکل.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+26,26,33,4,استفاده از شابلون برای رسم شکل.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-001,,world-1,g1-shapes-data-001,visual_representation,g1-shapes-data-001-a1,UNVERIFIED,candidate_link,skill_scope_review
+26,26,33,4,استفاده از شابلون برای رسم شکل.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-1,g1-shapes-data-001,hands_on,g1-shapes-data-001-a3,UNVERIFIED,candidate_link,construction_transfer_review
+26,26,33,4,استفاده از شابلون برای رسم شکل.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-1,g1-shapes-data-001,hands_on,g1-shapes-data-001-a3,UNVERIFIED,candidate_link,construction_transfer_review
+27,27,34,4,ثبت تعداد حیوانات با چوب‌خط.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+27,27,34,4,ثبت تعداد حیوانات با چوب‌خط.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-shapes-data-001,guided_practice,g1-shapes-data-001-a4,UNVERIFIED,candidate_link,aligned_candidate
+27,27,34,4,ثبت تعداد حیوانات با چوب‌خط.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-shapes-data-001,guided_practice,g1-shapes-data-001-a6,UNVERIFIED,candidate_link,no_direct_match_review
+28,28,35,4,شمارش مکعب‌ها و تکمیل جدول.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+28,28,35,4,شمارش مکعب‌ها و تکمیل جدول.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-1,g1-shapes-data-001,learning_transfer,g1-shapes-data-001-a5,UNVERIFIED,candidate_link,activity_evidence_review
+28,28,35,4,شمارش مکعب‌ها و تکمیل جدول.,ویژگی‌های شکل، چوب‌خط و ابزار هندسی,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-shapes-data-001,guided_practice,g1-shapes-data-001-a6,UNVERIFIED,candidate_link,no_direct_match_review
+29,29,36,5,لوحهٔ آغاز Section 5؛ بدون سنجش مستقل.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+29,29,36,5,,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-ADD-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+29,29,36,5,,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-SUB-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+29,29,36,5,,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-NUM-003,"MA-G1-NUM-001,MA-G1-NUM-002",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+29,29,36,5,,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+29,29,36,5,,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-PRO-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+30,30,37,5,ثبت چوب‌خط برای دو دسته و گفتن تعداد کل.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+30,30,37,5,ثبت چوب‌خط برای دو دسته و گفتن تعداد کل.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-PRO-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-combine-remove-001,hands_on,g1-combine-remove-001-a3,UNVERIFIED,candidate_link,aligned_candidate
+30,30,37,5,ثبت چوب‌خط برای دو دسته و گفتن تعداد کل.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-ADD-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-1,g1-combine-remove-001,guided_practice,g1-combine-groups-001-a1,UNVERIFIED,candidate_link,aligned_candidate
+30,30,37,5,ثبت چوب‌خط برای دو دسته و گفتن تعداد کل.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-combine-remove-001,learning_transfer,g1-combine-remove-001-a7,UNVERIFIED,candidate_link,activity_evidence_review
+30,30,37,5,ثبت چوب‌خط برای دو دسته و گفتن تعداد کل.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-PRO-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-combine-remove-001,language_symbol,g1-combine-remove-001-a8,UNVERIFIED,candidate_link,symbol_sequence_review
+31,31,38,5,برداشتن با انگشت و توضیح مقدار باقی‌مانده، بدون نماد تفریق.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+31,31,38,5,برداشتن با انگشت و توضیح مقدار باقی‌مانده، بدون نماد تفریق.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-SUB-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-1,g1-combine-remove-001,learning_transfer,g1-remove-objects-001-a1,UNVERIFIED,candidate_link,aligned_candidate
+32,32,39,5,ادامهٔ الگو؛ ساخت الگو با ابزار در راهنمای آموزگار.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+32,32,39,5,ادامهٔ الگو؛ ساخت الگو با ابزار در راهنمای آموزگار.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-combine-remove-001,learning_transfer,g1-combine-remove-001-a4,UNVERIFIED,candidate_link,aligned_candidate
+33,33,40,5,بستن انگشت، چوب‌خط باقی‌مانده و مواجههٔ غیرمستقیم با صفر.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+33,33,40,5,بستن انگشت، چوب‌خط باقی‌مانده و مواجههٔ غیرمستقیم با صفر.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-TOOL-001,,world-1,g1-combine-remove-001,visual_representation,g1-combine-remove-001-a6,UNVERIFIED,candidate_link,tool_evidence_review
+33,33,40,5,بستن انگشت، چوب‌خط باقی‌مانده و مواجههٔ غیرمستقیم با صفر.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-1,g1-combine-remove-001,learning_transfer,g1-combine-remove-001-a7,UNVERIFIED,candidate_link,activity_evidence_review
+34,34,41,5,ادامهٔ الگو و رسم واحد تکرار.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+34,34,41,5,ادامهٔ الگو و رسم واحد تکرار.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-1,g1-combine-remove-001,learning_transfer,g1-combine-remove-001-a4,UNVERIFIED,candidate_link,aligned_candidate
+35,35,42,5,رسم/برش شکل و شمارش گوشه و لبه.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,,,world-1,,,,UNVERIFIED,page,
+35,35,42,5,رسم/برش شکل و شمارش گوشه و لبه.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-1,g1-combine-remove-001,learning_transfer,g1-combine-remove-001-a5,UNVERIFIED,candidate_link,construction_transfer_review
+35,35,42,5,رسم/برش شکل و شمارش گوشه و لبه.,ترکیب و برداشتن در موقعیت‌های تصویری,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-1,g1-combine-remove-001,learning_transfer,g1-combine-remove-001-a5,UNVERIFIED,candidate_link,construction_transfer_review
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,MA-G1-ADD-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,MA-G1-SUB-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,MA-G1-PRO-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,MA-G1-PRO-002,"MA-G1-PRO-001,MA-G1-TOOL-001",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+36,36,43,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+37,37,44,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+38,38,45,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+39,39,46,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+40,40,47,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+41,41,48,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+42,42,49,6,,آمادگی جمع و تفریق با مدل عینی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+43,43,50,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+43,43,50,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,MA-G1-NUM-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+43,43,50,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,MA-G1-CNT-001,,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+43,43,50,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+43,43,50,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,MA-G1-TOOL-001,,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+43,43,50,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+44,44,51,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+45,45,52,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+46,46,53,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+47,47,54,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+48,48,55,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+49,49,56,7,,پیوند مقدار با نمادهای ۱ و ۲,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,MA-G1-NUM-002,"MA-G1-CNT-001,MA-G1-CNT-002",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,MA-G1-MEA-001,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+50,50,57,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,MA-G1-MEA-002,"MA-G1-MEA-001,MA-G1-CNT-004",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+51,51,58,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+52,52,59,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+53,53,60,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+54,54,61,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+55,55,62,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+56,56,63,8,,پیوند مقدار با نمادهای ۳ و ۴,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,MA-G1-NUM-003,"MA-G1-NUM-001,MA-G1-NUM-002",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,MA-G1-NUM-004,MA-G1-CNT-002,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,MA-G1-ADD-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,MA-G1-SUB-001,"MA-G1-CNT-001,MA-G1-NUM-003",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,MA-G1-CNT-002,MA-G1-CNT-001,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+57,57,64,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+58,58,65,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+59,59,66,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+60,60,67,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+61,61,68,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+62,62,69,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+63,63,70,9,,عدد ۵، صفر و نمایش‌های ترکیبی,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,MA-G1-NUM-005,"MA-G1-NUM-003,MA-G1-CNT-005",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,MA-G1-CMP-001,"MA-G1-CNT-005,MA-G1-NUM-005",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,MA-G1-MEA-002,"MA-G1-MEA-001,MA-G1-CNT-004",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+64,64,71,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,MA-G1-TOOL-001,,world-2,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+65,65,72,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+66,66,73,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+67,67,74,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+68,68,75,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+69,69,76,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+70,70,77,10,,عددهای ۶ و ۷، پنج‌تایی و مقایسه,PENDING,PENDING,,,world-2,,,,UNVERIFIED,page,
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-EQ-001,MA-G1-CNT-005,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-NUM-006,"MA-G1-NUM-003,MA-G1-NUM-005",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+71,71,78,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+72,72,79,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+73,73,80,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+74,74,81,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+75,75,82,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+76,76,83,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+77,77,84,11,,برابرکردن دسته‌ها و عدد ۸,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-CMP-001,"MA-G1-CNT-005,MA-G1-NUM-005",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-CNT-005,"MA-G1-CNT-001,MA-G1-CNT-002",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-EQ-001,MA-G1-CNT-005,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-NUM-006,"MA-G1-NUM-003,MA-G1-NUM-005",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-PAT-002,"MA-G1-PAT-001,MA-G1-GEO-004",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-MEA-001,MA-G1-CNT-001,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+78,78,85,12,,مقایسه و عدد ۹,PENDING,PENDING,MA-G1-MEA-002,"MA-G1-MEA-001,MA-G1-CNT-004",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+79,79,86,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+80,80,87,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+81,81,88,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+82,82,89,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+83,83,90,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+84,84,91,12,,مقایسه و عدد ۹,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-ADD-002,"MA-G1-ADD-001,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-NUM-006,"MA-G1-NUM-003,MA-G1-NUM-005",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-EQ-001,MA-G1-CNT-005,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-PAT-002,"MA-G1-PAT-001,MA-G1-GEO-004",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+85,85,92,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+86,86,93,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+87,87,94,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+88,88,95,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+89,89,96,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+90,90,97,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+91,91,98,13,,جمع، علامت + و عدد ۱۰,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-SUB-002,"MA-G1-SUB-001,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-ADD-002,"MA-G1-ADD-001,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-PRO-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-PRO-002,"MA-G1-PRO-001,MA-G1-TOOL-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-MEA-002,"MA-G1-MEA-001,MA-G1-CNT-004",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+92,92,99,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,MA-G1-PRO-003,"MA-G1-PRO-002,MA-G1-ADD-001,MA-G1-SUB-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+93,93,100,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+94,94,101,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+95,95,102,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+96,96,103,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+97,97,104,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+98,98,105,14,,تفریق، علامت − و مسئله‌های «بود/رفت/ماند»,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-NUM-007,"MA-G1-NUM-003,MA-G1-NUM-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-CNT-006,"MA-G1-CNT-004,MA-G1-NUM-008",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-DAT-001,"MA-G1-CNT-001,MA-G1-CNT-002",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-DAT-002,"MA-G1-DAT-001,MA-G1-GEO-003",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-MEA-001,MA-G1-CNT-001,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-PAT-001,MA-G1-CNT-001,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-PAT-002,"MA-G1-PAT-001,MA-G1-GEO-004",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-GEO-001,,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-GEO-002,MA-G1-GEO-001,world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+99,99,106,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,MA-G1-NUM-008,"MA-G1-NUM-006,MA-G1-CNT-006",world-3,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+100,100,107,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+101,101,108,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+102,102,109,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+103,103,110,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+104,104,111,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+105,105,112,15,,دسته‌بندی و ده‌تایی/یکی,PENDING,PENDING,,,world-3,,,,UNVERIFIED,page,
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,MA-G1-NUM-008,"MA-G1-NUM-006,MA-G1-CNT-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,MA-G1-CNT-006,"MA-G1-CNT-004,MA-G1-NUM-008",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,MA-G1-ADD-002,"MA-G1-ADD-001,MA-G1-NUM-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,MA-G1-MEA-004,"MA-G1-MEA-003,MA-G1-CNT-004",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,MA-G1-MEA-001,MA-G1-CNT-001,world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+106,106,113,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,MA-G1-TOOL-001,,world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+107,107,114,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+108,108,115,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+109,109,116,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+110,110,117,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+111,111,118,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+112,112,119,16,,عددهای ۱۱ تا ۱۹ و نمایش ده‌تایی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-ADD-003,"MA-G1-ADD-002,MA-G1-NUM-007",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-ADD-004,"MA-G1-ADD-003,MA-G1-CNT-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-SUB-003,"MA-G1-SUB-002,MA-G1-NUM-007",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-CMP-001,"MA-G1-CNT-005,MA-G1-NUM-005",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-MEA-001,MA-G1-CNT-001,world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-MEA-002,"MA-G1-MEA-001,MA-G1-CNT-004",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-MEA-003,,world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+113,113,120,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+114,114,121,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+115,115,122,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+116,116,123,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+117,117,124,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+118,118,125,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+119,119,126,17,,جمع و تفریق، مقایسه، فصل و اندازه‌گیری,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+120,120,127,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+120,120,127,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,MA-G1-PAT-003,"MA-G1-CNT-004,MA-G1-NUM-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+120,120,127,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,MA-G1-ADD-003,"MA-G1-ADD-002,MA-G1-NUM-007",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+120,120,127,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,MA-G1-CNT-006,"MA-G1-CNT-004,MA-G1-NUM-008",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+120,120,127,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+120,120,127,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,MA-G1-PRO-004,MA-G1-PRO-003,world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+121,121,128,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+122,122,129,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+123,123,130,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+124,124,131,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+125,125,132,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+126,126,133,18,,شمارش چندتایی و جمع تا ۲۰,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-NUM-009,"MA-G1-NUM-008,MA-G1-CNT-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-ADD-004,"MA-G1-ADD-003,MA-G1-CNT-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-SUB-004,"MA-G1-NUM-009,MA-G1-SUB-003",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-ADD-005,"MA-G1-NUM-009,MA-G1-ADD-003,MA-G1-PRO-002",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-SUB-005,"MA-G1-NUM-009,MA-G1-SUB-003,MA-G1-PRO-002",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-PRO-002,"MA-G1-PRO-001,MA-G1-TOOL-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-PRO-003,"MA-G1-PRO-002,MA-G1-ADD-001,MA-G1-SUB-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+127,127,134,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+128,128,135,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+129,129,136,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+130,130,137,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+131,131,138,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+132,132,139,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+133,133,140,19,,عددهای بزرگ‌تر، محور و حل مسئله,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,MA-G1-NUM-009,"MA-G1-NUM-008,MA-G1-CNT-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,MA-G1-CMP-002,"MA-G1-NUM-009,MA-G1-CMP-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,MA-G1-PAT-003,"MA-G1-CNT-004,MA-G1-NUM-006",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,MA-G1-GEO-003,"MA-G1-GEO-001,MA-G1-TOOL-001",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,MA-G1-ADD-005,"MA-G1-NUM-009,MA-G1-ADD-003,MA-G1-PRO-002",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+134,134,141,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,MA-G1-SUB-005,"MA-G1-NUM-009,MA-G1-SUB-003,MA-G1-PRO-002",world-4,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+135,135,142,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+136,136,143,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+137,137,144,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+138,138,145,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+139,139,146,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+140,140,147,20,,عددهای دورقمی و ارزش مکانی,PENDING,PENDING,,,world-4,,,,UNVERIFIED,page,
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-NUM-009,"MA-G1-NUM-008,MA-G1-CNT-006",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-ADD-004,"MA-G1-ADD-003,MA-G1-CNT-006",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-ADD-005,"MA-G1-NUM-009,MA-G1-ADD-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-SUB-005,"MA-G1-NUM-009,MA-G1-SUB-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-MEA-001,MA-G1-CNT-001,world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-MEA-002,"MA-G1-MEA-001,MA-G1-CNT-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-MEA-003,,world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-MEA-004,"MA-G1-MEA-003,MA-G1-CNT-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+141,141,148,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,MA-G1-PAT-002,"MA-G1-PAT-001,MA-G1-GEO-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+142,142,149,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+143,143,150,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+144,144,151,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+145,145,152,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+146,146,153,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+147,147,154,21,,جدول عددها، الگو، طول و ساعت,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+148,148,155,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+148,148,155,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,MA-G1-PAT-004,"MA-G1-PAT-003,MA-G1-CNT-006",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+148,148,155,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,MA-G1-SUB-004,"MA-G1-NUM-009,MA-G1-SUB-003",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+148,148,155,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,MA-G1-MEA-004,"MA-G1-MEA-003,MA-G1-CNT-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+148,148,155,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+149,149,156,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+150,150,157,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+151,151,158,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+152,152,159,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+153,153,160,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+154,154,161,22,,شمارش ۶تایی و ۷تایی و الگوهای عددی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+155,155,162,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+155,155,162,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,MA-G1-PAT-004,"MA-G1-PAT-003,MA-G1-CNT-006",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+155,155,162,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,MA-G1-ADD-004,"MA-G1-ADD-003,MA-G1-CNT-006",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+155,155,162,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,MA-G1-ADD-005,"MA-G1-NUM-009,MA-G1-ADD-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+155,155,162,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,MA-G1-PRO-003,"MA-G1-PRO-002,MA-G1-ADD-001,MA-G1-SUB-001",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+155,155,162,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,MA-G1-TOOL-003,"MA-G1-NUM-006,MA-G1-ADD-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+156,156,163,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+157,157,164,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+158,158,165,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+159,159,166,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+160,160,167,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+161,161,168,23,,شمارش ۸تایی و ۹تایی، الگوریتم و ماشین‌حساب,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-PRO-005,"MA-G1-PRO-004,MA-G1-ADD-004,MA-G1-SUB-003",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-PRO-006,"MA-G1-PRO-001,MA-G1-PRO-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-MEA-004,"MA-G1-MEA-003,MA-G1-CNT-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-MEA-005,,world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-GEO-001,,world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-TOOL-002,"MA-G1-GEO-001,MA-G1-MEA-001",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-ADD-005,"MA-G1-NUM-009,MA-G1-ADD-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+162,162,169,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,MA-G1-SUB-005,"MA-G1-NUM-009,MA-G1-SUB-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+163,163,170,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+164,164,171,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+165,165,172,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+166,166,173,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+167,167,174,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+168,168,175,24,,حل مسئله چندمرحله‌ای، زمان و هندسه,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-PRO-004,MA-G1-PRO-003,world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-PRO-005,"MA-G1-PRO-004,MA-G1-ADD-004,MA-G1-SUB-003",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-PRO-006,"MA-G1-PRO-001,MA-G1-PRO-004",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-CNT-006,"MA-G1-CNT-004,MA-G1-NUM-008",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-PAT-004,"MA-G1-PAT-003,MA-G1-CNT-006",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-GEO-004,"MA-G1-GEO-001,MA-G1-PAT-001",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-ADD-005,"MA-G1-NUM-009,MA-G1-ADD-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+169,169,176,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,MA-G1-SUB-005,"MA-G1-NUM-009,MA-G1-SUB-003,MA-G1-PRO-002",world-5,,,,UNVERIFIED,section_skill,"section only, page is index anchor"
+170,170,177,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+171,171,178,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+172,172,179,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+173,173,180,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+174,174,181,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
+175,175,182,25,,حل مسئله، دنباله‌های عددی و اطلاعات کافی,PENDING,PENDING,,,world-5,,,,UNVERIFIED,page,
