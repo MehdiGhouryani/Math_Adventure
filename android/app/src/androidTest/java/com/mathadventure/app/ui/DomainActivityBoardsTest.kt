@@ -30,6 +30,9 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -81,6 +84,32 @@ import org.junit.runner.RunWith
 class DomainActivityBoardsTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    @Test
+    fun reducedMotionTokenRestoresSelectionAtDoubleFontScale() {
+        val restoration = StateRestorationTester(composeRule)
+        restoration.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalDensity provides Density(1f, 2f),
+            ) {
+                var selected by rememberSaveable { mutableStateOf(false) }
+                Column(Modifier.width(320.dp)) {
+                    TactileMathToken(
+                        assetId = "bead.teal", objectNameFa = "مهره",
+                        selected = selected, onClick = { selected = !selected },
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("مهره")
+            .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
+        restoration.emulateSavedInstanceStateRestore()
+        composeRule.onNodeWithContentDescription("مهره")
+            .assert(hasStateDescription("انتخاب‌شده")).performClick()
+            .assert(hasStateDescription("آماده برای لمس"))
+    }
 
 
     @Test

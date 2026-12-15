@@ -194,7 +194,7 @@ internal fun AnimatedMascotView(
                 shape = CircleShape,
             ) {}
         }
-        Crossfade(targetState = mood, animationSpec = tween(if (reduceMotion) 90 else 230)) { currentMood ->
+        Crossfade(targetState = mood, animationSpec = tween(if (reduceMotion) 0 else 230)) { currentMood ->
             Image(
                 painter = painterResource(currentMood.drawable),
                 contentDescription = null,

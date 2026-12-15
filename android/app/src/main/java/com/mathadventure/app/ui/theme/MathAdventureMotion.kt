@@ -10,7 +10,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -61,9 +61,9 @@ private fun readReduceMotionSetting(context: Context): Boolean {
     return isReduceMotionEnabled(scale)
 }
 
-/** Short state fades for reduced motion; gentle spring response otherwise. */
+/** Immediate state changes for reduced motion; gentle spring response otherwise. */
 internal fun <T> mathAdventureMotionSpec(reduceMotion: Boolean): FiniteAnimationSpec<T> =
-    if (reduceMotion) tween(durationMillis = 100)
+    if (reduceMotion) snap()
     else spring(
         dampingRatio = Spring.DampingRatioMediumBouncy,
         stiffness = Spring.StiffnessMediumLow,
