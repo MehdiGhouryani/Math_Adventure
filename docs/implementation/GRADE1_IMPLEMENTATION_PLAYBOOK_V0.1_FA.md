@@ -315,29 +315,35 @@
 **هدف:** هر درس جدید بدون ساختن مجدد زیرساخت، با کیفیت ثابت قابل توسعه باشد.
 
 حوزه‌های بررسی:
-- Stage/Activity lifecycle و قرارداد هفت مرحله.
+- Stage/Activity lifecycle و قرارداد هفت نقش آموزشی.
 - Renderer Registry و Interaction Contract.
 - Feedback، Hint، Retry، Undo، Reset و Advance.
-- ذخیرهٔ شواهد و حفظ Draft/Resume.
+- ذخیرهٔ شواهد و حفظ Draft/Attempt/Completion/Review/Resume.
 - Audio Playback، TTS fallback، تنظیمات و Manifest.
 - Motion Policy، Reduce Motion و Animation State.
-- Asset Manifest، نسخه‌بندی و اعتبارسنجی.
-- Content Studio محلی و خروجی قابل اعتبارسنجی.
+- Asset Registry/Manifest، نسخه‌بندی و اعتبارسنجی.
+- Content Studio محلی، Bundle Validator و Staging امن.
 - ابزارهای تست و Preview.
+
+**زیرمرحله‌های اجرایی:** P2.0 خط مبنا و ممیزی؛ P2.1 قرارداد Stage؛ P2.2 Renderer/Interaction؛ P2.3 Persistence/Resume؛ P2.4 Audio؛ P2.5 Motion/Accessibility؛ P2.6 Asset؛ P2.7 Content Studio/Bundle؛ P2.8 یکپارچه‌سازی و Gate.
+
+**دستورالعمل تفصیلی و معیارهای پذیرش:** [P2_EXECUTION_GUIDE_V0.1_FA.md](P2_EXECUTION_GUIDE_V0.1_FA.md).
 
 قواعد:
 - مرز Domain و Compose حفظ شود.
 - منطق پاسخ در UI نوشته نشود.
 - Stage محتوایی الزاماً Activity امتیازدار نیست.
 - تغییر Room فقط با ضرورت اثبات‌شده، ADR و تست Migration مجاز است.
-- SFX قبل از گسترش قرارداد صوت باید از نظر Manifest، اندازه، پخش، تنظیمات و fallback طراحی شود.
+- قرارداد SFX بدون نیاز روشن و تصمیم مستند گسترش نیابد؛ Sound Bible و تولید هنری در P3 است.
+- P2 زیرساخت را تکمیل می‌کند؛ تولید انبوه محتوا و Golden Vertical Slice در فازهای بعدی انجام می‌شوند.
 
 **Gate P2**
-- حداقل یک مسیر کامل از Content Pack تا Renderer و Evidence تست شده باشد.
-- مسیرهای صحیح، نادرست، Hint، Retry، Reset و Resume پوشش داشته باشند.
+- حداقل یک مسیر کامل از Content Pack تا Renderer و Evidence با Fixture تست شده باشد.
+- مسیرهای صحیح، نادرست، Hint، Retry، Undo، Reset و Resume پوشش داشته باشند.
 - نبود صوت، خاموش بودن صوت و خطای پخش موجب شکست تجربه نشود.
 - Reduce Motion واقعاً حرکت غیرضروری را حذف/کاهش دهد.
 - Asset خراب یا تأییدنشده وارد Release نشود.
+- خروجی Content Studio قابل اعتبارسنجی باشد و بدون Gate به Runtime منتشر نشود.
 
 ### P3 — هویت برند، شخصیت و سیستم بازی
 
