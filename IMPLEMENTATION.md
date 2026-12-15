@@ -2,7 +2,7 @@
 
 **آخرین به‌روزرسانی:** ۱۵ دسامبر ۲۰۲۶  
 **شاخهٔ کاری اصلی:** `main`  
-**آخرین Commit:** `a600057b3d5c740c57874f685b1edc7d98e00c15`  
+**Commit ادغام PR #4:** `a600057b3d5c740c57874f685b1edc7d98e00c15`  
 **تحویل آماده‌سازی:** [PR #4 — ادغام‌شده](https://github.com/MehdiGhouryani/Math_Adventure/pull/4)
 
 ## هدف جاری
