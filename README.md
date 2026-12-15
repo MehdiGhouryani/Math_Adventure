@@ -24,6 +24,7 @@ AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md
 | `scripts/` | Repository validators and focused tests |
 | `docs/product/` | Product scope and source references |
 | `docs/architecture/` | Architecture, ADRs, build guidance and technical detail |
+| `docs/implementation/` | Grade 1 phased implementation plan and acceptance gates |
 | `docs/design/` | UX, visual system, student language and accessibility |
 | `docs/curriculum/` | Curriculum source trace, educator review and Draft candidates |
 | `docs/quality/`, `docs/research/` | Quality gates and supporting evidence |
