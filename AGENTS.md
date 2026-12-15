@@ -98,8 +98,11 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 - Report exactly what ran, the result and the commit SHA. Never claim a build, device test or educator review passed without evidence.
 
 ## Git and change hygiene
-- Work on a task branch. Do not push directly to `main`, force-push or merge a PR without explicit owner approval.
-- Keep commits focused and messages descriptive.
+- Work directly on `main` for all implementation and documentation tasks. Do not create task branches or PRs unless the owner explicitly requests an exception.
+- Before each task and before each commit, fetch and verify the latest `main` HEAD. Preserve concurrent work; if `main` moves, reconcile the new commits before continuing.
+- Make small, focused, descriptive commits directly on `main`.
+- Never force-push, rewrite shared history, reset or delete the shared `main` branch. Do not merge PRs unless the owner explicitly approves.
+- If direct writes to `main` are blocked by permissions or repository rules, stop and report the blocker; do not silently switch to a task branch or PR.
 - Check references before deleting files. Remove confirmed obsolete/duplicate files; do not delete unique curriculum, source or design material merely because it is old.
 - Keep comments short and logs concise, diagnostic and free of private data.
 - Keep the root `IMPLEMENTATION.md` current. Do not duplicate its status in other files.
