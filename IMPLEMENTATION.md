@@ -3,8 +3,8 @@
 **آخرین به‌روزرسانی:** ۱۶ دسامبر ۲۰۲۶  
 **شاخه:** main  
 **وضعیت P0:** P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED  
-**وضعیت P1:** P1_FINAL_GATE_PENDING<br>
-**وضعیت P2:** شروع نشده؛ پس از Gate P1 مجاز است.
+**وضعیت P1:** P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING<br>
+**وضعیت P2:** آماده، شروع نشده و منتظر دستور مالک است.
 
 ## تصمیم‌های مالک
 
@@ -46,7 +46,11 @@
 
 ### P1.7 · AI_PEDAGOGICAL_REVIEW
 
-مبنا 67f5256، ماتریس مراحل و فعالیت‌ها در e5d8afa و [Contracts موفق](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49655842675). داوری ۱۳ تعارض، ۷ پیوند بی‌شاهد و PA-01 تا PA-07 در نقشه، ممیزی و سند چرخه ثبت شد. check_p1.py تطابق Pack و ترتیب‌پذیری مدل فرضی را تأیید کرد. چرخه واقعی و هشت وابستگی دیرتر مبنای قفل نیستند. همه محتوا Draft و خارج از انتشار است. گام بعدی ارزیابی Gate و گزارش P1.8 است.
+مبنا 67f5256، ماتریس مراحل و فعالیت‌ها در e5d8afa و [Contracts موفق](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49655842675). داوری ۱۳ تعارض، ۷ پیوند بی‌شاهد و PA-01 تا PA-07 در نقشه، ممیزی و سند چرخه ثبت شد. check_p1.py تطابق Pack و ترتیب‌پذیری مدل فرضی را تأیید کرد. چرخه واقعی و هشت وابستگی دیرتر مبنای قفل نیستند. همه محتوا Draft و خارج از انتشار است.
+
+### P1.8 · [گزارش نهایی](docs/implementation/P1_FINAL_REPORT_FA.md)
+
+روی fb55f74 [Contracts CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49656143837) و کنترل‌های check_p1، validate_world1_page_level_source_trace، validate_contracts، test_stage_activity_order، validate_grade1_curriculum_map و validate_lesson_stage_maps و ۳۱ تست Python گذشتند. ۱۲ پیوند گزارش کنترل شد. دو گذر AI پایان یافت. آزمون کودک و رأی آموزگار انسانی انجام نشده‌اند و پیش از انتشار الزامی‌اند. توقف تا دستور صریح شروع P2.
 
 ## P2 و مراحل بعد
 
