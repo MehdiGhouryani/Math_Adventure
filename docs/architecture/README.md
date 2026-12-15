@@ -5,6 +5,7 @@
 - **Architecture decisions:** [ADR register](adr/ADR_REGISTER_FA.md) and technical decision sign-off.
 - **Build environment:** build guide and toolchain baseline under `build/`.
 - **Technical roadmap:** [Local-First MVP phases and gates](implementation/LOCAL_FIRST_ROADMAP.md).
+- **Product implementation plan:** [Grade 1 research-led implementation Playbook](../implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md).
 - **Supporting detail:** implementation test matrix, task catalogues and release checklist.
 
 Backend, PostgreSQL, identity, CMS, OpenAPI and remote sync are outside the active MVP. Do not use historical checklist statuses as current project status.
