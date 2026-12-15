@@ -5,7 +5,6 @@ on:
     paths:
       - 'AGENTS.md'
       - 'README.md'
-      - 'IMPLEMENTATION.md'
       - 'CONTRIBUTING.md'
       - 'android/**'
       - 'contracts/**'
@@ -24,7 +23,6 @@ on:
     paths:
       - 'AGENTS.md'
       - 'README.md'
-      - 'IMPLEMENTATION.md'
       - 'CONTRIBUTING.md'
       - 'android/**'
       - 'contracts/**'
