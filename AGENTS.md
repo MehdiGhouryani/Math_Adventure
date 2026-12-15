@@ -13,7 +13,7 @@ Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents.
 ## Product baseline
 - Native Android app: Kotlin, Jetpack Compose, Room/SQLite; local-first.
 - Android source baseline: 0.37.0; active content release: `world-1-0.37.0-draft-001`.
-- Runtime: 7 lessons, 41 activities, 49 stage records, 18 skills with activity trace, 10 renderer families.
+- Runtime: 7 lessons, 41 activities, 49 stage records, 18 skills with activity trace, 10 renderer types used by the active Pilot Pack (the registry supports 24 renderer definitions).
 - Curriculum model: 5 worlds, 25 sections, 52 skills.
 - Room schema: v5.
 - All active pilot content is Draft and requires qualified educator/source review. Technical CI success is not curriculum approval.
