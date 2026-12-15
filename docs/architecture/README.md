@@ -1,12 +1,11 @@
 # Architecture documentation
 
-- **Current implementation authority:** [IMPLEMENTATION.md](../../IMPLEMENTATION.md) at the repository root. Read this first for current status, priorities and the next action.
+- **Current status and next action:** root [IMPLEMENTATION.md](../../IMPLEMENTATION.md).
+- **Active architecture:** [MA-05 Local-First Architecture](MA-05-Local-First-Architecture-FA-v0.1.md).
+- **Architecture decisions:** [ADR register](adr/ADR_REGISTER_FA.md) and technical decision sign-off.
+- **Build environment:** build guide and toolchain baseline under `build/`.
+- **Technical roadmap:** [Local-First MVP phases and gates](implementation/LOCAL_FIRST_ROADMAP.md).
+- **Product implementation plan:** [Grade 1 research-led implementation Playbook](../implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md).
+- **Supporting detail:** implementation test matrix, task catalogues and release checklist.
 
-- MA-05 Local-First Architecture — active MVP architecture.
-- ADR register: architecture decisions and deferred scope.
-- Technical decision sign-off: decisions requiring or recording product/technical approval.
-- Build guide and toolchain baseline.
-- Policies: adaptive support, feedback, review mode and local progress.
-- Implementation planning: technical sub-roadmap, test matrix and historical task catalogs. Current work priority is not maintained independently in these files.
-
-Backend, PostgreSQL, identity, CMS, OpenAPI and remote sync are not part of the active MVP. Historical implementation files are not retained in the active tree; their previous Git revisions remain available through repository history.
+Backend, PostgreSQL, identity, CMS, OpenAPI and remote sync are outside the active MVP. Do not use historical checklist statuses as current project status.

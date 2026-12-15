@@ -2,11 +2,51 @@ name: Contracts and repository checks
 
 on:
   pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'android/**'
+      - 'contracts/**'
+      - 'scripts/**'
+      - 'tools/content-studio/**'
+      - 'docs/curriculum/**'
+      - 'docs/design/**'
+      - 'docs/architecture/**'
+      - 'docs/implementation/**'
+      - 'docs/research/**'
+      - 'docs/quality/**'
+      - 'docs/product/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/android.yml'
+      - '.github/workflows/contracts.yml'
   push:
     branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'android/**'
+      - 'contracts/**'
+      - 'scripts/**'
+      - 'tools/content-studio/**'
+      - 'docs/curriculum/**'
+      - 'docs/design/**'
+      - 'docs/architecture/**'
+      - 'docs/implementation/**'
+      - 'docs/research/**'
+      - 'docs/quality/**'
+      - 'docs/product/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/android.yml'
+      - '.github/workflows/contracts.yml'
 
 permissions:
   contents: read
+
+concurrency:
+  group: contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
@@ -23,6 +63,8 @@ jobs:
           node-version: '22'
       - name: Install validation dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Enforce manual-only Android build policy
+        run: python scripts/validate_android_build_policy.py
       - name: Test local audio Content Studio ZIP packager
         working-directory: tools/content-studio
         run: node --check app.js && node --test tests/*.test.js

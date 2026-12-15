@@ -1,0 +1,120 @@
+# AI Agent Guide — Math Adventure
+
+This is the repository's single instruction guide for AI coding agents. Read it and the root `IMPLEMENTATION.md` before starting work.
+
+## How to start
+1. Read `IMPLEMENTATION.md` for the current baseline, open work, evidence and next action.
+2. Read `README.md` for the project overview and validation commands.
+3. Read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
+4. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
+5. Inspect the existing code and tests before proposing or changing anything.
+
+Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents. Do not create extra AI handoff, roadmap, status or audit files unless the owner asks. Keep specialist source documents where they belong.
+
+## Product baseline
+- Native Android app: Kotlin, Jetpack Compose, Room/SQLite; local-first.
+- Android source baseline: 0.37.0; active content release: `world-1-0.37.0-draft-001`.
+- Runtime: 7 lessons, 41 activities, 49 stage records, 18 skills with activity trace, 10 renderer types used by the active Pilot Pack (the registry supports 24 renderer definitions).
+- Curriculum model: 5 worlds, 25 sections, 52 skills.
+- Room schema: v5.
+- All active pilot content is Draft and requires qualified educator/source review. Technical CI success is not curriculum approval.
+- Candidate lessons and native QA previews are not active Pilot content.
+
+## Repository map
+- `android/`: Android app, runtime assets, Gradle and Android scripts.
+- `contracts/`: active JSON schemas.
+- `scripts/`: repository validators and focused tests.
+- `docs/product/`: product scope and source references.
+- `docs/architecture/`: active architecture, ADRs, build/toolchain guidance and technical detail.
+- `docs/implementation/`: owner-approved Grade 1 phased implementation plan and acceptance gates.
+- `docs/design/`: UX, visual system, student-language and accessibility guidance.
+- `docs/curriculum/`: source trace, active pack references, educator review and Draft candidates.
+- `docs/quality/` and `docs/research/`: supporting quality and evidence references.
+- `tools/content-studio/`: local content authoring utility.
+- `.github/workflows/`: repository contracts CI and manual Android verification.
+
+The canonical runtime Pilot Pack is `android/app/src/main/assets/pilot_pack_01.sample.json`. Active schemas live in `contracts/`.
+
+## Android code navigation
+
+Android source root: `android/app/src/main/java/com/mathadventure/app/`.
+
+| Area | Location | Responsibility |
+|---|---|---|
+| App entry | `MainActivity.kt`, `MathAdventureApplication.kt` | Activity and application setup |
+| Domain | `core/learning/` | Evaluators, interaction state, learning engines, skill evidence and renderer registry |
+| Content data | `data/content/` | JSON models, parsing/validation, Pilot Pack and Skill Graph repositories |
+| Local persistence | `data/local/` | Room database, entities, DAOs and schema/migrations |
+| Progress data | `data/progress/` | Session, attempt, completion, review and evidence persistence |
+| Presentation | `presentation/pilot/` | ViewModel, UI state and session observation |
+| Navigation/screens | `ui/` (root), `ui/navigation/`, `ui/screens/` | `MathAdventureApp.kt` and navigation are in the root UI package; the root `ui/` folder also contains many boards and vertical-slice screens, while `ui/screens/` holds selected top-level screens |
+| Activity UI | `ui/activities/`, `ui/components/`, `ui/theme/` | Renderer source files, reusable Compose components and design tokens |
+
+Important layout note: source directories and Kotlin package declarations are not always identical. Some files under `ui/activities/`, `ui/navigation/` and `ui/screens/` declare `com.mathadventure.app.ui`; follow the actual package declaration and imports rather than assuming the directory determines the package. Many Native QA vertical-slice screens are in the root `ui/` directory and are not automatically part of the active Pilot Pack.
+
+Runtime assets:
+- `android/app/src/main/assets/pilot_pack_01.sample.json` — active Pilot Pack.
+- `android/app/src/main/assets/grade1_curriculum_map.v1.json` — curriculum map.
+- `android/app/src/main/assets/grade1_skill_graph.v1.sample.json` — Skill Graph.
+
+Contracts are under `contracts/`. JVM tests are under `android/app/src/test/`; device/instrumentation tests are under `android/app/src/androidTest/`. Repository and content validators are under `scripts/`.
+
+For an implementation task, trace the existing flow end-to-end before editing: asset/contract → repository/validator → domain or ViewModel → navigation/screen/renderer → progress repository/Room → relevant unit or instrumentation tests. Prefer extending the existing owner of a behavior over adding a parallel class or renderer.
+
+## Scope and architecture
+- Keep the MVP local-first. Do not add backend, cloud sync, remote identity, accounts, analytics, payments, CMS or parent portal without explicit product approval and an ADR.
+- Reuse the current architecture and components. Avoid parallel implementations, speculative features, placeholder flows and unnecessary dependencies.
+- Do not expand Runtime content just because a Candidate or QA preview exists.
+- Keep changes small, coherent and traceable to a concrete task.
+
+## UX and child safety
+- One clear learning goal and one primary action per screen.
+- Prefer visual demonstration and meaningful interaction over long instructions or repeated multiple-choice screens.
+- Child-facing Persian must be short, concrete, calm and age-appropriate.
+- Feedback is kind, specific and actionable. No shame, punishment, timers, pressure, forced streaks or manipulative rewards.
+- Preserve RTL, correct math direction, 320dp layouts, large fonts, TalkBack semantics, minimum 48dp touch targets, reduced motion and non-drag alternatives.
+- Physical-only textbook activities must not be replaced by fake digital scoring or evidence.
+
+## Curriculum and source integrity
+- Never invent textbook pages, learning objectives, answer keys, source claims, licenses or educator approval.
+- Keep source trace, objective, skill, prompt, expected answer, hints and feedback aligned.
+- Preserve the canonical seven-stage progression unless an educator-approved decision authorizes a change.
+- Keep Candidate lessons and QA previews outside the active Pilot Pack, student navigation, progress and review flows until their release gate is approved.
+- Do not infer mastery from attempts or add automatic mastery labels, percentages, scores, locks or retry caps.
+
+## Data and architecture safety
+- Preserve existing Lesson/Activity/Skill IDs, canonical activity order, content release boundaries, Room schema v5, drafts, attempts, completion, progress, review isolation and resume behavior.
+- Never delete or rewrite learner data to simplify UI or migrations.
+- Any schema, persistence, evaluator, content-contract or release-boundary change needs a focused rationale and regression tests. Breaking changes also need an ADR and migration plan.
+- Minimize child data. Never log personal data, raw learner content, credentials or secrets.
+
+## Build and validation policy
+- Routine implementation must not build, package, upload or attach APK/AAB files.
+- Do not run Gradle `assemble*`, `bundle*`, full Emulator suites or release packaging until the owner explicitly requests final verification.
+- Use focused static validators and relevant lightweight tests during implementation. Run only checks relevant to changed files.
+- Android APK build and Emulator verification are manual GitHub Actions workflows. Both inputs default to `false`; never make them automatic.
+- The repository contracts workflow may run on relevant source/content changes. It is not a substitute for Android runtime verification.
+- Never delete, skip, weaken or loosen a failing test just to obtain a green result. Fix the behavior or justify a test correction.
+- Report exactly what ran, the result and the commit SHA. Never claim a build, device test or educator review passed without evidence.
+
+## Git and change hygiene
+- Work directly on `main` for all implementation and documentation tasks. Do not create task branches or PRs unless the owner explicitly requests an exception.
+- Before each task and before each commit, fetch and verify the latest `main` HEAD. Preserve concurrent work; if `main` moves, reconcile the new commits before continuing.
+- Make small, focused, descriptive commits directly on `main`.
+- Never force-push, rewrite shared history, reset or delete the shared `main` branch. Do not merge PRs unless the owner explicitly approves.
+- If direct writes to `main` are blocked by permissions or repository rules, stop and report the blocker; do not silently switch to a task branch or PR.
+- Check references before deleting files. Remove confirmed obsolete/duplicate files; do not delete unique curriculum, source or design material merely because it is old.
+- Keep comments short and logs concise, diagnostic and free of private data.
+- Keep the root `IMPLEMENTATION.md` current. Do not duplicate its status in other files.
+
+## Document authority
+
+- Root `IMPLEMENTATION.md` is the only current project-status and next-action record.
+- `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` is the owner-requested, phased Grade 1 implementation plan; it is not a status dashboard or permission to skip phase gates.
+- `docs/research/LEARNING_SCIENCE_EVIDENCE_REGISTER_FA.md` stores research evidence and limitations; do not present vendor claims as independent efficacy evidence.
+- `docs/curriculum/production/GRADE1_COMPLETION_READINESS_V0.4_FA.md` is the current curriculum/source-readiness baseline; older versioned audits are supporting evidence, not automatically current truth.
+- `CHANGELOG.md` and Git history are historical records, not active task queues. Do not read the full changelog unless historical context is required.
+- `docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv` is a detailed task catalogue, not the current priority order.
+
+## Handoff format
+After a meaningful task, update `IMPLEMENTATION.md` with only: baseline SHA, concise changes, relevant files, checks actually run, open risks and the next action.
