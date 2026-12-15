@@ -161,7 +161,7 @@
 ### زیرساخت شخصیت، حرکت و صوت موجود
 
 - شش Pose فعلی ماسکات: Idle، Point، Hint، Success، Celebrate و Surprise.
-- Concept Art و Pose Sheet راهنمای قطب‌نما در docs/design/assets موجود است؛ کد نیز از «راهنمای قطب‌نما» نام می‌برد. نام، شخصیت‌نامه و هویت نهایی هنوز باید در P3 بررسی و تأیید شوند.
+- Concept Art و Pose Sheet راهنمای قطب‌نما در docs/design/assets/MA04-Mascot-A-Compass-Guide-Concept.webp و docs/design/assets/compass_mascot_pose_sheet_concept.webp موجود است؛ کد نیز از «راهنمای قطب‌نما» نام می‌برد. نام، شخصیت‌نامه و هویت نهایی هنوز باید در P3 بررسی و تأیید شوند.
 - PilotMascotReactionPolicy برای نگاشت حالت یادگیری به واکنش شخصیت.
 - MathAdventureMotion و Reduce Motion برای کنترل حرکت.
 - AnimatedMascotView با حرکت تنفس ملایم و Crossfade.
