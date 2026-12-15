@@ -55,6 +55,7 @@
 ## P2 · مبنا 95b0f25 · [قرارداد اجرا](docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md)
 
 - P2.0 · Contracts CI مبنا، validate_contracts و check_p1 موفق. ۷ درس، ۴۹ مرحله، ۴۱ فعالیت و ۱۸ مهارت. چرخه گراف محفوظ.
+- P2.1 · کنترل ترتیب و ۴۹ مرحله موفق. ورود و بازتاب فقط milestone، مکث و ادامه با Draft فعالیت. تست Room گسترش یافت، اجرا در P8.
 ## قواعد ثابت
 
 - همهٔ تغییرات مستقیم روی main؛ پیش از هر Commit آخرین HEAD را بررسی کن.

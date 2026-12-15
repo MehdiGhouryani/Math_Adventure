@@ -170,6 +170,9 @@ class PilotProgressPersistenceTest {
         assertEquals("reviewed", repository.getLessonStageMilestone(session.sessionId, "lesson-1", "learning_evidence"))
         assertEquals(0, repository.getAttemptCount(session.sessionId))
         assertTrue(runCatching { repository.recordLessonStageMilestone(session.sessionId, "lesson-1", "hands_on", "reviewed") }.isFailure)
+        assertTrue(runCatching { repository.recordLessonStageMilestone(session.sessionId, "lesson-1", "story_context", "reviewed") }.isFailure)
+        assertTrue(repository.getCompletedActivityIds(session.sessionId).isEmpty())
+        assertEquals("acknowledged", repository.getLessonStageMilestone(session.sessionId, "lesson-1", "story_context"))
     }
 
     @Test

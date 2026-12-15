@@ -87,6 +87,10 @@ object ActivityContentValidator {
                     if (stage.completionMode == "activity_attempt" && stage.activityIds.isEmpty()) {
                         errors += "مرحله ${stage.stageId} بدون فعالیت نمی‌تواند activity_attempt باشد."
                     }
+                    if (stage.activityIds.isNotEmpty() && stage.completionMode != "activity_attempt" ||
+                        stage.completionMode == "lesson_entry" && (stage.stageId != "story_context" || stage.interactionMode != "story_acknowledgement") ||
+                        stage.completionMode == "evidence_summary" && (stage.stageId != "learning_evidence" || stage.interactionMode != "evidence_review")
+                    ) errors += "Stage lifecycle mismatch: ${lesson.lessonId}/${stage.stageId}"
                     val allowedCompletionModes = setOf("lesson_entry", "activity_attempt", "evidence_summary", "not_available")
                     if (stage.completionMode !in allowedCompletionModes) {
                         errors += "روش تکمیل مرحله ${stage.stageId} در درس ${lesson.lessonId} شناخته‌شده نیست."
@@ -108,6 +112,7 @@ object ActivityContentValidator {
 
         val lessonIdsSet = lessonIds.toSet()
         pack.activities.forEach { activity ->
+            if (activity.activityId.startsWith("__lesson_stage__:")) errors += "Reserved milestone ID: ${activity.activityId}"
             if (activity.activityId.isBlank()) errors += "شناسه فعالیت خالی است."
             if (activity.instructionFa.isBlank()) errors += "دستور فعالیت ${activity.activityId} خالی است."
             if (activity.correctFeedbackFa.isBlank() || activity.incorrectFeedbackFa.isBlank()) {

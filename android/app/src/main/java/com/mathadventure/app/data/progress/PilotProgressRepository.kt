@@ -44,7 +44,7 @@ class PilotProgressRepository(
     ) = database.withTransaction {
         require(lessonId.isNotBlank())
         require(stageId in setOf("story_context", "learning_evidence"))
-        require(milestone == "acknowledged" || milestone == "reviewed")
+        require(milestone == if (stageId == "story_context") "acknowledged" else "reviewed")
         val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
         val syntheticActivityId = stageMilestoneKey(lessonId, stageId)
         val timestamp = maxOf(now(), session.updatedAtEpochMillis + 1L)
