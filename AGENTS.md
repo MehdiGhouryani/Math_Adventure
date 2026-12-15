@@ -45,8 +45,10 @@ Android source root: `android/app/src/main/java/com/mathadventure/app/`.
 | Local persistence | `data/local/` | Room database, entities, DAOs and schema/migrations |
 | Progress data | `data/progress/` | Session, attempt, completion, review and evidence persistence |
 | Presentation | `presentation/pilot/` | ViewModel, UI state and session observation |
-| Navigation/screens | `ui/navigation/`, `ui/screens/` | Routes and top-level learner screens |
-| Activity UI | `ui/activities/`, `ui/components/`, `ui/theme/` | Renderer implementations, reusable Compose components and design tokens |
+| Navigation/screens | `ui/` (root), `ui/navigation/`, `ui/screens/` | `MathAdventureApp.kt` and navigation are in the root UI package; the root `ui/` folder also contains many boards and vertical-slice screens, while `ui/screens/` holds selected top-level screens |
+| Activity UI | `ui/activities/`, `ui/components/`, `ui/theme/` | Renderer source files, reusable Compose components and design tokens |
+
+Important layout note: source directories and Kotlin package declarations are not always identical. Some files under `ui/activities/`, `ui/navigation/` and `ui/screens/` declare `com.mathadventure.app.ui`; follow the actual package declaration and imports rather than assuming the directory determines the package. Many Native QA vertical-slice screens are in the root `ui/` directory and are not automatically part of the active Pilot Pack.
 
 Runtime assets:
 - `android/app/src/main/assets/pilot_pack_01.sample.json` — active Pilot Pack.
