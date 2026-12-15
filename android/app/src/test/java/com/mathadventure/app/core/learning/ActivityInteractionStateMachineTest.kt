@@ -5,6 +5,18 @@ import org.junit.Test
 
 class ActivityInteractionStateMachineTest {
     @Test
+    fun unsupportedRendererAndInvalidInputNeverComplete() {
+        check(runCatching { ActivityRendererRegistry.require("unknown") }.isFailure)
+        for (result in listOf(EvaluationResult.INVALID, EvaluationResult.INCOMPLETE)) {
+            val editing = ActivityInteractionStateMachine.transition(
+                ActivityInteractionStatus.AWAITING_VALIDATION, ActivityInteractionEvent.Evaluated(result),
+            )
+            assertEquals(ActivityInteractionStatus.IN_PROGRESS, editing)
+            assertEquals(editing, ActivityInteractionStateMachine.transition(editing, ActivityInteractionEvent.Complete))
+        }
+    }
+
+    @Test
     fun lateEvaluationsCannotReopenInitialCorrectCompletedOrPausedStates() {
         val protectedStatuses = listOf(
             ActivityInteractionStatus.INITIAL,

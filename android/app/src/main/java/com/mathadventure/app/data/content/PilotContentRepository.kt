@@ -150,6 +150,9 @@ class PilotContentRepository(
         val interaction = activity.getJSONObject("interaction")
         val rendererId = interaction.getString("type")
         val renderer = ActivityRendererRegistry.require(rendererId)
+        require(interaction.getString("responseMode") in renderer.supportedResponseModes) {
+            "Unsupported response mode for $rendererId"
+        }
         val promptData = interaction.getJSONObject("promptData")
         val prompt = when (rendererId) {
             "trace_number" -> ActivityPrompt.TraceNumber(

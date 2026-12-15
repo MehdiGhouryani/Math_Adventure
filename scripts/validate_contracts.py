@@ -59,6 +59,21 @@ if len(SAMPLE.get("lessons", [])) != 7:
 if len(activity_types) != 10:
     errors.append(f"Expected 10 registered renderer types in World 1, found {sorted(activity_types)}")
 
+# Compare the authored schema with the actual Kotlin registry, including inactive types.
+learning = ROOT / "android/app/src/main/java/com/mathadventure/app/core/learning"
+registry = (learning / "ActivityRendererRegistry.kt").read_text(encoding="utf-8")
+definitions = re.findall(r'ActivityRendererDefinition\("([^"]+)", setOf\(([^)]+)\), setOf\(([^)]+)\)', registry)
+renderers = {name: (set(re.findall(r'"(.*?)"', modes)), set(re.findall(r'"(.*?)"', answers)))
+             for name, modes, answers in definitions}
+schema_types = SCHEMA["properties"]["interaction"]["properties"]["type"]["enum"]
+if len(definitions) != len(renderers) or set(schema_types) != set(renderers):
+    errors.append(f"Renderer registry duplicate or schema drift: {set(schema_types) ^ set(renderers)}")
+for act in all_activities:
+    interaction = act["interaction"]
+    modes, answers = renderers.get(interaction["type"], (set(), set()))
+    if interaction["responseMode"] not in modes or act["answerKey"]["evaluationType"] not in answers:
+        errors.append(f"Unsupported renderer contract: {act['activityId']}")
+
 # v0.31 explicit 7-stage traceability: report gaps; never infer a missing task.
 EXPECTED_STAGE_IDS = [
     "story_context", "hands_on", "visual_representation", "language_symbol",
