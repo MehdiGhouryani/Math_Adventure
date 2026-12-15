@@ -1,5 +1,6 @@
 """Compare P1 design evidence to the unchanged draft. No release approval."""
 import csv
+import re
 import json
 from pathlib import Path
 
@@ -55,5 +56,36 @@ require(all(int(r["pdf_page"]) == int(r["printed_page"]) + 7 for r in links), "o
 require({int(r["book_section"]) for r in pages} == set(range(1, 26)), "section gaps")
 require({r["skill_id"] for r in links if r["scope"] == "section_skill"}
         == {s["skillId"] for s in graph["skills"]}, "skill coverage")
+guide = reports.parents[1] / "product/references/C105_PAGE_GUIDE_FA.md"
+index = re.findall(r"^\|(\d+)\|(\d+)\|([^|]+)\|$", guide.read_text(), re.M)
+require(len(index) == len(pages), "guide length")
+for row, (printed, physical, task) in zip(pages, index, strict=True):
+    require(int(printed) == int(row["printed_page"]) and int(physical) == int(printed) + 7,
+            "guide page " + printed)
+    require(row["source_activity"] == task and row["trace_status"] == "VERIFIED", printed)
+    require(task.startswith("لوحهٔ") == (int(printed) % 7 == 1), "context " + printed)
+catalog = json.loads((assets / "grade1_curriculum_map.v1.json").read_text())
+pairs = {(str(s["sectionNumber"]), k) for s in catalog["sections"] for k in s["skillIds"]}
+mapped = [r for r in links if r["scope"] == "section_skill"]
+require(len(mapped) == len(pairs) and {(r["book_section"], r["skill_id"]) for r in mapped}
+        == pairs, "section skill pairs")
+for row in links:
+    n = int(row["printed_page"])
+    require((n - 1) // 7 + 1 == int(row["book_section"]), "section mismatch")
+    if row["scope"] != "page":
+        require(row["trace_status"] != "VERIFIED", "page evidence is not approval")
+    if row["trace_status"] != "UNVERIFIED":
+        require(row["source_activity"] == pages[n - 1]["source_activity"], "task mismatch")
+        require((row["scope"] == "page" or n % 7 != 1 or row["trace_status"] == "CONFLICT"), "context as evidence")
+    if row["scope"] == "section_skill" and row["trace_status"] == "PARTIAL":
+        refs = [int(v) for v in row["note"].split(": ")[-1].split(",")]
+        require(refs[0] == n and all((j-1)//7 == (n-1)//7 and j % 7 != 1 for j in refs),
+                "invalid supporting reference")
+for symbol, start in [("۵", 59), ("=", 73), ("<", 80), (">", 82), ("+", 86), ("−", 93)]:
+    require(all((symbol in row["allowed_symbols"].split()) == (i >= start)
+                for i, row in enumerate(pages, 1)), "symbol " + symbol)
+require(all(t["source_reason"] and t["source_review"] in {"PARTIAL", "CONFLICT"}
+            for t in tasks), "activity review")
 print(f"PASS stages={len(steps)} activities={len(tasks)} pages={len(pages)} "
-      f"conflicts={sum(r['trace_status']=='CONFLICT' for r in links)} source_approval=pending")
+      f"pairs={len(pairs)} unresolved={sum(r['trace_status']=='UNVERIFIED' for r in mapped)} "
+      f"activity_conflicts={sum(t['source_review']=='CONFLICT' for t in tasks)} approval=pending")
