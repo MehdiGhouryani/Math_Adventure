@@ -77,3 +77,4 @@
 - P1.2 · [ممیزی](docs/curriculum/reports/P1_ACTIVE_PILOT_AUDIT_V0.1_FA.md) برای ۴۹ مرحله و ۴۱ فعالیت. ۱۰ اصلاح محدود، ۱۷ بازطراحی، ۷ تفکیک و ۷ تعویق. validate_contracts و test_stage_activity_order موفق، چرخه و رأی آموزگار باز. بعدی پژوهش و مشاهده.
 - P1.3 · [Benchmark](docs/research/P1_PRODUCT_BENCHMARK_V0.1_FA.md) و دفتر شواهد. سه اجرای وب، هفت مرور اسنادی. صدا و Resume رقبا تأیید نشد. بعدی مسیر کودک.
 - P1.4 · [مسیر کودک](docs/design/P1_CHILD_UX_SPEC_V0.1_FA.md) از ۸ مسیر اصلی Navigation، حالت‌های داخلی و ۸ سناریو. استقلال کودک سنجیده نشده. بعدی بازی، حرکت و صوت.
+- P1.5 · [بازی و صوت](docs/design/P1_GAME_LOOP_FA.md) شش تصویر بازبینی شد، Point و Celebrate از نظر بصری با نام‌ها ناسازگارند. بازبین هنری لازم است. بعدی نمونه مستقل.
