@@ -6,7 +6,7 @@ This is the repository's single instruction guide for AI coding agents. Read it 
 1. Read `IMPLEMENTATION.md` for the current baseline, open work, evidence and next action.
 2. Read `README.md` for the project overview and validation commands.
 3. Read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
-4. For any P1 task, also read `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md`; it is the detailed execution contract for curriculum audit, child UX, competitor benchmark, game design and P1 gates.
+4. For any P1 task, also read `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md`; it defines the AI two-pass pedagogical review (teacher perspective + adversarial reviewer), P1 gates and the concise final report.
 5. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
 6. Inspect the existing code and tests before proposing or changing anything.
 
@@ -91,12 +91,12 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 
 ## Build and validation policy
 - Routine implementation must not build, package, upload or attach APK/AAB files.
-- Do not run Gradle `assemble*`, `bundle*`, full Emulator suites or release packaging until the owner explicitly requests final verification.
+- Owner decision (2026-12-16): P0 implementation work is complete for continued development; full Android Build/Lint/Domain JUnit, Emulator instrumentation and APK generation are deferred to P8 final release verification. Do not run Gradle `assemble*`, `bundle*`, full Emulator suites or release packaging before P8 unless the owner explicitly asks earlier.
 - Use focused static validators and relevant lightweight tests during implementation. Run only checks relevant to changed files.
 - Android APK build and Emulator verification are manual GitHub Actions workflows. Both inputs default to `false`; never make them automatic.
 - The repository contracts workflow may run on relevant source/content changes. It is not a substitute for Android runtime verification.
 - Never delete, skip, weaken or loosen a failing test just to obtain a green result. Fix the behavior or justify a test correction.
-- Report exactly what ran, the result and the commit SHA. Never claim a build, device test or educator review passed without evidence.
+- Report exactly what ran, the result and the commit SHA. Never claim a build, device test or human educator review passed without evidence. An AI pedagogical review must be labeled `AI_PEDAGOGICAL_REVIEW`, not human educator approval.
 
 ## Git and change hygiene
 - Work directly on `main` for all implementation and documentation tasks. Do not create task branches or PRs unless the owner explicitly requests an exception.
@@ -112,7 +112,7 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 
 - Root `IMPLEMENTATION.md` is the only current project-status and next-action record.
 - `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` is the owner-requested, phased Grade 1 implementation plan; it is not a status dashboard or permission to skip phase gates.
-- `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md` is the detailed execution contract for Playbook P1. Owner-authorized, read-only P1 research/audit/design may proceed while P0 Android verification is pending; P0 remains a hard gate for Runtime changes and P2 implementation.
+- `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md` is the detailed execution contract for P1. The owner approved `docs/product/references/C105_PAGE_GUIDE_FA.md` as the working textbook reference. P0 implementation is accepted as complete for continued development; full Android verification is deferred to P8 and is not a blocker for P2. P1 must complete the AI two-pass pedagogical review and concise `docs/implementation/P1_FINAL_REPORT_FA.md` before P2 starts.
 - `docs/research/LEARNING_SCIENCE_EVIDENCE_REGISTER_FA.md` stores research evidence and limitations; do not present vendor claims as independent efficacy evidence.
 - `docs/curriculum/production/GRADE1_COMPLETION_READINESS_V0.4_FA.md` is the current curriculum/source-readiness baseline; older versioned audits are supporting evidence, not automatically current truth.
 - `CHANGELOG.md` and Git history are historical records, not active task queues. Do not read the full changelog unless historical context is required.
