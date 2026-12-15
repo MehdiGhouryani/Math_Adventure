@@ -5,6 +5,7 @@ This folder contains the MA-03 UX architecture, MA-04 design system, student-fac
 ## Current references
 - [UI/UX review v0.36](UI_UX_REVIEW.md) — latest consolidated product UX decisions.
 - [Phase 1 student UX implementation](PHASE_1_STUDENT_UX_IMPLEMENTATION_V0.1_FA.md).
+- [UX audit and follow-up findings, 10–12 Dec 2026](reports/UX_AUDIT_2026-12-10.md) — dated audit record; current priorities remain in root IMPLEMENTATION.md.
 - [Grade 1 visual stage blueprint](GRADE1_VISUAL_STAGE_BLUEPRINT_V0.1_FA.md).
 - [Student text reduction guide](STUDENT_TEXT_REDUCTION_GUIDE.md).
 
