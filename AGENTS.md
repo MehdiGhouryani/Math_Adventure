@@ -5,7 +5,8 @@ This is the repository's single instruction guide for AI coding agents. Read it 
 ## How to start
 1. Read `IMPLEMENTATION.md` for the current baseline, open work, evidence and next action.
 2. Read `README.md` for the project overview and validation commands.
-3. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
+3. Read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
+4. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
 4. Inspect the existing code and tests before proposing or changing anything.
 
 Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents. Do not create extra AI handoff, roadmap, status or audit files unless the owner asks. Keep specialist source documents where they belong.
@@ -105,6 +106,8 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 ## Document authority
 
 - Root `IMPLEMENTATION.md` is the only current project-status and next-action record.
+- `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` is the owner-requested, phased Grade 1 implementation plan; it is not a status dashboard or permission to skip phase gates.
+- `docs/research/LEARNING_SCIENCE_EVIDENCE_REGISTER_FA.md` stores research evidence and limitations; do not present vendor claims as independent efficacy evidence.
 - `docs/curriculum/production/GRADE1_COMPLETION_READINESS_V0.4_FA.md` is the current curriculum/source-readiness baseline; older versioned audits are supporting evidence, not automatically current truth.
 - `CHANGELOG.md` and Git history are historical records, not active task queues. Do not read the full changelog unless historical context is required.
 - `docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv` is a detailed task catalogue, not the current priority order.
