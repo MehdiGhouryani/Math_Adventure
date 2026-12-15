@@ -78,4 +78,13 @@ class AudioAssetManifestParserTest {
         manifest.getJSONArray("assets").getJSONObject(0).put("filePath", "audio/../escape.mp3")
         AudioAssetManifestParser.parse(packJson(), manifest.toString())
     }
+
+    @Test
+    fun rejectsMismatchedFormatHashAndVersion() {
+        for ((key, value) in listOf("format" to "wav", "sha256" to "x", "version" to 0)) {
+            val manifest = JSONObject(manifestJson())
+            manifest.getJSONArray("assets").getJSONObject(0).put(key, value)
+            assertTrue(runCatching { AudioAssetManifestParser.parse(packJson(), manifest.toString()) }.isFailure)
+        }
+    }
 }

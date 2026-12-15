@@ -64,7 +64,6 @@ import com.mathadventure.app.ui.theme.mathAdventureMotionSpec
 import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
 import com.mathadventure.app.ui.components.WorldStageProgressBar
-import java.util.Locale
 
 @Composable
 internal fun LessonStageScaffold(
@@ -274,70 +273,125 @@ internal fun AudioInstruction(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val bundledPlayer = remember(context) { BundledAudioPlayer(context.assets) }
-    val bundledAudioAvailable = remember(audioAssetId, assetRole, instructionFa, bundledPlayer) {
-        bundledPlayer.canPlay(audioAssetId, assetRole, instructionFa)
+    val prefs = remember(context) { context.getSharedPreferences("audio", android.content.Context.MODE_PRIVATE) }
+    var isEnabled by remember(prefs) { mutableStateOf(prefs.getBoolean("enabled", true)) }
+    val focus = remember(context) {
+        InstructionFocus(context.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager)
+    }
+    val bundledPlayer = remember(context, instructionFa, assetRole, audioAssetId) { BundledAudioPlayer(context.assets) }
+    var bundledAudioAvailable by remember(bundledPlayer) { mutableStateOf(false) }
+    LaunchedEffect(bundledPlayer) {
+        bundledAudioAvailable = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            bundledPlayer.canPlay(audioAssetId, assetRole, instructionFa)
+        }
     }
     var engine by remember { mutableStateOf<TextToSpeech?>(null) }
     var isReady by remember { mutableStateOf(false) }
-    var isEnabled by rememberSaveable { mutableStateOf(true) }
-    var availabilityMessage by remember { mutableStateOf("") }
+    var showText by rememberSaveable(instructionFa) { mutableStateOf(false) }
+    var availabilityMessage by remember(bundledPlayer) { mutableStateOf("") }
+    val unavailable = "صدا در دسترس نیست. دستور را ببین."
+    val main = remember { android.os.Handler(android.os.Looper.getMainLooper()) }
+    var requestId by remember { mutableStateOf<String?>(null) }
+
+    fun stopAudio() {
+        requestId = null
+        engine?.stop()
+        bundledPlayer.stop()
+        focus.release()
+    }
 
     val speakFallback = {
         val tts = engine
-        if (!isPaused && isEnabled && isReady && tts != null && instructionFa.isNotBlank()) {
-            tts.speak(instructionFa, TextToSpeech.QUEUE_FLUSH, null, "math-adventure-instruction")
+        val id = requestId
+        if (id != null && isReady && tts != null && isEnabled && !isPaused &&
+            runCatching { tts.speak(instructionFa, TextToSpeech.QUEUE_FLUSH, null, id) }.getOrNull() == TextToSpeech.SUCCESS
+        ) {
+            availabilityMessage = ""
+        } else {
+            stopAudio()
+            availabilityMessage = unavailable
         }
     }
-    val playInstruction = {
-        if (!isPaused && isEnabled && instructionFa.isNotBlank()) {
-            val started = bundledPlayer.play(audioAssetId, assetRole, instructionFa, speakFallback)
-            if (!started) speakFallback()
+    fun playInstruction() {
+        if (isPaused || !isEnabled || !lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        stopAudio()
+        if (!focus.acquire { stopAudio() }) {
+            availabilityMessage = unavailable
+            return
         }
+        requestId = java.util.UUID.randomUUID().toString()
+        availabilityMessage = ""
+        if (!bundledAudioAvailable || !bundledPlayer.play(audioAssetId, assetRole, instructionFa, {
+                requestId = null
+                focus.release()
+            }, speakFallback)
+        ) speakFallback()
     }
 
-    DisposableEffect(bundledPlayer) {
-        onDispose { bundledPlayer.release() }
-    }
-    DisposableEffect(context) {
-        var created: TextToSpeech? = null
-        created = TextToSpeech(context) { status ->
-            val tts = created
-            if (status == TextToSpeech.SUCCESS && tts != null) {
-                val languageStatus = tts.setLanguage(Locale("fa", "IR"))
-                isReady = languageStatus != TextToSpeech.LANG_MISSING_DATA &&
-                    languageStatus != TextToSpeech.LANG_NOT_SUPPORTED
-                availabilityMessage = if (isReady) "" else "صدای فارسی در این دستگاه در دسترس نیست؛ متن دستور نمایش داده می‌شود."
-            } else {
-                isReady = false
-                availabilityMessage = "موتور گفتار در دسترس نیست؛ متن دستور نمایش داده می‌شود."
+    DisposableEffect(prefs, bundledPlayer) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { store, key ->
+            if (key == "enabled") {
+                isEnabled = store.getBoolean(key, true)
+                if (!isEnabled) stopAudio()
             }
         }
-        engine = created
+        prefs.registerOnSharedPreferenceChangeListener(listener)
         onDispose {
-            created?.stop()
+            prefs.unregisterOnSharedPreferenceChangeListener(listener)
+            stopAudio()
+        }
+    }
+    DisposableEffect(context, bundledPlayer) {
+        var created: TextToSpeech? = null
+        var disposed = false
+        created = runCatching {
+            TextToSpeech(context) { status ->
+                main.post {
+                    if (disposed) return@post
+                    val tts = created
+                    isReady = status == TextToSpeech.SUCCESS && tts != null && runCatching {
+                        tts.setAudioAttributes(speechAttributes)
+                        tts.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
+                            override fun onStart(id: String?) = Unit
+                            override fun onDone(id: String?) = finish(id, false)
+                            override fun onError(id: String?) = finish(id, true)
+                            private fun finish(id: String?, failed: Boolean) {
+                                main.post {
+                                    if (!disposed && id != null && id == requestId) {
+                                        requestId = null
+                                        focus.release()
+                                        if (failed) availabilityMessage = unavailable
+                                    }
+                                }
+                            }
+                        })
+                        val voice = tts.voices?.firstOrNull { it.locale.language == "fa" && !it.isNetworkConnectionRequired }
+                        voice != null && tts.setVoice(voice) == TextToSpeech.SUCCESS
+                    }.getOrDefault(false)
+                    if (!isReady && !bundledAudioAvailable && !compact) availabilityMessage = unavailable
+                }
+            }
+        }.getOrNull()
+        engine = created
+        if (created == null && !compact) availabilityMessage = unavailable
+        onDispose {
+            disposed = true
+            stopAudio()
             created?.shutdown()
             if (engine === created) engine = null
             isReady = false
         }
     }
-    LaunchedEffect(isPaused) {
-        if (isPaused) {
-            engine?.stop()
-            bundledPlayer.stop()
-        }
+    LaunchedEffect(isPaused, isEnabled) {
+        if (isPaused || !isEnabled) stopAudio()
     }
-    DisposableEffect(lifecycleOwner, engine, bundledPlayer) {
+    DisposableEffect(lifecycleOwner, bundledPlayer) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) {
-                engine?.stop()
-                bundledPlayer.stop()
-            }
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) stopAudio()
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-
     Row(
         modifier = if (compact) Modifier.wrapContentWidth() else Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -345,17 +399,18 @@ internal fun AudioInstruction(
     ) {
         if (compact) {
             TextButton(
-                onClick = { playInstruction() },
-                enabled = !isPaused && isEnabled && instructionFa.isNotBlank() && (bundledAudioAvailable || isReady),
-                modifier = Modifier.size(48.dp).semantics { contentDescription = "پخش دستور صوتی" },
-            ) { Text("🔊", fontSize = 22.sp) }
+                onClick = {
+                    if (isEnabled && (bundledAudioAvailable || isReady)) playInstruction() else showText = true
+                },
+                enabled = !isPaused && instructionFa.isNotBlank(),
+                modifier = Modifier.size(48.dp).semantics { contentDescription = "پخش دستور صوتی" + "، " + instructionFa
+                    if (!isEnabled || !(bundledAudioAvailable || isReady)) contentDescription = "نمایش دستور، $instructionFa" },
+            ) { Text(if (isEnabled && (bundledAudioAvailable || isReady)) "🔊" else "؟", fontSize = 22.sp) }
             TextButton(
                 onClick = {
                     isEnabled = !isEnabled
-                    if (!isEnabled) {
-                        engine?.stop()
-                        bundledPlayer.stop()
-                    }
+                    prefs.edit().putBoolean("enabled", isEnabled).apply()
+                    if (!isEnabled) stopAudio()
                 },
                 modifier = Modifier.size(48.dp).semantics { contentDescription = if (isEnabled) "خاموش کردن صدا" else "روشن کردن صدا" },
             ) { Text(if (isEnabled) "🔇" else "🔈", fontSize = 21.sp) }
@@ -368,16 +423,22 @@ internal fun AudioInstruction(
             TextButton(
                 onClick = {
                     isEnabled = !isEnabled
-                    if (!isEnabled) {
-                        engine?.stop()
-                        bundledPlayer.stop()
-                    }
+                    prefs.edit().putBoolean("enabled", isEnabled).apply()
+                    if (!isEnabled) stopAudio()
                 },
                 modifier = Modifier.height(48.dp),
             ) { Text(if (isEnabled) "خاموش‌کردن صدا" else "روشن‌کردن صدا") }
         }
     }
-    if (!compact && !isReady && !bundledAudioAvailable && availabilityMessage.isNotBlank()) {
+    if (compact && (showText || availabilityMessage.isNotBlank()) && !isPaused) {
+        val dismiss = { showText = false; availabilityMessage = "" }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = dismiss,
+            title = { Text(if (isEnabled) unavailable else "دستور") },
+            text = { Text(instructionFa) },
+            confirmButton = { TextButton(onClick = dismiss) { Text("بستن") } },
+        )
+    } else if (!compact && isEnabled && availabilityMessage.isNotBlank()) {
         Text(availabilityMessage, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
     }
 }

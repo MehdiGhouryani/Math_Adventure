@@ -3,6 +3,9 @@ package com.mathadventure.app.ui
 import android.content.res.AssetManager
 import android.media.AudioAttributes
 import android.media.MediaPlayer
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import java.security.MessageDigest
 import org.json.JSONObject
 
 internal data class BundledAudioAsset(
@@ -10,6 +13,8 @@ internal data class BundledAudioAsset(
     val filePath: String,
     val role: String,
     val textFa: String,
+    val size: Int,
+    val hash: String,
 )
 
 internal object AudioAssetManifestParser {
@@ -58,6 +63,8 @@ internal object AudioAssetManifestParser {
         val result = linkedMapOf<String, BundledAudioAsset>()
         val seen = mutableSetOf<String>()
         val items = manifest.getJSONArray("assets")
+        require(items.length() <= 200 && manifest.length() == 4)
+        val paths = mutableSetOf<String>()
         for (i in 0 until items.length()) {
             val item = items.getJSONObject(i)
             val id = item.getString("assetId")
@@ -80,14 +87,51 @@ internal object AudioAssetManifestParser {
             }
             require(item.getString("mimeType") == mime)
             val path = item.getString("filePath")
+            require(target.length() == 3 && item.length() == 14)
+            require(ref.text.length in 4..300 && item.getInt("version") >= 1)
+            require(item.getString("speakerId").matches(Regex("[a-z0-9][a-z0-9._-]{1,40}")))
+            require(paths.add(path) && path.endsWith(".$format"))
+            val hash = item.getString("sha256")
+            require(hash.matches(Regex("[a-f0-9]{64}")))
+            require(item.getString("reviewStatus") in setOf("draft", "reviewed", "approved", "published", "retired"))
             require(pathPattern.matches(path) && !path.contains(".."))
             require(item.getInt("sizeBytes") in 128..10_485_760)
             require(item.getInt("durationMs") in 250..30_000)
             if (item.getString("reviewStatus") in setOf("approved", "published")) {
-                result[id] = BundledAudioAsset(id, path, ref.role, ref.text)
+                result[id] = BundledAudioAsset(id, path, ref.role, ref.text, item.getInt("sizeBytes"), hash)
             }
         }
+        require(seen == references.keys)
         return result
+    }
+}
+
+internal val speechAttributes = AudioAttributes.Builder()
+    .setUsage(AudioAttributes.USAGE_MEDIA)
+    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+    .build()
+
+internal class InstructionFocus(private val manager: AudioManager) {
+    private var active: AudioFocusRequest? = null
+
+    fun acquire(stop: () -> Unit): Boolean {
+        release()
+        lateinit var request: AudioFocusRequest
+        request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+            .setAudioAttributes(speechAttributes)
+            .setWillPauseWhenDucked(true)
+            .setOnAudioFocusChangeListener { change ->
+                if (change < 0 && active === request) stop()
+            }.build()
+        if (runCatching { manager.requestAudioFocus(request) }.getOrNull() != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
+        active = request
+        return true
+    }
+
+    fun release() {
+        val request = active ?: return
+        active = null
+        runCatching { manager.abandonAudioFocusRequest(request) }
     }
 }
 
@@ -101,38 +145,56 @@ internal class BundledAudioPlayer(private val assets: AssetManager) {
         }.getOrDefault(emptyMap())
     }
 
+    @Volatile private var verified: BundledAudioAsset? = null
+
     fun canPlay(assetId: String?, role: String, text: String): Boolean {
         val entry = resolve(assetId, role, text) ?: return false
-        return runCatching { assets.openFd(entry.filePath).use { true } }.getOrDefault(false)
+        return runCatching {
+            assets.openFd(entry.filePath).use { require(it.length == entry.size.toLong()) }
+            val digest = MessageDigest.getInstance("SHA-256")
+            assets.open(entry.filePath).use { stream ->
+                val buffer = ByteArray(8192)
+                while (true) {
+                    val count = stream.read(buffer)
+                    if (count < 0) break
+                    digest.update(buffer, 0, count)
+                }
+            }
+            require(digest.digest().joinToString("") { "%02x".format(it) } == entry.hash)
+            verified = entry
+            true
+        }.getOrDefault(false)
     }
 
-    fun play(assetId: String?, role: String, text: String, onError: () -> Unit): Boolean {
+    fun play(assetId: String?, role: String, text: String, onDone: () -> Unit, onError: () -> Unit): Boolean {
         val entry = resolve(assetId, role, text) ?: return false
+        if (verified != entry) return false
         stop()
         val descriptor = runCatching { assets.openFd(entry.filePath) }.getOrNull() ?: return false
-        val next = MediaPlayer()
+        val next = runCatching { MediaPlayer() }.getOrElse { descriptor.close(); return false }
         return try {
             next.setDataSource(descriptor.fileDescriptor, descriptor.startOffset, descriptor.length)
             descriptor.close()
-            next.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build(),
-            )
-            next.setOnPreparedListener { if (mediaPlayer === it) it.start() else it.release() }
+            next.setAudioAttributes(speechAttributes)
+            next.setOnPreparedListener { player ->
+                if (mediaPlayer === player) runCatching { player.start() }.onFailure {
+                    stop()
+                    onError()
+                }
+            }
             next.setOnCompletionListener {
                 if (mediaPlayer === it) {
                     mediaPlayer = null
                     it.release()
+                    onDone()
                 }
             }
             next.setOnErrorListener { player, _, _ ->
                 if (mediaPlayer === player) {
                     mediaPlayer = null
                     player.release()
+                    onError()
                 }
-                onError()
                 true
             }
             mediaPlayer = next

@@ -10,7 +10,7 @@ CONTRACTS = ROOT / "contracts"
 SCHEMA = json.loads((CONTRACTS / "activity.schema.json").read_text(encoding="utf-8"))
 AUDIO_SCHEMA_PATH = CONTRACTS / "audio-asset-manifest.schema.json"
 AUDIO_EXAMPLE_PATH = CONTRACTS / "examples" / "audio-asset-manifest.example.json"
-AUDIO_RUNTIME_PATH = ROOT / "android" / "app" / "src" / "main" / "assets" / "audio" / "audio-manifest.v1.json"
+AUDIO_RUNTIME_PATH = ROOT / "android" / "app" / "src" / "main" / "assets" / "audio-manifest.v1.json"
 AUDIO_SCHEMA = json.loads(AUDIO_SCHEMA_PATH.read_text(encoding="utf-8")) if AUDIO_SCHEMA_PATH.is_file() else {}
 AUDIO_EXAMPLE = json.loads(AUDIO_EXAMPLE_PATH.read_text(encoding="utf-8")) if AUDIO_EXAMPLE_PATH.is_file() else {}
 SAMPLE_PATH = ROOT / "android" / "app" / "src" / "main" / "assets" / "pilot_pack_01.sample.json"
@@ -183,6 +183,8 @@ for lesson in SAMPLE.get("lessons", []):
                 "activityId": activity.get("activityId"),
             }
 
+if (AUDIO_RUNTIME_PATH.parent / "audio" / AUDIO_RUNTIME_PATH.name).exists():
+    errors.append("Runtime audio manifest belongs at the assets root")
 if AUDIO_RUNTIME_PATH.is_file():
     try:
         audio_manifest = json.loads(AUDIO_RUNTIME_PATH.read_text(encoding="utf-8"))
@@ -197,6 +199,8 @@ if AUDIO_RUNTIME_PATH.is_file():
         asset_ids = [asset.get("assetId") for asset in assets]
         if len(asset_ids) != len(set(asset_ids)):
             errors.append("Audio manifest contains duplicate assetId values")
+        if len({a["filePath"] for a in assets}) != len(assets):
+            errors.append("Duplicate audio paths")
         assets_by_id = {asset.get("assetId"): asset for asset in assets}
         if duplicate_audio_references:
             errors.append(f"Audio asset IDs must be unique per content target: {sorted(duplicate_audio_references)}")
@@ -215,8 +219,8 @@ if AUDIO_RUNTIME_PATH.is_file():
             if asset_id not in audio_references:
                 errors.append(f"Orphan audio asset is not referenced by the Pilot Pack: {asset_id}")
             relative_path = asset.get("filePath", "")
-            candidate = (AUDIO_RUNTIME_PATH.parent.parent / relative_path).resolve()
-            audio_root = AUDIO_RUNTIME_PATH.parent.resolve()
+            candidate = (AUDIO_RUNTIME_PATH.parent / relative_path).resolve()
+            audio_root = (AUDIO_RUNTIME_PATH.parent / "audio").resolve()
             if audio_root not in candidate.parents:
                 errors.append(f"Audio asset path escapes the audio directory: {asset_id}")
                 continue
@@ -224,6 +228,10 @@ if AUDIO_RUNTIME_PATH.is_file():
                 errors.append(f"Audio asset file is missing: {relative_path}")
                 continue
             payload = candidate.read_bytes()
+            from validate_audio_bundle import _verify_audio_signature, MIME_BY_FORMAT
+            _verify_audio_signature(asset, payload)
+            if candidate.suffix != "." + asset["format"] or asset["mimeType"] != MIME_BY_FORMAT[asset["format"]]:
+                errors.append(f"Audio format mismatch: {asset_id}")
             if len(payload) != asset.get("sizeBytes"):
                 errors.append(f"Audio asset size mismatch: {asset_id}")
             if hashlib.sha256(payload).hexdigest() != asset.get("sha256"):
