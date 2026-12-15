@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Validate the Android runtime illustration pack and its Compose references."""
+import json
+import re
 from pathlib import Path
 from PIL import Image
 
@@ -17,6 +19,55 @@ SCENE_ASSETS = [
 ]
 ILLUSTRATIONS = (UI / "KidFriendlyIllustrations.kt").read_text(encoding="utf-8")
 errors = []
+def asset_ids(value):
+    if isinstance(value, list):
+        for child in value:
+            yield from asset_ids(child)
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            if key in {"assetId", "itemAssetId", "objectAssetId"}:
+                yield child
+            else:
+                yield from asset_ids(child)
+
+
+def check_references(pack, artwork):
+    token_map = artwork.split("internal fun CountingObjectToken(", 1)[1].split("else -> error", 1)[0]
+    tokens = re.findall(r'"([a-z]+\.[a-z]+)"', token_map)
+    scenes = re.findall(r'"(g1-[a-z0-9-]+)"\s*-> LessonSceneArtwork', artwork)
+    if len(tokens) != len(set(tokens)) or len(scenes) != len(set(scenes)):
+        raise ValueError("Duplicate illustration key")
+    gaps = []
+    for lesson in pack["lessons"]:
+        if lesson["lessonId"] not in scenes:
+            raise ValueError("Missing explicit scene: " + lesson["lessonId"])
+        for task in lesson["activities"]:
+            declared = [a["assetId"] for a in task["assets"]]
+            used = set(asset_ids(task["interaction"]["promptData"]))
+            if len(set(declared)) != len(declared) or (used | set(declared)) - set(tokens):
+                raise ValueError("Unknown or duplicate token: " + task["activityId"])
+            if used - set(declared) or any(a.get("rightsStatus") != "owned" or
+                                           not a.get("altTextFa", "").strip() for a in task["assets"]):
+                gaps.append(task["activityId"])
+    if not pack["pack"]["status"].startswith("draft"):
+        raise ValueError("Visual release requires independent rights and approval evidence")
+    return gaps
+
+
+pack = json.loads((DRAWABLES.parents[1] / "assets/pilot_pack_01.sample.json").read_text(encoding="utf-8"))
+gaps = check_references(pack, ILLUSTRATIONS)
+print(f"Visual draft release={pack['contentReleaseId']} approval=pending metadata_gaps={gaps}")
+inventory = {name + ".webp" for name in EXPECTED + SCENE_ASSETS} | {"ic_launcher_foreground.png"}
+if DRAWABLES.is_symlink() or {p.name for p in DRAWABLES.iterdir()} != inventory:
+    errors.append("Unexpected or missing illustration files")
+for path in DRAWABLES.iterdir():
+    if path.is_symlink() or path.resolve().parent != DRAWABLES.resolve():
+        raise ValueError(f"Unsafe drawable: {path.name}")
+    with Image.open(path) as image:
+        image.load()
+        if image.format != path.suffix[1:].upper() or getattr(image, "is_animated", False):
+            errors.append(f"Invalid static image: {path.name}")
+
 for name in EXPECTED:
     path = DRAWABLES / f"{name}.webp"
     if not path.exists():
