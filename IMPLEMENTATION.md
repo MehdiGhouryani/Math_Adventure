@@ -41,7 +41,10 @@
 - آخرین Android/Emulator اجراشده روی `main`: Run [49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354)، SHA `aa75c20`.
   - Android build، Lint و Domain JUnit: PASS.
   - Emulator instrumentation: **۶ شکست از ۲۱۹ تست**.
-  - دو مورد مربوط به Assertion متن/semantics قدیمی؛ چهار مورد مربوط به دسترسی/پیمایش خانه‌های برد شبکه در تست‌های تقارن.
+  - گزارش ریشه‌یابی [P0_INSTRUMENTATION_FAILURE_ANALYSIS_FA.md](docs/quality/P0_INSTRUMENTATION_FAILURE_ANALYSIS_FA.md) ثبت شد: ۲ Assertion با Copy/semantics فعلی ناسازگارند؛ ۴ شکست Symmetry به احتمال زیاد از پیمایش عمودی‌ـ‌افقی ناقص در Test Helper ناشی می‌شوند.
+- ADB offline در Boot موقت بود؛ Emulator بالا آمد، APKها نصب شدند و هر ۲۱۹ تست اجرا شدند.
+- Guard اسکریپت Instrumentation انتظار ۲۱۳ تست دارد، درحالی‌که Runner عدد ۲۱۹ را اعلام کرده؛ پس از رفع شش شکست نیز باید اصلاح شود.
+- فعلاً فقط تحلیل و مستندسازی انجام شده؛ هیچ کد Android یا تستی تغییر نکرده و P0 هنوز Gate را نگذرانده است.
 - این شکست‌ها در شاخهٔ آماده‌سازی رفع نشده‌اند؛ چون محدودهٔ فعلی فقط آماده‌سازی ریپو است. هیچ APK یا Emulator در این فرایند اجرا نشده است.
 
 ## قاعدهٔ ادامه
