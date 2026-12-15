@@ -14,15 +14,14 @@ def require(condition: bool, message: str) -> None:
 
 root = Path(__file__).resolve().parents[1]
 workflow = (root / ".github/workflows/android.yml").read_text(encoding="utf-8")
-trigger = workflow.split("\npermissions:", 1)[0]
 
+trigger_match = re.search(r"(?ms)^on:\s*\n(.*?)(?=^permissions:\s*$)", workflow)
+require(trigger_match is not None, "workflow trigger block is missing")
+trigger = trigger_match.group(1)
+events = re.findall(r"(?m)^  ([A-Za-z0-9_-]+):\s*$", trigger)
 require(
-    re.search(r"(?m)^  workflow_dispatch:\s*$", trigger) is not None,
-    "workflow_dispatch must be the only Android workflow trigger",
-)
-require(
-    re.search(r"(?m)^  (push|pull_request|schedule):", trigger) is None,
-    "push, pull_request, and schedule triggers are forbidden",
+    events == ["workflow_dispatch"],
+    "workflow must have workflow_dispatch as its only trigger",
 )
 
 for input_name in ("build_apk", "run_instrumentation"):
@@ -32,20 +31,32 @@ for input_name in ("build_apk", "run_instrumentation"):
     )
     require(match is not None, f"missing workflow input: {input_name}")
     block = match.group(1)
-    require(re.search(r"(?m)^        type: boolean$", block) is not None,
-            f"{input_name} must be boolean")
-    require(re.search(r"(?m)^        default: false$", block) is not None,
-            f"{input_name} must default to false")
+    require(
+        re.search(r"(?m)^        type: boolean$", block) is not None,
+        f"{input_name} must be boolean",
+    )
+    require(
+        re.search(r"(?m)^        default: false$", block) is not None,
+        f"{input_name} must default to false",
+    )
 
 permissions = workflow.split("\njobs:", 1)[0]
-require(re.search(r"(?m)^  contents: read$", permissions) is not None,
-        "workflow must use read-only contents permission")
-require("contents: write" not in workflow,
-        "Android workflow must not write to the repository")
-require("git push origin" not in workflow,
-        "Android workflow must not push generated files to main")
+require(
+    re.search(r"(?m)^  contents: read$", permissions) is not None,
+    "workflow must use read-only contents permission",
+)
+require("contents: write" not in workflow, "Android workflow must not write to the repository")
+require("git push origin" not in workflow, "Android workflow must not push generated files")
 
-jobs = workflow.split("\njobs:\n", 1)[1]
+jobs_match = re.search(r"(?ms)^jobs:\s*\n(.*)\Z", workflow)
+require(jobs_match is not None, "workflow jobs block is missing")
+jobs = jobs_match.group(1)
+job_names = re.findall(r"(?m)^  ([A-Za-z0-9_-]+):\s*$", jobs)
+require(
+    job_names == ["android", "room-instrumentation"],
+    "only the explicitly gated Android build and instrumentation jobs are allowed",
+)
+
 for job_name, input_name in (
     ("android", "build_apk"),
     ("room-instrumentation", "run_instrumentation"),

@@ -33,6 +33,30 @@ Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents.
 
 The canonical runtime Pilot Pack is `android/app/src/main/assets/pilot_pack_01.sample.json`. Active schemas live in `contracts/`.
 
+## Android code navigation
+
+Android source root: `android/app/src/main/java/com/mathadventure/app/`.
+
+| Area | Location | Responsibility |
+|---|---|---|
+| App entry | `MainActivity.kt`, `MathAdventureApplication.kt` | Activity and application setup |
+| Domain | `core/learning/` | Evaluators, interaction state, learning engines, skill evidence and renderer registry |
+| Content data | `data/content/` | JSON models, parsing/validation, Pilot Pack and Skill Graph repositories |
+| Local persistence | `data/local/` | Room database, entities, DAOs and schema/migrations |
+| Progress data | `data/progress/` | Session, attempt, completion, review and evidence persistence |
+| Presentation | `presentation/pilot/` | ViewModel, UI state and session observation |
+| Navigation/screens | `ui/navigation/`, `ui/screens/` | Routes and top-level learner screens |
+| Activity UI | `ui/activities/`, `ui/components/`, `ui/theme/` | Renderer implementations, reusable Compose components and design tokens |
+
+Runtime assets:
+- `android/app/src/main/assets/pilot_pack_01.sample.json` — active Pilot Pack.
+- `android/app/src/main/assets/grade1_curriculum_map.v1.json` — curriculum map.
+- `android/app/src/main/assets/grade1_skill_graph.v1.sample.json` — Skill Graph.
+
+Contracts are under `contracts/`. JVM tests are under `android/app/src/test/`; device/instrumentation tests are under `android/app/src/androidTest/`. Repository and content validators are under `scripts/`.
+
+For an implementation task, trace the existing flow end-to-end before editing: asset/contract → repository/validator → domain or ViewModel → navigation/screen/renderer → progress repository/Room → relevant unit or instrumentation tests. Prefer extending the existing owner of a behavior over adding a parallel class or renderer.
+
 ## Scope and architecture
 - Keep the MVP local-first. Do not add backend, cloud sync, remote identity, accounts, analytics, payments, CMS or parent portal without explicit product approval and an ADR.
 - Reuse the current architecture and components. Avoid parallel implementations, speculative features, placeholder flows and unnecessary dependencies.
@@ -75,6 +99,13 @@ The canonical runtime Pilot Pack is `android/app/src/main/assets/pilot_pack_01.s
 - Check references before deleting files. Remove confirmed obsolete/duplicate files; do not delete unique curriculum, source or design material merely because it is old.
 - Keep comments short and logs concise, diagnostic and free of private data.
 - Keep the root `IMPLEMENTATION.md` current. Do not duplicate its status in other files.
+
+## Document authority
+
+- Root `IMPLEMENTATION.md` is the only current project-status and next-action record.
+- `docs/curriculum/production/GRADE1_COMPLETION_READINESS_V0.4_FA.md` is the current curriculum/source-readiness baseline; older versioned audits are supporting evidence, not automatically current truth.
+- `CHANGELOG.md` and Git history are historical records, not active task queues. Do not read the full changelog unless historical context is required.
+- `docs/architecture/implementation/backlog/IMPLEMENTATION_BACKLOG.csv` is a detailed task catalogue, not the current priority order.
 
 ## Handoff format
 After a meaningful task, update `IMPLEMENTATION.md` with only: baseline SHA, concise changes, relevant files, checks actually run, open risks and the next action.

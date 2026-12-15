@@ -26,7 +26,7 @@
 - [ ] بازبینی نهایی PR و ادغام فقط با تأیید صریح مالک.
 
 ## شواهد فنی موجود
-- Contracts CI روی commit پاک‌سازی نهایی، Run [49427501710](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49427501710): **PASS** · SHA `9e22c2c2a9f49aa2f77690674743e08969589459`.
+- Contracts CI روی آخرین commit شاخه، Run [49427715326](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49427715326): **PASS** · SHA `cdec164b38b6e6d29bfefff2da929796f920b8e2`.
 - آخرین Android/Emulator اجراشده روی `main`: Run [49021942354](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49021942354)، SHA `aa75c20`.
   - Android build، Lint و Domain JUnit: PASS.
   - Emulator instrumentation: **۶ شکست از ۲۱۹ تست**.

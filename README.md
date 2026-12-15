@@ -42,6 +42,7 @@ python -m pip install -r requirements-dev.txt
 Run relevant checks from the repository root:
 
 ```bash
+python scripts/validate_android_build_policy.py
 python scripts/validate_contracts.py
 python scripts/validate_world1_stage_content.py
 python scripts/test_stage_activity_order.py
@@ -53,7 +54,11 @@ python scripts/test_local_sqlite_migrations.py
 python scripts/test_visual_assets.py
 python scripts/validate_lesson_stage_maps.py
 python scripts/validate_native_counting_preview.py
+python -m unittest discover -s scripts/tests -p 'test_*.py' -v
+(cd tools/content-studio && node --check app.js && node --test tests/*.test.js)
 ```
+
+CI also runs additional focused content and accessibility validators; see [contracts.yml](.github/workflows/contracts.yml) for the complete current matrix. Run only the checks relevant to changed files during routine work.
 
 ## Android build and Emulator
 **Manual verification only.** Do not build APK/AAB files or run the full Emulator suite during routine implementation. The Android workflow is dispatched manually; both build and instrumentation inputs default to `false`. Run these checks only when the project owner explicitly requests final verification.
