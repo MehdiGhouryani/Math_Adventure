@@ -2,7 +2,7 @@
 
 **آخرین به‌روزرسانی:** ۱۵ دسامبر ۲۰۲۶  
 **شاخهٔ آماده‌سازی:** `chore/ai-ready-handoff`  
-**PR:** [#4 — AI handoff and repository cleanup](https://github.com/MehdiGhouryani/Math_Adventure/pull/4)  
+**PR:** [#4 — Grade 1 AI handoff, research and implementation playbook](https://github.com/MehdiGhouryani/Math_Adventure/pull/4)  
 **مبنای محصول:** `main` · `aa75c20cb0a4ebc6dabfa722d3fd487315de86a2`
 
 ## هدف این شاخه
@@ -26,6 +26,11 @@
 - [x] ۲۴ فایل مستنداتی منسوخ/جایگزین‌شده از درخت فعال حذف شدند؛ یک ممیزی UX جابه‌جا و نقشهٔ فنی فعال حفظ شد؛ تاریخچهٔ Git محفوظ است.
 - [x] Android Build و Emulator فقط با اجرای دستی و ورودی‌های پیش‌فرض خاموش انجام می‌شوند.
 - [x] Validator در Contracts CI از بازگشت اجرای خودکار Android جلوگیری می‌کند.
+- [x] دستورالعمل جامع پایهٔ اول در [GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) ایجاد شد؛ فازهای P0–P8، پروتکل تحقیق، Gateها، تولید محتوا، UX، شخصیت، صدا، انیمیشن، گیمیفیکیشن، QA و Prompt مدل کدنویس را پوشش می‌دهد.
+- [x] [دفتر شواهد پژوهشی](docs/research/LEARNING_SCIENCE_EVIDENCE_REGISTER_FA.md) با IES، UDL، راهنمای طراحی کودک، دسترس‌پذیری، حریم خصوصی و Benchmark اولیهٔ ۷ محصول گسترش یافت.
+- [x] Playbook به AGENTS، README و نمایهٔ معماری متصل شد؛ CI تغییرات docs/implementation و docs/research را نیز بررسی می‌کند.
+- [x] ۱۴ لینک داخلی اسناد اصلی بررسی شدند؛ لینک شکسته‌ای یافت نشد.
+- [ ] تحقیق اختصاصی هر فاز هنوز انجام نشده؛ مرور فعلی Desk Research اولیه است و آزمون عملی رقبا/کودک محسوب نمی‌شود.
 - [x] بازبینی نهایی انجام شد؛ PR #4 برای Review آماده است و هنوز ادغام نشده.
 - [x] PR #4 شامل ۴۳ فایل مستنداتی/پیکربندی است؛ هیچ فایل android/app/src/ تغییر نکرده و شاخه نسبت به main عقب نیست.
 - [ ] ادغام فقط پس از تأیید صریح مالک.
