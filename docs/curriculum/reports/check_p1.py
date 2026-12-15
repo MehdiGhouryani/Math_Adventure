@@ -1,5 +1,6 @@
 """Compare P1 design evidence to the unchanged draft. No release approval."""
 import csv
+from graphlib import TopologicalSorter
 import re
 import json
 from pathlib import Path
@@ -86,6 +87,37 @@ for symbol, start in [("۵", 59), ("=", 73), ("<", 80), (">", 82), ("+", 86), ("
                 for i, row in enumerate(pages, 1)), "symbol " + symbol)
 require(all(t["source_reason"] and t["source_review"] in {"PARTIAL", "CONFLICT"}
             for t in tasks), "activity review")
-print(f"PASS stages={len(steps)} activities={len(tasks)} pages={len(pages)} "
-      f"pairs={len(pairs)} unresolved={sum(r['trace_status']=='UNVERIFIED' for r in mapped)} "
-      f"activity_conflicts={sum(t['source_review']=='CONFLICT' for t in tasks)} approval=pending")
+gaps = [r for r in mapped if r["trace_status"] == "UNVERIFIED"]
+require({(r["book_section"], r["skill_id"][6:]) for r in gaps} == {
+    ("1", "CNT-003"), ("5", "NUM-003"), ("15", "NUM-007"), ("19", "ADD-004"),
+    ("20", "CMP-002"), ("22", "MEA-004"), ("24", "PRO-006")}, "gap inventory")
+for row in tasks + steps + [r for r in links if r["scope"] != "page"]:
+    require(row["release_guard"] == "HUMAN_REVIEW_BEFORE_RELEASE", "unguarded draft")
+for row in tasks + steps + gaps:
+    require(row["acceptance"].strip() and row["final_severity"] and row["final_decision"],
+            "missing verdict")
+for row in tasks + gaps:
+    require(row["ai_teacher"].strip() and row["ai_critic"].strip(), "missing review")
+for row in gaps:
+    require(row["final_decision"] == "DEFER" and row["final_severity"] == "Blocker"
+            and all(1 <= int(p) <= len(pages) for p in row["review_pages"].split(",")),
+            row["skill_id"])
+conflicts = [t for t in tasks if t["source_review"] == "CONFLICT"]
+require(len(conflicts) == 13 and all(t["final_severity"] == "Blocker" and
+        t["final_decision"] in {"DEFER", "REDESIGN", "SPLIT"} for t in conflicts), "conflicts")
+require(sum(r["trace_status"] == "CONFLICT" for r in links) == 19, "conflicting links")
+
+deps = {s["skillId"]: set(s["prerequisiteSkillIds"]) for s in graph["skills"]}
+require(len(deps) == 52 and all(v <= deps.keys() for v in deps.values()), "graph references")
+first = {k: min(int(n) for n, skill in pairs if skill == k) for k in deps}
+late = {(k, p) for k in deps for p in deps[k] if first[k] < first[p]}
+count, teen = "MA-G1-CNT-006", "MA-G1-NUM-008"
+require(teen in deps[count] and count in deps[teen], "revisit PA-07 baseline")
+deps["grouping"] = {"MA-G1-CNT-004", "MA-G1-NUM-006"}
+deps[teen] = (deps[teen] - {count}) | {"grouping"}
+order = list(TopologicalSorter(deps).static_order())
+require(len(order) == 53 and order.index("grouping") < order.index(teen) < order.index(count),
+        "PA-07 projection")
+print(f"PASS lessons=7 stages={len(steps)} activities={len(tasks)} pages={len(pages)} "
+      f"pairs={len(pairs)} deferred_links={len(gaps)} activity_conflicts={len(conflicts)} "
+      f"late_edges={len(late)} runtime_cycle=present projected_dag={len(order)} approval=pending")
