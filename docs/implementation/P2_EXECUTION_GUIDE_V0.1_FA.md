@@ -99,7 +99,7 @@ P2 باید زیرساخت موجود را به یک مسیر قابل اتکا 
 
 - Room v5 و Migrationهای ۱→۲→۳→۴→۵ را حفظ کن.
 - Session، Draft، Attempt، Completion و Review باید مالکیت و محدودهٔ مشخص داشته باشند.
-- ثبت پاسخ و Completion باید تراکنشی باشد؛ پاسخ تکراری، callback دیررس یا فعالیت قدیمی نتواند فعالیت جاری را تغییر دهد.
+- ثبت پاسخ و Completion باید تراکنشی باشد؛ ارسال دوبارهٔ ناخواستهٔ یک رویداد، callback دیررس یا فعالیت قدیمی نتواند وضعیت جاری را خراب کند. تلاش مجدد واقعی باید به‌عنوان Attempt مستقل حفظ شود.
 - Resume فقط با تطبیق `packId`، `contentReleaseId` و `contentSchemaVersion` انجام شود.
 - Review باید از Session اصلی، Completion و Skill Evidence مستقل بماند.
 - تست‌های بازگشایی Database، Draft، Attempt، Completion، stale callback، Retry، Release mismatch و Review isolation را تکمیل کن.
@@ -113,7 +113,7 @@ P2 باید زیرساخت موجود را به یک مسیر قابل اتکا 
 - اتصال دقیق Asset به Pack، Release، Stage/Activity، Role و متن دستور کنترل شود.
 - نبود Manifest، نبود فایل، Hash/Format نامعتبر، TTS غیرقابل دسترس و خطای پخش باید به متن قابل استفاده و پیام کوتاه fallback کنند؛ تجربه نباید متوقف شود.
 - پخش خودکار در ورود ممنوع؛ پخش با درخواست کودک باشد. صدا هنگام Mute، خروج، Pause، از دست‌رفتن Lifecycle یا خطای Player متوقف شود.
-- Audio Focus و `AudioAttributes` را برای گفتار کوتاه foreground مطابق مستندات Android تعیین کن؛ تا دریافت Focus پخش را آغاز نکن و در صورت از دست‌دادن Focus، رفتار توقف/مکث درست داشته باش.
+- Audio Focus و `AudioAttributes` را برای گفتار کوتاه foreground مطابق مستندات Android تعیین کن؛ اگر Focus درخواست می‌شود، فقط پس از دریافت مجوز پخش را آغاز کن و در صورت از دست‌دادن Focus رفتار توقف/مکث درست داشته باش.
 - ترجیح صوت باید در سطح اپ یکپارچه باشد؛ ابتدا سازوکار محلی موجود را بررسی کن و برای افزودن Dependency جدید دلیل و ADR ارائه بده.
 - TTS فارسی fallback است، نه جایگزین متن؛ متن و کنترل دستی همیشه موجود بمانند.
 - صدای کودک ضبط یا ارسال نشود. SFX و گسترش Roleهای Manifest فقط با نیاز مشخص و تصمیم ثبت‌شده؛ Sound Bible و تولید هنری در P3 است.
