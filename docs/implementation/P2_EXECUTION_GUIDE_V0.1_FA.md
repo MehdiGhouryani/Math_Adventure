@@ -217,3 +217,7 @@ P2 باید زیرساخت موجود را به یک مسیر قابل اتکا 
 7. کامنت کوتاه؛ لاگ تشخیصی، فشرده و بدون داده شخصی.
 8. پس از هر زیرمرحله، `IMPLEMENTATION.md` را با شواهد واقعی به‌روز کن.
 9. پس از P2.8 و ثبت گزارش نهایی، متوقف شو و برای شروع فاز بعدی منتظر دستور مالک بمان.
+
+### مشاهده P2.0 روی 95b0f25
+
+PilotContentRepository ترتیب stageMap را می‌خواند و ActivityContentValidator با Registry کنترل می‌کند. PilotViewModel مالک نشست و ارسال به موتور یادگیری است. PilotActivityScreen و ActivityPromptRenderer نمایش می‌دهند. PilotProgressRepository در تراکنش Room v5 پاسخ و تکمیل را ثبت می‌کند. Review مسیر جدا دارد. LessonActivityOrderingTest، ActivityInteractionStateMachineTest و PilotProgressPersistenceTest به‌ترتیب ترتیب، گذار و بازگشایی را پوشش می‌دهند. نقاط بررسی تکمیلی شامل جفت نقش و milestone، تکرار ارسال پیش از Advance، نبود Manifest صوت، کنترل حرکت و مرز خروجی Studio است. ۲۴ تعریف و ۱۰ نوع فعال متمایزند.

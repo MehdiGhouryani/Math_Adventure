@@ -4,7 +4,7 @@
 **شاخه:** main  
 **وضعیت P0:** P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED  
 **وضعیت P1:** P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING<br>
-**وضعیت P2:** P2_READY_FOR_AI_EXECUTION — تحقیق و دستورالعمل آماده؛ پیاده‌سازی هنوز شروع نشده است.
+**وضعیت P2:** P2_IN_PROGRESS
 
 ## تصمیم‌های مالک
 
@@ -52,18 +52,9 @@
 
 روی fb55f74 [Contracts CI](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49656143837) و کنترل‌های check_p1، validate_world1_page_level_source_trace، validate_contracts، test_stage_activity_order، validate_grade1_curriculum_map و validate_lesson_stage_maps و ۳۱ تست Python گذشتند. ۱۲ پیوند گزارش کنترل شد. دو گذر AI پایان یافت. آزمون کودک و رأی آموزگار انسانی انجام نشده‌اند و پیش از انتشار الزامی‌اند. Gate تحقیق/طراحی P1 بسته است؛ بازبینی انسانی و آزمون کودک پیش از پذیرش/انتشار بعدی باقی می‌مانند. دستورالعمل اجرایی P2 اکنون آمادهٔ تحویل به مدل است.
 
-## P2 — آمادهٔ تحویل به مدل؛ اجرا هنوز شروع نشده
+## P2 · مبنا 95b0f25 · [قرارداد اجرا](docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md)
 
-- [دستورالعمل اجرایی P2](docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md) شامل تحقیق کد/معماری، شکاف‌های موجود، منابع رسمی Android، زیرمرحله‌های P2.0 تا P2.8 و Gate پذیرش است.
-- ترتیب اجرا: خط مبنا؛ Stage/Activity؛ Renderer/Interaction؛ Persistence/Resume؛ Audio؛ Motion/Accessibility؛ Asset؛ Content Studio/Bundle؛ Integration و گزارش نهایی.
-- P2 باید زیرساخت موجود را تکمیل کند؛ نه اینکه آن را از صفر بازنویسی یا محتوای Draft را منتشر کند.
-- Room v5 و معماری Local-First حفظ شوند؛ Migration فقط با ضرورت اثبات‌شده، ADR و تست حفظ داده مجاز است.
-- Build، Lint، Domain JUnit نهایی، Full Emulator و APK/AAB طبق تصمیم مالک تا P8 موکول‌اند.
-- خروجی نهایی P2: `docs/implementation/P2_FINAL_REPORT_FA.md` و وضعیت Gate واقعی در همین فایل.
-- پس از تحویل این دستورالعمل به مدل، پیاده‌سازی P2 آغاز می‌شود؛ مدل پس از P2.8 متوقف شود و برای فاز بعدی منتظر دستور بماند.
-
-ترتیب آموزشی همیشه تابع کتاب C105 است؛ جذابیت، گیمینگ، شخصیت، صدا و انیمیشن باید یادگیری را تقویت کنند.
-
+- P2.0 · Contracts CI مبنا، validate_contracts و check_p1 موفق. ۷ درس، ۴۹ مرحله، ۴۱ فعالیت و ۱۸ مهارت. چرخه گراف محفوظ.
 ## قواعد ثابت
 
 - همهٔ تغییرات مستقیم روی main؛ پیش از هر Commit آخرین HEAD را بررسی کن.
