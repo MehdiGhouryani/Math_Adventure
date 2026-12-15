@@ -97,6 +97,7 @@ class PilotProgressPersistenceTest {
         val activityIds = listOf("activity-1", "activity-2")
         val initial = firstRepository.startOrResume("pilot-test", "release-001", "1.0", activityIds)
         firstRepository.recordAttempt(initial.sessionId, sampleTask("activity-1"), activityIds, ActivityResponse.NumericValue(1), EvaluationResult.CORRECT, 0)
+        firstRepository.recordAttempt(initial.sessionId, sampleTask("activity-1"), activityIds, ActivityResponse.NumericValue(1), EvaluationResult.CORRECT, 0)
         firstDb.close()
 
         val secondDb = openDatabase()
@@ -257,6 +258,11 @@ class PilotProgressPersistenceTest {
         assertEquals(0, latest.correctCount)
         assertEquals(1, latest.hintsUsedForCurrentActivity)
         assertEquals(1, repository.getAttemptCount(session.sessionId))
+        repository.markRetryStarted(session.sessionId, activityIds, "activity-1")
+        repository.recordAttempt(session.sessionId, sampleTask("activity-1"), activityIds, ActivityResponse.NumericValue(1), EvaluationResult.CORRECT, 1)
+        assertEquals(2, repository.getAttemptCount(session.sessionId))
+        assertTrue(runCatching { repository.startOrResume("pilot-test", "release-001", "2.0", activityIds) }.isFailure)
+
     }
 
     @Test

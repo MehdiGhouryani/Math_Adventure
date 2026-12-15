@@ -57,6 +57,7 @@ class PilotSessionViewModel(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(PilotAppUiState())
     val uiState: StateFlow<PilotAppUiState> = _uiState.asStateFlow()
+    @Volatile private var submissionGeneration = 0L
     private val submissionMutex = Mutex()
     private val tapMutex = Mutex()
     private val interactionDraftMutex = Mutex()
@@ -375,10 +376,11 @@ class PilotSessionViewModel(
         }
     }
 
-    fun tapCountObject(objectId: String) {
+    fun tapCountObject(objectId: String, owner: InteractionDraftTarget? = _uiState.value.interactionDraftTarget) {
         viewModelScope.launch {
             tapMutex.withLock {
                 val current = _uiState.value
+                if (current.interactionDraftTarget != owner) return@withLock
                 val task = current.currentActivity ?: return@withLock
                 val session = current.latestSession
                 val pack = current.pack
@@ -438,6 +440,7 @@ class PilotSessionViewModel(
 
                 if (nextTaps.size == selectionLimit) {
                     submitResponse(
+                        owner,
                         ActivityResponse.OrderedIds(nextTaps),
                         sessionId = if (current.isReviewMode) null else session?.sessionId,
                         task = task,
@@ -448,35 +451,39 @@ class PilotSessionViewModel(
         }
     }
 
-    suspend fun submitNumeric(value: Int) {
-        submitResponse(ActivityResponse.NumericValue(value))
+    suspend fun submitNumeric(value: Int, owner: InteractionDraftTarget? = _uiState.value.interactionDraftTarget) {
+        submitResponse(owner, ActivityResponse.NumericValue(value))
     }
 
-    suspend fun submitNumberTrace(strokes: List<NumberTraceStroke>) {
+    suspend fun submitNumberTrace(strokes: List<NumberTraceStroke>, owner: InteractionDraftTarget? = _uiState.value.interactionDraftTarget) {
         val currentTask = _uiState.value.currentActivity ?: return
         if (currentTask.prompt !is ActivityPrompt.TraceNumber) return
-        submitResponse(ActivityResponse.NumberTrace(strokes), task = currentTask)
+        submitResponse(owner, ActivityResponse.NumberTrace(strokes), task = currentTask)
     }
 
-    suspend fun submitChoice(value: String) {
+    suspend fun submitChoice(value: String, owner: InteractionDraftTarget? = _uiState.value.interactionDraftTarget) {
         val task = _uiState.value.currentActivity
         val sortPrompt = task?.prompt as? com.mathadventure.app.core.learning.ActivityPrompt.CategorySort
         if (sortPrompt != null && sortPrompt.items.isNotEmpty()) {
             val response = DataSortingEngine.decodeResponse(value, sortPrompt.items, sortPrompt.categories)
-            submitResponse(response, task = task)
+            submitResponse(owner, response, task = task)
         } else {
-            submitResponse(ActivityResponse.ExactChoice(value), task = task)
+            submitResponse(owner, ActivityResponse.ExactChoice(value), task = task)
         }
     }
 
     private suspend fun submitResponse(
+        owner: InteractionDraftTarget?,
         response: ActivityResponse,
         sessionId: String? = _uiState.value.latestSession?.sessionId,
         task: ActivityTask? = _uiState.value.currentActivity,
         hintsUsed: Int = _uiState.value.currentHintsUsed,
+        generation: Long = submissionGeneration,
     ) = submissionMutex.withLock {
         val snapshot = _uiState.value
-        if (snapshot.isCurrentCorrect) return@withLock
+        if (owner == null || snapshot.interactionDraftTarget != owner || snapshot.isCurrentCorrect ||
+            snapshot.interactionStatus == ActivityInteractionStatus.PAUSED || generation != submissionGeneration
+        ) return@withLock
         val currentTask = task ?: return@withLock
         if (snapshot.currentActivity?.activityId != currentTask.activityId) return@withLock
         val reviewPack = snapshot.pack
@@ -517,6 +524,7 @@ class PilotSessionViewModel(
             }
         }
 
+        submissionGeneration++
         val feedbackPresentation = if (result == EvaluationResult.CORRECT || result == EvaluationResult.INCORRECT) {
             FeedbackEngine.create(
                 currentTask,
@@ -531,6 +539,7 @@ class PilotSessionViewModel(
             FeedbackEngine.createInputGuidance(currentTask, result)
         }
         _uiState.update {
+            if (it.interactionDraftTarget != owner) return@update it
             it.copy(
                 currentFeedback = feedbackPresentation,
                 currentEvaluation = result,

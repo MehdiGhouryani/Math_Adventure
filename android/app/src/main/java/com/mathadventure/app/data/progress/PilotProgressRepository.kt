@@ -33,9 +33,14 @@ class PilotProgressRepository(
     fun observeLatestSession(packId: String, contentReleaseId: String): Flow<PilotSessionEntity?> =
         dao.observeLatestSession(packId, contentReleaseId)
 
-    /** Persists non-scored lesson-stage acknowledgements in the existing session-scoped draft table.
-     * Synthetic IDs are namespaced and cannot collide with executable activity IDs.
-     */
+    private suspend fun currentSession(sessionId: String): PilotSessionEntity {
+        val session = checkNotNull(dao.getSession(sessionId))
+        check(dao.getLatestSession(session.packId, session.contentReleaseId)?.sessionId == sessionId) {
+            "Superseded session"
+        }
+        return session
+    }
+
     suspend fun recordLessonStageMilestone(
         sessionId: String,
         lessonId: String,
@@ -45,7 +50,7 @@ class PilotProgressRepository(
         require(lessonId.isNotBlank())
         require(stageId in setOf("story_context", "learning_evidence"))
         require(milestone == if (stageId == "story_context") "acknowledged" else "reviewed")
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         val syntheticActivityId = stageMilestoneKey(lessonId, stageId)
         val timestamp = maxOf(now(), session.updatedAtEpochMillis + 1L)
         val payload = JSONObject().put("lessonId", lessonId).put("stageId", stageId)
@@ -131,12 +136,13 @@ class PilotProgressRepository(
         require(draftType in INTERACTION_DRAFT_TYPES) { "Unknown interaction draft type" }
         require(activityIds.isNotEmpty() && activityIds.distinct().size == activityIds.size)
         require(compactState.length <= MAX_DRAFT_JSON_LENGTH) { "Interaction draft is too large" }
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE) { "Cannot save a draft in a completed session" }
         check(session.activeActivityIndex in activityIds.indices)
         check(activityIds[session.activeActivityIndex] == activityId) {
             "Draft activity does not match the active session activity"
         }
+        if (dao.isActivityCompleted(sessionId, activityId)) return@withTransaction
         if (compactState.isBlank()) {
             dao.deleteActivityDraft(sessionId, activityId)
         } else {
@@ -239,12 +245,13 @@ class PilotProgressRepository(
             "Activity draft is too large"
         }
 
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE) { "Cannot save a draft in a completed session" }
         check(session.activeActivityIndex in activityIds.indices) { "Session activity index is out of range" }
         check(activityIds[session.activeActivityIndex] == activityId) {
             "Draft activity does not match the active session activity"
         }
+        if (dao.isActivityCompleted(sessionId, activityId)) return@withTransaction
 
         // Keep an empty draft row on reset: its timestamp records that the learner has
         // explicitly started a retry and prevents an older incorrect attempt from resurfacing.
@@ -269,12 +276,13 @@ class PilotProgressRepository(
         activityId: String,
     ) = database.withTransaction {
         require(activityIds.isNotEmpty() && activityIds.distinct().size == activityIds.size)
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE) { "Cannot start a retry in a completed session" }
         check(session.activeActivityIndex in activityIds.indices)
         check(activityIds[session.activeActivityIndex] == activityId) {
             "Retry activity does not match the active session activity"
         }
+        if (dao.isActivityCompleted(sessionId, activityId)) return@withTransaction
         val timestamp = maxOf(now(), session.updatedAtEpochMillis + 1L)
         val existing = dao.getActivityDraft(sessionId, activityId)
         dao.upsertActivityDraft(
@@ -394,12 +402,13 @@ class PilotProgressRepository(
         require(result == EvaluationResult.CORRECT || result == EvaluationResult.INCORRECT) {
             "Only evaluated correct/incorrect answers are persisted as attempts"
         }
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE) { "Cannot record an attempt in a completed session" }
         check(session.activeActivityIndex in activityIds.indices) { "Session activity index is out of range" }
         check(activityIds[session.activeActivityIndex] == task.activityId) {
             "Attempt activity does not match the active session activity"
         }
+        if (dao.isActivityCompleted(sessionId, task.activityId)) return@withTransaction session
         val tapSequenceIds = task.prompt.tapSequenceObjectIds()
         val tapSequenceResponse = if (tapSequenceIds != null) {
             response as? ActivityResponse.OrderedIds
@@ -465,7 +474,7 @@ class PilotProgressRepository(
     suspend fun setHintsUsed(sessionId: String, count: Int, hintTextFa: String): PilotSessionEntity = database.withTransaction {
         require(count > 0)
         require(hintTextFa.isNotBlank())
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE)
         require(count >= session.hintsUsedForCurrentActivity) { "Hint count cannot move backwards" }
         val updated = session.copy(
@@ -478,7 +487,7 @@ class PilotProgressRepository(
     }
 
     suspend fun advance(sessionId: String, activityIds: List<String>): PilotSessionEntity = database.withTransaction {
-        val session = dao.getSession(sessionId) ?: error("Session not found: $sessionId")
+        val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE) { "Session is already complete" }
         require(activityIds.isNotEmpty())
         require(session.activeActivityIndex in activityIds.indices)

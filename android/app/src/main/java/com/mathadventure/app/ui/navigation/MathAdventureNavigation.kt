@@ -429,12 +429,13 @@ internal fun MathAdventureNavigation() {
                     },
                 )
             } else if (task != null) {
+                val owner = uiState.interactionDraftTarget
                 PilotActivityScreen(
                     state = uiState,
-                    onTapObject = viewModel::tapCountObject,
-                    onSubmitNumber = { value -> scope.launch { viewModel.submitNumeric(value) } },
-                    onSubmitChoice = { value -> scope.launch { viewModel.submitChoice(value) } },
-                    onSubmitTrace = { strokes -> scope.launch { viewModel.submitNumberTrace(strokes) } },
+                    onTapObject = { viewModel.tapCountObject(it, owner) },
+                    onSubmitNumber = { value -> scope.launch { viewModel.submitNumeric(value, owner) } },
+                    onSubmitChoice = { value -> scope.launch { viewModel.submitChoice(value, owner) } },
+                    onSubmitTrace = { strokes -> scope.launch { viewModel.submitNumberTrace(strokes, owner) } },
                     onRevealHint = { scope.launch { viewModel.revealNextHint() } },
                     onResetCount = viewModel::resetCountSequence,
                     onUndoCount = viewModel::undoLastCountObject,
@@ -518,12 +519,13 @@ internal fun MathAdventureNavigation() {
                     onBack = { navController.popBackStack() },
                 )
             } else {
+                val owner = uiState.interactionDraftTarget
                 PilotActivityScreen(
                     state = uiState,
-                    onTapObject = viewModel::tapCountObject,
-                    onSubmitNumber = { value -> scope.launch { viewModel.submitNumeric(value) } },
-                    onSubmitChoice = { value -> scope.launch { viewModel.submitChoice(value) } },
-                    onSubmitTrace = { strokes -> scope.launch { viewModel.submitNumberTrace(strokes) } },
+                    onTapObject = { viewModel.tapCountObject(it, owner) },
+                    onSubmitNumber = { value -> scope.launch { viewModel.submitNumeric(value, owner) } },
+                    onSubmitChoice = { value -> scope.launch { viewModel.submitChoice(value, owner) } },
+                    onSubmitTrace = { strokes -> scope.launch { viewModel.submitNumberTrace(strokes, owner) } },
                     onRevealHint = { scope.launch { viewModel.revealNextHint() } },
                     onResetCount = viewModel::resetCountSequence,
                     onUndoCount = viewModel::undoLastCountObject,
