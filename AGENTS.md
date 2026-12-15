@@ -7,7 +7,7 @@ This is the repository's single instruction guide for AI coding agents. Read it 
 2. Read `README.md` for the project overview and validation commands.
 3. Read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
 4. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
-4. Inspect the existing code and tests before proposing or changing anything.
+5. Inspect the existing code and tests before proposing or changing anything.
 
 Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents. Do not create extra AI handoff, roadmap, status or audit files unless the owner asks. Keep specialist source documents where they belong.
 
@@ -26,6 +26,7 @@ Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents.
 - `scripts/`: repository validators and focused tests.
 - `docs/product/`: product scope and source references.
 - `docs/architecture/`: active architecture, ADRs, build/toolchain guidance and technical detail.
+- `docs/implementation/`: owner-approved Grade 1 phased implementation plan and acceptance gates.
 - `docs/design/`: UX, visual system, student-language and accessibility guidance.
 - `docs/curriculum/`: source trace, active pack references, educator review and Draft candidates.
 - `docs/quality/` and `docs/research/`: supporting quality and evidence references.
