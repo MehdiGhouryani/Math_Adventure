@@ -1,7 +1,7 @@
 # Math Adventure
 
 **Android source:** 0.37.0 · **Content release:** `world-1-0.37.0-draft-001`  
-**Runtime:** 7 lessons · 41 activities · 49 stage records · 18 traced skills · 10 renderer families  
+**Runtime:** 7 lessons · 41 activities · 49 stage records · 18 traced skills · 10 active renderer types (24 registered)  
 **Architecture:** Kotlin · Jetpack Compose · Room/SQLite · local-first
 
 Math Adventure is a child-first Grade 1 Android learning app. The active Pilot Pack is a development baseline, not an approved curriculum release.
