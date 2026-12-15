@@ -112,7 +112,7 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 
 - Root `IMPLEMENTATION.md` is the only current project-status and next-action record.
 - `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` is the owner-requested, phased Grade 1 implementation plan; it is not a status dashboard or permission to skip phase gates.
-- `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md` is the detailed execution contract for Playbook P1; it does not authorize P1 execution before the P0 gate is closed.
+- `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md` is the detailed execution contract for Playbook P1. Owner-authorized, read-only P1 research/audit/design may proceed while P0 Android verification is pending; P0 remains a hard gate for Runtime changes and P2 implementation.
 - `docs/research/LEARNING_SCIENCE_EVIDENCE_REGISTER_FA.md` stores research evidence and limitations; do not present vendor claims as independent efficacy evidence.
 - `docs/curriculum/production/GRADE1_COMPLETION_READINESS_V0.4_FA.md` is the current curriculum/source-readiness baseline; older versioned audits are supporting evidence, not automatically current truth.
 - `CHANGELOG.md` and Git history are historical records, not active task queues. Do not read the full changelog unless historical context is required.
