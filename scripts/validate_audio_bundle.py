@@ -171,7 +171,7 @@ def _pack_identity(pack: dict[str, Any]) -> tuple[str, str]:
         raise BundleValidationError("Content Pack packId is missing")
     if not isinstance(release_id, str) or not release_id.strip():
         raise BundleValidationError("Content Pack contentReleaseId is missing")
-    if pack_info.get("status") in {"released", "published", "production"}:
+    if pack_info.get("status") not in {"draft", "draft_requires_educator_review"}:
         raise BundleValidationError("This tool accepts authoring Drafts only; a production Pack cannot be overwritten")
     return pack_id, release_id
 
@@ -181,18 +181,27 @@ def _get_targets(pack: dict[str, Any]) -> dict[str, dict[str, Any]]:
     if not isinstance(lessons, list):
         raise BundleValidationError("Content Pack lessons must be an array")
     targets: dict[str, dict[str, Any]] = {}
+    owners = set()
+
+    def unique(key):
+        if key in owners:
+            raise BundleValidationError("Duplicate audio target: " + str(key))
+        owners.add(key)
+
     for lesson in lessons:
         if not isinstance(lesson, dict):
             raise BundleValidationError("Lesson entries must be objects")
         lesson_id = lesson.get("lessonId")
         if not isinstance(lesson_id, str) or not lesson_id:
             raise BundleValidationError("Every lesson must have a lessonId")
+        unique(("lesson", lesson_id))
         stages = lesson.get("stageMap", [])
         if not isinstance(stages, list):
             raise BundleValidationError("Lesson stageMap must be an array: " + lesson_id)
         for stage in stages:
             if not isinstance(stage, dict):
                 raise BundleValidationError("Stage entries must be objects")
+            unique(("stage", lesson_id, stage.get("stageId")))
             asset_id = stage.get("audioAssetId")
             if asset_id is None:
                 continue
@@ -213,6 +222,7 @@ def _get_targets(pack: dict[str, Any]) -> dict[str, dict[str, Any]]:
         for activity in activities:
             if not isinstance(activity, dict):
                 raise BundleValidationError("Activity entries must be objects")
+            unique(("activity", activity.get("activityId")))
             instruction = activity.get("instruction") or {}
             if not isinstance(instruction, dict):
                 raise BundleValidationError("Activity instruction must be an object")
@@ -233,8 +243,69 @@ def _get_targets(pack: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return targets
 
 
+def _duration_ms(fmt: str, payload: bytes) -> float:
+    """Measure container timing without decoding or playing speech."""
+    if fmt == "wav":
+        import wave
+        try:
+            with wave.open(io.BytesIO(payload), "rb") as audio:
+                frames = audio.getnframes()
+                if len(audio.readframes(frames)) != frames * audio.getsampwidth() * audio.getnchannels():
+                    raise BundleValidationError("Truncated WAV")
+                return 1000 * frames / audio.getframerate()
+        except (EOFError, wave.Error, ZeroDivisionError) as exc:
+            raise BundleValidationError("Invalid PCM WAV") from exc
+    if fmt == "ogg":
+        pos = 0
+        rate = skip = 0
+        while pos + 27 <= len(payload):
+            header = payload[pos:pos + 27]
+            start = pos + 27 + header[26]
+            end = start + sum(payload[pos + 27:start])
+            if header[:5] != b"OggS\x00" or end > len(payload) or header[14:18] != payload[14:18]:
+                break
+            if pos == 0:
+                packet = payload[start:end]
+                if packet.startswith(b"OpusHead"):
+                    rate, skip = 48000, int.from_bytes(packet[10:12], "little")
+                elif packet.startswith(b"\x01vorbis"):
+                    rate = int.from_bytes(packet[12:16], "little")
+            if header[5] & 4 and end == len(payload) and rate:
+                return 1000 * (int.from_bytes(header[6:14], "little") - skip) / rate
+            pos = end
+        raise BundleValidationError("Invalid or unsupported Ogg audio")
+    pos = 0
+    if payload.startswith(b"ID3"):
+        pos = 10
+        for value in payload[6:10]:
+            pos = (pos - 10) * 128 + value + 10
+    seconds = 0.0
+    while pos < len(payload):
+        if len(payload) - pos == 128 and payload[pos:pos + 3] == b"TAG":
+            break
+        header = int.from_bytes(payload[pos:pos + 4], "big")
+        version, layer = (header >> 19) & 3, (header >> 17) & 3
+        index, frequency = (header >> 12) & 15, (header >> 10) & 3
+        if header >> 21 != 2047 or version == 1 or layer != 1 or index in (0, 15) or frequency == 3:
+            raise BundleValidationError("Invalid MP3 frame")
+        rate = (44100, 48000, 32000)[frequency] // {3: 1, 2: 2, 0: 4}[version]
+        rates = (32,40,48,56,64,80,96,112,128,160,192,224,256,320) if version == 3 else (
+            8,16,24,32,40,48,56,64,80,96,112,128,144,160)
+        samples = 1152 if version == 3 else 576
+        pos += samples * 125 * rates[index - 1] // rate + ((header >> 9) & 1)
+        if pos > len(payload):
+            raise BundleValidationError("Truncated MP3 frame")
+        seconds += samples / rate
+    return seconds * 1000
+
+
 def _verify_audio_signature(asset: dict[str, Any], payload: bytes) -> None:
     fmt = asset["format"]
+    if not asset["filePath"].endswith("." + fmt) or ".." in asset["filePath"]:
+        raise BundleValidationError("Audio path/format mismatch")
+    measured = _duration_ms(fmt, payload)
+    if not 250 <= measured <= 30000 or abs(asset["durationMs"] - measured) > (100 if fmt == "mp3" else 2):
+        raise BundleValidationError("Audio duration mismatch: " + asset["assetId"])
     if fmt == "ogg" and not payload.startswith(b"OggS"):
         raise BundleValidationError("Audio payload does not have an OGG container signature: " + asset["assetId"])
     if fmt == "wav" and not (payload.startswith(b"RIFF") and payload[8:12] == b"WAVE"):
@@ -321,15 +392,18 @@ def stage_bundle(bundle: ValidatedBundle, staging_root: Path) -> Path:
     if not SAFE_RELEASE_RE.fullmatch(bundle.release_id):
         raise BundleValidationError("Release ID contains unsafe path characters")
     staging_root = staging_root.resolve()
+    runtime = (ROOT / "android/app/src/main/assets").resolve()
     target = staging_root / bundle.release_id
+    if target == runtime or runtime in target.parents:
+        raise BundleValidationError("Staging inside Android Runtime is forbidden")
     if target.exists():
         raise BundleValidationError("Staging destination already exists; refusing to overwrite: " + str(target))
     staging_root.mkdir(parents=True, exist_ok=True)
     temporary = staging_root / (bundle.release_id + ".tmp")
     if temporary.exists():
         raise BundleValidationError("Temporary staging directory already exists: " + str(temporary))
+    temporary.mkdir()
     try:
-        temporary.mkdir()
         (temporary / "content-pack.json").write_bytes(bundle.files["content-pack.json"])
         # Mirror the same canonical Pack filename used by the Android content repository.
         # The staging directory is still separate from Runtime assets and is never auto-published.
@@ -342,7 +416,9 @@ def stage_bundle(bundle: ValidatedBundle, staging_root: Path) -> Path:
             relative = PurePosixPath(asset["filePath"])
             destination = temporary.joinpath(*relative.parts)
             destination.write_bytes(bundle.files[asset["filePath"]])
-        temporary.replace(target)
+        if target.exists() or target.is_symlink():
+            raise BundleValidationError("Staging destination already exists")
+        temporary.rename(target)
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
         raise

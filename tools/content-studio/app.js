@@ -1,9 +1,9 @@
-import { createZip } from "./zip.js";
+import { exportDraft, MIME, digest } from "./bundle.js";
 
 const DB = "math-adventure-audio-studio";
 const MAX_SIZE = 10 * 1024 * 1024;
 const MAX_DURATION = 30000;
-const MIME = { mp3:"audio/mpeg", ogg:"audio/ogg", wav:"audio/wav" };
+
 let db, pack = null, manifest = null, selected = null, blobs = new Map(), previewUrl = null;
 const $ = (id) => document.getElementById(id);
 const notice = (msg, kind) => { $("notice").textContent = msg; $("notice").dataset.kind = kind || "info"; };
@@ -88,11 +88,6 @@ function render() {
   $("stat-assets").textContent=(manifest?manifest.assets.length:0).toLocaleString("fa-IR");
   $("export").disabled=!pack;
 }
-async function digest(blob) {
-  if(!crypto.subtle) throw new Error("برای checksum، ابزار را با localhost اجرا کن.");
-  const d=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
-  return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join("");
-}
 function duration(file) {
   return new Promise((ok,no)=>{
     const url=URL.createObjectURL(file), audio=new Audio();
@@ -117,6 +112,7 @@ async function upload(file) {
   const asset={assetId:id,locale:"fa-IR",role:t.role,speakerId:$("speaker").value.trim()||"narrator-default",
     textFa:t.text,filePath:"audio/"+id+"."+ext,format:ext,mimeType:MIME[ext],sizeBytes:file.size,
     durationMs:ms,sha256:await digest(file),version,reviewStatus:"draft",target:t.target};
+  if (blobs.has(id) || manifest.assets.some(a => a.assetId === id)) throw new Error("شناسه صوت تکراری است.");
   manifest.assets.push(asset);t.object.audioAssetId=id;blobs.set(id,file);
   const tx=db.transaction("audio","readwrite");
   tx.objectStore("audio").put({id,blob:file});
@@ -133,20 +129,8 @@ async function disconnect() {
   notice("اتصال قطع شد؛ نسخهٔ قبلی برای سابقه باقی ماند.","success");
 }
 async function exportBundle() {
-  const refs=targets().filter(t=>t.assetId);
-  const assets=refs.map(t=>manifest.assets.find(a=>a.assetId===t.assetId));
-  if(assets.some(a=>!a||!blobs.has(a.assetId)))throw new Error("یک فایل صوتی متصل در مرورگر پیدا نشد.");
-  const files=[
-    {path:"content-pack.json",data:JSON.stringify(pack,null,2)},
-    {path:"audio-manifest.json",data:JSON.stringify({schemaVersion:manifest.schemaVersion,packId:manifest.packId,contentReleaseId:manifest.contentReleaseId,assets},null,2)}
-  ];
-  for(const a of assets)files.push({path:a.filePath,data:new Uint8Array(await blobs.get(a.assetId).arrayBuffer())});
-  const report={bundleType:"local-audio-authoring-draft",createdAt:new Date().toISOString(),packId:manifest.packId,
-    contentReleaseId:manifest.contentReleaseId,linkedAudioCount:assets.length,
-    pendingApproval:assets.filter(a=>!["approved","published"].includes(a.reviewStatus)).map(a=>a.assetId),
-    releaseReady:false,noteFa:"خروجی Draft است؛ هنوز به Android Runtime منتشر نشده است."};
-  files.push({path:"bundle-report.json",data:JSON.stringify(report,null,2)});
-  const zip=createZip(files), url=URL.createObjectURL(new Blob([zip],{type:"application/zip"})),a=document.createElement("a");
+  const zip = await exportDraft(structuredClone(pack), structuredClone(manifest), new Map(blobs), duration);
+  const url=URL.createObjectURL(new Blob([zip],{type:"application/zip"})),a=document.createElement("a");
   a.href=url;a.download=slug(pack.pack.packId,40)+"-audio-draft.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   notice("بستهٔ Draft ساخته شد. برای Release هنوز Validator، بازبینی و Importer لازم است.","success");
 }

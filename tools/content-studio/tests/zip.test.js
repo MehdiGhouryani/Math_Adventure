@@ -17,3 +17,32 @@ test("ZIP contains valid UTF-8 local entries and EOCD", () => {
   assert.deepEqual(names, ["pack.json", "audio/a.mp3", "گزارش/report.json"]);
 });
 test("ZIP refuses path traversal", () => assert.throws(() => createZip([{path:"../x",data:"x"}]), /Unsafe ZIP path/));
+
+import { exportDraft, digest } from "../bundle.js";
+
+test("duplicate filenames fail before writing", () => {
+  assert.throws(() => createZip([{path:"x"}, {path:"X"}]), /Duplicate/);
+});
+
+test("deterministic Draft export checks reference, bytes, duration and identity", async () => {
+  const assetId = "aud.example";
+  const blob = new Blob([new Uint8Array(500)]);
+  const textFa = "مهره را پیدا کن";
+  const pack = {pack:{packId:"p",status:"draft"},contentReleaseId:"v1",lessons:[
+    {lessonId:"l",activities:[{activityId:"a",instruction:{textFa,audioAssetId:assetId}}]}
+  ]};
+  const asset = {assetId,locale:"fa-IR",role:"activity_instruction",speakerId:"test",textFa,
+    target:{type:"activity",activityId:"a",lessonId:"l"},format:"wav",mimeType:"audio/wav",
+    filePath:"audio/aud.example.wav",sizeBytes:500,durationMs:500,sha256:await digest(blob),
+    version:1,reviewStatus:"draft"};
+  const manifest = {schemaVersion:"1.0.0",packId:"p",contentReleaseId:"v1",assets:[asset]};
+  const run = () => exportDraft(pack,manifest,new Map([[assetId,blob]]),async()=>500);
+  assert.deepEqual(await run(),await run());
+  for (const change of [{sha256:"bad"},{durationMs:600},{textFa:"wrong"},{role:"stage_narration"},{reviewStatus:"retired"}]) {
+    manifest.assets = [{...asset,...change}];
+    await assert.rejects(run);
+  }
+  manifest.assets = [asset];
+  manifest.contentReleaseId = "other";
+  await assert.rejects(run);
+});

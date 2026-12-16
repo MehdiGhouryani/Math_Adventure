@@ -18,10 +18,13 @@ export function createZip(files, date = new Date()) {
   if (!Array.isArray(files) || !files.length || files.length > 65535) throw new Error("ZIP entries invalid");
   const time = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2);
   const day = (Math.max(1980, date.getFullYear()) - 1980) << 9 | (date.getMonth() + 1) << 5 | date.getDate();
+  const paths = new Set();
   const local = [], central = [];
   let offset = 0;
   for (const file of files) {
     const path = String(file.path || "");
+    if (paths.has(path.toLowerCase())) throw new Error("Duplicate ZIP path");
+    paths.add(path.toLowerCase());
     if (!path || path.startsWith("/") || path.includes("..") || path.includes("\\")) throw new Error("Unsafe ZIP path: " + path);
     const name = enc.encode(path), data = bytes(file.data);
     if (name.length > 65535 || data.length > 0xffffffff) throw new Error("ZIP64 not supported");

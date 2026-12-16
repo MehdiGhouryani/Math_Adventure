@@ -18,7 +18,7 @@ spec.loader.exec_module(module)
 
 
 def valid_fixture():
-    audio = b"ID3" + bytes(500)
+    audio = (bytes.fromhex("fffb9400") + bytes(380)) * 50
     digest = hashlib.sha256(audio).hexdigest()
     pack = {
         "contentReleaseId": "test-release-draft-01",
@@ -49,7 +49,7 @@ def valid_fixture():
             "assetId": "aud.lesson.act.one.v1", "locale": "fa-IR", "role": "activity_instruction",
             "speakerId": "narrator-default", "textFa": "دستور کوتاه برای آزمایش صوت.",
             "filePath": "audio/aud.lesson.act.one.v1.mp3", "format": "mp3", "mimeType": "audio/mpeg",
-            "sizeBytes": len(audio), "durationMs": 1000, "sha256": digest, "version": 1,
+            "sizeBytes": len(audio), "durationMs": 1200, "sha256": digest, "version": 1,
             "reviewStatus": "draft",
             "target": {"type": "activity", "lessonId": "lesson-one", "activityId": "activity-one"}
         }
@@ -81,6 +81,17 @@ class AudioBundleImporterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+
+    def test_reject_false_duration_and_runtime_destination(self):
+        files = valid_fixture()
+        manifest = json.loads(files["audio-manifest.json"])
+        manifest["assets"][0]["durationMs"] = 4000
+        files["audio-manifest.json"] = json.dumps(manifest).encode()
+        with self.assertRaisesRegex(module.BundleValidationError, "duration"):
+            module.validate_bundle_bytes(make_zip(files), self.schema)
+        bundle = module.validate_bundle_bytes(make_zip(valid_fixture()), self.schema)
+        with self.assertRaisesRegex(module.BundleValidationError, "Runtime"):
+            module.stage_bundle(bundle, ROOT.parent / "android/app/src/main/assets")
 
     def test_valid_bundle_passes_and_remains_a_draft(self):
         bundle = module.validate_bundle_bytes(make_zip(valid_fixture()), self.schema)
