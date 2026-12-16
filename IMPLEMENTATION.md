@@ -4,7 +4,7 @@
 **شاخه:** main  
 **وضعیت P0:** P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED  
 **وضعیت P1:** P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING<br>
-**وضعیت P2:** P2_IN_PROGRESS
+**وضعیت P2:** P2_IMPLEMENTATION_COMPLETE_ANDROID_VERIFICATION_DEFERRED
 
 ## تصمیم‌های مالک
 
@@ -64,6 +64,8 @@
 - P2.7 · ۳۳ تست Python و ۵ تست Node موفق. خروجی قطعی Studio با WAV آزمایشی روی کپی Pack اعتبارسنجی و در مسیر تازه ذخیره شد. releaseReady=false.
 - P2.8 · آزمون یکپارچه از داستان تا پاسخ، تلاش مجدد، بازگشایی و Evidence نوشته شد. کنترل‌های Android Foundation، متن و مالکیت گذشت. اجرای دستگاه در P8.
 - تست‌های تجمیعی به ۳۵ Python رسید. موارد بازنشسته، تأیید نادرست، نام تکراری، پیوند نمادین و فشرده‌سازی غیرعادی رد شدند. آزمون متن در سکوت برای P8.
+
+[گزارش نهایی P2](docs/implementation/P2_FINAL_REPORT_FA.md) · پایان فنی [2a82be9 با Contracts CI موفق](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49760137377). Pack و Room v5 و قراردادها بدون تغییر. اعتبارسنجی Android در P8 و دو نقص اعلان تصویر برای انتشار بازند. توقف تا دستور مالک برای P3.
 
 ## قواعد ثابت
 
