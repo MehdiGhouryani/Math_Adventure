@@ -471,11 +471,12 @@ class PilotProgressRepository(
         updated
     }
 
-    suspend fun setHintsUsed(sessionId: String, count: Int, hintTextFa: String): PilotSessionEntity = database.withTransaction {
+    suspend fun setHintsUsed(sessionId: String, count: Int, hintTextFa: String, expectedIndex: Int? = null): PilotSessionEntity = database.withTransaction {
         require(count > 0)
         require(hintTextFa.isNotBlank())
         val session = currentSession(sessionId)
         check(session.status == STATUS_ACTIVE)
+        if (expectedIndex != null && session.activeActivityIndex != expectedIndex) return@withTransaction session
         require(count >= session.hintsUsedForCurrentActivity) { "Hint count cannot move backwards" }
         val updated = session.copy(
             hintsUsedForCurrentActivity = count,

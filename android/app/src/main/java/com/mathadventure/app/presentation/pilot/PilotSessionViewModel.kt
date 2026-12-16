@@ -380,7 +380,7 @@ class PilotSessionViewModel(
         viewModelScope.launch {
             tapMutex.withLock {
                 val current = _uiState.value
-                if (current.interactionDraftTarget != owner) return@withLock
+                if (current.interactionDraftTarget != owner || current.interactionStatus == ActivityInteractionStatus.PAUSED) return@withLock
                 val task = current.currentActivity ?: return@withLock
                 val session = current.latestSession
                 val pack = current.pack
@@ -519,7 +519,9 @@ class PilotSessionViewModel(
                     }
                 }
             }.onFailure { error ->
-                _uiState.update { it.copy(errorMessage = error.message ?: "ذخیره پاسخ انجام نشد.") }
+                _uiState.update {
+                    if (it.interactionDraftTarget == owner) it.copy(errorMessage = "ذخیره پاسخ انجام نشد.") else it
+                }
                 return@withLock
             }
         }
@@ -577,6 +579,7 @@ class PilotSessionViewModel(
                 )
             }
             _uiState.update {
+                if (it.interactionDraftTarget != current.interactionDraftTarget || it.isCurrentCorrect) return@update it
                 it.copy(
                     reviewHintsUsed = nextCount,
                     currentHint = nextHint,
@@ -590,9 +593,12 @@ class PilotSessionViewModel(
                     session.sessionId,
                     session.hintsUsedForCurrentActivity + 1,
                     nextHint,
+                    expectedIndex = session.activeActivityIndex,
                 )
             }
+            if (updated.activeActivityIndex != session.activeActivityIndex) return@withLock null
             _uiState.update {
+                if (it.interactionDraftTarget != current.interactionDraftTarget || it.isCurrentCorrect) return@update it
                 it.copy(
                     latestSession = updated,
                     currentHint = nextHint,

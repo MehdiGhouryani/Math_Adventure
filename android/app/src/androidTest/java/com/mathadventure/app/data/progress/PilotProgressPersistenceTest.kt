@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mathadventure.app.core.learning.ActivityPrompt
+import com.mathadventure.app.core.learning.ActivityAnswerEvaluator
 import com.mathadventure.app.core.learning.ActivityInteractionStatus
 import com.mathadventure.app.core.learning.ActivityResponse
 import com.mathadventure.app.core.learning.ActivityTask
@@ -36,6 +37,60 @@ import org.junit.runner.RunWith
 class PilotProgressPersistenceTest {
     private lateinit var context: Context
     private var database: MathAdventureDatabase? = null
+    @Test
+    fun draftPackFromStoryThroughRetryAndReopenKeepsEvidenceScoped() = runBlocking {
+        val pack = PilotContentRepository(context).loadPack()
+        val ids = pack.activities.map { it.activityId }
+        val first = pack.activities.first()
+        val objects = (first.prompt as ActivityPrompt.CountSequence).objectIds
+        val second = pack.activities[1]
+        val options = (second.prompt as ActivityPrompt.CountTotal).answerOptions
+        val accepted = (second.expectedAnswer as ExpectedAnswer.NumericValue).acceptedValues
+        assertEquals("hands_on", first.stageId)
+        assertEquals("visual_representation", second.stageId)
+        val db = openDatabase()
+        database = db
+        val repo = PilotProgressRepository(db)
+        val id = repo.startOrResume(pack.packId, pack.contentReleaseId, pack.schemaVersion, ids).sessionId
+        repo.recordLessonStageMilestone(id, first.lessonId, "story_context", "acknowledged")
+        for (selection in listOf(objects.take(2), objects.take(1), emptyList())) {
+            repo.saveCountSequenceDraft(id, ids, first.activityId, selection, objects)
+            assertEquals(selection, repo.getCountSequenceDraft(id, first.activityId, objects).selectedObjectIds)
+        }
+        assertEquals(0, repo.getAttemptCount(id))
+        val taps = ActivityResponse.OrderedIds(objects.reversed())
+        val correct = ActivityAnswerEvaluator.evaluate(first.expectedAnswer, taps)
+        assertEquals(EvaluationResult.CORRECT, correct)
+        repeat(2) { repo.recordAttempt(id, first, ids, taps, correct, 0) }
+        assertEquals(1, repo.advance(id, ids).activeActivityIndex)
+        assertEquals(0, repo.setHintsUsed(id, 1, "stale", expectedIndex = 0).hintsUsedForCurrentActivity)
+        val wrong = ActivityResponse.NumericValue(options.first { it !in accepted })
+        val result = ActivityAnswerEvaluator.evaluate(second.expectedAnswer, wrong)
+        assertEquals(EvaluationResult.INCORRECT, result)
+        repo.recordAttempt(id, second, ids, wrong, result, 0)
+        repo.setHintsUsed(id, 1, second.hintsFa.first())
+        db.close()
+
+        val reopened = openDatabase()
+        database = reopened
+        val restored = PilotProgressRepository(reopened)
+        val session = restored.startOrResume(pack.packId, pack.contentReleaseId, pack.schemaVersion, ids)
+        assertEquals(id, session.sessionId)
+        assertEquals(second.activityId, ids[session.activeActivityIndex])
+        assertEquals(wrong, restored.getLatestAttempt(id, second.activityId)?.response)
+        assertEquals(1, session.hintsUsedForCurrentActivity)
+        restored.markRetryStarted(id, ids, second.activityId)
+        val retry = ActivityResponse.NumericValue(accepted.first())
+        val finalResult = ActivityAnswerEvaluator.evaluate(second.expectedAnswer, retry)
+        restored.recordAttempt(id, second, ids, retry, finalResult, 1)
+        assertEquals(3, restored.getAttemptCount(id))
+        assertEquals(setOf(first.activityId, second.activityId), restored.getCompletedActivityIds(id))
+        val evidence = restored.observeSkillEvidence(id).first().getValue(second.skillIds.first())
+        assertTrue(second.activityId in evidence.activitiesSeen)
+        assertTrue(evidence.attemptCount > evidence.correctAttemptCount)
+        assertEquals(2, restored.advance(id, ids).activeActivityIndex)
+    }
+
 
     @Before
     fun setUp() {

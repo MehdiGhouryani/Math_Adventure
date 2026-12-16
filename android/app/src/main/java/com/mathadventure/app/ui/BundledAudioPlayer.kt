@@ -15,6 +15,7 @@ internal data class BundledAudioAsset(
     val textFa: String,
     val size: Int,
     val hash: String,
+    val durationMs: Int,
 )
 
 internal object AudioAssetManifestParser {
@@ -98,7 +99,7 @@ internal object AudioAssetManifestParser {
             require(item.getInt("sizeBytes") in 128..10_485_760)
             require(item.getInt("durationMs") in 250..30_000)
             if (item.getString("reviewStatus") in setOf("approved", "published")) {
-                result[id] = BundledAudioAsset(id, path, ref.role, ref.text, item.getInt("sizeBytes"), hash)
+                result[id] = BundledAudioAsset(id, path, ref.role, ref.text, item.getInt("sizeBytes"), hash, item.getInt("durationMs"))
             }
         }
         require(seen == references.keys)
@@ -154,6 +155,17 @@ internal class BundledAudioPlayer(private val assets: AssetManager) {
             val digest = MessageDigest.getInstance("SHA-256")
             assets.open(entry.filePath).use { stream ->
                 val buffer = ByteArray(8192)
+                val header = ByteArray(12)
+                java.io.DataInputStream(stream).readFully(header)
+                val prefix = String(header, Charsets.ISO_8859_1)
+                require(when (entry.filePath.substringAfterLast('.')) {
+                    "wav" -> prefix.startsWith("RIFF") && prefix.endsWith("WAVE")
+                    "ogg" -> prefix.startsWith("OggS")
+                    "mp3" -> prefix.startsWith("ID3") ||
+                        (header[0].toInt() == -1 && (header[1].toInt() and 224) == 224)
+                    else -> false
+                })
+                digest.update(header)
                 while (true) {
                     val count = stream.read(buffer)
                     if (count < 0) break
@@ -177,7 +189,10 @@ internal class BundledAudioPlayer(private val assets: AssetManager) {
             descriptor.close()
             next.setAudioAttributes(speechAttributes)
             next.setOnPreparedListener { player ->
-                if (mediaPlayer === player) runCatching { player.start() }.onFailure {
+                if (mediaPlayer === player) runCatching {
+                    require(player.duration in 250..30_000 && kotlin.math.abs(player.duration - entry.durationMs) <= 100)
+                    player.start()
+                }.onFailure {
                     stop()
                     onError()
                 }
