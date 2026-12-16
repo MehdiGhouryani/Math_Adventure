@@ -204,11 +204,15 @@ if AUDIO_RUNTIME_PATH.is_file():
         assets_by_id = {asset.get("assetId"): asset for asset in assets}
         if duplicate_audio_references:
             errors.append(f"Audio asset IDs must be unique per content target: {sorted(duplicate_audio_references)}")
+        from validate_audio_bundle import _get_targets
+        targets = _get_targets(SAMPLE)
         for asset_id, reference in audio_references.items():
             asset = assets_by_id.get(asset_id)
             if asset is None:
                 errors.append(f"Pilot Pack references missing audio asset: {asset_id}")
                 continue
+            if asset.get("textFa") != targets[asset_id]["textFa"]:
+                errors.append(f"Audio text differs from target: {asset_id}")
             if asset.get("target") != reference:
                 errors.append(f"Audio asset {asset_id} target does not match the Pilot Pack reference")
             expected_role = "stage_narration" if reference["type"] == "stage" else "activity_instruction"

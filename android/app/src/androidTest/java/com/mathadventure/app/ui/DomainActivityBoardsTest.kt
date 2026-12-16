@@ -86,6 +86,32 @@ class DomainActivityBoardsTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun mutedMissingAudioStillShowsTheInstructionAfterRestoration() {
+        val context = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        val prefs = context.getSharedPreferences("audio", android.content.Context.MODE_PRIVATE)
+        val previous = prefs.all["enabled"] as? Boolean
+        val text = "هر برگ را یک بار لمس کن."
+        val restoration = StateRestorationTester(composeRule)
+        try {
+            prefs.edit().putBoolean("enabled", false).apply()
+            restoration.setContent {
+                MaterialTheme {
+                    AudioInstruction(text, audioAssetId = "aud.fixture.absent", compact = true)
+                }
+            }
+            composeRule.onNodeWithContentDescription("نمایش دستور، $text").performClick()
+            composeRule.onNodeWithText(text).assertExists()
+            composeRule.onNodeWithText("بستن").performClick()
+            restoration.emulateSavedInstanceStateRestore()
+            composeRule.onNodeWithContentDescription("روشن کردن صدا").assertIsEnabled()
+        } finally {
+            val editor = prefs.edit()
+            if (previous == null) editor.remove("enabled") else editor.putBoolean("enabled", previous)
+            editor.apply()
+        }
+    }
+
+    @Test
     fun reducedMotionTokenRestoresSelectionAtDoubleFontScale() {
         val restoration = StateRestorationTester(composeRule)
         restoration.setContent {

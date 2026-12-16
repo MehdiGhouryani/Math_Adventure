@@ -171,6 +171,8 @@ def _pack_identity(pack: dict[str, Any]) -> tuple[str, str]:
         raise BundleValidationError("Content Pack packId is missing")
     if not isinstance(release_id, str) or not release_id.strip():
         raise BundleValidationError("Content Pack contentReleaseId is missing")
+    if not SAFE_RELEASE_RE.fullmatch(release_id):
+        raise BundleValidationError("Unsafe release ID")
     if pack_info.get("status") not in {"draft", "draft_requires_educator_review"}:
         raise BundleValidationError("This tool accepts authoring Drafts only; a production Pack cannot be overwritten")
     return pack_id, release_id
@@ -352,9 +354,14 @@ def validate_bundle_bytes(data: bytes, schema: dict[str, Any]) -> ValidatedBundl
         raise BundleValidationError("Audio references and manifest assets differ; missing=" +
                                     repr(missing) + ", unreferenced=" + repr(unreferenced))
 
+    pending = [a["assetId"] for a in assets if a["reviewStatus"] not in {"approved", "published"}]
+    if report.get("pendingApproval", pending) != pending:
+        raise BundleValidationError("Draft approval list differs from manifest")
     expected_files = set(EXPECTED_ROOT_FILES)
     for asset in assets:
         asset_id = asset["assetId"]
+        if asset["reviewStatus"] == "retired":
+            raise BundleValidationError("Retired audio cannot remain linked")
         target = references[asset_id]
         if asset["target"] != {key: target[key] for key in ("type", "lessonId", "stageId", "activityId") if key in target}:
             raise BundleValidationError("Audio target metadata does not match Content Pack reference: " + asset_id)

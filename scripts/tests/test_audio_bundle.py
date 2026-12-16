@@ -93,6 +93,36 @@ class AudioBundleImporterTests(unittest.TestCase):
         with self.assertRaisesRegex(module.BundleValidationError, "Runtime"):
             module.stage_bundle(bundle, ROOT.parent / "android/app/src/main/assets")
 
+    def test_retired_asset_and_false_approval_report_are_rejected(self):
+        for name in ("audio-manifest.json", "bundle-report.json"):
+            files = valid_fixture()
+            data = json.loads(files[name])
+            if name == "audio-manifest.json":
+                data["assets"][0]["reviewStatus"] = "retired"
+            else:
+                data["pendingApproval"] = []
+            files[name] = json.dumps(data).encode()
+            with self.assertRaisesRegex(module.BundleValidationError, "Retired|approval list"):
+                module.validate_bundle_bytes(make_zip(files), self.schema)
+
+    def test_duplicate_symlink_and_high_ratio_are_rejected(self):
+        files = valid_fixture()
+        files["CONTENT-PACK.JSON"] = b"{}"
+        with self.assertRaisesRegex(module.BundleValidationError, "Duplicate"):
+            module.validate_bundle_bytes(make_zip(files), self.schema)
+        for link in (True, False):
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                if link:
+                    item = zipfile.ZipInfo("audio/link.mp3")
+                    item.create_system = 3
+                    item.external_attr = 0o120777 << 16
+                    archive.writestr(item, "target")
+                else:
+                    archive.writestr("audio/large.mp3", bytes(200000))
+            with self.assertRaisesRegex(module.BundleValidationError, "Symbolic|compression ratio"):
+                module.validate_bundle_bytes(data.getvalue(), self.schema)
+
     def test_valid_bundle_passes_and_remains_a_draft(self):
         bundle = module.validate_bundle_bytes(make_zip(valid_fixture()), self.schema)
         self.assertEqual(bundle.pack_id, "test-pack")
