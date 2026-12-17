@@ -258,7 +258,7 @@ internal fun MascotGuide(
                 descriptionFa = descriptionFa,
                 modifier = Modifier.size(42.dp),
             )
-            Text(messageFa, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink, maxLines = 2)
+            Text(messageFa, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
         }
     }
 }

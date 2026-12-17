@@ -48,3 +48,21 @@ class GuideContract(unittest.TestCase):
         self.assertNotIn("MascotMood.SURPRISE", error)
         policy = (UI / "PilotMascotReactionPolicy.kt").read_text(encoding="utf-8")
         self.assertNotIn("MascotMood.SURPRISE", policy)
+
+    def test_activity_guide_does_not_read_correction_for_a_hint(self):
+        screen = (UI / "screens/PilotActivityScreen.kt").read_text(encoding="utf-8")
+        guide = screen.split("if (shouldShowMascotGuide)", 1)[1].split("Card(", 1)[0]
+        self.assertIn("!isIncorrect ->", guide)
+        self.assertNotIn("gentleCorrectionFa", guide.split("descriptionFa =", 1)[1])
+        self.assertNotIn("g1-counting-001-a5", guide)
+        self.assertIn("mood = mascotMood", guide)
+        self.assertNotIn("resourceId =", guide)
+
+    def test_activity_change_resets_scroll_and_feedback(self):
+        screen = (UI / "screens/PilotActivityScreen.kt").read_text(encoding="utf-8")
+        self.assertIn("key(draftTarget) { rememberScrollState() }", screen)
+        self.assertIn(".verticalScroll(canvasScroll)", screen)
+        self.assertRegex(screen, r"key\(draftTarget\)\s*\{\s*PilotBottomFeedbackPanel\(")
+        components = (UI / "LessonExperienceComponents.kt").read_text(encoding="utf-8")
+        guide = components.split("internal fun MascotGuide(", 1)[1].split("internal fun AudioInstruction(", 1)[0]
+        self.assertNotIn("maxLines", guide)

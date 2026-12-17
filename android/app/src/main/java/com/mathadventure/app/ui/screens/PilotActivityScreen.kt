@@ -31,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,7 +60,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.mathadventure.app.MathAdventureApplication
-import com.mathadventure.app.R
 import com.mathadventure.app.core.learning.AdaptiveSupportTip
 import com.mathadventure.app.core.learning.ActivityTask
 import com.mathadventure.app.core.learning.NumberTraceStroke
@@ -132,14 +132,6 @@ internal fun PilotActivityScreen(
         hasTappedObjects = state.currentTappedIds.isNotEmpty(),
         hasAdaptiveSupport = state.adaptiveSupportTip != null,
     )
-    val mascotResource = when (mascotMood) {
-        MascotMood.SUCCESS -> R.drawable.mascot_success
-        MascotMood.HINT -> R.drawable.mascot_hint
-        MascotMood.SURPRISE -> R.drawable.mascot_surprise
-        MascotMood.POINT -> R.drawable.mascot_point
-        MascotMood.CELEBRATE -> R.drawable.mascot_celebrate
-        MascotMood.IDLE -> R.drawable.mascot_idle
-    }
     val mascotDescription = when {
         state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE &&
             state.completedActivityIds.size == LearningEngagementBuilder.FIRST_MISSION_TARGET ->
@@ -147,10 +139,8 @@ internal fun PilotActivityScreen(
         state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE ->
             "آفرین! همهٔ بازی‌های این درس را کامل کردی"
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
-        state.currentHint != null || state.currentFeedback != null ||
-            state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT ->
-            "راهنمای قطب‌نما با آرامش یک راه دیگر برای فکرکردن پیشنهاد می‌کند"
-        state.currentTappedIds.isNotEmpty() -> "راهنمای قطب‌نما همراه شمارش است؛ ${state.currentTappedIds.size.toPersianDigits()} شیء لمس شده"
+        isIncorrect -> "راهنمای قطب‌نما یک راه دیگر پیشنهاد می‌کند"
+        state.currentHint != null -> "راهنمایی در پنل بازخورد پایین است"
         else -> "راهنمای قطب‌نما کنار کودک است"
     }
 
@@ -169,13 +159,15 @@ internal fun PilotActivityScreen(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        PilotBottomFeedbackPanel(
-                            hintFa = state.currentHint,
-                            feedbackTitleFa = state.currentFeedback?.titleFa,
-                            feedbackMessageFa = state.currentFeedback?.messageFa,
-                            feedbackStrategyFa = state.currentFeedback?.strategyFa,
-                            isCorrect = state.isCurrentCorrect,
-                        )
+                        key(draftTarget) {
+                            PilotBottomFeedbackPanel(
+                                hintFa = state.currentHint,
+                                feedbackTitleFa = state.currentFeedback?.titleFa,
+                                feedbackMessageFa = state.currentFeedback?.messageFa,
+                                feedbackStrategyFa = state.currentFeedback?.strategyFa,
+                                isCorrect = state.isCurrentCorrect,
+                            )
+                        }
                         if (state.isCurrentCorrect || isIncorrect || hasRemainingHints) {
                             PilotActivityActions(
                                 isCorrect = state.isCurrentCorrect,
@@ -219,10 +211,11 @@ internal fun PilotActivityScreen(
                 )
             }
 
+            val canvasScroll = key(draftTarget) { rememberScrollState() }
             // Only the center canvas scrolls; header and bottom feedback/action remain visible.
             Column(
                 modifier = Modifier.weight(1f).fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(canvasScroll),
                 verticalArrangement = Arrangement.spacedBy(9.dp),
             ) {
                 Row(
@@ -301,23 +294,22 @@ internal fun PilotActivityScreen(
                     val shouldShowMascotGuide = state.isCurrentCorrect ||
                         state.currentFeedback != null ||
                         state.currentHint != null ||
-                        state.currentEvaluation == com.mathadventure.app.core.learning.EvaluationResult.INCORRECT
+                        isIncorrect
                     if (shouldShowMascotGuide) {
                         MascotGuide(
                             messageFa = when {
-                                state.isCurrentCorrect && task.activityId == "g1-counting-001-a5" ->
-                                    "پنج برگ را شمردی؛ چه کشف قشنگی! 🌿"
                                 state.isCurrentCorrect -> "آفرین! 🌟"
                                 state.currentHint != null -> "راهنما کنارته؛ با دقت نگاه کن."
+                                !isIncorrect -> "با هم نگاه کنیم."
                                 else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() }
                                     ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
                             },
                             descriptionFa = if (state.isCurrentCorrect) {
-                                "$mascotDescription. ${stage?.successFeedbackFa.orEmpty()}"
+                                listOfNotNull(mascotDescription, stage?.successFeedbackFa?.takeIf { it.isNotBlank() })
+                                    .joinToString(". ")
                             } else {
-                                "$mascotDescription. ${stage?.gentleCorrectionFa.orEmpty()}"
+                                mascotDescription
                             },
-                            resourceId = mascotResource,
                             mood = mascotMood,
                         )
                     }
