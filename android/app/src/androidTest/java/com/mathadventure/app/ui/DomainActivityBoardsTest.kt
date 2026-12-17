@@ -59,6 +59,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mathadventure.app.core.learning.DataCategory
 import com.mathadventure.app.core.learning.DataSortingEngine
@@ -2644,6 +2645,33 @@ class DomainActivityBoardsTest {
     }
 
 
+
+    @Test
+    fun replacingScrolledFeedbackShowsTheStartOfTheNextHint() {
+        var hint by mutableStateOf("اول بشمار")
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 2f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(320.dp)) {
+                        PilotBottomFeedbackPanel(
+                            hintFa = hint,
+                            feedbackTitleFa = null,
+                            feedbackMessageFa = "با هم نگاه کنیم. ".repeat(20),
+                            feedbackStrategyFa = "از سمت راست شروع کن.",
+                            isCorrect = false,
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription("روش پیشنهادی").performScrollTo().assertIsDisplayed()
+        composeRule.runOnIdle { hint = "حالا مقایسه کن" }
+        composeRule.onNodeWithText("حالا مقایسه کن").assertIsDisplayed()
+    }
 
     @Test
     fun pilotBottomFeedbackRevealsStrategyOnlyWhenRequested() {

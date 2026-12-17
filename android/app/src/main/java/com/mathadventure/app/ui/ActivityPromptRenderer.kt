@@ -627,11 +627,11 @@ internal fun PromptVisualCue(kind: PromptCueKind, shortLabel: String, fullDescri
         }
         Text(
             shortLabel,
-            modifier = Modifier.padding(start = 9.dp),
+            modifier = Modifier.weight(1f, fill = false).padding(start = 9.dp),
+            textAlign = TextAlign.Start,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = AdventurePalette.tealDark,
-            maxLines = 1,
         )
     }
 }

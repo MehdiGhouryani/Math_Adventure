@@ -55,6 +55,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -205,7 +207,7 @@ internal fun PilotActivityScreen(
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(9.dp),
         ) {
-            // Keep exit and stage progress anchored above the activity canvas.
+            // Keep exit pinned. Let progress scroll away when the board needs more space.
             LessonHeader(
                 titleFa = task.lessonTitleFa,
                 stageTitleFa = if (state.isReviewMode) "مرور بازی · $stageTitleFa" else stageTitleFa,
@@ -213,24 +215,31 @@ internal fun PilotActivityScreen(
                 onExit = onExit,
                 compact = true,
             )
-            lesson?.let { lessonContent ->
-                LessonStageProgress(
-                    stages = lessonContent.stageMap,
-                    activities = lessonActivities,
-                    completedActivityIds = if (state.isReviewMode) emptySet() else state.completedActivityIds,
-                    currentStageId = task.stageId,
-                    currentActivityId = task.activityId,
-                    isReview = state.isReviewMode,
-                )
+            val scrollProgress = LocalConfiguration.current.screenHeightDp < 540 ||
+                LocalDensity.current.fontScale > 1.3f
+            val progress: @Composable () -> Unit = {
+                lesson?.let { lessonContent ->
+                    LessonStageProgress(
+                        stages = lessonContent.stageMap,
+                        activities = lessonActivities,
+                        completedActivityIds = if (state.isReviewMode) emptySet() else state.completedActivityIds,
+                        currentStageId = task.stageId,
+                        currentActivityId = task.activityId,
+                        isReview = state.isReviewMode,
+                    )
+                }
             }
+            if (!isPaused && !scrollProgress) progress()
 
-            val canvasScroll = key(draftTarget) { rememberScrollState() }
+            val gameScroll = key(draftTarget) { rememberScrollState() }
+            val canvasScroll = if (isPaused) rememberScrollState() else gameScroll
             // Only the center canvas scrolls; header and bottom feedback/action remain visible.
             Column(
                 modifier = Modifier.weight(1f).fillMaxWidth()
                     .verticalScroll(canvasScroll),
                 verticalArrangement = Arrangement.spacedBy(9.dp),
             ) {
+                if (!isPaused && scrollProgress) progress()
                 if (!isPaused) Row(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -278,7 +287,7 @@ internal fun PilotActivityScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(message, color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.weight(1f))
-                            TextButton(onClick = onClearError, modifier = Modifier.height(48.dp)) { Text("باشه") }
+                            TextButton(onClick = onClearError, modifier = Modifier.heightIn(min = 48.dp)) { Text("باشه") }
                         }
                     }
                 }
@@ -435,6 +444,10 @@ internal fun PilotBottomFeedbackPanel(
         !feedbackStrategyFa.isNullOrBlank()
     val hasStrategy = !feedbackStrategyFa.isNullOrBlank()
     if (!hasHint && !hasFeedback) return
+    // A replacement hint or result must start at its first line, even in the same game.
+    val feedbackScroll = key(hintFa, feedbackTitleFa, feedbackMessageFa, feedbackStrategyFa, isCorrect) {
+        rememberScrollState()
+    }
 
     Surface(
         modifier = Modifier.fillMaxWidth().semantics {
@@ -448,8 +461,8 @@ internal fun PilotBottomFeedbackPanel(
     ) {
         Column(
             modifier = Modifier.fillMaxWidth()
-                .heightIn(max = 132.dp)
-                .verticalScroll(rememberScrollState())
+                .heightIn(max = if (LocalConfiguration.current.screenHeightDp < 480) 96.dp else 132.dp)
+                .verticalScroll(feedbackScroll)
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -486,7 +499,7 @@ internal fun PilotBottomFeedbackPanel(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("یک راه دیگر", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
+                    Text("یک راه دیگر", modifier = Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, fontWeight = FontWeight.SemiBold)
                     Text(
                         if (strategyExpanded) "کمتر" else "دیدن روش",
                         style = MaterialTheme.typography.labelLarge,

@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mathadventure.app.R
@@ -364,6 +365,7 @@ internal fun WorldStageProgressBar(
         null
     }
     val reduceMotion = LocalReduceMotion.current
+    val compactMarkers = LocalDensity.current.fontScale > 1.4f
     val progressDescription = buildString {
         append(if (isReview) "مرور" else "مسیر یادگیری")
         append("؛ گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}: $currentStageTitleFa")
@@ -393,7 +395,7 @@ internal fun WorldStageProgressBar(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text("گام ${(currentIndex + 1).toPersianDigits()} از ${stages.size.toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted)
-            Text(currentStageTitleFa, style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark, maxLines = 1)
+            Text(currentStageTitleFa, modifier = Modifier.weight(1f, fill = false).padding(start = 8.dp), style = MaterialTheme.typography.labelMedium, color = AdventurePalette.tealDark)
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             stages.forEachIndexed { index, stage ->
@@ -426,7 +428,7 @@ internal fun WorldStageProgressBar(
                     label = "world-stage-node-color",
                 )
                 Surface(
-                    modifier = Modifier.size(30.dp).graphicsLayer { scaleX = nodeScale; scaleY = nodeScale }
+                    modifier = Modifier.size(if (compactMarkers) 20.dp else 30.dp).graphicsLayer { scaleX = nodeScale; scaleY = nodeScale }
                         .semantics {
                             contentDescription = "گام ${(index + 1).toPersianDigits()}: ${if (stage.completionMode == "evidence_summary") "مرور یادگیری" else stage.titleFa}"
                             stateDescription = when {
@@ -453,7 +455,16 @@ internal fun WorldStageProgressBar(
                     shape = CircleShape,
                     border = if (current) androidx.compose.foundation.BorderStroke(2.dp, AdventurePalette.tealDark) else null,
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
+                    if (compactMarkers) {
+                        Canvas(Modifier.size(20.dp)) {
+                            if (complete) {
+                                val d = size.minDimension
+                                val elbow = Offset(d * 0.43f, d * 0.69f)
+                                drawLine(Color.White, Offset(d * 0.23f, d * 0.48f), elbow, d * 0.11f)
+                                drawLine(Color.White, elbow, Offset(d * 0.78f, d * 0.30f), d * 0.11f)
+                            }
+                        }
+                    } else Box(contentAlignment = Alignment.Center) {
                         Text(
                             if (complete) "✓" else (index + 1).toPersianDigits(),
                             color = if (complete) Color.White else AdventurePalette.tealDark,

@@ -102,6 +102,23 @@ if gaps:
     candidate["contentReleaseId"] += "-next"
     expect_rejection(candidate, "Undeclared illustration")
 
+    # Rehearse the next release in memory. Reuse existing declarations only.
+    defaults = {"token.default": "نشانگر ساده برای نمایش واحد", "bead.teal": "مهرهٔ گرد فیروزه‌ای"}
+    catalog = {
+        asset["assetId"]: asset
+        for lesson in pack["lessons"]
+        for task in lesson["activities"]
+        for asset in task["assets"]
+        if asset["altTextFa"] == defaults.get(asset["assetId"])
+    }
+    for lesson in candidate["lessons"]:
+        for task in lesson["activities"]:
+            for token in gaps.get(task["activityId"], []):
+                task["assets"].append(deepcopy(catalog[token]))
+    if check_references(candidate, ILLUSTRATIONS):
+        raise AssertionError("Candidate still has undeclared illustrations")
+    print("PASS: next-draft illustration declarations verified in memory only")
+
 inventory = {name + ".webp" for name in EXPECTED + SCENE_ASSETS} | {"ic_launcher_foreground.png"}
 if DRAWABLES.is_symlink() or {p.name for p in DRAWABLES.iterdir()} != inventory:
     errors.append("Unexpected or missing illustration files")
