@@ -5,7 +5,7 @@
 **وضعیت P0:** P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED  
 **وضعیت P1:** P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING<br>
 **وضعیت P2:** P2_IMPLEMENTATION_COMPLETE_ANDROID_VERIFICATION_DEFERRED<br>
-**وضعیت P3:** P3_DESIGN_AND_PROTOTYPE_IMPLEMENTED_APPROVAL_AND_RIGHTS_PENDING
+**وضعیت P3:** P3_READY_FOR_DESIGN_REVIEW_RIGHTS_DEFERRED
 
 ## تصمیم‌های مالک
 
@@ -77,7 +77,12 @@
 - 5adb54d · PilotActivityScreen و LessonExperienceComponents. جداسازی پیمایش و پنل بازخورد با تغییر فعالیت، رفع خواندن پیام اصلاحی هنگام درخواست راهنما، حذف محدودیت دو خط و نگاشت تکراری ژست و متن وابسته به شناسهٔ تمرین.
 - bc086cb · test_visual_assets اکنون فقط کمبودهای شناخته‌شدهٔ همین Draft را گزارش و کمبود تازه را رد می‌کند. در نسخهٔ بعد، برای g1-shapes-data-001-a6 دو اعلان bead.teal و token.default و برای g1-combine-remove-001-a6 اعلان token.default با شرح متناسب و مدرک حقوق بررسی شوند. Pack و Room ثابت ماندند.
 - روی منابع دریافتی تا bc086cb، پنج تست test_guide_contract و پنج کنترل test_visual_assets، test_navigation_motion، validate_student_text_density، test_stage_activity_order و validate_world1_stage_content گذشتند. چهار جهش نامعتبر روی کپی در حافظه رد شدند. اجرای CI دو کامیت در GitHub دیده نشد. تست تغییر حالت حین گذار در DomainActivityBoardsTest نوشته شده است. اجرا، بررسی دستگاه ضعیف و دسترس‌پذیری واقعی برای P8 باقی است.
-- Gate P3 باز است. تأیید مالک برای قراردادهای شخصیت، حرکت و صوت، مدرک حقوق انتشار طرح‌ها، صحنه‌ها و مشتقات و پیگیری CI باقی است. بررسی AI جای داوری انسانی را نمی‌گیرد.
+
+### بازبینی شخصیت و صدا · مبنا fb1bd83
+
+- 3f8c924 · اصلاح جای اشاره و جشن در تصاویر، مولد و فهرست. 737fbf3 · [قرارداد ۱.۱](docs/design/P3_GUIDE_FA.md)، حرکت سرنخ و موفقیت، دو صدای کوتاه، گفتار فارسی آفلاین آرام‌تر و محافظ قطع و مرور. قرارداد گفتار، Pack و Room ثابت ماندند.
+- هفت تست Python راهنما و پنج کنترل تصویر، ناوبری، متن، ترتیب و اتصال مراحل گذشتند. منطق شش واکنش پیش‌نمایش مستقل با شبیه‌سازی Node و فایل‌های صوتی با بررسی نمونه‌ها آزموده شد. مرورگر محلی اجرا نشد. سه آزمون GuideEventsTest نوشته شده‌اند. Android، پخش واقعی، آزمون کودک و JUnit تأیید نشده‌اند. برای 737fbf3 نتیجهٔ CI هنگام ثبت دیده نشد.
+- تصمیم مالک در ۱۷ دسامبر، بررسی حقوق استفاده به بعد موکول شد. مانع آماده‌سازی P4 نیست. انتشار تصاویر همچنان نیازمند بررسی است. گام بعد بازبینی طراحی شخصیت، حرکت و صدا و تأیید ورود به P4 است.
 - پس از بستن Gate، ممیزی g1-counting-001 طبق [P4](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) از داستان، a1، a2، a4، a3، a5 تا بازتاب انجام شود. ترتیب stageMap مبناست. هر پنج فعالیت دو راهنما دارند. حالت اصلی و جایگزین هر دو tap_select هستند و این داده به‌تنهایی دسترس‌پذیری را ثابت نمی‌کند. تطبیق CNT-001/002/003 با C105، آزمون بازیابی، صوت خاموش، قلم ۲۰۰٪، TalkBack و تأیید آموزگار و کاربر کودک برای پذیرش درس لازم است.
 
 ## قواعد ثابت
