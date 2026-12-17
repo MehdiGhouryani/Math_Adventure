@@ -3,11 +3,20 @@ package com.mathadventure.app.ui
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import com.mathadventure.app.core.learning.EvaluationResult
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.mathadventure.app.core.learning.EvaluationResult
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val COUNTING_STAGE_COUNT = 7
 internal val countingBeadIds = listOf("bead-01", "bead-02", "bead-03", "bead-04")
@@ -122,67 +131,108 @@ internal enum class GardenStep(
 }
 
 @Composable
-private fun CountingCorrespondencePreview(onExit: () -> Unit, onCompare: () -> Unit) {
-    val steps = androidx.compose.runtime.remember { GardenStep.values() }
-    var index by rememberSaveable { mutableStateOf(0) }
-    var beads by rememberSaveable { mutableStateOf(emptyList<String>()) }
-    var marks by rememberSaveable { mutableStateOf(0) }
-    var selectedLeaf by rememberSaveable { mutableStateOf(0) }
-    var pairs by rememberSaveable { mutableStateOf(List(GardenStep.TRANSFER.leaves) { 0 }) }
-    var help by rememberSaveable { mutableStateOf(0) }
-    val step = steps[index]
-    fun canAdvance() = step.ready(marks, beads, pairs)
+internal fun CountingCorrespondencePreview(
+    onExit: () -> Unit,
+    onCompare: () -> Unit,
+    directory: java.io.File = LocalContext.current.noBackupFilesDir,
+) {
+    val scope = rememberCoroutineScope()
+    val saver = remember { Saver<GardenDraft, String>(save = { it.encode() }, restore = { GardenDraft.decode(it) }) }
+    var draft by rememberSaveable(stateSaver = saver) { mutableStateOf(GardenDraft()) }
+    var checkpoint by remember { mutableStateOf<GardenDraft?>(null) }
+    var problem by remember { mutableStateOf("") }
+    var saving by remember { mutableStateOf(false) }
+    val step = draft.step
+
+    LaunchedEffect(directory) {
+        try {
+            checkpoint = withContext(Dispatchers.IO) { GardenCheckpoint.load(directory) }
+        } catch (_: IOException) {
+            problem = "ذخیرهٔ قبلی خوانده نشد. می‌تونی از اول شروع کنی."
+        }
+    }
+
+    fun edit(change: (GardenDraft) -> GardenDraft) {
+        if (!saving && draft.step == step) draft = change(draft)
+    }
+
+    fun saveAndExit() {
+        if (saving || draft.step != step) return
+        val snapshot = draft
+        saving = true
+        problem = ""
+        scope.launch {
+            try {
+                withContext(Dispatchers.IO) { GardenCheckpoint.save(directory, snapshot) }
+                onExit()
+            } catch (_: IOException) {
+                problem = "ذخیره نشد. دوباره امتحان کن."
+            } finally {
+                saving = false
+            }
+        }
+    }
+
     LessonStageScaffold(
         lessonTitle = "باغ شمارش",
-        stageIndex = index + 1,
-        stageCount = steps.size,
+        stageIndex = step.ordinal + 1,
+        stageCount = GardenStep.values().size,
         stageTitle = step.title,
         continueLabel = if (step == GardenStep.REFLECT) "پایان" else "ادامه",
-        canContinue = canAdvance(),
-        onExit = onExit,
+        canContinue = !saving && draft.ready,
+        onExit = { if (!saving) onExit() },
         onContinue = {
-            // Ignore a second click delivered before recomposition.
-            if (steps[index] == step && canAdvance()) {
-                if (step == GardenStep.REFLECT) {
-                    onExit()
-                } else {
-                    val next = steps[index + 1]
-                    if (next != GardenStep.SAY) marks = next.initialMarks
-                    help = 0
-                    index += 1
-                }
+            if (!saving && draft.step == step && draft.ready) {
+                if (step == GardenStep.REFLECT) onExit() else draft = draft.advance()
             }
         },
     ) {
+        if (problem.isNotEmpty()) Text(problem)
+        if (step == GardenStep.STORY) {
+            checkpoint?.let { saved ->
+                TextButton(onClick = { edit { saved }; problem = "" }) {
+                    Text("ادامه از جای قبلی · ${saved.step.title}")
+                }
+            }
+        } else {
+            TextButton(onClick = { saveAndExit() }, enabled = !saving) {
+                Text(if (saving) "در حال ذخیره…" else "ذخیره و خروج")
+            }
+        }
         androidx.compose.runtime.key(step) {
-            AudioInstruction(instructionFa = step.cue, compact = true)
+            AudioInstruction(instructionFa = step.cue, compact = true, isPaused = saving)
             when (step) {
                 GardenStep.STORY -> {
                     StoryStageContent()
-                    TextButton(onClick = onCompare) {
-                        Text("مقایسه با نسخهٔ قبلی")
-                    }
+                    TextButton(onClick = onCompare) { Text("مقایسه با نسخهٔ قبلی") }
                 }
                 GardenStep.TOUCH -> {
-                    HandsOnStageContent(beads, showNumeral = false) { id ->
-                        if (id in countingBeadIds && id !in beads) beads = beads + id
+                    HandsOnStageContent(draft.beads, showNumeral = false) { id ->
+                        edit { current ->
+                            if (id in countingBeadIds && id !in current.beads)
+                                current.copy(beads = current.beads + id)
+                            else current
+                        }
                     }
                     TextButton(
-                        enabled = beads.isNotEmpty(),
-                        onClick = { beads = beads.dropLast(1) },
+                        enabled = draft.beads.isNotEmpty() && !saving,
+                        onClick = { edit { it.copy(beads = it.beads.dropLast(1)) } },
                     ) { Text("برگرداندن آخرین لمس") }
                 }
                 GardenStep.TRANSFER -> LeafTransfer(
-                    pairs = pairs,
-                    selected = selectedLeaf,
+                    pairs = draft.pairs,
+                    selected = draft.selectedLeaf,
                     onSelect = { leaf ->
-                        if (leaf !in pairs) selectedLeaf = if (selectedLeaf == leaf) 0 else leaf
+                        edit { current ->
+                            if (leaf in current.pairs) current
+                            else current.copy(selectedLeaf = if (current.selectedLeaf == leaf) 0 else leaf)
+                        }
                     },
                     onSlot = { slot ->
-                        val updated = pairLeaf(pairs, selectedLeaf, slot)
-                        if (updated != pairs) {
-                            pairs = updated
-                            selectedLeaf = 0
+                        edit { current ->
+                            val updated = pairLeaf(current.pairs, current.selectedLeaf, slot)
+                            if (updated == current.pairs) current
+                            else current.copy(pairs = updated, selectedLeaf = 0)
                         }
                     },
                 )
@@ -192,10 +242,10 @@ private fun CountingCorrespondencePreview(onExit: () -> Unit, onCompare: () -> U
                 }
                 else -> GardenLeafStage(
                     step = step,
-                    marks = marks,
-                    help = help,
-                    onToggle = { bit -> if (steps[index] == step) marks = marks xor bit },
-                    onHelp = { help = (help + 1).coerceAtMost(2) },
+                    marks = draft.marks,
+                    help = draft.help,
+                    onToggle = { bit -> edit { it.copy(marks = it.marks xor bit) } },
+                    onHelp = { edit { it.copy(help = (it.help + 1).coerceAtMost(2)) } },
                 )
             }
         }

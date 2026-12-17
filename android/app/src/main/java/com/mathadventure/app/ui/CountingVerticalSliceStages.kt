@@ -132,7 +132,7 @@ internal fun LessonStageScaffold(
                         Text(continueLabel, style = MaterialTheme.typography.titleMedium)
                     }
                     Text(
-                        "پیش‌نمایش طراحی · محتوای آزمایشی و ذخیره‌نشده",
+                        "پیش‌نمایش طراحی · بدون ثبت پیشرفت آموزشی",
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center,
                         color = AdventurePalette.muted,

@@ -77,9 +77,17 @@ class CountingReference(unittest.TestCase):
         for forbidden in ("NumberChoiceRow", "PersianNumeralCard", "evaluateSelectedTotal",
                           "PilotProgressRepository", "recordAttempt", "recordLessonStageMilestone"):
             self.assertNotIn(forbidden, candidate)
-        self.assertIn("if (next != GardenStep.SAY) marks = next.initialMarks", candidate)
+        draft = (APP / "ui/GardenDraft.kt").read_text(encoding="utf-8")
+        self.assertIn("if (next == GardenStep.SAY) marks else next.initialMarks", draft)
+        self.assertIn("draft = draft.advance()", candidate)
         self.assertIn("AudioInstruction(instructionFa = step.cue", candidate)
-        self.assertIn("rememberSaveable { mutableStateOf(List(GardenStep.TRANSFER.leaves)", candidate)
+        self.assertIn("rememberSaveable(stateSaver = saver)", candidate)
+        self.assertIn("val pairs: List<Int> = List(GardenStep.TRANSFER.leaves)", draft)
+        self.assertIn("GardenDraft.decode(it)", candidate)
+        self.assertIn("noBackupFilesDir", candidate)
+        self.assertIn("target.failWrite(stream)", draft)
+        self.assertIn("if (load(directory) != draft)", draft)
+        self.assertNotIn("PilotProgressRepository", draft)
         self.assertIn("selected in pairs", candidate)
         self.assertIn("pairs.sorted() == (1..leaves).toList()", candidate)
 
@@ -96,3 +104,14 @@ class CountingReference(unittest.TestCase):
             self.assertEqual(accepted, 0 not in slots and len(set(slots)) == size)
             complete += accepted
         self.assertEqual(complete, 120)
+
+    def test_candidate_checkpoint_wire_format(self):
+        import zlib
+        source = (APP / "ui/GardenDraft.kt").read_text(encoding="utf-8")
+        version = re.search(r'const val VERSION = "([^"]+)"', source).group(1)
+        self.assertNotEqual(version, PACK["contentReleaseId"])
+        payload = f"{version}|TRANSFER|bead-04,bead-01,bead-03,bead-02|0|0|3|5,0,0,2,0"
+        expected = f"{payload}|{zlib.crc32(payload.encode()):x}"
+        unit = MAIN.parent / "test/java/com/mathadventure/app/ui/GardenStepTest.kt"
+        self.assertIn(expected, unit.read_text(encoding="utf-8"))
+        self.assertIn("it.valid() && it.encode() == raw", source)

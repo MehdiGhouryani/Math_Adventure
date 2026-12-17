@@ -1816,6 +1816,55 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun countingCheckpointReopensAndRejectsDamagedFile() {
+        val context = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        val directory = java.io.File(context.cacheDir, "garden-test-" + java.util.UUID.randomUUID())
+        check(directory.mkdir())
+        val visible = mutableStateOf(true)
+        val snapshot = GardenDraft(
+            step = GardenStep.TRANSFER,
+            beads = countingBeadIds,
+            selectedLeaf = 3,
+            pairs = listOf(5, 0, 0, 2, 0),
+        )
+        try {
+            GardenCheckpoint.save(directory, snapshot)
+            composeRule.setContent {
+                MaterialTheme {
+                    if (visible.value) {
+                        CountingCorrespondencePreview(
+                            onExit = { visible.value = false },
+                            onCompare = {},
+                            directory = directory,
+                        )
+                    }
+                }
+            }
+            fun resume() {
+                val label = "ادامه از جای قبلی · کنار آب"
+                composeRule.waitUntil(5_000) {
+                    composeRule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
+                }
+                composeRule.onNodeWithText(label).performScrollTo().performClick()
+            }
+            resume()
+            composeRule.onNodeWithContentDescription("خانهٔ ۲").performScrollTo().performClick()
+            composeRule.onNodeWithText("ذخیره و خروج").performScrollTo().performClick()
+            composeRule.waitUntil(5_000) { !visible.value }
+            composeRule.waitForIdle()
+            assertEquals(snapshot.copy(selectedLeaf = 0, pairs = listOf(5, 3, 0, 2, 0)), GardenCheckpoint.load(directory))
+            composeRule.runOnIdle { visible.value = true }
+            resume()
+            composeRule.onNodeWithContentDescription("خانهٔ ۲").assert(hasStateDescription("دارای برگ ۳"))
+            java.io.File(directory, GardenDraft.VERSION).writeText("broken")
+            val failure = runCatching { GardenCheckpoint.load(directory) }.exceptionOrNull()
+            assertEquals(true, failure is java.io.IOException)
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
     fun countingCandidateRestoresPairsAndRequiresEveryLeafExactlyOnce() {
         val restore = StateRestorationTester(composeRule)
         restore.setContent {
