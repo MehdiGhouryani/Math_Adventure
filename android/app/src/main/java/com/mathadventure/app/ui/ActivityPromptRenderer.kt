@@ -1,6 +1,12 @@
 package com.mathadventure.app.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -182,18 +188,12 @@ internal fun ActivityPromptRenderer(
                         objectNameFa = objectNameFa,
                     )
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = onUndoCount,
-                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                        modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
-                    ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                    OutlinedButton(
-                        onClick = onResetCount,
-                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                        modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
-                    ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                }
+                CountingEditActions(
+                    enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                    visualFirst = visualFirst,
+                    onUndo = onUndoCount,
+                    onReset = onResetCount,
+                )
             }
             is ActivityPrompt.MakeQuantity -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
@@ -248,18 +248,12 @@ internal fun ActivityPromptRenderer(
                         }
                     }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = onUndoCount,
-                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                        modifier = Modifier.weight(1f).semantics { contentDescription = "بازگرداندن آخرین لمس" },
-                    ) { Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                    OutlinedButton(
-                        onClick = onResetCount,
-                        enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
-                        modifier = Modifier.weight(1f).semantics { contentDescription = "شروع دوباره" },
-                    ) { Text(if (visualFirst) "↻" else "از نو", fontSize = if (visualFirst) 24.sp else 14.sp) }
-                }
+                CountingEditActions(
+                    enabled = !isCurrentCorrect && isInputEnabled && currentTappedIds.isNotEmpty(),
+                    visualFirst = visualFirst,
+                    onUndo = onUndoCount,
+                    onReset = onResetCount,
+                )
             }
             is ActivityPrompt.CountTotal -> {
                 val objectNameFa = prompt.objectAssetId.objectNameFa()
@@ -795,37 +789,71 @@ private fun ObjectDots(count: Int, accessibleLabel: String, objectAssetId: Strin
     }
 }
 
+@Composable
+internal fun CountingEditActions(
+    enabled: Boolean,
+    visualFirst: Boolean,
+    onUndo: () -> Unit,
+    onReset: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedButton(
+            onClick = onUndo,
+            enabled = enabled,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                .semantics { contentDescription = "بازگرداندن آخرین لمس" },
+            colors = ButtonDefaults.outlinedButtonColors(containerColor = AdventurePalette.softBlue),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+        ) {
+            Text(if (visualFirst) "↶" else "یک‌قدم عقب", fontSize = if (visualFirst) 24.sp else 14.sp)
+        }
+        OutlinedButton(
+            onClick = onReset,
+            enabled = enabled,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                .semantics { contentDescription = "شروع دوباره" },
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+        ) {
+            Text(if (visualFirst) "↻  از نو" else "از نو", fontSize = 14.sp)
+        }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun NumberOptions(values: List<Int>, enabled: Boolean, onSelect: (Int) -> Unit) {
-    if (values.size <= 3) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            values.forEach { value ->
-                OutlinedButton(
-                    onClick = { onSelect(value) },
-                    enabled = enabled,
-                    modifier = Modifier.weight(1f).heightIn(min = 60.dp),
-                    shape = RoundedCornerShape(17.dp),
-                ) { Text(value.toPersianDigits(), fontSize = 25.sp, fontWeight = FontWeight.Bold) }
-            }
+internal fun NumberOptions(values: List<Int>, enabled: Boolean, onSelect: (Int) -> Unit) {
+    if (values.isEmpty()) return
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val digits = values.maxOf { it.toString().length }
+        val minimum = (25.dp * LocalDensity.current.fontScale * digits.toFloat() + 16.dp).coerceAtLeast(60.dp)
+        val gap = 8.dp
+        val columns = ((maxWidth + gap) / (minimum + gap)).toInt().coerceIn(1, minOf(3, values.size))
+        // Allocate whole pixels so rounding cannot push the last answer onto another line.
+        val cell = with(LocalDensity.current) {
+            ((constraints.maxWidth - gap.roundToPx() * (columns - 1)) / columns).toDp()
         }
-    } else {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(gap),
         ) {
             values.forEach { value ->
+                val interaction = remember(value) { MutableInteractionSource() }
+                val pressed = interaction.collectIsPressedAsState().value
                 OutlinedButton(
                     onClick = { onSelect(value) },
                     enabled = enabled,
-                    modifier = Modifier.widthIn(min = 76.dp).heightIn(min = 60.dp),
+                    interactionSource = interaction,
+                    modifier = Modifier.widthIn(min = cell).heightIn(min = 60.dp),
                     shape = RoundedCornerShape(17.dp),
-                ) { Text(value.toPersianDigits(), fontSize = 24.sp, fontWeight = FontWeight.Bold) }
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = if (enabled && pressed) AdventurePalette.softOrange else AdventurePalette.surface,
+                        contentColor = AdventurePalette.tealDark,
+                    ),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+                ) {
+                    Text(value.toPersianDigits(), fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                }
             }
         }
     }

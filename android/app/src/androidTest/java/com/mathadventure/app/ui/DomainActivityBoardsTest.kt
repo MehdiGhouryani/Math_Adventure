@@ -2647,6 +2647,53 @@ class DomainActivityBoardsTest {
 
 
     @Test
+    fun largeNumberChoicesWrapAndKeepTheirOwnValuesInRtl() {
+        var answer: Int? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalDensity provides Density(1f, 2f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(260.dp)) {
+                        NumberOptions(listOf(10, 11, 12), enabled = true) { answer = it }
+                    }
+                }
+            }
+        }
+        val first = composeRule.onNodeWithText("۱۰")
+        val last = composeRule.onNodeWithText("۱۲")
+        first.assertHeightIsAtLeast(60.dp).assertWidthIsAtLeast(60.dp)
+        assertTrue(last.fetchSemanticsNode().boundsInRoot.top >= first.fetchSemanticsNode().boundsInRoot.bottom)
+        last.performClick()
+        composeRule.runOnIdle { assertEquals(12, answer) }
+    }
+
+    @Test
+    fun countingUndoAndResetStayDistinctAndDisableTogether() {
+        var action by mutableStateOf("")
+        composeRule.setContent {
+            MaterialTheme {
+                CountingEditActions(
+                    enabled = action != "reset",
+                    visualFirst = true,
+                    onUndo = { action = "undo" },
+                    onReset = { action = "reset" },
+                )
+            }
+        }
+        val undo = composeRule.onNodeWithContentDescription("بازگرداندن آخرین لمس")
+        val reset = composeRule.onNodeWithContentDescription("شروع دوباره")
+        undo.assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.runOnIdle { assertEquals("undo", action) }
+        reset.assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.runOnIdle { assertEquals("reset", action) }
+        undo.assertIsNotEnabled()
+        reset.assertIsNotEnabled()
+    }
+
+    @Test
     fun correctFeedbackReplacesOldHintAndDoesNotRepeatMatchingMessage() {
         var correct by mutableStateOf(false)
         composeRule.setContent {
