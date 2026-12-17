@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate the Android runtime illustration pack and its Compose references."""
+from copy import deepcopy
 import json
 import re
 from pathlib import Path
@@ -31,24 +32,43 @@ def asset_ids(value):
                 yield from asset_ids(child)
 
 
+# Only the immutable draft may carry these known missing declarations.
+# Never exempt missing alt text or incomplete rights metadata.
+KNOWN_MISSING = {
+    "world-1-0.37.0-draft-001": {
+        "g1-shapes-data-001-a6": {"token.default", "bead.teal"},
+        "g1-combine-remove-001-a6": {"token.default"},
+    }
+}
+
+
 def check_references(pack, artwork):
     token_map = artwork.split("internal fun CountingObjectToken(", 1)[1].split("else -> error", 1)[0]
     tokens = re.findall(r'"([a-z]+\.[a-z]+)"', token_map)
     scenes = re.findall(r'"(g1-[a-z0-9-]+)"\s*-> LessonSceneArtwork', artwork)
     if len(tokens) != len(set(tokens)) or len(scenes) != len(set(scenes)):
         raise ValueError("Duplicate illustration key")
-    gaps = []
+    gaps = {}
+    allowed = KNOWN_MISSING.get(pack["contentReleaseId"], {})
+    token_set = set(tokens)
     for lesson in pack["lessons"]:
         if lesson["lessonId"] not in scenes:
             raise ValueError("Missing explicit scene: " + lesson["lessonId"])
         for task in lesson["activities"]:
             declared = [a["assetId"] for a in task["assets"]]
             used = set(asset_ids(task["interaction"]["promptData"]))
-            if len(set(declared)) != len(declared) or (used | set(declared)) - set(tokens):
+            if len(set(declared)) != len(declared) or (used | set(declared)) - token_set:
                 raise ValueError("Unknown or duplicate token: " + task["activityId"])
-            if used - set(declared) or any(a.get("rightsStatus") != "owned" or
-                                           not a.get("altTextFa", "").strip() for a in task["assets"]):
-                gaps.append(task["activityId"])
+            activity_id = task["activityId"]
+            missing = used - set(declared)
+            unexpected = missing - allowed.get(activity_id, set())
+            if unexpected:
+                raise ValueError(f"Undeclared illustration in {activity_id}: {sorted(unexpected)}")
+            for asset in task["assets"]:
+                if asset.get("rightsStatus") != "owned" or not (asset.get("altTextFa") or "").strip():
+                    raise ValueError(f"Incomplete illustration metadata in {activity_id}: {asset['assetId']}")
+            if missing:
+                gaps[activity_id] = sorted(missing)
     if not pack["pack"]["status"].startswith("draft"):
         raise ValueError("Visual release requires independent rights and approval evidence")
     return gaps
@@ -57,6 +77,31 @@ def check_references(pack, artwork):
 pack = json.loads((DRAWABLES.parents[1] / "assets/pilot_pack_01.sample.json").read_text(encoding="utf-8"))
 gaps = check_references(pack, ILLUSTRATIONS)
 print(f"Visual draft release={pack['contentReleaseId']} approval=pending metadata_gaps={gaps}")
+def expect_rejection(candidate, reason):
+    try:
+        check_references(candidate, ILLUSTRATIONS)
+    except ValueError as exc:
+        if str(exc).startswith(reason):
+            return
+        raise
+    raise AssertionError(f"Expected rejection: {reason}")
+
+
+# Exercise isolated mutations without writing to the installed pack.
+for field, value in (("rightsStatus", "unknown"), ("altTextFa", "  ")):
+    candidate = deepcopy(pack)
+    candidate["lessons"][0]["activities"][0]["assets"][0][field] = value
+    expect_rejection(candidate, "Incomplete illustration metadata")
+
+candidate = deepcopy(pack)
+candidate["lessons"][0]["activities"][0]["assets"].clear()
+expect_rejection(candidate, "Undeclared illustration")
+
+if gaps:
+    candidate = deepcopy(pack)
+    candidate["contentReleaseId"] += "-next"
+    expect_rejection(candidate, "Undeclared illustration")
+
 inventory = {name + ".webp" for name in EXPECTED + SCENE_ASSETS} | {"ic_launcher_foreground.png"}
 if DRAWABLES.is_symlink() or {p.name for p in DRAWABLES.iterdir()} != inventory:
     errors.append("Unexpected or missing illustration files")
