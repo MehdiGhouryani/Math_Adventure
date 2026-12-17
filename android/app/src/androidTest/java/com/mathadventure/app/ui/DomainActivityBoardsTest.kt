@@ -1374,7 +1374,14 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("قاب پنج‌خانه‌ای؛ ۵ از پنج خانه پر").assertExists()
+        composeRule.onNodeWithContentDescription("قاب پنج‌خانه‌ای، خانه‌های پر را بشمار").assertExists()
+        composeRule.onAllNodesWithContentDescription("قاب پنج‌خانه‌ای؛ ۵ از پنج خانه پر").assertCountEquals(0)
+        composeRule.onAllNodesWithText("۵ از ۵", substring = true).assertCountEquals(0)
+        (1..5).forEach { cell ->
+            composeRule.onNodeWithContentDescription(
+                "خانهٔ ${cell.toPersianDigits()} از پنج؛ پر", useUnmergedTree = true,
+            ).assertExists()
+        }
         composeRule.onNode(hasText("۵") and hasClickAction())
             .assertHeightIsAtLeast(56.dp)
             .performClick()
@@ -1511,7 +1518,8 @@ class DomainActivityBoardsTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("خوشهٔ دیداری؛ ۳ مهره برای تشخیص سریع مقدار").assertExists()
+        composeRule.onNodeWithContentDescription("خوشهٔ دیداری، به چیدمان گروه نگاه کن").assertExists()
+        composeRule.onAllNodesWithContentDescription("خوشهٔ دیداری؛ ۳ مهره برای تشخیص سریع مقدار").assertCountEquals(0)
         composeRule.onNode(hasText("۳") and hasClickAction())
             .assertHeightIsAtLeast(56.dp)
             .performClick()

@@ -63,15 +63,15 @@ import com.mathadventure.app.core.learning.TallyEngine
 import com.mathadventure.app.ui.theme.AdventurePalette
 
 @Composable
-internal fun FiveFrameBoard(count: Int, assetId: String) {
+internal fun FiveFrameBoard(count: Int, assetId: String, revealCount: Boolean = true) {
     val safeCount = count.coerceIn(0, 5)
     val reduceMotion = LocalReduceMotion.current
-    var visibleCount by remember(safeCount, reduceMotion) {
-        mutableIntStateOf(if (reduceMotion) safeCount else 0)
+    var visibleCount by remember(safeCount, reduceMotion, revealCount) {
+        mutableIntStateOf(if (reduceMotion || !revealCount) safeCount else 0)
     }
 
-    LaunchedEffect(safeCount, reduceMotion) {
-        if (reduceMotion) {
+    LaunchedEffect(safeCount, reduceMotion, revealCount) {
+        if (reduceMotion || !revealCount) {
             visibleCount = safeCount
         } else {
             visibleCount = 0
@@ -85,7 +85,8 @@ internal fun FiveFrameBoard(count: Int, assetId: String) {
     Column(
         modifier = Modifier.fillMaxWidth()
             .semantics {
-                contentDescription = "قاب پنج‌خانه‌ای؛ ${visibleCount.toPersianDigits()} از پنج خانه پر"
+                contentDescription = if (revealCount) "قاب پنج‌خانه‌ای؛ ${visibleCount.toPersianDigits()} از پنج خانه پر"
+                else "قاب پنج‌خانه‌ای، خانه‌های پر را بشمار"
             },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(7.dp),
@@ -105,7 +106,7 @@ internal fun FiveFrameBoard(count: Int, assetId: String) {
                     label = "five-frame-cell-${index + 1}",
                 )
                 Surface(
-                    modifier = Modifier.padding(horizontal = 2.dp).size(54.dp)
+                    modifier = Modifier.weight(1f).padding(horizontal = 2.dp).height(54.dp)
                         .semantics {
                             contentDescription = "خانهٔ ${(index + 1).toPersianDigits()} از پنج؛ ${if (filled) "پر" else "خالی"}"
                         },
@@ -136,7 +137,7 @@ internal fun FiveFrameBoard(count: Int, assetId: String) {
                 }
             }
         }
-        Row(
+        if (revealCount) Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
@@ -245,7 +246,7 @@ internal fun SubitizingDotsBoard(count: Int, assetId: String) {
         Box(
             modifier = Modifier.fillMaxWidth().height(158.dp)
                 .semantics {
-                    contentDescription = "خوشهٔ دیداری؛ ${safeCount.toPersianDigits()} مهره برای تشخیص سریع مقدار"
+                    contentDescription = "خوشهٔ دیداری، به چیدمان گروه نگاه کن"
                 },
             contentAlignment = Alignment.Center,
         ) {

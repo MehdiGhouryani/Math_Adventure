@@ -40,6 +40,7 @@ class PilotContentRepository(
         val raw = context.assets.open(ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(raw)
         val pack = root.getJSONObject("pack")
+        val contentReleaseId = root.getString("contentReleaseId")
         val curriculum = root.getJSONObject("curriculumVersion")
         val lessonsJson = root.getJSONArray("lessons")
         val activities = mutableListOf<ActivityTask>()
@@ -48,6 +49,7 @@ class PilotContentRepository(
         for (lessonIndex in 0 until lessonsJson.length()) {
             val lesson = lessonsJson.getJSONObject(lessonIndex)
             val lessonId = lesson.getString("lessonId")
+            val countingDraft = contentReleaseId == "world-1-0.37.0-draft-001" && lessonId == "g1-counting-001"
             val lessonTitle = lesson.getString("titleFa")
             val lessonSkills = lesson.getJSONArray("skillIds").toStringList()
             val lessonSections = lesson.optJSONArray("sectionNumbers")?.intList()
@@ -57,7 +59,7 @@ class PilotContentRepository(
             val stageJson = lesson.optJSONArray("stageMap")
             val stages = if (stageJson == null) emptyList() else (0 until stageJson.length()).map { stageIndex ->
                 val stage = stageJson.getJSONObject(stageIndex)
-                LessonStageContent(
+                val mapped = LessonStageContent(
                     stageId = stage.getString("stageId"),
                     titleFa = stage.getString("titleFa"),
                     objectiveFa = stage.getString("objectiveFa"),
@@ -85,10 +87,14 @@ class PilotContentRepository(
                     contentReadiness = stage.optString("contentReadiness", "content_draft_requires_review"),
                     educationalReviewStatus = stage.optString("educationalReviewStatus", "draft_requires_educator_review"),
                 )
+                if (countingDraft) countingStage(mapped) else mapped
             }
 
             for (activityIndex in 0 until sourceActivities.length()) {
-                sourceLessonActivities += mapActivity(lessonId, lessonTitle, sourceActivities.getJSONObject(activityIndex))
+                val task = mapActivity(lessonId, lessonTitle, sourceActivities.getJSONObject(activityIndex))
+                sourceLessonActivities += if (countingDraft && task.activityId == "g1-counting-001-a3") {
+                    task.copy(hintsFa = listOf("به شکل چیدمان مهره‌ها نگاه کن.", "ردیف بالا و پایین را با هم ببین."))
+                } else task
             }
             val stageOrderedActivityIds = stages.flatMap { it.activityIds }
             val lessonActivityIds = if (stages.isEmpty()) {
@@ -115,7 +121,6 @@ class PilotContentRepository(
 
         require(activities.isNotEmpty()) { "Pilot pack contains no activities" }
         val packId = pack.getString("packId")
-        val contentReleaseId = root.getString("contentReleaseId")
         val schemaVersion = root.getString("schemaVersion")
         require(packId.isNotBlank() && contentReleaseId.isNotBlank() && schemaVersion.isNotBlank()) {
             "Pack identifiers and schema version must not be blank"
@@ -145,6 +150,34 @@ class PilotContentRepository(
     }
 
     fun loadActivities(): List<ActivityTask> = loadPack().activities
+
+    // Retire this presentation correction when the immutable pilot is superseded.
+    private fun countingStage(stage: LessonStageContent): LessonStageContent {
+        val story = when (stage.stageId) {
+            "story_context" -> "قطب‌نما کنار راه مهره پیدا کرده. کمکش کن هیچ مهره‌ای جا نمونه!"
+            "hands_on" -> "از هر مهره‌ای دوست داری شروع کن. هر کدوم رو فقط یک بار لمس کن."
+            "visual_representation" -> "برگ‌های باغچه رو بشمار. حالا عددش رو انتخاب کن."
+            "language_symbol" -> "برگ‌های قاب رو نگاه کن. کدوم عدد تعدادشون رو نشون می‌ده؟"
+            "guided_practice" -> "به همهٔ مهره‌ها با هم نگاه کن. چندتا می‌بینی؟"
+            "learning_transfer" -> "این بار برگ‌ها کنار آب افتادن. هر برگ رو فقط یک بار لمس کن."
+            "learning_evidence" -> "هم مهره شمردی، هم برگ. چطور فهمیدی چیزی جا نمونده؟"
+            else -> return stage
+        }
+        val prompt = when (stage.stageId) {
+            "visual_representation" -> "روی هم چند برگ داریم؟"
+            "language_symbol" -> "کدوم عدد به برگ‌های قاب می‌خوره؟"
+            "learning_transfer" -> "می‌تونی همهٔ برگ‌ها رو یک بار بشماری؟"
+            "learning_evidence" -> "چطور فهمیدی چیزی جا نمونده؟"
+            else -> stage.childPromptFa
+        }
+        return stage.copy(
+            narrativeFa = story,
+            childPromptFa = prompt,
+            hintFa = if (stage.stageId == "guided_practice") "بالا و پایین رو با هم ببین." else stage.hintFa,
+            audioScriptFa = story,
+            audioAssetId = null, // Never associate a recording of the old text with new narration.
+        )
+    }
 
     private fun mapActivity(lessonId: String, lessonTitle: String, activity: JSONObject): ActivityTask {
         val interaction = activity.getJSONObject("interaction")

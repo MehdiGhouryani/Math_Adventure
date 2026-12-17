@@ -1,0 +1,67 @@
+"""Frozen P4 baseline. Android tests cover mapped copy and semantics on device."""
+import json
+from pathlib import Path
+import re
+import unittest
+
+MAIN = Path(__file__).resolve().parents[2] / "android/app/src/main"
+APP = MAIN / "java/com/mathadventure/app"
+PACK = json.loads((MAIN / "assets/pilot_pack_01.sample.json").read_text(encoding="utf-8"))
+LESSON = next(l for l in PACK["lessons"] if l["lessonId"] == "g1-counting-001")
+
+
+class CountingReference(unittest.TestCase):
+    def test_source_stage_order_answers_and_hints(self):
+        stages = LESSON["stageMap"]
+        self.assertEqual([s["completionMode"] for s in stages],
+                         ["lesson_entry"] + ["activity_attempt"] * 5 + ["evidence_summary"])
+        tasks = {a["activityId"]: a for a in LESSON["activities"]}
+        ids = [key for stage in stages for key in stage["activityIds"]]
+        self.assertEqual(ids, [f"g1-counting-001-a{i}" for i in (1, 2, 4, 3, 5)])
+        for key, amount, skill in zip(ids, (4, 5, 5, 3, 5), (1, 2, 2, 3, 1)):
+            task = tasks[key]
+            self.assertEqual(task["skillIds"], [f"MA-G1-CNT-{skill:03}"])
+            self.assertEqual(len(task["hints"]), 2)
+            prompt = task["interaction"]["promptData"]
+            answer = task["answerKey"]["expected"]
+            if "objects" in prompt:
+                self.assertEqual(len(set(answer)), amount)
+                self.assertCountEqual(answer, [x["id"] for x in prompt["objects"]])
+            else:
+                self.assertEqual(prompt["objectCount"], amount)
+                self.assertEqual(answer, amount)
+                self.assertEqual(prompt["answerOptions"].count(answer), 1)
+
+    def test_draft_copy_and_nonrevealing_boards(self):
+        repo = (APP / "data/content/PilotContentRepository.kt").read_text(encoding="utf-8")
+        self.assertIn('contentReleaseId == "' + PACK["contentReleaseId"] + '"', repo)
+        copy = repo.split("private fun countingStage(", 1)[1].split("private fun mapActivity", 1)[0]
+        for stage in LESSON["stageMap"]:
+            self.assertIn('"' + stage["stageId"] + '" ->', copy)
+        self.assertNotRegex(copy, "سه مهره|پنج برگ|[۳۵]")
+        renderer = (APP / "ui/ActivityPromptRenderer.kt").read_text(encoding="utf-8")
+        self.assertIn("FiveFrameBoard(prompt.objectCount, prompt.objectAssetId, revealCount = false)", renderer)
+        boards = (APP / "ui/activities/CountingActivityRenderers.kt").read_text(encoding="utf-8")
+        self.assertIn("if (revealCount) Row(", boards)
+        self.assertNotIn("خوشهٔ دیداری؛ ${safeCount", boards)
+
+    def test_scattered_targets_stay_separate(self):
+        source = (APP / "ui/ActivityPromptRenderer.kt").read_text(encoding="utf-8")
+        layout = source.split("private fun ScatteredCountObjects(", 1)[1].split("private fun CountTotalObject", 1)[0]
+        thresholds = [(int(w), int(n)) for w, n in re.findall(r"maxWidth >= (\d+).dp -> (\d+)", layout)]
+        self.assertEqual(thresholds, [(244, 3), (160, 2)])
+        for count in (4, 5):
+            row = re.search(rf"objectIds.size == {count} -> listOf\((.*?)\)", layout)
+            scattered = list(map(int, row.group(1).split(", ")))
+            self.assertEqual(len(scattered), count)
+            for width in (120, 159, 160, 218, 243, 244, 256, 320, 420):
+                cols = next((n for minimum, n in thresholds if width >= minimum), 1)
+                slots = scattered if cols == 3 else range(count)
+                positions = []
+                for slot in slots:
+                    x = (width - 76) * (slot % cols) / (cols - 1) if cols > 1 else (width - 76) / 2
+                    y = (slot // cols) * 84
+                    self.assertTrue(0 <= x <= width - 76)
+                    for left, top in positions:
+                        self.assertTrue(abs(x-left) >= 84 or abs(y-top) >= 84)
+                    positions.append((x, y))

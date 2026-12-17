@@ -276,7 +276,7 @@ internal fun ActivityPromptRenderer(
                 } else when (prompt.layoutVariant) {
                     "new-layout" -> GardenCountTotalBoard(prompt.objectCount, prompt.objectAssetId)
                     "subitizing-dots" -> SubitizingDotsBoard(prompt.objectCount, prompt.objectAssetId)
-                    "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId)
+                    "five-frame" -> FiveFrameBoard(prompt.objectCount, prompt.objectAssetId, revealCount = false)
                     "five-plus" -> FivePlusBoard(prompt.objectCount, prompt.objectAssetId)
                     "finger-model" -> FingerModelBoard(prompt.objectCount)
                     else -> {
@@ -674,34 +674,36 @@ private fun ScatteredCountObjects(
     onTapObject: (String) -> Unit,
     objectNameFa: String,
 ) {
-    val itemSize = 76.dp
-    val basePositions = listOf(
-        0.02f to 0.05f, 0.72f to 0.04f, 0.34f to 0.38f, 0.04f to 0.70f,
-        0.72f to 0.68f, 0.43f to 0.02f, 0.08f to 0.36f, 0.68f to 0.36f,
-        0.38f to 0.72f, 0.88f to 0.28f,
-    )
-    val positions = if (objectIds.size <= basePositions.size) basePositions.take(objectIds.size) else {
-        objectIds.indices.map { index ->
-            val phase = (index * 0.6180339f) % 1f
-            (0.04f + 0.86f * phase) to (0.08f + 0.78f * ((index * 0.381966f) % 1f))
+    // Separate touch targets even after card padding on a 320dp screen.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns = when {
+            maxWidth >= 244.dp -> 3
+            maxWidth >= 160.dp -> 2
+            else -> 1
         }
-    }
-    BoxWithConstraints(Modifier.fillMaxWidth().height(248.dp)) {
-        val maxX = (maxWidth - itemSize).coerceAtLeast(0.dp)
-        val maxY = (maxHeight - itemSize).coerceAtLeast(0.dp)
-        objectIds.forEachIndexed { index, objectId ->
-            val (xFraction, yFraction) = positions[index]
-            Box(Modifier.offset(x = maxX * xFraction, y = maxY * yFraction)) {
-                CountSequenceObject(
-                    index = index,
-                    objectId = objectId,
-                    objectAssetId = objectAssetId,
-                    objectNameFa = objectNameFa,
-                    wasTapped = objectId in currentTappedIds,
-                    tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
-                    enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
-                    onTapObject = onTapObject,
-                )
+        val slots = when {
+            columns == 3 && objectIds.size == 4 -> listOf(0, 2, 6, 8)
+            columns == 3 && objectIds.size == 5 -> listOf(0, 2, 4, 6, 8)
+            else -> objectIds.indices.toList()
+        }
+        val rows = ((slots.maxOrNull() ?: 0) / columns) + 1
+        val step = (maxWidth - 76.dp).coerceAtLeast(0.dp) / (columns - 1).coerceAtLeast(1).toFloat()
+        Box(Modifier.fillMaxWidth().height((rows * 84 - 8).dp)) {
+            objectIds.forEachIndexed { index, objectId ->
+                val slot = slots[index]
+                val x = if (columns == 1) step / 2f else step * (slot % columns).toFloat()
+                Box(Modifier.offset(x = x, y = (slot / columns * 84).dp)) {
+                    CountSequenceObject(
+                        index = index,
+                        objectId = objectId,
+                        objectAssetId = objectAssetId,
+                        objectNameFa = objectNameFa,
+                        wasTapped = objectId in currentTappedIds,
+                        tappedOrder = currentTappedIds.indexOf(objectId).takeIf { it >= 0 }?.plus(1),
+                        enabled = !isCurrentCorrect && isInputEnabled && objectId !in currentTappedIds,
+                        onTapObject = onTapObject,
+                    )
+                }
             }
         }
     }

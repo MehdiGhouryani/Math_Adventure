@@ -19,6 +19,19 @@ class LearningCatalogAssetTest {
         assertEquals(5, pack.sectionNumbers.size)
         assertEquals(7, pack.lessons.size)
         assertEquals(41, pack.activities.size)
+        val counting = pack.lessons.single { it.lessonId == "g1-counting-001" }
+        val quickLook = pack.activities.single { it.activityId == "g1-counting-001-a3" }
+        assertEquals(2, quickLook.hintsFa.size)
+        assertTrue(quickLook.hintsFa.none { "سه" in it || "۳" in it })
+        val beforeAnswer = counting.stageMap.filter { it.stageId in setOf(
+            "visual_representation", "language_symbol", "guided_practice", "learning_transfer",
+        ) }
+        assertEquals(4, beforeAnswer.size)
+        beforeAnswer.forEach { stage ->
+            assertEquals(stage.narrativeFa, stage.audioScriptFa)
+            val copy = listOf(stage.narrativeFa, stage.childPromptFa, stage.hintFa).joinToString(" ")
+            assertFalse("Answer leak in ${stage.stageId}", listOf("پنج برگ", "سه مهره", "۳", "۵").any { it in copy })
+        }
         pack.lessons.forEach { lesson ->
             val runtimeActivities = pack.activities.filter { it.lessonId == lesson.lessonId }
             assertEquals("Lesson activity IDs must match the stage-map sequence for ${lesson.lessonId}", lesson.activityIds, runtimeActivities.map { it.activityId })
