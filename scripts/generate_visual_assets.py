@@ -19,8 +19,8 @@ def extract_mascots():
     cells = {
         "mascot_idle": (0, 0, 512, 512),
         "mascot_hint": (512, 0, 1024, 512),
-        "mascot_celebrate": (1024, 0, 1536, 512),
-        "mascot_point": (0, 512, 512, 1024),
+        "mascot_point": (1024, 0, 1536, 512),
+        "mascot_celebrate": (0, 512, 512, 1024),
         "mascot_success": (512, 512, 1024, 1024),
         "mascot_surprise": (1024, 512, 1536, 1024),
     }

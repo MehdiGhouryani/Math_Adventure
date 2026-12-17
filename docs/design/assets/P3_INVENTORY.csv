@@ -1,9 +1,9 @@
 path,git_blob_sha1,source,rights_evidence,release
 android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png,f2f2ee7472cfd7cf1a8e4e95ca956177913a26fb,mascot_idle.webp,pending,blocked
-android/app/src/main/res/drawable-nodpi/mascot_celebrate.webp,e5c00ad63750a0776de78eb87aaee0fb953b929b,compass_mascot_pose_sheet_concept.webp,pending,blocked
+android/app/src/main/res/drawable-nodpi/mascot_celebrate.webp,1fd491009564ba07e25ee172fdb633616025e089,compass_mascot_pose_sheet_concept.webp,pending,blocked
 android/app/src/main/res/drawable-nodpi/mascot_hint.webp,4be2d7174acb743b62f0e3ae5990b3b544e07de1,compass_mascot_pose_sheet_concept.webp,pending,blocked
 android/app/src/main/res/drawable-nodpi/mascot_idle.webp,8a62147b930f77159cb6545040783c8806359860,compass_mascot_pose_sheet_concept.webp,pending,blocked
-android/app/src/main/res/drawable-nodpi/mascot_point.webp,1fd491009564ba07e25ee172fdb633616025e089,compass_mascot_pose_sheet_concept.webp,pending,blocked
+android/app/src/main/res/drawable-nodpi/mascot_point.webp,e5c00ad63750a0776de78eb87aaee0fb953b929b,compass_mascot_pose_sheet_concept.webp,pending,blocked
 android/app/src/main/res/drawable-nodpi/mascot_success.webp,d48ff2db92941d299e45927c5d14af0fdd0b4441,compass_mascot_pose_sheet_concept.webp,pending,blocked
 android/app/src/main/res/drawable-nodpi/mascot_surprise.webp,c23bcb6f1fc46203db301c8f9a71bb9e65099011,compass_mascot_pose_sheet_concept.webp,pending,blocked
 android/app/src/main/res/drawable-nodpi/stage_scene_celebration.webp,915bc04d0341f9223a31783eae0e006d31d5294b,stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv,pending,blocked
