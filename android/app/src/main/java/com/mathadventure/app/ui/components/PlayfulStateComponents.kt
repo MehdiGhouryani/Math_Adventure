@@ -119,7 +119,7 @@ internal fun PlayfulErrorState(
         verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 10.dp),
     ) {
         AnimatedMascotView(
-            mood = MascotMood.SURPRISE,
+            mood = MascotMood.HINT,
             descriptionFa = "راهنمای قطب‌نما برای تلاش دوباره آماده است",
             modifier = Modifier.size(if (compact) 58.dp else 104.dp),
         )

@@ -3,13 +3,9 @@ package com.mathadventure.app.ui.components
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -142,7 +138,7 @@ internal fun Tactile3DButton(
 
 internal enum class MascotMood { IDLE, POINT, HINT, SUCCESS, CELEBRATE, SURPRISE }
 
-/** Six existing mascot poses with subtle breathing and an optional hint glow. */
+/** Only a change of pose animates. The guide stays still while the child works. */
 @Composable
 internal fun AnimatedMascotView(
     mood: MascotMood,
@@ -150,36 +146,6 @@ internal fun AnimatedMascotView(
     modifier: Modifier = Modifier.size(64.dp),
 ) {
     val reduceMotion = LocalReduceMotion.current
-    val breathingScale: Float
-    val hintGlowAlpha: Float
-    if (reduceMotion) {
-        // Do not start an infinite transition at all when system motion is reduced.
-        breathingScale = 1f
-        hintGlowAlpha = 0.18f
-    } else {
-        val transition = rememberInfiniteTransition(label = "mascot-breathing")
-        val animatedScale by transition.animateFloat(
-            initialValue = 1f,
-            targetValue = 1.018f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 1700),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "mascot-breathing-scale",
-        )
-        val animatedGlow by transition.animateFloat(
-            initialValue = 0.14f,
-            targetValue = 0.28f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 1100),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "mascot-hint-glow",
-        )
-        breathingScale = animatedScale
-        hintGlowAlpha = animatedGlow
-    }
-
     Box(
         modifier = modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .semantics(mergeDescendants = true) { contentDescription = descriptionFa },
@@ -188,25 +154,30 @@ internal fun AnimatedMascotView(
         if (mood == MascotMood.HINT) {
             Surface(
                 modifier = Modifier.size(58.dp).graphicsLayer {
-                    alpha = if (reduceMotion) 0.18f else hintGlowAlpha
+                    alpha = 0.18f
                 },
                 color = AdventurePalette.softOrange,
                 shape = CircleShape,
             ) {}
         }
-        Crossfade(targetState = mood, animationSpec = tween(if (reduceMotion) 0 else 230)) { currentMood ->
-            Image(
-                painter = painterResource(currentMood.drawable),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxWidth().graphicsLayer {
-                    val scale = if (reduceMotion) 1f else breathingScale
-                    scaleX = scale
-                    scaleY = scale
-                },
-            )
+        if (reduceMotion) {
+            MascotPose(mood)
+        } else {
+            Crossfade(targetState = mood, animationSpec = tween(180)) { pose ->
+                MascotPose(pose)
+            }
         }
     }
+}
+
+@Composable
+private fun MascotPose(mood: MascotMood) {
+    Image(
+        painter = painterResource(mood.drawable),
+        contentDescription = null,
+        contentScale = ContentScale.Fit,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 private val MascotMood.drawable: Int

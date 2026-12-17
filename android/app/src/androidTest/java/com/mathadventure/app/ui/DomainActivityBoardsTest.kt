@@ -34,6 +34,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.Modifier
@@ -1164,6 +1165,30 @@ class DomainActivityBoardsTest {
             .assertHeightIsAtLeast(48.dp)
             .performClick()
         composeRule.runOnIdle { assertEquals(true, tapped) }
+    }
+
+    @Test
+    fun guideKeepsOneDescriptionWhenMotionStopsDuringFeedback() {
+        val reduced = mutableStateOf(false)
+        val mood = mutableStateOf(MascotMood.POINT)
+        composeRule.mainClock.autoAdvance = false
+        try {
+            composeRule.setContent {
+                CompositionLocalProvider(LocalReduceMotion provides reduced.value) {
+                    MaterialTheme {
+                        AnimatedMascotView(mood.value, "راهنمای قطب‌نما")
+                    }
+                }
+            }
+            composeRule.runOnIdle { mood.value = MascotMood.HINT }
+            composeRule.mainClock.advanceTimeBy(80)
+            composeRule.onAllNodesWithContentDescription("راهنمای قطب‌نما").assertCountEquals(1)
+            composeRule.runOnIdle { reduced.value = true }
+            composeRule.mainClock.advanceTimeByFrame()
+            composeRule.onAllNodesWithContentDescription("راهنمای قطب‌نما").assertCountEquals(1)
+        } finally {
+            composeRule.mainClock.autoAdvance = true
+        }
     }
 
     @Test
