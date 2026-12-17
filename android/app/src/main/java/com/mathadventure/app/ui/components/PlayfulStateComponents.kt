@@ -35,7 +35,7 @@ internal fun PlayfulLoadingState(
     ) {
         AnimatedMascotView(
             mood = MascotMood.IDLE,
-            descriptionFa = titleFa,
+            descriptionFa = "راهنمای قطب‌نما منتظر است",
             modifier = Modifier.size(if (compact) 58.dp else 112.dp),
         )
         Text(
@@ -77,7 +77,7 @@ internal fun PlayfulEmptyState(
         ) {
             AnimatedMascotView(
                 mood = MascotMood.POINT,
-                descriptionFa = titleFa,
+                descriptionFa = "راهنمای قطب‌نما",
                 modifier = Modifier.size(76.dp),
             )
             Text(

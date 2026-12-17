@@ -79,6 +79,7 @@ import com.mathadventure.app.presentation.pilot.PilotAppUiState
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModel
 import com.mathadventure.app.presentation.pilot.PilotSessionViewModelFactory
 import com.mathadventure.app.ui.theme.AdventurePalette
+import com.mathadventure.app.ui.components.AnimatedMascotView
 import com.mathadventure.app.ui.components.MascotMood
 import com.mathadventure.app.ui.components.Tactile3DButton
 import kotlinx.coroutines.launch
@@ -172,7 +173,8 @@ internal fun PilotActivityScreen(
                     ) {
                         key(draftTarget) {
                             PilotBottomFeedbackPanel(
-                                hintFa = state.currentHint,
+                                hintFa = state.currentHint.takeUnless { state.isCurrentCorrect },
+                                hintCue = guideCue == MascotMood.HINT,
                                 feedbackTitleFa = state.currentFeedback?.titleFa,
                                 feedbackMessageFa = state.currentFeedback?.messageFa,
                                 feedbackStrategyFa = state.currentFeedback?.strategyFa,
@@ -229,7 +231,7 @@ internal fun PilotActivityScreen(
                     .verticalScroll(canvasScroll),
                 verticalArrangement = Arrangement.spacedBy(9.dp),
             ) {
-                Row(
+                if (!isPaused) Row(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -258,13 +260,15 @@ internal fun PilotActivityScreen(
                             cue = guideCue,
                         )
                     }
-                    PauseResumeControls(isPaused = isPaused, onToggle = {
-                        isPaused = !isPaused
-                        onPauseStateChanged(isPaused)
+                    PauseResumeControls(isPaused = false, onToggle = {
+                        isPaused = true
+                        onPauseStateChanged(true)
                     })
                 }
-                state.adaptiveSupportTip?.let { tip ->
-                    AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)
+                if (!isPaused && !state.isCurrentCorrect && state.currentHint == null && state.currentFeedback == null) {
+                    state.adaptiveSupportTip?.let { tip ->
+                        AdaptiveSupportCard(tip, compactStudent = isVisualFirstStage)
+                    }
                 }
                 state.errorMessage?.let { message ->
                     Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(14.dp)) {
@@ -292,7 +296,7 @@ internal fun PilotActivityScreen(
                         ) {
                             Text("بازی متوقف شده است", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
                             Text(
-                                "پاسخ‌ها و پیشرفت ذخیره‌شده باقی می‌مانند. هر زمان آماده بودی ادامه بده.",
+                                "هر وقت آماده بودی، ادامه بده.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AdventurePalette.ink,
                                 textAlign = TextAlign.Center,
@@ -305,14 +309,11 @@ internal fun PilotActivityScreen(
                     // Do not repeat the full lesson story scene here: it can distract from,
                     // or contradict, the concrete quantities and objects in the current prompt.
                     val shouldShowMascotGuide = state.isCurrentCorrect ||
-                        state.currentFeedback != null ||
-                        state.currentHint != null ||
-                        isIncorrect
+                        (isIncorrect && state.currentFeedback == null && state.currentHint == null)
                     if (shouldShowMascotGuide) {
                         MascotGuide(
                             messageFa = when {
                                 state.isCurrentCorrect -> if (mascotMood == MascotMood.CELEBRATE) "یک قدم بزرگ برداشتیم!" else "آفرین، پیداش کردی!"
-                                state.currentHint != null -> "بیا سرنخ رو ببینیم."
                                 !isIncorrect -> "با هم نگاه کنیم."
                                 else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() }
                                     ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
@@ -388,22 +389,26 @@ internal fun PilotActivityActions(
             )
         } else {
             if (isIncorrect) {
-                OutlinedButton(
-                    onClick = onRetry,
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(16.dp),
-                ) { Text("دوباره تلاش کن") }
-            }
-            if (hasRemainingHints) {
                 Tactile3DButton(
-                    labelFa = "راهنمایی ${hintsUsed.toPersianDigits()}/${hintCount.toPersianDigits()}",
-                    onClick = onRevealHint,
+                    labelFa = "دوباره تلاش کن",
+                    onClick = onRetry,
                     modifier = Modifier.weight(1f),
                 )
+            }
+            if (hasRemainingHints) {
+                OutlinedButton(
+                    onClick = onRevealHint,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                ) {
+                    Text("راهنمایی ${hintsUsed.toPersianDigits()}/${hintCount.toPersianDigits()}")
+                }
             }
         }
     }
 }
+
 @Composable
 internal fun PilotBottomFeedbackPanel(
     hintFa: String?,
@@ -411,6 +416,7 @@ internal fun PilotBottomFeedbackPanel(
     feedbackMessageFa: String?,
     feedbackStrategyFa: String?,
     isCorrect: Boolean,
+    hintCue: Boolean = false,
 ) {
     // A newly authored feedback state starts collapsed; do not carry an expanded
     // explanation from the previous Activity into the next one.
@@ -448,8 +454,14 @@ internal fun PilotBottomFeedbackPanel(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (hasHint) {
-                Text("یک راهنمایی", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
-                Text(hintFa.orEmpty(), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AnimatedMascotView(
+                        mood = MascotMood.HINT,
+                        descriptionFa = "یک راهنمایی",
+                        modifier = Modifier.size(40.dp).then(guideAccent(if (hintCue) MascotMood.HINT else null)),
+                    )
+                    Text(hintFa.orEmpty(), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
+                }
             }
             if (!feedbackTitleFa.isNullOrBlank()) {
                 Text(feedbackTitleFa, style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)

@@ -115,18 +115,13 @@ internal fun ReviewLibraryScreen(
                 ImageArtwork(
                     R.drawable.mascot_point,
                     "راهنمای قطب‌نما بازی‌ها را نشان می‌دهد",
-                    Modifier.size(68.dp),
+                    Modifier.size(48.dp),
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
                         "کدام بازی را انتخاب می‌کنی؟",
                         style = MaterialTheme.typography.titleLarge,
                         color = AdventurePalette.tealDark,
-                    )
-                    Text(
-                        "یک درس را باز کن و بازی دلخواهت را بردار.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = AdventurePalette.muted,
                     )
                 }
             }
@@ -189,7 +184,7 @@ internal fun ReviewLibraryScreen(
                                 ImageArtwork(
                                     worldArt,
                                     "تصویر جهان ${worldOrder.toPersianDigits()}",
-                                    Modifier.size(58.dp),
+                                    Modifier.size(42.dp),
                                 )
                                 Column(
                                     modifier = Modifier.weight(1f),
@@ -199,7 +194,7 @@ internal fun ReviewLibraryScreen(
                                         firstActivity.lessonTitleFa,
                                         style = MaterialTheme.typography.titleMedium,
                                         color = AdventurePalette.tealDark,
-                                        maxLines = 2,
+
                                     )
                                     Text(
                                         "${lessonActivities.size.toPersianDigits()} بازی در این درس",
@@ -233,17 +228,6 @@ internal fun ReviewLibraryScreen(
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(9.dp),
                                             ) {
-                                                Surface(
-                                                    color = AdventurePalette.softGreen,
-                                                    shape = CircleShape,
-                                                ) {
-                                                    Text(
-                                                        (index + 1).toPersianDigits(),
-                                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = AdventurePalette.tealDark,
-                                                    )
-                                                }
                                                 Column(
                                                     modifier = Modifier.weight(1f),
                                                     verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -258,12 +242,16 @@ internal fun ReviewLibraryScreen(
                                                         style = MaterialTheme.typography.bodySmall,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = AdventurePalette.ink,
-                                                        maxLines = 3,
+
                                                     )
                                                 }
                                                 OutlinedButton(
                                                     onClick = { onSelectActivity(activity) },
-                                                    modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 60.dp),
+                                                    modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 60.dp)
+                                                .semantics {
+                                                    contentDescription = "بازی ${(index + 1).toPersianDigits()}، ${activity.lessonTitleFa}"
+                                                },
+                                            contentPadding = androidx.compose.foundation.layout.PaddingValues(8.dp),
                                                     shape = RoundedCornerShape(14.dp),
                                                 ) {
                                                     Text("بازی")

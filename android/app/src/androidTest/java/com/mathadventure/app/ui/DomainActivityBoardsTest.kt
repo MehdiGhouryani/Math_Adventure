@@ -1693,6 +1693,38 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun compactMapKeepsLongLessonTitlesAndSeparateTargetsAt320RtlDoubleFont() {
+        val title = "شمارش و مقایسهٔ میوه‌های رنگارنگ باغ کوچک"
+        val lessons = listOf(
+            LessonContent("first", title, "شمارش", listOf("s1"), listOf(1), listOf("a1")),
+            LessonContent("second", "الگوها", "الگو", listOf("s2"), listOf(2), listOf("a2")),
+        )
+        var opened: String? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalReduceMotion provides true,
+                LocalDensity provides Density(1f, 2f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.width(320.dp)) {
+                        AdventureLessonPath(lessons, emptySet()) { opened = it }
+                    }
+                }
+            }
+        }
+        val first = composeRule.onNodeWithContentDescription("درس $title")
+        val second = composeRule.onNodeWithContentDescription("درس الگوها")
+        first.assertHeightIsAtLeast(90.dp).assertIsEnabled()
+        second.assertHeightIsAtLeast(90.dp).assertIsEnabled()
+        assertTrue(first.fetchSemanticsNode().boundsInRoot.bottom <= second.fetchSemanticsNode().boundsInRoot.top)
+        first.performClick()
+        composeRule.runOnIdle { assertEquals("first", opened) }
+        second.performClick()
+        composeRule.runOnIdle { assertEquals("second", opened) }
+    }
+
+    @Test
     fun tactilePrimaryButtonIsReadableAndTapAccessibleAt360RtlFontScaleWithReduceMotion() {
         var tapped = false
         composeRule.setContent {

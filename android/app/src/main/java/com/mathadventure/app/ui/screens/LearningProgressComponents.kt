@@ -33,6 +33,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -145,6 +146,7 @@ internal fun LearningTrailCard(
             .firstOrNull { it >= 0 }
             ?: trail.lessons.lastIndex
     }
+    val stackStars = LocalDensity.current.fontScale > 1.25f
     val visibleEngagement = engagementSummary?.takeIf { it.possibleStars > 0 }
     Card(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
@@ -168,7 +170,7 @@ internal fun LearningTrailCard(
                     fontWeight = FontWeight.Bold,
                     color = AdventurePalette.tealDark,
                 )
-                if (visibleEngagement != null) {
+                if (visibleEngagement != null && !stackStars) {
                     LearningEngagementStarPill(visibleEngagement)
                 }
                 if (compact) {
@@ -183,6 +185,7 @@ internal fun LearningTrailCard(
                     }
                 }
             }
+            if (visibleEngagement != null && stackStars) LearningEngagementStarPill(visibleEngagement)
             Text(
                 text = "${trail.completedLessonCount.toPersianDigits()} از ${trail.totalLessonCount.toPersianDigits()} درس به پایان رسیده · ${trail.completedActivityCount.toPersianDigits()} از ${trail.totalActivityCount.toPersianDigits()} بازی انجام شده",
                 style = MaterialTheme.typography.bodySmall,

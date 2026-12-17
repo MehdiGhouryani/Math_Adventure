@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -76,41 +75,45 @@ internal fun Tactile3DButton(
     val reduceMotion = LocalReduceMotion.current
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val pressOffset by animateFloatAsState(
-        targetValue = if (pressed && enabled && !reduceMotion) 5f else 0f,
-        animationSpec = mathAdventureMotionSpec(reduceMotion),
+    val pressDepth by animateFloatAsState(
+        targetValue = if (pressed && enabled && !reduceMotion) 1f else 0f,
+        animationSpec = if (reduceMotion) androidx.compose.animation.core.snap() else tween(if (pressed) 70 else 120),
         label = "tactile-primary-press",
     )
     val shape = RoundedCornerShape(20.dp)
-    val foreground = if (enabled) AdventurePalette.teal else AdventurePalette.border
+    val foreground = when {
+        !enabled -> AdventurePalette.border
+        pressed -> AdventurePalette.tealDark
+        else -> AdventurePalette.teal
+    }
     val lowerEdge = if (enabled) AdventurePalette.tealDark else AdventurePalette.muted
 
-    Box(modifier = modifier.heightIn(min = minHeight + 5.dp)) {
+    // The full hit area stays still. Only the painted face moves into its lower edge.
+    Box(
+        modifier = modifier.fillMaxWidth().heightIn(min = minHeight + 3.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = labelFa
+                role = Role.Button
+                stateDescription = if (enabled) "آماده برای لمس" else "فعلاً در دسترس نیست"
+                if (!enabled) disabled()
+            }
+            .clickable(
+                enabled = enabled,
+                role = Role.Button,
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick,
+            ),
+    ) {
         Surface(
-            modifier = Modifier.align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .heightIn(min = minHeight),
+            modifier = Modifier.matchParentSize().padding(top = 3.dp),
             color = lowerEdge,
             shape = shape,
         ) {}
         Surface(
-            modifier = Modifier.align(Alignment.TopCenter)
-                .fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().padding(bottom = 3.dp)
                 .heightIn(min = minHeight)
-                .offset(y = pressOffset.dp)
-                .semantics(mergeDescendants = true) {
-                    contentDescription = labelFa
-                    role = Role.Button
-                    stateDescription = if (enabled) "آماده برای لمس" else "فعلاً در دسترس نیست"
-                    if (!enabled) disabled()
-                }
-                .clickable(
-                    enabled = enabled,
-                    role = Role.Button,
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = onClick,
-                ),
+                .graphicsLayer { translationY = if (reduceMotion) 0f else 2.dp.toPx() * pressDepth },
             color = foreground,
             shape = shape,
             border = BorderStroke(1.dp, lowerEdge.copy(alpha = 0.35f)),
@@ -408,7 +411,7 @@ internal fun WorldStageProgressBar(
                     }
                 }
                 val nodeScale by animateFloatAsState(
-                    targetValue = if (current && !reduceMotion) 1.10f else 1f,
+                    targetValue = if (current && !reduceMotion) 1.04f else 1f,
                     animationSpec = mathAdventureMotionSpec(reduceMotion),
                     label = "world-stage-node-scale",
                 )
@@ -453,7 +456,7 @@ internal fun WorldStageProgressBar(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             if (complete) "✓" else (index + 1).toPersianDigits(),
-                            color = if (complete || current) Color.White else AdventurePalette.tealDark,
+                            color = if (complete) Color.White else AdventurePalette.tealDark,
                             style = MaterialTheme.typography.labelSmall,
                         )
                     }

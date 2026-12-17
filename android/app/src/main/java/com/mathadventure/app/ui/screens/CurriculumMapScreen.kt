@@ -11,6 +11,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
@@ -121,7 +124,7 @@ internal fun CurriculumMapScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) {
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text("بازگشت به خانه")
             }
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -129,11 +132,6 @@ internal fun CurriculumMapScreen(
                     "نقشهٔ پایه اول",
                     style = MaterialTheme.typography.headlineSmall,
                     color = AdventurePalette.tealDark,
-                )
-                Text(
-                    "از باغ شمارش شروع کن؛ ماجراجویی‌های بعدی در راه‌اند.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AdventurePalette.muted,
                 )
             }
 
@@ -159,6 +157,7 @@ internal fun CurriculumMapScreen(
                     ) {
                         Text(
                             "پیشرفت باغ شمارش",
+                        modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.labelLarge,
                             color = AdventurePalette.tealDark,
                             fontWeight = FontWeight.Bold,
@@ -363,7 +362,7 @@ internal fun WorldRoadmapCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                ImageArtwork(art, "تصویر ${world.titleFa}", Modifier.size(88.dp))
+                ImageArtwork(art, "تصویر ${world.titleFa}", Modifier.size(60.dp))
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("جهان ${world.order.toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = accent)
                     Text(world.titleFa, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
@@ -509,196 +508,47 @@ internal fun AdventureLessonPath(
     val layoutDirection = LocalLayoutDirection.current
     val rowHeight = 100.dp
 
-    Column(
-        Modifier.fillMaxWidth().animateContentSizeForMotion(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(
-            "مسیر ماجراجویی",
-            color = AdventurePalette.tealDark,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-        )
-        if (ordered.isNotEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxWidth().height(rowHeight * ordered.size.toFloat()),
-            ) {
-                Canvas(Modifier.fillMaxSize()) {
-                    if (ordered.size > 1) {
-                        val nodeCenterInset = 47.dp.toPx()
-                        val logicalEndX = if (layoutDirection == LayoutDirection.Ltr) size.width - nodeCenterInset else nodeCenterInset
-                        val logicalStartX = if (layoutDirection == LayoutDirection.Ltr) nodeCenterInset else size.width - nodeCenterInset
-                        val points = ordered.indices.map { index ->
-                            Offset(
-                                x = if (index % 2 == 0) logicalEndX else logicalStartX,
-                                y = rowHeight.toPx() * (index + 0.5f),
-                            )
-                        }
-                        val route = Path().apply {
-                            moveTo(points.first().x, points.first().y)
-                            for (index in 0 until points.lastIndex) {
-                                val from = points[index]
-                                val to = points[index + 1]
-                                val controlX = (from.x + to.x) / 2f
-                                cubicTo(controlX, from.y, controlX, to.y, to.x, to.y)
-                            }
-                        }
-                        drawPath(
-                            route,
-                            color = Color(0xFF9FC58F),
-                            style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round),
-                        )
-                    }
-                }
-
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // The illustrated path needs separate space for the label, node and guide.
+        if (maxWidth < 344.dp || LocalDensity.current.fontScale > 1.15f) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ordered.forEachIndexed { index, lesson ->
                     key(lesson.lessonId) {
-                        val complete = lesson.activityIds.isNotEmpty() &&
-                            lesson.activityIds.all { it in completedActivityIds }
-                        val hasCollectedBadge = complete && lesson.lessonId in collectedBadgeLessonIds
+                        val count = lesson.activityIds.count { it in completedActivityIds }
+                        val complete = lesson.activityIds.isNotEmpty() && count == lesson.activityIds.size
                         val active = index == firstIncomplete && !complete
-                        // LearningTrailBuilder explicitly defines lesson availability as non-blocking.
-                        // Progress changes the visual state, not whether a learner may explore a lesson.
-                        val count = remember(lesson.activityIds, completedActivityIds) {
-                            lesson.activityIds.count { it in completedActivityIds }
-                        }
-                        val nodeInteractionSource = remember(lesson.lessonId) { MutableInteractionSource() }
-                        val nodePressed by nodeInteractionSource.collectIsPressedAsState()
-                        val nodeScale by animateFloatAsState(
-                            targetValue = when {
-                                reduceMotion -> 1f
-                                nodePressed -> 0.94f
-                                active -> 1.04f
-                                else -> 1f
-                            },
-                            animationSpec = mathAdventureMotionSpec(reduceMotion),
-                            label = "garden-path-node-scale",
-                        )
-                        val nodeAlignment = if (index % 2 == 0) Alignment.CenterEnd else Alignment.CenterStart
-                        val labelAlignment = if (index % 2 == 0) Alignment.CenterStart else Alignment.CenterEnd
-
-                        Box(
-                            Modifier.fillMaxWidth()
-                                .height(rowHeight)
-                                .offset(y = rowHeight * index)
-                                .clickable(
-                                    role = Role.Button,
-                                    interactionSource = nodeInteractionSource,
-                                    indication = null,
-                                ) { onOpenLesson(lesson.lessonId) }
+                        val badge = complete && lesson.lessonId in collectedBadgeLessonIds
+                        Surface(
+                            onClick = { onOpenLesson(lesson.lessonId) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 90.dp)
                                 .semantics(mergeDescendants = true) {
+                                    role = Role.Button
                                     contentDescription = "درس " + lesson.titleFa
-                                    stateDescription = when {
-                                        complete && hasCollectedBadge -> "تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"
-                                        complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
-                                        active -> "مسیر فعال؛ آمادهٔ ادامه"
-                                        else -> "در مسیر یادگیری؛ آمادهٔ کاوش"
-                                    }
+                                    stateDescription = gardenLessonState(complete, badge, active)
                                 },
+                            color = if (active) AdventurePalette.softOrange else AdventurePalette.surface,
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, if (active) AdventurePalette.tealDark else AdventurePalette.border),
                         ) {
-                            Column(
-                                modifier = Modifier.align(labelAlignment)
-                                    .widthIn(max = 172.dp)
-                                    .padding(horizontal = 7.dp),
-                                verticalArrangement = Arrangement.spacedBy(3.dp),
-                            ) {
-                                Text(
-                                    lesson.titleFa,
-                                    color = AdventurePalette.tealDark,
-                                    fontWeight = FontWeight.Bold,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    maxLines = 2,
-                                )
-                                Text(
-                                    count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " بازی",
-                                    color = AdventurePalette.tealDark,
-                                    style = MaterialTheme.typography.labelSmall,
-                                )
-                            }
-
                             Row(
-                                modifier = Modifier.align(nodeAlignment)
-                                    .padding(horizontal = 6.dp),
+                                modifier = Modifier.fillMaxWidth().padding(10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                if (index % 2 == 0) {
-                                    if (active) {
-                                        AnimatedMascotView(
-                                            mood = MascotMood.POINT,
-                                            descriptionFa = "راهنمای قطب‌نما کنار گام فعال باغچه است",
-                                            modifier = Modifier.size(44.dp),
-                                        )
-                                    }
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(when {
+                                        complete -> "🌼"
+                                        active -> "🌱"
+                                        else -> "🌿"
+                                    })
+                                    if (badge) Text("★", color = AdventurePalette.tealDark)
                                 }
-                                Box(
-                                    modifier = Modifier.size(82.dp)
-                                        .graphicsLayer {
-                                            scaleX = nodeScale
-                                            scaleY = nodeScale
-                                        },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    if (active) {
-                                        Surface(
-                                            modifier = Modifier.size(82.dp),
-                                            color = AdventurePalette.softOrange.copy(alpha = 0.8f),
-                                            shape = CircleShape,
-                                        ) {}
-                                    }
-                                    Surface(
-                                        modifier = Modifier.size(70.dp),
-                                        color = when {
-                                            complete -> Color(0xFFDCEFD7)
-                                            active -> Color(0xFFFFE5B7)
-                                            else -> Color(0xFFF0EEE7)
-                                        },
-                                        shape = CircleShape,
-                                        border = BorderStroke(
-                                            if (active) 3.dp else 2.dp,
-                                            when {
-                                                complete -> Color(0xFF6E9F68)
-                                                active -> AdventurePalette.orange
-                                                else -> AdventurePalette.border
-                                            },
-                                        ),
-                                        shadowElevation = if (active) 6.dp else if (complete) 3.dp else 0.dp,
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            Text(
-                                                when {
-                                                    complete -> "🌼"
-                                                    active -> "🌱"
-                                                    else -> "🌿"
-                                                },
-                                                style = MaterialTheme.typography.titleLarge,
-                                            )
-                                        }
-                                    }
-                                    if (hasCollectedBadge) {
-                                        Surface(
-                                            modifier = Modifier.align(Alignment.TopEnd).size(28.dp),
-                                            color = AdventurePalette.softOrange,
-                                            shape = CircleShape,
-                                            border = BorderStroke(1.dp, AdventurePalette.orange),
-                                        ) {
-                                            Box(contentAlignment = Alignment.Center) {
-                                                Text(
-                                                    "★",
-                                                    color = AdventurePalette.orange,
-                                                    style = MaterialTheme.typography.labelLarge,
-                                                    fontWeight = FontWeight.Bold,
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                                if (index % 2 != 0 && active) {
-                                    AnimatedMascotView(
-                                        mood = MascotMood.POINT,
-                                        descriptionFa = "راهنمای قطب‌نما کنار گام فعال باغچه است",
-                                        modifier = Modifier.size(44.dp),
+                                Column(Modifier.weight(1f)) {
+                                    Text(lesson.titleFa, style = MaterialTheme.typography.titleSmall, color = AdventurePalette.ink)
+                                    Text(
+                                        "${count.toPersianDigits()} از ${lesson.activityIds.size.toPersianDigits()} بازی",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = AdventurePalette.tealDark,
                                     )
                                 }
                             }
@@ -706,12 +556,214 @@ internal fun AdventureLessonPath(
                     }
                 }
             }
+        } else {
+            Column(
+                Modifier.fillMaxWidth().animateContentSizeForMotion(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    "مسیر ماجراجویی",
+                    color = AdventurePalette.tealDark,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                if (ordered.isNotEmpty()) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(rowHeight * ordered.size.toFloat()),
+                    ) {
+                        Canvas(Modifier.fillMaxSize()) {
+                            if (ordered.size > 1) {
+                                val nodeCenterInset = 47.dp.toPx()
+                                val logicalEndX = if (layoutDirection == LayoutDirection.Ltr) size.width - nodeCenterInset else nodeCenterInset
+                                val logicalStartX = if (layoutDirection == LayoutDirection.Ltr) nodeCenterInset else size.width - nodeCenterInset
+                                val points = ordered.indices.map { index ->
+                                    Offset(
+                                        x = if (index % 2 == 0) logicalEndX else logicalStartX,
+                                        y = rowHeight.toPx() * (index + 0.5f),
+                                    )
+                                }
+                                val route = Path().apply {
+                                    moveTo(points.first().x, points.first().y)
+                                    for (index in 0 until points.lastIndex) {
+                                        val from = points[index]
+                                        val to = points[index + 1]
+                                        val controlX = (from.x + to.x) / 2f
+                                        cubicTo(controlX, from.y, controlX, to.y, to.x, to.y)
+                                    }
+                                }
+                                drawPath(
+                                    route,
+                                    color = Color(0xFF9FC58F),
+                                    style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round),
+                                )
+                            }
+                        }
+
+                        ordered.forEachIndexed { index, lesson ->
+                            key(lesson.lessonId) {
+                                val complete = lesson.activityIds.isNotEmpty() &&
+                                    lesson.activityIds.all { it in completedActivityIds }
+                                val hasCollectedBadge = complete && lesson.lessonId in collectedBadgeLessonIds
+                                val active = index == firstIncomplete && !complete
+                                // LearningTrailBuilder explicitly defines lesson availability as non-blocking.
+                                // Progress changes the visual state, not whether a learner may explore a lesson.
+                                val count = remember(lesson.activityIds, completedActivityIds) {
+                                    lesson.activityIds.count { it in completedActivityIds }
+                                }
+                                val nodeInteractionSource = remember(lesson.lessonId) { MutableInteractionSource() }
+                                val nodePressed by nodeInteractionSource.collectIsPressedAsState()
+                                val nodeScale by animateFloatAsState(
+                                    targetValue = when {
+                                        reduceMotion -> 1f
+                                        nodePressed -> 0.98f
+                                        active -> 1.02f
+                                        else -> 1f
+                                    },
+                                    animationSpec = mathAdventureMotionSpec(reduceMotion),
+                                    label = "garden-path-node-scale",
+                                )
+                                val nodeAlignment = if (index % 2 == 0) Alignment.CenterEnd else Alignment.CenterStart
+                                val labelAlignment = if (index % 2 == 0) Alignment.CenterStart else Alignment.CenterEnd
+
+                                Box(
+                                    Modifier.fillMaxWidth()
+                                        .height(rowHeight)
+                                        .offset(y = rowHeight * index)
+                                        .clickable(
+                                            role = Role.Button,
+                                            interactionSource = nodeInteractionSource,
+                                            indication = null,
+                                        ) { onOpenLesson(lesson.lessonId) }
+                                        .semantics(mergeDescendants = true) {
+                                            contentDescription = "درس " + lesson.titleFa
+                                            stateDescription = gardenLessonState(complete, hasCollectedBadge, active)
+                                        },
+                                ) {
+                                    Column(
+                                        modifier = Modifier.align(labelAlignment)
+                                            .widthIn(max = 172.dp)
+                                            .padding(horizontal = 7.dp),
+                                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                                    ) {
+                                        Text(
+                                            lesson.titleFa,
+                                            color = AdventurePalette.tealDark,
+                                            fontWeight = FontWeight.Bold,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            maxLines = 2,
+                                        )
+                                        Text(
+                                            count.toPersianDigits() + " از " + lesson.activityIds.size.toPersianDigits() + " بازی",
+                                            color = AdventurePalette.tealDark,
+                                            style = MaterialTheme.typography.labelSmall,
+                                        )
+                                    }
+
+                                    Row(
+                                        modifier = Modifier.align(nodeAlignment)
+                                            .padding(horizontal = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                    ) {
+                                        if (index % 2 == 0) {
+                                            if (active) {
+                                                AnimatedMascotView(
+                                                    mood = MascotMood.POINT,
+                                                    descriptionFa = "راهنمای قطب‌نما کنار گام فعال باغچه است",
+                                                    modifier = Modifier.size(44.dp),
+                                                )
+                                            }
+                                        }
+                                        Box(
+                                            modifier = Modifier.size(82.dp)
+                                                .graphicsLayer {
+                                                    scaleX = nodeScale
+                                                    scaleY = nodeScale
+                                                },
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            if (active) {
+                                                Surface(
+                                                    modifier = Modifier.size(82.dp),
+                                                    color = AdventurePalette.softOrange.copy(alpha = 0.8f),
+                                                    shape = CircleShape,
+                                                ) {}
+                                            }
+                                            Surface(
+                                                modifier = Modifier.size(70.dp),
+                                                color = when {
+                                                    complete -> Color(0xFFDCEFD7)
+                                                    active -> Color(0xFFFFE5B7)
+                                                    else -> Color(0xFFF0EEE7)
+                                                },
+                                                shape = CircleShape,
+                                                border = BorderStroke(
+                                                    if (active) 3.dp else 2.dp,
+                                                    when {
+                                                        complete -> Color(0xFF6E9F68)
+                                                        active -> AdventurePalette.orange
+                                                        else -> AdventurePalette.border
+                                                    },
+                                                ),
+                                                shadowElevation = if (active) 6.dp else if (complete) 3.dp else 0.dp,
+                                            ) {
+                                                Box(contentAlignment = Alignment.Center) {
+                                                    Text(
+                                                        when {
+                                                            complete -> "🌼"
+                                                            active -> "🌱"
+                                                            else -> "🌿"
+                                                        },
+                                                        style = MaterialTheme.typography.titleLarge,
+                                                    )
+                                                }
+                                            }
+                                            if (hasCollectedBadge) {
+                                                Surface(
+                                                    modifier = Modifier.align(Alignment.TopEnd).size(28.dp),
+                                                    color = AdventurePalette.softOrange,
+                                                    shape = CircleShape,
+                                                    border = BorderStroke(1.dp, AdventurePalette.orange),
+                                                ) {
+                                                    Box(contentAlignment = Alignment.Center) {
+                                                        Text(
+                                                            "★",
+                                                            color = AdventurePalette.orange,
+                                                            style = MaterialTheme.typography.labelLarge,
+                                                            fontWeight = FontWeight.Bold,
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (index % 2 != 0 && active) {
+                                            AnimatedMascotView(
+                                                mood = MascotMood.POINT,
+                                                descriptionFa = "راهنمای قطب‌نما کنار گام فعال باغچه است",
+                                                modifier = Modifier.size(44.dp),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Text(
+                    "هر درس که کامل می‌شود، یک گوشه از باغچه شکوفا می‌شود.",
+                    color = AdventurePalette.muted,
+                    style = MaterialTheme.typography.labelSmall,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
-        Text(
-            "هر درس که کامل می‌شود، یک گوشه از باغچه شکوفا می‌شود.",
-            color = AdventurePalette.muted,
-            style = MaterialTheme.typography.labelSmall,
-            textAlign = TextAlign.Center,
-        )
     }
+}
+
+private fun gardenLessonState(complete: Boolean, hasCollectedBadge: Boolean, active: Boolean): String = when {
+    complete && hasCollectedBadge -> "تکمیل‌شده؛ باغچه شکوفا شده؛ نشان پایان درس دریافت شده"
+    complete -> "تکمیل‌شده؛ باغچه شکوفا شده"
+    active -> "مسیر فعال؛ آمادهٔ ادامه"
+    else -> "در مسیر یادگیری؛ آمادهٔ کاوش"
 }

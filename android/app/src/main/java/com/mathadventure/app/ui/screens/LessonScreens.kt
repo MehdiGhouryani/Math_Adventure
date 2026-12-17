@@ -115,17 +115,14 @@ internal fun LessonIntroScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
-                Spacer(Modifier.weight(1f))
-                Text("ماجراجویی ریاضی", style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
+                TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("بازگشت") }
             }
             Text(
                 lesson?.titleFa ?: "بیا بازی کنیم!",
                 style = MaterialTheme.typography.titleLarge,
                 color = AdventurePalette.tealDark,
                 textAlign = TextAlign.Center,
-                maxLines = 2,
-            )
+                )
             if (storyStage != null && lesson != null) {
                 StageStoryCard(
                     stage = storyStage,
@@ -227,22 +224,6 @@ internal fun LessonCompleteScreen(
                         "${completedCount.toPersianDigits()} بازی را انجام دادی.",
                         style = MaterialTheme.typography.bodySmall,
                         color = AdventurePalette.muted,
-                    )
-                }
-            }
-            if (stages.isNotEmpty()) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = AdventurePalette.softGreen,
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Text(
-                        "مسیر این درس ${stages.size.toPersianDigits()} مرحله دارد.",
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = AdventurePalette.tealDark,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center,
                     )
                 }
             }
@@ -512,7 +493,7 @@ internal fun CompletionScreen(
                 AnimatedMascotView(
                     mood = MascotMood.CELEBRATE,
                     descriptionFa = "راهنمای قطب‌نما از پایان مسیر شاد است",
-                    modifier = Modifier.size(88.dp),
+                    modifier = Modifier.size(64.dp),
                 )
                 Column(
                     modifier = Modifier.weight(1f),
@@ -530,7 +511,6 @@ internal fun CompletionScreen(
                     )
                 }
             }
-            LearningTrailCard(learningTrail, compact = true)
             Tactile3DButton(
                 labelFa = "شروع دوباره از ابتدا",
                 onClick = onRestart,
@@ -549,6 +529,7 @@ internal fun CompletionScreen(
             ) {
                 Text("بازگشت به خانه")
             }
+            LearningTrailCard(learningTrail, compact = true)
             Text(
                 "این خلاصه فقط پاسخ‌های همین بار را نشان می‌دهد.",
                 modifier = Modifier.fillMaxWidth(),
@@ -575,8 +556,8 @@ internal fun LoadingOrErrorScreen(
         ) {
             if (loading) {
                 PlayfulLoadingState(
-                    titleFa = "در حال آماده‌سازی مسیر…",
-                    messageFa = "راهنمای قطب‌نما دارد وسایل بازی را مرتب می‌کند.",
+                    titleFa = "داریم بازی رو آماده می‌کنیم…",
+                    messageFa = null,
                 )
             } else {
                 PlayfulErrorState(
@@ -584,7 +565,7 @@ internal fun LoadingOrErrorScreen(
                     onRetry = onRetry,
                 )
             }
-            TextButton(onClick = onBack, modifier = Modifier.height(48.dp)) { Text("بازگشت") }
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("بازگشت") }
         }
     }
 }

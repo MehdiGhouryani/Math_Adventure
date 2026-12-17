@@ -21,7 +21,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.Button
+import com.mathadventure.app.ui.components.Tactile3DButton
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
@@ -78,7 +79,7 @@ internal fun LessonStageScaffold(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onExit, modifier = Modifier.height(48.dp)) {
+                    TextButton(onClick = onExit, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text("بازگشت")
                     }
                     Surface(
@@ -95,7 +96,6 @@ internal fun LessonStageScaffold(
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Text(lessonTitle, style = MaterialTheme.typography.titleLarge, color = AdventurePalette.tealDark)
                     LinearProgressIndicator(
                         progress = { stageIndex.toFloat() / stageCount.toFloat() },
                         modifier = Modifier
@@ -107,7 +107,6 @@ internal fun LessonStageScaffold(
                         color = AdventurePalette.teal,
                         trackColor = AdventurePalette.softGreen,
                     )
-                    Text(stageTitle, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.ink)
                 }
             }
         },
@@ -123,14 +122,7 @@ internal fun LessonStageScaffold(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    Button(
-                        onClick = onContinue,
-                        enabled = canContinue,
-                        modifier = Modifier.fillMaxWidth().height(56.dp),
-                        shape = RoundedCornerShape(18.dp),
-                    ) {
-                        Text(continueLabel, style = MaterialTheme.typography.titleMedium)
-                    }
+                    Tactile3DButton(labelFa = continueLabel, onClick = onContinue, enabled = canContinue)
                     Text(
                         "پیش‌نمایش طراحی · بدون ثبت پیشرفت آموزشی",
                         modifier = Modifier.fillMaxWidth(),
@@ -150,6 +142,8 @@ internal fun LessonStageScaffold(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            Text(lessonTitle, style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
+            Text(stageTitle, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.ink)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
@@ -305,7 +299,7 @@ internal fun GuidedPracticeStageContent(
     OutlinedButton(
         onClick = onRevealHint,
         enabled = hintLevel < 2 && answer != 3,
-        modifier = Modifier.fillMaxWidth().height(50.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
         shape = RoundedCornerShape(16.dp),
     ) {
         Text(if (hintLevel == 0) "راهنمایی می‌خواهم" else "راهنمایی بیشتر")

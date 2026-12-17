@@ -28,6 +28,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -176,20 +178,11 @@ internal fun HomeScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(
-                        "ماجراجویی ریاضی",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = AdventurePalette.tealDark,
-                    )
-                    Text("یک دنیای تازه برای کشف کردن!", color = AdventurePalette.muted, style = MaterialTheme.typography.bodySmall)
-                }
-            }
+            Text(
+                "ماجراجویی ریاضی",
+                style = MaterialTheme.typography.titleLarge,
+                color = AdventurePalette.tealDark,
+            )
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -204,48 +197,10 @@ internal fun HomeScreen(
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        AnimatedMascotView(
-                            mood = homeMascotMood,
-                            descriptionFa = homeMascotDescription,
-                            modifier = Modifier.size(72.dp),
-                        )
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Text(
-                                "سلام قهرمان کوچک!",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = AdventurePalette.tealDark,
-                            )
-                            Text(
-                                "بیا در باغ شمارش چیزهای تازه کشف کنیم.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = AdventurePalette.ink,
-                            )
-                            Surface(color = AdventurePalette.surface.copy(alpha = 0.9f), shape = RoundedCornerShape(50)) {
-                                Text(
-                                    "جهان ۱ · باغ شمارش",
-                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = AdventurePalette.tealDark,
-                                )
-                            }
-                        }
-                    }
-                    ImageArtwork(
-                        resource = R.drawable.world_counting_garden,
-                        description = "صحنهٔ گرم باغ شمارش با درخت‌ها و مهره‌های رنگی",
-                        modifier = Modifier.fillMaxWidth().height(104.dp),
-                    )
                     when {
                         state.isLoading -> PlayfulLoadingState(
-                            titleFa = "داریم وسایل ماجراجویی را آماده می‌کنیم…",
-                            messageFa = "تا چند لحظهٔ دیگر باغ شمارش آماده است.",
+                            titleFa = "داریم باغ رو آماده می‌کنیم…",
+                            messageFa = null,
                             compact = true,
                         )
                         state.errorMessage != null -> PlayfulErrorState(
@@ -258,16 +213,27 @@ internal fun HomeScreen(
                             messageFa = "به‌زودی بازی‌های باغ شمارش اینجا قرار می‌گیرند.",
                         )
                         else -> {
-                            Text(
-                                text = when {
-                                    active -> "آخرین ماجراجویی‌ات همین‌جا منتظر توست."
-                                    allLessonsCompleted -> "همهٔ درس‌ها را پشت سر گذاشتی؛ دوست داری دوباره بازی کنیم؟"
-                                    hasLearningProgress -> "درس بعدی آماده است؛ با هم ادامه بدهیم."
-                                    else -> "چهار مهره منتظرند تا با هم بشماریم!"
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = AdventurePalette.muted,
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                AnimatedMascotView(
+                                    mood = homeMascotMood,
+                                    descriptionFa = homeMascotDescription,
+                                    modifier = Modifier.size(72.dp),
+                                )
+                                Text(
+                                    text = when {
+                                        active -> "بیا از همون‌جا ادامه بدیم!"
+                                        allLessonsCompleted -> "همهٔ درس‌ها رو تموم کردی!"
+                                        hasLearningProgress -> "بازی بعدی آماده‌ست!"
+                                        else -> "به باغ شمارش خوش اومدی!"
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = AdventurePalette.tealDark,
+                                )
+                            }
                             Tactile3DButton(
                                 labelFa = when {
                                     active -> "ادامهٔ ماجراجویی"
@@ -286,28 +252,18 @@ internal fun HomeScreen(
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = onOpenCurriculum,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        MapNavigationGlyph()
-                        Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-                OutlinedButton(
-                    onClick = onOpenReview,
-                    enabled = canStart,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    border = BorderStroke(1.dp, AdventurePalette.border),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        ReviewNavigationGlyph()
-                        Text("انتخاب بازی", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
+            if (canStart) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    if (maxWidth < 300.dp || LocalDensity.current.fontScale > 1.25f) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            MapShortcut(onOpenCurriculum, Modifier.fillMaxWidth())
+                            ReviewShortcut(onOpenReview, Modifier.fillMaxWidth())
+                        }
+                    } else {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MapShortcut(onOpenCurriculum, Modifier.weight(1f))
+                            ReviewShortcut(onOpenReview, Modifier.weight(1f))
+                        }
                     }
                 }
             }
@@ -315,7 +271,7 @@ internal fun HomeScreen(
                 LearningTrailCard(learningTrail, compact = true, engagementSummary = engagementSummary)
             }
             Text(
-                "بازی‌های فعلی نمونهٔ اولیه‌اند و هنوز به بازبینی آموزگار نیاز دارند.",
+                "نسخهٔ آزمایشی · در انتظار بازبینی آموزگار",
                 style = MaterialTheme.typography.labelSmall,
                 color = AdventurePalette.muted,
                 textAlign = TextAlign.Center,
@@ -358,6 +314,36 @@ internal fun MiniStat(value: String, label: String, modifier: Modifier = Modifie
         ) {
             Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AdventurePalette.tealDark)
             Text(label, style = MaterialTheme.typography.labelSmall, color = AdventurePalette.muted, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun MapShortcut(onOpenCurriculum: () -> Unit, modifier: Modifier) {
+    OutlinedButton(
+        onClick = onOpenCurriculum,
+        modifier = modifier.heightIn(min = 48.dp),
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, AdventurePalette.teal.copy(alpha = 0.35f)),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            MapNavigationGlyph()
+            Text("نقشه یادگیری", style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+@Composable
+private fun ReviewShortcut(onOpenReview: () -> Unit, modifier: Modifier) {
+    OutlinedButton(
+        onClick = onOpenReview,
+        modifier = modifier.heightIn(min = 48.dp),
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, AdventurePalette.border),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            ReviewNavigationGlyph()
+            Text("انتخاب بازی", style = MaterialTheme.typography.labelLarge, color = AdventurePalette.ink)
         }
     }
 }

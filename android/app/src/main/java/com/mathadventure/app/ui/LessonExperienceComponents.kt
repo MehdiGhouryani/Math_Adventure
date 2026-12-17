@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import com.mathadventure.app.ui.components.Tactile3DButton
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
@@ -97,7 +99,7 @@ internal fun LessonHeader(
             Text(titleFa, style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold, maxLines = 1)
             if (!compact) Text(stageTitleFa, style = MaterialTheme.typography.labelMedium, color = AdventurePalette.muted)
         }
-        TextButton(onClick = onExit, modifier = Modifier.height(48.dp)) {
+        TextButton(onClick = onExit, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(if (isReview) "بازگشت" else "خروج")
         }
     }
@@ -427,7 +429,7 @@ internal fun AudioInstruction(
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         if (compact) {
-            TextButton(
+            IconButton(
                 onClick = {
                     if (isEnabled && (bundledAudioAvailable || isReady)) playInstruction() else showText = true
                 },
@@ -435,7 +437,7 @@ internal fun AudioInstruction(
                 modifier = Modifier.size(48.dp).semantics { contentDescription = "پخش دستور صوتی" + "، " + instructionFa
                     if (!isEnabled || !(bundledAudioAvailable || isReady)) contentDescription = "نمایش دستور، $instructionFa" },
             ) { Text(if (isEnabled && (bundledAudioAvailable || isReady)) "🔊" else "؟", fontSize = 22.sp) }
-            TextButton(
+            IconButton(
                 onClick = {
                     isEnabled = !isEnabled
                     prefs.edit().putBoolean("enabled", isEnabled).apply()
@@ -455,7 +457,7 @@ internal fun AudioInstruction(
                     prefs.edit().putBoolean("enabled", isEnabled).apply()
                     if (!isEnabled) stopAudio()
                 },
-                modifier = Modifier.height(48.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
             ) { Text(if (isEnabled) "خاموش‌کردن صدا" else "روشن‌کردن صدا") }
         }
     }
@@ -474,7 +476,7 @@ internal fun AudioInstruction(
 
 @Composable
 internal fun ReplayAudioButton(onReplay: () -> Unit, enabled: Boolean = true, modifier: Modifier = Modifier) {
-    OutlinedButton(onClick = onReplay, enabled = enabled, modifier = modifier.height(48.dp), shape = RoundedCornerShape(14.dp)) {
+    OutlinedButton(onClick = onReplay, enabled = enabled, modifier = modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(14.dp)) {
         Text("تکرار دستور")
     }
 }
@@ -627,21 +629,19 @@ internal fun AccessibleChoice(
 
 @Composable
 internal fun PrimaryAction(labelFa: String, enabled: Boolean = true, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
-        Text(labelFa, style = MaterialTheme.typography.labelLarge)
-    }
+    Tactile3DButton(labelFa = labelFa, enabled = enabled, onClick = onClick, modifier = modifier)
 }
 
 @Composable
 internal fun RetryAction(labelFa: String = "دوباره تلاش کن", enabled: Boolean = true, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().height(50.dp), shape = RoundedCornerShape(16.dp)) {
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp), shape = RoundedCornerShape(16.dp)) {
         Text(labelFa)
     }
 }
 
 @Composable
 internal fun PauseResumeControls(isPaused: Boolean, onToggle: () -> Unit) {
-    TextButton(
+    IconButton(
         onClick = onToggle,
         modifier = Modifier.size(48.dp).semantics {
             contentDescription = if (isPaused) "ادامهٔ بازی" else "مکث بازی"
