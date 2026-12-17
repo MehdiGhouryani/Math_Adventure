@@ -53,12 +53,19 @@ class GuideContract(unittest.TestCase):
 
     def test_activity_guide_does_not_read_correction_for_a_hint(self):
         screen = (UI / "screens/PilotActivityScreen.kt").read_text(encoding="utf-8")
-        guide = screen.split("if (shouldShowMascotGuide)", 1)[1].split("Card(", 1)[0]
-        self.assertIn("!isIncorrect ->", guide)
-        self.assertNotIn("gentleCorrectionFa", guide.split("descriptionFa =", 1)[1])
-        self.assertNotIn("g1-counting-001-a5", guide)
-        self.assertIn("mood = mascotMood", guide)
-        self.assertNotIn("resourceId =", guide)
+        binding = screen.split("PilotBottomFeedbackPanel(", 1)[1].split("feedbackMessageFa =", 1)[0]
+        self.assertIn("state.currentHint.takeUnless { state.isCurrentCorrect }", binding)
+        self.assertIn("!isIncorrect || !state.currentHint.isNullOrBlank() -> null", binding)
+        self.assertNotIn("gentleCorrectionFa", binding.split("feedbackTitleFa =", 1)[0])
+        self.assertNotIn("g1-counting-001-a5", binding)
+        self.assertIn("guideMood = mascotMood", binding)
+        self.assertIn("guideCue = guideCue", binding)
+        board, panel = screen.split("internal fun PilotBottomFeedbackPanel(", 1)
+        self.assertNotIn("MascotGuide(", board)
+        self.assertEqual(panel.count("AnimatedMascotView("), 1)
+        self.assertIn("mood = guideMood", panel)
+        self.assertIn("guideAccent(guideCue)", panel)
+        self.assertNotIn("resourceId =", panel)
 
     def test_activity_change_resets_scroll_and_feedback(self):
         screen = (UI / "screens/PilotActivityScreen.kt").read_text(encoding="utf-8")

@@ -2647,6 +2647,29 @@ class DomainActivityBoardsTest {
 
 
     @Test
+    fun correctFeedbackReplacesOldHintAndDoesNotRepeatMatchingMessage() {
+        var correct by mutableStateOf(false)
+        composeRule.setContent {
+            CompositionLocalProvider(LocalReduceMotion provides true) {
+                MaterialTheme {
+                    PilotBottomFeedbackPanel(
+                        hintFa = "برگ‌ها را بشمار",
+                        feedbackTitleFa = if (correct) "درست شمردی" else null,
+                        feedbackMessageFa = if (correct) "درست شمردی" else null,
+                        feedbackStrategyFa = null,
+                        isCorrect = correct,
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithText("برگ‌ها را بشمار").assertIsDisplayed()
+        composeRule.runOnIdle { correct = true }
+        composeRule.onAllNodesWithText("برگ‌ها را بشمار").assertCountEquals(0)
+        composeRule.onAllNodesWithText("درست شمردی").assertCountEquals(1)
+        composeRule.onNodeWithContentDescription("پاسخ درست").assertExists()
+    }
+
+    @Test
     fun replacingScrolledFeedbackShowsTheStartOfTheNextHint() {
         var hint by mutableStateOf("اول بشمار")
         composeRule.setContent {

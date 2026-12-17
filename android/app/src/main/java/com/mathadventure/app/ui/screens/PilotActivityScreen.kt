@@ -153,8 +153,8 @@ internal fun PilotActivityScreen(
         state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE ->
             "آفرین! همهٔ بازی‌های این درس را کامل کردی"
         state.isCurrentCorrect -> "راهنمای قطب‌نما از پاسخ درست خوشحال است"
+        state.currentHint != null -> "یک راهنمایی"
         isIncorrect -> "راهنمای قطب‌نما یک راه دیگر پیشنهاد می‌کند"
-        state.currentHint != null -> "راهنمایی در پنل بازخورد پایین است"
         else -> "راهنمای قطب‌نما کنار کودک است"
     }
 
@@ -176,8 +176,19 @@ internal fun PilotActivityScreen(
                         key(draftTarget) {
                             PilotBottomFeedbackPanel(
                                 hintFa = state.currentHint.takeUnless { state.isCurrentCorrect },
-                                hintCue = guideCue == MascotMood.HINT,
-                                feedbackTitleFa = state.currentFeedback?.titleFa,
+                                guideMood = mascotMood,
+                                guideDescription = if (state.isCurrentCorrect) {
+                                    listOfNotNull(mascotDescription, stage?.successFeedbackFa?.takeIf { it.isNotBlank() })
+                                        .joinToString(". ")
+                                } else mascotDescription,
+                                guideCue = guideCue,
+                                feedbackTitleFa = state.currentFeedback?.titleFa?.takeIf { it.isNotBlank() }
+                                    ?: when {
+                                        state.isCurrentCorrect -> "آفرین، پیداش کردی!"
+                                        !isIncorrect || !state.currentHint.isNullOrBlank() -> null
+                                        else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() }
+                                            ?: "بیا یک بار دیگه نگاه کنیم."
+                                    },
                                 feedbackMessageFa = state.currentFeedback?.messageFa,
                                 feedbackStrategyFa = state.currentFeedback?.strategyFa,
                                 isCorrect = state.isCurrentCorrect,
@@ -317,26 +328,6 @@ internal fun PilotActivityScreen(
                     // Activity-specific renderers already provide the learning stimulus.
                     // Do not repeat the full lesson story scene here: it can distract from,
                     // or contradict, the concrete quantities and objects in the current prompt.
-                    val shouldShowMascotGuide = state.isCurrentCorrect ||
-                        (isIncorrect && state.currentFeedback == null && state.currentHint == null)
-                    if (shouldShowMascotGuide) {
-                        MascotGuide(
-                            messageFa = when {
-                                state.isCurrentCorrect -> if (mascotMood == MascotMood.CELEBRATE) "یک قدم بزرگ برداشتیم!" else "آفرین، پیداش کردی!"
-                                !isIncorrect -> "با هم نگاه کنیم."
-                                else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() }
-                                    ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
-                            },
-                            descriptionFa = if (state.isCurrentCorrect) {
-                                listOfNotNull(mascotDescription, stage?.successFeedbackFa?.takeIf { it.isNotBlank() })
-                                    .joinToString(". ")
-                            } else {
-                                mascotDescription
-                            },
-                            mood = mascotMood,
-                            cue = guideCue,
-                        )
-                    }
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = AdventurePalette.surface),
@@ -425,7 +416,9 @@ internal fun PilotBottomFeedbackPanel(
     feedbackMessageFa: String?,
     feedbackStrategyFa: String?,
     isCorrect: Boolean,
-    hintCue: Boolean = false,
+    guideMood: MascotMood = if (isCorrect) MascotMood.SUCCESS else MascotMood.HINT,
+    guideDescription: String = if (isCorrect) "پاسخ درست" else "راهنمای قطب‌نما",
+    guideCue: MascotMood? = null,
 ) {
     // A newly authored feedback state starts collapsed; do not carry an expanded
     // explanation from the previous Activity into the next one.
@@ -439,11 +432,14 @@ internal fun PilotBottomFeedbackPanel(
     } else {
         "روش پیشنهادی بسته است"
     }
-    val hasHint = !hintFa.isNullOrBlank()
+    val hasHint = !isCorrect && !hintFa.isNullOrBlank()
     val hasFeedback = !feedbackTitleFa.isNullOrBlank() || !feedbackMessageFa.isNullOrBlank() ||
         !feedbackStrategyFa.isNullOrBlank()
     val hasStrategy = !feedbackStrategyFa.isNullOrBlank()
     if (!hasHint && !hasFeedback) return
+    val heading = if (hasHint) hintFa.orEmpty() else feedbackTitleFa?.takeIf { it.isNotBlank() }
+        ?: feedbackMessageFa?.takeIf { it.isNotBlank() }
+        ?: "با هم نگاه کنیم."
     // A replacement hint or result must start at its first line, even in the same game.
     val feedbackScroll = key(hintFa, feedbackTitleFa, feedbackMessageFa, feedbackStrategyFa, isCorrect) {
         rememberScrollState()
@@ -466,20 +462,28 @@ internal fun PilotBottomFeedbackPanel(
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            if (hasHint) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AnimatedMascotView(
-                        mood = MascotMood.HINT,
-                        descriptionFa = "یک راهنمایی",
-                        modifier = Modifier.size(40.dp).then(guideAccent(if (hintCue) MascotMood.HINT else null)),
-                    )
-                    Text(hintFa.orEmpty(), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
-                }
+            // Keep the guide beside the active message without shifting the play board.
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                AnimatedMascotView(
+                    mood = guideMood,
+                    descriptionFa = guideDescription,
+                    modifier = Modifier.size(40.dp).then(guideAccent(guideCue)),
+                )
+                Text(
+                    heading,
+                    modifier = Modifier.weight(1f),
+                    style = if (hasHint) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelLarge,
+                    color = AdventurePalette.tealDark,
+                    fontWeight = FontWeight.Bold,
+                )
             }
-            if (!feedbackTitleFa.isNullOrBlank()) {
-                Text(feedbackTitleFa, style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark, fontWeight = FontWeight.Bold)
+            if (!feedbackTitleFa.isNullOrBlank() && feedbackTitleFa != heading) {
+                Text(feedbackTitleFa, style = MaterialTheme.typography.labelLarge, color = AdventurePalette.tealDark)
             }
-            if (!feedbackMessageFa.isNullOrBlank()) {
+            if (!feedbackMessageFa.isNullOrBlank() && feedbackMessageFa != heading && feedbackMessageFa != feedbackTitleFa) {
                 Text(feedbackMessageFa, style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
             }
             if (hasStrategy) {
