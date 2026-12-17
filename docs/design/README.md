@@ -3,6 +3,8 @@
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
 ## Current references
+
+- [P3 character, motion, audio and game design](P3_GUIDE_FA.md) · [asset provenance](assets/P3_INVENTORY.csv).
 - [UI/UX review v0.36](UI_UX_REVIEW.md) — latest consolidated product UX decisions.
 - [Phase 1 student UX implementation](PHASE_1_STUDENT_UX_IMPLEMENTATION_V0.1_FA.md).
 - [UX audit and follow-up findings, 10–12 Dec 2026](reports/UX_AUDIT_2026-12-10.md) — dated audit record; current priorities remain in root IMPLEMENTATION.md.
