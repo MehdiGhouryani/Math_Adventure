@@ -44,7 +44,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.Role
+import com.mathadventure.app.ui.components.TactileMathToken
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -273,6 +276,9 @@ internal fun LessonCompleteScreen(
                     }
                 }
             }
+            if (activities.isNotEmpty() && activities.all { it.lessonId == "g1-counting-001" }) {
+                CountingReflection()
+            }
             LessonEvidenceRecap(
                 skillIds = evidenceSkillIds,
                 skillDefinitions = skillDefinitions,
@@ -280,6 +286,62 @@ internal fun LessonCompleteScreen(
                 skillEvidence = skillEvidence,
             )
         }
+    }
+}
+
+/** A reversible demonstration. It never writes an attempt or awards a star. */
+@Composable
+internal fun CountingReflection() {
+    var marked by rememberSaveable { mutableStateOf(0) }
+    val instruction = "هر برگ رو لمس کن تا زیرش یک نشونه بذاری."
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(instruction, textAlign = TextAlign.Center, color = AdventurePalette.ink)
+        AudioInstruction(instructionFa = instruction, compact = true)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            repeat(3) { index ->
+                val bit = 1 shl index
+                val filled = (marked and bit) != 0
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    TactileMathToken(
+                        assetId = "leaf.token",
+                        objectNameFa = "برگ",
+                        contentDescriptionFa = "برگ ${(index + 1).toPersianDigits()}",
+                        modifier = Modifier.size(56.dp),
+                        selected = filled,
+                        selectedStateFa = "نشانه دارد",
+                        unselectedStateFa = "بدون نشانه",
+                        onClick = { marked = marked xor bit },
+                    )
+                    Surface(
+                        modifier = Modifier.size(36.dp),
+                        shape = RoundedCornerShape(9.dp),
+                        color = if (filled) AdventurePalette.softGreen else AdventurePalette.surface,
+                        border = BorderStroke(1.dp, AdventurePalette.tealDark),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            if (filled) CountingObjectToken("bead.teal", Modifier.size(24.dp))
+                        }
+                    }
+                }
+            }
+        }
+        Text(
+            text = when (marked) {
+                0 -> "از هر برگ که دوست داری شروع کن."
+                7 -> "زیر هر برگ یک نشونه هست!"
+                else -> "زیر کدوم برگ هنوز خالیه؟"
+            },
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            textAlign = TextAlign.Center,
+            color = AdventurePalette.tealDark,
+        )
     }
 }
 

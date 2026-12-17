@@ -160,7 +160,7 @@ class PilotContentRepository(
             "language_symbol" -> "برگ‌های قاب رو نگاه کن. کدوم عدد تعدادشون رو نشون می‌ده؟"
             "guided_practice" -> "به همهٔ مهره‌ها با هم نگاه کن. چندتا می‌بینی؟"
             "learning_transfer" -> "این بار برگ‌ها کنار آب افتادن. هر برگ رو فقط یک بار لمس کن."
-            "learning_evidence" -> "هم مهره شمردی، هم برگ. چطور فهمیدی چیزی جا نمونده؟"
+            "learning_evidence" -> "هم مهره شمردی، هم برگ."
             else -> return stage
         }
         val prompt = when (stage.stageId) {
@@ -174,7 +174,7 @@ class PilotContentRepository(
             narrativeFa = story,
             childPromptFa = prompt,
             hintFa = if (stage.stageId == "guided_practice") "بالا و پایین رو با هم ببین." else stage.hintFa,
-            audioScriptFa = story,
+            audioScriptFa = if (stage.stageId == "learning_evidence") "$story $prompt" else story,
             audioAssetId = null, // Never associate a recording of the old text with new narration.
         )
     }

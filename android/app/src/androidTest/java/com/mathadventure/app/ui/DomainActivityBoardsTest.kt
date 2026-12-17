@@ -1816,6 +1816,26 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun countingReflectionCanFindAndUndoAMissingMark() {
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme { Surface(Modifier.width(320.dp)) { CountingReflection() } }
+            }
+        }
+        composeRule.onNodeWithContentDescription("برگ ۳").performClick()
+        composeRule.onNodeWithContentDescription("برگ ۱").performClick()
+        composeRule.onNodeWithText("زیر کدوم برگ هنوز خالیه؟").assertExists()
+        val middle = composeRule.onNodeWithContentDescription("برگ ۲")
+        middle.assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNodeWithText("زیر هر برگ یک نشونه هست!").assertExists()
+        middle.performClick()
+        composeRule.onNodeWithText("زیر کدوم برگ هنوز خالیه؟").assertExists()
+    }
+
+    @Test
     fun lessonCompletionKeepsReflectionAndNextActionAccessibleAt320RtlDoubleFontScale() {
         var continued = false
         var openedHome = false
