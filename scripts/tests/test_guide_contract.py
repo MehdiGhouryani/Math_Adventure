@@ -1,5 +1,7 @@
 """Cross-check P3 decisions against the live Pilot, artwork and UI."""
 import csv
+import struct
+import wave
 import hashlib
 import json
 import unittest
@@ -66,3 +68,28 @@ class GuideContract(unittest.TestCase):
         components = (UI / "LessonExperienceComponents.kt").read_text(encoding="utf-8")
         guide = components.split("internal fun MascotGuide(", 1)[1].split("internal fun AudioInstruction(", 1)[0]
         self.assertNotIn("maxLines", guide)
+
+    def test_chimes_are_short_quiet_and_fade_to_zero(self):
+        for name, duration in (("discovery", 232), ("milestone", 298)):
+            path = MAIN / f"res/raw/guide_{name}.wav"
+            with wave.open(str(path), "rb") as wav:
+                self.assertEqual((wav.getnchannels(), wav.getsampwidth(), wav.getframerate()), (1, 2, 24000))
+                self.assertEqual(wav.getnframes(), 24 * duration)
+                samples = struct.unpack(f"<{wav.getnframes()}h", wav.readframes(wav.getnframes()))
+            self.assertEqual((samples[0], samples[-1]), (0, 0))
+            peak = max(map(abs, samples))
+            self.assertGreater(peak, 1000)
+            self.assertLess(peak, 6000)
+
+    def test_effects_respect_speech_and_accessibility(self):
+        effects = (UI / "GuideFeedback.kt").read_text(encoding="utf-8")
+        self.assertIn("cue == null || LocalReduceMotion.current", effects)
+        self.assertIn("!accessibility.isTouchExplorationEnabled", effects)
+        self.assertIn("setMaxStreams(1)", effects)
+        self.assertIn("if (id !in ready) return false", effects)
+        audio = (UI / "LessonExperienceComponents.kt").read_text(encoding="utf-8")
+        cue = audio.split("LaunchedEffect(cue)", 1)[1].split("val speakFallback", 1)[0]
+        for guard in ("isPaused", "!isEnabled", "requestId != null", "Lifecycle.State.RESUMED",
+                      "focus.acquire", "player.stop()", "focus.release()"):
+            self.assertIn(guard, cue)
+        self.assertIn("chimes?.stop()", audio.split("fun stopAudio()", 1)[1].split("}", 1)[0])

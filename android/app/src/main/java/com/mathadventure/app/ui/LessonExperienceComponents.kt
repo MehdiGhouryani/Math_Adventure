@@ -234,6 +234,7 @@ internal fun MascotGuide(
     descriptionFa: String,
     resourceId: Int = R.drawable.mascot_idle,
     mood: MascotMood? = null,
+    cue: MascotMood? = null,
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth().animateContentSizeForMotion(),
@@ -256,7 +257,7 @@ internal fun MascotGuide(
                     else -> MascotMood.IDLE
                 },
                 descriptionFa = descriptionFa,
-                modifier = Modifier.size(42.dp),
+                modifier = Modifier.size(56.dp).then(guideAccent(cue)),
             )
             Text(messageFa, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = AdventurePalette.ink)
         }
@@ -270,6 +271,8 @@ internal fun AudioInstruction(
     assetRole: String = "activity_instruction",
     isPaused: Boolean = false,
     compact: Boolean = false,
+    guideSounds: Boolean = false,
+    cue: MascotMood? = null,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -293,11 +296,35 @@ internal fun AudioInstruction(
     val main = remember { android.os.Handler(android.os.Looper.getMainLooper()) }
     var requestId by remember { mutableStateOf<String?>(null) }
 
+    val chimes = remember(context, guideSounds) { if (guideSounds) GuideChimes(context) else null }
+    DisposableEffect(chimes) {
+        chimes?.load()
+        onDispose { chimes?.release() }
+    }
+
     fun stopAudio() {
+        chimes?.stop()
         requestId = null
         engine?.stop()
         bundledPlayer.stop()
         focus.release()
+    }
+
+    // Never queue a sound behind speech, unmute or resume.
+    LaunchedEffect(cue) {
+        val tone = cue ?: return@LaunchedEffect
+        val player = chimes ?: return@LaunchedEffect
+        if (tone != MascotMood.SUCCESS && tone != MascotMood.CELEBRATE) return@LaunchedEffect
+        if (isPaused || !isEnabled || requestId != null || !player.canPlay() ||
+            !lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        ) return@LaunchedEffect
+        if (!focus.acquire(guideAudioAttributes) { player.stop(); focus.release() }) return@LaunchedEffect
+        try {
+            if (player.play(tone)) kotlinx.coroutines.delay(310)
+        } finally {
+            player.stop()
+            if (requestId == null) focus.release()
+        }
     }
 
     val speakFallback = {
@@ -366,7 +393,9 @@ internal fun AudioInstruction(
                             }
                         })
                         val voice = tts.voices?.firstOrNull { it.locale.language == "fa" && !it.isNetworkConnectionRequired }
-                        voice != null && tts.setVoice(voice) == TextToSpeech.SUCCESS
+                        val selected = voice != null && tts.setVoice(voice) == TextToSpeech.SUCCESS
+                        if (selected) tts.setSpeechRate(0.90f)
+                        selected
                     }.getOrDefault(false)
                     if (!isReady && !bundledAudioAvailable && !compact) availabilityMessage = unavailable
                 }

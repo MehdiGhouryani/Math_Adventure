@@ -31,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -132,6 +133,16 @@ internal fun PilotActivityScreen(
         hasTappedObjects = state.currentTappedIds.isNotEmpty(),
         hasAdaptiveSupport = state.adaptiveSupportTip != null,
     )
+    val completed = task.activityId in state.completedActivityIds
+    val guideEvents = remember(draftTarget) { GuideEvents(completed, hintsUsed) }
+    var guideCue by remember(draftTarget) { mutableStateOf<MascotMood?>(null) }
+    LaunchedEffect(guideEvents, completed, hintsUsed, mascotMood, isPaused) {
+        guideCue = guideEvents.update(completed, hintsUsed, mascotMood, isPaused || state.isReviewMode)
+        if (guideCue != null) {
+            kotlinx.coroutines.delay(500)
+            guideCue = null
+        }
+    }
     val mascotDescription = when {
         state.isCurrentCorrect && mascotMood == MascotMood.CELEBRATE &&
             state.completedActivityIds.size == LearningEngagementBuilder.FIRST_MISSION_TARGET ->
@@ -243,6 +254,8 @@ internal fun PilotActivityScreen(
                             assetRole = "activity_instruction",
                             isPaused = isPaused,
                             compact = true,
+                            guideSounds = !state.isReviewMode,
+                            cue = guideCue,
                         )
                     }
                     PauseResumeControls(isPaused = isPaused, onToggle = {
@@ -298,8 +311,8 @@ internal fun PilotActivityScreen(
                     if (shouldShowMascotGuide) {
                         MascotGuide(
                             messageFa = when {
-                                state.isCurrentCorrect -> "آفرین! 🌟"
-                                state.currentHint != null -> "راهنما کنارته؛ با دقت نگاه کن."
+                                state.isCurrentCorrect -> if (mascotMood == MascotMood.CELEBRATE) "یک قدم بزرگ برداشتیم!" else "آفرین، پیداش کردی!"
+                                state.currentHint != null -> "بیا سرنخ رو ببینیم."
                                 !isIncorrect -> "با هم نگاه کنیم."
                                 else -> stage?.gentleCorrectionFa?.takeIf { it.isNotBlank() }
                                     ?: "اشکالی ندارد؛ دوباره با هم نگاه می‌کنیم."
@@ -311,6 +324,7 @@ internal fun PilotActivityScreen(
                                 mascotDescription
                             },
                             mood = mascotMood,
+                            cue = guideCue,
                         )
                     }
                     Card(

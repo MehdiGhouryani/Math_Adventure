@@ -115,11 +115,11 @@ internal val speechAttributes = AudioAttributes.Builder()
 internal class InstructionFocus(private val manager: AudioManager) {
     private var active: AudioFocusRequest? = null
 
-    fun acquire(stop: () -> Unit): Boolean {
+    fun acquire(attributes: AudioAttributes = speechAttributes, stop: () -> Unit): Boolean {
         release()
         lateinit var request: AudioFocusRequest
         request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-            .setAudioAttributes(speechAttributes)
+            .setAudioAttributes(attributes)
             .setWillPauseWhenDucked(true)
             .setOnAudioFocusChangeListener { change ->
                 if (change < 0 && active === request) stop()
