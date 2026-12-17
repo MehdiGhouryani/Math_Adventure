@@ -1816,6 +1816,46 @@ class DomainActivityBoardsTest {
     }
 
     @Test
+    fun countingCandidateRestoresPairsAndRequiresEveryLeafExactlyOnce() {
+        val restore = StateRestorationTester(composeRule)
+        restore.setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalReduceMotion provides true,
+            ) {
+                MaterialTheme {
+                    Surface(Modifier.size(320.dp, 600.dp)) { CountingVerticalSliceScreen(onExit = {}) }
+                }
+            }
+        }
+        fun next() = composeRule.onNodeWithText("ادامه").assertIsEnabled().performClick()
+        fun tap(name: String) = composeRule.onNodeWithContentDescription(name).performScrollTo().performClick()
+        next()
+        for (n in listOf("۴", "۱", "۳", "۲")) tap("مهره $n")
+        next()
+        for (n in listOf("۲", "۱", "۳")) tap("برگ $n")
+        next()
+        composeRule.onNodeWithText(GardenStep.SAY.cue).assertExists()
+        next()
+        composeRule.onNodeWithText("ادامه").assertIsNotEnabled()
+        tap("برگ ۲")
+        next()
+        tap("برگ ۵")
+        tap("خانهٔ ۱")
+        restore.emulateSavedInstanceStateRestore()
+        composeRule.onNodeWithContentDescription("خانهٔ ۱").assert(hasStateDescription("دارای برگ ۵"))
+        tap("خانهٔ ۱")
+        composeRule.onNodeWithContentDescription("خانهٔ ۱").assert(hasStateDescription("خالی"))
+        for ((leaf, slot) in listOf("۵" to "۳", "۱" to "۲", "۴" to "۱", "۲" to "۵", "۳" to "۴")) {
+            composeRule.onNodeWithText("ادامه").assertIsNotEnabled()
+            tap("برگ $leaf")
+            tap("خانهٔ $slot")
+        }
+        next()
+        composeRule.onNodeWithText(GardenStep.REFLECT.cue).assertExists()
+    }
+
+    @Test
     fun countingReflectionCanFindAndUndoAMissingMark() {
         composeRule.setContent {
             CompositionLocalProvider(

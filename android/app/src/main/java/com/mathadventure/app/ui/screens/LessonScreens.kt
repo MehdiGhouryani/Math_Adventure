@@ -301,37 +301,7 @@ internal fun CountingReflection() {
     ) {
         Text(instruction, textAlign = TextAlign.Center, color = AdventurePalette.ink)
         AudioInstruction(instructionFa = instruction, compact = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            repeat(3) { index ->
-                val bit = 1 shl index
-                val filled = (marked and bit) != 0
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    TactileMathToken(
-                        assetId = "leaf.token",
-                        objectNameFa = "برگ",
-                        contentDescriptionFa = "برگ ${(index + 1).toPersianDigits()}",
-                        modifier = Modifier.size(56.dp),
-                        selected = filled,
-                        selectedStateFa = "نشانه دارد",
-                        unselectedStateFa = "بدون نشانه",
-                        onClick = { marked = marked xor bit },
-                    )
-                    Surface(
-                        modifier = Modifier.size(36.dp),
-                        shape = RoundedCornerShape(9.dp),
-                        color = if (filled) AdventurePalette.softGreen else AdventurePalette.surface,
-                        border = BorderStroke(1.dp, AdventurePalette.tealDark),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            if (filled) CountingObjectToken("bead.teal", Modifier.size(24.dp))
-                        }
-                    }
-                }
-            }
-        }
+        LeafMarkBoard(count = 3, marked = marked, onToggle = { bit -> marked = marked xor bit })
         Text(
             text = when (marked) {
                 0 -> "از هر برگ که دوست داری شروع کن."
@@ -342,6 +312,55 @@ internal fun CountingReflection() {
             textAlign = TextAlign.Center,
             color = AdventurePalette.tealDark,
         )
+    }
+}
+
+/** Each leaf owns exactly one reversible mark, regardless of tap order. */
+@Composable
+internal fun LeafMarkBoard(
+    count: Int,
+    marked: Int,
+    onToggle: ((Int) -> Unit)?,
+) {
+    require(count in 1..5 && marked in 0 until (1 shl count))
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        for (indices in (0 until count).chunked(3)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for (index in indices) {
+                    val bit = 1 shl index
+                    val filled = (marked and bit) != 0
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        TactileMathToken(
+                            assetId = "leaf.token",
+                            objectNameFa = "برگ",
+                            contentDescriptionFa = "برگ ${(index + 1).toPersianDigits()}",
+                            modifier = Modifier.size(56.dp),
+                            selected = filled,
+                            selectedStateFa = "نشانه دارد",
+                            unselectedStateFa = "بدون نشانه",
+                            onClick = onToggle?.let { toggle -> { toggle(bit) } },
+                        )
+                        Surface(
+                            modifier = Modifier.size(36.dp),
+                            shape = RoundedCornerShape(9.dp),
+                            color = if (filled) AdventurePalette.softGreen else AdventurePalette.surface,
+                            border = BorderStroke(1.dp, AdventurePalette.tealDark),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                if (filled) CountingObjectToken("bead.teal", Modifier.size(24.dp))
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

@@ -65,3 +65,34 @@ class CountingReference(unittest.TestCase):
                     for left, top in positions:
                         self.assertTrue(abs(x-left) >= 84 or abs(y-top) >= 84)
                     positions.append((x, y))
+
+    def test_revision_two_isolated_from_active_answers(self):
+        screen = (APP / "ui/CountingVerticalSliceScreen.kt").read_text(encoding="utf-8")
+        candidate = screen.split("internal enum class GardenStep", 1)[1]
+        stages = re.findall(r'^    ([A-Z]+)\("([^"]+)", "([^"]+)"', candidate, re.M)
+        self.assertEqual([s[0] for s in stages],
+                         ["STORY", "TOUCH", "MODEL", "SAY", "REPAIR", "TRANSFER", "REFLECT"])
+        for _, _, cue in stages:
+            self.assertNotRegex(cue, r"[۰-۹0-9]|سه برگ|پنج برگ")
+        for forbidden in ("NumberChoiceRow", "PersianNumeralCard", "evaluateSelectedTotal",
+                          "PilotProgressRepository", "recordAttempt", "recordLessonStageMilestone"):
+            self.assertNotIn(forbidden, candidate)
+        self.assertIn("if (next != GardenStep.SAY) marks = next.initialMarks", candidate)
+        self.assertIn("AudioInstruction(instructionFa = step.cue", candidate)
+        self.assertIn("rememberSaveable { mutableStateOf(List(GardenStep.TRANSFER.leaves)", candidate)
+        self.assertIn("selected in pairs", candidate)
+        self.assertIn("pairs.sorted() == (1..leaves).toList()", candidate)
+
+    def test_candidate_matching_contract(self):
+        from itertools import product
+        # Independent enumeration of the contract, not execution of Kotlin.
+        screen = (APP / "ui/CountingVerticalSliceScreen.kt").read_text(encoding="utf-8")
+        size = int(re.search(r'TRANSFER\("[^"]+", "[^"]+", (\d+)\)', screen).group(1))
+        self.assertEqual(size, 5)
+        ids = list(range(1, size + 1))
+        complete = 0
+        for slots in product(range(size + 1), repeat=size):
+            accepted = sorted(slots) == ids
+            self.assertEqual(accepted, 0 not in slots and len(set(slots)) == size)
+            complete += accepted
+        self.assertEqual(complete, 120)

@@ -3,6 +3,9 @@ package com.mathadventure.app.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.semantics.stateDescription
+import com.mathadventure.app.ui.components.TactileMathToken
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -33,6 +36,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -195,7 +200,7 @@ internal fun StoryStageContent() {
 }
 
 @Composable
-internal fun HandsOnStageContent(countedIds: List<String>, onTap: (String) -> Unit) {
+internal fun HandsOnStageContent(countedIds: List<String>, showNumeral: Boolean = true, onTap: (String) -> Unit) {
     Text("هر مهره را فقط یک‌بار لمس کن.", style = MaterialTheme.typography.titleMedium, color = AdventurePalette.tealDark)
     Text(
         "می‌توانی از هر مهره‌ای که دوست داری شروع کنی. ترتیب لمس مهم نیست.",
@@ -211,7 +216,7 @@ internal fun HandsOnStageContent(countedIds: List<String>, onTap: (String) -> Un
         onTapObject = onTap,
         objectNameFa = "مهره",
     )
-    Text(
+    if (showNumeral) Text(
         "${countedIds.size.toPersianDigits()} مهره علامت خورده است.",
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = "${countedIds.size} مهره لمس شده است" },
         style = MaterialTheme.typography.labelLarge,
@@ -405,6 +410,101 @@ internal fun EvidenceItem(title: String, description: String, complete: Boolean)
                 style = MaterialTheme.typography.labelMedium,
                 color = AdventurePalette.tealDark,
             )
+        }
+    }
+}
+
+@Composable
+internal fun GardenLeafStage(
+    step: GardenStep,
+    marks: Int,
+    help: Int,
+    onToggle: (Int) -> Unit,
+    onHelp: () -> Unit,
+) {
+    Text(step.cue, style = MaterialTheme.typography.titleMedium, color = AdventurePalette.ink)
+    val speaking = step == GardenStep.SAY
+    LeafMarkBoard(step.leaves, marks, if (speaking) null else onToggle)
+    if (speaking) {
+        Text("می‌تونی با انگشت‌هات هم نشون بدی.", color = AdventurePalette.tealDark)
+        return
+    }
+    val complete = step.ready(marks, emptyList())
+    val message = when {
+        complete -> "زیر هر برگ یک نشونه هست!"
+        help == 2 -> "از یک طرف شروع کن. فقط برگی رو لمس کن که زیرش خالیه."
+        help == 1 -> "زیر برگ‌ها رو نگاه کن."
+        else -> "برای برداشتن نشونه، همون برگ رو دوباره لمس کن."
+    }
+    Text(
+        message,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        color = AdventurePalette.tealDark,
+    )
+    if (!complete && help < 2) {
+        OutlinedButton(onClick = onHelp) { Text("راهنمایی") }
+    }
+}
+
+@Composable
+internal fun LeafTransfer(
+    pairs: List<Int>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    onSlot: (Int) -> Unit,
+) {
+    Text(GardenStep.TRANSFER.cue, color = AdventurePalette.ink)
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (row in (1..pairs.size).chunked(3)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for (leaf in row) {
+                    val placed = leaf in pairs
+                    TactileMathToken(
+                        assetId = "leaf.token", objectNameFa = "برگ", objectOrdinal = leaf,
+                        selected = selected == leaf || placed,
+                        enabled = !placed,
+                        displayTextFa = if (placed) "✓" else null,
+                        selectedStateFa = if (placed) "در خانه قرار گرفت" else "آمادهٔ جابه‌جایی",
+                        modifier = Modifier.size(56.dp),
+                        onClick = { onSelect(leaf) },
+                    )
+                }
+            }
+        }
+        Text(
+            text = when {
+                0 !in pairs -> "هر برگ یک خونه داره!"
+                selected != 0 -> "حالا یک خونهٔ خالی رو لمس کن."
+                else -> "یک برگ بردار. برای برگردوندن برگ، خونهٔ پر رو لمس کن."
+            },
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            color = AdventurePalette.tealDark,
+        )
+        for (row in pairs.indices.chunked(3)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for (slot in row) {
+                    val leaf = pairs[slot]
+                    Surface(
+                        onClick = { onSlot(slot) },
+                        enabled = if (leaf == 0) selected != 0 else selected == 0,
+                        modifier = Modifier.size(56.dp).semantics {
+                            contentDescription = "خانهٔ ${(slot + 1).toPersianDigits()}"
+                            stateDescription = if (leaf == 0) "خالی" else "دارای برگ ${leaf.toPersianDigits()}"
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (leaf == 0) AdventurePalette.surface else AdventurePalette.softGreen,
+                        border = BorderStroke(1.dp, AdventurePalette.tealDark),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            if (leaf != 0) CountingObjectToken("leaf.token", Modifier.size(34.dp))
+                        }
+                    }
+                }
+            }
         }
     }
 }
