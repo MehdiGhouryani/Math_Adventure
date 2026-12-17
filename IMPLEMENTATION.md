@@ -1,10 +1,11 @@
 # وضعیت پروژه و دستور ادامه — Math Adventure
 
-**آخرین به‌روزرسانی:** ۱۶ دسامبر ۲۰۲۶  
+**آخرین به‌روزرسانی:** ۱۷ دسامبر ۲۰۲۶  
 **شاخه:** main  
 **وضعیت P0:** P0_IMPLEMENTATION_COMPLETE_ANDROID_RELEASE_VERIFICATION_DEFERRED  
 **وضعیت P1:** P1_READY_FOR_P2_HUMAN_VALIDATION_PENDING<br>
-**وضعیت P2:** P2_IMPLEMENTATION_COMPLETE_ANDROID_VERIFICATION_DEFERRED
+**وضعیت P2:** P2_IMPLEMENTATION_COMPLETE_ANDROID_VERIFICATION_DEFERRED<br>
+**وضعیت P3:** P3_DESIGN_AND_PROTOTYPE_IMPLEMENTED_APPROVAL_AND_RIGHTS_PENDING
 
 ## تصمیم‌های مالک
 
@@ -65,7 +66,14 @@
 - P2.8 · آزمون یکپارچه از داستان تا پاسخ، تلاش مجدد، بازگشایی و Evidence نوشته شد. کنترل‌های Android Foundation، متن و مالکیت گذشت. اجرای دستگاه در P8.
 - تست‌های تجمیعی به ۳۵ Python رسید. موارد بازنشسته، تأیید نادرست، نام تکراری، پیوند نمادین و فشرده‌سازی غیرعادی رد شدند. آزمون متن در سکوت برای P8.
 
-[گزارش نهایی P2](docs/implementation/P2_FINAL_REPORT_FA.md) · پایان فنی [2a82be9 با Contracts CI موفق](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49760137377). Pack و Room v5 و قراردادها بدون تغییر. اعتبارسنجی Android در P8 و دو نقص اعلان تصویر برای انتشار بازند. توقف تا دستور مالک برای P3.
+[گزارش نهایی P2](docs/implementation/P2_FINAL_REPORT_FA.md) · پایان فنی [2a82be9 با Contracts CI موفق](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/49760137377). Pack و Room v5 و قراردادها بدون تغییر. اعتبارسنجی Android در P8 و دو نقص اعلان تصویر برای انتشار بازند.
+
+## P3 · مبنا a45b3ca · ۱۷ دسامبر ۲۰۲۶
+
+- e365a8f · [قرارداد شخصیت، حرکت، صوت و بازی](docs/design/P3_GUIDE_FA.md)، ADR-022، شواهد پژوهش و [نسخه و منشأ ۲۵ فایل](docs/design/assets/P3_INVENTORY.csv). پنج جهان و ده نوع فعالیت. بدون موتور یا صدای جدید.
+- f748474 · حذف حرکت مداوم در PlayfulLearningComponents، گذار ۱۸۰ms و حالت ایستای مستقیم، ژست راهنمایی برای خطای PlayfulStateComponents. Pack و Room بدون تغییر.
+- روی فایل‌های دریافت‌شده از GitHub در f748474، سه آزمون test_guide_contract، کنترل test_navigation_motion و test_visual_assets موفق شدند. دو نقص اعلان a6 همچنان بازند. هنگام ثبت، اجرای Contracts CI برای دو کامیت در GitHub قابل مشاهده نبود. تست تغییر حالت حین گذار در DomainActivityBoardsTest نوشته شد. اجرا، بررسی دستگاه ضعیف و دسترس‌پذیری واقعی برای P8 باقی است.
+- Gate باز است. تأیید مالک برای سه سند طراحی و مدرک حقوق انتشار طرح‌ها، صحنه‌ها و مشتقات لازم است. بررسی آموزشی AI جای داوری انسانی را نمی‌گیرد. گام بعد ثبت شواهد، بررسی CI و بستن Gate پیش از P4 است.
 
 ## قواعد ثابت
 
