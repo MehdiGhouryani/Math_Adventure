@@ -3,6 +3,7 @@
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
 ## Active target — World 1
+- [Character models, pose rules and mission speakers](WORLD1_CHARACTER_BIBLE_FA.md) — proposed R01–R05 roles.
 - [Visual design and M01 mockups](WORLD1_ART_BIBLE_FA.md) — proposed art direction and large-text example.
 - [Interaction examples and acceptance scenarios](WORLD1_INTERACTIONS_FA.md) · [legacy stage mapping and design deliverables](WORLD1_STAGE_BRIDGE_FA.md) — design proposals, not runtime contracts.
 - [World Bible — story, missions, zones and roles](WORLD1_WORLD_BIBLE_FA.md) — D03 design draft, 58 task references; source for D04–D13.
