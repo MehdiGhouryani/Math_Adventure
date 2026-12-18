@@ -3,6 +3,7 @@
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
 ## Active target — World 1
+- [Mechanics, semantic actions and acceptance cases](WORLD1_MECHANICS_BIBLE_FA.md) — D08 draft for 58 rows and 41 legacy activities.
 - [Audio, silent cues and media storyboards](WORLD1_AUDIO_BIBLE_FA.md) — D07 draft for 58 task rows.
 - [Environment layouts, route and persistent scene changes](WORLD1_ENVIRONMENT_BIBLE_FA.md) — proposed Z01–Z07 scenes.
 - [Character models, pose rules and mission speakers](WORLD1_CHARACTER_BIBLE_FA.md) — proposed R01–R05 roles.
