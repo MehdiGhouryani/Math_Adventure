@@ -19,7 +19,7 @@
 - بازبینی مبنا `a60c43514d1dd36a211a6154e885624e123eb19a`: [Flutter CI 50364592861](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/50364592861) نصب Flutter 3.50.0، Dart 3.14.0، scaffold و pub get با Flame 1.38.2 موفق؛ analyze روی import منسوخ Material شکست. [Contracts 50368941858](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/50368941858) در guard قدیمی height(48.dp) شکست؛ LessonHeader از heightIn(min = 48.dp) استفاده می‌کند.
 - اصلاح: shell خنثی با widgets بدون Material منسوخ؛ تفکیک مراحل CI و حفظ evidence/lockfile؛ guard دکمه خروج حداقل ۴۸dp را در کنترل واقعی بررسی می‌کند، بدون حذف تست یا تغییر Android runtime. هنوز نتیجه اجرای اصلاحات تأیید نشده.
 - [گیت اجرایی A1/A2](docs/architecture/build/FLUTTER_FOUNDATION_GATES_FA.md) و validator ردیابی World 1 به CI اضافه شدند؛ بازبینی فقط‌خواندنی پوشش شناسه، ترتیب و شمار ۷/۴۹/۴۱ و ۲۰ گروه/۱۵ گیت انجام شد. اجرای Python در CI هنوز باید بررسی شود.
-- **اقدام بعدی A1:** نتیجه workflow Flutter (push محدود یا اجرای دستی) و log/artifact را بررسی کن؛ نسخه دقیق سازگار و lockfile را ثبت کن؛ scaffold رسمی Android/Web را بعد از review ثبت کن. سپس A2 آزمایش مکانیزم خنثی، فیزیک/حرکت/صدا/ویدیو، parity قراردادها و migration fixture؛ دستگاه فقط با اجازه مالک. پیش از بسته شدن گیت و تأیید مالک، طراحی هویت و تولید انبوه محتوا ممنوع. هیچ APK/AAB یا emulator خودکار نشود.
+- **اقدام بعدی A1:** نتیجه workflow Flutter (push محدود یا اجرای دستی) و log/artifact را بررسی کن؛ نسخه دقیق سازگار و lockfile را ثبت کن؛ scaffold رسمی Android/Web را بعد از review ثبت کن. سپس A2 آزمایش مکانیزم خنثی، فیزیک/حرکت/صدا/ویدیو، parity قراردادها و migration fixture؛ دستگاه فقط با اجازه مالک. پیش‌تولید D01–D13 مستقل مجاز؛ پیاده‌سازی تولیدی پیش از D14/D15 و تأیید مالک ممنوع. هیچ APK/AAB یا emulator خودکار نشود.
 
 ## World 1 — قفل استاندارد طراحی (مالک تأیید کرد)
 **وضعیت:** W1_DESIGN_STANDARD_LOCKED_SPECS_PENDING
@@ -32,9 +32,11 @@
 ## پیش‌تولید World 1 — شروع D01/D02
 - مبنا `31d2e639e5221eb7ebd6de5f28b811ab35422f30`. [Benchmark](docs/research/WORLD1_PREPRODUCTION_BENCHMARK_FA.md) و [نقشه/ممیزی پیشنهادی](docs/design/WORLD1_CURRICULUM_PREPRODUCTION_FA.md) ثبت شدند. منابع رسمی محصول، Flame و پژوهش؛ بررسی اسنادی ۳۵ صفحه و تمام ۴۱ فعالیت با رأی‌های P1 و معیار اصلاح. کنترل خواندنی ۴۱ شناسه یکتا و انطباق با ممیزی قبلی؛ ۴۹ گام خط مبنا حفظ شد. هیچ PDF تازه، آزمون کودک، تولید asset، تغییر Runtime یا تست CI جدید انجام نشده.
 - D01_DESK_RESEARCH_RECORDED؛ D02_DRAFT_AUDIT_RECORDED؛ هیچ‌یک قفل نهایی طراحی نیست. شمار نهایی واحدها آزاد و تابع پوشش.
-- **Next action اصلی:** بازبینی و قفل آموزشی نقشه تکلیف و crosswalk، سپس D03 World Bible و خط داستان؛ D01 شواهد تصویری تکمیل اسنادی (صوت/تعامل عملی N/O). هویت، شخصیت، صوت، محیط، مکانیک و شناسنامه‌های D04–D13 طبق قرارداد. A1/A2 مسیر فنی مستقل؛ پیش از D14/D15 کامل شود. هیچ Build APK/Emulator بدون اجازه.
+- **Next action اصلی:** D04 Art Bible و mockup نقشه/صحنه مرجع، سپس D05 شخصیت‌ها و D06 محیط‌ها. D03 روایت v0.1 برای ادامه آماده است؛ D02 مرجع طراحی داخلی با بازبینی انسانی باز. D09 crosswalk و ترتیب نهایی را تأیید کند؛ A1/A2 مسیر مستقل قبل از D14/D15.
 
 - ادامه D01/D02، مبنا `5d9c6d99c13f86f18684fe8580aa7743408e729d`: [نقشه تکلیف و Crosswalk](docs/design/WORLD1_TASK_MAP_FA.md) شامل 58 ردیف طراحی (53 تکلیف و ۵ لوحه)، پوشش ۳۵ صفحه، 41 شناسه قدیمی، 15 تکلیف بدون ارجاع قدیمی پیشنهادی و ۱۲ خوشه مأموریت پیشنهادی. همه شناسه‌ها و ارجاع‌ها با کنترل خواندنی تطبیق یافتند. شاهد تصویری Khan Kids/Moose Math/DragonBox و مستند GCompris ثبت شد. D01_DESK_VISUAL_REVIEW_RECORDED / D02_TASK_MAP_DRAFT_READY_FOR_REVIEW؛ تأیید انسانی، جزئیات PDF و قفل نهایی هنوز باز. D03 بعدی در پیش‌تولید؛ Runtime ثابت.
+
+- D02/D03، مبنا `386d71c3ef34308715ea20a7244269082817c9ce`: بازخوانی راهنمای C105 ص۱–۳۵، دوگذر AI (چهار اصلاح T02c/T09a/T10a/T20a) در [Task Map](docs/design/WORLD1_TASK_MAP_FA.md). [World Bible](docs/design/WORLD1_WORLD_BIBLE_FA.md) شامل قوس داستان جشن، ۵ فصل، ۱۲ مأموریت به ترتیب، ۷ منطقه، ۵ نقش طراحی (موقت)، ۱۲ وضعیت نمایشی و حلقه تعامل/صوت/پیشرفت. کنترل خواندنی: هر ۵۸ T-ID دقیقاً یک بار و به ترتیب در مأموریت‌ها؛ ۵ لوحه غیرسنجشی. D02_DESIGN_BASELINE_FOR_PREPRODUCTION / D03_WORLD_BIBLE_DRAFT_READY؛ تایید انسانی/مالک و جزئیات نهایی باز. هیچ کد، دارایی اجرایی، Build یا تست کودک در این مرحله انجام نشد.
 
 ## تصمیم‌های مالک (خط مبنای قدیمی؛ در تعارض ADR-023 مقدم است)
 
