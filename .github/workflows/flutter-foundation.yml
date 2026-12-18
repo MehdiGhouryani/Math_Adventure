@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pinned Flutter SDK
         shell: bash
         run: |
@@ -29,21 +29,43 @@ jobs:
           flutter --version
           flutter config --no-analytics
           bash scripts/bootstrap_flutter.sh
-      - name: Resolve and test
+      - name: Resolve dependencies
         working-directory: app
         run: |
-          flutter --version
-          flutter pub get
-          flutter analyze
-          flutter test
-          flutter build web --release
-      - name: Upload web preview, lockfile and generated platforms
+          if git ls-files --error-unmatch pubspec.lock >/dev/null 2>&1; then
+            flutter pub get --enforce-lockfile
+          else
+            flutter pub get
+          fi
+      - name: Record resolved public dependency lock
+        working-directory: app
+        run: |
+          echo '[lock] begin'
+          cat pubspec.lock
+          echo '[lock] end'
+          sha256sum pubspec.lock
+      - name: Analyze Dart
+        working-directory: app
+        run: flutter analyze
+      - name: Run Flutter tests
+        working-directory: app
+        run: flutter test
+      - name: Build Web QA preview
+        working-directory: app
+        run: flutter build web --release
+      - name: Upload resolved lockfile and platform scaffold
+        if: ${{ always() && hashFiles('app/pubspec.lock') != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: flutter-foundation-web
+          name: flutter-foundation-scaffold
           path: |
-            app/build/web/
             app/pubspec.lock
             app/android/
             app/web/
+          if-no-files-found: error
+      - name: Upload Web QA preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-foundation-web
+          path: app/build/web/
           if-no-files-found: error

@@ -9,13 +9,15 @@
 **وضعیت P4:** P4_COUNTING_PROTOTYPE_SOURCE_AND_VALIDATION_PENDING
 
 ## A0 — تغییر مسیر معماری (فعال)
-**وضعیت:** ARCHITECTURE_DIRECTION_LOCKED_FOUNDATION_SEED_PENDING_VALIDATION  
+**وضعیت:** ARCHITECTURE_DIRECTION_LOCKED_A1_CI_REPAIR_PENDING_VERIFICATION  
 **مبنای کار:** `b4b4d51bb15c74358937e4ae9e18695744ee44a6`
 - تصمیم مالک: ترکیب بازی و اپ با توسعه AI-first، Flutter/Dart/Flame، معماری مقدم بر هویت و محتوا؛ هدف برنامه‌ریزی ۴۰۰–۵۰۰ واحد بازی، فعالیت، آموزش و ویدیو در مسیر داستانی پایه اول.
 - [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) معماری، پژوهش فناوری، سیاست مهاجرت، تفکیک دامنه و بازی، محتوا، صدا/انیمیشن/فیزیک، ابزار و Gateها را ثبت می‌کند.
 - `app/` seed فنی Flutter و Flame، نسخه SDK و dependency اولیه، تست اتصال پوسته به موتور؛ `scripts/bootstrap_flutter.sh` و workflow Web محدود به تغییرات مسیر Flutter روی main یا اجرای دستی. این seed محصول کودک نیست.
 - نسخه Kotlin در `android/` و تمام محتوا/Room/تست‌ها/شناسه‌ها حفظ شده‌اند. توسعهٔ UI و تولید درس جدید در مسیر قبلی متوقف. P0–P4 زیر این بخش گزارش تاریخی‌اند، نه Next Action فعلی.
 - بررسی فعلی: خواندن HEAD، tree، اسناد و فایل‌های موجود؛ تحقیق منابع رسمی. در زمان ثبت seed هیچ Flutter SDK، pub get، lockfile، analyze، test، Web build، Android build یا آزمون کودک در این مرحله PASS گزارش نمی‌شود.
+- بازبینی مبنا `a60c43514d1dd36a211a6154e885624e123eb19a`: [Flutter CI 50364592861](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/50364592861) نصب Flutter 3.50.0، Dart 3.14.0، scaffold و pub get با Flame 1.38.2 موفق؛ analyze روی import منسوخ Material شکست. [Contracts 50368941858](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/50368941858) در guard قدیمی height(48.dp) شکست؛ LessonHeader از heightIn(min = 48.dp) استفاده می‌کند.
+- اصلاح: shell خنثی با widgets بدون Material منسوخ؛ تفکیک مراحل CI و حفظ evidence/lockfile؛ guard دکمه خروج حداقل ۴۸dp را در کنترل واقعی بررسی می‌کند، بدون حذف تست یا تغییر Android runtime. هنوز نتیجه اجرای اصلاحات تأیید نشده.
 - **اقدام بعدی A1:** نتیجه workflow Flutter (push محدود یا اجرای دستی) و log/artifact را بررسی کن؛ نسخه دقیق سازگار و lockfile را ثبت کن؛ scaffold رسمی Android/Web را بعد از review ثبت کن. سپس A2 آزمایش مکانیزم خنثی، فیزیک/حرکت/صدا/ویدیو، parity قراردادها و migration fixture؛ دستگاه فقط با اجازه مالک. پیش از بسته شدن گیت و تأیید مالک، طراحی هویت و تولید انبوه محتوا ممنوع. هیچ APK/AAB یا emulator خودکار نشود.
 
 ## World 1 — قفل استاندارد طراحی (مالک تأیید کرد)

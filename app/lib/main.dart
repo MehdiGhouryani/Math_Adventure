@@ -1,5 +1,5 @@
 import 'package:flame/game.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 void main() => runApp(const ArchitectureSmokeApp());
 
@@ -14,10 +14,15 @@ class _ArchitectureSmokeAppState extends State<ArchitectureSmokeApp> {
   final FlameGame _game = FlameGame();
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        home: Scaffold(
-          appBar: AppBar(title: const Text('Architecture smoke')),
-          body: GameWidget<FlameGame>(game: _game),
-        ),
-      );
+  Widget build(BuildContext context) => WidgetsApp(
+    color: const Color(0xFF124F4B),
+    builder: (context, child) => SafeArea(
+      child: Column(
+        children: [
+          const Text('Architecture smoke'),
+          Expanded(child: GameWidget<FlameGame>(game: _game)),
+        ],
+      ),
+    ),
+  );
 }

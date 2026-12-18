@@ -82,7 +82,7 @@ def main() -> int:
     require(src["geometry_boards"], 'contentDescription = "محور تقارن"', "symmetry axis accessible name")
 
     # Shared lesson controls retain a comfortable hit area and localized labels.
-    require(src["lesson_shell"], "modifier = Modifier.height(48.dp)", "lesson exit control minimum height")
+    require(src["lesson_shell"], "TextButton(onClick = onExit, modifier = Modifier.heightIn(min = 48.dp))", "lesson exit control minimum height")
     require(src["lesson_shell"], 'contentDescription = if (expanded) "بستن داستان" else "نمایش داستان"', "lesson story toggle label")
     require(src["lesson_shell"], 'contentDescription = if (showHint) "بستن راهنمای مرحله" else "نمایش راهنمای مرحله"', "lesson hint toggle label")
 
