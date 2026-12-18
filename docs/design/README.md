@@ -3,6 +3,7 @@
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
 ## Active target — World 1
+- [Learning path, prerequisites and evidence gaps](WORLD1_LEARNING_PATH_FA.md) — D09 draft with 49 legacy stages and 15 gap decisions.
 - [Mechanics, semantic actions and acceptance cases](WORLD1_MECHANICS_BIBLE_FA.md) — D08 draft for 58 rows and 41 legacy activities.
 - [Audio, silent cues and media storyboards](WORLD1_AUDIO_BIBLE_FA.md) — D07 draft for 58 task rows.
 - [Environment layouts, route and persistent scene changes](WORLD1_ENVIRONMENT_BIBLE_FA.md) — proposed Z01–Z07 scenes.
