@@ -1,0 +1,339 @@
+{
+  "base": "2f60ed902608e3060cbb2bdbf20145d7a927566b",
+  "inventory": "docs/design/assets/P3_INVENTORY.csv",
+  "pilot": "android/app/src/main/assets/pilot_pack_01.sample.json",
+  "policy": "reference_only_exclude_from_bundle",
+  "files": [
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png",
+      "blob": "f2f2ee7472cfd7cf1a8e4e95ca956177913a26fb",
+      "old": "f2f2ee7472cfd7cf1a8e4e95ca956177913a26fb",
+      "sha256": "ae6be4200a9f8db91c4f0233b8f8ce522d2571d59e64f10b054ae7a193057698",
+      "bytes": 81059,
+      "dim": "432x432",
+      "source": "mascot_idle.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/mascot_celebrate.webp",
+      "blob": "1fd491009564ba07e25ee172fdb633616025e089",
+      "old": "1fd491009564ba07e25ee172fdb633616025e089",
+      "sha256": "f668cf85c1d92d465e9f9fee332f7395c4c5ddbfc8dfdd4073da7e8b82d9e179",
+      "bytes": 161554,
+      "dim": "512x512",
+      "source": "compass_mascot_pose_sheet_concept.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/mascot_hint.webp",
+      "blob": "4be2d7174acb743b62f0e3ae5990b3b544e07de1",
+      "old": "4be2d7174acb743b62f0e3ae5990b3b544e07de1",
+      "sha256": "d054290513fe535b5b9189de220374119e1e43696c3e4debc4f96c7a715456e1",
+      "bytes": 148792,
+      "dim": "512x512",
+      "source": "compass_mascot_pose_sheet_concept.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/mascot_idle.webp",
+      "blob": "8a62147b930f77159cb6545040783c8806359860",
+      "old": "8a62147b930f77159cb6545040783c8806359860",
+      "sha256": "812dacde7a6e14475092e9ad061731ead3e7ef4f6c1f53d69c1aa645c802548a",
+      "bytes": 154796,
+      "dim": "512x512",
+      "source": "compass_mascot_pose_sheet_concept.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/mascot_point.webp",
+      "blob": "e5c00ad63750a0776de78eb87aaee0fb953b929b",
+      "old": "e5c00ad63750a0776de78eb87aaee0fb953b929b",
+      "sha256": "d65f8421842938e0bb30c2ba74a050a7db6ca43b7ee5e7ebd5a46bbfd3e57d9e",
+      "bytes": 155478,
+      "dim": "512x512",
+      "source": "compass_mascot_pose_sheet_concept.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/mascot_success.webp",
+      "blob": "d48ff2db92941d299e45927c5d14af0fdd0b4441",
+      "old": "d48ff2db92941d299e45927c5d14af0fdd0b4441",
+      "sha256": "efd90b56dc6f59272bab41e07cd765ca7fc0bafe5450dd518b03f6a207497c10",
+      "bytes": 149900,
+      "dim": "512x512",
+      "source": "compass_mascot_pose_sheet_concept.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/mascot_surprise.webp",
+      "blob": "c23bcb6f1fc46203db301c8f9a71bb9e65099011",
+      "old": "c23bcb6f1fc46203db301c8f9a71bb9e65099011",
+      "sha256": "00780c4a968dbdb2bf37d9dbe4866102e92498f3dd552620feebfbb917493ff5",
+      "bytes": 148728,
+      "dim": "512x512",
+      "source": "compass_mascot_pose_sheet_concept.webp",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_celebration.webp",
+      "blob": "915bc04d0341f9223a31783eae0e006d31d5294b",
+      "old": "915bc04d0341f9223a31783eae0e006d31d5294b",
+      "sha256": "de5f783fca4f65e7ab8b9da25243dd3439a5daf4b88afb83b0b814cee9be4407",
+      "bytes": 50536,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_combine_remove.webp",
+      "blob": "52a6dd797281a1509255edb33e6521930105667c",
+      "old": "52a6dd797281a1509255edb33e6521930105667c",
+      "sha256": "6e979b94eea430b1e31941735b1035afb32cfac3519e69ce248ddcc7dfaf9e40",
+      "bytes": 44112,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_compare.webp",
+      "blob": "1d14ea95eb0985c5c9852b6eccbfb664d18f1662",
+      "old": "1d14ea95eb0985c5c9852b6eccbfb664d18f1662",
+      "sha256": "822820d304c1e3f2dcec14efb19d30ceea94a4321c87d2ab43cc4f5627676b4d",
+      "bytes": 45558,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_counting.webp",
+      "blob": "84c255936c8c72a2b2937e11ba7a34460070ce7b",
+      "old": "84c255936c8c72a2b2937e11ba7a34460070ce7b",
+      "sha256": "0abf416cda2ebae79084f058078f54cc315a2f38abd6bd784c4ea2442b1a9cf6",
+      "bytes": 49040,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_five_frame.webp",
+      "blob": "00a9aea8ccc40b6c0454434fb27e7362a173572d",
+      "old": "00a9aea8ccc40b6c0454434fb27e7362a173572d",
+      "sha256": "4401372603cf73b70a39ba5570db41158dd1875326f187a49bf7a58c2ec1daaf",
+      "bytes": 39476,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_number_path.webp",
+      "blob": "ba1ae4a94bba9dfeaac1807c9534116b1330e662",
+      "old": "ba1ae4a94bba9dfeaac1807c9534116b1330e662",
+      "sha256": "b8269fb850959f9c7fb5c17cacc618f5b11dbfe0fed132d82c640d7b6a400658",
+      "bytes": 41094,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_pattern.webp",
+      "blob": "2069f03d4b090322953cafa76347ec9cf31b6d41",
+      "old": "2069f03d4b090322953cafa76347ec9cf31b6d41",
+      "sha256": "df062bbfe2a810f693152bbc0d72e28bfb4721d7d95922823fa310b9098717bb",
+      "bytes": 35686,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/stage_scene_shapes_data.webp",
+      "blob": "eacdff87f47caf14aded067264ef8897964b783a",
+      "old": "eacdff87f47caf14aded067264ef8897964b783a",
+      "sha256": "16d0d76794ffe9dc152f29a80d0bcdae9b693d81f120c13e72d53ab4a81d32eb",
+      "bytes": 39682,
+      "dim": "512x512",
+      "source": "stage-scenes/STAGE_SCENE_ASSET_REGISTER.csv",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/world_counting_garden.webp",
+      "blob": "8d5dbd07230c49e33b551442de9031602b720f11",
+      "old": "8d5dbd07230c49e33b551442de9031602b720f11",
+      "sha256": "4c2f06aecf5fd012526d638223096c8c337f05749938616eb7b7323c68353a0a",
+      "bytes": 43506,
+      "dim": "512x512",
+      "source": "scripts/generate_visual_assets.py",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/world_number_camp.webp",
+      "blob": "875ec436050e0b0571b57e399324495b68654265",
+      "old": "875ec436050e0b0571b57e399324495b68654265",
+      "sha256": "d03d313e4c87383b1fe89b45cff8490fdf7ccd13f8b57a223b3201e21f33fdc3",
+      "bytes": 44794,
+      "dim": "512x512",
+      "source": "scripts/generate_visual_assets.py",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/world_problem_land.webp",
+      "blob": "0a44b2a10dd5e6f8b29404b7d05850d1ea9a6750",
+      "old": "0a44b2a10dd5e6f8b29404b7d05850d1ea9a6750",
+      "sha256": "fc7a3da1a0ca009d03f4df409320a7d46c6d2707219699b5e0122321bbb8dbff",
+      "bytes": 43544,
+      "dim": "512x512",
+      "source": "scripts/generate_visual_assets.py",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/world_symbol_city.webp",
+      "blob": "34fdc9ae1d9e4f1b1f3bc9af9255dbd289c72ee3",
+      "old": "34fdc9ae1d9e4f1b1f3bc9af9255dbd289c72ee3",
+      "sha256": "b55227dee5857e3ae2ecd488f26a17dc8718ecca0cd921622dbb7e0650c44ea9",
+      "bytes": 39880,
+      "dim": "512x512",
+      "source": "scripts/generate_visual_assets.py",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/world_tens_island.webp",
+      "blob": "3dc7bffb509c71f1a3911a95bf82d2841df76269",
+      "old": "3dc7bffb509c71f1a3911a95bf82d2841df76269",
+      "sha256": "27af09baaf40537e44283201b2e6b1d7a37bff409f9055d34993b54dc312772a",
+      "bytes": 53430,
+      "dim": "512x512",
+      "source": "scripts/generate_visual_assets.py",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "docs/design/assets/compass_mascot_pose_sheet_concept.webp",
+      "blob": "2d8c89dd202d9493bf9a832f5927f197d62bdfbf",
+      "old": "2d8c89dd202d9493bf9a832f5927f197d62bdfbf",
+      "sha256": "f368ff5ccee3cf941c580d6c83e9aaf5a133e1dcd8511895c6c15914902c5176",
+      "bytes": 1390966,
+      "dim": "1536x1024",
+      "source": "concept_original_author_unverified",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "docs/design/assets/MA04-Mascot-A-Compass-Guide-Concept.webp",
+      "blob": "6afdb1651b1fa391792fc2df8f0b97babaa91dde",
+      "old": "6afdb1651b1fa391792fc2df8f0b97babaa91dde",
+      "sha256": "bca1aec02b1a294d58e775b10db7837594ba1e0049839ed6d8d99cb515fa4f7e",
+      "bytes": 832842,
+      "dim": "1206x1297",
+      "source": "concept_original_author_unverified",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "docs/design/assets/runtime_previews/launcher_icon_preview.jpg",
+      "blob": "1477faabf09408fb8ec5edd370ae2dfac45d4067",
+      "old": "1477faabf09408fb8ec5edd370ae2dfac45d4067",
+      "sha256": "538ea812f4d11f82a2f3c83d46f59a4e372f32d7fa464b53af8fba612224d2d1",
+      "bytes": 39538,
+      "dim": "512x512",
+      "source": "preview_only",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "docs/design/assets/runtime_previews/mascot_pose_preview.jpg",
+      "blob": "d614fba9756318b64a6a7ad8f95ed72eecf88d96",
+      "old": "d614fba9756318b64a6a7ad8f95ed72eecf88d96",
+      "sha256": "b72693b1987f95e1ca0402885b71ec8762816f786dc009fe13722b4fa2c7f878",
+      "bytes": 117901,
+      "dim": "960x640",
+      "source": "preview_only",
+      "rights": "pending",
+      "release": "blocked"
+    },
+    {
+      "path": "docs/design/assets/runtime_previews/world_assets_preview.jpg",
+      "blob": "7eb57173913c02e27f588a37e6918e5b094a958e",
+      "old": "7eb57173913c02e27f588a37e6918e5b094a958e",
+      "sha256": "03bae5c1053d9236c77e5432ff8dfba472f8237e96410067ec861e620ae8a885",
+      "bytes": 55241,
+      "dim": "1300x300",
+      "source": "preview_only",
+      "rights": "pending",
+      "release": "blocked"
+    }
+  ],
+  "tokens": {
+    "bead.teal": {
+      "assetId": "bead.teal",
+      "purpose": "object",
+      "rightsStatus": "owned",
+      "licenseRef": null,
+      "altTextFa": "مهرهٔ گرد فیروزه‌ای",
+      "activities": [
+        "g1-counting-001-a1",
+        "g1-counting-001-a3",
+        "g1-compare-sets-001-a1",
+        "g1-compare-sets-001-a4",
+        "g1-number-build-001-a1",
+        "g1-number-build-001-a2",
+        "g1-number-build-001-a7",
+        "g1-remove-objects-001-a1"
+      ]
+    },
+    "leaf.token": {
+      "assetId": "leaf.token",
+      "purpose": "object",
+      "rightsStatus": "owned",
+      "licenseRef": null,
+      "altTextFa": "برگ کوچک سبز",
+      "activities": [
+        "g1-counting-001-a2",
+        "g1-counting-001-a4",
+        "g1-counting-001-a5",
+        "g1-compare-sets-001-a3",
+        "g1-shapes-data-001-a6",
+        "g1-combine-groups-001-a1"
+      ]
+    },
+    "token.default": {
+      "assetId": "token.default",
+      "purpose": "object",
+      "rightsStatus": "owned",
+      "licenseRef": null,
+      "altTextFa": "نشانگر ساده برای نمایش واحد",
+      "activities": [
+        "g1-number-build-001-a3"
+      ]
+    },
+    "grid.point": {
+      "assetId": "grid.point",
+      "purpose": "object",
+      "rightsStatus": "owned",
+      "licenseRef": null,
+      "altTextFa": "نقطهٔ قابل لمس روی شبکه",
+      "activities": [
+        "g1-number-build-001-a4",
+        "g1-shapes-data-001-a3",
+        "g1-combine-remove-001-a5"
+      ]
+    }
+  }
+}
