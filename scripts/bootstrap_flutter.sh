@@ -17,4 +17,12 @@ for platform in android web; do
     echo "[flutter] preserved=$platform"
   fi
 done
+# The repository excludes wrapper binaries for the new app. Restore the
+# matching launchers and JAR locally without changing the reviewed platform.
+for rel in gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar; do
+  if [[ ! -e "$app/android/$rel" && -f "$tmp/math_adventure/android/$rel" ]]; then
+    mkdir -p "$(dirname "$app/android/$rel")"
+    cp -p "$tmp/math_adventure/android/$rel" "$app/android/$rel"
+  fi
+done
 echo "[flutter] bootstrap sdk=$actual"
