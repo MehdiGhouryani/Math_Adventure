@@ -4,7 +4,7 @@
 وضعیت تصمیم: ACCEPTED / جهت فناوری قفل است؛ Gate اثبات عملی و نسخه‌های حل‌شده وابستگی باز است.
 
 ## مسئله و گزینه‌ها
-هدف: تجربه کودک ۶–۷ ساله نزدیک به کیفیت تعامل محصولات موفق مانند Khan Academy Kids و Moose Math، با هویت مستقل و تولید عمدتاً کدمحور توسط AI از GitHub. دامنه پایه اول، هدف برنامه‌ریزی ۴۰۰–۵۰۰ واحد محتوایی (نه ۴۰۰–۵۰۰ بازی مستقل و نه الزام عددی تأیید آموزشی). نمونه فعلی Kotlin دارای موتور آموزشی، قراردادها و تست‌های ارزشمند است، اما UI کارت‌محور برای هدف جدید کافی نیست.
+هدف: تجربه کودک ۶–۷ ساله نزدیک به کیفیت تعامل محصولات موفق مانند Khan Academy Kids و Moose Math، با هویت مستقل و تولید عمدتاً کدمحور توسط AI از GitHub. دامنه پایه اول، پوشش کامل واحدهای محتوایی؛ ۴۰۰–۵۰۰ صرفاً مثال مالک است، نه هدف، حداقل یا سقف. نمونه فعلی Kotlin دارای موتور آموزشی، قراردادها و تست‌های ارزشمند است، اما UI کارت‌محور برای هدف جدید کافی نیست.
 | گزینه | اپ + بازی | ساخت و نگهداری AI | ریسک |
 |---|---|---|---|
 | Flutter + Flame | GameWidget در درخت Flutter، صحنه و اجزای بازی | یک زبان، فایل متنی، تست Flutter، پیش‌نمایش وب | کیفیت هنر و فیزیک/صدا روی دستگاه باید اثبات شود |
@@ -46,7 +46,7 @@ android/           # preserved Kotlin reference and legacy runtime
 ```
 مبدأ حقیقت: contracts + محتوای فعلی در android/app/src/main/assets تا cutover صریح. app فقط import/export تولیدشده و checksum از منبع؛ هیچ نسخه دستی دوم. Flutter presentation/Flame -> application/session commands -> pure Dart domain -> repository ports -> data adapters. domain بدون import Flutter/Flame/Drift. هیچ renderer حق ثبت مستقیم نمره، DB یا unlock ندارد. جریان نمونه: ActivitySpec validated -> registry -> game scene -> semantic action -> evaluator -> feedback/evidence -> transactional progress -> next activity. pause/resume/dispose مالکیت session و audio/camera/input را صریح کند. UI state از نتیجه domain؛ گیم state فقط presentation. RNG seed/clock injectable؛ deterministic evaluator مستقل از fps. duplicate events idempotent، undo/reset/redo با قواعد مهارت. هیچ تولید مهارت خودکار از تعداد تلاش.
 
-## مقیاس ۴۰۰–۵۰۰ واحد
+## مقیاس محتوای قابل توسعه
 تعریف سلسله مراتب curriculum -> world -> chapter -> mission/lesson -> ordered stage -> unit. unitKind: guided-demo / interactive-game / practice / story / video / reflection / offline-instruction؛ شمارش دقیق و تفکیک unit/graded activity/skill در گزارش محتوا. این نام‌ها طرح معماری‌اند، نه schema فعال. هر واحد ID پایدار، objective/skill/source trace، prerequisite، locale، mechanic key، parameters، expected evidence، accessibility alternative، narration/asset IDs و revision دارد. تنوع از داده و ترکیب مکانیزم‌های آزموده، نه فایل Dart به ازای هر درس. registry whitelist و schema version؛ JSON data-only بدون اجرای کد یا URL خارجی. داستان و ترتیب pedagogical در داده نسخه‌دار، نه navigation hardcoded؛ هفت گام آموزشی فعلی تا تصمیم متخصص حفظ شود. واحد غیرسنجشی Completion آموزشی جعلی تولید نمی‌کند. برنامه محتوا، شخصیت‌ها و طراحی دنیای نهایی فعلاً متوقف.
 
 ## دارایی، عملکرد و امنیت
@@ -54,7 +54,7 @@ Asset ID مستقل از path، manifest شامل hash/size/license/author/local
 
 ## مهاجرت و معیار Gate
 Kotlin، Room v5، Pilot IDs، ترتیب، schema، آزمون‌ها و گزارش‌های P0–P4 محفوظ. توسعه UI/lesson قدیمی freeze، اصلاح ضروری فقط با تصمیم مالک. ADR-001/002/003/022 فقط برای runtime قدیمی؛ ADR-007/008/009/010/011/016/017/018 و اصول محتوایی همچنان معتبر. ADR-019/020/021 و قراردادها تا مهاجرت بررسی شوند، نه حذف. app جدید application ID موقت جداگانه؛ قبل از جایگزینی Android موجود، تصمیم signing/package، backup، مهاجرت idempotent داده از Room و rollback؛ بدون تغییر فایل DB واقعی تا آزمون fixture و تأیید مالک. 
-Gate A0: سند و مسیر repo آماده؛ A1: toolchain/dependency lock، analyze/unit/widget، نمونه خنثی Flutter+Flame روی Web، smoke Android با اجازه مالک؛ A2: یک مکانیزم نمونه + motion/physics/audio/video/asset pipeline، parity evaluator و progress/migration fixtures، lifecycle/accessibility/performance. برای هر مورد evidence: SHA، نسخه، command، log/artifact واقعی؛ browser preview جایگزین Android و human QA نیست. اهداف اولیه: 60fps target روی دستگاه مشخص، 30fps minimum عملی فقط پس از اندازه‌گیری، لمس و خروج بدون state leak، no network in core Android. بررسی 320dp/فونت 200% و reduced motion. گیت نسخه و نمونه عملی باز است. پس از A2/تأیید مالک ورود به هویت، شخصیت‌ها، محیط‌ها، صدا، داستان و نمونه درس؛ بعد تولید انبوه و انتشار با داوری انسانی.
+Gate A0: سند و مسیر repo آماده؛ A1: toolchain/dependency lock، analyze/unit/widget، نمونه خنثی Flutter+Flame روی Web، smoke Android با اجازه مالک؛ A2: یک مکانیزم نمونه + motion/physics/audio/video/asset pipeline، parity evaluator و progress/migration fixtures، lifecycle/accessibility/performance. برای هر مورد evidence: SHA، نسخه، command، log/artifact واقعی؛ browser preview جایگزین Android و human QA نیست. اهداف اولیه: 60fps target روی دستگاه مشخص، 30fps minimum عملی فقط پس از اندازه‌گیری، لمس و خروج بدون state leak، no network in core Android. بررسی 320dp/فونت 200% و reduced motion. گیت نسخه و نمونه عملی باز است. پیش‌تولید و مشخصات D01–D13 مستقل از A1/A2 مجاز؛ D14/D15 نیازمند شواهد فنی و تأیید مالک؛ سپس نمونه درس، داوری و تولید مرحله‌ای.
 
 ## منابع رسمی بررسی‌شده (2026-12-18)
 - Flutter architecture: https://docs.flutter.dev/app-architecture/guide و https://docs.flutter.dev/app-architecture/recommendations — جداسازی و تست‌پذیری.
