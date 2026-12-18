@@ -3,6 +3,7 @@
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
 ## Active target — World 1
+- [Interaction examples and acceptance scenarios](WORLD1_INTERACTIONS_FA.md) · [legacy stage mapping and design deliverables](WORLD1_STAGE_BRIDGE_FA.md) — design proposals, not runtime contracts.
 - [World Bible — story, missions, zones and roles](WORLD1_WORLD_BIBLE_FA.md) — D03 design draft, 58 task references; source for D04–D13.
 - [Task-level map, gaps and crosswalk](WORLD1_TASK_MAP_FA.md) — draft, 35 pages; source for D03/D09–D11.
 - [Pre-production curriculum and draft audit](WORLD1_CURRICULUM_PREPRODUCTION_FA.md) · [research benchmark](../research/WORLD1_PREPRODUCTION_BENCHMARK_FA.md).
