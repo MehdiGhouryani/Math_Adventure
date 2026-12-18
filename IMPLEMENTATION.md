@@ -18,6 +18,7 @@
 - بررسی فعلی: خواندن HEAD، tree، اسناد و فایل‌های موجود؛ تحقیق منابع رسمی. در زمان ثبت seed هیچ Flutter SDK، pub get، lockfile، analyze، test، Web build، Android build یا آزمون کودک در این مرحله PASS گزارش نمی‌شود.
 - بازبینی مبنا `a60c43514d1dd36a211a6154e885624e123eb19a`: [Flutter CI 50364592861](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/50364592861) نصب Flutter 3.50.0، Dart 3.14.0، scaffold و pub get با Flame 1.38.2 موفق؛ analyze روی import منسوخ Material شکست. [Contracts 50368941858](https://github.com/MehdiGhouryani/Math_Adventure/actions/runs/50368941858) در guard قدیمی height(48.dp) شکست؛ LessonHeader از heightIn(min = 48.dp) استفاده می‌کند.
 - اصلاح: shell خنثی با widgets بدون Material منسوخ؛ تفکیک مراحل CI و حفظ evidence/lockfile؛ guard دکمه خروج حداقل ۴۸dp را در کنترل واقعی بررسی می‌کند، بدون حذف تست یا تغییر Android runtime. هنوز نتیجه اجرای اصلاحات تأیید نشده.
+- [گیت اجرایی A1/A2](docs/architecture/build/FLUTTER_FOUNDATION_GATES_FA.md) و validator ردیابی World 1 به CI اضافه شدند؛ بازبینی فقط‌خواندنی پوشش شناسه، ترتیب و شمار ۷/۴۹/۴۱ و ۲۰ گروه/۱۵ گیت انجام شد. اجرای Python در CI هنوز باید بررسی شود.
 - **اقدام بعدی A1:** نتیجه workflow Flutter (push محدود یا اجرای دستی) و log/artifact را بررسی کن؛ نسخه دقیق سازگار و lockfile را ثبت کن؛ scaffold رسمی Android/Web را بعد از review ثبت کن. سپس A2 آزمایش مکانیزم خنثی، فیزیک/حرکت/صدا/ویدیو، parity قراردادها و migration fixture؛ دستگاه فقط با اجازه مالک. پیش از بسته شدن گیت و تأیید مالک، طراحی هویت و تولید انبوه محتوا ممنوع. هیچ APK/AAB یا emulator خودکار نشود.
 
 ## World 1 — قفل استاندارد طراحی (مالک تأیید کرد)
@@ -26,7 +27,7 @@
 - [قرارداد طراحی](docs/design/WORLD1_DESIGN_STANDARD_FA.md): دامنه فقط World 1، ۲۰ بخش اجباری شناسنامه، Bibleها، خط داستان پیشنهادی (نه جزئیات نهایی)، سیاست رسانه تعاملی/ویدئوی محلی و گیت‌های W1-D01 تا D15 قفل شدند.
 - [فهرست مبنا](docs/design/WORLD1_ACTIVITY_BASELINE_FA.md): ۵ بخش کتاب، ۷ درس، ۴۹ گام، ۴۱ Activity یکتا از StageMap/Pack؛ شناسنامه‌های طراحی هنوز SPEC_PENDING. فقط ردیابی از منابع، بدون تغییر منطق/محتوا.
 - کنترل هنگام ثبت: شمارش ۷/۴۹/۴۱ و پوشش یکتای ۴۱ شناسه در StageMap؛ هیچ Build، تست Android، تولید ویدئو/گرافیک یا داوری انسانی انجام نشد.
-- اقدام بعدی: ابتدا A1/A2 طبق بالا و تصمیم مالک؛ سپس D01 و D02 با تحقیق/ممیزی مستند قبل از طراحی جزئی. D15 و تأیید مالک شرط بازنویسی World 1. مراحل P و دنیاهای ۲–۵ در صف توسعه فعال نیستند.
+- اقدام بعدی: A1/A2 طبق گیت اجرایی بالا؛ D01/D02 تحقیق و ممیزی فقط‌خواندنی مستقل مجاز؛ D03–D15 پس از گیت معماری و دستور مالک. D15 و تأیید مالک شرط بازنویسی World 1. مراحل P و دنیاهای ۲–۵ در صف توسعه فعال نیستند.
 
 ## تصمیم‌های مالک (خط مبنای قدیمی؛ در تعارض ADR-023 مقدم است)
 
