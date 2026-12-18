@@ -1,0 +1,291 @@
+{
+  "version": "W1.D12.v1",
+  "basis": "f93a2607e11545e63cdae64eff9cc549ed6bab17",
+  "unknown": "stay",
+  "events": [
+    "new",
+    "resume",
+    "badData",
+    "pause",
+    "exit",
+    "ready",
+    "demo",
+    "story",
+    "tool",
+    "skip",
+    "finish",
+    "replay",
+    "advance",
+    "play",
+    "missing",
+    "stop",
+    "nextSlide",
+    "begin",
+    "edit",
+    "undo",
+    "reset",
+    "help",
+    "wrong",
+    "phaseOK",
+    "lastOK",
+    "demoHelp",
+    "drop",
+    "cancel",
+    "outside",
+    "close",
+    "example",
+    "enter",
+    "map",
+    "comeBack",
+    "board",
+    "retry",
+    "intro",
+    "media",
+    "still",
+    "done",
+    "fault",
+    "pending",
+    "route",
+    "continue",
+    "reload",
+    "retryWrite",
+    "unconfirmed",
+    "committed",
+    "retryEdit",
+    "retryMiss",
+    "retryHelp",
+    "retryPhase",
+    "retryDone",
+    "retryPass",
+    "saved",
+    "failed",
+    "exampleSaved",
+    "idle",
+    "duplicate",
+    "stale",
+    "secondPointer",
+    "animationEnd",
+    "invalid",
+    "audioOff",
+    "leaveReview",
+    "retryExample"
+  ],
+  "states": {
+    "Load": {
+      "new": "Intro",
+      "resume": "Restore",
+      "badData": "Fault",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "Intro": {
+      "ready": "Board",
+      "demo": "Demo",
+      "story": "Story",
+      "tool": "Media",
+      "pause": "Paused",
+      "exit": "Map",
+      "leaveReview": "Route"
+    },
+    "Demo": {
+      "skip": "Board",
+      "finish": "Board",
+      "replay": "Demo",
+      "pause": "Paused",
+      "exit": "Map",
+      "leaveReview": "Route"
+    },
+    "Story": {
+      "advance": "SavePass",
+      "skip": "SavePass",
+      "replay": "Story",
+      "pause": "Paused",
+      "exit": "Map",
+      "finish": "Story"
+    },
+    "Media": {
+      "play": "Film",
+      "skip": "SavePass",
+      "advance": "SavePass",
+      "missing": "Still",
+      "pause": "Paused",
+      "exit": "Map",
+      "replay": "Film"
+    },
+    "Film": {
+      "finish": "Media",
+      "stop": "Media",
+      "skip": "SavePass",
+      "missing": "Still",
+      "replay": "Film",
+      "pause": "Paused",
+      "exit": "Map",
+      "advance": "SavePass"
+    },
+    "Still": {
+      "nextSlide": "Still",
+      "replay": "Still",
+      "skip": "SavePass",
+      "advance": "SavePass",
+      "pause": "Paused",
+      "exit": "Map",
+      "stop": "Media"
+    },
+    "Board": {
+      "begin": "Pick",
+      "edit": "SaveEdit",
+      "undo": "SaveEdit",
+      "reset": "SaveEdit",
+      "help": "SaveHelp",
+      "wrong": "SaveMiss",
+      "phaseOK": "SavePhase",
+      "lastOK": "SaveDone",
+      "demoHelp": "SaveHelp",
+      "pause": "Paused",
+      "exit": "Map",
+      "replay": "Board",
+      "leaveReview": "Route"
+    },
+    "Retry": {
+      "begin": "Pick",
+      "edit": "SaveEdit",
+      "undo": "SaveEdit",
+      "reset": "SaveEdit",
+      "help": "SaveHelp",
+      "wrong": "SaveMiss",
+      "phaseOK": "SavePhase",
+      "lastOK": "SaveDone",
+      "demoHelp": "SaveHelp",
+      "pause": "Paused",
+      "exit": "Map",
+      "replay": "Retry",
+      "leaveReview": "Route"
+    },
+    "Pick": {
+      "drop": "SaveEdit",
+      "cancel": "Return",
+      "outside": "Return",
+      "undo": "Return",
+      "help": "SaveHelp",
+      "pause": "Paused",
+      "exit": "Map",
+      "leaveReview": "Route"
+    },
+    "Help": {
+      "close": "Return",
+      "example": "SaveHelp",
+      "replay": "Help",
+      "pause": "Paused",
+      "exit": "Map",
+      "leaveReview": "Route"
+    },
+    "Example": {
+      "skip": "Help",
+      "finish": "Help",
+      "replay": "Example",
+      "pause": "Paused",
+      "exit": "Map",
+      "leaveReview": "Route"
+    },
+    "Done": {
+      "advance": "Route",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "Route": {
+      "enter": "Load",
+      "map": "Map",
+      "comeBack": "Restore",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "Map": {
+      "enter": "Load",
+      "resume": "Load"
+    },
+    "Restore": {
+      "board": "Board",
+      "retry": "Retry",
+      "intro": "Intro",
+      "help": "Help",
+      "demo": "Demo",
+      "media": "Media",
+      "still": "Still",
+      "story": "Story",
+      "done": "Done",
+      "fault": "Fault",
+      "pending": "Recover",
+      "map": "Map",
+      "route": "Route",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "Return": {
+      "board": "Board",
+      "retry": "Retry",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "Paused": {
+      "continue": "Restore",
+      "exit": "Map",
+      "leaveReview": "Route"
+    },
+    "Fault": {
+      "reload": "Load",
+      "retryWrite": "Recover",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "Recover": {
+      "unconfirmed": "Fault",
+      "committed": "Load",
+      "retryEdit": "SaveEdit",
+      "retryMiss": "SaveMiss",
+      "retryHelp": "SaveHelp",
+      "retryPhase": "SavePhase",
+      "retryDone": "SaveDone",
+      "retryPass": "SavePass",
+      "pause": "Paused",
+      "exit": "Map",
+      "retryExample": "SaveHelp"
+    },
+    "SaveEdit": {
+      "saved": "Board",
+      "failed": "Fault",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "SaveMiss": {
+      "saved": "Retry",
+      "failed": "Fault",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "SaveHelp": {
+      "saved": "Help",
+      "failed": "Fault",
+      "pause": "Paused",
+      "exit": "Map",
+      "exampleSaved": "Example"
+    },
+    "SavePhase": {
+      "saved": "Board",
+      "failed": "Fault",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "SaveDone": {
+      "saved": "Done",
+      "failed": "Fault",
+      "pause": "Paused",
+      "exit": "Map"
+    },
+    "SavePass": {
+      "saved": "Done",
+      "failed": "Fault",
+      "pause": "Paused",
+      "exit": "Map"
+    }
+  }
+}

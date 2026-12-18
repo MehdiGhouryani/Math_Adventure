@@ -3,6 +3,7 @@
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
 ## Active target — World 1
+- [D12 interaction paths and board diagrams](world1-d12/README.md) — 109 phases, recovery cases and draft state transitions.
 - [D11 unit specifications](world1-d11/README.md) — 70 core units, 10 optional reviews, 41 baseline records and shared rules.
 - [Stage specifications, play order and review branches](WORLD1_STAGE_SPEC_FA.md) — D10 proposal for 49 stages, 70 core units and 10 optional reviews.
 - [Learning path, prerequisites and evidence gaps](WORLD1_LEARNING_PATH_FA.md) — D09 draft with 49 legacy stages and 15 gap decisions.
