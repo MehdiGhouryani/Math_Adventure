@@ -1,11 +1,13 @@
 # AI Agent Guide — Math Adventure
 
+> **Architecture reset (2026-12-18):** The active development direction is Flutter/Dart + Flame, under [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md). Existing Kotlin runtime, data, curriculum, contracts and tests are preserved as the legacy reference. Do not extend legacy UI or author new lessons until architecture gates are passed. Read the architecture reset section at the top of IMPLEMENTATION.md first. Earlier P0–P8 guidance applies to the legacy baseline, except educational/safety invariants remain binding. No APK or emulator build without explicit owner authorization.
+
 This is the repository's single instruction guide for AI coding agents. Read it and the root `IMPLEMENTATION.md` before starting work.
 
 ## How to start
 1. Read `IMPLEMENTATION.md` for the current baseline, open work, evidence and next action.
-2. Read `README.md` for the project overview and validation commands.
-3. Read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
+2. Read `README.md` and ADR-023 for the active Flutter architecture, validation commands and migration boundaries.
+3. For legacy or curriculum reference, read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
 4. For any P1 task, also read `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md`; it defines the AI two-pass pedagogical review (teacher perspective + adversarial reviewer), P1 gates and the concise final report.
 5. For any P2 task, also read `docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md`; it defines the Runtime/content-tooling audit, P2.0–P2.8 sequence, technical boundaries and acceptance gate.
 6. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
@@ -13,7 +15,7 @@ This is the repository's single instruction guide for AI coding agents. Read it 
 
 Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents. Do not create extra AI handoff, roadmap, status or audit files unless the owner asks. Keep specialist source documents where they belong.
 
-## Product baseline
+## Preserved legacy product baseline
 - Native Android app: Kotlin, Jetpack Compose, Room/SQLite; local-first.
 - Android source baseline: 0.37.0; active content release: `world-1-0.37.0-draft-001`.
 - Runtime: 7 lessons, 41 activities, 49 stage records, 18 skills with activity trace, 10 renderer types used by the active Pilot Pack (the registry supports 24 renderer definitions).
@@ -23,7 +25,8 @@ Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents.
 - Candidate lessons and native QA previews are not active Pilot content.
 
 ## Repository map
-- `android/`: Android app, runtime assets, Gradle and Android scripts.
+- `app/`: new Flutter runtime seed; Android/Web platforms generated with pinned SDK after validation.
+- `android/`: preserved Kotlin runtime, canonical legacy assets, Gradle and tests.
 - `contracts/`: active JSON schemas.
 - `scripts/`: repository validators and focused tests.
 - `docs/product/`: product scope and source references.
@@ -37,7 +40,7 @@ Only `AGENTS.md` and `IMPLEMENTATION.md` are project-level AI control documents.
 
 The canonical runtime Pilot Pack is `android/app/src/main/assets/pilot_pack_01.sample.json`. Active schemas live in `contracts/`.
 
-## Android code navigation
+## Legacy Android code navigation
 
 Android source root: `android/app/src/main/java/com/mathadventure/app/`.
 
@@ -65,7 +68,7 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 
 ## Scope and architecture
 - Keep the MVP local-first. Do not add backend, cloud sync, remote identity, accounts, analytics, payments, CMS or parent portal without explicit product approval and an ADR.
-- Reuse the current architecture and components. Avoid parallel implementations, speculative features, placeholder flows and unnecessary dependencies.
+- For active work follow ADR-023; reuse domain semantics, contracts and fixtures rather than duplicate production paths. Avoid speculative features, unnecessary dependencies and parallel active runtimes.
 - Do not expand Runtime content just because a Candidate or QA preview exists.
 - Keep changes small, coherent and traceable to a concrete task.
 
@@ -85,12 +88,13 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 - Do not infer mastery from attempts or add automatic mastery labels, percentages, scores, locks or retry caps.
 
 ## Data and architecture safety
-- Preserve existing Lesson/Activity/Skill IDs, canonical activity order, content release boundaries, Room schema v5, drafts, attempts, completion, progress, review isolation and resume behavior.
+- Preserve existing Lesson/Activity/Skill IDs, canonical activity order, content release boundaries, legacy Room schema v5 (until approved migration), drafts, attempts, completion, progress, review isolation and resume behavior.
 - Never delete or rewrite learner data to simplify UI or migrations.
 - Any schema, persistence, evaluator, content-contract or release-boundary change needs a focused rationale and regression tests. Breaking changes also need an ADR and migration plan.
 - Minimize child data. Never log personal data, raw learner content, credentials or secrets.
 
 ## Build and validation policy
+- Flutter foundation: run focused analyze/unit/widget tests and manual Web preview smoke; no APK/AAB or full emulator before owner approval. Do not report a resolved toolchain or lockfile until observed.
 - Routine implementation must not build, package, upload or attach APK/AAB files.
 - Owner decision (2026-12-16): P0 implementation work is complete for continued development; full Android Build/Lint/Domain JUnit, Emulator instrumentation and APK generation are deferred to P8 final release verification. Do not run Gradle `assemble*`, `bundle*`, full Emulator suites or release packaging before P8 unless the owner explicitly asks earlier.
 - Use focused static validators and relevant lightweight tests during implementation. Run only checks relevant to changed files.
@@ -110,6 +114,8 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 - Keep the root `IMPLEMENTATION.md` current. Do not duplicate its status in other files.
 
 ## Document authority
+
+- ADR-023 supersedes legacy platform decisions for new development; earlier P-phase documents remain educational and historical reference, not an active task queue during A0–A2.
 
 - Root `IMPLEMENTATION.md` is the only current project-status and next-action record.
 - `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` is the owner-requested, phased Grade 1 implementation plan; it is not a status dashboard or permission to skip phase gates.

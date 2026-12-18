@@ -1,0 +1,35 @@
+name: Flutter foundation (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Flutter SDK
+        shell: bash
+        run: |
+          version="$(tr -d '[:space:]' < app/.flutter-version)"
+          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Bootstrap platform scaffold
+        run: bash scripts/bootstrap_flutter.sh
+      - name: Resolve and test
+        working-directory: app
+        run: |
+          flutter --version
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter build web --release
+      - name: Upload web preview and resolved lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-foundation-web
+          path: |
+            app/build/web/
+            app/pubspec.lock
+          if-no-files-found: error

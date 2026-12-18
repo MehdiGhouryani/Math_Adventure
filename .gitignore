@@ -45,3 +45,13 @@ venv/
 *.apk
 *.aab
 *.log
+
+# Flutter / Dart generated local files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/android/key.properties
+**/ios/Flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
