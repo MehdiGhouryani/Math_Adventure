@@ -17,10 +17,10 @@ Math Adventure is a child-first Grade 1 Android learning app. The active Pilot P
 - Parent identity, authentication, backend, CMS and remote sync are outside the active MVP.
 
 ## AI handoff
-AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md](IMPLEMENTATION.md) for current status and next action, and [Grade 1 Implementation Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) before implementation. For P1/P2 work, also read the matching execution guide linked from AGENTS.md. The Playbook defines phase order and gates; it does not duplicate status. Do not create parallel handoff or status files.
+AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md](IMPLEMENTATION.md) for current status and next action, and ADR-023 before foundation work. The [Grade 1 Implementation Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) and P1/P2 guides are legacy/educational references, not the current implementation queue. The Playbook defines phase order and gates; it does not duplicate status. Do not create parallel handoff or status files.
 
 ## Flutter foundation
-See [app/README.md](app/README.md), [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) and the manual [foundation workflow](.github/workflows/flutter-foundation.yml). This is not the migrated product. SDK/dependency resolution and Web/device verification remain open.
+See [app/README.md](app/README.md), [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) and the [foundation workflow](.github/workflows/flutter-foundation.yml). This is not the migrated product. SDK/dependency resolution and Web/device verification remain open.
 
 ## Repository map
 | Path | Purpose |

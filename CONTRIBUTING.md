@@ -3,7 +3,7 @@
 AI agent instructions and engineering constraints are defined only in the root [AGENTS.md](AGENTS.md). Current project status and next action are maintained only in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
 ## Active architecture
-Follow [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) for new work in app/. Keep android/ and its contracts as the migration baseline; no legacy UI or curriculum expansion during foundation. Flutter focused tests and manual Web smoke are permitted; APK/emulator remain owner-approved only.
+Follow [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) for new work in app/. Keep android/ and its contracts as the migration baseline; no legacy UI or curriculum expansion during foundation. Flutter focused tests and path-filtered CI/manual Web smoke are permitted; APK/emulator remain owner-approved only.
 
 ## Contribution principles
 - Keep changes small, testable and traceable to a concrete requirement.

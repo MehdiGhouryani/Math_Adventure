@@ -1,6 +1,15 @@
-name: Flutter foundation (manual)
+name: Flutter foundation
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'scripts/bootstrap_flutter.sh'
+      - '.github/workflows/flutter-foundation.yml'
+concurrency:
+  group: flutter-foundation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -16,7 +25,10 @@ jobs:
           git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Bootstrap platform scaffold
-        run: bash scripts/bootstrap_flutter.sh
+        run: |
+          flutter --version
+          flutter config --no-analytics
+          bash scripts/bootstrap_flutter.sh
       - name: Resolve and test
         working-directory: app
         run: |
@@ -25,11 +37,13 @@ jobs:
           flutter analyze
           flutter test
           flutter build web --release
-      - name: Upload web preview and resolved lockfile
+      - name: Upload web preview, lockfile and generated platforms
         uses: actions/upload-artifact@v4
         with:
           name: flutter-foundation-web
           path: |
             app/build/web/
             app/pubspec.lock
+            app/android/
+            app/web/
           if-no-files-found: error

@@ -8,8 +8,8 @@ This is the repository's single instruction guide for AI coding agents. Read it 
 1. Read `IMPLEMENTATION.md` for the current baseline, open work, evidence and next action.
 2. Read `README.md` and ADR-023 for the active Flutter architecture, validation commands and migration boundaries.
 3. For legacy or curriculum reference, read `docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md` for the approved Grade 1 phase sequence, research protocol and acceptance gates before implementation.
-4. For any P1 task, also read `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md`; it defines the AI two-pass pedagogical review (teacher perspective + adversarial reviewer), P1 gates and the concise final report.
-5. For any P2 task, also read `docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md`; it defines the Runtime/content-tooling audit, P2.0–P2.8 sequence, technical boundaries and acceptance gate.
+4. For any approved legacy P1 task, also read `docs/implementation/P1_EXECUTION_GUIDE_V0.1_FA.md`; it defines the AI two-pass pedagogical review (teacher perspective + adversarial reviewer), P1 gates and the concise final report.
+5. For any approved legacy P2 task, also read `docs/implementation/P2_EXECUTION_GUIDE_V0.1_FA.md`; it defines the Runtime/content-tooling audit, P2.0–P2.8 sequence, technical boundaries and acceptance gate.
 6. Open only the relevant specialist index: `docs/architecture/README.md`, `docs/curriculum/README.md`, `docs/design/README.md`, or `docs/product/README.md`.
 7. Inspect the existing code and tests before proposing or changing anything.
 
@@ -94,7 +94,7 @@ For an implementation task, trace the existing flow end-to-end before editing: a
 - Minimize child data. Never log personal data, raw learner content, credentials or secrets.
 
 ## Build and validation policy
-- Flutter foundation: run focused analyze/unit/widget tests and manual Web preview smoke; no APK/AAB or full emulator before owner approval. Do not report a resolved toolchain or lockfile until observed.
+- Flutter foundation: run focused analyze/unit/widget tests and Web preview smoke (path-filtered push CI or manual dispatch); no APK/AAB or full emulator before owner approval. Do not report a resolved toolchain or lockfile until observed.
 - Routine implementation must not build, package, upload or attach APK/AAB files.
 - Owner decision (2026-12-16): P0 implementation work is complete for continued development; full Android Build/Lint/Domain JUnit, Emulator instrumentation and APK generation are deferred to P8 final release verification. Do not run Gradle `assemble*`, `bundle*`, full Emulator suites or release packaging before P8 unless the owner explicitly asks earlier.
 - Use focused static validators and relevant lightweight tests during implementation. Run only checks relevant to changed files.
