@@ -1,11 +1,11 @@
 # Math Adventure
 
-> **Architecture reset (2026-12-18):** The active development direction is Flutter/Dart + Flame, under [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md). Existing Kotlin runtime, data, curriculum, contracts and tests are preserved as the legacy reference. Do not extend legacy UI or author new lessons until architecture gates are passed. Read the architecture reset section at the top of IMPLEMENTATION.md first. Earlier P0–P8 guidance applies to the legacy baseline, except educational/safety invariants remain binding. No APK or emulator build without explicit owner authorization.
+> **Architecture reset (2026-12-18):** The active development direction is Flutter/Dart + Flame, under [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md). Existing Kotlin runtime, data, curriculum, contracts and tests are preserved as the legacy reference. Do not extend legacy UI or author new lessons until architecture gates are passed. Start with [AGENTS.md](AGENTS.md) and the live checkpoint at the top of [IMPLEMENTATION.md](IMPLEMENTATION.md). Earlier P0–P8 guidance applies to the legacy baseline, except educational/safety invariants remain binding. No APK or emulator build without explicit owner authorization.
 
 **Android source:** 0.37.0 · **Content release:** `world-1-0.37.0-draft-001`  
 **Runtime:** 7 lessons · 41 activities · 49 stage records · 18 traced skills · 10 active renderer types (24 registered)  
 **Preserved runtime:** Kotlin · Jetpack Compose · Room/SQLite · local-first  
-**Target runtime:** Flutter · Dart · Flame · local-first (foundation seed; not verified)
+**Target runtime:** Flutter · Dart · Flame · local-first (foundation seed)
 
 Math Adventure is a child-first Grade 1 Android learning app. The active Pilot Pack is a development baseline, not an approved curriculum release.
 
@@ -20,7 +20,7 @@ Math Adventure is a child-first Grade 1 Android learning app. The active Pilot P
 AI coding agents must read [AGENTS.md](AGENTS.md) first, then [IMPLEMENTATION.md](IMPLEMENTATION.md) for current status and next action, and ADR-023 before foundation work. The [Grade 1 Implementation Playbook](docs/implementation/GRADE1_IMPLEMENTATION_PLAYBOOK_V0.1_FA.md) and P1/P2 guides are legacy/educational references, not the current implementation queue. The Playbook defines phase order and gates; it does not duplicate status. Do not create parallel handoff or status files.
 
 ## Flutter foundation
-See [app/README.md](app/README.md), [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) and the [foundation workflow](.github/workflows/flutter-foundation.yml). This is not the migrated product. SDK/dependency resolution and Web/device verification remain open.
+See [app/README.md](app/README.md), [ADR-023](docs/architecture/adr/ADR-023-FLUTTER-FLAME-AI-FIRST-FA.md) and the [foundation workflow](.github/workflows/flutter-foundation.yml). This is not the migrated product. See the live checkpoint for verified CI runs and outstanding browser and device checks.
 
 ## Repository map
 | Path | Purpose |
