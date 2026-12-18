@@ -2,7 +2,11 @@
 
 This folder contains the MA-03 UX architecture, MA-04 design system, student-facing language guidance, component references, visual assets and native Compose review records.
 
-## Current references
+## Active target — World 1
+- [Locked design standard](WORLD1_DESIGN_STANDARD_FA.md): activity specification, media policy and W1-D01–D15 gates.
+- [Baseline stage/activity inventory](WORLD1_ACTIVITY_BASELINE_FA.md): trace only, not final individual designs.
+
+## Legacy references
 
 - [P3 character, motion, audio and game design](P3_GUIDE_FA.md) · [asset provenance](assets/P3_INVENTORY.csv).
 - [UI/UX review v0.36](UI_UX_REVIEW.md) — latest consolidated product UX decisions.

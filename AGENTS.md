@@ -4,6 +4,9 @@
 
 This is the repository's single instruction guide for AI coding agents. Read it and the root `IMPLEMENTATION.md` before starting work.
 
+## World 1 design lock
+Owner-approved scope: only World 1. Read [World 1 design standard](docs/design/WORLD1_DESIGN_STANDARD_FA.md) and [baseline inventory](docs/design/WORLD1_ACTIVITY_BASELINE_FA.md) before any child-experience design. The 20-part specification and D01–D15 gates are binding. No lesson rewrite, production assets or bulk content until WORLD1_DESIGN_LOCKED and owner approval. Neutral A1/A2 technical validation remains separate. Do not confuse approved design rules with completed individual activity specifications. Media: interactive Flame demos first, local video only where justified; passive viewing is not learning evidence.
+
 ## How to start
 1. Read `IMPLEMENTATION.md` for the current baseline, open work, evidence and next action.
 2. Read `README.md` and ADR-023 for the active Flutter architecture, validation commands and migration boundaries.
